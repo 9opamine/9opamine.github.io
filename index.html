@@ -620,9 +620,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'mem', 'plan'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'mem', 'plan'];
 const arrOf = v => Array.isArray(v) ? v : [];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), mem: store.get('mem', null) || { facts: [] }, plan: store.get('plan', null) || {}, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), mem: store.get('mem', null) || { facts: [] }, plan: store.get('plan', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 // an older version kept a Google key on this device: the lesson server has its own now
 try { localStorage.removeItem('live.key'); } catch {}
@@ -671,7 +671,8 @@ async function loadModels() {
   const all = Array.isArray(j.models) ? j.models : [];
   const live = all.filter(m => (m.supportedGenerationMethods || []).includes('bidiGenerateContent')).map(m => String(m.name || '').replace(/^models\//, '')).filter(Boolean);
   if (live.length) { S.models = live; S.model = pickModel(live); }
-  S.tmodel = pickTextModel(all) || S.tmodel;
+  const tl = textModels(all);
+  if (tl.length) { S.tmodels = tl; S.tmodel = tl[0]; }
   save();
   return { ok: true };
 }
@@ -688,12 +689,12 @@ function pickModel(list) {
   return list.find(n => /live/i.test(n) && /audio/i.test(n)) || list.find(n => /live/i.test(n)) || list[0];
 }
 
-// a small text model translates teacher lines; prefer a stable "flash-lite"
-function pickTextModel(models) {
+// small text models translate words and lines, best first: a stable "flash-lite", the newest version
+function textModels(models) {
   const names = models.filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => String(m.name || '').replace(/^models\//, ''))
     .filter(n => /flash/i.test(n) && !/live|tts|audio|image|embed|thinking|exp|robot|computer|veo|imagen|lyria|native/i.test(n));
   const score = n => (/lite/i.test(n) ? 100 : 0) - (/preview/i.test(n) ? 20 : 0) + (parseFloat((/(\d+(?:\.\d+)?)/.exec(n) || [])[1]) || 0);
-  return names.sort((a, b) => score(b) - score(a))[0] || '';
+  return names.sort((a, b) => score(b) - score(a)).slice(0, 6);
 }
 // ---------- screens ----------
 function teachersHTML(t) {
@@ -1017,7 +1018,8 @@ function systemText(L) {
     '- This is a spoken call. Keep each turn short: one to three sentences, then let the student speak. Ask one question at a time and wait for the answer. End every turn with a question or a clear task, so the student knows it is their turn.',
     '- Correct important mistakes kindly: say the correct version, ask the student to repeat it, and call mark_mistake. Do not correct every small slip.',
     '- The board: show_rule for a rule, show_table for forms, show_task for an exercise (with options when the student may choose), show_words for new words with Russian translations. Keep board text short and do not read it aloud word for word.',
-    '- Messages in square brackets come from the app, not from the student. Follow them, and never read them aloud.'
+    '- Messages in square brackets come from the app, not from the student. Follow them, and never read them aloud.',
+    '- When you speak Russian, use the informal «ты», as a friendly tutor does.'
   ];
   if (L.trial) return [
     who,
@@ -1686,20 +1688,31 @@ async function wake(on) {
 
 // ---------- translations ----------
 // one short request to a small text model through the lesson server
+// a short translation needs no thinking: each model generation takes its own setting
+const thinkCfg = m => /^gemini-[3-9]/.test(m) ? { thinkingLevel: 'minimal' } : /^gemini-2/.test(m) ? { thinkingBudget: 0 } : null;
 async function gen(system, text, o = {}) {
-  const model = S.tmodel || 'gemini-2.5-flash-lite';
   const cfg = { temperature: 0.2, maxOutputTokens: o.max || 600 };
   if (o.json) cfg.responseMimeType = 'application/json';
   const body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: cfg };
-  const call = async b => {
+  const call = async (model, b) => {
     const r = await fetch(`${SERVER}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), referrerPolicy: 'no-referrer', cache: 'no-store' });
     let j = {};
     try { j = await r.json(); } catch {}
-    return { ok: r.ok, j };
+    return { ok: r.ok, status: r.status, j };
   };
-  // no thinking for a short translation; a model that refuses that setting gets the plain request
-  let res = await call({ ...body, generationConfig: { ...cfg, thinkingConfig: { thinkingBudget: 0 } } });
-  if (!res.ok) res = await call(body);
+  let res = { ok: false, status: 0, j: {} };
+  for (let tries = 0; tries < 3; tries++) {
+    const model = S.tmodel || 'gemini-3.5-flash-lite', th = thinkCfg(model);
+    res = await call(model, th ? { ...body, generationConfig: { ...cfg, thinkingConfig: th } } : body);
+    // a model that refuses the thinking setting gets the plain request
+    if (!res.ok && res.status === 400 && th) res = await call(model, body);
+    if (res.ok || res.status !== 404) break;
+    // Google retired this model: the next one on the list takes over
+    S.tmodels = S.tmodels.filter(n => n !== model);
+    S.tmodel = S.tmodels[0] || '';
+    save();
+    if (!S.tmodel) break;
+  }
   if (!res.ok) throw new Error((res.j.error && res.j.error.message) || 'failed');
   const parts = ((((res.j.candidates || [])[0] || {}).content) || {}).parts || [];
   const out = parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim();
