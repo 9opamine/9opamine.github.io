@@ -219,6 +219,8 @@ button.next{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:var(--col);margin:0 auto}
 .hero{flex:1;min-height:0;display:grid;place-items:center}
 .stage[data-board=true] .hero,.stage[data-board=false] .board{display:none}
+/* something on the board: it sits at the top, under the steps */
+.stage[data-board=true]{justify-content:flex-start}
 .board{flex:0 1 auto;min-height:0;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:28px;box-shadow:var(--lift);display:flex;flex-direction:column;overflow:hidden;animation:rise .3s ease-out}
 .b-body{flex:1 1 auto;min-height:0;overflow:auto;padding:24px 22px 22px;overscroll-behavior:contain;touch-action:pan-y}
 .b-body.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
@@ -274,6 +276,12 @@ button.next{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 .s-bub svg{display:inline-block;width:13px;height:13px;margin-left:7px;vertical-align:-1px;opacity:.5}
 .s-wrap.old .s-bub{background:var(--fill);color:var(--ink2);font-size:15px}
 .s-bub.live{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--o2);font-style:italic}
+.t-item.old{gap:4px}
+.t-item.old .t-line{font:400 16.5px/1.42 var(--font);letter-spacing:-.012em;color:var(--ink2)}
+.t-item.old .tr{font-size:14.5px}
+.c-latest{display:none;position:sticky;bottom:2px;z-index:1;flex:none;align-items:center;gap:6px;min-height:36px;margin-top:-4px;padding:0 14px 0 11px;border:0;border-radius:999px;background:var(--solid);color:var(--on);font:500 14px/1 var(--font);box-shadow:0 10px 24px -12px rgba(0,0,0,.5);animation:pop .2s ease-out}
+.c-latest svg{width:15px;height:15px}
+.caps.away .c-latest{display:inline-flex}
 .type{flex:none;width:100%;max-width:var(--col);margin:0 auto;display:flex;gap:6px;align-items:center;padding:5px;border-radius:999px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim)}
 .type input{flex:1;min-height:46px;border:0;background:none;padding:0 10px;font-size:17px;outline:none}
 .type .send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--solid);color:var(--on);display:grid;place-items:center}
@@ -422,6 +430,9 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
   .call{--col:680px;gap:14px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   .t-line{font-size:26px}
   .caps{max-height:clamp(140px,28%,300px)}
+  /* a computer has room: the board at the top, the whole conversation below it down to the buttons */
+  .stage[data-board=true]{flex:0 0 auto;max-height:58%}
+  .stage[data-board=true]~.side .caps{flex:1 1 0;max-height:none;min-height:120px}
   .bi h3{font-size:30px}
   .bi ul{font-size:20px}
   .orb.huge{--s:clamp(170px,30vh,260px)}
@@ -435,6 +446,8 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
   .c-prog{margin-top:2px}
   .c-row,.c-time{min-height:34px}
   .stage{grid-area:stage;max-width:none}
+  .stage[data-board=true]{justify-content:center;max-height:none}
+  .stage[data-board=true]~.side .caps{min-height:0}
   .board{border-radius:22px}
   .caps{grid-area:caps;max-height:none;min-height:0}
   .type,.btns{grid-area:btns}
@@ -471,7 +484,10 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
   #c-notes{display:none!important}
   .notes-col{display:flex;flex-direction:column;position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:24px;bottom:24px;width:344px;border-radius:28px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim);overflow:hidden}
   .nc-h{padding:20px 22px 8px;font:600 19px/1.2 var(--fontd);letter-spacing:-.02em}
-  .nc-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 16px}
+  .nc-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 16px;scrollbar-width:thin}
+  .nc-list.up{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px);mask-image:linear-gradient(to bottom,transparent,#000 28px)}
+  .nc-list.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+  .nc-list.up.more{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
   .nc-list .ncard{display:block;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:20px;background:var(--fill);text-align:left;cursor:pointer}
   .nc-list .ncard[aria-current=true]{box-shadow:inset 0 0 0 2px var(--o2)}
   .nc-list .ncard.past{display:grid;gap:2px;padding:12px 16px}
@@ -518,6 +534,7 @@ const IC = {
   board: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/>'),
   pause: sv('<path d="M9 5.5v13M15 5.5v13"/>', 'stroke-width="2.8"'),
   tr: sv('<path d="M3.5 5.5h9M8 3.5v2M11 5.5c-.8 3.6-3.1 6.4-6 8M5.8 8.6c1 2 2.7 3.6 4.7 4.6"/><path d="M12.5 20.5l4-9.5 4 9.5M14 17h5"/>'),
+  down: sv('<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>'),
   replay: sv('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/>'),
   arrow: sv('<path d="M5 12h14M13 6l6 6-6 6"/>', 'stroke-width="2.2"'),
   tune: sv('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
@@ -572,8 +589,8 @@ const TRIAL_NUDGES = [
 
 const BOARD_TOOLS = [
   { name: 'show_rule', description: 'Show a grammar rule or a short explanation on the board the student sees.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 5 short lines; Russian is fine for explanations' }, example: { type: 'STRING', description: 'one example sentence' } }, required: ['title', 'lines'] } },
-  { name: 'show_table', description: 'Show a small table on the board, for example verb forms.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, columns: { type: 'ARRAY', items: { type: 'STRING' } }, rows: { type: 'ARRAY', items: { type: 'ARRAY', items: { type: 'STRING' } } } }, required: ['title', 'columns', 'rows'] } },
-  { name: 'show_task', description: 'Show an exercise on the board. Add 2 to 4 options when the student may choose.', parameters: { type: 'OBJECT', properties: { prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['prompt'] } },
+  { name: 'show_table', description: 'Show a small table on the board, for example verb forms. Fill every row: a value for each column.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, columns: { type: 'ARRAY', items: { type: 'STRING' }, description: 'the column headers, 2 to 4' }, rows: { type: 'ARRAY', items: { type: 'STRING' }, description: 'one string per row, its cells in the order of the columns, separated by " | ", for example "he / she / it | is | isn\'t"' } }, required: ['title', 'columns', 'rows'] } },
+  { name: 'show_task', description: 'Show an exercise on the board. Give options only when the student picks one of ready answers: 2 to 4 short complete answers, for example "am", "is", "are". For open tasks (make your own sentence, answer a question, translate) give no options.', parameters: { type: 'OBJECT', properties: { prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: 'possible answers, one of them correct; leave out for open tasks' } }, required: ['prompt'] } },
   { name: 'show_words', description: 'Show new words with Russian translations on the board.', parameters: { type: 'OBJECT', properties: { words: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ru: { type: 'STRING' } }, required: ['en', 'ru'] } } }, required: ['words'] } },
   { name: 'mark_mistake', description: 'Record an important mistake the student just made and show the correction on the board.', parameters: { type: 'OBJECT', properties: { said: { type: 'STRING', description: 'what the student said' }, correct: { type: 'STRING', description: 'the correct version' }, note: { type: 'STRING', description: 'a very short explanation in Russian' } }, required: ['said', 'correct'] } },
   { name: 'park_topic', description: 'Note a topic to come back to at the start of the next lesson: when the student asks to leave it for later, or the lesson is almost over and it is still not clear.', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING', description: 'the topic in Russian' } }, required: ['topic'] } },
@@ -587,9 +604,9 @@ const COURSE_TOOLS = [
   { name: 'check_word', description: 'After you checked a word from the student\'s dictionary, record whether they remembered it.', parameters: { type: 'OBJECT', properties: { word: { type: 'STRING' }, remembered: { type: 'BOOLEAN' } }, required: ['word', 'remembered'] } }
 ];
 function toolsFor(L) {
-  const f = [...BOARD_TOOLS, { name: 'set_stage', description: 'Mark that the lesson moved to the next step. The student sees the steps on screen.', parameters: { type: 'OBJECT', properties: { stage: { type: 'STRING', format: 'enum', enum: stageList(L).map(x => x[0]) } }, required: ['stage'] } }];
+  const f = [...BOARD_TOOLS, { name: 'set_stage', description: 'Mark that the lesson moved to the next step. The student sees the steps on screen. The app refuses to skip ahead of the time plan.', parameters: { type: 'OBJECT', properties: { stage: { type: 'STRING', format: 'enum', enum: stageList(L).map(x => x[0]) } }, required: ['stage'] } }];
   if (L.trial) f.push(
-    { name: 'test_question', description: 'Trial lesson, test step: call it right before you ask each test question, so the student sees the question on the board.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'question number, 1 to 6' }, level: { type: 'STRING', format: 'enum', enum: LV, description: 'the level this question checks' }, prompt: { type: 'STRING', description: 'the question or task as the student should see it; short' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 4 options when the student chooses the answer' } }, required: ['number', 'prompt'] } },
+    { name: 'test_question', description: 'Trial lesson, test step: call it right before you ask each test question, so the student sees the question on the board.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'question number, 1 to 6' }, level: { type: 'STRING', format: 'enum', enum: LV, description: 'the level this question checks' }, prompt: { type: 'STRING', description: 'the question or task as the student should see it; short' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 4 complete answers, only when the student chooses one; leave out for open questions' } }, required: ['number', 'prompt'] } },
     { name: 'set_level', description: 'Trial lesson: the level you assessed after the test. The student sees it on the board.', parameters: { type: 'OBJECT', properties: { level: { type: 'STRING', format: 'enum', enum: ['A0', ...LV], description: 'A0 if even the simplest questions were too hard' }, strengths: { type: 'STRING', description: 'one short sentence in Russian: what already works' }, focus: { type: 'ARRAY', items: { type: 'STRING' }, description: 'one or two short points in Russian to work on' } }, required: ['level', 'strengths', 'focus'] } }
   );
   else f.push(...COURSE_TOOLS);
@@ -609,9 +626,9 @@ const MSG = {
   trialDemo: '[Пора переходить к мини-уроку по первому слабому месту.]',
   trialAsk: '[Осталось полторы минуты: спроси, есть ли вопросы, коротко ответь и подводи итог.]',
   step: (min, len, name, id) => `[Прошло ${min} мин из ${len}. По плану пора переходить к шагу «${name}» (set_stage: ${id}). Если ученик сейчас разбирается с трудным местом, сначала доведи его до понимания, потом переходи.${id === 'wrapup' ? ' На итогах: что прошли, что получилось, домашнее задание. Прощайся и вызывай finish_lesson только в последние 2–3 минуты.' : ''}]`,
-  goOn: (min, len) => `[Тишина уже несколько секунд, урок продолжается (прошло ${min} мин из ${len}). Если ждёшь ответа ученика, мягко повтори вопрос короче. Если остановился(ась) на полуслове, продолжай с того же места.]`,
+  goOn: (min, len) => `[Тишина уже несколько секунд, урок продолжается (прошло ${min} мин из ${len}). Если ждёшь ответа ученика, спроси иначе и короче, не слово в слово. Если остановился(ась) на полуслове, продолжай с того же места.]`,
   reply: x => `[Ученик сказал: «${x}», но ответа не было. Ответь ему.]`,
-  silent: (s, min, len) => `[Ученик молчит уже ${s} секунд (прошло ${min} мин из ${len}, урок продолжается). Помоги мягко: повтори вопрос проще или по-русски, подскажи начало ответа или покажи варианты через show_task с options. Не упрекай за молчание.]`,
+  silent: (s, min, len) => `[Ученик молчит уже ${s} секунд (прошло ${min} мин из ${len}, урок продолжается). Помоги мягко: спроси проще или по-русски, подскажи начало ответа или покажи варианты через show_task с options. Не повторяй свою последнюю фразу слово в слово и не упрекай за молчание.]`,
   translate: x => `[Ученик просит перевести на русский твою фразу: «${x}». Переведи коротко и продолжай урок.]`
 };
 
@@ -624,6 +641,7 @@ const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'teacher', 'level', 'trial
 const arrOf = v => Array.isArray(v) ? v : [];
 const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), mem: store.get('mem', null) || { facts: [] }, plan: store.get('plan', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
+S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key on this device: the lesson server has its own now
 try { localStorage.removeItem('live.key'); } catch {}
 const save = () => { for (const k of KEEP) store.set(k, S[k]); };
@@ -889,11 +907,17 @@ const Snd = {
     s.connect(this.out);
     const at = Math.max(ctx.currentTime + 0.05, this.next);
     s.start(at);
+    s.at = at;
     this.next = at + ab.duration;
     this.srcs.add(s);
     s.onended = () => this.srcs.delete(s);
   },
   flush() { for (const s of this.srcs) { try { s.stop(); } catch {} } this.srcs.clear(); this.next = 0; },
+  cutFrom(t) {
+    if (!this.ctx) return;
+    for (const s of [...this.srcs]) if (s.at >= t - 0.01) { try { s.stop(); } catch {} this.srcs.delete(s); }
+    this.next = this.srcs.size ? Math.max(t, this.ctx.currentTime) : 0;
+  },
   duck(on) {
     this.ducked = on;
     if (!this.out || !this.ctx) return;
@@ -924,12 +948,15 @@ function b64(buf) {
 
 // ---------- connection to Gemini Live ----------
 const Live = {
-  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '',
-  reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; },
+  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '', toolQ: [], toolTimer: 0, toolFirst: 0,
+  reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; this.dropTools(); },
+  // answers for calls of a session that is gone cannot be delivered: the new session starts clean
+  dropTools() { clearTimeout(this.toolTimer); this.toolTimer = 0; this.toolQ = []; this.toolFirst = 0; },
   connect() {
     if (!S.L || S.L.ended) return;
     this.ready = false;
     this.closing = false;
+    this.dropTools();
     const prev = this.ws;
     if (prev && prev.readyState < 2) { try { prev.close(1000); } catch {} }
     let ws;
@@ -969,6 +996,7 @@ const Live = {
     if (!was && this.usedHandle && (this.tries >= 2 || ev.code === 1007 || ev.code === 1008 || /handle|session|resum/i.test(why))) this.handle = null;
     if (L.hold) L.pttSent = false;
     this.tries++;
+    this.dropTools();
     Snd.flush();
     finalizeTeacher();
     paintStatus(true);
@@ -981,7 +1009,7 @@ const Live = {
     if (queue && this.q.length < 6) this.q.push(text);
     return false;
   },
-  close() { this.closing = true; this.ready = false; try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
+  close() { this.closing = true; this.ready = false; this.dropTools(); try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
 };
 
 const ago = ts => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
@@ -1017,7 +1045,8 @@ function systemText(L) {
     'How to talk:',
     '- This is a spoken call. Keep each turn short: one to three sentences, then let the student speak. Ask one question at a time and wait for the answer. End every turn with a question or a clear task, so the student knows it is their turn.',
     '- Correct important mistakes kindly: say the correct version, ask the student to repeat it, and call mark_mistake. Do not correct every small slip.',
-    '- The board: show_rule for a rule, show_table for forms, show_task for an exercise (with options when the student may choose), show_words for new words with Russian translations. Keep board text short and do not read it aloud word for word.',
+    '- The board: show_rule for a rule, show_table for forms, show_task for an exercise (options only when the student picks one of ready answers), show_words for new words with Russian translations. Keep board text short and do not read it aloud word for word.',
+    '- Never say the same sentence twice in a row. If the student is silent, ask in other, simpler words or give a hint.',
     '- Messages in square brackets come from the app, not from the student. Follow them, and never read them aloud.',
     '- When you speak Russian, use the informal «ты», as a friendly tutor does.'
   ];
@@ -1144,7 +1173,7 @@ function onServerContent(sc) {
     if (c.sf) newStudent(c);
     c.interim = sc.interimInputTranscription.text;
     seen(L, true);
-    paintCaps();
+    paintCaps(true);
   }
   if (sc.inputTranscription && sc.inputTranscription.text) {
     const x = sc.inputTranscription.text;
@@ -1165,10 +1194,12 @@ function onServerContent(sc) {
   if (sc.interrupted) {
     Snd.flush();
     L.squelch = false;
+    if (!c.tf && c.tLog) c.tLog.cut = true;
     if (!c.tf && c.t) c.t = cutLine(c.t);
     finalizeTeacher();
   }
   if (sc.turnComplete) { L.squelch = false; finalizeTeacher(); }
+  if (sc.turnComplete || sc.interrupted || sc.generationComplete) flushTools();
 }
 function addLog(r, x) {
   const L = S.L, e = { id: 'e' + (++L.seq), r, x };
@@ -1178,25 +1209,59 @@ function addLog(r, x) {
 }
 const lastS = L => { for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].r === 's') return L.log[i]; return null; };
 function newStudent(c) { c.s = ''; c.sf = false; c.sLog = null; }
+const norm = x => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 function teacherSays(text) {
   const L = S.L, c = L.cur;
   if (!c.sf) finalizeStudent();
   if (c.tf) {
-    // a new teacher turn: its own line in the conversation and its audio for "Повторить"
-    c.t = ''; c.tf = false; c.aud = []; c.audBytes = 0;
-    c.tLog = addLog('t', '');
-    c.tLog.done = false;
-    c.tLog.aud = c.aud;
-    let n = 0;
-    for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].aud && ++n > 2) delete L.log[i].aud;
+    const prev = L.log[L.log.length - 1], now = Date.now();
+    // not after a cut-off line, and not when the turn answers the app: those are new turns
+    const goOn = prev && prev.r === 't' && prev.done && prev.x && prev.x.length < 320 && !prev.cut && !L.waitSince && now - (prev.endAt || 0) < 3500 && !prev.tr && !prev.trBusy && !prev.wantTr;
+    c.fromApp = !!L.waitSince;
+    c.dup = false;
+    c.aud = []; c.audBytes = 0;
+    c.turnAt = Snd.next;
+    if (goOn) {
+      c.tLog = prev;
+      c.t = prev.x + ' ';
+      prev.done = false;
+      if (prev.aud) c.aud = prev.aud;
+    } else {
+      // a new teacher turn: its own line in the conversation
+      c.t = '';
+      c.tLog = addLog('t', '');
+      c.tLog.done = false;
+      c.tLog.aud = c.aud;
+      let n = 0;
+      for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].aud && ++n > 2) delete L.log[i].aud;
+    }
+    c.turnFrom = c.t.length;
+    c.tf = false;
   }
-  if (text) { c.t += text; c.tLog.x = c.t; }
+  if (text && !c.dup) {
+    c.t += text;
+    c.tLog.x = c.t;
+    if (isRepeat(L, c)) {
+      // this turn repeats the teacher's last words: drop its sound and its text
+      c.dup = true;
+      L.squelch = true;
+      Snd.cutFrom(c.turnAt);
+      c.t = c.t.slice(0, c.turnFrom).trimEnd();
+      c.tLog.x = c.t;
+    }
+  }
   // any sound from the teacher answers what it owed
   L.lastOut = Date.now();
   L.waitSince = 0;
   L.kicks = 0;
   if (!L.live) { L.live = true; startClock(); }
   if (text) paintCaps();
+}
+// the same words again from the start, right after the last turn, with nothing said or asked in between
+function isRepeat(L, c) {
+  if (c.fromApp || !c.turnFrom) return false;
+  const now = norm(c.t.slice(c.turnFrom));
+  return now.length >= 24 && (norm(c.prevTurn).startsWith(now) || norm(c.t.slice(0, c.turnFrom)).startsWith(now));
 }
 function finalizeStudent() {
   const L = S.L, c = L.cur;
@@ -1213,6 +1278,8 @@ function finalizeTeacher() {
     const e = c.tLog;
     e.x = c.t.trim();
     e.done = true;
+    e.endAt = Date.now();
+    if (!c.dup) c.prevTurn = c.t.slice(c.turnFrom || 0).trim();
     if (!e.x && !(e.aud && e.aud.length)) { const i = L.log.indexOf(e); if (i >= 0) L.log.splice(i, 1); }
     else if (e.wantTr) translateEntry(e);
   }
@@ -1230,21 +1297,42 @@ function maybeRotate() {
   Live.connect();
 }
 
+// Google speaks a turn once more for every separate answer to its tool calls, so the teacher
+// repeated itself. The board changes at once; the answers to all calls of a turn go back in
+// one message when the turn ends, or after a short wait if the teacher waits for them mid-sentence.
 function onToolCall(tc) {
-  const out = [];
-  if (S.L) S.L.toolAt = Date.now();
+  const L = S.L, now = Date.now();
+  if (L) L.toolAt = now;
   for (const fc of tc.functionCalls || []) {
     let result = 'ok';
-    try { result = runTool(fc.name, fc.args || {}) || 'ok'; } catch (e) { result = 'error: ' + e.message; }
-    out.push({ id: fc.id, name: fc.name, response: { result } });
+    try { result = String(runTool(fc.name, fc.args || {}) || 'ok'); } catch (e) { result = 'error: ' + e.message; }
+    if (L && !/minute \d/.test(result)) result += ` [minute ${Math.max(1, Math.round(L.elapsed / 60000))} of ${L.len}]`;
+    Live.toolQ.push({ id: fc.id, name: fc.name, response: { result } });
   }
+  if (!Live.toolQ.length) return;
+  if (!Live.toolFirst) Live.toolFirst = now;
+  const speaking = L && !L.cur.tf;
+  clearTimeout(Live.toolTimer);
+  Live.toolTimer = setTimeout(flushTools, Math.max(0, Math.min(speaking ? 450 : 1500, Live.toolFirst + 2500 - now)));
+}
+function flushTools() {
+  const out = Live.toolQ.splice(0);
+  clearTimeout(Live.toolTimer);
+  Live.toolTimer = 0;
+  Live.toolFirst = 0;
   if (out.length) Live.send({ toolResponse: { functionResponses: out } });
 }
 function runTool(name, a) {
   const L = S.L, str = (v, n = 300) => String(v == null ? '' : v).slice(0, n), arr = (v, n = 12) => Array.isArray(v) ? v.slice(0, n) : [];
   switch (name) {
     case 'show_rule': { trialDemo(L); const it = { k: 'rule', title: str(a.title, 120), lines: arr(a.lines, 8).map(x => str(x, 200)), example: str(a.example, 200) }, id = pinNote(L, it); addBoard(it); return pinned(id); }
-    case 'show_table': { const it = { k: 'table', title: str(a.title, 120), cols: arr(a.columns, 6).map(x => str(x, 60)), rows: arr(a.rows, 10).map(r => arr(r, 6).map(x => str(x, 80))) }, id = pinNote(L, it); addBoard(it); return pinned(id); }
+    case 'show_table': {
+      const it = { k: 'table', title: str(a.title, 120), cols: tableCols(a.columns), rows: tableRows(a.rows) };
+      if (!it.rows.length) return 'error: the table has no rows, so nothing was shown. Call show_table again with rows, one string per row with its cells separated by " | ", for example "I | am".';
+      const id = pinNote(L, it);
+      addBoard(it);
+      return pinned(id);
+    }
     case 'show_task': trialDemo(L); addBoard({ k: 'task', prompt: str(a.prompt, 300), options: arr(a.options, 5).map(x => str(x, 120)), picked: null }); return 'shown on the board';
     case 'show_words': {
       const w = arr(a.words, 12).map(x => ({ en: str(x && x.en, 80), ru: str(x && x.ru, 80) })).filter(x => x.en);
@@ -1259,7 +1347,11 @@ function runTool(name, a) {
       return 'shown on the board';
     }
     case 'park_topic': { const tp = str(a.topic, 120); if (tp && !L.parked.includes(tp)) { L.parked.push(tp); toast('Вернёмся позже: ' + tp); } return 'noted'; }
-    case 'set_stage': return setStage(L, a.stage) ? recap(L) : 'unknown step';
+    case 'set_stage': {
+      const no = stageGate(L, a.stage);
+      if (no) return no;
+      return setStage(L, a.stage) ? recap(L) : 'unknown step';
+    }
     case 'test_question': {
       if (!L.trial) return 'not a trial lesson';
       const n = Math.max(1, Math.min(9, Math.round(Number(a.number)) || (L.q || 0) + 1));
@@ -1281,7 +1373,12 @@ function runTool(name, a) {
     case 'finish_lesson': {
       // only at the end, or when the student asked: a lesson never stops after a few minutes
       const left = L.len * 60000 - L.elapsed;
-      if (!L.ending && !L.timeUp && left > (L.trial ? 150000 : 300000)) return `refused: the lesson is not over, ${Math.ceil(left / 60000)} of ${L.len} minutes are left. Do not say goodbye. If you already did, say you got carried away and go on with the plan.`;
+      if (!L.ending && !L.timeUp && left > (L.trial ? 150000 : 300000)) {
+        // an early goodbye: the steps on screen go back to where the lesson is by the clock
+        if (!L.trial && L.stage === 'wrapup') setStage(L, dueStage(L) === 'wrapup' ? 'speaking' : dueStage(L));
+        const st = stageList(L).find(x => x[0] === L.stage);
+        return `refused: the lesson is not over: it is minute ${Math.max(1, Math.round(L.elapsed / 60000))} of ${L.len}, ${Math.ceil(left / 60000)} minutes are left. Do not say goodbye. If you already did, say in one short phrase that there is still time, and go on${st && !L.trial ? ` with the step "${st[1]}": ${STEP_IDEAS[st[0]] || STEP_IDEAS.practice}` : ' with the plan'}.`;
+      }
       L.summary = str(a.summary, 700);
       L.homework = str(a.homework, 400);
       L.next = str(a.next_time, 300);
@@ -1337,6 +1434,38 @@ function setStage(L, st, forward = false) {
   return true;
 }
 function trialDemo(L) { if (L.trial && L.stage === 'level') setStage(L, 'demo', true); }
+// a regular lesson by the clock: where each step starts, and which step is due now
+const stageStart = (L, st) => { let m = 0; for (const [id] of stageList(L)) { if (id === st) return m; m += (LESSON_MIN[id] || 0) * L.len / 50; } return 0; };
+function dueStage(L) {
+  const ids = stageList(L).map(x => x[0]), min = L.elapsed / 60000;
+  let due = ids[0];
+  for (const id of ids) if (min >= stageStart(L, id)) due = id;
+  return due;
+}
+const STEP_IDEAS = {
+  warmup: 'ask how the student is, about their day or plans, or about something you remember about them',
+  review: 'go over the last lessons: their words, mistakes and homework, and ask the student to make sentences with them',
+  new: 'give more examples, show a table of forms, ask the student to make their own sentences, and check understanding with short questions',
+  practice: 'give more exercises with show_task, from easy to harder: choose the form, finish the sentence, translate from Russian, make your own sentence',
+  speaking: 'ask open questions on today\'s topic, do a short role-play, or ask the student to tell a short story with today\'s grammar'
+};
+function stageGate(L, st) {
+  if (L.trial || L.ending || L.timeUp) return '';
+  const list = stageList(L), ids = list.map(x => x[0]), i = ids.indexOf(st), cur = Math.max(0, ids.indexOf(L.stage));
+  if (i <= cur) return '';
+  const min = L.elapsed / 60000, left = Math.ceil(L.len - min);
+  const early = k => ids[k] === 'wrapup' ? left > 8 : min < (ids[k] === 'new' ? 2 : ids[k] === 'practice' || ids[k] === 'speaking' ? stageStart(L, ids[k]) * 0.4 : 0);
+  const skip = i > cur + 1 && min < stageStart(L, st) * 0.8;
+  if (!early(i) && !skip) return '';
+  const next = cur + 1 < i && min >= stageStart(L, ids[cur + 1]) ? cur + 1 : -1;
+  const why = st === 'wrapup' ? `${left} minutes are left, and the wrap-up is only for the last 5 minutes: the app will tell you when. Do not sum up or say goodbye.` : `the step "${list[i][1]}" starts at about minute ${Math.round(stageStart(L, st))}.`;
+  const what = next >= 0 ? `Go to the next step first: "${list[next][1]}" (set_stage: ${ids[next]}); do not skip steps.` : `Stay on the step "${list[cur][1]}": ${STEP_IDEAS[ids[cur]] || STEP_IDEAS.practice}.`;
+  return `refused: it is minute ${Math.max(1, Math.round(min))} of ${L.len}; ${why} ${what} Do not tell the student about this.`;
+}
+// the teacher writes table rows in different ways: lists of cells, "a | b" strings, objects
+const cellsOf = r => (Array.isArray(r) ? r : r && typeof r === 'object' ? Object.values(r) : String(r == null ? '' : r).split(/\s*(?:\||\t|\s[—–-]\s)\s*/)).slice(0, 6).map(x => String(x == null ? '' : x).trim().slice(0, 80));
+const tableCols = c => (Array.isArray(c) ? c : typeof c === 'string' ? c.split(/\s*[|,]\s*/) : []).slice(0, 6).map(x => String(x == null ? '' : x).trim().slice(0, 60)).filter(Boolean);
+const tableRows = r => (Array.isArray(r) ? r : typeof r === 'string' ? r.split(/\n|;\s*/) : []).slice(0, 12).map(cellsOf).filter(x => x.some(Boolean));
 function addBoard(item) {
   const L = S.L;
   L.boards.push(item);
@@ -1363,20 +1492,36 @@ const noteItem = n => ({ k: n.k, ...n.d, id: n.id, lesson: n.lesson, lt: n.lt })
 const noteHTML = n => boardHTML(noteItem(n));
 function pinNote(L, it) {
   if (L.trial && L.stage !== 'demo') return 0;
-  const title = String(it.k === 'words' ? 'Слова: ' + it.words.slice(0, 3).map(w => w.en).join(', ') + (it.words.length > 3 ? '…' : '') : it.title || KIND[it.k]).slice(0, 120);
-  const d = it.k === 'rule' ? { title: it.title, lines: it.lines, example: it.example } : it.k === 'table' ? { title: it.title, cols: it.cols, rows: it.rows } : { words: it.words };
+  // all words of a lesson gather in one note
+  const wn = it.k === 'words' ? L.notes.map(noteById).find(n => n && n.k === 'words') : null;
+  if (wn) {
+    const have = new Set(wn.d.words.map(w => w.en.toLowerCase()));
+    for (const w of it.words) if (!have.has(w.en.toLowerCase())) { wn.d.words.push(w); have.add(w.en.toLowerCase()); }
+    wn.d.words = wn.d.words.slice(-40);
+    wn.title = wordsTitle(wn.d.words);
+    it.id = wn.id;
+    notesFocus = wn.id;
+    save();
+    paintNotes();
+    return wn.id;
+  }
+  const title = String(it.k === 'words' ? wordsTitle(it.words) : it.title || KIND[it.k]).slice(0, 120);
+  const d = it.k === 'rule' ? { title: it.title, lines: it.lines, example: it.example } : it.k === 'table' ? { title: it.title, cols: it.cols, rows: it.rows } : { words: it.words.slice() };
   // the same rule shown again in this lesson updates its note
   const same = L.notes.map(noteById).find(n => n && n.k === it.k && n.title.toLowerCase() === title.toLowerCase());
-  if (same) { same.d = d; it.id = same.id; save(); paintNotes(); return same.id; }
+  if (same) { same.d = d; it.id = same.id; notesFocus = same.id; save(); paintNotes(); return same.id; }
   const n = { id: ++S.nid, k: it.k, title, d, lesson: L.lesson.key, lt: L.lesson.t, at: Date.now() };
   S.notes.push(n);
   if (S.notes.length > 150) S.notes.splice(0, S.notes.length - 150);
   L.notes.push(n.id);
   it.id = n.id;
+  notesFocus = n.id;
   save();
   paintNotes(true);
   return n.id;
 }
+const wordsTitle = w => ('Слова: ' + w.slice(0, 3).map(x => x.en).join(', ') + (w.length > 3 ? '…' : '')).slice(0, 120);
+let notesFocus = 0;
 
 // ---------- lesson ----------
 function startLesson() {
@@ -1390,7 +1535,7 @@ function startLesson() {
     t: teacher(), lesson, len: trial ? 10 : 50, trial, review: trial ? [] : S.parked.slice(0, 4), level: null, strengths: '', focus: [], q: 0, nudged: [],
     boards: [], bi: 0, mistakes: [], words: [], parked: [], log: [], seq: 0, notes: [], facts: [], added: [], next: '', peek: null,
     soft: [], softAt: 0, kicks: 0, kickAt: 0, pokes: 0, pokeAt: 0, lastIn: 0, actAt: 0, heardAt: 0, toolAt: 0, watchAt: 0,
-    cur: { t: '', s: '', interim: '', tf: true, sf: true, sfAt: 0, tLog: null, sLog: null, aud: null, audBytes: 0 },
+    cur: { t: '', s: '', interim: '', tf: true, sf: true, sfAt: 0, tLog: null, sLog: null, aud: null, audBytes: 0, turnAt: 0, turnFrom: 0, fromApp: false, dup: false, prevTurn: '' },
     stage: trial ? 'hello' : 'warmup', live: false, elapsed: 0, t0: 0, tick: null, warned: trial, timeUp: false, confused: 0, ending: 0, finishing: 0, lastOut: 0, waitSince: 0,
     mic: true, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0, squelch: false,
     hold: S.answer === 'hold', ptt: false, pttSent: false, pttEndPending: false, pttAt: 0, pttBuf: [], pre: [], pttTimer: 0, pttEnd: 0
@@ -1571,7 +1716,7 @@ function watch(L, now) {
   if (!L.hold && !L.mic) return;
   if (!$('#veil').hidden || pop || L.peek) return;
   const lv = L.trial ? 'A1' : S.level === 'A0' ? 'A0' : L.lesson.level;
-  const wait = (L.hold || L.trial || lv === 'A0' || lv === 'A1' ? 15000 : 12000) + L.pokes * 4000;
+  const wait = (L.hold ? 25000 : L.trial || lv === 'A0' || lv === 'A1' ? 15000 : 12000) + L.pokes * 4000;
   if (!L.lastOut || now - Math.max(L.lastOut, L.lastIn, L.actAt, L.pokeAt) < wait) return;
   if (L.pokes >= 3) return pauseLesson('away');
   L.pokes++;
@@ -1917,7 +2062,7 @@ function renderCall() {
     <div class="veil" id="veil" hidden></div>
   </section>`;
   watchCaps($('#caps'));
-  for (const id of ['#caps', '#b-body']) {
+  for (const id of ['#caps', '#b-body', '#nc-list']) {
     const e = $(id);
     e.addEventListener('scroll', edges, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(edges).observe(e);
@@ -1972,7 +2117,7 @@ function boardHTML(it) {
     case 'table': return `<div class="bi">${it.back ? '<p class="kick">Из конспекта</p>' : ''}<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
     case 'task': case 'q': return `<div class="bi"><h3>${esc(it.prompt)}</h3>${opts(it)}</div>`;
     case 'level': return `<div class="bi"><p class="kick">Твой уровень</p><div class="lv"><b>${esc(it.level)}</b><span>${LV_NAME[it.level] || ''}</span></div>${it.strengths ? `<p class="can">${esc(it.strengths)}</p>` : ''}</div>`;
-    case 'words': return `<div class="bi"><p class="kick">${it.back ? 'Слова из конспекта' : 'Новые слова'}</p>${it.words.map(w => `<div class="w"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>`;
+    case 'words': return `<div class="bi"><p class="kick">${it.back ? 'Слова из конспекта' : it.col ? 'Слова урока' : 'Новые слова'}</p>${it.words.map(w => `<div class="w"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>`;
     case 'fix': return `<div class="bi"><p class="kick">Исправление</p><p class="was">${esc(it.said)}</p><p class="now">${esc(it.correct)}</p>${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}</div>`;
     default: return '';
   }
@@ -2005,13 +2150,26 @@ function paintNotes(fresh) {
     if (fresh) { pill.classList.remove('new'); void pill.offsetWidth; pill.classList.add('new'); }
   }
   const col = $('#nc-list');
-  if (col) { const h = notesColHTML(L); if (col._h !== h) { col.innerHTML = h; col._h = h; } }
+  if (col) {
+    const h = notesColHTML(L), keep = col.scrollTop;
+    if (col._h !== h) { col.innerHTML = h; col._h = h; col.scrollTop = keep; }
+    // the card that just changed comes into view
+    const c = notesFocus && col.querySelector(`.ncard[data-v="${notesFocus}"]`);
+    notesFocus = 0;
+    if (c && col.clientHeight) {
+      const cr = c.getBoundingClientRect(), lr = col.getBoundingClientRect();
+      const dy = cr.top < lr.top + 8 ? cr.top - lr.top - 8 : cr.bottom > lr.bottom - 8 ? Math.min(cr.top - lr.top - 8, cr.bottom - lr.bottom + 8) : 0;
+      if (dy) col.scrollBy({ top: dy, behavior: 'smooth' });
+    }
+    edges();
+  }
 }
 function notesColHTML(L) {
+  // in the order of the lesson, with the lesson's words at the end
   const cur = L.peek ? L.peek.id : 0;
-  const mine = L.notes.map(noteById).filter(Boolean).reverse();
+  const all = L.notes.map(noteById).filter(Boolean), mine = [...all.filter(n => n.k !== 'words'), ...all.filter(n => n.k === 'words')];
   const past = S.notes.filter(n => !L.notes.includes(n.id)).slice(-12).reverse();
-  let h = mine.length ? mine.map(n => `<div class="ncard" role="button" tabindex="0" data-act="note" data-v="${n.id}" aria-current="${n.id === cur}">${noteHTML(n)}</div>`).join('')
+  let h = mine.length ? mine.map(n => `<div class="ncard" role="button" tabindex="0" data-act="note" data-v="${n.id}" aria-current="${n.id === cur}">${boardHTML({ ...noteItem(n), col: true })}</div>`).join('')
     : '<p class="nc-empty">Здесь соберутся правила, таблицы и слова с доски. Нажми на запись, и она откроется на доске.</p>';
   if (past.length) h += '<p class="nh">Прошлые уроки</p>' + past.map(n => `<div class="ncard past" role="button" tabindex="0" data-act="note" data-v="${n.id}" aria-current="${n.id === cur}"><b>${esc(n.title)}</b><small>${esc(n.lt)} · ${fmtDate(n.at)}</small></div>`).join('');
   return h;
@@ -2019,54 +2177,64 @@ function notesColHTML(L) {
 function openNotes() {
   const L = S.L, v = $('#veil');
   if (!L || !v) return;
-  const mine = L.notes.map(noteById).filter(Boolean).reverse(), past = S.notes.filter(n => !L.notes.includes(n.id)).slice(-30).reverse();
+  const all = L.notes.map(noteById).filter(Boolean), mine = [...all.filter(n => n.k !== 'words'), ...all.filter(n => n.k === 'words')], past = S.notes.filter(n => !L.notes.includes(n.id)).slice(-30).reverse();
   const row = n => `<button class="li" data-act="note" data-v="${n.id}"><span class="lt"><b>${esc(n.title)}</b><small>${KIND[n.k] || ''}${n.lesson !== L.lesson.key ? ' · ' + esc(n.lt) : ''}</small></span>${IC.chevR}</button>`;
   v.innerHTML = `<div class="sheet lsheet nsheet" role="dialog" aria-modal="true" aria-labelledby="nsh"><h3 id="nsh">Конспект</h3><div class="llist nlist">${mine.length ? mine.map(row).join('') : '<p class="small empty">На этом уроке записей пока нет.</p>'}${past.length ? '<p class="nh">Прошлые уроки</p>' + past.map(row).join('') : ''}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`;
   v.hidden = false;
 }
 function edges() {
-  const c = $('#caps'), b = $('#b-body');
+  const c = $('#caps'), b = $('#b-body'), n = $('#nc-list');
   if (c) c.classList.toggle('up', c.scrollTop > 2);
   if (b) b.classList.toggle('more', b.scrollHeight - b.scrollTop - b.clientHeight > 6);
+  if (n) { n.classList.toggle('up', n.scrollTop > 2); n.classList.toggle('more', n.scrollHeight - n.scrollTop - n.clientHeight > 6); }
 }
 // the conversation: every line stays, newest at the bottom; only changed lines are redrawn
-let capsUser = 0;
+let capsUser = 0, capsAway = false;
 function watchCaps(el) {
   if (!el) return;
+  capsAway = false;
   const user = () => { capsUser = Date.now(); };
   el.addEventListener('touchmove', user, { passive: true });
   el.addEventListener('wheel', user, { passive: true });
-  el.addEventListener('scroll', () => { if (el.scrollHeight - el.scrollTop - el.clientHeight < 24) capsUser = 0; }, { passive: true });
+  el.addEventListener('keydown', user);
+  el.addEventListener('scroll', () => {
+    const end = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+    const away = end ? false : Date.now() - capsUser < 1200 ? true : capsAway;
+    if (away !== capsAway) { capsAway = away; el.classList.toggle('away', away); }
+  }, { passive: true });
 }
 function capItems() {
-  // only the current exchange: the teacher's newest line and the student's phrase around it
+  // the whole conversation, newest at the bottom: the current exchange stands out, older lines are quieter
   const L = S.L, c = L.cur, out = [];
   const liveS = c.sf ? '' : (c.s + (c.interim ? (c.s ? ' ' : '') + c.interim : '')).trim();
-  const log = L.log.filter(e => (e.r === 't' || e.r === 's') && e.x);
+  const log = L.log.filter(e => (e.r === 't' || e.r === 's') && e.x).slice(-150);
   let i = -1;
   for (let k = log.length - 1; k >= 0; k--) if (log[k].r === 't') { i = k; break; }
   const from = i < 0 ? Math.max(0, log.length - 1) : i > 0 && log[i - 1].r === 's' ? i - 1 : i;
-  const ls = lastS(L);
-  log.slice(from).forEach((e, k) => {
+  const ls = lastS(L), tl = log.filter(x => x.r === 't');
+  log.forEach((e, k) => {
     if (e.r === 't') {
       const tr = e.trBusy ? '<p class="tr wait">Перевожу…</p>' : e.wantTr ? '<p class="tr wait">Переведу, когда договорит…</p>' : e.tr && !e.trHide ? `<p class="tr">${esc(e.tr)}</p>` : '';
-      const hint = !tr && !S.trSeen && log.filter(x => x.r === 't').indexOf(e) < 3 ? '<p class="tr-hint">Нажми на слово — переведу</p>' : '';
+      if (k < from) { out.push({ k: e.id, html: `<div class="t-item old"><p class="t-line" data-tr data-id="${e.id}">${esc(e.x)}</p>${tr}</div>` }); return; }
+      const hint = !tr && !S.trSeen && tl.indexOf(e) < 3 ? '<p class="tr-hint">Нажми на слово — переведу</p>' : '';
       out.push({ k: e.id, html: `<div class="t-item cur"><p class="t-line" data-tr data-id="${e.id}">${lastSentence(e.x)}</p>${tr}${hint}</div>` });
     } else {
-      const before = from + k < i, mine = e === ls && !liveS;
-      out.push({ k: e.id, html: `<div class="s-wrap${before ? ' old' : ''}">${mine ? `<button class="s-bub" data-act="fix" aria-label="${esc(e.x)}. Исправить, если учитель услышал не так">${esc(e.x)}${IC.pen}</button>` : `<div class="s-bub">${esc(e.x)}</div>`}</div>` });
+      const mine = e === ls && !liveS && k > i;
+      out.push({ k: e.id, html: `<div class="s-wrap${k < i ? ' old' : ''}">${mine ? `<button class="s-bub" data-act="fix" aria-label="${esc(e.x)}. Исправить, если учитель услышал не так">${esc(e.x)}${IC.pen}</button>` : `<div class="s-bub">${esc(e.x)}</div>`}</div>` });
     }
   });
   if (liveS) out.push({ k: 'live', html: `<div class="s-wrap"><div class="s-bub live">${esc(liveS)}</div></div>` });
-  if (!out.length) out.push({ k: 'wait', html: `<p class="t-line dim">${!Live.everReady ? 'Подключаюсь к учителю…' : L.hold ? 'Держи кнопку микрофона, пока говоришь, и отпусти, когда закончишь.' : !L.mic ? 'Микрофон выключен.' : 'Говори вслух — учитель тебя слышит. Нажимать ничего не нужно.'}</p>` });
+  if (!out.length) out.push({ k: 'wait', html: `<p class="t-line dim">${!Live.everReady ? 'Подключаюсь к учителю…' : L.hold ? 'Держи кнопку микрофона, пока говоришь, и отпусти, когда закончишь.' : !L.mic ? 'Микрофон выключен.' : 'Говори вслух — учитель тебя слышит. Нажимай на слова, чтобы перевести.'}</p>` });
   if (!L.hold && !L.mic && Live.everReady) out.push({ k: 'type', html: `<div class="tl-wrap"><button class="tlink" data-act="type">${IC.pen}<span>Ответить текстом</span></button></div>` });
+  out.push({ k: 'latest', html: `<button class="c-latest" data-act="latest" tabindex="-1">${IC.down}<span>К последней фразе</span></button>` });
   return out;
 }
 function paintCaps(force) {
   const L = S.L, el = $('#caps');
   if (!L || !el) return;
-  const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
-  const keep = !force && !atEnd && capsUser && Date.now() - capsUser < 8000;
+  // reading earlier lines: the subtitles stay where the student scrolled, until they come back down
+  if (force) capsAway = false;
+  const keep = capsAway;
   const old = new Map();
   for (const n of el.children) old.set(n.dataset.k, n);
   let prev = null;
@@ -2088,6 +2256,7 @@ function paintCaps(force) {
   }
   for (const n of old.values()) n.remove();
   if (!keep) el.scrollTop = el.scrollHeight;
+  el.classList.toggle('away', capsAway);
   edges();
 }
 let lastStatus = '';
@@ -2237,6 +2406,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'peek-close': if (L) { L.peek = null; paintBoard(); paintNotes(); } break;
+    case 'latest': { const c = $('#caps'); capsAway = false; capsUser = 0; if (c) { c.classList.remove('away'); c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' }); } break; }
     case 'answer': S.answer = v === 'hold' ? 'hold' : 'auto'; save(); renderSettings(); break;
     case 'teacher': S.teacher = v; save(); renderHome(); break;
     case 'teachers': openTeachers(); break;
