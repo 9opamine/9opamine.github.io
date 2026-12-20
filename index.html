@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050507">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Живой урок">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Живой урок английского: учитель слышит тебя и отвечает голосом сразу, пишет правила и задания на доске.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Живой урок английского</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f6,#060608);
+--ink:light-dark(#0c0c11,#f5f5f7);--ink2:light-dark(rgba(12,12,17,.56),rgba(245,245,247,.6));--ink3:light-dark(rgba(12,12,17,.28),rgba(245,245,247,.3));
+--card:light-dark(rgba(255,255,255,.82),rgba(30,30,36,.72));
+--glass:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.07));
+--rim:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.08));--sep:light-dark(rgba(12,12,17,.08),rgba(255,255,255,.1));
+--fill:light-dark(rgba(12,12,17,.05),rgba(255,255,255,.09));--field:light-dark(#fff,rgba(255,255,255,.07));
+--solid:light-dark(#0c0c11,#f5f5f7);--on:light-dark(#fff,#0c0c11);
+--green:light-dark(#15803d,#4ade80);--red:light-dark(#e5484d,#ff6b6b);--red2:light-dark(#ff7a50,#ff8f66);
+--lift:0 1px 2px light-dark(rgba(20,20,40,.04),transparent),0 18px 40px -26px light-dark(rgba(40,40,90,.34),rgba(0,0,0,.8));
+--blur:saturate(170%) blur(24px);
+--o1:#ffd9b8;--o2:#ff7d6b;--o3:#f2497e;--o4:#b89cff;--tint:var(--fill);--ring:rgba(140,140,160,.3);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--fontd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Display",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@supports (color:color-mix(in srgb,red,blue)){.page,.call,.sheet{--tint:color-mix(in srgb,var(--o2) 14%,transparent);--ring:color-mix(in srgb,var(--o2) 40%,transparent)}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.in-call{overflow:hidden}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+svg{flex:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* one quiet glow in the teacher's colours */
+.aura{position:absolute;left:0;right:0;top:0;height:min(620px,78vh);z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.aura i{position:absolute;display:block;border-radius:50%;aspect-ratio:1;background:radial-gradient(closest-side,var(--c),transparent);opacity:var(--op)}
+.aura i:nth-child(1){--c:var(--o2);--op:.34;width:min(120vw,820px);left:-38%;top:-58%}
+.aura i:nth-child(2){--c:var(--o4);--op:.3;width:min(100vw,700px);right:-42%;top:-30%}
+@keyframes think{50%{opacity:.6}}
+
+.page{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(124px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.bar{display:flex;align-items:center;gap:10px;min-height:52px}
+.bar .t{flex:1;text-align:center;font-weight:600;font-size:17px}
+.ib{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 0 0 1px var(--rim);color:var(--ink);display:grid;place-items:center}
+.ib svg{width:20px;height:20px}
+.ib.end{margin-left:auto}
+.ib.sp{visibility:hidden}
+h1{font:400 34px/1.1 var(--fontd);letter-spacing:-.034em;margin:0}
+h1 .soft{color:var(--ink2)}
+h1 b{font-weight:600}
+.nw{white-space:nowrap}
+h2{font:600 13px/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:30px 4px 10px}
+h3{font:600 17px/1.3 var(--font);margin:0 0 6px}
+p{margin:0}
+.lead{color:var(--ink2);font-size:17px;line-height:1.45}
+.small{font-size:14px;color:var(--ink2)}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--lift)}
+.card.flush{padding:0;overflow:hidden}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--solid);color:var(--on);font-weight:600;font-size:17px;letter-spacing:-.012em;text-align:center;text-decoration:none;box-shadow:0 14px 28px -16px light-dark(rgba(0,0,0,.6),rgba(0,0,0,.9))}
+.btn svg{width:20px;height:20px}
+.btn.big{min-height:60px;font-size:17.5px}
+.btn.gray{background:var(--fill);color:var(--ink);box-shadow:none}
+.btn.red{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.cta{justify-content:space-between;padding:0 8px 0 26px}
+.btn .go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--on);color:var(--solid);display:grid;place-items:center}
+.link{border:0;background:none;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:3px;font-size:14.5px;font-weight:500;padding:6px 2px;min-height:36px}
+
+/* the teacher: an abstract orb, no face */
+.orb{--s:56px;position:relative;display:block;flex:none;width:var(--s);height:var(--s);isolation:isolate}
+.orb::before{content:"";position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(closest-side,var(--o2),transparent);opacity:.38;z-index:-1}
+.orb .sph{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 36%),radial-gradient(circle at 76% 80%,var(--o3) 0,transparent 58%),radial-gradient(circle at 16% 84%,var(--o4) 0,transparent 52%),linear-gradient(150deg,var(--o1) 0%,var(--o2) 58%,var(--o3) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -8px 18px rgba(0,0,0,.08);transform:scale(var(--k,1));transition:transform .08s linear}
+.orb .sph i{position:absolute;inset:-25%;background:conic-gradient(from 0deg,transparent 0 18%,rgba(255,255,255,.4) 28%,transparent 40%,transparent 60%,rgba(255,255,255,.22) 70%,transparent 82%)}
+.orb[data-mode] .sph i{animation:spin 11s linear infinite}
+.orb .halo{position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;pointer-events:none}
+.orb[data-mode=idle] .sph{animation:breathe 5.5s ease-in-out infinite}
+.orb[data-mode=thinking] .sph{animation:breathe 1.4s ease-in-out infinite}
+.orb[data-mode=thinking] .sph i{animation-duration:1.6s}
+.orb[data-mode=speaking] .sph i{animation-duration:4s}
+.orb[data-mode=hearing] .halo{border-color:var(--o2);animation:halo 1.2s ease-out infinite}
+.orb.big{--s:80px}
+.orb.huge{--s:clamp(120px,min(50vw,30vh),220px)}
+.orb.huge::before{inset:-55%;opacity:.45}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.045)}}
+@keyframes halo{from{transform:scale(.94);opacity:1}to{transform:scale(1.25);opacity:0}}
+@keyframes blink{50%{opacity:.3}}
+
+.intro{display:grid;justify-items:start;gap:20px;margin:14px 0 26px}
+.page.home{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.htop{display:flex;justify-content:flex-end;min-height:44px}
+.hhero{display:grid;justify-items:center;text-align:center;margin:auto 0;padding:4px 0 18px}
+.hhero>.orb{--s:clamp(132px,42vw,184px)}
+.hhero.sm{margin:0}
+.hhero.sm>.orb{--s:104px}
+.tpill{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:24px;padding:6px 15px 6px 7px;border:0;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 0 0 1px var(--rim);font-size:17px;font-weight:600;color:var(--ink)}
+.tpill .orb{--s:30px}
+.tpill .orb::before{display:none}
+.tpill svg{width:15px;height:15px;color:var(--ink2)}
+.hhero h1{margin-top:26px}
+.hhero .lead{margin-top:12px;max-width:340px}
+.home .next{margin-top:28px}
+.intro .lead{margin-top:10px}
+
+/* key screen */
+.steps{margin:0 0 14px;padding:4px 18px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;font-size:16.5px;line-height:1.45;padding:13px 0}
+.steps li+li{border-top:1px solid var(--sep)}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--ink2);font-weight:600;font-size:13.5px}
+.keyform{display:grid;gap:12px}
+.keyform label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.krow{display:flex;gap:8px}
+.field{width:100%;min-height:52px;border-radius:18px;border:1px solid var(--sep);background:var(--field);padding:0 16px;font-size:17px;outline:none;transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--ink2);box-shadow:0 0 0 4px var(--fill)}
+.eye{flex:none;width:52px;border:1px solid var(--sep);border-radius:18px;background:var(--field);display:grid;place-items:center;color:var(--ink2)}
+.eye svg{width:22px;height:22px}
+.status{font-size:15px;color:var(--ink2)}
+.status:empty{display:none}
+.status.bad{color:var(--red)}
+.status.ok{color:var(--green)}
+.note{margin:18px 4px 0;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+
+/* home */
+.next{display:flex;gap:16px;align-items:center}
+button.next{width:100%;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.next>svg{flex:none;width:18px;height:18px;color:var(--ink3)}
+.nx{flex:1;display:grid;gap:2px;line-height:1.3}
+.nx small{font-size:12.5px;color:var(--ink2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.nx b{font:600 22px/1.25 var(--fontd);letter-spacing:-.024em;margin-top:4px}
+.nx span{font-size:15px;color:var(--ink2)}
+.prog{display:flex;gap:3px;margin-top:14px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--fill)}
+.prog i.on{background:var(--ink)}
+.prog i.cur{background:var(--o2)}
+/* choose a teacher: a short list in a sheet */
+.veil.fix{position:fixed;z-index:30}
+.tsheet{gap:4px;padding:22px 12px 12px;text-align:left}
+.tsheet h3{text-align:center;margin-bottom:8px}
+.tlist{display:grid;gap:2px;margin-bottom:8px}
+.tch{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 12px;border:0;border-radius:20px;background:none;text-align:left}
+.tch[aria-checked=true]{background:var(--tint)}
+.tch .orb{--s:44px}
+.tch .orb::before{display:none}
+.tch .tx{flex:1;display:grid;gap:1px;line-height:1.3}
+.tch b{font-size:17px;font-weight:600}
+.tch small{font-size:14px;color:var(--ink2)}
+.tch>svg{width:20px;height:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--fill)}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;padding:0 8px;font-size:15px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,color .2s}
+.seg button[aria-checked=true]{background:var(--solid);color:var(--on);box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.tabout{margin:10px 4px 0;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 17px;border-radius:999px;border:1px solid var(--sep);background:var(--field);font-weight:600;font-size:15px}
+.chip[aria-checked=true]{background:var(--solid);color:var(--on);border-color:transparent}
+.li{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:left;padding:12px 18px;min-height:60px}
+.li+.li{border-top:1px solid var(--sep)}
+.li[aria-current=true]{background:var(--tint)}
+.sheet.lsheet{display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 48px);max-height:calc(100svh - 48px);padding:22px 8px 12px}
+.lsheet>.small{margin:0 0 6px}
+.llist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-bottom:8px;text-align:left}
+.lsheet>.btn{flex:none}
+.llist .li{border-radius:16px}
+.llist .li+.li{border-top:0}
+.li .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-size:13.5px;font-weight:600;color:var(--ink2)}
+.li .num.done{background:var(--solid);color:var(--on)}
+.li .num svg{width:15px;height:15px}
+.lt{flex:1;display:grid;line-height:1.3}
+.lt b{font-weight:600;font-size:16px}
+.lt small{font-size:14px;color:var(--ink2)}
+.li>svg{width:16px;height:16px;color:var(--ink3)}
+.card.set{padding:2px 18px}
+.set .sr{display:flex;align-items:center;gap:10px;min-height:52px}
+.set .sr+.sr{border-top:1px solid var(--sep)}
+.set .sr span{flex:1;color:var(--ink2)}
+.set select{border:0;background:none;font-weight:600;text-align:right;max-width:60%}
+.again{margin-top:30px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:28px max(20px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) 52%,light-dark(rgba(244,244,246,0),rgba(6,6,8,0)));pointer-events:none}
+.dock>*{max-width:520px;margin:0 auto;display:grid;gap:4px;justify-items:center;pointer-events:auto}
+
+/* call */
+.call{--col:560px;position:fixed;left:0;right:0;top:0;height:100vh;height:var(--vvh,100dvh);transform:translateY(var(--vvt,0px));z-index:20;display:flex;flex-direction:column;gap:10px;background:var(--bg);padding:calc(6px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));overflow:hidden;isolation:isolate}
+.call>.aura{inset:0;height:auto;z-index:-1;-webkit-mask-image:none;mask-image:none;transform:scale(calc(1 + var(--amp,0) * .08));opacity:calc(.72 + var(--amp,0) * .28);transition:opacity .4s}
+.call>.aura i:nth-child(1){--op:.4;width:min(150vw,980px);left:50%;top:34%;translate:-50% -50%}
+.call>.aura i:nth-child(2){--op:.22;width:min(130vw,900px);left:auto;right:-55vw;top:auto;bottom:-72vw}
+.call[data-mode=thinking]>.aura{animation:think 1.8s ease-in-out infinite}
+.call[data-mode=paused]>.aura{opacity:.35}
+/* top of the call: the lesson in five parts, where we are, time left (tap = pause) */
+.c-top{flex:none;display:grid;gap:8px;width:100%;max-width:var(--col);margin:0 auto}
+.c-prog{display:flex;gap:4px;margin:6px 0 0;padding:0 2px;list-style:none}
+.c-prog li{flex:1;height:3px;border-radius:2px;background:var(--fill);transition:background .3s}
+.c-prog li.done{background:var(--ink3)}
+.c-prog li.cur{background:var(--o2)}
+.c-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding-left:2px}
+.c-where{min-width:0;margin:0;font-size:15px;font-weight:600;letter-spacing:-.016em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#c-step small{font-size:15px;font-weight:400;color:var(--ink2)}
+#c-stat{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-where[data-alert] #c-step{display:none}
+.c-where[data-alert] #c-stat{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-flex;align-items:center;gap:8px}
+.c-where[data-alert] #c-stat::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--o4);animation:blink 1.2s ease-in-out infinite}
+.c-time{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.c-time svg{width:13px;height:13px}
+#c-time.low{color:var(--red)}
+.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:var(--col);margin:0 auto}
+.hero{flex:1;min-height:0;display:grid;place-items:center}
+.stage[data-board=true] .hero,.stage[data-board=false] .board{display:none}
+.board{flex:0 1 auto;min-height:0;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:28px;box-shadow:var(--lift);display:flex;flex-direction:column;overflow:hidden;animation:rise .3s ease-out}
+.b-body{flex:1 1 auto;min-height:0;overflow:auto;padding:24px 22px 22px;overscroll-behavior:contain;touch-action:pan-y}
+.b-body.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
+.bi{animation:rise .3s ease-out}
+.bi.still{animation:none}
+.bi h3{font:600 25px/1.2 var(--fontd);letter-spacing:-.028em;margin:2px 0 14px}
+.bi h3 .soft{display:block;font-weight:400;color:var(--ink2)}
+.kick{font-size:15px;color:var(--ink2);margin:0 0 6px}
+.bi ul{margin:0;padding-left:22px;display:grid;gap:8px;font-size:18px;line-height:1.42}
+.bi li::marker{color:var(--o2)}
+.bi .ex{margin-top:16px;padding:12px 16px;border-radius:18px;background:var(--tint);font-size:17px;line-height:1.4}
+.tw{overflow-x:auto}
+.bi table{border-collapse:collapse;width:100%;font-size:16px}
+.bi th,.bi td{padding:9px 10px;border-bottom:1px solid var(--sep);text-align:left;vertical-align:top}
+.bi tr:last-child td{border-bottom:0}
+.bi th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.opts{display:grid;gap:8px;margin:18px 0 0}
+.opts.row{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.opts.row .opt{text-align:center;padding-inline:6px}
+.opt{min-height:56px;border-radius:18px;border:1px solid var(--sep);background:var(--field);text-align:left;padding:10px 16px;font-size:17px;transition:background .15s,color .15s}
+.opt[aria-pressed=true]{background:var(--solid);color:var(--on);border-color:transparent}
+.w{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:17px}
+.w+.w{border-top:1px solid var(--sep)}
+.w b{font-weight:600}
+.w span{color:var(--ink2);text-align:right}
+.was{font-size:20px;color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;margin-top:6px}
+.now{font:600 24px/1.25 var(--fontd);letter-spacing:-.02em;color:var(--green);margin:6px 0 10px}
+.lv{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:2px 0 10px}
+.lv b{font:600 64px/1 var(--fontd);letter-spacing:-.04em}
+.lv span{font:500 20px/1.2 var(--fontd);color:var(--ink2)}
+.bi .can{font-size:17px;line-height:1.42;margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{opacity:0}}
+.side{display:contents}
+/* subtitles: centred like on a video, only the current exchange */
+.caps{flex:none;min-height:64px;max-height:clamp(120px,30%,280px);width:100%;max-width:var(--col);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;padding:4px 8px 2px;scrollbar-width:none;overscroll-behavior:contain}
+.caps.up{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);mask-image:linear-gradient(to bottom,transparent,#000 36px)}
+.caps::-webkit-scrollbar{display:none}
+.caps>:first-child{margin-top:auto}
+.caps[data-wait]::after{content:"";flex:none;width:34px;height:8px;background:radial-gradient(circle closest-side,var(--ink3) 96%,transparent) 0 50%/8px 8px no-repeat,radial-gradient(circle closest-side,var(--ink3) 96%,transparent) 50% 50%/8px 8px no-repeat,radial-gradient(circle closest-side,var(--ink3) 96%,transparent) 100% 50%/8px 8px no-repeat;animation:blink 1.2s ease-in-out infinite}
+.t-item{display:grid;gap:8px;justify-items:center;width:100%;text-align:center}
+.t-line{margin:0;font:400 22px/1.3 var(--fontd);letter-spacing:-.02em;color:var(--ink);text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+.t-line .pre{color:var(--ink2)}
+.t-line.dim{font:400 16.5px/1.45 var(--font);letter-spacing:-.012em;color:var(--ink2);cursor:default}
+.tr{margin:0;font-size:15.5px;line-height:1.42;color:var(--ink2)}
+.tr.wait{font-style:italic}
+.tr-hint{margin:0;font-size:13.5px;color:var(--ink3)}
+.tl-wrap{display:flex;justify-content:center;width:100%}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--tint);color:var(--ink);font:500 15px/1 var(--font)}
+.tlink svg{width:16px;height:16px}
+.s-wrap{display:grid;justify-items:center;max-width:90%}
+.s-bub{display:block;border:0;margin:0;text-align:center;background:var(--solid);color:var(--on);border-radius:20px;padding:9px 15px;font-size:16px;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
+.s-bub svg{display:inline-block;width:13px;height:13px;margin-left:7px;vertical-align:-1px;opacity:.5}
+.s-wrap.old .s-bub{background:var(--fill);color:var(--ink2);font-size:15px}
+.s-bub.live{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--o2);font-style:italic}
+.type{flex:none;width:100%;max-width:var(--col);margin:0 auto;display:flex;gap:6px;align-items:center;padding:5px;border-radius:999px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim)}
+.type input{flex:1;min-height:46px;border:0;background:none;padding:0 10px;font-size:17px;outline:none}
+.type .send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--solid);color:var(--on);display:grid;place-items:center}
+.type .send svg{width:20px;height:20px}
+.type .x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--ink2)}
+.type .x svg{width:15px;height:15px}
+/* three buttons under the thumb, like a phone call: not clear · microphone · end */
+.btns{flex:none;display:grid;grid-template-columns:repeat(3,92px);justify-content:center;align-items:start;gap:10px;margin:0 auto;padding:4px 0 2px}
+.cb{display:grid;justify-items:center;align-content:start;gap:8px;border:0;background:none;padding:0;font-size:12px;font-weight:500;line-height:1.2;color:var(--ink2);text-align:center}
+.cb .ci{width:56px;height:56px;margin:10px 0;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--sep),0 2px 8px light-dark(rgba(0,0,0,.06),transparent)}
+.cb svg{width:24px;height:24px}
+.cb .cl{white-space:nowrap}
+.cb.mic .ci{width:76px;height:76px;margin:0;background:var(--solid);color:var(--on);box-shadow:0 0 0 calc(var(--lv,0) * 12px) var(--ring),0 14px 28px -14px light-dark(rgba(0,0,0,.7),rgba(0,0,0,.9));transition:transform .12s ease-out}
+.cb.mic svg{width:30px;height:30px}
+.cb.mic .cl{color:var(--ink);font-weight:600}
+.cb.mic[aria-pressed=false] .ci{background:var(--fill);color:var(--ink);box-shadow:inset 0 0 0 1px var(--sep)}
+.cb.ptt{touch-action:none;-webkit-touch-callout:none}
+.cb.ptt.held .ci{transform:scale(1.08)}
+.cb.end .ci{background:linear-gradient(140deg,var(--red2),var(--red));color:#fff;box-shadow:0 10px 22px -12px var(--red)}
+.cb.end svg{width:27px;height:27px}
+.cb:disabled{opacity:.45;cursor:default}
+.call[data-type=true] .btns{display:none}
+.toast{position:absolute;left:50%;bottom:calc(130px + env(safe-area-inset-bottom,0px));z-index:4;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);padding:10px 18px;border-radius:999px;background:var(--solid);color:var(--on);font-size:14.5px;font-weight:500;text-align:center;pointer-events:none;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);animation:pop .2s ease-out}
+.veil{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:light-dark(rgba(244,244,246,.5),rgba(0,0,0,.5));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.sheet{width:min(400px,100%);background:var(--card);border-radius:32px;padding:28px 22px 20px;box-shadow:0 30px 70px -24px light-dark(rgba(30,30,60,.4),rgba(0,0,0,.9)),inset 0 0 0 1px var(--rim);display:grid;gap:10px;text-align:center}
+.sheet h3{font:600 22px/1.25 var(--fontd);letter-spacing:-.024em;margin:0}
+.sheet p{color:var(--ink2);font-size:15.5px;line-height:1.45;margin:2px 0 8px}
+
+/* report */
+.page.rep{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+.rep h2{margin-top:28px}
+.mks .mk,.rws .rw{padding-inline:0}
+.mks .mk:first-child,.rws .rw:first-child{padding-top:6px}
+.rhero{display:grid;justify-items:center;text-align:center;margin:30px 0}
+.rhero .lead{margin:0}
+.rhero h1{margin-bottom:8px}
+.rhero .can{max-width:340px}
+.lvbig{font:600 112px/.92 var(--fontd);letter-spacing:-.05em;margin-top:6px}
+.lvname{font:500 22px/1.2 var(--fontd);color:var(--ink2);margin-top:8px}
+.rep .can{font-size:17.5px;line-height:1.45;margin-top:14px}
+.focus{margin:0;padding:2px 18px;list-style:none}
+.focus li{display:flex;gap:12px;align-items:center;min-height:50px;font-size:16.5px;line-height:1.35;padding:8px 0}
+.focus li+li{border-top:1px solid var(--sep)}
+.focus li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--o2)}
+.course{display:grid;gap:3px;line-height:1.35}
+.course small{font-size:12.5px;color:var(--ink2);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.course b{font:600 20px/1.25 var(--fontd);letter-spacing:-.02em;margin-top:4px}
+.course span{font-size:15px;color:var(--ink2)}
+.course .cf{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.course .price{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--sep);color:var(--ink);font-size:17px}
+.course .price b{font:inherit;font-weight:600;margin:0;letter-spacing:inherit}
+.more{margin-top:14px}
+.more summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:22px;font-weight:600;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary span{flex:1}
+.more summary svg{width:16px;height:16px;color:var(--ink3);transition:transform .2s}
+.more[open] summary svg{transform:rotate(90deg)}
+.more h4{margin:18px 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.more .mk,.more .rw{padding-inline:0}
+.mk{padding:13px 18px}
+.mk+.mk{border-top:1px solid var(--sep)}
+.mk s{color:var(--red);text-decoration-thickness:2px}
+.mk b{color:var(--green);font-weight:600}
+.mk small{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+.rw{display:flex;justify-content:space-between;gap:14px;padding:12px 18px}
+.rw+.rw{border-top:1px solid var(--sep)}
+.rw span{color:var(--ink2);text-align:right}
+details.card summary{font-weight:600;cursor:pointer;min-height:28px}
+.lg{display:grid;gap:10px;margin-top:12px;font-size:15px}
+.lg p b{font-weight:600}
+.lg .small{display:block;margin-top:2px}
+
+@media (prefers-color-scheme:dark){.aura i{opacity:calc(var(--op) * 1.12)}.orb .sph{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -8px 18px rgba(0,0,0,.2)}}
+@media (prefers-reduced-motion:reduce){.orb .sph,.orb .sph i,.orb .halo,.call>.aura,#c-stat::before,.caps[data-wait]::after{animation:none!important}}
+/* computer: the same call in one calm column, a little larger */
+@media (min-width:900px){
+  .call{--col:680px;gap:14px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .t-line{font-size:26px}
+  .caps{max-height:clamp(140px,28%,300px)}
+  .bi h3{font-size:30px}
+  .bi ul{font-size:20px}
+  .orb.huge{--s:clamp(170px,30vh,260px)}
+  .page.home{max-width:520px}
+  .dock>*{max-width:420px}
+}
+/* phone on its side: the board on the left, the conversation and buttons on the right */
+@media (orientation:landscape) and (max-height:520px){
+  .call{--col:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,44%);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"stage top" "stage caps" "stage btns";gap:6px 18px;padding-top:calc(4px + env(safe-area-inset-top,0px))}
+  .c-top{grid-area:top}
+  .c-prog{margin-top:2px}
+  .c-row,.c-time{min-height:34px}
+  .stage{grid-area:stage;max-width:none}
+  .board{border-radius:22px}
+  .caps{grid-area:caps;max-height:none;min-height:0}
+  .type,.btns{grid-area:btns}
+  .t-line{font-size:18px}
+  .btns{grid-template-columns:repeat(3,80px);gap:6px;padding:0}
+  .cb{gap:3px;font-size:11.5px}
+  .cb .ci{width:44px;height:44px;margin:7px 0}
+  .cb.mic .ci{width:58px;height:58px}
+  .cb svg{width:21px;height:21px}
+  .bi h3{font-size:20px}
+  .bi ul{font-size:16px}
+  .lv b{font-size:44px}
+  .orb.huge{--s:min(34vh,130px)}
+}
+@media (orientation:portrait) and (max-height:620px){
+  .call{gap:8px}
+  .caps{max-height:clamp(104px,30%,220px)}
+  .t-line{font-size:19px}
+  .cb{gap:5px}
+  .cb .ci{width:48px;height:48px;margin:7px 0}
+  .cb.mic .ci{width:62px;height:62px}
+  .bi h3{font-size:21px}
+  .bi ul{font-size:16px}
+  .lv b{font-size:52px}
+  .hhero.sm>.orb{--s:64px}
+  .hhero.sm .tpill{margin-top:14px}
+  .hhero.sm h1{margin-top:16px}
+  .home .next{margin-top:18px}
+}
+@media (max-width:359px){.page{padding-left:16px;padding-right:16px}h1{font-size:30px}.btns{grid-template-columns:repeat(3,84px);gap:6px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+// ---------- setup ----------
+const DEFAULT_MODEL = 'gemini-4-live';
+const API_BASE = 'https://generativelanguage.googleapis.com';
+const WS_URL = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+const CHUNK = 800; // 50 ms of 16 kHz audio
+
+const sv = (p, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${p}</svg>`;
+const IC = {
+  mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+  micOff: sv('<path d="M9 9V6a3 3 0 0 1 5.9-.8M15 11.5V11M5.5 11a6.5 6.5 0 0 0 10.4 5.2M18.4 12.6c.07-.5.1-1 .1-1.6M12 17.5V21M3.5 3.5l17 17"/>'),
+  help: sv('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.7.35-1.2 1-1.2 1.8v.3"/><path d="M12 17.2h.01" stroke-width="2.6"/>'),
+  bulb: sv('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.45 1.1 1.2 1.1 2V16h5v-.2c0-.8.5-1.55 1.1-2A6 6 0 0 0 12 3z"/>'),
+  end: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8.6c-2.6 0-5 .55-7.1 1.55-.95.45-1.5 1.45-1.4 2.5l.18 1.55c.1.95 1.02 1.6 1.95 1.4l2.75-.62c.75-.17 1.3-.83 1.3-1.6v-1.6a11.4 11.4 0 0 1 4.64 0v1.6c0 .77.55 1.43 1.3 1.6l2.75.62c.93.2 1.85-.45 1.95-1.4l.18-1.55c.1-1.05-.45-2.05-1.4-2.5A16.6 16.6 0 0 0 12 8.6z"/></svg>',
+  kb: sv('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/>'),
+  send: sv('<path d="M12 19V5M6 11l6-6 6 6"/>', 'stroke-width="2.4"'),
+  x: sv('<path d="M6 6l12 12M18 6L6 18"/>', 'stroke-width="2.4"'),
+  chevL: sv('<path d="M15 5l-7 7 7 7"/>', 'stroke-width="2.4"'),
+  chevR: sv('<path d="M9 5l7 7-7 7"/>', 'stroke-width="2.4"'),
+  chevD: sv('<path d="M6 9.5l6 6 6-6"/>', 'stroke-width="2.4"'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="2.8"'),
+  eye: sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  board: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/>'),
+  pause: sv('<path d="M9 5.5v13M15 5.5v13"/>', 'stroke-width="2.8"'),
+  tr: sv('<path d="M3.5 5.5h9M8 3.5v2M11 5.5c-.8 3.6-3.1 6.4-6 8M5.8 8.6c1 2 2.7 3.6 4.7 4.6"/><path d="M12.5 20.5l4-9.5 4 9.5M14 17h5"/>'),
+  replay: sv('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/>'),
+  arrow: sv('<path d="M5 12h14M13 6l6 6-6 6"/>', 'stroke-width="2.2"'),
+  tune: sv('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+  pen: sv('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>')
+};
+
+// each teacher = a character, a Gemini voice and a colour; the face is an abstract orb
+const TEACHERS = [
+  { id: 'emma', ins: 'Эммой', name: 'Emma', ru: 'Эмма', voice: 'Aoede', tag: 'Спокойная', about: 'Объясняет медленно и по шагам. Подходит, если начинаешь с нуля или стесняешься говорить.', style: 'Patient and calm. Slow, clear structure, plenty of examples and encouragement; celebrate small wins.', o: ['#ffd9b8', '#ff7d6b', '#f2497e', '#b89cff'] },
+  { id: 'jake', ins: 'Джейком', name: 'Jake', ru: 'Джейк', voice: 'Puck', tag: 'Энергичный', about: 'Минимум теории, максимум живой речи. Разговорит даже самых стеснительных.', style: 'Energetic and friendly. Keep the conversation flowing with follow-up questions, natural everyday English and light humour; theory only when needed.', o: ['#c4f1ff', '#45a8ff', '#2a5df0', '#a58bff'] },
+  { id: 'mia', ins: 'Мией', name: 'Mia', ru: 'Мия', voice: 'Kore', tag: 'Для работы', about: 'Деловой английский, созвоны и собеседования. Не пропускает важные ошибки.', style: 'Precise and demanding but kind. Focus on accuracy and professional English (meetings, interviews, emails). Ask the student to repeat a corrected sentence.', o: ['#d9fbe9', '#3ccf9b', '#0e8a73', '#7cc8ff'] },
+  { id: 'sam', ins: 'Сэмом', name: 'Sam', ru: 'Сэм', voice: 'Fenrir', tag: 'Весёлый', about: 'Сериалы, музыка, путешествия и сленг. Учит говорить так, как говорят в жизни.', style: 'Playful and relaxed. Use pop culture, travel and daily-life topics, teach natural phrases and idioms that suit the level, keep it fun.', o: ['#fff0a3', '#ffb23c', '#f7672a', '#ff7aa8'] }
+];
+const LEVELS = [{ id: '?', chip: 'Не знаю' }, { id: 'A0', chip: 'С нуля' }, { id: 'A1', chip: 'A1' }, { id: 'A2', chip: 'A2' }, { id: 'B1', chip: 'B1' }, { id: 'B2', chip: 'B2' }, { id: 'C1', chip: 'C1' }];
+const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const LV_TALK = {
+  A0: 'complete beginner. Speak very slowly with very simple words, explain in Russian whenever needed, and praise every attempt.',
+  A1: 'A1 beginner. Very simple words and short sentences, speak slowly, use Russian for explanations when the student is lost.',
+  A2: 'A2 elementary. Simple everyday English, short sentences, a little Russian only when something is unclear.',
+  B1: 'B1 intermediate. Clear, natural English at a moderate pace; Russian only on request.',
+  B2: 'B2 upper-intermediate. Natural English at normal speed; no Russian unless asked.',
+  C1: 'C1 advanced. Rich, idiomatic English at full speed; focus on precision and nuance.'
+};
+const LV_NAME = { A0: 'С нуля', A1: 'Начальный', A2: 'Элементарный', B1: 'Средний', B2: 'Выше среднего', C1: 'Продвинутый' };
+const COURSE_RAW = {
+  A1: ['Знакомство|to be: am, is, are|greetings, names, introducing yourself', 'Откуда ты и кем работаешь|to be: questions and negatives|countries, nationalities, jobs', 'Моя семья|have got; my, your, his, her|family members', 'Мой день|Present Simple: I work, she works|daily routine, time', 'Что ты любишь делать|Present Simple: do / does questions|hobbies, free time', 'Числа, время и цены|numbers, telling the time, How much…?|shopping basics', 'Мой дом и мой город|there is / there are, prepositions of place|rooms, places in town', 'Что я умею|can / can’t|abilities, sports', 'Что происходит сейчас|Present Continuous|actions now, clothes', 'Еда и магазины|countable and uncountable, some / any|food, ordering in a café', 'Где ты был вчера|was / were|yesterday, places', 'Мои выходные|Past Simple: regular verbs|weekend activities'],
+  A2: ['Путешествия в прошлом|Past Simple: irregular verbs|travel, holidays', 'Расспроси о прошлом|Past Simple: questions and negatives|life events', 'Сравниваем|comparatives and superlatives|cities, products, people', 'Планы на будущее|be going to|plans, intentions', 'Обещания и прогнозы|will / won’t|predictions, offers, promises', 'Мой опыт|Present Perfect: ever / never|experiences', 'Правила и советы|must, have to, should|rules, health advice', 'Что ты делал, когда…|Past Continuous|stories, interruptions', 'Как пройти|imperatives, directions|getting around a city', 'Какой он человек|adjectives for appearance and character|describing people', 'Звонки и сообщения|phrases for calls and messages|making arrangements', 'Повторение A2|review of A2 tenses|free conversation'],
+  B1: ['Жизненный опыт|Present Perfect vs Past Simple|life experience, achievements', 'Как долго…|Present Perfect Continuous, for / since|work, studies, habits', 'Если…, то…|first conditional, when / unless|plans, consequences', 'Если бы я…|second conditional|dreams, imaginary situations', 'Наверное, может быть|might, must, can’t for probability|guessing, deductions', 'Как это сделано|passive voice: present and past|processes, products, news', 'Он сказал, что…|reported speech: statements|retelling conversations', 'Люблю делать, хочу сделать|gerund vs infinitive|likes, plans, decisions', 'Человек, который…|relative clauses: who, which, that, where|describing things and people', 'Раньше я…|used to, would|childhood, changes', 'Фразовые глаголы на каждый день|common phrasal verbs|daily life', 'Своё мнение|agreeing and disagreeing|discussion'],
+  B2: ['Рассказываем истории|narrative tenses, Past Perfect|storytelling', 'Сожаления|third and mixed conditionals|regrets, alternatives', 'Мне это сделали|passive in all tenses, have something done|services, processes', 'Он спросил…|reported questions and commands|interviews, instructions', 'К этому времени|future continuous, future perfect|plans, deadlines', 'Если бы только|wish, if only|wishes, complaints', 'Хотя и несмотря на|although, despite, however, whereas|arguments, contrasts', 'Должно быть, он…|modals of deduction in the past|mysteries, explanations', 'Как сказать естественно|collocations, word formation|natural phrasing', 'Работа и отношения|phrasal verbs for work and relationships|career, colleagues', 'Встречи и презентации|signposting language|presenting ideas', 'Спорим с аргументами|debate structures|discussing a topic'],
+  C1: ['Акцент через инверсию|inversion: Never have I…, Not only…|emphasis in speech', 'Главное — это…|cleft sentences: What I need is…, It was… that|emphasis, clarity', 'Условия без if|Should you…, provided that, otherwise|formal conditions', 'Мягко и осторожно|hedging: It would appear that…, tend to|diplomatic language', 'Сжатые конструкции|participle clauses|concise sentences', 'Тонкости модальных|needn’t have, would rather, be supposed to|nuance', 'Идиомы и устойчивые выражения|idioms, fixed expressions|natural speech', 'Формально и неформально|register|emails, meetings, small talk', 'Связная речь|discourse markers, advanced linking|long answers', 'Убеждаем и договариваемся|persuasion and negotiation language|negotiation role-play', 'Тренды и данные|describing trends and figures|charts, reports', 'Спонтанная речь|fluency strategies, paraphrasing|debate, free speaking']
+};
+const COURSE = Object.fromEntries(LV.map(l => [l, COURSE_RAW[l].map((s, i) => { const [t, g, v] = s.split('|'); return { key: l + '.' + (i + 1), level: l, n: i + 1, t, g, v }; })]));
+// the free trial: 10 minutes in five steps
+const TRIAL = { key: 'TRIAL', level: '?', n: 0, t: 'Пробный урок', g: 'знакомство, тест и мини-урок', v: '' };
+const TRIAL_PLAN = [['Знакомство', '1 мин'], ['Тест из 6 вопросов', '4 мин'], ['Твой уровень', '1 мин'], ['Мини-урок', '2 мин'], ['Твои вопросы', '1 мин']];
+const STAGES = {
+  trial: [['hello', 'Знакомство'], ['test', 'Тест'], ['level', 'Уровень'], ['demo', 'Урок'], ['questions', 'Вопросы']],
+  lesson: [['warmup', 'Разминка'], ['review', 'Повтор'], ['new', 'Новое'], ['practice', 'Практика'], ['wrapup', 'Итоги']]
+};
+const stageList = L => STAGES[L.trial ? 'trial' : 'lesson'];
+// the app reminds the teacher of the plan if a step runs long
+const TRIAL_NUDGES = [
+  { at: 120000, when: ['hello'], msg: 'trialTest' },
+  { at: 390000, when: ['hello', 'test'], msg: 'trialLevel' },
+  { at: 450000, when: ['hello', 'test', 'level'], msg: 'trialDemo' },
+  { at: 525000, when: ['hello', 'test', 'level', 'demo'], msg: 'trialAsk' }
+];
+
+const BOARD_TOOLS = [
+  { name: 'show_rule', description: 'Show a grammar rule or a short explanation on the board the student sees.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 5 short lines; Russian is fine for explanations' }, example: { type: 'STRING', description: 'one example sentence' } }, required: ['title', 'lines'] } },
+  { name: 'show_table', description: 'Show a small table on the board, for example verb forms.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, columns: { type: 'ARRAY', items: { type: 'STRING' } }, rows: { type: 'ARRAY', items: { type: 'ARRAY', items: { type: 'STRING' } } } }, required: ['title', 'columns', 'rows'] } },
+  { name: 'show_task', description: 'Show an exercise on the board. Add 2 to 4 options when the student may choose.', parameters: { type: 'OBJECT', properties: { prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['prompt'] } },
+  { name: 'show_words', description: 'Show new words with Russian translations on the board.', parameters: { type: 'OBJECT', properties: { words: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ru: { type: 'STRING' } }, required: ['en', 'ru'] } } }, required: ['words'] } },
+  { name: 'mark_mistake', description: 'Record an important mistake the student just made and show the correction on the board.', parameters: { type: 'OBJECT', properties: { said: { type: 'STRING', description: 'what the student said' }, correct: { type: 'STRING', description: 'the correct version' }, note: { type: 'STRING', description: 'a very short explanation in Russian' } }, required: ['said', 'correct'] } },
+  { name: 'park_topic', description: 'The student still does not understand after two tries, or is joking: note the topic to come back to in a later lesson.', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING', description: 'the topic in Russian' } }, required: ['topic'] } },
+  { name: 'finish_lesson', description: 'End the lesson. Call it right after your spoken goodbye.', parameters: { type: 'OBJECT', properties: { summary: { type: 'STRING', description: 'two or three sentences in Russian: what we practised and how it went' }, homework: { type: 'STRING', description: 'a short homework task in Russian' } }, required: ['summary', 'homework'] } }
+];
+function toolsFor(L) {
+  const f = [...BOARD_TOOLS, { name: 'set_stage', description: 'Mark that the lesson moved to the next step. The student sees the steps on screen.', parameters: { type: 'OBJECT', properties: { stage: { type: 'STRING', format: 'enum', enum: stageList(L).map(x => x[0]) } }, required: ['stage'] } }];
+  if (L.trial) f.push(
+    { name: 'test_question', description: 'Trial lesson, test step: call it right before you ask each test question, so the student sees the question on the board.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'question number, 1 to 6' }, level: { type: 'STRING', format: 'enum', enum: LV, description: 'the level this question checks' }, prompt: { type: 'STRING', description: 'the question or task as the student should see it; short' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 4 options when the student chooses the answer' } }, required: ['number', 'prompt'] } },
+    { name: 'set_level', description: 'Trial lesson: the level you assessed after the test. The student sees it on the board.', parameters: { type: 'OBJECT', properties: { level: { type: 'STRING', format: 'enum', enum: ['A0', ...LV], description: 'A0 if even the simplest questions were too hard' }, strengths: { type: 'STRING', description: 'one short sentence in Russian: what already works' }, focus: { type: 'ARRAY', items: { type: 'STRING' }, description: 'one or two short points in Russian to work on' } }, required: ['level', 'strengths', 'focus'] } }
+  );
+  return [{ functionDeclarations: f }];
+}
+
+const MSG = {
+  confused: '[Ученик нажал «Непонятно». Объясни последнее иначе: проще, на новом примере или схемой на доске.]',
+  confused3: '[Ученик третий раз подряд нажал «Непонятно». Скажи, что вернётесь к этому позже, вызови park_topic и переходи дальше.]',
+  hint: '[Ученик просит подсказку к заданию. Коротко подскажи, с чего начать или какое правило вспомнить; если вариантов ответа нет, покажи 2–3 варианта через show_task с options.]',
+  end: '[Ученик хочет закончить урок. Коротко подведи итог, попрощайся и вызови finish_lesson.]',
+  twoLeft: '[Осталось 2 минуты: переходи к итогам урока.]',
+  timeUp: '[Время урока вышло: коротко подведи итог, попрощайся и вызови finish_lesson.]',
+  resumed: '[Связь на секунду прервалась. Продолжай с того же места.]',
+  back: '[Ученик вернулся после паузы. Коротко напомни, на чём остановились, и продолжай.]',
+  repeat: '[Ученик просит повторить твою последнюю фразу медленнее.]',
+  trialTest: '[Прошло 2 минуты: заканчивай знакомство и переходи к тесту.]',
+  trialLevel: '[Время теста вышло: заверши тест, вызови set_level и назови уровень.]',
+  trialDemo: '[Пора переходить к мини-уроку по первому слабому месту.]',
+  trialAsk: '[Осталось полторы минуты: спроси, есть ли вопросы, коротко ответь и подводи итог.]',
+  translate: x => `[Ученик просит перевести на русский твою фразу: «${x}». Переведи коротко и продолжай урок.]`
+};
+
+// ---------- storage ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
+};
+const KEEP = ['key', 'model', 'models', 'tmodel', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen'];
+const S = { key: store.get('key', ''), model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), screen: '', L: null, report: null };
+const save = () => { for (const k of KEEP) store.set(k, S[k]); };
+
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const teacher = () => TEACHERS.find(t => t.id === S.teacher) || TEACHERS[0];
+const tv = t => `--o1:${t.o[0]};--o2:${t.o[1]};--o3:${t.o[2]};--o4:${t.o[3]}`;
+const orbHTML = (t, cls = '', attrs = '') => `<span class="orb ${cls}" style="${tv(t)}" ${attrs} aria-hidden="true"><span class="sph"><i></i></span><span class="halo"></span></span>`;
+const auraHTML = (t, attrs = '') => `<div class="aura" ${t ? `style="${tv(t)}"` : ''} ${attrs} aria-hidden="true"><i></i><i></i></div>`;
+const courseLevel = () => S.level === '?' ? null : S.level === 'A0' ? 'A1' : S.level;
+function nextLesson() {
+  if (!S.trial) return TRIAL;
+  const list = COURSE[courseLevel() || 'A1'];
+  return list.find(l => l.key === S.pick) || list.find(l => !S.done[l.key]) || list[list.length - 1];
+}
+const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+
+// ---------- Google key ----------
+function explain(msg, status) {
+  const m = String(msg || '');
+  if (/api[ _-]?key|API_KEY/i.test(m)) return 'Ключ не подошёл. Скопируй его из AI Studio целиком и вставь ещё раз.';
+  if (/location|region|country/i.test(m)) return 'Google не даёт пользоваться Gemini из твоей страны, поэтому живой голос здесь не заработает.';
+  if (status === 429 || /quota|exhausted|rate.?limit/i.test(m)) return 'Бесплатный лимит Google сейчас исчерпан. Подожди минуту и попробуй снова.';
+  if (/model/i.test(m) && /not (be )?found|not supported|unsupported/i.test(m)) return 'Эта модель недоступна для твоего ключа. Выбери другую в настройках.';
+  return 'Google ответил ошибкой' + (m ? ': ' + m.slice(0, 160) : '.');
+}
+async function checkKey(key) {
+  let res;
+  try { res = await fetch(`${API_BASE}/v1beta/models?pageSize=1000&key=${encodeURIComponent(key)}`, { referrerPolicy: 'no-referrer', cache: 'no-store' }); }
+  catch { return { ok: false, why: 'Нет связи с Google. Проверь интернет и попробуй ещё раз.' }; }
+  let j = {};
+  try { j = await res.json(); } catch {}
+  if (!res.ok) return { ok: false, why: explain(j && j.error && j.error.message, res.status) };
+  const live = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('bidiGenerateContent')).map(m => String(m.name || '').replace(/^models\//, '')).filter(Boolean);
+  return { ok: true, models: live, tmodel: pickTextModel(j.models || []) };
+}
+function pickModel(list) {
+  if (!list.length) return S.model || DEFAULT_MODEL;
+  if (list.includes(DEFAULT_MODEL)) return DEFAULT_MODEL;
+  if (list.includes(S.model)) return S.model;
+  return list.find(n => /live/i.test(n) && /audio/i.test(n)) || list.find(n => /live/i.test(n)) || list[0];
+}
+
+// a small text model translates teacher lines; prefer a stable "flash-lite"
+function pickTextModel(models) {
+  const names = models.filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => String(m.name || '').replace(/^models\//, ''))
+    .filter(n => /flash/i.test(n) && !/live|tts|audio|image|embed|thinking|exp|robot|computer|veo|imagen|lyria|native/i.test(n));
+  const score = n => (/lite/i.test(n) ? 100 : 0) - (/preview/i.test(n) ? 20 : 0) + (parseFloat((/(\d+(?:\.\d+)?)/.exec(n) || [])[1]) || 0);
+  return names.sort((a, b) => score(b) - score(a))[0] || '';
+}
+const KEY_RE = /^AIza[0-9A-Za-z_\-]{35}$/;
+const canPaste = () => !!(navigator.clipboard && navigator.clipboard.readText);
+const keyBtnLabel = v => v || !canPaste() ? 'Проверить и сохранить' : 'Вставить ключ';
+
+// ---------- screens ----------
+function renderKey(msg = '', bad = false) {
+  S.screen = 'key';
+  document.title = 'Ключ Google · Живой урок';
+  app.innerHTML = `${auraHTML(teacher())}<main class="page" style="${tv(teacher())}">
+    <header class="intro">${orbHTML(teacher(), 'big', 'data-mode="idle"')}<div><h1><span class="soft">Подключим</span><br><b>живой голос</b></h1><p class="lead">Учитель слышит тебя и отвечает голосом сразу, как на звонке. Для этого нужен бесплатный ключ Google.</p></div></header>
+    <ol class="steps card"><li><span>Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> и войди в Google-аккаунт.</span></li><li><span>Нажми <b>Create API key</b> и скопируй ключ.</span></li><li><span>Вставь его сюда. Ключ хранится только на этом устройстве.</span></li></ol>
+    <form class="keyform card" data-form="key" novalidate>
+      <label for="k">Ключ Google</label>
+      <div class="krow"><input class="field" id="k" name="k" type="password" data-input="key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Вставь ключ" value="${esc(S.key)}"><button type="button" class="eye" data-act="eye" aria-label="Показать ключ">${IC.eye}</button></div>
+      <p class="status ${bad ? 'bad' : ''}" id="kstat" role="status">${esc(msg)}</p>
+      <button class="btn wide big" type="submit" id="kbtn">${keyBtnLabel(S.key)}</button>
+    </form>
+    <p class="note">Бесплатный тариф Google не берёт денег, но может использовать разговоры, чтобы улучшать свои продукты. Для настоящих учеников потом нужен платный тариф.</p>
+    ${S.key ? '<p style="margin-top:14px"><button class="btn gray wide" data-act="home">Назад</button></p>' : ''}
+  </main>`;
+}
+
+function teachersHTML(t) {
+  return `<div class="tlist" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button class="tch" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="tx"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div>`;
+}
+function openTeachers() {
+  const v = $('#veil'), t = teacher();
+  if (!v) return;
+  v.innerHTML = `<div class="sheet tsheet" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Учитель</h3>${teachersHTML(t)}<button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`;
+  v.hidden = false;
+}
+function openLessons() {
+  const v = $('#veil'), t = teacher(), L = nextLesson();
+  if (!v || L === TRIAL) return;
+  const lv = courseLevel() || 'A1', list = COURSE[lv];
+  v.innerHTML = `<div class="sheet lsheet" role="dialog" aria-modal="true" aria-labelledby="lh" style="${tv(t)}"><h3 id="lh">Уроки ${lv}</h3><p class="small">Пройдено ${list.filter(x => S.done[x.key]).length} из 12</p><div class="llist">${list.map(x => `<button class="li" data-act="pick" data-v="${x.key}" aria-current="${x.key === L.key}"><span class="num ${S.done[x.key] ? 'done' : ''}">${S.done[x.key] ? IC.check : x.n}</span><span class="lt"><b>${esc(x.t)}</b><small>${esc(x.g)}</small></span></button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`;
+  v.hidden = false;
+  const cur = v.querySelector('.li[aria-current=true]');
+  if (cur) cur.scrollIntoView({ block: 'center' });
+}
+function renderHome() {
+  S.screen = 'home';
+  document.title = 'Живой урок английского';
+  const t = teacher(), L = nextLesson(), nm = S.name.trim();
+  const top = `<div class="htop"><button class="ib" data-act="settings" aria-label="Настройки">${IC.tune}</button></div>`;
+  const pill = `<button class="tpill" data-act="teachers" aria-haspopup="dialog" aria-label="Учитель: ${t.ru}. Сменить">${orbHTML(t)}<span>${t.ru}</span>${IC.chevD}</button>`;
+  let body, cta;
+  if (L === TRIAL) {
+    body = `${top}<section class="hhero">${orbHTML(t, '', 'data-mode="idle"')}${pill}<h1><span class="soft">Пробный урок</span><br><b>10 минут</b> бесплатно</h1><p class="lead">Познакомимся, узнаем твой уровень и попробуем урок голосом.</p></section>`;
+    cta = 'Начать пробный урок';
+  } else {
+    const lv = courseLevel() || 'A1', list = COURSE[lv];
+    body = `${top}<section class="hhero sm">${orbHTML(t, '', 'data-mode="idle"')}${pill}<h1><span class="soft">Привет${nm ? ', ' + esc(nm) : ''}!</span><br><b>Продолжим?</b></h1><p class="lead">Уровень ${lv} · ${LV_NAME[S.level === 'A0' ? 'A0' : lv].toLowerCase()}</p></section>
+    <button class="next card" data-act="lessons" aria-haspopup="dialog"><span class="nx"><small>${L.level} · урок ${L.n} из 12</small><b>${esc(L.t)}</b><span>${esc(L.g)}</span><span class="prog" aria-hidden="true">${list.map(x => `<i class="${S.done[x.key] ? 'on' : x.key === L.key ? 'cur' : ''}"></i>`).join('')}</span></span>${IC.chevR}</button>`;
+    cta = 'Начать урок · 50 мин';
+  }
+  app.innerHTML = `${auraHTML(t)}<main class="page home" style="${tv(t)}">
+    ${body}
+  </main>
+  <div class="dock"><div><button class="btn big wide cta" data-act="start"><span>${cta}</span><span class="go">${IC.arrow}</span></button></div></div>
+  <div class="veil fix" id="veil" hidden></div>`;
+}
+
+// everything that is set once lives here, away from the lesson
+function renderSettings() {
+  S.screen = 'settings';
+  document.title = 'Настройки · Живой урок';
+  const t = teacher();
+  const models = [...new Set([S.model, ...(S.models || []), DEFAULT_MODEL])].filter(Boolean);
+  app.innerHTML = `${auraHTML(t)}<main class="page settings" style="${tv(t)}">
+    <div class="bar"><button class="ib" data-act="home" aria-label="Назад">${IC.chevL}</button><span class="t">Настройки</span><span class="ib sp" aria-hidden="true"></span></div>
+    <h2>Как отвечать</h2>
+    <div class="seg" role="radiogroup" aria-label="Как отвечать"><button role="radio" aria-checked="${S.answer !== 'hold'}" data-act="answer" data-v="auto">Просто говорю</button><button role="radio" aria-checked="${S.answer === 'hold'}" data-act="answer" data-v="hold">Держу кнопку</button></div>
+    <p class="tabout">${S.answer === 'hold' ? 'Держи кнопку, пока говоришь: учитель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если учитель перебивает, пока ты думаешь, выбери «Держу кнопку».'}</p>
+    <h2>Уровень</h2>
+    <div class="chips" role="radiogroup" aria-label="Уровень">${LEVELS.map(l => `<button class="chip" role="radio" aria-checked="${S.level === l.id}" data-act="level" data-v="${l.id}">${l.chip}</button>`).join('')}</div>
+    <p class="tabout">${S.trial ? 'Поменяй, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
+    <h2>Как тебя зовут</h2>
+    <input class="field" id="nm" data-input="name" value="${esc(S.name)}" placeholder="Необязательно" autocomplete="given-name" maxlength="40">
+    ${S.history.length ? `<h2>Прошлые уроки</h2><div class="card flush">${S.history.slice(0, 10).map((h, i) => `<button class="li" data-act="open" data-v="${i}"><span class="lt"><b>${esc(h.title)}${h.trial && h.level ? ' · ' + esc(h.level) : ''}</b><small>${fmtDate(h.at)} · ${h.min} мин</small></span>${IC.chevR}</button>`).join('')}</div>` : ''}
+    <h2>Google</h2>
+    <div class="card set">
+      <div class="sr"><span>Ключ</span><b>••••${esc(S.key.slice(-4))}</b><button class="link" data-act="key">Изменить</button></div>
+      <label class="sr"><span>Модель</span><select data-input="model" aria-label="Модель">${models.map(m => `<option ${m === S.model ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+    </div>
+    ${S.trial ? '<button class="btn gray wide again" data-act="retrial">Пройти пробный урок ещё раз</button>' : ''}
+    <p class="note">В наушниках учитель слышит тебя лучше: без них он может услышать сам себя.</p>
+  </main>`;
+}
+
+function renderReport(rep, fresh = false) {
+  S.screen = 'report';
+  document.title = 'Итоги урока · Живой урок';
+  const t = TEACHERS.find(x => x.id === rep.teacher) || teacher();
+  const sec = (title, html) => html ? `<h2>${title}</h2>${html}` : '';
+  const mistakes = rep.mistakes.length ? `<div class="mks">${rep.mistakes.map(m => `<div class="mk"><s>${esc(m.said)}</s> → <b>${esc(m.correct)}</b>${m.note ? `<small>${esc(m.note)}</small>` : ''}</div>`).join('')}</div>` : '';
+  const words = rep.words.length ? `<div class="rws">${rep.words.map(w => `<div class="rw"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span></div>`).join('')}</div>` : '';
+  const talk = rep.log.length ? `<div class="lg">${rep.log.map(x => `<p><b>${x.r === 't' ? esc(t.ru) : 'Ты'}:</b> ${esc(x.x)}${x.tr ? `<span class="small">${esc(x.tr)}</span>` : ''}</p>`).join('')}</div>` : '';
+  let head, body, dock;
+  if (rep.trial && rep.level) {
+    // after the trial: the level first, then what to work on and the course
+    const lv = rep.level === 'A0' ? 'A1' : rep.level, first = COURSE[lv][0];
+    head = `<header class="rhero"><p class="lead">Твой уровень</p><div class="lvbig">${esc(rep.level)}</div><p class="lvname">${LV_NAME[rep.level] || ''}</p>${rep.strengths ? `<p class="can">${esc(rep.strengths)}</p>` : ''}</header>`;
+    const focus = (rep.focus || []).map((f, i) => i && /^[А-ЯЁ][а-яё]/.test(f) ? f[0].toLowerCase() + f.slice(1) : f).join(', ');
+    body = `<section class="course card"><small>Курс ${lv} · 12 уроков по 50 минут</small><b>Урок 1. ${esc(first.t)}</b><span>${esc(first.g)}</span>${focus ? `<p class="cf">Начнём с того, что сейчас труднее всего: ${esc(focus)}.</p>` : ''}<p class="price"><span>Пакет из 5 уроков</span><b>$20</b></p></section>`
+      + (mistakes || words || talk ? `<details class="card more"><summary><span>Подробнее об уроке</span>${IC.chevR}</summary>${mistakes ? `<h4>Ошибки</h4>${mistakes}` : ''}${words ? `<h4>Новые слова</h4>${words}` : ''}${talk ? `<h4>Разговор</h4>${talk}` : ''}</details>` : '');
+    dock = fresh ? `<button class="btn big wide cta" data-act="start"><span>Начать первый урок</span><span class="go">${IC.arrow}</span></button><button class="link" data-act="home">На главную</button>` : '<button class="btn big wide" data-act="home">Готово</button>';
+  } else {
+    head = `<header class="rhero"><h1><span class="soft">Урок</span> <b>окончен</b></h1><p class="lead">${esc(rep.title)} · ${rep.min} мин</p></header>`;
+    body = (rep.trial ? '<section class="card"><p>Уровень не определился: урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.</p></section>' : '')
+      + (rep.summary ? `<section class="card"><p>${esc(rep.summary)}</p></section>` : '')
+      + sec('Ошибки', mistakes && `<div class="card">${mistakes}</div>`) + sec('Новые слова', words && `<div class="card">${words}</div>`)
+      + sec('Вернёмся позже', rep.parked.length ? `<div class="card"><p>${rep.parked.map(esc).join(' · ')}</p><p class="small" style="margin-top:6px">Учитель повторит это в начале следующего урока.</p></div>` : '')
+      + sec('Домашнее задание', rep.homework ? `<div class="card"><p>${esc(rep.homework)}</p></div>` : '')
+      + (talk ? `<details class="card more"><summary><span>Весь разговор</span>${IC.chevR}</summary>${talk}</details>` : '');
+    dock = '<button class="btn big wide" data-act="home">Готово</button>';
+  }
+  app.innerHTML = `${auraHTML(t)}<main class="page rep" style="${tv(t)}">${head}${body}</main><div class="dock"><div>${dock}</div></div>`;
+}
+
+// ---------- audio ----------
+const Snd = {
+  ctx: null, out: null, an: null, buf: null, next: 0, srcs: new Set(), stream: null, node: null, micLevel: 0, ducked: false,
+  init(ctx) {
+    this.ctx = ctx;
+    this.out = ctx.createGain();
+    this.an = ctx.createAnalyser();
+    this.an.fftSize = 512;
+    this.buf = new Float32Array(this.an.fftSize);
+    this.out.connect(this.an);
+    this.an.connect(ctx.destination);
+    this.next = 0;
+    ctx.onstatechange = () => { if (S.L && !S.L.ended && ctx.state !== 'running' && ctx.state !== 'closed') showResume(); };
+  },
+  async startMic(onChunk) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch {}
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const ctx = this.ctx;
+    if (ctx.state === 'suspended') { try { await ctx.resume(); } catch {} }
+    const src = ctx.createMediaStreamSource(this.stream);
+    const sink = ctx.createGain();
+    sink.gain.value = 0;
+    sink.connect(ctx.destination);
+    try {
+      await ctx.audioWorklet.addModule('worklet.js');
+      const node = new AudioWorkletNode(ctx, 'capture-16k', { processorOptions: { chunk: CHUNK } });
+      node.port.onmessage = e => { const d = e.data; if (d instanceof ArrayBuffer) onChunk(d); else if (d && typeof d.level === 'number') this.micLevel = d.level; };
+      src.connect(node);
+      node.connect(sink);
+      this.node = node;
+    } catch {
+      // older browsers: the same downsampling on the main thread
+      const sp = ctx.createScriptProcessor(2048, 1, 1), step = ctx.sampleRate / 16000;
+      let out = new Int16Array(CHUNK), n = 0, pos = 0, acc = 0, accN = 0;
+      sp.onaudioprocess = ev => {
+        const ch = ev.inputBuffer.getChannelData(0);
+        let sq = 0;
+        for (let i = 0; i < ch.length; i++) {
+          const s = ch[i]; acc += s; accN++; sq += s * s; pos += 1;
+          if (pos >= step) {
+            pos -= step;
+            let v = acc / accN; acc = 0; accN = 0;
+            v = v > 1 ? 1 : v < -1 ? -1 : v;
+            out[n++] = v < 0 ? v * 0x8000 : v * 0x7fff;
+            if (n === CHUNK) { onChunk(out.buffer); out = new Int16Array(CHUNK); n = 0; }
+          }
+        }
+        this.micLevel = Math.sqrt(sq / ch.length);
+      };
+      src.connect(sp);
+      sp.connect(sink);
+      this.node = sp;
+    }
+  },
+  play(b64, mime) {
+    const ctx = this.ctx;
+    if (!ctx || ctx.state === 'closed') return;
+    const rate = Number((/rate=(\d+)/.exec(mime || '') || [])[1]) || 24000;
+    const bin = atob(b64), n = bin.length >> 1;
+    if (!n) return;
+    const f = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 0x8000) v -= 0x10000; f[i] = v / 32768; }
+    const ab = ctx.createBuffer(1, n, rate);
+    ab.getChannelData(0).set(f);
+    const s = ctx.createBufferSource();
+    s.buffer = ab;
+    s.connect(this.out);
+    const at = Math.max(ctx.currentTime + 0.05, this.next);
+    s.start(at);
+    this.next = at + ab.duration;
+    this.srcs.add(s);
+    s.onended = () => this.srcs.delete(s);
+  },
+  flush() { for (const s of this.srcs) { try { s.stop(); } catch {} } this.srcs.clear(); this.next = 0; },
+  duck(on) {
+    this.ducked = on;
+    if (!this.out || !this.ctx) return;
+    try { const g = this.out.gain, t = this.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? 0 : 1, t, 0.012); } catch {}
+  },
+  remaining() { return this.ctx ? Math.max(0, this.next - this.ctx.currentTime) : 0; },
+  outLevel() {
+    if (!this.an) return 0;
+    this.an.getFloatTimeDomainData(this.buf);
+    let sq = 0;
+    for (let i = 0; i < this.buf.length; i++) sq += this.buf[i] * this.buf[i];
+    return Math.sqrt(sq / this.buf.length);
+  },
+  stop() {
+    this.flush();
+    try { this.stream && this.stream.getTracks().forEach(t => t.stop()); } catch {}
+    try { this.node && this.node.disconnect(); } catch {}
+    try { this.ctx && this.ctx.state !== 'closed' && this.ctx.close(); } catch {}
+    this.stream = null; this.node = null; this.ctx = null; this.an = null; this.micLevel = 0; this.ducked = false;
+  }
+};
+function b64(buf) {
+  const u = new Uint8Array(buf);
+  let s = '';
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// ---------- connection to Gemini Live ----------
+const Live = {
+  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '',
+  reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; },
+  connect() {
+    if (!S.L || S.L.ended) return;
+    this.ready = false;
+    this.closing = false;
+    const prev = this.ws;
+    if (prev && prev.readyState < 2) { try { prev.close(1000); } catch {} }
+    let ws;
+    try { ws = new WebSocket(`${WS_URL}?key=${encodeURIComponent(S.key)}`); }
+    catch { return fatal('Не получилось подключиться к Google. Проверь интернет.'); }
+    ws.binaryType = 'arraybuffer';
+    this.ws = ws;
+    this.usedHandle = !!this.handle;
+    ws.onopen = () => { if (ws === this.ws) ws.send(JSON.stringify({ setup: buildSetup(this.handle, this.compat) })); };
+    ws.onmessage = ev => {
+      if (ws !== this.ws) return;
+      const d = ev.data;
+      if (typeof d === 'string') onMessage(d);
+      else if (d instanceof ArrayBuffer) onMessage(new TextDecoder().decode(d));
+      else if (d instanceof Blob) d.text().then(x => { if (ws === this.ws) onMessage(x); });
+    };
+    ws.onclose = ev => this.onClose(ev, ws);
+    ws.onerror = () => {};
+  },
+  onClose(ev, ws) {
+    if (ws !== this.ws) return;
+    const was = this.ready;
+    this.ready = false;
+    const L = S.L;
+    if (this.closing || !L || L.ended) return;
+    const why = ev.reason || '';
+    if (!was && !this.everReady) {
+      // a setup field this model does not know: try again with a simpler setup
+      const hard = /api[ _-]?key|location|region|country|quota|exhausted|rate.?limit|not found/i.test(why);
+      if (!hard && this.compat < 2 && (ev.code === 1007 || /invalid|unknown|voice|speech|unsupported|not supported/i.test(why))) { this.compat++; return this.connect(); }
+      if (!why && this.tries < 2) { this.tries++; return setTimeout(() => { if (this.ws === ws) this.connect(); }, 900 * this.tries); }
+      return fatal(why ? explain(why) : 'Google не ответил. Проверь интернет и попробуй ещё раз.', /api[ _-]?key/i.test(why) ? 'key' : '');
+    }
+    if (/api[ _-]?key|location|quota|exhausted/i.test(why)) return fatal(explain(why));
+    if (this.tries >= 5) return fatal('Связь с Google прервалась. Проверь интернет и начни урок заново.');
+    // the saved session may have expired: after a refusal, start a new one with a short reminder
+    if (!was && this.usedHandle && (this.tries >= 2 || ev.code === 1007 || ev.code === 1008 || /handle|session|resum/i.test(why))) this.handle = null;
+    if (L.hold) L.pttSent = false;
+    this.tries++;
+    Snd.flush();
+    finalizeTeacher();
+    paintStatus(true);
+    setTimeout(() => { if (this.ws === ws && S.L === L && !L.ended && !this.closing) this.connect(); }, Math.min(4000, 350 * this.tries));
+  },
+  send(obj) { const ws = this.ws; if (ws && ws.readyState === 1) { ws.send(JSON.stringify(obj)); return true; } return false; },
+  sendAudio(buf) { if (this.ready && this.ws && this.ws.bufferedAmount < 512 * 1024) this.send({ realtimeInput: { audio: { data: b64(buf), mimeType: 'audio/pcm;rate=16000' } } }); },
+  sendText(text, queue = true) {
+    if (this.ready && this.send({ realtimeInput: { text } })) return true;
+    if (queue && this.q.length < 6) this.q.push(text);
+    return false;
+  },
+  close() { this.closing = true; this.ready = false; try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
+};
+
+function systemText(L) {
+  const t = L.t, ls = L.lesson;
+  const who = `You are ${t.name}, an English tutor on a live voice call with a Russian-speaking adult.${S.name ? ` The student's name is ${S.name}.` : ''}`;
+  const talk = [
+    'How to talk:',
+    '- This is a spoken call. Keep each turn short: one to three sentences, then let the student speak. Ask one question at a time and wait for the answer.',
+    '- Correct important mistakes kindly: say the correct version, ask the student to repeat it, and call mark_mistake. Do not correct every small slip.',
+    '- If the student does not understand, explain differently each time: simpler words, a new example, or a scheme on the board. After two attempts that did not help, or if the student seems to be joking, say you will come back to it later, call park_topic and move on.',
+    '- The board: show_rule for a rule, show_table for forms, show_task for an exercise (with options when the student may choose), show_words for new words with Russian translations. Keep board text short and do not read it aloud word for word.',
+    '- Messages in square brackets come from the app, not from the student. Follow them.'
+  ];
+  if (L.trial) return [
+    who,
+    `Your manner: ${t.style}`,
+    'This is a free 10-minute trial lesson. Its goals: get to know the student, show how lessons with you work, find the level with a short test, give a taste of a real lesson and answer the student\'s questions. Keep to the plan and to the time. Call set_stage at the start of each step.',
+    '',
+    'Plan:',
+    `1. hello, about 1.5 minutes. Greet the student in simple English with a few words in Russian. Introduce yourself in two short sentences: you are ${t.name}, an AI tutor; you hear the student, answer by voice, correct mistakes and show rules and tasks on the board. Show it: call show_rule with the title "Что я умею" and three short lines in Russian. ${S.name ? '' : 'Ask the student\'s name. '}Ask why they need English (work, travel, moving abroad, exams, for themselves) and how they rate their English.`,
+    '2. test, about 4 minutes. Six short questions that get harder. Start at the level the self-rating suggests (A1 if unsure). After a good answer go one level up; after a weak one stay or go down. Mix the kinds: a question about the student\'s life, a grammar question with options, a short sentence to translate from Russian, and from B1 up an opinion question. Call test_question before EVERY question, then ask it aloud. During the test do not explain or correct: answer with a short neutral word and go on. If the student cannot answer two questions in a row, stop the test early.',
+    '3. level, about 1 minute. Call set_level (A0 if even the simplest questions were too hard), then tell the student the level in Russian in one or two kind sentences: what already works and what to work on.',
+    '4. demo, about 2 minutes. A mini-lesson on the first point to work on: a very short rule with show_rule, one example, one quick task with show_task; correct with mark_mistake and praise progress.',
+    '5. questions, about 1 minute. Ask in Russian whether the student has questions about you or the lessons and answer briefly. Facts you may use: a regular lesson lasts 50 minutes, by voice, on a phone or a computer; the course goes level by level from A1 to C1, 12 lessons per level; after each lesson the student gets a summary with mistakes, new words and homework; topics the student did not understand come back in the next lesson; a pack of 5 lessons costs 20 dollars, and more lessons can be bought later. If you do not know something, say so.',
+    'Then say goodbye with one thing the student did well and call finish_lesson.',
+    '',
+    'Language: start with slow, simple English. Use Russian for instructions whenever the student seems lost or is a beginner, and for the level result.',
+    ...talk
+  ].join('\n');
+  return [
+    who,
+    `Your manner: ${t.style}`,
+    `Student level: ${LV_TALK[S.level === 'A0' ? 'A0' : ls.level]}`,
+    `Today's lesson (${ls.level}, lesson ${ls.n} of 12): "${ls.t}". Grammar: ${ls.g}. Vocabulary: ${ls.v}.`,
+    L.review.length ? `Topics the student did not understand last time; review them briefly at the start: ${L.review.join('; ')}.` : null,
+    `Lesson length: ${L.len} minutes. Steps: warmup, review, new, practice, wrapup. Call set_stage at the start of each step.`,
+    '',
+    ...talk,
+    '- Speak English suited to the student\'s level. Use Russian only to explain what the student did not understand, or for a beginner who speaks Russian.',
+    'When the time is up or the student wants to finish: say a short goodbye with one thing they did well, then call finish_lesson.'
+  ].filter(x => x !== null).join('\n');
+}
+// how long a pause ends the student's turn when Google listens for pauses: beginners think longer
+const PAUSE_MS = { A0: 2000, A1: 1800, P: 1600, A2: 1500, B1: 1200, B2: 1000, C1: 1000 };
+function buildSetup(handle, compat) {
+  const L = S.L;
+  const gen = { responseModalities: ['AUDIO'] };
+  if (compat < 1) gen.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: L.t.voice } } };
+  const setup = {
+    model: 'models/' + (S.model || DEFAULT_MODEL),
+    generationConfig: gen,
+    systemInstruction: { parts: [{ text: systemText(L) }] },
+    tools: toolsFor(L),
+    inputAudioTranscription: {},
+    outputAudioTranscription: {},
+    sessionResumption: handle ? { handle } : {}
+  };
+  if (compat < 2) {
+    // hold-to-talk: the page tells Google when the student starts and stops speaking
+    const lv = L.trial ? 'P' : S.level === 'A0' ? 'A0' : L.lesson.level;
+    setup.realtimeInputConfig = { automaticActivityDetection: L.hold ? { disabled: true } : { startOfSpeechSensitivity: 'START_SENSITIVITY_LOW', endOfSpeechSensitivity: 'END_SENSITIVITY_LOW', prefixPaddingMs: 200, silenceDurationMs: PAUSE_MS[lv] || 1000 } };
+    setup.contextWindowCompression = { slidingWindow: {} };
+  } else if (L.hold) dropHold();
+  return setup;
+}
+function kickoff() {
+  return S.L && S.L.trial ? '[Урок начался. Это пробный урок, шаг 1 — знакомство: поздоровайся, коротко представься и покажи на доске, что ты умеешь.]' : '[Урок начался. Поздоровайся и начни разминку.]';
+}
+function rejoin(L) {
+  const seen = L.boards.slice(-3).map(b => b.title || b.prompt || '').filter(Boolean).join('; ');
+  const st = (stageList(L).find(x => x[0] === L.stage) || [])[1] || '';
+  return `[Связь прервалась, и прошлый разговор потерян. Продолжи урок «${L.lesson.t}» с того места, где остановились${st ? ` (этап: ${st})` : ''}${seen ? `; на доске уже было: ${seen}` : ''}.]`;
+}
+
+function onMessage(txt) {
+  let m;
+  try { m = JSON.parse(txt); } catch { return; }
+  const L = S.L;
+  if (!L || L.ended || L.paused) return;
+  if (m.setupComplete) {
+    const first = !Live.everReady, after = Live.after;
+    Live.ready = true;
+    Live.everReady = true;
+    Live.tries = 0;
+    // a resumed session remembers the lesson; a new one gets a short reminder
+    const base = first ? kickoff() : !Live.usedHandle ? rejoin(L) : after || Live.planned ? '' : MSG.resumed;
+    Live.after = '';
+    Live.planned = false;
+    if (base) Live.sendText(base, false);
+    if (after) Live.sendText(after, false);
+    if (base || after) L.waitSince = Date.now();
+    for (const t of Live.q.splice(0)) Live.sendText(t, false);
+    if (L.hold) { L.pttSent = false; if (L.ptt) pttCommit(); }
+    paintStatus();
+    if (first) paintCaps();
+  }
+  if (m.goAway) { Live.rotate = true; maybeRotate(); }
+  const u = m.sessionResumptionUpdate;
+  if (u && u.resumable && u.newHandle) Live.handle = u.newHandle;
+  if (m.toolCall) onToolCall(m.toolCall);
+  if (m.serverContent) onServerContent(m.serverContent);
+}
+
+function onServerContent(sc) {
+  const L = S.L, c = L.cur;
+  // a chunk that arrives just after the teacher began belongs to the student's last phrase
+  const late = () => c.sf && !c.tf && c.sLog && Date.now() - c.sfAt < 2500;
+  if (sc.interimInputTranscription && typeof sc.interimInputTranscription.text === 'string' && !late()) {
+    if (c.sf) newStudent(c);
+    c.interim = sc.interimInputTranscription.text;
+    paintCaps();
+  }
+  if (sc.inputTranscription && sc.inputTranscription.text) {
+    const x = sc.inputTranscription.text;
+    if (late()) { c.s += x; c.sLog.x = c.s.trim(); }
+    else { if (c.sf) newStudent(c); c.s += x; c.interim = ''; }
+    paintCaps();
+  }
+  const auds = ((sc.modelTurn && sc.modelTurn.parts) || []).map(p => p.inlineData).filter(d => d && d.data && /^audio\//.test(d.mimeType || 'audio/pcm'));
+  const said = sc.outputTranscription && sc.outputTranscription.text;
+  if (auds.length || said) teacherSays('');
+  for (const d of auds) {
+    // the student pressed the button: the rest of this turn stays silent
+    if (!L.squelch) Snd.play(d.data, d.mimeType);
+    if (c.aud && c.audBytes < 4e6) { c.aud.push({ d: d.data, m: d.mimeType }); c.audBytes += d.data.length; }
+  }
+  if (said) teacherSays(said);
+  if (sc.interrupted) {
+    Snd.flush();
+    L.squelch = false;
+    if (!c.tf && c.t) c.t = cutLine(c.t);
+    finalizeTeacher();
+  }
+  if (sc.turnComplete) { L.squelch = false; finalizeTeacher(); }
+}
+function addLog(r, x) {
+  const L = S.L, e = { id: 'e' + (++L.seq), r, x };
+  L.log.push(e);
+  if (L.log.length > 400) L.log.splice(0, L.log.length - 400);
+  return e;
+}
+const lastT = L => { for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].r === 't' && L.log[i].x) return L.log[i]; return null; };
+const lastS = L => { for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].r === 's') return L.log[i]; return null; };
+function newStudent(c) { c.s = ''; c.sf = false; c.sLog = null; }
+function teacherSays(text) {
+  const L = S.L, c = L.cur;
+  if (!c.sf) finalizeStudent();
+  if (c.tf) {
+    // a new teacher turn: its own line in the conversation and its audio for "Повторить"
+    c.t = ''; c.tf = false; c.aud = []; c.audBytes = 0;
+    L.waitSince = 0;
+    c.tLog = addLog('t', '');
+    c.tLog.done = false;
+    c.tLog.aud = c.aud;
+    let n = 0;
+    for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].aud && ++n > 2) delete L.log[i].aud;
+  }
+  if (text) { c.t += text; c.tLog.x = c.t; }
+  L.lastOut = Date.now();
+  if (!L.live) { L.live = true; startClock(); }
+  if (text) paintCaps();
+}
+function finalizeStudent() {
+  const L = S.L, c = L.cur;
+  const x = (c.s || c.interim || '').trim();
+  if (!c.sf && x) { c.sLog = addLog('s', x); c.s = x; c.sfAt = Date.now(); L.confused = 0; }
+  c.interim = '';
+  c.sf = true;
+}
+function finalizeTeacher() {
+  const L = S.L;
+  if (!L) return;
+  const c = L.cur;
+  if (!c.tf && c.tLog) {
+    const e = c.tLog;
+    e.x = c.t.trim();
+    e.done = true;
+    if (!e.x && !(e.aud && e.aud.length)) { const i = L.log.indexOf(e); if (i >= 0) L.log.splice(i, 1); }
+    else if (e.wantTr) translateEntry(e);
+  }
+  c.tf = true;
+  paintCaps();
+  maybeRotate();
+}
+// Google asks to reconnect every few minutes: do it in a pause, so no speech is lost
+function maybeRotate() {
+  const L = S.L;
+  if (!Live.rotate || !L || L.ended || L.paused || !Live.ready) return;
+  if (!L.cur.tf || Snd.remaining() > 0.05 || L.ptt || L.pttEndPending) return;
+  Live.rotate = false;
+  Live.planned = true;
+  Live.connect();
+}
+
+function onToolCall(tc) {
+  const out = [];
+  for (const fc of tc.functionCalls || []) {
+    let result = 'ok';
+    try { result = runTool(fc.name, fc.args || {}) || 'ok'; } catch (e) { result = 'error: ' + e.message; }
+    out.push({ id: fc.id, name: fc.name, response: { result } });
+  }
+  if (out.length) Live.send({ toolResponse: { functionResponses: out } });
+}
+function runTool(name, a) {
+  const L = S.L, str = (v, n = 300) => String(v == null ? '' : v).slice(0, n), arr = (v, n = 12) => Array.isArray(v) ? v.slice(0, n) : [];
+  switch (name) {
+    case 'show_rule': trialDemo(L); addBoard({ k: 'rule', title: str(a.title, 120), lines: arr(a.lines, 8).map(x => str(x, 200)), example: str(a.example, 200) }); return 'shown on the board';
+    case 'show_table': addBoard({ k: 'table', title: str(a.title, 120), cols: arr(a.columns, 6).map(x => str(x, 60)), rows: arr(a.rows, 10).map(r => arr(r, 6).map(x => str(x, 80))) }); return 'shown on the board';
+    case 'show_task': trialDemo(L); addBoard({ k: 'task', prompt: str(a.prompt, 300), options: arr(a.options, 5).map(x => str(x, 120)), picked: null }); return 'shown on the board';
+    case 'show_words': {
+      const w = arr(a.words, 12).map(x => ({ en: str(x && x.en, 80), ru: str(x && x.ru, 80) })).filter(x => x.en);
+      addBoard({ k: 'words', words: w });
+      for (const x of w) if (!L.words.some(y => y.en.toLowerCase() === x.en.toLowerCase())) L.words.push(x);
+      return 'shown on the board';
+    }
+    case 'mark_mistake': {
+      const f = { said: str(a.said, 200), correct: str(a.correct, 200), note: str(a.note, 200) };
+      if (f.said || f.correct) { L.mistakes.push(f); addBoard({ k: 'fix', ...f }); }
+      return 'shown on the board';
+    }
+    case 'park_topic': { const tp = str(a.topic, 120); if (tp && !L.parked.includes(tp)) { L.parked.push(tp); toast('Вернёмся позже: ' + tp); } return 'noted'; }
+    case 'set_stage': return setStage(L, a.stage) ? 'ok' : 'unknown step';
+    case 'test_question': {
+      if (!L.trial) return 'not a trial lesson';
+      const n = Math.max(1, Math.min(9, Math.round(Number(a.number)) || (L.q || 0) + 1));
+      L.q = n;
+      setStage(L, 'test', true);
+      addBoard({ k: 'q', n, level: LV.includes(a.level) ? a.level : '', prompt: str(a.prompt, 300), options: arr(a.options, 4).map(x => str(x, 120)), picked: null });
+      paintStages();
+      return 'shown on the board; now ask it aloud';
+    }
+    case 'set_level': {
+      if (!['A0', ...LV].includes(a.level)) return 'unknown level';
+      L.level = a.level;
+      L.strengths = str(a.strengths, 300);
+      L.focus = arr(a.focus, 3).map(x => str(x, 140)).filter(Boolean);
+      if (L.trial) setStage(L, 'level', true);
+      addBoard({ k: 'level', level: L.level, strengths: L.strengths, focus: L.focus });
+      return 'shown on the board; now tell the student in Russian';
+    }
+    case 'finish_lesson':
+      L.summary = str(a.summary, 700);
+      L.homework = str(a.homework, 400);
+      if (!L.finishing) L.finishing = Date.now();
+      paintStatus();
+      return 'ok, say goodbye now if you have not yet';
+    default: return 'unknown function';
+  }
+}
+// steps only move when the teacher says so, or forward when its tools show the next step began
+function setStage(L, st, forward = false) {
+  const list = stageList(L).map(x => x[0]), i = list.indexOf(st);
+  if (i < 0) return false;
+  if (forward && i <= list.indexOf(L.stage)) return true;
+  L.stage = st;
+  paintStages();
+  return true;
+}
+function trialDemo(L) { if (L.trial && L.stage === 'level') setStage(L, 'demo', true); }
+function addBoard(item) {
+  const L = S.L;
+  L.boards.push(item);
+  L.bi = L.boards.length - 1;
+  paintBoard();
+}
+
+// ---------- lesson ----------
+function startLesson() {
+  if (!S.key) return renderKey();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.WebSocket) { alert('Этот браузер не умеет живой голос. Открой страницу в Safari или Chrome.'); return; }
+  const ctx = new AC({ latencyHint: 'interactive' });
+  ctx.resume().catch(() => {});
+  try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch {}
+  const lesson = nextLesson(), trial = lesson === TRIAL;
+  S.L = {
+    t: teacher(), lesson, len: trial ? 10 : 50, trial, review: trial ? [] : S.parked.slice(0, 4), level: null, strengths: '', focus: [], q: 0, nudged: [],
+    boards: [], bi: 0, mistakes: [], words: [], parked: [], log: [], seq: 0,
+    cur: { t: '', s: '', interim: '', tf: true, sf: true, sfAt: 0, tLog: null, sLog: null, aud: null, audBytes: 0 },
+    stage: trial ? 'hello' : 'warmup', live: false, elapsed: 0, t0: 0, tick: null, warned: trial, timeUp: false, confused: 0, ending: 0, finishing: 0, lastOut: 0, waitSince: 0,
+    mic: true, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0, squelch: false,
+    hold: S.answer === 'hold', ptt: false, pttSent: false, pttEndPending: false, pttAt: 0, pttBuf: [], pre: [], pttTimer: 0, pttEnd: 0
+  };
+  Live.reset();
+  Snd.init(ctx);
+  document.body.classList.add('in-call');
+  renderCall();
+  wake(true);
+  Snd.startMic(onMicChunk)
+    .then(() => { const L = S.L; if (L && !L.ended && !L.paused && !L.failed) Live.connect(); })
+    .catch(err => fatal(micError(err)));
+  requestAnimationFrame(loop);
+}
+// microphone audio: with "Держу кнопку" it goes to Google only while the button is held
+function onMicChunk(buf) {
+  const L = S.L;
+  if (!L || L.ended || L.paused) return;
+  if (!L.hold) { if (L.mic) Live.sendAudio(buf); return; }
+  L.pre.push(buf);
+  if (L.pre.length > 3) L.pre.shift();
+  if (!L.ptt && !L.pttEndPending) return;
+  if (L.pttSent) Live.sendAudio(buf);
+  else if (L.pttBuf.length < 240) L.pttBuf.push(buf);
+}
+const PTT_MIN = 300; // a shorter press is a tap, not speech
+function pttDown() {
+  const L = S.L;
+  if (!L || !L.hold || L.ended || L.paused || L.failed || L.ptt) return;
+  L.ptt = true;
+  // pressed again right after letting go: the same phrase goes on
+  if (L.pttEndPending) { clearTimeout(L.pttEnd); L.pttEndPending = false; paintMic(); return; }
+  L.pttAt = Date.now();
+  L.pttSent = false;
+  L.pttBuf = L.pre.slice(-2);
+  Snd.duck(true);
+  paintMic();
+  clearTimeout(L.pttTimer);
+  L.pttTimer = setTimeout(pttCommit, PTT_MIN);
+}
+function pttCommit() {
+  const L = S.L;
+  if (!L || !L.ptt || L.pttSent || Date.now() - L.pttAt < PTT_MIN - 20) return;
+  if (!Live.ready || !Live.send({ realtimeInput: { activityStart: {} } })) return;
+  L.pttSent = true;
+  Snd.flush();
+  Snd.duck(false);
+  if (!L.cur.tf) L.squelch = true;
+  for (const b of L.pttBuf.splice(0)) Live.sendAudio(b);
+}
+function pttUp() {
+  const L = S.L;
+  if (!L || !L.ptt) return;
+  if (!L.pttSent && Date.now() - L.pttAt >= PTT_MIN - 20) pttCommit();
+  L.ptt = false;
+  clearTimeout(L.pttTimer);
+  if (!L.pttSent) {
+    const tap = Date.now() - L.pttAt < PTT_MIN;
+    L.pttBuf = [];
+    Snd.duck(false);
+    paintMic();
+    toast(tap ? 'Держи кнопку, пока говоришь' : 'Нет связи с учителем. Скажи ещё раз через секунду.');
+    return;
+  }
+  // keep listening a moment: people often let go before the last word ends
+  L.pttEndPending = true;
+  paintMic();
+  L.pttEnd = setTimeout(() => {
+    L.pttEndPending = false;
+    L.squelch = false;
+    if (L.pttSent && Live.send({ realtimeInput: { activityEnd: {} } })) L.waitSince = Date.now();
+    L.pttSent = false;
+    paintMic();
+  }, 300);
+}
+function dropHold() {
+  const L = S.L;
+  L.hold = false; L.ptt = false; L.pttEndPending = false; L.pttSent = false;
+  Snd.duck(false);
+  const b = $('.cb.mic');
+  if (b) b.outerHTML = micBtnHTML();
+  sysNote('Эта модель не умеет отвечать по кнопке: учитель слышит тебя сам.');
+}
+function micError(err) {
+  const n = err && err.name;
+  if (n === 'NotAllowedError' || n === 'SecurityError') return 'Нет доступа к микрофону. Разреши его для этого сайта: в Safari нажми «аА» в адресной строке → Настройки веб-сайта → Микрофон → Разрешить, и начни урок снова.';
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'Микрофон не найден. Подключи наушники с микрофоном или проверь настройки телефона.';
+  return 'Не получилось включить микрофон' + (err && err.message ? ': ' + err.message : '.');
+}
+function startClock() {
+  const L = S.L;
+  clearInterval(L.tick);
+  L.t0 = Date.now() - L.elapsed;
+  L.tick = setInterval(tick, 500);
+  tick();
+}
+function stopClock(L) {
+  if (L.tick) { clearInterval(L.tick); L.tick = null; L.elapsed = Date.now() - L.t0; }
+}
+function tick() {
+  const L = S.L;
+  if (!L || L.ended) return;
+  L.elapsed = Date.now() - L.t0;
+  const left = L.len * 60000 - L.elapsed;
+  paintTimer(left);
+  if (L.trial) for (let i = 0; i < TRIAL_NUDGES.length; i++) {
+    const n = TRIAL_NUDGES[i];
+    if (!L.nudged[i] && L.elapsed >= n.at) { L.nudged[i] = true; if (n.when.includes(L.stage)) Live.sendText(MSG[n.msg]); }
+  }
+  if (!L.warned && left <= 120000) { L.warned = true; Live.sendText(MSG.twoLeft); }
+  if (!L.timeUp && left <= 0) { L.timeUp = true; Live.sendText(MSG.timeUp); }
+  if (L.timeUp && left <= -75000) endLesson('time');
+  const now = Date.now(), quiet = L.cur.tf && Snd.remaining() < 0.05 && now - L.lastOut > 1800;
+  if (L.finishing && (quiet || now - L.finishing > 30000)) return endLesson('finished');
+  if (L.ending && ((quiet && L.lastOut > L.ending && now - L.lastOut > 4000) || now - L.ending > 40000)) return endLesson('ended');
+  maybeRotate();
+}
+function endLesson(how) {
+  const L = S.L;
+  if (!L || L.ended) return;
+  L.ended = true;
+  clearInterval(L.tick);
+  clearTimeout(L.pttTimer);
+  clearTimeout(L.pttEnd);
+  finalizeStudent();
+  const c = L.cur;
+  if (!c.tf && c.tLog) { c.tLog.x = c.t.trim(); c.tLog.done = true; }
+  Live.close();
+  Snd.stop();
+  wake(false);
+  const full = how === 'finished' || how === 'time' || L.elapsed >= L.len * 60000 * 0.6;
+  const log = L.log.filter(e => (e.r === 't' || e.r === 's') && e.x).slice(-120).map(e => e.tr ? { r: e.r, x: e.x, tr: e.tr } : { r: e.r, x: e.x });
+  const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, teacher: L.t.id, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary || '', homework: L.homework || '', mistakes: L.mistakes, words: L.words, parked: L.parked, log, how };
+  const real = L.live && L.elapsed > 15000;
+  if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
+  if (!L.trial && full) S.done[L.lesson.key] = true;
+  // after the trial the course starts at the level found; a full trial without a level starts at A1
+  if (L.trial && L.level) { S.level = L.level; S.trial = true; }
+  else if (L.trial && (how === 'time' || L.elapsed >= L.len * 60000 * 0.6)) S.trial = true;
+  S.parked = [...new Set([...L.parked, ...(full ? S.parked.filter(p => !L.review.includes(p)) : S.parked)])].slice(0, 8);
+  S.pick = null;
+  save();
+  S.L = null;
+  document.body.classList.remove('in-call');
+  if (real) { S.report = rep; renderReport(rep, true); window.scrollTo(0, 0); } else renderHome();
+}
+function fatal(msg, go = '') {
+  const L = S.L;
+  if (!L || L.ended) return;
+  const v = $('#veil');
+  if (!v) return;
+  L.failed = true;
+  stopClock(L);
+  clearTimeout(L.pttTimer); clearTimeout(L.pttEnd);
+  L.ptt = false; L.pttEndPending = false;
+  Live.close();
+  Snd.flush();
+  Snd.duck(false);
+  v.hidden = false;
+  v.innerHTML = `<div class="sheet" role="alertdialog" aria-labelledby="fh"><h3 id="fh">Урок остановился</h3><p>${esc(msg)}</p>${go === 'key' ? '<button class="btn wide" data-act="key-from-call">Ввести ключ заново</button>' : '<button class="btn wide" data-act="retry">Попробовать снова</button>'}<button class="btn gray wide" data-act="quit">Выйти</button></div>`;
+}
+// iPhone stops the sound when a call comes in or the app is hidden: the lesson waits on a pause
+function showResume() { pauseLesson('audio'); }
+function pauseLesson(why = '') {
+  const L = S.L;
+  if (!L || L.ended || L.failed) return;
+  if (!L.paused) {
+    L.paused = true;
+    clearTimeout(L.pttTimer); clearTimeout(L.pttEnd);
+    L.ptt = false; L.pttEndPending = false; L.pttSent = false; L.pttBuf = []; L.squelch = false;
+    stopClock(L);
+    Live.close();
+    Snd.flush();
+    Snd.duck(false);
+    const c = L.cur;
+    if (!c.tf && c.t.trim()) c.t = cutLine(c.t);
+    finalizeTeacher();
+    finalizeStudent();
+    closeType();
+    paintMic();
+    paintStatus();
+  }
+  showPause(why);
+}
+function showPause(why = '') {
+  const L = S.L, v = $('#veil');
+  if (!L || !v) return;
+  v.hidden = false;
+  const left = L.len * 60000 - L.elapsed;
+  v.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ph"><h3 id="ph">${why === 'audio' ? 'Звук на паузе' : 'Пауза'}</h3><p>${why === 'audio' ? 'Телефон приостановил звук.<br>' : ''}${esc(L.lesson.t)}${L.live ? `<br>Осталось ${mmss(left)}` : ''}</p><button class="btn wide" data-act="resume">Продолжить урок</button><button class="btn gray wide" data-act="end">Завершить урок</button></div>`;
+}
+function resumeLesson() {
+  const L = S.L;
+  if (!L || L.ended) return;
+  $('#veil').hidden = true;
+  if (Snd.ctx && Snd.ctx.state !== 'running') Snd.ctx.resume().catch(() => {});
+  wake(true);
+  if (!L.paused) return;
+  L.paused = false;
+  Live.closing = false;
+  Live.tries = 0;
+  if (Live.everReady) { Live.after = MSG.back; L.waitSince = Date.now(); }
+  if (Snd.stream) Live.connect();
+  else Snd.startMic(onMicChunk).then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }).catch(err => fatal(micError(err)));
+  if (L.live) startClock();
+  paintStatus();
+}
+function askEnd() {
+  const L = S.L;
+  if (!L.live || !Live.everReady) return endLesson('quit');
+  const v = $('#veil');
+  v.hidden = false;
+  const short = L.elapsed < 60000;
+  v.innerHTML = `<div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="eh"><h3 id="eh">Завершить урок?</h3><p>${short ? 'Урок только начался, поэтому итогов не будет.' : 'Учитель коротко подведёт итоги и попрощается.'}</p><button class="btn red wide" data-act="end-yes">Завершить</button><button class="btn gray wide" data-act="end-no">${L.paused ? 'Назад' : 'Продолжить урок'}</button></div>`;
+}
+let lock = null;
+async function wake(on) {
+  try {
+    if (on && 'wakeLock' in navigator) lock = await navigator.wakeLock.request('screen');
+    else if (!on && lock) { await lock.release(); lock = null; }
+  } catch {}
+}
+
+// ---------- translations and replays ----------
+async function textModel() {
+  if (S.tmodel) return S.tmodel;
+  if (!textModel.tried) {
+    textModel.tried = true;
+    const r = await checkKey(S.key);
+    if (r.ok && r.tmodel) { S.tmodel = r.tmodel; save(); }
+  }
+  return S.tmodel || 'gemini-2.5-flash-lite';
+}
+async function gTranslate(text) {
+  const model = await textModel();
+  const body = {
+    systemInstruction: { parts: [{ text: 'You translate lines from an English lesson for a Russian-speaking student. Translate the text into natural, simple Russian; keep Russian words as they are. Reply with the translation only.' }] },
+    contents: [{ role: 'user', parts: [{ text }] }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 600 }
+  };
+  const call = async b => {
+    const r = await fetch(`${API_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(S.key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), referrerPolicy: 'no-referrer', cache: 'no-store' });
+    let j = {};
+    try { j = await r.json(); } catch {}
+    return { ok: r.ok, j };
+  };
+  // no thinking for a one-line translation; a model that refuses that setting gets the plain request
+  let res = await call({ ...body, generationConfig: { ...body.generationConfig, thinkingConfig: { thinkingBudget: 0 } } });
+  if (!res.ok) res = await call(body);
+  if (!res.ok) throw new Error((res.j.error && res.j.error.message) || 'failed');
+  const parts = ((((res.j.candidates || [])[0] || {}).content) || {}).parts || [];
+  const out = parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim();
+  if (!out) throw new Error('empty');
+  return out;
+}
+async function translateEntry(e) {
+  const L = S.L;
+  if (!L) return;
+  if (!e || !e.x) return toast('Учитель ещё ничего не сказал');
+  if (!S.trSeen) { S.trSeen = true; save(); }
+  if (e.tr) { e.trHide = !e.trHide; return paintCaps(); }
+  if (e.trBusy || e.trAsked) return;
+  // still speaking: translate the whole line once it ends
+  if (!e.done) { e.wantTr = !e.wantTr; return paintCaps(); }
+  e.wantTr = false;
+  e.trBusy = true;
+  paintCaps();
+  let out = '';
+  try { out = await gTranslate(e.x.slice(0, 2000)); } catch {}
+  e.trBusy = false;
+  if (out) e.tr = out;
+  else if (S.L === L && !L.ended && !L.paused && Live.sendText(MSG.translate(e.x.slice(0, 400)))) { e.trAsked = true; L.waitSince = Date.now(); sysNote('Перевод не загрузился — учитель переведёт голосом'); }
+  else toast('Не получилось перевести. Попробуй ещё раз.');
+  if (S.L === L) paintCaps();
+}
+
+// ---------- call screen ----------
+function micBtnHTML() {
+  const L = S.L;
+  if (L.hold) return `<button class="cb mic ptt" data-act="ptt" aria-label="Удерживай и говори"><span class="ci">${IC.mic}</span><span class="cl">Удерживай</span></button>`;
+  return `<button class="cb mic" data-act="mic" aria-pressed="${L.mic}"><span class="ci">${L.mic ? IC.mic : IC.micOff}</span><span class="cl">${L.mic ? 'Микрофон' : 'Выключен'}</span></button>`;
+}
+function renderCall() {
+  S.screen = 'call';
+  const L = S.L, t = L.t;
+  document.title = L.trial ? 'Пробный урок' : `Урок · ${L.lesson.t}`;
+  lastStatus = '';
+  app.innerHTML = `<section class="call" data-type="false" data-mode="thinking" style="${tv(t)}" aria-label="Урок">
+    ${auraHTML(null, 'id="c-aura"')}
+    <header class="c-top">
+      <ol class="c-prog" id="c-stages" aria-label="Этапы урока"></ol>
+      <div class="c-row"><p class="c-where"><span id="c-step"></span><span id="c-stat" role="status" data-k="wait">Подключаюсь…</span></p><button class="c-time" data-act="pause" aria-label="Пауза">${IC.pause}<span id="c-time"></span></button></div>
+    </header>
+    <div class="stage" id="stage" data-board="false">
+      <div class="hero">${orbHTML(t, 'huge', 'id="c-hero" data-mode="thinking"')}</div>
+      <div class="board" aria-label="Доска"><div class="b-body" id="b-body"></div></div>
+    </div>
+    <div class="side">
+      <div class="caps" id="caps" aria-live="polite"></div>
+      <form class="type" data-form="type" hidden><button type="button" class="x" data-act="type-close" aria-label="Закрыть">${IC.x}</button><input id="c-text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Напиши по-английски"><button type="submit" class="send" aria-label="Отправить">${IC.send}</button></form>
+      <div class="btns">
+        <button class="cb" data-act="confused"><span class="ci">${IC.help}</span><span class="cl">Непонятно</span></button>
+        ${micBtnHTML()}
+        <button class="cb end" data-act="end" aria-label="Завершить урок"><span class="ci">${IC.end}</span><span class="cl">Завершить</span></button>
+      </div>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </div>
+    <div class="veil" id="veil" hidden></div>
+  </section>`;
+  watchCaps($('#caps'));
+  for (const id of ['#caps', '#b-body']) {
+    const e = $(id);
+    e.addEventListener('scroll', edges, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(edges).observe(e);
+  }
+  paintStages(); paintTimer(L.len * 60000); paintBoard(); paintCaps();
+}
+function paintMic() {
+  const L = S.L, b = $('.cb.mic');
+  if (!L || !b) return;
+  if (L.hold) {
+    const on = L.ptt || L.pttEndPending, x = on ? 'Говори…' : 'Удерживай', l = b.querySelector('.cl');
+    b.classList.toggle('held', on);
+    if (l.textContent !== x) l.textContent = x;
+  } else {
+    b.setAttribute('aria-pressed', String(L.mic));
+    b.querySelector('.ci').innerHTML = L.mic ? IC.mic : IC.micOff;
+    b.querySelector('.cl').textContent = L.mic ? 'Микрофон' : 'Выключен';
+  }
+}
+function paintStages() {
+  const L = S.L, el = $('#c-stages');
+  if (!L || !el) return;
+  const list = stageList(L), cur = list.findIndex(x => x[0] === L.stage);
+  const html = list.map(([k, name], i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}><span class="vh">${name}</span></li>`).join('');
+  if (el._h !== html) { el.innerHTML = html; el._h = html; }
+  // where we are, in words: "Тест 2 из 6"
+  const c = list[cur] || list[0], lab = $('#c-step');
+  const lt = c ? `${c[1]}${c[0] === 'test' && L.q ? ` <small>${Math.min(L.q, 6)} из 6</small>` : ''}` : '';
+  if (lab && lab._h !== lt) { lab.innerHTML = lt; lab._h = lt; }
+}
+function paintTimer(left) {
+  const el = $('#c-time');
+  if (!el) return;
+  const s = mmss(left), low = left < 120000;
+  if (el.textContent !== s) { el.textContent = s; const p = $('[data-act=pause]'); if (p) p.setAttribute('aria-label', `Пауза. Осталось ${s}`); }
+  el.classList.toggle('low', low);
+}
+// "Past Simple: irregular verbs" -> bold name, the rest lighter on its own line
+function titleHTML(x) {
+  const m = String(x).match(/^(.{2,40}?)\s*:\s+(.+)$/);
+  return m ? `${esc(m[1])}<span class="soft"><span class="vh">: </span>${esc(m[2])}</span>` : esc(x);
+}
+// the newest sentence of what the teacher is saying stands out
+function lastSentence(x) {
+  const m = x.match(/^([\s\S]*[.!?…]["'»)\]]*\s+)(\S[\s\S]*)$/);
+  return m && m[2].trim().length > 1 ? `<span class="pre">${esc(m[1])}</span>${esc(m[2])}` : esc(x);
+}
+function boardHTML(it) {
+  const opts = it => it.options.length ? `<div class="opts ${it.options.every(o => o.length <= 12) ? 'row' : ''}" style="--n:${it.options.length === 4 ? 2 : Math.min(it.options.length, 3)}">${it.options.map((o, i) => `<button class="opt" data-act="opt" data-v="${i}" aria-pressed="${it.picked === i}">${esc(o)}</button>`).join('')}</div>` : '';
+  switch (it.k) {
+    case 'rule': return `<div class="bi"><h3>${titleHTML(it.title)}</h3><ul>${it.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${it.example ? `<p class="ex">${esc(it.example)}</p>` : ''}</div>`;
+    case 'table': return `<div class="bi"><h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+    case 'task': case 'q': return `<div class="bi"><h3>${esc(it.prompt)}</h3>${opts(it)}</div>`;
+    case 'level': return `<div class="bi"><p class="kick">Твой уровень</p><div class="lv"><b>${esc(it.level)}</b><span>${LV_NAME[it.level] || ''}</span></div>${it.strengths ? `<p class="can">${esc(it.strengths)}</p>` : ''}</div>`;
+    case 'words': return `<div class="bi"><p class="kick">Новые слова</p>${it.words.map(w => `<div class="w"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span></div>`).join('')}</div>`;
+    case 'fix': return `<div class="bi"><p class="kick">Исправление</p><p class="was">${esc(it.said)}</p><p class="now">${esc(it.correct)}</p>${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}</div>`;
+    default: return '';
+  }
+}
+function paintBoard() {
+  const L = S.L, body = $('#b-body');
+  if (!body) return;
+  const n = L.boards.length, it = L.boards[L.bi];
+  // nothing on the board yet: the teacher's orb takes the place
+  $('#stage').dataset.board = n ? 'true' : 'false';
+  const fresh = L.painted !== it;
+  L.painted = it;
+  body.innerHTML = it ? boardHTML(it) : '';
+  if (fresh) body.scrollTop = 0;
+  else if (body.firstElementChild) body.firstElementChild.classList.add('still');
+  edges();
+}
+function edges() {
+  const c = $('#caps'), b = $('#b-body');
+  if (c) c.classList.toggle('up', c.scrollTop > 2);
+  if (b) b.classList.toggle('more', b.scrollHeight - b.scrollTop - b.clientHeight > 6);
+}
+// the conversation: every line stays, newest at the bottom; only changed lines are redrawn
+let capsUser = 0;
+function watchCaps(el) {
+  if (!el) return;
+  const user = () => { capsUser = Date.now(); };
+  el.addEventListener('touchmove', user, { passive: true });
+  el.addEventListener('wheel', user, { passive: true });
+  el.addEventListener('scroll', () => { if (el.scrollHeight - el.scrollTop - el.clientHeight < 24) capsUser = 0; }, { passive: true });
+}
+function capItems() {
+  // only the current exchange: the teacher's newest line and the student's phrase around it
+  const L = S.L, c = L.cur, out = [];
+  const liveS = c.sf ? '' : (c.s + (c.interim ? (c.s ? ' ' : '') + c.interim : '')).trim();
+  const log = L.log.filter(e => (e.r === 't' || e.r === 's') && e.x);
+  let i = -1;
+  for (let k = log.length - 1; k >= 0; k--) if (log[k].r === 't') { i = k; break; }
+  const from = i < 0 ? Math.max(0, log.length - 1) : i > 0 && log[i - 1].r === 's' ? i - 1 : i;
+  const ls = lastS(L);
+  log.slice(from).forEach((e, k) => {
+    if (e.r === 't') {
+      const tr = e.trBusy ? '<p class="tr wait">Перевожу…</p>' : e.wantTr ? '<p class="tr wait">Переведу, когда договорит…</p>' : e.tr && !e.trHide ? `<p class="tr">${esc(e.tr)}</p>` : '';
+      const hint = !tr && !S.trSeen && log.filter(x => x.r === 't').indexOf(e) < 3 ? '<p class="tr-hint">Нажми на фразу — переведу</p>' : '';
+      out.push({ k: e.id, html: `<div class="t-item cur"><p class="t-line" data-act="tr" data-id="${e.id}">${lastSentence(e.x)}</p>${tr}${hint}</div>` });
+    } else {
+      const before = from + k < i, mine = e === ls && !liveS;
+      out.push({ k: e.id, html: `<div class="s-wrap${before ? ' old' : ''}">${mine ? `<button class="s-bub" data-act="fix" aria-label="${esc(e.x)}. Исправить, если учитель услышал не так">${esc(e.x)}${IC.pen}</button>` : `<div class="s-bub">${esc(e.x)}</div>`}</div>` });
+    }
+  });
+  if (liveS) out.push({ k: 'live', html: `<div class="s-wrap"><div class="s-bub live">${esc(liveS)}</div></div>` });
+  if (!out.length) out.push({ k: 'wait', html: `<p class="t-line dim">${!Live.everReady ? 'Подключаюсь к учителю…' : L.hold ? 'Держи кнопку микрофона, пока говоришь, и отпусти, когда закончишь.' : !L.mic ? 'Микрофон выключен.' : 'Говори вслух — учитель тебя слышит. Нажимать ничего не нужно.'}</p>` });
+  if (!L.hold && !L.mic && Live.everReady) out.push({ k: 'type', html: `<div class="tl-wrap"><button class="tlink" data-act="type">${IC.pen}<span>Ответить текстом</span></button></div>` });
+  return out;
+}
+function paintCaps(force) {
+  const L = S.L, el = $('#caps');
+  if (!L || !el) return;
+  const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+  const keep = !force && !atEnd && capsUser && Date.now() - capsUser < 8000;
+  const old = new Map();
+  for (const n of el.children) old.set(n.dataset.k, n);
+  let prev = null;
+  for (const it of capItems()) {
+    let n = old.get(it.k);
+    old.delete(it.k);
+    if (!n || n._h !== it.html) {
+      const t = document.createElement('template');
+      t.innerHTML = it.html;
+      const nn = t.content.firstElementChild;
+      nn.dataset.k = it.k;
+      nn._h = it.html;
+      if (n) n.replaceWith(nn);
+      n = nn;
+    }
+    const want = prev ? prev.nextElementSibling : el.firstElementChild;
+    if (want !== n) el.insertBefore(n, want);
+    prev = n;
+  }
+  for (const n of old.values()) n.remove();
+  if (!keep) el.scrollTop = el.scrollHeight;
+  edges();
+}
+let lastStatus = '';
+function paintStatus(reconnecting) {
+  const L = S.L, el = $('#c-stat');
+  if (!L || !el) return;
+  const talking = Snd.remaining() > 0.06 && !Snd.ducked, waiting = L.waitSince && Date.now() - L.waitSince < 12000;
+  let s, go = false, k = 'listen';
+  if (L.paused) { s = 'Пауза'; k = 'off'; }
+  else if (!Live.ready) { s = reconnecting || Live.everReady ? 'Переподключаюсь…' : 'Подключаюсь…'; k = 'wait'; }
+  else if (L.hold && (L.ptt || L.pttEndPending)) { s = Snd.micLevel > 0.03 ? 'Слышит тебя' : 'Слушает тебя'; go = true; k = 'hear'; }
+  else if (talking) { s = 'Говорит'; k = 'talk'; }
+  else if (L.finishing || L.ending) { s = 'Подводит итоги…'; k = 'wait'; }
+  else if (!L.hold && !L.mic) { s = 'Микрофон выключен'; k = 'off'; }
+  else if (!L.hold && Snd.micLevel > 0.03) { s = 'Слышит тебя'; go = true; k = 'hear'; }
+  else if (waiting) { s = 'Думает…'; k = 'think'; }
+  else if (L.hold) { s = 'Твоя очередь: держи кнопку'; go = true; }
+  else s = 'Слушает тебя';
+  if (s !== lastStatus) {
+    el.textContent = s; el.classList.toggle('go', go); el.dataset.k = k; lastStatus = s;
+    el.parentElement.toggleAttribute('data-alert', k === 'wait');
+    const c = $('#caps'); if (c) c.toggleAttribute('data-wait', k === 'think');
+  }
+}
+function loop() {
+  const L = S.L;
+  if (!L || L.ended) return;
+  const talking = Snd.remaining() > 0.06 && !Snd.ducked;
+  const micOpen = !L.paused && !L.failed && (L.hold ? L.ptt || L.pttEndPending : L.mic);
+  // the teacher's orb: thinking, speaking, hearing you or idle
+  const waiting = !talking && L.waitSince && Date.now() - L.waitSince < 12000;
+  const hearing = !talking && micOpen && Snd.micLevel > 0.03;
+  const mode = L.paused ? 'idle' : !Live.ready || waiting ? 'thinking' : talking ? 'speaking' : hearing ? 'hearing' : 'idle';
+  const o = $('#c-hero');
+  if (o) {
+    const k = (talking ? 1 + Math.min(0.12, Snd.outLevel() * 1.1) : 1).toFixed(3);
+    if (o.dataset.mode !== mode) o.dataset.mode = mode;
+    if (o._k !== k) { o.style.setProperty('--k', k); o._k = k; }
+  }
+  const call = $('.call'), au = $('#c-aura');
+  if (call) {
+    const cm = L.paused ? 'paused' : mode;
+    if (call.dataset.mode !== cm) call.dataset.mode = cm;
+  }
+  if (au) {
+    const want = L.paused ? 0 : talking ? Math.min(1, Snd.outLevel() * 6) : micOpen ? Math.min(1, Snd.micLevel * 9) : 0;
+    L.amp = (L.amp || 0) * 0.85 + want * 0.15;
+    const v = L.amp < 0.01 ? '0' : L.amp.toFixed(2);
+    if (au._v !== v) { au.style.setProperty('--amp', v); au._v = v; }
+  }
+  // the ring around the microphone shows that it hears you
+  const m = $('.cb.mic');
+  if (m) {
+    L.lv = L.lv * 0.6 + (micOpen ? Math.min(1, Snd.micLevel * 9) : 0) * 0.4;
+    m.style.setProperty('--lv', L.lv < 0.01 ? '0' : L.lv.toFixed(3));
+  }
+  paintStatus();
+  requestAnimationFrame(loop);
+}
+function setMic(on) {
+  const L = S.L;
+  L.mic = on;
+  paintMic();
+  if (!on) Live.send({ realtimeInput: { audioStreamEnd: true } });
+  paintStatus();
+  paintCaps();
+}
+function openType(prefill = '', mode = 'say') {
+  const L = S.L, f = $('[data-form=type]'), call = $('.call');
+  if (!f) return;
+  L.typing = mode;
+  f.hidden = false;
+  call.dataset.type = 'true';
+  const i = $('#c-text');
+  i.value = prefill;
+  i.placeholder = mode === 'fix' ? 'Что ты сказал(а) на самом деле?' : 'Напиши по-английски';
+  i.focus();
+}
+function closeType() {
+  const f = $('[data-form=type]'), call = $('.call');
+  if (!f) return;
+  f.hidden = true;
+  call.dataset.type = 'false';
+  if (S.L) S.L.typing = '';
+}
+function cutLine(t) { t = t.trimEnd().replace(/\.+$/, ''); return /[!?…]$/.test(t) ? t : t + '…'; }
+function sysNote(text) { toast(text, 4500); }
+let toastT = 0;
+function toast(msg, ms = 2600) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  // over the row with the step and the time: it never covers the board, the subtitles or a button
+  const box = el.offsetParent, line = $('.c-row') || $('.c-top');
+  if (box && line) {
+    const r = line.getBoundingClientRect(), top = r.top + r.height / 2 - el.offsetHeight / 2 - box.getBoundingClientRect().top;
+    el.style.top = Math.max(0, Math.round(top)) + 'px';
+    el.style.bottom = 'auto';
+  }
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// ---------- Google key form ----------
+async function submitKey() {
+  const i = $('#k'), st = $('#kstat'), btn = $('#kbtn');
+  if (!i || !btn || btn.disabled) return;
+  let key = i.value.trim().replace(/\s+/g, '');
+  if (!key && canPaste()) {
+    let clip = '';
+    try { clip = ((await navigator.clipboard.readText()) || '').trim().replace(/\s+/g, ''); } catch {}
+    // only a Google key leaves the clipboard: other copied text is never sent anywhere
+    if (!/^AIza[0-9A-Za-z_\-]{30,}$/.test(clip)) { st.className = 'status bad'; st.textContent = clip ? 'В буфере обмена нет ключа. Скопируй его в AI Studio ещё раз.' : 'Не получилось вставить. Нажми на поле и выбери «Вставить».'; return; }
+    key = clip;
+    i.value = clip;
+  }
+  if (!key) { st.className = 'status bad'; st.textContent = 'Вставь ключ.'; return; }
+  btn.disabled = true;
+  st.className = 'status';
+  st.textContent = 'Проверяю ключ…';
+  const r = await checkKey(key);
+  btn.disabled = false;
+  if (!r.ok) { st.className = 'status bad'; st.textContent = r.why; btn.textContent = keyBtnLabel(i.value.trim()); return; }
+  S.key = key;
+  S.models = r.models;
+  S.model = pickModel(r.models);
+  S.tmodel = r.tmodel || '';
+  save();
+  st.className = 'status ok';
+  st.textContent = 'Ключ работает.';
+  setTimeout(() => { renderHome(); window.scrollTo(0, 0); }, 500);
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  // a tap beside the teacher list closes it
+  if (e.target.id === 'veil' && S.screen === 'home') { e.target.hidden = true; return; }
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act, v = b.dataset.v, L = S.L;
+  switch (act) {
+    case 'eye': { const i = $('#k'); i.type = i.type === 'password' ? 'text' : 'password'; break; }
+    case 'home': renderHome(); window.scrollTo(0, 0); break;
+    case 'settings': renderSettings(); window.scrollTo(0, 0); break;
+    case 'key': renderKey(); window.scrollTo(0, 0); break;
+    case 'answer': S.answer = v === 'hold' ? 'hold' : 'auto'; save(); renderSettings(); break;
+    case 'teacher': S.teacher = v; save(); renderHome(); break;
+    case 'teachers': openTeachers(); break;
+    case 'lessons': openLessons(); break;
+    case 'sheet-close': $('#veil').hidden = true; break;
+    // a known level skips the trial; "Не знаю" brings it back
+    case 'level': S.level = v; S.trial = v !== '?'; S.pick = null; save(); renderSettings(); break;
+    case 'retrial': S.trial = false; S.pick = null; save(); renderHome(); window.scrollTo(0, 0); break;
+    case 'pick': S.pick = v; save(); renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+    case 'open': { const h = S.history[Number(v)]; if (h) { renderReport(h, false); window.scrollTo(0, 0); } break; }
+    case 'start': startLesson(); break;
+    case 'mic': if (L && !L.hold) setMic(!L.mic); break;
+    case 'ptt': break; // press and hold: see the pointer events below
+    case 'confused':
+      if (!L || !Live.ready) break;
+      L.confused++;
+      Live.sendText(L.confused >= 3 ? MSG.confused3 : MSG.confused);
+      L.waitSince = Date.now();
+      toast(L.confused >= 3 ? 'Хорошо, вернёмся к этому позже' : 'Учитель объяснит по-другому');
+      break;
+    case 'tr': if (L) translateEntry(L.log.find(x => x.id === b.dataset.id)); break;
+    case 'type': if (L) openType('', 'say'); break;
+    case 'pause': if (L) pauseLesson(); break;
+    case 'resume': resumeLesson(); break;
+    case 'end': if (L) askEnd(); break;
+    case 'end-yes':
+      $('#veil').hidden = true;
+      if (!L) break;
+      if (L.elapsed < 60000) { endLesson('quit'); break; }
+      L.ending = Date.now();
+      if (L.paused) { resumeLesson(); Live.after = MSG.end; }
+      else if (!Live.sendText(MSG.end)) endLesson('quit');
+      paintStatus();
+      break;
+    case 'end-no': if (L && L.paused) showPause(); else $('#veil').hidden = true; break;
+    case 'quit': endLesson('quit'); break;
+    case 'retry':
+      if (!L) break;
+      $('#veil').hidden = true;
+      L.failed = false;
+      L.paused = false;
+      Live.tries = 0;
+      Live.closing = false;
+      if (L.live) startClock();
+      if (!Snd.stream) Snd.startMic(onMicChunk).then(() => Live.connect()).catch(err => fatal(micError(err)));
+      else Live.connect();
+      break;
+    case 'key-from-call': endLesson('quit'); renderKey('Ключ не подошёл. Вставь его ещё раз.', true); break;
+    case 'opt': {
+      const it = L && L.boards[L.bi];
+      if (!it || (it.k !== 'task' && it.k !== 'q')) break;
+      it.picked = Number(v);
+      L.confused = 0;
+      paintBoard();
+      Live.sendText(`[Ученик выбрал на доске: «${it.options[it.picked]}»]`);
+      L.waitSince = Date.now();
+      break;
+    }
+    case 'type-close': closeType(); break;
+    case 'fix': if (L) { const se = lastS(L); L.fixing = se; openType(se ? se.x : '', 'fix'); } break;
+  }
+});
+document.addEventListener('submit', e => {
+  const f = e.target;
+  e.preventDefault();
+  if (f.dataset.form === 'key') submitKey();
+  if (f.dataset.form === 'type') {
+    const L = S.L, i = $('#c-text'), x = i.value.trim();
+    if (!L || !x) return;
+    const c = L.cur;
+    if (L.typing === 'fix') {
+      Live.sendText(`[Распознавание ошиблось. На самом деле ученик сказал: «${x}»]`);
+      const se = L.fixing && L.log.includes(L.fixing) ? L.fixing : lastS(L);
+      if (se) se.x = x; else c.sLog = addLog('s', x);
+      c.sfAt = 0;
+    } else {
+      finalizeStudent();
+      Live.sendText(x);
+      c.sLog = addLog('s', x);
+      c.s = x; c.sf = true; c.sfAt = 0;
+      L.confused = 0;
+    }
+    L.fixing = null;
+    L.waitSince = Date.now();
+    i.value = '';
+    closeType();
+    paintCaps(true);
+  }
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.input;
+  if (k === 'name') { S.name = e.target.value.trim().slice(0, 40); save(); }
+  if (k === 'key') { const b = $('#kbtn'); if (b && !b.disabled) b.textContent = keyBtnLabel(e.target.value.trim()); }
+});
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.input;
+  if (k === 'model') { S.model = e.target.value; save(); }
+});
+// a whole key pasted into the field is checked at once
+document.addEventListener('paste', e => {
+  if (!e.target || e.target.id !== 'k') return;
+  const t = ((e.clipboardData && e.clipboardData.getData('text')) || '').trim();
+  if (KEY_RE.test(t)) { e.preventDefault(); e.target.value = t; submitKey(); }
+});
+// hold to talk: finger or mouse on the big button, or the space bar on a computer
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('[data-act=ptt]');
+  if (!b || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  e.preventDefault();
+  try { b.setPointerCapture(e.pointerId); } catch {}
+  pttDown();
+});
+const pttRelease = () => { if (S.L && S.L.ptt) pttUp(); };
+document.addEventListener('pointerup', pttRelease);
+document.addEventListener('pointercancel', pttRelease);
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-act=ptt]')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  const L = S.L;
+  if (!L || L.ended || !L.hold || e.code !== 'Space' || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (!$('#veil').hidden) return;
+  e.preventDefault();
+  pttDown();
+});
+document.addEventListener('keyup', e => { if (e.code === 'Space' && S.L && S.L.ptt) { e.preventDefault(); pttUp(); } });
+document.addEventListener('keydown', e => {
+  const L = S.L;
+  if (!L || L.ended || L.typing || e.repeat || e.altKey || e.ctrlKey || e.metaKey || !/^[a-z]$/i.test(e.key)) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (!$('#veil').hidden) return;
+  e.preventDefault();
+  openType(e.key, 'say');
+});
+document.addEventListener('keydown', e => {
+  const L = S.L;
+  if (!L || L.ended || L.typing || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (!$('#veil').hidden) return;
+  const i = L.bi + (e.key === 'ArrowRight' ? 1 : -1);
+  if (i >= 0 && i < L.boards.length) { e.preventDefault(); L.bi = i; paintBoard(); }
+});
+// swipe the board left and right
+let swipe = null;
+document.addEventListener('touchstart', e => {
+  swipe = null;
+  const body = e.target.closest && e.target.closest('#b-body');
+  if (!body || !S.L || e.touches.length !== 1) return;
+  const tw = e.target.closest('.tw');
+  if (tw && tw.scrollWidth > tw.clientWidth + 2) return;
+  swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() };
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const sw = swipe, L = S.L;
+  swipe = null;
+  if (!sw || !L || !e.changedTouches.length) return;
+  const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+  if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6 || Date.now() - sw.at > 900) return;
+  const i = L.bi + (dx < 0 ? 1 : -1);
+  if (i >= 0 && i < L.boards.length) { L.bi = i; paintBoard(); }
+}, { passive: true });
+// the lesson waits while the app is in the background, so no minutes are lost
+document.addEventListener('visibilitychange', () => {
+  const L = S.L;
+  if (!L || L.ended) return;
+  if (document.visibilityState === 'hidden') pauseLesson('hidden');
+  else wake(true);
+});
+window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) { Live.close(); } });
+
+// the on-screen keyboard shrinks the visible area on phones: keep the call inside it
+function fitViewport() {
+  const vv = window.visualViewport, r = document.documentElement.style;
+  if (!vv) return;
+  r.setProperty('--vvh', vv.height + 'px');
+  r.setProperty('--vvt', vv.offsetTop + 'px');
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
+fitViewport();
+if (S.key) renderHome(); else renderKey();
+</script>
+</body>
+</html>
