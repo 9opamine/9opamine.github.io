@@ -29,8 +29,10 @@
 --lift:0 1px 2px light-dark(rgba(20,20,40,.04),transparent),0 18px 40px -26px light-dark(rgba(40,40,90,.34),rgba(0,0,0,.8));
 --blur:saturate(170%) blur(24px);
 --o1:#ffd9b8;--o2:#ff7d6b;--o3:#f2497e;--o4:#b89cff;--tint:var(--fill);--ring:rgba(140,140,160,.3);
---font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
---fontd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Display",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+--font:Onest,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--fontd:Onest,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @supports (color:color-mix(in srgb,red,blue)){.page,.call,.sheet{--tint:color-mix(in srgb,var(--o2) 14%,transparent);--ring:color-mix(in srgb,var(--o2) 40%,transparent)}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -225,19 +227,91 @@ button.next{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 #c-time.low{color:var(--red)}
 .ckp{flex:none;width:34px;height:34px;margin:0 3px 0 4px;border:0;border-radius:50%;background:var(--field);color:var(--ink);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--sep)}
 .ckp svg{width:13px;height:13px}
-.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:var(--col);margin:0 auto}
-.hero{flex:1;min-height:0;display:grid;place-items:center}
-.stage[data-board=true] .hero,.stage[data-board=false] .board{display:none}
-/* something on the board: it sits at the top, under the steps */
-.stage[data-board=true]{justify-content:flex-start}
-.board{position:relative;flex:0 1 auto;min-height:0;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:28px;box-shadow:var(--lift);display:flex;flex-direction:column;overflow:hidden;animation:rise .3s ease-out}
-.b-body{flex:1 1 auto;min-height:0;overflow:auto;padding:24px 22px 22px;overscroll-behavior:contain;touch-action:pan-y}
-.b-body>.bi>:first-child{margin-right:40px}
-.b-pin{position:absolute;top:12px;right:12px;z-index:1;width:38px;height:38px;border:0;border-radius:50%;background:var(--fill);color:var(--ink2);display:grid;place-items:center;transition:background .15s,color .15s}
-.b-pin svg{width:17px;height:17px}
-.b-pin[aria-pressed=true]{background:var(--solid);color:var(--on)}
-.stage[data-peek] .b-pin{top:14px;right:58px}
-.b-body.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
+.stage{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);width:100%;max-width:var(--col);margin:0 auto;container:stage/inline-size;transition:opacity .45s ease,filter .45s ease}
+.hero{grid-area:1/1/3/2;min-height:0;display:grid;place-items:center;transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.stage[data-board=true] .hero{opacity:0;transform:scale(.84);visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .45s ease,visibility 0s .45s}
+/* the board: one to four cards; on a phone they lie in a row to swipe, on a computer side by side */
+.desk{grid-area:1/1;position:relative;min-height:0;display:flex;align-items:flex-start;align-items:safe center;gap:12px;margin:0 -14px;padding:2px 14px 8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.desk::-webkit-scrollbar{display:none}
+.stage[data-board=false] .desk{visibility:hidden;pointer-events:none;transition:visibility 0s .6s}
+.bcard{position:relative;flex:0 0 100%;scroll-snap-align:center;min-height:0;max-height:100%;display:flex;flex-direction:column;border-radius:28px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim);overflow:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.desk:not([data-n="1"]) .bcard{flex-basis:calc(100% - 34px)}
+.bcard.fresh{animation:cardin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.stage[data-board=false] .bcard{opacity:0;transform:translateY(22px) scale(.94)}
+.bc-h{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:8px 8px 2px 22px}
+.bc-k{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-k svg{flex:none;width:15px;height:15px}
+.bc-s{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;animation:badge .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes badge{from{opacity:0;transform:scale(.6)}}
+.bc-s svg{width:14px;height:14px}
+.bc-s.ok{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
+.bc-s.try{background:var(--tint);color:var(--ink)}
+.bc-s.bad{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.bc-s.done{background:var(--fill);color:var(--ink2)}
+.bc-x{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--ink3);display:grid;place-items:center;transition:background .2s,color .2s}
+.bc-x:hover{background:var(--fill);color:var(--ink)}
+.bc-x svg{width:16px;height:16px}
+.bc-x[aria-pressed=true]{background:var(--solid);color:var(--on)}
+.bc-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 22px 22px;scrollbar-width:thin;touch-action:pan-x pan-y}
+.bc-b.tail{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 36px),transparent)}
+.bcard .bi{animation:none}
+.dots{grid-area:2/1;display:flex;justify-content:center;gap:6px;padding:10px 0 0;transition:opacity .3s}
+.dots[hidden]{display:none}
+.dot{position:relative;width:7px;height:7px;padding:0;border:0;border-radius:4px;background:var(--ink3);transition:width .3s ease,background .3s ease}
+.dot::before{content:"";position:absolute;inset:-12px -6px}
+.dot[aria-current=true]{width:20px;background:var(--ink)}
+.stage[data-board=false] .dots{opacity:0;pointer-events:none}
+/* a task: the sentence with its gap, the options; after the answer the hint, the right answer, the points */
+.tp{font:500 24px/1.32 var(--fontd);letter-spacing:-.018em;margin:4px 0 0;overflow-wrap:anywhere}
+.blank{display:inline-block;width:2.6em;height:1em;margin:0 .1em;border-bottom:2.5px solid var(--o2);vertical-align:-.14em}
+.fill{font-weight:600;color:var(--green);border-bottom:2.5px solid currentColor;padding:0 .08em}
+.hint{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;padding:12px 14px;border-radius:16px;background:var(--tint);font-size:16px;line-height:1.42;animation:rise .4s ease-out}
+.hint svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--o2)}
+.ans{margin:16px 0 0;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--red) 9%,transparent);font:600 19px/1.35 var(--fontd);letter-spacing:-.01em;animation:rise .4s ease-out}
+.ans.ok{background:color-mix(in srgb,var(--green) 11%,transparent)}
+.ans small{display:block;margin-bottom:3px;font:600 11.5px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.goal{font:500 22px/1.38 var(--fontd);letter-spacing:-.015em;margin:4px 0 0}
+.goal+.small{margin-top:10px}
+.scene{margin:2px 0 12px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.say{margin:0 0 16px;font:500 21px/1.35 var(--fontd);letter-spacing:-.015em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0}
+.stats div{display:grid;gap:4px;padding:14px 8px;border-radius:18px;background:var(--fill);text-align:center}
+.stats b{font:600 26px/1 var(--fontd);letter-spacing:-.02em}
+.stats small{font-size:13px;color:var(--ink2)}
+.score{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--green);font-size:14.5px;font-weight:600}
+.score svg{width:15px;height:15px}
+/* the teacher, small, in the top row while the board is up; points for right answers */
+.c-row>.c-where{flex:1 1 auto}
+.c-row .c-pill{margin-left:0}
+.c-mini{display:none;flex:none;margin-right:-4px}
+.c-mini .orb{--s:24px}
+.call.desk-on .c-mini{display:block;animation:pop .4s ease-out}
+.c-xp{gap:5px;padding:0 13px 0 11px;font-weight:600;font-variant-numeric:tabular-nums;cursor:default}
+.c-xp svg{color:#f5b301}
+.c-xp i{font-style:normal;font-size:13px;color:var(--o2)}
+.c-xp i:empty{display:none}
+.c-xp.bump{animation:pulse .9s ease-out}
+.plusxp{position:absolute;z-index:8;font:700 21px/1 var(--fontd);color:var(--green);pointer-events:none;white-space:nowrap;animation:plusxp 1.15s cubic-bezier(.2,.8,.2,1) forwards;text-shadow:0 2px 12px light-dark(rgba(255,255,255,.95),rgba(0,0,0,.7))}
+@keyframes plusxp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-90%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-280%) scale(1)}}
+/* the tasks of the lesson: on the left on a wide screen, in the notes on a phone */
+.tk-list{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.tk{display:flex;align-items:flex-start;gap:12px;padding:9px 10px;border-radius:14px;font-size:15px;line-height:1.38;transition:background .35s ease}
+.tk-i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:12.5px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;transition:background .35s ease,color .35s ease}
+.tk-i svg{width:14px;height:14px}
+.tk-t{flex:1;min-width:0;padding-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tk.cur{background:var(--tint)}
+.tk.cur .tk-i{background:var(--solid);color:var(--on)}
+.tk.ok .tk-i{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.tk.bad .tk-i{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.tk.ok .tk-t,.tk.bad .tk-t,.tk.done .tk-t{color:var(--ink2)}
+.tk-more{padding:8px 10px 2px 48px;font-size:14px;color:var(--ink3)}
+.nlist .tk-list{padding:0 4px 4px}
+.lrail{display:none}
+/* the history of the conversation opens over the board: everything else goes into the fog */
+.lrail,.rail{transition:opacity .45s ease,filter .45s ease}
+.call.hist-g .stage{opacity:.55;filter:blur(1.5px)}
+.call.hist .stage,.call.hist .lrail,.call.hist .rail{opacity:.28;filter:blur(5px)}
 .bi{animation:rise .3s ease-out}
 .bi.still{animation:none}
 .bi h3{font:600 25px/1.2 var(--fontd);letter-spacing:-.028em;margin:2px 0 14px}
@@ -256,6 +330,9 @@ button.next{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 .opts.row .opt{text-align:center;padding-inline:6px}
 .opt{min-height:56px;border-radius:18px;border:1px solid var(--sep);background:var(--field);text-align:left;padding:10px 16px;font-size:17px;transition:background .15s,color .15s}
 .opt[aria-pressed=true]{background:var(--solid);color:var(--on);border-color:transparent}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 13%,var(--field));color:var(--ink)}
+.opt.wrong{border-color:color-mix(in srgb,var(--red) 55%,transparent);background:var(--field);color:var(--ink2);text-decoration:line-through}
+.opt:disabled{cursor:default}
 .w{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:17px}
 .w+.w{border-top:1px solid var(--sep)}
 .w b{font-weight:600}
@@ -275,12 +352,15 @@ button.next{width:100%;border:0;text-align:left;color:inherit;font:inherit;curso
 /* what was said before stays out of sight: a mouse over the subtitles shows the last two lines, scrolling back shows all of them, the oldest fading into fog */
 .caps .old{display:none}
 .capsbox.open{height:var(--capsH,auto)}
-.capsbox.open .caps{position:absolute;left:0;right:0;bottom:0;max-height:var(--capsMax,60vh);padding:16px 14px 8px;border-radius:26px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim);animation:pop .2s ease-out}
-.capsbox.glance .old[data-d]{display:grid;opacity:var(--fo,1);animation:fogin .35s ease-out}
+.capsbox.open .caps{position:absolute;left:0;right:0;bottom:0;max-height:var(--capsMax,60vh);padding:16px 14px 8px;border-radius:26px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim);animation:capsbg .35s ease-out;transition:background-color .3s ease,box-shadow .3s ease}
+@keyframes capsbg{from{background-color:transparent;box-shadow:none}}
+.capsbox.bgout .caps{background-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.capsbox.fading .old{opacity:0!important;filter:blur(3px);transition:opacity .2s ease,filter .2s ease}
+.capsbox.glance .old[data-d]{display:grid;opacity:var(--fo,1);animation:fogin .5s ease-out}
 .capsbox.glance .old[data-d="1"]{--fo:.6}
 .capsbox.glance .old[data-d="2"]{--fo:.3}
 .capsbox.glance .caps{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);mask-image:linear-gradient(to bottom,transparent,#000 36px)}
-.capsbox.scroll .old{display:grid;animation:fogin .35s ease-out}
+.capsbox.scroll .old{display:grid;animation:fogin .5s ease-out}
 .capsbox.scroll .caps{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.16) 12%,rgba(0,0,0,.6) 30%,#000 50%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.16) 12%,rgba(0,0,0,.6) 30%,#000 50%)}
 .capsbox.scroll .caps::before{content:"";flex:none;height:calc(var(--capsMax,60vh) * .42)}
 @keyframes fogin{from{opacity:0;filter:blur(4px)}}
@@ -426,6 +506,34 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
 .wp-acts .btn[aria-pressed=true]{background:var(--solid);color:var(--on)}
 .selbar{position:fixed;z-index:59;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--solid);color:var(--on);font-size:15px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);animation:pop .15s ease-out}
 .selbar svg{width:17px;height:17px}
+/* rewards on the home screen and after a lesson */
+.hstats{display:flex;align-items:center;margin-right:auto;min-height:44px;padding:0 4px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 0 0 1px var(--rim)}
+.hstat{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.hstat .pe{font-size:18px;line-height:1}
+button.hstat:active{transform:scale(.96)}
+.hstat svg{width:17px;height:17px;color:#f5b301}
+.hstat.fire svg{color:var(--o2)}
+.palgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 14px;max-height:min(56vh,520px);overflow-y:auto}
+.pal{display:grid;justify-items:center;gap:4px;padding:16px 10px 14px;border-radius:20px;background:var(--fill);text-align:center}
+.pal .pe{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--field);font-size:30px;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
+.pal b{font-size:15px;font-weight:600}
+.pal small{font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.pal i{font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.pal.off .pe{background:none;box-shadow:inset 0 0 0 1.5px var(--sep);color:var(--ink3);font-size:20px;font-weight:600}
+.pal.off b{color:var(--ink2)}
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px!important}
+.gain div{display:grid;gap:4px;justify-items:center;padding:10px 4px;text-align:center}
+.gain b{display:inline-flex;align-items:center;gap:6px;font:600 24px/1 var(--fontd);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gain b svg{width:20px;height:20px;color:#f5b301}
+.gain small{font-size:13px;color:var(--ink2)}
+.newpal{display:grid;gap:12px}
+.np{display:flex;align-items:center;gap:14px}
+.np .pe{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--field);font-size:32px;box-shadow:0 10px 24px -16px rgba(0,0,0,.55);animation:palin .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes palin{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+.np>span:last-child{display:grid;gap:2px;line-height:1.35}
+.np b{font-size:16px}
+.np small{font-size:14px;color:var(--ink2)}
+.np i{font-size:14px;color:var(--ink2)}
 /* my words and notes */
 .wtabs{margin:6px 0 18px}
 .wr{display:flex;align-items:center;gap:10px;padding:12px 8px 12px 18px;min-height:60px}
@@ -485,16 +593,21 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
 @media (prefers-reduced-motion:reduce){.orb .sph,.orb .sph i,.orb .halo,.call>.aura,#c-stat::before,.caps[data-wait]::after{animation:none!important}}
 /* computer: the same call in one calm column, a little larger */
 @media (min-width:900px){
-  .call{--col:680px;gap:14px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .call{--col:760px;gap:14px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   .t-line{font-size:26px}
   .caps{max-height:clamp(140px,calc(var(--vvh,100dvh) * .28),300px)}
-  /* a computer has room: the board at the top, the whole conversation below it down to the buttons */
-  .stage[data-board=true]{flex:0 0 auto;max-height:58%}
-  .stage[data-board=true]~.side .capsbox{flex:1 1 0;min-height:120px}
-  .stage[data-board=true]~.side .caps,.stage[data-board=true]~.side .capsbox.open .caps{position:absolute;left:0;right:0;bottom:0;max-height:100%}
-  .stage[data-board=true]~.side .capsbox.open{height:auto}
-  .bi h3{font-size:30px}
-  .bi ul{font-size:20px}
+  .desk{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-content:safe center;align-items:stretch;gap:16px;margin:0;padding:2px 2px 10px;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;overscroll-behavior:contain;scrollbar-width:thin}
+  .desk[data-n="1"]{width:100%;max-width:760px;justify-self:center}
+  .bcard{max-height:min(66vh,640px)}
+  .desk:not([data-n="1"]) .bcard{max-height:min(48vh,460px)}
+  .dots{display:none!important}
+  .stage[data-board=false] .bcard[data-side=l]{transform:translateX(-24%) scale(.9)}
+  .stage[data-board=false] .bcard[data-side=r]{transform:translateX(24%) scale(.9)}
+  .bc-h{padding:10px 10px 2px 26px}
+  .bc-b{padding:2px 26px 26px}
+  .tp{font-size:28px}
+  .bi h3{font-size:26px}
+  .bi ul{font-size:19px}
   .orb.huge{--s:clamp(170px,30vh,260px)}
   .page.home{max-width:520px}
   .dock>*{max-width:420px}
@@ -542,13 +655,35 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
   .home .next{margin-top:18px}
 }
 @media (max-width:359px){.page{padding-left:16px;padding-right:16px}h1{font-size:30px}.btns{grid-template-columns:repeat(3,84px);gap:6px}}
+@container stage (min-width:640px){
+  .desk:not([data-n="1"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desk[data-n="3"]>.bcard:first-child{grid-column:1/-1}
+}
 /* a wide screen: the lesson in the middle; the notes and pinned windows in a column on the right, the two centred together */
 @media (min-width:1100px){
-  .call{--side:max(24px,calc((100vw - 1056px) / 2));padding-left:var(--side);padding-right:var(--side);transition:padding .45s ease}
-  .call.rail-on{padding-right:calc(var(--side) + 376px)}
+  .call{--rw:clamp(264px,21vw,340px);display:grid;grid-template-columns:var(--rw) minmax(0,1fr) var(--rw);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"lrail top rail" "lrail stage rail" "lrail caps rail" "lrail btns rail";column-gap:clamp(20px,2.2vw,36px);row-gap:12px;padding-left:max(24px,2vw);padding-right:max(24px,2vw)}
+  .call{transition:grid-template-columns .6s cubic-bezier(.2,.8,.2,1)}
+  .call:not(.rail-on):not(.lr-on){grid-template-columns:0px minmax(0,1fr) 0px}
+  .c-top{grid-area:top;max-width:760px;transition:max-width .5s cubic-bezier(.2,.8,.2,1)}
+  .stage{grid-area:stage;max-width:1040px}
+  .capsbox{grid-area:caps;max-width:760px}
+  .type,.btns{grid-area:btns}
+  .type{max-width:760px}
   #c-notes{display:none!important}
-  .rail{flex-direction:column;gap:12px;position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:var(--side);bottom:24px;width:344px;z-index:2;animation:pop .3s ease-out}
-  .call.rail-on .rail{display:flex}
+  .lrail,.rail{display:flex;flex-direction:column;gap:12px;min-height:0;position:relative}
+  .lrail{grid-area:lrail}
+  .rail{grid-area:rail}
+  .tkw{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:28px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift),inset 0 0 0 1px var(--rim);overflow:hidden;animation:pop .35s ease-out}
+  .tkw[hidden]{display:none}
+  .tk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:20px 22px 2px}
+  .tk-h .nc-h{padding:0}
+  .tk-n{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .tk-xp{display:flex;align-items:center;gap:7px;padding:4px 22px 10px;font-size:14.5px;color:var(--ink2)}
+  .tk-xp svg{width:16px;height:16px;color:#f5b301}
+  .tk-xp b{color:var(--ink);font-weight:600}
+  .tk-xp .hot{display:inline-flex;align-items:center;gap:4px;margin-left:6px;color:var(--o2);font-weight:600}
+  .tk-xp .hot svg{color:var(--o2)}
+  .lrail .tk-list{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 16px;scrollbar-width:thin}
   .rail.drop{outline:2px dashed var(--o2);outline-offset:6px;border-radius:30px}
   .dwins{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
   .dwins:empty{display:none}
@@ -557,8 +692,8 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
   .nc-h{padding:20px 22px 8px;font:600 19px/1.2 var(--fontd);letter-spacing:-.02em}
   .nc-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 16px;scrollbar-width:thin}
   .nc-list.up{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px);mask-image:linear-gradient(to bottom,transparent,#000 28px)}
-  .nc-list.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
-  .nc-list.up.more{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+  .nc-list.tail{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+  .nc-list.up.tail{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
   .nc-list .ncard{display:block;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:20px;background:var(--fill);text-align:left;cursor:pointer}
   .nc-list .ncard[aria-current=true]{box-shadow:inset 0 0 0 2px var(--o2)}
   .nc-list .ncard.past{display:grid;gap:2px;padding:12px 16px}
@@ -574,6 +709,11 @@ details.card summary{font-weight:600;cursor:pointer;min-height:28px}
   .nc-list .nh{margin:16px 6px 8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
   .nc-empty{margin:4px 10px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
 }
+@media (min-width:1100px){.call:not([data-dn="1"]) .c-top{max-width:1040px}}
+@media (prefers-reduced-motion:no-preference){.ncard.in{animation:ncin .6s cubic-bezier(.2,.8,.2,1) both}}
+.hhero .orb{pointer-events:none}
+@media (max-width:430px){.htop .hstats~.hpill span{display:none}.htop .hstats~.hpill{padding:0 14px 0 13px}}
+@keyframes ncin{from{opacity:0;transform:translateX(-22px) scale(.97)}}
 </style>
 </head>
 <body>
@@ -617,7 +757,10 @@ const IC = {
   pin: sv('<path d="M12 16.5V21"/><path d="M8.5 3.5h7M9.5 3.5v5.2L6.5 13v1.5h11V13l-3-4.3V3.5"/>'),
   float: sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><rect x="11.5" y="11" width="6.5" height="5.5" rx="1.2"/>'),
   dock: sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M14.5 4.5v15"/>'),
-  minus: sv('<path d="M6 12h12"/>', 'stroke-width="2.4"')
+  minus: sv('<path d="M6 12h12"/>', 'stroke-width="2.4"'),
+  star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.75 5.75 6.3.8-4.62 4.37 1.18 6.25L12 16.9l-5.61 3.07 1.18-6.25L2.95 9.35l6.3-.8z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.2c.5 3.1-1.5 4.8-3 6.6C8.1 10.6 7 12.4 7 14.6a5 5 0 0 0 10 0c0-2.3-1-3.8-2.1-5 .1 1.4-.4 2.5-1.4 3 .5-3.3-.4-6.8-.9-10.4z"/></svg>',
+  cards: sv('<rect x="3.5" y="6" width="11" height="13.5" rx="2.5"/><path d="M8 3.5h8.5A3.5 3.5 0 0 1 20 7v9"/>')
 };
 
 // each teacher = a character, a Gemini voice and a colour; the face is an abstract orb
@@ -668,10 +811,371 @@ const TRIAL_NUDGES = [
   { at: 540000, when: ['hello', 'test', 'level', 'demo', 'questions'], msg: 'trialBye' }
 ];
 
+// ---------- lesson material ----------
+// The trial's placement test: three questions a level, from easy to hard. The teacher asks them word for word and
+// picks each next one by the answers; the app knows the right answers and shows every question on the screen.
+const TEST_BANK = [
+  { id: 'A1-1', lv: 'A1', p: 'I ___ from Russia.', o: ['am', 'is', 'are'], a: 'am' },
+  { id: 'A1-2', lv: 'A1', p: 'My sister ___ a teacher.', o: ['am', 'is', 'are'], a: 'is' },
+  { id: 'A1-3', lv: 'A1', p: 'Переведи: «Мы друзья».', a: 'We are friends.' },
+  { id: 'A2-1', lv: 'A2', p: 'Yesterday I ___ to the cinema.', o: ['go', 'went', 'gone'], a: 'went' },
+  { id: 'A2-2', lv: 'A2', p: '___ you see the match last night?', o: ['Do', 'Did', 'Were'], a: 'Did' },
+  { id: 'A2-3', lv: 'A2', p: 'Переведи: «Я не работал вчера».', a: "I didn't work yesterday." },
+  { id: 'B1-1', lv: 'B1', p: 'I ___ here since 2020.', o: ['live', 'lived', 'have lived'], a: 'have lived' },
+  { id: 'B1-2', lv: 'B1', p: 'If it rains tomorrow, we ___ at home.', o: ['stay', 'will stay', 'would stay'], a: 'will stay' },
+  { id: 'B1-3', lv: 'B1', p: 'Have you ever been abroad? Tell me about it.', open: true },
+  { id: 'B2-1', lv: 'B2', p: 'I wish I ___ more free time.', o: ['have', 'had', 'will have'], a: 'had' },
+  { id: 'B2-2', lv: 'B2', p: 'By the time we arrived, the film ___.', o: ['started', 'has started', 'had started'], a: 'had started' },
+  { id: 'B2-3', lv: 'B2', p: 'What is one thing you regret not doing? What would have happened if you had done it?', open: true },
+  { id: 'C1-1', lv: 'C1', p: 'Not only ___ late, but he also forgot the documents.', o: ['he was', 'was he', 'he were'], a: 'was he' },
+  { id: 'C1-2', lv: 'C1', p: '___ you need any help, just let me know.', o: ['Should', 'Would', 'Will'], a: 'Should' },
+  { id: 'C1-3', lv: 'C1', p: 'What do you think will be the biggest change in your field in the next ten years?', open: true }
+];
+const testQ = id => TEST_BANK.find(q => q.id === String(id || '').trim().toUpperCase()) || null;
+// a ready mini-lesson for the trial at each level, in the same shape as the material the app prepares for a course lesson
+const mkPack = (goal, rule, table, words, tasks, role) => ({ goal, rule, table, words: words.map(([en, ru]) => ({ en, ru })), tasks: tasks.map(([k, p, o, a, h]) => ({ k, p, o, a, h })), role });
+const DEMO = {
+  A1: mkPack('Сможешь сказать, кто ты, откуда и чем занимаешься',
+    { title: 'to be: am, is, are', lines: ['I → am', 'he, she, it → is', 'you, we, they → are', 'Без глагола нельзя: «Я врач» → I am a doctor'], example: "I'm Alex. I'm from Kazan. My sister is a nurse." },
+    { title: 'to be', cols: ['', 'да', 'нет'], rows: [['I', 'I am', "I'm not"], ['he, she, it', 'she is', "she isn't"], ['you, we, they', 'we are', "we aren't"]] },
+    [['job', 'работа'], ['from', 'из (откуда)'], ['married', 'женат, замужем'], ['friend', 'друг, подруга'], ['city', 'город']],
+    [['choose', 'I ___ a manager.', ['am', 'is', 'are'], 'am', 'I → am'],
+      ['choose', 'My brother ___ a driver.', ['am', 'is', 'are'], 'is', 'brother — это he → is'],
+      ['choose', 'They ___ at home now.', ['am', 'is', 'are'], 'are', 'they → are'],
+      ['translate', 'Она врач.', [], 'She is a doctor.', 'she → is, и не забудь a перед профессией'],
+      ['answer', 'Where are you from? What is your job?', [], "I'm from … . I'm a … .", 'Начни с I am / I\'m']],
+    { scene: 'Вечеринка: ты знакомишься с новым человеком', start: "Hi! I'm {name}. I'm from London. And you?", phrases: ["I'm …", "I'm from …", "I'm a …", 'Nice to meet you!'] }),
+  A2: mkPack('Сможешь рассказать, как прошли твои выходные',
+    { title: 'Past Simple: went, saw, bought', lines: ['Прошлое: вчера, на выходных, год назад', 'Обычные глаголы: + ed (work → worked)', 'Неправильные учим: go → went, see → saw, buy → bought', 'Вопрос и «нет» — через did: Did you go? I didn\'t go.'], example: 'Last weekend I went to the cinema and saw a new film.' },
+    { title: 'Частые неправильные глаголы', cols: ['сейчас', 'в прошлом', 'перевод'], rows: [['go', 'went', 'идти, ехать'], ['see', 'saw', 'видеть'], ['buy', 'bought', 'покупать'], ['meet', 'met', 'встречать'], ['eat', 'ate', 'есть']] },
+    [['last weekend', 'в прошлые выходные'], ['yesterday', 'вчера'], ['ago', 'назад (two days ago)'], ['trip', 'поездка']],
+    [['choose', 'Last Sunday I ___ to the park.', ['go', 'went', 'gone'], 'went', 'Прошлое время: go → went'],
+      ['choose', 'We ___ a great film last night.', ['see', 'saw', 'seen'], 'saw', 'see → saw'],
+      ['choose', '___ you buy anything yesterday?', ['Do', 'Did', 'Were'], 'Did', 'Вопрос в прошлом — с did'],
+      ['fix', "I didn't went to work.", [], "I didn't go to work.", "После didn't глагол в начальной форме"],
+      ['translate', 'В субботу я встретил старого друга.', [], 'On Saturday I met an old friend.', 'meet → met']],
+    { scene: 'Понедельник: коллега спрашивает про твои выходные', start: 'Hi! How was your weekend? What did you do?', phrases: ['I went to …', 'I saw …', 'It was great / boring', 'What about you?'] }),
+  B1: mkPack('Сможешь рассказать о своём опыте и уточнить, когда это было',
+    { title: 'Present Perfect или Past Simple', lines: ['Present Perfect — опыт или результат, когда — не важно: I have been to Spain.', 'Past Simple — известно, когда: I went there in 2019.', 'ever, never, already, just, yet → обычно Present Perfect', 'yesterday, last year, ago, in 2019 → Past Simple'], example: 'Have you ever been to Italy? — Yes, I went there two years ago.' },
+    { title: 'Как выбрать', cols: ['', 'Present Perfect', 'Past Simple'], rows: [['форма', 'have / has + V3', 'V2: went, saw'], ['когда', 'опыт, результат', 'точное время'], ['слова', 'ever, never, just', 'yesterday, ago']] },
+    [['ever', 'когда-нибудь'], ['never', 'никогда'], ['already', 'уже'], ['yet', 'ещё (не)'], ['achievement', 'достижение']],
+    [['choose', 'I ___ to Japan twice.', ['have been', 'was', 'went'], 'have been', 'Опыт без точного времени'],
+      ['choose', 'She ___ her job last year.', ['has changed', 'changed', 'changes'], 'changed', 'last year — точное время'],
+      ['choose', '___ you ever tried sushi?', ['Did', 'Have', 'Were'], 'Have', 'ever → Present Perfect'],
+      ['fix', 'I have seen this film yesterday.', [], 'I saw this film yesterday.', 'yesterday — это точное время'],
+      ['answer', 'What is something interesting you have done? When did you do it?', [], "I've … . I did it … ago.", 'Сначала опыт, потом — когда']],
+    { scene: 'Собеседование: тебя спрашивают об опыте работы', start: 'So, tell me about your experience. What have you worked on?', phrases: ["I've worked as …", "I've been … for … years", 'In 2021 I …', "I've never …, but I …"] }),
+  B2: mkPack('Сможешь говорить о том, что было бы, если бы всё сложилось иначе',
+    { title: 'Third conditional: если бы тогда…', lines: ['Нереальное прошлое: что было бы, если бы…', 'If + had + V3, … would have + V3', 'После if — без would', "В речи сокращаем: I'd have, wouldn't have"], example: "If I'd known about the party, I would have come." },
+    { title: 'Третий тип', cols: ['часть', 'форма', 'пример'], rows: [['if', 'had + V3', 'If I had studied'], ['итог', 'would have + V3', 'I would have passed'], ['отрицание', "hadn't / wouldn't have", "If she hadn't called"]] },
+    [['regret', 'сожалеть'], ['opportunity', 'возможность'], ['turn down', 'отказаться от'], ['make it', 'успеть']],
+    [['choose', 'If I ___ about the party, I would have come.', ['knew', 'had known', 'would know'], 'had known', 'После if — had + V3'],
+      ['choose', 'She would have passed the exam if she ___ harder.', ['studied', 'had studied', 'would study'], 'had studied', 'Прошлое, которого не было'],
+      ['choose', "If we hadn't taken a taxi, we ___ on time.", ["wouldn't arrive", "wouldn't have arrived", "didn't arrive"], "wouldn't have arrived", 'Итог: would have + V3'],
+      ['fix', 'If I would have known, I would have helped you.', [], 'If I had known, I would have helped you.', 'После if would не ставим'],
+      ['answer', 'Think of a decision in your life. What would have happened if you had chosen differently?', [], 'If I had …, I would have … .', 'If I had …, I would have …']],
+    { scene: 'Разговор с другом о том, что могло сложиться иначе', start: "Sometimes I think about my first job. If I hadn't taken it, my life would have been so different. What about you?", phrases: ['If I had …, I would have …', "I wouldn't have … if …", 'Looking back, I …', 'I regret …'] }),
+  C1: mkPack('Сможешь звучать убедительнее: выделять главное инверсией',
+    { title: 'Инверсия для акцента', lines: ['Отрицательное слово в начале → порядок как в вопросе', 'Never have I seen… / Rarely do we…', 'Not only did she…, but she also…', 'Hardly had I… when… / No sooner had I… than…'], example: 'Never have I seen such a beautiful view.' },
+    { title: 'Частые начала', cols: ['начало', 'после него', 'пример'], rows: [['Never', 'have I', 'Never have I felt so tired.'], ['Rarely', 'do we', 'Rarely do we get such a chance.'], ['Not only', 'did he', 'Not only did he lie, …'], ['Hardly', 'had I', 'Hardly had I arrived when…']] },
+    [['rarely', 'редко'], ['seldom', 'редко (книжн.)'], ['no sooner … than', 'едва … как'], ['under no circumstances', 'ни в коем случае']],
+    [['choose', 'Never ___ such a beautiful view.', ['I have seen', 'have I seen', 'I saw'], 'have I seen', 'После Never — как в вопросе'],
+      ['choose', 'Rarely ___ a chance like this.', ['we get', 'do we get', 'we got'], 'do we get', 'Нужен вспомогательный глагол do'],
+      ['choose', 'Hardly ___ when it started to rain.', ['had we arrived', 'we had arrived', 'did we arrive'], 'had we arrived', 'Hardly had … when'],
+      ['fix', 'Not only she speaks French, but she also speaks Chinese.', [], 'Not only does she speak French, but she also speaks Chinese.', 'После Not only — does she'],
+      ['answer', 'Make a sentence about your work that starts with "Not only".', [], 'Not only do I …, but I also … .', 'Not only do I …, but I also …']],
+    { scene: 'Встреча: ты убеждаешь команду принять твою идею', start: 'Thanks for joining. So, why should we change our process now? Convince me.', phrases: ['Not only would it …, but it would also …', 'Never have we had …', 'Under no circumstances should we …', 'What we need is …'] })
+};
+const demoFor = lv => DEMO[lv === 'A0' || !DEMO[lv] ? 'A1' : lv];
+// the cards a trial shows by itself: how the lesson works, and how the course will go
+const ABOUT = { k: 'rule', title: 'Как проходит урок', lines: ['Говори голосом: я слышу и отвечаю', 'Правила и задания появятся здесь', 'Нажми на любое слово — увидишь перевод'], example: '', own: true };
+const planCard = lv => ({ k: 'rule', title: 'Как пройдёт курс', lines: ['Уроки по 50 минут голосом, с телефона или компьютера', `От ${lv === 'A0' ? 'A1' : lv || 'A1'} до C1, около 12 уроков на уровень`, 'После урока — конспект, ошибки, слова и домашнее задание', 'Пакет из 5 уроков — 20 $'], example: '', own: true });
+
+// ---------- the material of a course lesson: written by Google's text model before the lesson ----------
+const PACK_SYS = `You write the material for one 50-minute English lesson for a Russian-speaking adult. The lesson is a voice call with a tutor; the app shows this material on the screen and the tutor teaches from it. Write like an experienced teacher: clear, correct, natural, never boring.
+- Explanations, the goal and the hints in simple Russian; examples, tasks and answers in English that suits the level.
+- goal: one sentence in Russian starting with «Сможешь»: what the student will be able to do after this lesson in real life (talk about…, ask…, tell…).
+- rule: title (the grammar point in English, short), 3 or 4 short lines in Russian that explain the rule simply, with English forms inside; example: one natural English sentence with today's grammar.
+- table: the forms or patterns: 3 columns, 3 to 5 rows; every row is one string with exactly 3 cells separated by " | ".
+- words: 7 useful words or phrases for today's topic, with Russian translations.
+- tasks: 10 tasks from easy to hard, in this order: 3 "choose" (an English sentence with ___ and exactly 3 options, one correct), 2 "fill" (an English sentence with ___ and the verb in brackets at the end, e.g. "She ___ to work every day. (go)"; answer: the missing words only), 2 "translate" (prompt: a Russian sentence; answer: a natural English translation), 1 "fix" (an English sentence with one typical mistake of Russian speakers; answer: the corrected sentence), 2 "answer" (an open wh-question to the student about their own life that needs today's grammar, never a yes/no question; answer: a short model answer). Each task has a short hint in Russian that helps without giving the answer away. Every sentence must be complete and make sense with the answer in place. Use what you know about the student, but vary the situations.
+- role: a role-play for the end of the lesson where the student needs today's grammar: scene (one sentence in Russian: where we are and who is who), first_line (the tutor's first line in English, a question), phrases (4 useful phrases in English with today's grammar, with … where the student adds their own words).`;
+const PACK_SCHEMA = { type: 'OBJECT', properties: {
+  goal: { type: 'STRING' },
+  rule: { type: 'OBJECT', properties: { title: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' } }, example: { type: 'STRING' } }, required: ['title', 'lines', 'example'] },
+  table: { type: 'OBJECT', properties: { title: { type: 'STRING' }, columns: { type: 'ARRAY', items: { type: 'STRING' } }, rows: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['title', 'columns', 'rows'] },
+  words: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ru: { type: 'STRING' } }, required: ['en', 'ru'] } },
+  tasks: { type: 'ARRAY', items: { type: 'OBJECT', properties: { kind: { type: 'STRING', enum: ['choose', 'fill', 'translate', 'fix', 'answer'] }, prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } }, answer: { type: 'STRING' }, hint: { type: 'STRING' } }, required: ['kind', 'prompt', 'answer', 'hint'] } },
+  role: { type: 'OBJECT', properties: { scene: { type: 'STRING' }, first_line: { type: 'STRING' }, phrases: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['scene', 'first_line', 'phrases'] }
+}, required: ['goal', 'rule', 'table', 'words', 'tasks', 'role'] };
+const KINDS = ['choose', 'fill', 'translate', 'fix', 'answer'];
+// what the text model wrote, checked: a task that cannot work is left out; too few tasks and there is no material
+function cleanPack(j) {
+  if (!j || typeof j !== 'object') return null;
+  const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
+  const r = j.rule && typeof j.rule === 'object' ? j.rule : {};
+  const rule = { title: s(r.title, 80), lines: a(r.lines, 5).map(x => s(x, 220)).filter(Boolean), example: s(r.example, 220) };
+  const t = j.table && typeof j.table === 'object' ? { title: s(j.table.title, 80), cols: tableCols(j.table.columns), rows: tableRows(j.table.rows) } : null;
+  const tasks = a(j.tasks, 12).map(x => {
+    if (!x || typeof x !== 'object') return null;
+    const k = KINDS.includes(x.kind) ? x.kind : 'answer', p = s(x.prompt, 220), ans = s(x.answer, 220);
+    const o = k === 'choose' ? a(x.options, 4).map(y => s(y, 60)).filter(Boolean) : [];
+    if (!p || (k !== 'answer' && !ans)) return null;
+    if (k === 'choose' && (o.length < 2 || o.filter(y => norm(y) === norm(ans)).length !== 1)) return null;
+    if ((k === 'choose' || k === 'fill') && !/_{2,}/.test(p)) return null;
+    return { k, p, o, a: ans, h: s(x.hint, 160) };
+  }).filter(Boolean);
+  if (!rule.title || !rule.lines.length || tasks.length < 5) return null;
+  const ro = j.role && typeof j.role === 'object' ? { scene: s(j.role.scene, 200), start: s(j.role.first_line, 220), phrases: a(j.role.phrases, 6).map(x => s(x, 100)).filter(Boolean) } : null;
+  return { goal: s(j.goal, 200), rule, table: t && t.cols.length >= 2 && t.rows.length >= 2 ? t : null, words: a(j.words, 10).map(wordOf).filter(w => w.en && w.ru), tasks, role: ro && ro.scene && ro.start ? ro : null };
+}
+const packing = {};
+async function makePack(ls) {
+  const facts = S.mem.facts.slice(-10).map(f => f.x).join('; '), done = planFor(ls.level).filter(x => S.done[x.key] && x.key !== ls.key).slice(-4).map(x => x.g).join('; ');
+  const text = `Level ${ls.level}${S.level === 'A0' ? ' (a real beginner: keep everything very simple)' : ''}. Lesson ${ls.n} of the course: "${ls.t}". Grammar: ${ls.g}. Vocabulary: ${ls.v || 'everyday topics that suit the grammar'}.${ls.why ? ` Why this lesson: ${ls.why}` : ''}${done ? ` The student has already done: ${done}.` : ''}${facts ? ` About the student: ${facts}.` : ''}`;
+  // the best model first; if it is slow or busy, the next one starts too, and the first good material wins
+  const models = [...new Set([...(S.pmodels || []).slice(0, 2), S.tmodel].filter(Boolean))];
+  const one = m => gen(PACK_SYS, text, { json: true, schema: PACK_SCHEMA, max: 4000, model: m, only: true, think: 'low', temp: 0.5, wait: 45000 })
+    .then(t => { const pk = cleanPack(JSON.parse(t)); if (!pk) throw new Error('no material'); return pk; });
+  return new Promise((resolve, reject) => {
+    let i = 0, left = models.length, done = false, err = null;
+    const next = () => {
+      if (done || i >= models.length) return;
+      const m = models[i++], slow = setTimeout(next, 8000);
+      one(m).then(pk => { if (!done) { done = true; resolve(pk); } }, e => { err = e; clearTimeout(slow); next(); })
+        .finally(() => { if (--left === 0 && !done) reject(err || new Error('no material')); });
+    };
+    if (!models.length) reject(new Error('no model')); else next();
+  });
+}
+// the next lesson's material is written ahead, while the student is on the home screen or reads the report
+function prepPack(ls) {
+  if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
+  if (S.packs[ls.key]) return Promise.resolve(S.packs[ls.key]);
+  if (!packing[ls.key]) packing[ls.key] = makePack(ls).then(pk => {
+    S.packs[ls.key] = { ...pk, at: Date.now() };
+    const keys = Object.keys(S.packs).sort((x, y) => (S.packs[y].at || 0) - (S.packs[x].at || 0));
+    for (const k of keys.slice(6)) delete S.packs[k];
+    save();
+    return S.packs[ls.key];
+  }).catch(() => null).finally(() => { delete packing[ls.key]; });
+  return packing[ls.key];
+}
+// mistakes from the last lessons come back as tasks in the review step
+function reviewTasks() {
+  const seen = new Set(), out = [];
+  for (const h of S.history.filter(h => !h.trial).slice(0, 3)) for (const m of h.mistakes || []) {
+    const said = String(m.said || '').trim(), right = String(m.correct || '').trim(), k = norm(right);
+    if (!said || !right || said.length > 90 || right.length > 90 || norm(said) === k || seen.has(k)) continue;
+    seen.add(k);
+    out.push({ k: 'fix', p: said, o: [], a: right, h: String(m.note || '').slice(0, 160), review: true });
+    if (out.length >= 3) return out;
+  }
+  return out;
+}
+// the material as the teacher reads it
+const kindEn = { choose: 'choose', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
+const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${t.p}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review ? ' (a mistake from an earlier lesson)' : ''}`;
+function packText(pk, L) {
+  const out = [];
+  if (pk.goal) out.push(`Goal: ${pk.goal}`);
+  out.push(`Rule: ${pk.rule.title}. ${pk.rule.lines.join(' ')}${pk.rule.example ? ` Example: ${pk.rule.example}` : ''}`);
+  if (pk.table) out.push(`Table "${pk.table.title}": ${[pk.table.cols, ...pk.table.rows].map(r => r.join(' | ')).join('; ')}`);
+  if (pk.words.length) out.push(`Words: ${pk.words.map(w => `${w.en} (${w.ru})`).join(', ')}`);
+  out.push('Tasks:', ...L.tasks.map((t, i) => taskLine(t, i + 1)));
+  if (pk.role) out.push(`Role-play: ${pk.role.scene} Your first line: "${roleStart(pk.role, L)}" Phrases the student can use: ${pk.role.phrases.join('; ')}`);
+  return out.join('\n');
+}
+const roleStart = (r, L) => String(r.start || '').replace(/\{name\}/g, L.t.name);
+
+// ---------- tasks on the screen: shown, answered, checked ----------
+const taskCard = (t, n, of) => ({ k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answer: t.a || '', hint: t.h || '', open: t.k === 'answer', review: !!t.review, state: null, tries: 0, picked: null });
+// the task card on the screen, answered or not
+const openCard = L => L.desk.find(x => x.k === 'task' || x.k === 'q') || null;
+function showTask(L, n) {
+  const t = L.tasks[n - 1];
+  let it = L.taskCards[n];
+  if (!it) { it = taskCard(t, n, L.tasks.length); L.taskCards[n] = it; L.taskLog.push(it); }
+  else if (it.state === 'bad') { it.state = null; it.tries = 0; it.picked = null; it.again = true; }
+  L.taskPrompt = t.p;
+  L.curTask = n;
+  const what = `«${t.p}»${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''}`;
+  if (L.desk.includes(it) && !L.deskAway) return `already on the screen: task ${n}, ${what}. Wait for the student's answer.`;
+  addBoard(it);
+  return `shown on the screen: task ${n} of ${L.tasks.length}, ${what}. The student has not answered yet: read it out if you have not, then wait for the answer. Never answer it yourself.`;
+}
+function askTest(L, q) {
+  setStage(L, 'test', true);
+  let it = L.qCards[q.id];
+  if (it && L.desk.includes(it) && !L.deskAway) return 'already on the screen';
+  if (!it) {
+    L.asked.push(q.id);
+    L.q = L.asked.length;
+    it = L.qCards[q.id] = { k: 'q', qid: q.id, n: L.q, lv: q.lv, prompt: q.p, options: (q.o || []).slice(), answer: q.a || '', open: !!q.open, state: null, tries: 0, picked: null };
+    L.taskLog.push(it);
+  }
+  L.taskPrompt = q.p;
+  addBoard(it);
+  paintStages();
+  return `shown on the screen: question ${it.n} (${q.lv})`;
+}
+// the level the test answers point to: the highest level passed below the first level failed
+function estLevel(L) {
+  const by = {};
+  for (const r of L.tested) { const b = by[r.lv] = by[r.lv] || [0, 0]; b[r.ok ? 0 : 1]++; }
+  const failed = LV.find(l => by[l] && by[l][1] >= by[l][0]);
+  const passed = (failed ? LV.slice(0, LV.indexOf(failed)) : LV).filter(l => by[l] && by[l][0] > by[l][1]);
+  if (passed.length) return passed[passed.length - 1];
+  if (failed) return LV.indexOf(failed) ? LV[LV.indexOf(failed) - 1] : 'A0';
+  return null;
+}
+const testSoFar = L => LV.map(l => { const r = L.tested.filter(x => x.lv === l); return r.length ? `${l} ${r.map(x => x.ok ? '✓' : '✗').join('')}` : ''; }).filter(Boolean).join(', ');
+// a verdict on an answer: from the teacher (check), from a tap on an option, or the app's own when the spoken answer is
+// clearly one of the options. The teacher's word counts over the app's guess
+function verdict(L, it, ok, by) {
+  if (it.state === 'ok' && !(by === 'teacher' && !ok && it.by === 'app')) return ok ? 'already marked right' : 'it was already marked right on the screen';
+  if (it.state === 'bad' && by !== 'teacher') return 'already marked';
+  if (it.state === 'ok') { L.xp -= it.xp || 0; L.right--; L.combo = 0; it.xp = 0; it.state = null; }
+  if (it.k === 'q' && it.state === 'bad') { const r = L.tested.find(x => x.id === it.qid); if (r) r.ok = ok; }
+  it.by = by;
+  if (ok) {
+    const add = (it.tries ? 5 : 10) + (L.combo >= 2 ? 5 : 0);
+    it.state = 'ok'; it.xp = add;
+    L.xp += add; L.right++; L.combo++; L.best = Math.max(L.best, L.combo);
+    if (it.k === 'q') { const r = L.tested.find(x => x.id === it.qid); if (r) r.ok = true; else L.tested.push({ id: it.qid, lv: it.lv, ok: true }); }
+    cheer(it, add);
+  } else {
+    it.tries++;
+    L.combo = 0;
+    it.state = it.k === 'q' || it.open || it.tries >= 2 ? 'bad' : 'try';
+    if (it.k === 'q' && !L.tested.some(x => x.id === it.qid)) L.tested.push({ id: it.qid, lv: it.lv, ok: false });
+    if (it.state === 'bad' && it.k === 'task') L.wrong++;
+  }
+  paintBoard(); paintXP(); paintTasks();
+  if (it.k === 'q') { const est = estLevel(L); return `marked ${ok ? 'right' : 'wrong'}. Test so far: ${testSoFar(L)}${est ? `; that points to ${est}` : ''}. Do not explain: go on with the next question.`; }
+  if (ok) { const nx = L.tasks.findIndex((t, i) => !L.taskCards[i + 1] || L.taskCards[i + 1].state === 'bad'); return `marked right (+${it.xp} points)${it.n && nx >= 0 ? `. Next: task ${nx + 1}` : it.n ? '. All tasks of today are done' : ''}.`; }
+  if (it.state === 'try') return `marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words and let the student try once more.`;
+  return it.open ? 'marked.' : `marked wrong; the screen shows the right answer «${it.answer}». Say it, explain in one short sentence why, and ask the student to say it once.${it.n ? ` Come back to task ${it.n} at the end of the practice.` : ''}`;
+}
+// words compared as said: contractions open up, punctuation goes
+const cmpNorm = x => norm(String(x || '').replace(/[’`]/g, "'").replace(/\b(can)'t\b/gi, '$1 not').replace(/\bwon't\b/gi, 'will not').replace(/n't\b/gi, ' not').replace(/'m\b/gi, ' am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will').replace(/'d\b/gi, ' would').replace(/'s\b/gi, ' is'));
+function sameAnswer(said, right) {
+  const a = cmpNorm(said).split(' ').filter(Boolean), b = cmpNorm(right).split(' ').filter(Boolean);
+  if (!a.length || !b.length) return false;
+  const pool = a.slice();
+  let hit = 0;
+  for (const w of b) { const i = pool.indexOf(w); if (i >= 0) { hit++; pool.splice(i, 1); } }
+  return hit / b.length >= 0.85 && hit / a.length >= 0.7;
+}
+// which of the options the student said: the longest first, so "will have" is not also "have"
+function saidOption(it, x) {
+  let s = ` ${cmpNorm(x)} `;
+  const hit = [];
+  for (const o of it.options.slice().sort((p, q) => q.length - p.length)) {
+    const w = ` ${cmpNorm(o)} `;
+    if (w.trim() && s.includes(w)) { hit.push(o); s = s.split(w).join(' # '); }
+  }
+  return hit.length === 1 ? hit[0] : null;
+}
+// the student answered by voice: a clear right answer is marked at once; anything else waits for the teacher
+function autoCheck(L, x) {
+  const it = openCard(L);
+  if (!it || !x || it.state === 'ok' || it.state === 'bad' || it.open || !it.answer || x.split(/\s+/).length > 16) return;
+  if (it.options.length) { const o = saidOption(it, x); if (o && cmpNorm(o) === cmpNorm(it.answer)) verdict(L, it, true, 'app'); return; }
+  if (sameAnswer(x, it.answer)) verdict(L, it, true, 'app');
+}
+// the teacher reads a task of today's material without putting it on the screen: the screen shows it anyway
+function cueRe(p) {
+  const m = /«([^»]+)»/.exec(p), parts = (m ? m[1] : p).split(/_{2,}/).map(x => norm(x).split(' ').filter(Boolean)).filter(w => w.length), all = parts.flat();
+  if (all.length < 3 || all.join('').length < 10) return null;
+  return new RegExp(' ' + parts.map(w => w.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(' ')).join(' (?:\\S+ ){0,4}?') + ' ');
+}
+const cues = new Map();
+function cueIn(s, p) {
+  if (!cues.has(p)) cues.set(p, cueRe(p));
+  const re = cues.get(p);
+  return !!re && re.test(s);
+}
+function spotTask(L, said) {
+  const s = ` ${norm(said)} `;
+  if (L.trial && (L.stage === 'hello' || L.stage === 'test')) {
+    for (const q of TEST_BANK) if (!L.asked.includes(q.id) && cueIn(s, q.p)) { askTest(L, q); return; }
+    return;
+  }
+  if (!(L.trial ? L.stage === 'demo' : ['review', 'new', 'practice', 'speaking'].includes(L.stage))) return;
+  L.tasks.forEach((t, i) => {
+    const it = L.taskCards[i + 1];
+    if ((!it || it.state === 'bad') && L.curTask !== i + 1 && cueIn(s, t.p)) showTask(L, i + 1);
+  });
+}
+// the cards each step brings by itself; practice keeps the rule beside the tasks
+const goalCard = L => ({ k: 'goal', goal: L.pack.goal, title: L.lesson.t, n: L.lesson.n });
+const roleCard = (pk, L) => ({ k: 'role', scene: pk.role.scene, start: roleStart(pk.role, L), phrases: pk.role.phrases.slice() });
+function packCards(L, pk) {
+  const out = [], rule = { k: 'rule', title: pk.rule.title, lines: pk.rule.lines.slice(), example: pk.rule.example };
+  pinNote(L, rule);
+  out.push(rule);
+  if (pk.table) { const tb = { k: 'table', title: pk.table.title, cols: pk.table.cols.slice(), rows: pk.table.rows.map(r => r.slice()) }; pinNote(L, tb); out.push(tb); }
+  if (pk.words.length && !L.trial) { const w = { k: 'words', words: pk.words.slice() }; pinNote(L, w); for (const x of w.words) if (!L.words.some(y => y.en.toLowerCase() === x.en.toLowerCase())) L.words.push(x); out.push(w); }
+  return out;
+}
+function stageCards(L, st) {
+  // cards put up in the last seconds belong to the new step already; practice keeps the rule beside the tasks
+  const pk = L.pack, now = Date.now(), keep = L.desk.filter(x => now - (x.at || 0) < 3000 || (st === 'practice' && (x.slot === 'rule' || x.slot === 'table')));
+  const add = [];
+  if (L.trial) {
+    if (st === 'demo') {
+      if (!L.pack) { L.pack = demoFor(L.level || estLevel(L) || 'A1'); L.tasks = L.pack.tasks; }
+      add.push({ k: 'goal', goal: L.pack.goal, title: 'Мини-урок' }, ...packCards(L, L.pack));
+    }
+    if (st === 'questions') add.push(planCard(L.level || estLevel(L)));
+  } else if (pk) {
+    if (st === 'warmup') add.push(goalCard(L));
+    if (st === 'new') add.push(...packCards(L, pk));
+    if (st === 'speaking' && pk.role) add.push(roleCard(pk, L));
+    if (st === 'wrapup') add.push({ k: 'sum' });
+  }
+  L.desk = keep;
+  putCards(L, add);
+}
+// the board: up to four cards at once, one of each kind; a new card takes the place of the old one of its kind
+const SLOT = { task: 'task', q: 'task', fix: 'fix', rule: 'rule', table: 'table', words: 'words' }, SLOT_ORDER = ['task', 'fix', 'rule', 'table', 'words', 'info'];
+let cardSeq = 0;
+function putCards(L, items) {
+  const now = Date.now();
+  for (const it of items) {
+    it.slot = SLOT[it.k] || 'info';
+    if (!it.uid) it.uid = ++cardSeq;
+    it.at = now;
+    L.boards.push(it);
+    const i = L.desk.findIndex(x => x.slot === it.slot);
+    if (i >= 0) L.desk[i] = it; else L.desk.push(it);
+    if (it === items[0]) L.newest = it;
+  }
+  if (L.boards.length > 80) L.boards.splice(0, L.boards.length - 80);
+  while (L.desk.length > 4) { let o = -1; L.desk.forEach((x, k) => { if (x.slot !== 'task' && (o < 0 || x.at < L.desk[o].at)) o = k; }); L.desk.splice(o, 1); }
+  L.desk.sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+  if (items.length) { L.deskTurns = 0; L.deskAway = false; L.peek = null; }
+  paintBoard();
+  paintNotes();
+  paintTasks();
+}
+function addBoard(item) { putCards(S.L, [item]); }
+// just talking: after a few answers with nothing new on the board, the cards step aside and the teacher is in the middle again
+function deskIdle(L) {
+  if (!L.desk.length || L.deskAway || L.peek) return;
+  L.deskTurns++;
+  const t = openCard(L), talk = ['hello', 'level', 'questions', 'warmup', 'speaking'].includes(L.stage);
+  const lim = (t && !t.state) || L.desk.some(x => x.k === 'role') ? 4 : talk ? 2 : 3;
+  if (L.deskTurns >= lim) { L.deskAway = true; paintBoard(); }
+}
+
 const BOARD_TOOLS = [
   { name: 'show_rule', description: 'Show a grammar rule or a short explanation on the board the student sees.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 5 short lines; Russian is fine for explanations' }, example: { type: 'STRING', description: 'one example sentence' } }, required: ['title', 'lines'] } },
   { name: 'show_table', description: 'Show a small table on the board, for example verb forms. Fill every row: a value for each column.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' }, columns: { type: 'ARRAY', items: { type: 'STRING' }, description: 'the column headers, 2 to 4' }, rows: { type: 'ARRAY', items: { type: 'STRING' }, description: 'one string per row, its cells in the order of the columns, separated by " | ", for example "he / she / it | is | isn\'t"' } }, required: ['title', 'columns', 'rows'] } },
-  { name: 'show_task', description: 'Show an exercise on the board. Give options only when the student picks one of ready answers: 2 to 4 short complete answers, for example "am", "is", "are". For open tasks (make your own sentence, answer a question, translate) give no options.', parameters: { type: 'OBJECT', properties: { prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: 'possible answers, one of them correct; leave out for open tasks' } }, required: ['prompt'] } },
+  { name: 'show_task', description: 'Put a task on the screen, right before you read it. For a task of today\'s material give only its number. For a task of your own give prompt, and options only when the student picks one of ready answers (2 to 4 short complete answers, for example "am", "is", "are"); open tasks have no options.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'the number of a task of today\'s material' }, prompt: { type: 'STRING', description: 'only for a task of your own' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: 'possible answers, one of them correct; leave out for open tasks' }, answer: { type: 'STRING', description: 'the right answer to a task of your own, when there is one' } } } },
+  { name: 'check', description: 'Call it as soon as the student has answered the task or the test question on the screen: was the answer right? The screen marks it and counts the student\'s points.', parameters: { type: 'OBJECT', properties: { correct: { type: 'BOOLEAN' }, number: { type: 'INTEGER', description: 'the task number, only if it is not the task on the screen' } }, required: ['correct'] } },
+  { name: 'show_card', description: 'Show a card of today\'s material on the screen again: the goal, the rule, the table, the words or the role-play.', parameters: { type: 'OBJECT', properties: { card: { type: 'STRING', format: 'enum', enum: ['goal', 'rule', 'table', 'words', 'role'] } }, required: ['card'] } },
   { name: 'show_words', description: 'Show new words with Russian translations on the board.', parameters: { type: 'OBJECT', properties: { words: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ru: { type: 'STRING' } }, required: ['en', 'ru'] } } }, required: ['words'] } },
   { name: 'mark_mistake', description: 'Record an important mistake the student just made and show the correction on the board.', parameters: { type: 'OBJECT', properties: { said: { type: 'STRING', description: 'what the student said' }, correct: { type: 'STRING', description: 'the correct version' }, note: { type: 'STRING', description: 'a very short explanation in Russian' } }, required: ['said', 'correct'] } },
   { name: 'park_topic', description: 'Note a topic to come back to at the start of the next lesson: when the student asks to leave it for later, or the lesson is almost over and it is still not clear.', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING', description: 'the topic in Russian' } }, required: ['topic'] } },
@@ -687,14 +1191,15 @@ const COURSE_TOOLS = [
 function toolsFor(L) {
   const f = [...BOARD_TOOLS, { name: 'set_stage', description: 'Mark that the lesson moved to the next step. Call it at the very start of your turn, before you say anything about the next step. The student sees the steps on screen. The app refuses to move on before a step has had its time: then stay on the current step.', parameters: { type: 'OBJECT', properties: { stage: { type: 'STRING', format: 'enum', enum: stageList(L).map(x => x[0]) } }, required: ['stage'] } }];
   if (L.trial) f.push(
-    { name: 'test_question', description: 'Trial lesson, test step: call it right before you ask each test question, so the student sees the question on the board.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'question number, 1 to 6' }, level: { type: 'STRING', format: 'enum', enum: LV, description: 'the level this question checks' }, prompt: { type: 'STRING', description: 'the question or task as the student should see it; short' }, options: { type: 'ARRAY', items: { type: 'STRING' }, description: '2 to 4 complete answers, only when the student chooses one; leave out for open questions' } }, required: ['number', 'prompt'] } },
+    { name: 'test_question', description: 'Trial lesson, test step: call it right before you ask each test question, with the id of the question in the test bank, so the student sees it on the screen.', parameters: { type: 'OBJECT', properties: { id: { type: 'STRING', description: 'the id from the test bank, for example A2-1' } }, required: ['id'] } },
     { name: 'set_level', description: 'Trial lesson: the level you assessed after the test. The student sees it on the board.', parameters: { type: 'OBJECT', properties: { level: { type: 'STRING', format: 'enum', enum: ['A0', ...LV], description: 'A0 if even the simplest questions were too hard' }, strengths: { type: 'STRING', description: 'one short sentence in Russian: what already works' }, focus: { type: 'ARRAY', items: { type: 'STRING' }, description: 'one or two short points in Russian to work on' } }, required: ['level', 'strengths', 'focus'] } }
   );
   else f.push(...COURSE_TOOLS);
-  return [{ functionDeclarations: f }];
+  return [{ functionDeclarations: f.map(d => ({ ...d, behavior: 'NON_BLOCKING' })) }];
 }
 
 const MSG = {
+  pack: x => `[Материал урока готов: экран показывает его сам на каждом шаге. Дальше веди урок по нему, задания выводи через show_task по номеру. Не начинай урок заново.\n${x}]`,
   confused: '[Ученик нажал «Непонятно». Объясни последнее иначе: проще, на новом примере или схемой на доске. Потом проверь понимание коротким вопросом.]',
   confusedAgain: '[Ученик снова не понимает. Не иди дальше: разбери это по шагам, по-русски, на самом простом примере, покажи на доске или верни запись из конспекта через show_note. Дай очень лёгкое задание, потом обычное. Двигайся дальше, только когда ученик сам правильно применит это 2–3 раза.]',
   end: '[Ученик хочет закончить урок. Коротко подведи итог, попрощайся и вызови finish_lesson.]',
@@ -710,6 +1215,7 @@ const MSG = {
   step: (min, len, name, id) => `[Прошло ${min} мин из ${len}. По плану пора переходить к шагу «${name}» (set_stage: ${id}). Если ученик сейчас разбирается с трудным местом, сначала доведи его до понимания, потом переходи.${id === 'wrapup' ? ' На итогах: что прошли, что получилось, домашнее задание. Прощайся и вызывай finish_lesson только в последние 2–3 минуты.' : ''}]`,
   goOn: (min, len) => `[Тишина уже несколько секунд, урок продолжается (прошло ${min} мин из ${len}). Если ждёшь ответа ученика, спроси иначе и короче, не слово в слово. Если остановился(ась) на полуслове, продолжай с того же места.]`,
   reply: x => `[Ученик сказал: «${x}», но ответа не было. Ответь ему.]`,
+  unheard: '[Ученик только что ответил, но его слова до тебя не дошли. Коротко и по-доброму попроси повторить (по-английски; новичку и по-русски).]',
   silent: (s, min, len) => `[Ученик молчит уже ${s} секунд (прошло ${min} мин из ${len}, урок продолжается). Помоги мягко: спроси проще или по-русски, подскажи начало ответа или покажи варианты через show_task с options. Не повторяй свою последнюю фразу слово в слово и не упрекай за молчание.]`,
   translate: x => `[Ученик просит перевести на русский твою фразу: «${x}». Переведи коротко и продолжай урок.]`
 };
@@ -719,9 +1225,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'mem', 'plan', 'wgeo', 'winSeen'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'mem', 'plan', 'wgeo', 'winSeen', 'xp', 'days', 'pals'];
 const arrOf = v => Array.isArray(v) ? v : [];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), mem: store.get('mem', null) || { facts: [] }, plan: store.get('plan', null) || {}, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), mem: store.get('mem', null) || { facts: [] }, plan: store.get('plan', null) || {}, xp: Math.max(0, Number(store.get('xp', 0)) || 0), days: arrOf(store.get('days', [])), pals: store.get('pals', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key on this device: the lesson server has its own now
@@ -786,6 +1292,8 @@ async function loadModels() {
   if (live.length) { S.models = live; S.model = pickModel(live); }
   const tl = textModels(all);
   if (tl.length) { S.tmodels = tl; S.tmodel = tl[0]; }
+  const pl = packModels(all);
+  if (pl.length) S.pmodels = pl;
   save();
   return { ok: true };
 }
@@ -810,6 +1318,11 @@ function textModels(models) {
   return names.sort((a, b) => score(b) - score(a)).slice(0, 6);
 }
 // ---------- screens ----------
+// the models that write a lesson's material: the newest full flash models
+function packModels(models) {
+  return models.filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => String(m.name || '').replace(/^models\//, ''))
+    .filter(n => /^gemini-\d+(?:\.\d+)?-flash$/i.test(n)).sort((a, b) => parseFloat(b.slice(7)) - parseFloat(a.slice(7))).slice(0, 3);
+}
 function teachersHTML(t) {
   return `<div class="tlist" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button class="tch" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="tx"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div>`;
 }
@@ -832,7 +1345,9 @@ function renderHome() {
   S.screen = 'home';
   document.title = 'Живой урок английского';
   const t = teacher(), L = nextLesson(), nm = S.name.trim();
-  const top = `<div class="htop">${S.dict.length || S.notes.length ? `<button class="hpill" data-act="words">${IC.book}<span>Словарь</span>${S.dict.length ? `<b>${S.dict.length}</b>` : ''}</button>` : ''}<button class="ib" data-act="settings" aria-label="Настройки">${IC.tune}</button></div>`;
+  const run = streak(), np = PALS.filter(p => S.pals[p.id]);
+  const stats = S.xp || run || np.length ? `<div class="hstats">${run ? `<span class="hstat fire" title="Дней подряд" aria-label="Дней подряд: ${run}">${IC.flame}${run}</span>` : ''}${S.xp ? `<span class="hstat" title="Очки" aria-label="Очки: ${S.xp}">${IC.star}${S.xp}</span>` : ''}${np.length ? `<button class="hstat pf" data-act="pals" aria-haspopup="dialog" title="Друзья" aria-label="Друзья: ${np.length} из ${PALS.length}"><span class="pe" aria-hidden="true">${np[np.length - 1].e}</span>${np.length}</button>` : ''}</div>` : '';
+  const top = `<div class="htop">${stats}${S.dict.length || S.notes.length ? `<button class="hpill" data-act="words">${IC.book}<span>Словарь</span>${S.dict.length ? `<b>${S.dict.length}</b>` : ''}</button>` : ''}<button class="ib" data-act="settings" aria-label="Настройки">${IC.tune}</button></div>`;
   const pill = `<button class="tpill" data-act="teachers" aria-haspopup="dialog" aria-label="Учитель: ${t.ru}. Сменить">${orbHTML(t)}<span>${t.ru}</span>${IC.chevD}</button>`;
   let body, cta;
   if (L === TRIAL) {
@@ -849,6 +1364,14 @@ function renderHome() {
   </main>
   <div class="dock"><div><button class="btn big wide cta" data-act="start"><span>${cta}</span><span class="go">${IC.arrow}</span></button></div></div>
   <div class="veil fix" id="veil" hidden></div>`;
+  prepPack(L);
+}
+function openPals() {
+  const v = $('#veil');
+  if (!v) return;
+  const n = PALS.filter(p => S.pals[p.id]).length;
+  v.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="psh"><h3 id="psh">Друзья · ${n} из ${PALS.length}</h3><p>Они приходят за успехи на уроках.</p><div class="palgrid">${PALS.map(p => S.pals[p.id] ? `<div class="pal"><span class="pe" aria-hidden="true">${p.e}</span><b>${esc(p.en)}</b><i data-tr>«${esc(p.say)}»</i><small>${esc(p.sayRu)}</small></div>` : `<div class="pal off"><span class="pe" aria-hidden="true">?</span><b>Пока секрет</b><small>${esc(p.how)}</small></div>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`;
+  v.hidden = false;
 }
 
 // everything that is set once lives here, away from the lesson
@@ -873,6 +1396,13 @@ function renderSettings() {
   </main>`;
 }
 
+// after a lesson: points, right answers, the best run, and the friends who joined
+function gainHTML(rep) {
+  const pals = (rep.pals || []).map(id => PALS.find(p => p.id === id)).filter(Boolean);
+  let h = rep.total || rep.xp ? `<section class="gain card"><div><b>${IC.star}${rep.xp || 0}</b><small>очков</small></div><div><b>${rep.right || 0} из ${rep.total || 0}</b><small>верно</small></div><div><b>${rep.best || 0}</b><small>подряд</small></div></section>` : '';
+  if (pals.length) h += `<h2>${pals.length > 1 ? 'Новые друзья' : 'Новый друг'}</h2><section class="card newpal">${pals.map(p => `<div class="np"><span class="pe" aria-hidden="true">${p.e}</span><span><b>${esc(p.en)} · ${esc(p.ru)}</b><small>${esc(p.how)}</small><i data-tr>«${esc(p.say)}» — ${esc(p.sayRu)}</i></span></div>`).join('')}</section>`;
+  return h;
+}
 function renderReport(rep, fresh = false) {
   S.screen = 'report';
   document.title = 'Итоги урока · Живой урок';
@@ -904,7 +1434,8 @@ function renderReport(rep, fresh = false) {
       + (notes || facts || talk ? `<details class="card more"><summary><span>Подробнее об уроке</span>${IC.chevR}</summary>${notes ? `<h4>Конспект</h4>${notes}` : ''}${facts ? `<h4>${esc(t.ru)} ${t.f ? 'запомнила' : 'запомнил'}</h4><ul class="facts">${facts}</ul>` : ''}${talk ? `<h4>Весь разговор</h4>${talk}` : ''}</details>` : '');
     dock = '<button class="btn big wide" data-act="home">Готово</button>';
   }
-  app.innerHTML = `${auraHTML(t)}<main class="page rep" style="${tv(t)}">${head}${body}</main><div class="dock"><div>${dock}</div></div>`;
+  app.innerHTML = `${auraHTML(t)}<main class="page rep" style="${tv(t)}">${head}${gainHTML(rep)}${body}</main><div class="dock"><div>${dock}</div></div>`;
+  prepPack(nextLesson());
 }
 
 // my words and the notes from all lessons
@@ -935,6 +1466,23 @@ function renderWords(tab = 'dict') {
 
 // ---------- audio ----------
 const Snd = {
+  chime(n = 0) {
+    const c = this.ctx;
+    if (!c || c.state !== 'running') return;
+    const t0 = c.currentTime + 0.01, f0 = 784 * Math.pow(2, Math.min(n, 7) / 12);
+    [[f0, 0], [f0 * 1.5, 0.085]].forEach(([f, d]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d);
+      g.gain.exponentialRampToValueAtTime(0.045, t0 + d + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.34);
+      o.connect(g);
+      g.connect(c.destination);
+      o.start(t0 + d);
+      o.stop(t0 + d + 0.36);
+    });
+  },
   ctx: null, out: null, an: null, buf: null, next: 0, srcs: new Set(), stream: null, node: null, micLevel: 0, ducked: false,
   init(ctx) {
     this.ctx = ctx;
@@ -1014,10 +1562,10 @@ const Snd = {
     for (const s of [...this.srcs]) if (s.at >= t - 0.01) { try { s.stop(); } catch {} this.srcs.delete(s); }
     this.next = this.srcs.size ? Math.max(t, this.ctx.currentTime) : 0;
   },
-  duck(on) {
+  duck(on, to = 0) {
     this.ducked = on;
     if (!this.out || !this.ctx) return;
-    try { const g = this.out.gain, t = this.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? 0 : 1, t, 0.012); } catch {}
+    try { const g = this.out.gain, t = this.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? to : 1, t, 0.012); } catch {}
   },
   remaining() { return this.ctx ? Math.max(0, this.next - this.ctx.currentTime) : 0; },
   outLevel() {
@@ -1044,10 +1592,10 @@ function b64(buf) {
 
 // ---------- connection to Gemini Live ----------
 const Live = {
-  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '', toolQ: [], held: [], toolTimer: 0, toolFirst: 0,
+  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '', toolQ: [], toolTimer: 0,
   reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; this.dropTools(); },
   // answers for calls of a session that is gone cannot be delivered: the new session starts clean
-  dropTools() { clearTimeout(this.toolTimer); this.toolTimer = 0; this.toolQ = []; this.held = []; this.toolFirst = 0; },
+  dropTools() { clearTimeout(this.toolTimer); this.toolTimer = 0; this.toolQ = []; },
   connect() {
     if (!S.L || S.L.ended) return;
     this.ready = false;
@@ -1144,7 +1692,7 @@ function systemText(L) {
     'How to talk:',
     '- This is a spoken call. Keep each turn short: one to three sentences, then let the student speak. Ask one question at a time and wait for the answer. End every turn with a question or a clear task, so the student knows it is their turn.',
     '- Correct important mistakes kindly: say the correct version, ask the student to repeat it, and call mark_mistake. Do not correct every small slip.',
-    '- The board: show_rule for a rule, show_table for forms, show_task for an exercise (options only when the student picks one of ready answers), show_words for new words with Russian translations. Keep board text short and do not read it aloud word for word.',
+    '- The screen: the app shows the material of each step by itself. Put every task on the screen before you read it (show_task with its number), and call check as soon as the student answers, before you say anything else. Use show_rule, show_table, show_words and show_task with a prompt only for extra explanations and practice the material does not have. Keep screen text short and never read the screen aloud word for word.',
     '- Never say the same sentence twice in a row. If the student is silent, ask in other, simpler words or give a hint.',
     '- Speak in plain sentences only: never say or write tables, lists or markdown. To show a table, call show_table.',
     '- Messages in square brackets come from the app, not from the student. Follow them, and never read them aloud.',
@@ -1161,10 +1709,12 @@ function systemText(L) {
     'This is a free 10-minute trial lesson. Its goals: get to know the student, show how lessons with you work, find the level with a short test, give a taste of a real lesson and answer the student\'s questions. Keep to the plan. Call set_stage at the start of each step. The app keeps the time: it tells you when to go on to the questions and when to say goodbye. Never ask for questions or say goodbye before that: when a step is done early, go on with the mini-lesson.',
     '',
     'Plan:',
-    `1. hello, about 1.5 minutes. Greet the student in simple English with a few words in Russian. Introduce yourself in two short sentences: you are ${t.name}, an AI tutor; you hear the student, answer by voice, correct mistakes and show rules and tasks on the board. Show it: call show_rule with the title "Что я умею" and three short lines in Russian. ${S.name ? '' : 'Ask the student\'s name. '}Ask why they need English (work, travel, moving abroad, exams, for themselves) and how they rate their English. Call remember for what they tell you.`,
-    '2. test, about 4 minutes. Six short questions that get harder. Start at the level the self-rating suggests (A1 if unsure). After a good answer go one level up; after a weak one stay or go down. Mix the kinds: a question about the student\'s life, a grammar question with options, a short sentence to translate from Russian, and from B1 up an opinion question. Call test_question before EVERY question, then ask it aloud. During the test do not explain or correct: answer with a short neutral word and go on. If the student cannot answer two questions in a row, stop the test early.',
-    '3. level, about 1 minute. Call set_level (A0 if even the simplest questions were too hard), then tell the student the level in Russian in one or two kind sentences: what already works and what to work on.',
-    '4. demo, until the app tells you it is time for questions (about minute 8). A mini-lesson on the first point to work on: a very short rule with show_rule and one example; then tasks one at a time with show_task, from easy to harder, each corrected with mark_mistake; then two or three sentences of the student\'s own with it; if there is still time, a short role-play in which the student uses it, then the second point to work on in the same way. Praise progress briefly: one short phrase, not every turn.',
+    `1. hello, about 1.5 minutes. The screen already shows a card about how the lesson works. Greet the student in simple English with a few words in Russian. Introduce yourself in two short sentences: you are ${t.name}, an AI tutor; you hear the student, answer by voice, correct mistakes and show rules and tasks on the screen. ${S.name ? '' : 'Ask the student\'s name. '}Ask why they need English (work, travel, moving abroad, exams, for themselves) and how they rate their English. Call remember for what they tell you.`,
+    '2. test, about 4 minutes. Six questions from the test bank below, never questions of your own. Start at the level of the self-rating (A1 if unsure or a beginner). Before each question call test_question with its id, then ask it aloud as written (say "blank" for ___; for a translation, say the Russian sentence). As soon as the student answers, call check (correct true or false). After a right answer take a question one level up; after a wrong one, the same level or one down; never ask a question twice. During the test do not explain or correct: a short neutral word ("Okay", "Thank you") and the next question. If the student cannot answer two questions in a row, stop the test early.',
+    'Test bank (id: question → right answer):',
+    ...TEST_BANK.map(q => `${q.id}: ${q.p}${q.o ? ` (${q.o.join(' / ')})` : ''} → ${q.a || 'an open answer: judge grammar and range'}`),
+    '3. level, about 1 minute. Call set_level (A0 if even the simplest questions were too hard), then tell the student the level in Russian in one or two kind sentences: what already works and what to work on. The answer to set_level gives you the material of the mini-lesson.',
+    '4. demo, until the app tells you it is time for questions (about minute 8). A mini-lesson from that material; the screen shows its goal and rule. Explain the rule in two or three short sentences of your own with one example; do not read the screen. Then the tasks one at a time: show_task with the number, read the task, wait for the answer, call check. After a wrong answer give a hint in your own words and one more try; after a second wrong answer say the right answer and ask the student to say it. Then two or three sentences of the student\'s own with the rule, then the role-play from the material. Praise progress briefly: one short phrase, not every turn.',
     '5. questions, when the app tells you, about 2 minutes before the end. Ask in Russian whether the student has questions about you or the lessons, wait for the answer and answer briefly. If there are none, tell the student in two or three sentences how their lessons will go, for their goal and level. Facts you may use: a regular lesson lasts 50 minutes, by voice, on a phone or a computer; the course goes level by level from A1 to C1, about 12 lessons per level, and you add lessons when the student needs more practice; you remember the student and your lessons; after each lesson the student gets a summary with mistakes, new words and homework; rules and tables from the board are saved in their notes, and they can tap any word to translate it and add it to their dictionary; a pack of 5 lessons costs 20 dollars, and more lessons can be bought later. If you do not know something, say so.',
     'When the app tells you that a minute is left, sum up: the level, one thing the student did well, what the course starts with. Then say goodbye and call finish_lesson. Never say goodbye before the app tells you: if the plan is done early, do more of the mini-lesson.',
     '',
@@ -1182,10 +1732,11 @@ function systemText(L) {
     '',
     `Student level: ${LV_TALK[S.level === 'A0' ? 'A0' : ls.level]}`,
     `Today's lesson (${ls.level}, lesson ${ls.n} of ${planFor(ls.level).length}): "${ls.t}". Grammar: ${ls.g}. Vocabulary: ${ls.v || 'everyday topics that suit the grammar'}.${ls.added && ls.why ? ` You added this lesson to the course yourself, because: ${ls.why}` : ''}`,
+    (L.packIn = !!L.pack) ? `\nToday's material. The screen shows it at each step by itself: the goal in the warm-up, the rule, the table and the words in the new topic, each task when you call show_task, the role-play in the speaking step.\n${packText(L.pack, L)}` : null,
     L.review.length ? `Topics the student did not understand before; in the review step work on them until they are clear: ${L.review.join('; ')}.` : null,
     '',
     `Plan: ${L.len} minutes in ${stageList(L).length} steps. Each step needs its time: do not hurry through it. Call set_stage at the very start of a turn, before you say anything about the next step. The student sees the steps and the time; the app tells you with every answer how long the current step goes on, and reminds you when a step runs long. Never say goodbye before the app tells you that the time is nearly up.`,
-    ...stageList(L).map(([id], k) => `${k + 1}. ${id}, about ${Math.round(stepMin(L, id))} minutes. ${id === 'warmup' && L.first ? STEP_TEXT.meet : STEP_TEXT[id]}`),
+    ...stageList(L).map(([id], k) => `${k + 1}. ${id}, about ${Math.round(stepMin(L, id))} minutes. ${stepText(L, id)}`),
     '',
     'Understanding comes first:',
     '- Move on from a point only when the student has used it correctly two or three times on their own. If they repeat a mistake or say they do not understand, stay on it: explain it another way (simpler words, Russian, a new example, a table or a scheme on the board), give an easier exercise, then a normal one. Keep going until they get it, even if the step takes longer; shorten a later step instead.',
@@ -1209,6 +1760,20 @@ const STEP_TEXT = {
   speaking: 'A conversation or a role-play on today\'s topic in which the student uses the new grammar and words. The student should talk more than you. Keep it going for at least ten exchanges.',
   wrapup: 'Go over the main points of today with two or three quick questions. Then sum up in Russian: what we learned, what went well, one thing to practise, and give homework. When the app tells you the time is nearly up, say goodbye and call finish_lesson.'
 };
+// with the material on the screen, the steps teach from it
+function stepText(L, id) {
+  if (id === 'warmup' && L.first) return STEP_TEXT.meet + (L.pack ? ' Then say in one sentence what the student will be able to do after today (the goal on the screen).' : '');
+  if (!L.pack) return STEP_TEXT[id];
+  const nr = L.tasks.filter(t => t.review).length, from = nr + 1, to = L.tasks.length;
+  switch (id) {
+    case 'warmup': return STEP_TEXT.warmup + ' Then say in one sentence what the student will be able to do after today (the goal on the screen).';
+    case 'review': return (nr ? `Tasks 1${nr > 1 ? ` to ${nr}` : ''} are mistakes from the last lessons: give them one at a time with show_task, and call check after each answer. ` : '') + 'Then check the dictionary words listed above and the homework; the student uses each in a sentence of their own. Use show_note to bring back an earlier note.';
+    case 'new': return 'The screen shows the rule, the table and the words. Teach the rule in your own words, one part at a time, waiting for the student after each: what it is for, how it is built, two examples from the student\'s life. Then three or four short questions that check understanding, then three sentences of the student\'s own, each corrected. Bring in the new words as you go. Do not read the screen aloud.';
+    case 'practice': return `Tasks ${from} to ${to} of the material, in order: show_task with the number, read it, wait for the answer, call check. After a wrong answer: a hint in your own words and one more try; after a second wrong answer: the right answer, why in one sentence, and the student says it. After task ${to} come back to the tasks marked wrong, then give tasks of your own with show_task (prompt) while there is time. After an answer sometimes ask why.`;
+    case 'speaking': return 'The screen shows the role-play. Start it with your first line from the material and play your part; the student should speak more than you. Correct only important mistakes, gently, after their turn. At least ten exchanges, then a second short situation or open questions on the topic.';
+    default: return STEP_TEXT[id];
+  }
+}
 // how long a pause ends the student's turn when Google listens for pauses: beginners think longer
 const PAUSE_MS = { A0: 2000, A1: 1800, P: 1600, A2: 1500, B1: 1200, B2: 1000, C1: 1000 };
 function buildSetup(handle, compat) {
@@ -1227,14 +1792,14 @@ function buildSetup(handle, compat) {
   if (compat < 2) {
     // hold-to-talk: the page tells Google when the student starts and stops speaking
     const lv = L.trial ? 'P' : S.level === 'A0' ? 'A0' : L.lesson.level;
-    setup.realtimeInputConfig = { automaticActivityDetection: L.hold ? { disabled: true } : { startOfSpeechSensitivity: 'START_SENSITIVITY_LOW', endOfSpeechSensitivity: 'END_SENSITIVITY_LOW', prefixPaddingMs: 200, silenceDurationMs: PAUSE_MS[lv] || 1000 } };
+    setup.realtimeInputConfig = { automaticActivityDetection: L.hold ? { disabled: true } : { startOfSpeechSensitivity: 'START_SENSITIVITY_HIGH', endOfSpeechSensitivity: 'END_SENSITIVITY_LOW', prefixPaddingMs: 200, silenceDurationMs: PAUSE_MS[lv] || 1000 } };
     setup.contextWindowCompression = { slidingWindow: {} };
   } else if (L.hold) dropHold();
   return setup;
 }
 function kickoff() {
   const L = S.L;
-  if (L.trial) return '[Урок начался. Это пробный урок, шаг 1 — знакомство: поздоровайся, коротко представься и покажи на доске, что ты умеешь.]';
+  if (L.trial) return '[Урок начался. Это пробный урок, шаг 1 — знакомство: поздоровайся и коротко представься. На экране уже есть карточка о том, как проходит урок.]';
   return S.history.some(h => h.min >= 3) ? '[Урок начался. Поздоровайся с учеником как со знакомым: ты помнишь его и ваши прошлые уроки. Начни разминку.]' : '[Урок начался. Это ваш первый урок вместе, раньше вы не разговаривали: поздоровайся и начни знакомство.]';
 }
 // a new session knows nothing: tell it where the lesson is and what was just said
@@ -1270,6 +1835,7 @@ function onMessage(txt) {
   if (m.goAway) { Live.rotate = true; maybeRotate(); }
   const u = m.sessionResumptionUpdate;
   if (u && u.resumable && u.newHandle) Live.handle = u.newHandle;
+  if (m.toolCallCancellation) { const ids = new Set(m.toolCallCancellation.ids || []); Live.toolQ = Live.toolQ.filter(r => !ids.has(r.id)); }
   if (m.toolCall) onToolCall(m.toolCall);
   if (m.serverContent) onServerContent(m.serverContent);
 }
@@ -1286,6 +1852,7 @@ function onServerContent(sc) {
   }
   if (sc.inputTranscription && sc.inputTranscription.text) {
     const x = sc.inputTranscription.text;
+    if (x.trim()) heard(L);
     if (late()) { c.s += x; c.sLog.x = c.s.trim(); }
     else { if (c.sf) newStudent(c); c.s += x; c.interim = ''; if (x.trim()) L.heardAt = Date.now(); }
     seen(L, true);
@@ -1302,8 +1869,11 @@ function onServerContent(sc) {
   }
   if (said) teacherSays(said);
   if (sc.interrupted) {
-    // the student spoke over the teacher: the teacher answers them, the calls of the cut turn need no answer
-    dropHeld(L);
+    // the student spoke over the teacher: the teacher answers them
+    heard(L);
+    L.eg.cut = true;
+    clearTimeout(Live.toolTimer);
+    Live.toolTimer = setTimeout(() => flushTools(' ', true), 300);
     Snd.flush();
     L.squelch = false;
     L.hush = false;
@@ -1311,8 +1881,7 @@ function onServerContent(sc) {
     if (!c.tf && c.t) c.t = cutLine(c.t);
     finalizeTeacher();
   }
-  if (sc.turnComplete) { L.squelch = false; L.hush = false; c.brk = false; settleHeld(L); finalizeTeacher(); }
-  if (sc.turnComplete || sc.interrupted || sc.generationComplete) flushTools();
+  if (sc.turnComplete) { const spoke = c.tf ? '' : c.t.slice(c.turnFrom || 0) || ' '; L.squelch = false; L.hush = false; c.brk = false; finalizeTeacher(); flushTools(spoke); }
 }
 function addLog(r, x) {
   const L = S.L, e = { id: 'e' + (++L.seq), r, x };
@@ -1343,6 +1912,7 @@ function teacherSays(text) {
     // not after a cut-off line, and not when the turn answers the app: those are new turns
     const goOn = prev && prev.r === 't' && prev.done && prev.x && prev.x.length < 320 && !prev.cut && !L.waitSince && now - (prev.endAt || 0) < 3500 && !prev.tr && !prev.trBusy && !prev.wantTr;
     c.fromApp = !!L.waitSince;
+    if (L.utt && L.utt.at < now) heard(L);
     c.dup = false;
     c.brk = false;
     c.mute = !!L.hush;
@@ -1370,6 +1940,7 @@ function teacherSays(text) {
     c.t += text;
     c.tLog.x = plain(c.t);
     bracket(c);
+    if (c.t.length - (c.spotAt || 0) >= 12) { c.spotAt = c.t.length; try { spotTask(L, c.t.slice(c.turnFrom || 0)); } catch {} }
     if (isRepeat(L, c)) {
       // this turn repeats the teacher's last words: drop its sound and its text
       c.dup = true;
@@ -1406,8 +1977,9 @@ function isRepeat(L, c) {
 }
 function finalizeStudent() {
   const L = S.L, c = L.cur;
-  const x = (c.s || c.interim || '').trim();
-  if (!c.sf && x) { c.sLog = addLog('s', x); c.s = x; c.sfAt = Date.now(); L.confused = 0; }
+  let x = (c.s || c.interim || '').trim();
+  if (L.bargeText && x) { x = stripEcho(x, L.bargeText).trim(); L.bargeText = ''; }
+  if (!c.sf && x) { c.sLog = addLog('s', x); c.s = x; c.sfAt = Date.now(); L.confused = 0; autoCheck(L, x); deskIdle(L); }
   c.interim = '';
   c.sf = true;
 }
@@ -1439,69 +2011,66 @@ function maybeRotate() {
   Live.connect();
 }
 
-// The board changes at once. Google takes every tool answer as something new to react to, so the answers of one turn
-// go back in one message. A call made before the teacher said anything in its turn is answered at once: the teacher
-// waits for it. A call made while the teacher speaks waits for the end of the turn. Then a refusal always goes back:
-// the teacher has to know. Calls that worked get no answer if the turn ends by asking the student something, since an
-// answer would only make the teacher ask again; if the turn stopped before that, the answers let the teacher go on.
+// The board changes at once; the answers to the teacher's calls go back at the end of its turn (see flushTools).
 const FAILED = /^(refused|error|unknown|not |no note)/;
 function queueAnswer(L, fc, base) {
   let result = base;
-  // the summary of a step change that got no answer comes with the next answer
-  if (L && L.carry && !FAILED.test(base)) { result += '. ' + L.carry; L.carry = ''; }
   if (L && L.wroteCall) { result += '. Note: you wrote a tool call as words, and the student heard it. Call tools instead, silently.'; L.wroteCall = false; }
   if (L && !/minute \d/.test(result)) result += ' ' + clock(L);
-  Live.toolQ.push({ id: fc.id, name: fc.name, response: { result } });
+  const a = fc.args || {}, prompt = String((L && (fc.name === 'show_task' && a.number || fc.name === 'test_question' && a.id) ? L.taskPrompt : a.prompt) || '');
+  Live.toolQ.push({ id: fc.id, name: fc.name, response: { result }, failed: FAILED.test(base), prompt });
 }
+// Google's live model does not wait for the app's answers, and an answer can start a new turn. So each answer waits
+// for the end of the teacher's turn: if the teacher handed the turn to the student (asked something, or read out the
+// task it put on the board), the answer is silent; if the turn stopped short (only calls, or "let's try another one"
+// without the task), the teacher goes on when the answer comes. A refused goodbye stops the goodbye at once.
 function onToolCall(tc) {
   const L = S.L, now = Date.now();
-  if (L) L.toolAt = now;
+  if (L) { L.toolAt = now; heard(L); }
   const speaking = !!(L && !L.cur.tf);
   for (const fc of tc.functionCalls || []) {
     let result = 'ok';
     if (L) L.midTurn = speaking;
     try { result = String(runTool(fc.name, fc.args || {}) || 'ok'); } catch (e) { result = 'error: ' + e.message; }
     if (L) L.midTurn = false;
-    const ok = !FAILED.test(result);
-    // a new step brings its own summary of the lesson so far
-    if (L && ok && fc.name === 'set_stage') L.carry = '';
-    if (speaking) { Live.held.push({ fc: { id: fc.id, name: fc.name }, result, prompt: String((fc.args && fc.args.prompt) || '') }); continue; }
     queueAnswer(L, fc, result);
   }
-  if (!Live.toolQ.length) return;
-  if (!Live.toolFirst) Live.toolFirst = now;
+  // the app stopped a goodbye: the teacher hears why right away
+  const bye = Live.toolQ.filter(r => r.name === 'finish_lesson' && r.failed);
+  if (bye.length) { Live.toolQ = Live.toolQ.filter(r => !bye.includes(r)); Live.send({ toolResponse: { functionResponses: bye.map(r => ({ id: r.id, name: r.name, response: r.response, scheduling: 'INTERRUPT' })) } }); }
+}
+const TASK_TOOLS = ['show_task', 'test_question'];
+// the teacher said the task aloud: most of its words are in the turn
+function readOut(said, prompt) {
+  const w = norm(prompt).split(' ').filter(x => x.length > 2);
+  if (!w.length) return true;
+  const s = ` ${norm(said)} `;
+  return w.filter(x => s.includes(` ${x} `)).length >= Math.ceil(w.length * 0.6);
+}
+// said: the words of the turn that is over ('' when it had none); cut: the student spoke over it
+function flushTools(said, cut = false) {
   clearTimeout(Live.toolTimer);
-  Live.toolTimer = setTimeout(flushTools, Math.max(0, Math.min(1500, Live.toolFirst + 2500 - now)));
+  Live.toolTimer = 0;
+  const out = Live.toolQ.splice(0);
+  if (!out.length) return;
+  const handed = !!said.trim() && asksStudent(said);
+  const when = r => {
+    if (cut) return 'SILENT';
+    if (!said.trim() || /^error/.test(r.response.result)) return 'WHEN_IDLE';
+    if (TASK_TOOLS.includes(r.name) && !r.failed) return readOut(said, r.prompt) ? 'SILENT' : 'WHEN_IDLE';
+    return handed || r.name === 'finish_lesson' ? 'SILENT' : 'WHEN_IDLE';
+  };
+  const resp = out.map(r => ({ id: r.id, name: r.name, response: r.response, scheduling: when(r) }));
+  // one turn of the teacher at most: a single answer goes on, the rest are silent
+  let go = false;
+  for (const r of resp) if (r.scheduling === 'WHEN_IDLE') { if (go) r.scheduling = 'SILENT'; go = true; }
+  Live.send({ toolResponse: { functionResponses: resp } });
 }
 // does the teacher's turn end by asking the student something? Then the teacher waits for the answer
 const TASK = /(?:^|[.!:;]\s+|\b(?:now|please|so|ok|okay|then|and)\b,?\s+)(?:repeat|say|try|tell|choose|pick|answer|make|translate|read|describe|complete|finish|fill|give|think|guess|correct|fix|find|match|use|explain|compare|imagine|put|write|ask|share|name)\b|(?:^|[^а-яё])(?:повтори|скажи|попробуй|переведи|выбери|ответь|составь|расскажи|прочитай|опиши|подумай|назови)/i;
 function asksStudent(text) {
   const parts = String(text || '').trim().split(/(?<=[.!?…])\s+/).filter(Boolean);
   return /\?|_{2,}/.test(parts.slice(-2).join(' ')) || TASK.test(parts[parts.length - 1] || '');
-}
-// the teacher read out the task or question it put on the board
-function readOut(text) {
-  const said = ` ${norm(text)} `;
-  return Live.held.some(h => (h.fc.name === 'show_task' || h.fc.name === 'test_question') && norm(h.prompt).split(' ').length >= 3 && said.includes(` ${norm(h.prompt).split(' ').slice(0, 5).join(' ')} `));
-}
-function dropHeld(L) {
-  for (const h of Live.held.splice(0)) if (L && h.fc.name === 'set_stage' && !FAILED.test(h.result)) { const r = h.result.replace(/^ok\.?\s*/, ''); if (r) L.carry = r; }
-}
-// the end of a turn in which the teacher made calls while speaking
-function settleHeld(L) {
-  if (!Live.held.length || !L) return;
-  // after an accepted goodbye, a repeated turn, or a turn that ends by asking the student, there is nothing more to say
-  const failed = Live.held.some(h => FAILED.test(h.result)), bye = Live.held.some(h => h.fc.name === 'finish_lesson' && !FAILED.test(h.result));
-  const said = L.cur.t.slice(L.cur.turnFrom || 0);
-  if (!failed && (bye || L.cur.dup || asksStudent(said) || readOut(said))) return dropHeld(L);
-  for (const h of Live.held.splice(0)) queueAnswer(L, h.fc, h.result);
-}
-function flushTools() {
-  const out = Live.toolQ.splice(0);
-  clearTimeout(Live.toolTimer);
-  Live.toolTimer = 0;
-  Live.toolFirst = 0;
-  if (out.length) Live.send({ toolResponse: { functionResponses: out } });
 }
 // a goodbye before the end that the app turned down: the student does not hear it. The sound stops now, the caption keeps
 // the sentences already heard, and the rest of the turn stays silent; the teacher is told and goes on as if it was not said
@@ -1534,9 +2103,31 @@ function runTool(name, a) {
     }
     case 'show_task': {
       trialDemo(L);
-      const last = L.boards[L.boards.length - 1];
-      if (!(last && last.k === 'task' && last.prompt === str(a.prompt, 300))) addBoard({ k: 'task', prompt: str(a.prompt, 300), options: arr(a.options, 5).map(x => str(x, 120)), picked: null });
-      return 'shown on the board';
+      const n = Math.round(Number(a.number)) || 0;
+      if (n && L.tasks[n - 1]) return showTask(L, n);
+      const p = str(a.prompt, 300).trim();
+      if (!p) return n ? `error: there is no task ${n}${L.tasks.length ? `; today's tasks are 1 to ${L.tasks.length}` : ''}. Give a prompt for a task of your own.` : 'error: give the number of a task of today\'s material, or a prompt';
+      const o = arr(a.options, 5).map(x => str(x, 120)).filter(Boolean), cur = openCard(L);
+      if (!(cur && cur.prompt === p)) { const it = taskCard({ k: o.length ? 'choose' : 'answer', p, o, a: str(a.answer, 200) }, 0, 0); if (!it.answer) it.open = true; L.taskLog.push(it); addBoard(it); }
+      L.taskPrompt = p;
+      L.curTask = 0;
+      return 'shown on the screen';
+    }
+    case 'check': {
+      const n = Math.round(Number(a.number)) || 0, it = (n && L.taskCards[n]) || openCard(L);
+      if (!it) return 'there is no task on the screen';
+      return verdict(L, it, a.correct === true || a.correct === 'true', 'teacher');
+    }
+    case 'show_card': {
+      const pk = L.pack;
+      if (!pk) return 'there is no material for this lesson yet';
+      if (a.card === 'goal' && pk.goal) addBoard(L.trial ? { k: 'goal', goal: pk.goal, title: 'Мини-урок' } : goalCard(L));
+      else if (a.card === 'role' && pk.role) addBoard(roleCard(pk, L));
+      else if (a.card === 'table' && pk.table) addBoard({ k: 'table', title: pk.table.title, cols: pk.table.cols.slice(), rows: pk.table.rows.map(r => r.slice()) });
+      else if (a.card === 'words' && pk.words.length) addBoard({ k: 'words', words: pk.words.slice() });
+      else if (a.card === 'rule') addBoard({ k: 'rule', title: pk.rule.title, lines: pk.rule.lines.slice(), example: pk.rule.example });
+      else return 'this card is not in the material';
+      return 'shown on the screen';
     }
     case 'show_words': {
       const w = (typeof a.words === 'string' ? a.words.split(/\n|;\s*/).slice(0, 12) : arr(a.words, 12)).map(wordOf).filter(x => x.en);
@@ -1561,22 +2152,33 @@ function runTool(name, a) {
     }
     case 'test_question': {
       if (!L.trial) return 'not a trial lesson';
-      const n = Math.max(1, Math.min(9, Math.round(Number(a.number)) || (L.q || 0) + 1));
-      L.q = n;
+      const q = testQ(a.id);
+      if (q) return askTest(L, q);
+      // a question of the teacher's own: shown as it is
+      const p = str(a.prompt, 300).trim();
+      if (!p) return `error: unknown id. Use an id from the test bank, for example ${TEST_BANK[0].id}.`;
       setStage(L, 'test', true);
-      const last = L.boards[L.boards.length - 1];
-      if (!(last && last.k === 'q' && last.n === n && last.prompt === str(a.prompt, 300))) addBoard({ k: 'q', n, level: LV.includes(a.level) ? a.level : '', prompt: str(a.prompt, 300), options: arr(a.options, 4).map(x => str(x, 120)), picked: null });
+      const it = { k: 'q', qid: 'own' + (L.asked.length + 1), n: L.asked.length + 1, lv: LV.includes(a.level) ? a.level : '', prompt: p, options: arr(a.options, 4).map(x => str(x, 120)), answer: '', open: true, state: null, tries: 0, picked: null };
+      L.asked.push(it.qid);
+      L.q = it.n;
+      L.taskLog.push(it);
+      L.taskPrompt = p;
+      addBoard(it);
       paintStages();
-      return 'shown on the board; now ask it aloud';
+      return 'shown on the screen. Next time use a question from the test bank.';
     }
     case 'set_level': {
       if (!['A0', ...LV].includes(a.level)) return 'unknown level';
       L.level = a.level;
       L.strengths = str(a.strengths, 300);
       L.focus = arr(a.focus, 3).map(x => str(x, 140)).filter(Boolean);
-      if (L.trial) setStage(L, 'level', true);
-      addBoard({ k: 'level', level: L.level, strengths: L.strengths, focus: L.focus });
-      return 'shown on the board; now tell the student in Russian';
+      if (!L.trial) { addBoard({ k: 'level', level: L.level, strengths: L.strengths, focus: L.focus }); return 'shown on the screen'; }
+      setStage(L, 'level', true);
+      L.desk = [];
+      addBoard({ k: 'level', level: L.level, strengths: L.strengths, focus: L.focus, score: L.tested.length ? `${L.tested.filter(x => x.ok).length} из ${L.tested.length}` : '' });
+      L.pack = demoFor(L.level);
+      L.tasks = L.pack.tasks;
+      return `shown on the screen. The mini-lesson material (the screen shows its goal and rule when the mini-lesson starts):\n${packText(L.pack, L)}\nNow tell the student the level in Russian, then start the mini-lesson (set_stage: demo).`;
     }
     case 'finish_lesson': {
       // only at the end, or when the student asked: a lesson never stops after a few minutes
@@ -1638,9 +2240,11 @@ function setStage(L, st, forward = false) {
   const list = stageList(L).map(x => x[0]), i = list.indexOf(st);
   if (i < 0) return false;
   if (forward && i <= list.indexOf(L.stage)) return true;
-  if (L.stage !== st) L.stageAt = L.elapsed;
+  const moved = L.stage !== st;
+  if (moved) L.stageAt = L.elapsed;
   L.stage = st;
   paintStages();
+  if (moved) stageCards(L, st);
   return true;
 }
 function trialDemo(L) { if (L.trial && L.stage === 'level') setStage(L, 'demo', true); }
@@ -1726,14 +2330,6 @@ function wordOf(x) {
 const cellsOf = r => (Array.isArray(r) ? r : r && typeof r === 'object' ? Object.values(r) : String(r == null ? '' : r).split(/\s*(?:\||\t|\s[—–-]\s)\s*/)).slice(0, 6).map(x => String(x == null ? '' : x).trim().slice(0, 80));
 const tableCols = c => (Array.isArray(c) ? c : typeof c === 'string' ? c.split(/\s*[|,]\s*/) : []).slice(0, 6).map(x => String(x == null ? '' : x).trim().slice(0, 60)).filter(Boolean);
 const tableRows = r => (Array.isArray(r) ? r : typeof r === 'string' ? r.split(/\n|;\s*/) : []).slice(0, 12).map(cellsOf).filter(x => x.some(Boolean));
-function addBoard(item) {
-  const L = S.L;
-  L.boards.push(item);
-  L.bi = L.boards.length - 1;
-  L.peek = null;
-  paintBoard();
-  paintNotes();
-}
 const pinned = id => id ? `shown on the board and saved to the notes as #${id}` : 'shown on the board';
 // a short reminder of the lesson so far: a long lesson keeps its start in mind
 function recap(L) {
@@ -1783,6 +2379,156 @@ function pinNote(L, it) {
 const wordsTitle = w => ('Слова: ' + w.slice(0, 3).map(x => x.en).join(', ') + (w.length > 3 ? '…' : '')).slice(0, 120);
 let notesFocus = 0;
 
+// the lesson's material: the tasks begin with the mistakes of the last lessons
+function setPack(L, pk) {
+  if (!pk) return;
+  L.pack = pk;
+  L.tasks = [...(L.first ? [] : reviewTasks()), ...pk.tasks];
+}
+// still being written: the lesson waits for it a few seconds; later it comes into the lesson as a message
+function waitPack(L, lesson) {
+  L.prep = true;
+  paintCaps();
+  const done = pk => {
+    L.prep = false;
+    if (S.L !== L || L.ended) return;
+    if (pk && !L.pack) { setPack(L, pk); stageCards(L, L.stage); }
+    paintCaps();
+  };
+  return Promise.race([prepPack(lesson), new Promise(r => setTimeout(r, 9000, null))]).then(pk => {
+    done(pk);
+    if (!pk) prepPack(lesson).then(p => { if (p && S.L === L && !L.ended && !L.pack) { setPack(L, p); stageCards(L, L.stage); packLate(L, p); } });
+  });
+}
+function packLate(L, p) {
+  if (S.L !== L || L.ended) return;
+  if (!Live.ready || !L.cur.tf || L.cur.sf === false || L.ptt || Snd.remaining() > 0.05) { setTimeout(() => packLate(L, p), 700); return; }
+  if (!L.packIn) { L.packIn = true; Live.sendText(MSG.pack(packText(p, L))); }
+}
+
+// ---------- rewards: points, days in a row, and friends who come for milestones ----------
+const PALS = [
+  { id: 'chick', e: '🐣', en: 'Chick', ru: 'Цыплёнок', how: 'Пройди пробный урок', say: 'Every expert was once a beginner.', sayRu: 'Каждый эксперт когда-то был новичком.' },
+  { id: 'penguin', e: '🐧', en: 'Penguin', ru: 'Пингвин', how: 'Пройди первый урок курса', say: 'Step by step.', sayRu: 'Шаг за шагом.' },
+  { id: 'fox', e: '🦊', en: 'Fox', ru: 'Лис', how: '5 верных ответов подряд', say: 'Practice makes perfect.', sayRu: 'Повторение — мать учения.' },
+  { id: 'bee', e: '🐝', en: 'Bee', ru: 'Пчела', how: 'Набери 100 очков', say: 'Busy as a bee!', sayRu: 'Трудолюбивый, как пчела!' },
+  { id: 'octopus', e: '🐙', en: 'Octopus', ru: 'Осьминог', how: 'Сохрани 10 слов в словарь', say: 'Words are my superpower.', sayRu: 'Слова — моя суперсила.' },
+  { id: 'turtle', e: '🐢', en: 'Turtle', ru: 'Черепаха', how: 'Занимайся 3 дня подряд', say: 'Slow and steady wins the race.', sayRu: 'Тише едешь — дальше будешь.' },
+  { id: 'unicorn', e: '🦄', en: 'Unicorn', ru: 'Единорог', how: 'Урок без ошибок: 5 заданий и больше', say: 'Flawless!', sayRu: 'Безупречно!' },
+  { id: 'whale', e: '🐳', en: 'Whale', ru: 'Кит', how: 'Набери 500 очков', say: 'Think big.', sayRu: 'Мысли масштабно.' },
+  { id: 'lion', e: '🦁', en: 'Lion', ru: 'Лев', how: 'Занимайся 7 дней подряд', say: 'Brave enough to speak.', sayRu: 'Хватает смелости говорить.' },
+  { id: 'dragon', e: '🐉', en: 'Dragon', ru: 'Дракон', how: 'Пройди 5 уроков курса', say: 'Nothing can stop me now.', sayRu: 'Теперь меня не остановить.' }
+];
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+// days in a row with a lesson; yesterday's run still counts until today ends
+function streak() {
+  const have = new Set(S.days), d = new Date();
+  if (!have.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (have.has(dayKey(d)) && n < 400) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function unlock(id, got) {
+  const p = PALS.find(x => x.id === id);
+  if (!p || S.pals[id]) return;
+  S.pals[id] = Date.now();
+  got.push(p);
+}
+// milestones reached during a lesson: a friend joins at once
+function palsNow(L) {
+  const got = [], xp = S.xp + (L ? L.xp : 0);
+  if (L && L.best >= 5) unlock('fox', got);
+  if (xp >= 100) unlock('bee', got);
+  if (xp >= 500) unlock('whale', got);
+  if (S.dict.length >= 10) unlock('octopus', got);
+  if (got.length) save();
+  return got;
+}
+function greetPals(L, got) {
+  got.forEach((p, i) => {
+    if (L) L.newPals.push(p.id);
+    setTimeout(() => toast(`${p.e} Новый друг: ${p.en} · ${p.ru.toLowerCase()}`, 3800), 1000 + i * 4000);
+  });
+}
+// a right answer: points fly up, a soft sound when the microphone cannot hear it, praise for a run of right answers
+function cheer(it, add) {
+  const L = S.L;
+  if (!L) return;
+  if (L.hold || !L.mic) Snd.chime(L.combo);
+  try { if (navigator.vibrate) navigator.vibrate(12); } catch {}
+  requestAnimationFrame(() => {
+    const from = $(`.bcard[data-uid="${it.uid}"] .bc-s`) || $('#c-xp');
+    floatXP(from, add);
+    const p = $('#c-xp');
+    if (p) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+  });
+  if (L.combo === 3 || L.combo === 5 || L.combo === 10) setTimeout(() => toast(L.combo === 3 ? 'Три подряд!' : L.combo === 5 ? 'Пять подряд — отлично!' : 'Десять подряд — невероятно!', 2400), 500);
+  greetPals(L, palsNow(L));
+}
+function floatXP(el, add) {
+  const call = $('.call');
+  if (!call || !el) return;
+  const r = el.getBoundingClientRect(), cr = call.getBoundingClientRect();
+  if (!r.width) return;
+  const f = document.createElement('span');
+  f.className = 'plusxp';
+  f.textContent = `+${add}`;
+  f.setAttribute('aria-hidden', 'true');
+  f.style.left = Math.round(r.left + r.width / 2 - cr.left) + 'px';
+  f.style.top = Math.round(r.top - cr.top) + 'px';
+  call.appendChild(f);
+  setTimeout(() => f.remove(), 1300);
+}
+function paintXP() {
+  const L = S.L, p = $('#c-xp');
+  if (!L || !p) return;
+  const show = L.xp > 0 || L.taskLog.length > 0;
+  if (p.hidden === show) p.hidden = !show;
+  const n = $('#c-xpn'), c = $('#c-combo'), x = String(L.xp), cb = L.combo >= 2 ? '×' + L.combo : '';
+  if (n.textContent !== x) n.textContent = x;
+  if (c.textContent !== cb) c.textContent = cb;
+  p.setAttribute('aria-label', `Очки за урок: ${L.xp}${cb ? `, верно подряд: ${L.combo}` : ''}`);
+}
+// the tasks of the lesson: in the column on the left on a wide screen, in the notes on a phone
+const answered = it => it.state === 'ok' || it.state === 'bad';
+function taskStats(L) {
+  const pend = L.tasks.filter((t, i) => !L.taskCards[i + 1]).length;
+  return { done: L.taskLog.filter(answered).length, all: L.taskLog.length + pend, pend };
+}
+function tasksHTML(L) {
+  const { pend } = taskStats(L);
+  const row = it => {
+    const st = it.state === 'ok' ? 'ok' : it.state === 'bad' ? (it.k === 'q' || it.open ? 'done' : 'bad') : L.desk.includes(it) ? 'cur' : 'todo';
+    const icon = st === 'ok' || st === 'done' ? IC.check : st === 'bad' ? '!' : it.k === 'q' ? 'Q' + it.n : String(it.n);
+    return `<li class="tk ${st}"><span class="tk-i">${icon}</span><span class="tk-t">${esc(String(it.prompt).replace(/_{2,}/g, '…'))}</span></li>`;
+  };
+  return L.taskLog.map(row).join('') + (pend ? `<li class="tk-more">${pend === 1 ? 'Ещё одно задание' : `Ещё ${pend} ${pend < 5 ? 'задания' : 'заданий'}`}</li>` : '');
+}
+function paintTasks() {
+  const L = S.L;
+  if (!L) return;
+  const box = $('#tkw'), list = $('#tk-list');
+  if (box && list) {
+    const { done, all } = taskStats(L);
+    box.hidden = !all || !(Object.keys(L.taskCards).length || L.stage === 'practice');
+    const call = $('.call');
+    if (call) call.classList.toggle('lr-on', !box.hidden);
+    const h = tasksHTML(L);
+    if (list._h !== h) {
+      list.innerHTML = h;
+      list._h = h;
+      const cur = list.querySelector('.tk.cur');
+      if (cur) list.scrollTo({ top: Math.max(0, cur.offsetTop - list.clientHeight / 2), behavior: 'smooth' });
+    }
+    const n = $('#tk-n'), x = $('#tk-xp'), nt = all ? `${done} из ${all}` : '';
+    if (n.textContent !== nt) n.textContent = nt;
+    const xh = `${IC.star}<b>${L.xp}</b> ${L.xp % 10 === 1 && L.xp % 100 !== 11 ? 'очко' : [2, 3, 4].includes(L.xp % 10) && ![12, 13, 14].includes(L.xp % 100) ? 'очка' : 'очков'}${L.combo >= 2 ? `<span class="hot">${IC.flame}${L.combo} подряд</span>` : ''}`;
+    if (x._h !== xh) { x.innerHTML = xh; x._h = xh; }
+  }
+  paintXP();
+  paintNotes();
+}
+
 // ---------- lesson ----------
 function startLesson() {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -1793,21 +2539,31 @@ function startLesson() {
   const lesson = nextLesson(), trial = lesson === TRIAL;
   S.L = {
     t: teacher(), lesson, len: trial ? 10 : 50, trial, first: !trial && !S.history.some(h => h.min >= 3), review: trial ? [] : S.parked.slice(0, 4), level: null, strengths: '', focus: [], q: 0, nudged: [],
-    boards: [], bi: 0, mistakes: [], words: [], parked: [], log: [], seq: 0, notes: [], facts: [], added: [], next: '', peek: null, wins: [],
+    boards: [], desk: [], newest: null, deskTurns: 0, deskAway: false, mistakes: [], words: [], parked: [], log: [], seq: 0, notes: [], facts: [], added: [], next: '', peek: null, wins: [],
+    pack: null, tasks: [], taskCards: {}, taskLog: [], curTask: 0, taskPrompt: '', asked: [], qCards: {}, tested: [], xp: 0, right: 0, wrong: 0, combo: 0, best: 0, newPals: [], prep: false, packIn: false,
     soft: [], softAt: 0, kicks: 0, kickAt: 0, pokes: 0, pokeAt: 0, lastIn: 0, actAt: 0, heardAt: 0, toolAt: 0, watchAt: 0,
     cur: { t: '', s: '', interim: '', tf: true, sf: true, sfAt: 0, tLog: null, sLog: null, aud: null, audBytes: 0, turnAt: 0, turnFrom: 0, fromApp: false, dup: false, prevTurn: '' },
     stage: trial ? 'hello' : 'warmup', stageAt: 0, tries: {}, live: false, elapsed: 0, t0: 0, tick: null, warned: trial, timeUp: false, confused: 0, ending: 0, finishing: 0, lastOut: 0, waitSince: 0,
     mic: true, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0, squelch: false,
-    hold: S.answer === 'hold', ptt: false, pttSent: false, pttEndPending: false, pttAt: 0, pttBuf: [], pre: [], pttTimer: 0, pttEnd: 0
+    hold: S.answer === 'hold', ptt: false, pttSent: false, pttEndPending: false, pttAt: 0, pttBuf: [], pre: [], pttTimer: 0, pttEnd: 0,
+    eg: { erl: 0.6, nf: 0.006, over: 0, open: false, cut: false, ring: [], outs: [], hist: [], run: 0, sil: 0, lastPlay: 0, bargeAt: 0, ducked: false, warned: 0, echoN: 0, echoHi: 0 },
+    utt: null, bargeText: ''
   };
+  const L0 = S.L;
+  // the lesson's material: ready, or still being written (then the lesson waits for it a few seconds)
+  if (!trial) setPack(L0, S.packs[lesson.key] || null);
+  L0.packIn = false;
   Live.reset();
   Snd.init(ctx);
   document.body.classList.add('in-call');
   renderCall();
+  if (trial) putCards(L0, [{ ...ABOUT }]);
+  else if (L0.pack) stageCards(L0, L0.stage);
   wake(true);
   const models = loadModels();
   Snd.startMic(onMicChunk)
     .then(() => models)
+    .then(m => (trial || L0.pack || !m.ok ? m : waitPack(L0, lesson).then(() => m)))
     .then(m => { const L = S.L; if (!L || L.ended || L.paused || L.failed) return; if (!m.ok && !m.net) return fatal(m.why); Live.connect(); })
     .catch(err => fatal(micError(err)));
   requestAnimationFrame(loop);
@@ -1816,12 +2572,116 @@ function startLesson() {
 function onMicChunk(buf) {
   const L = S.L;
   if (!L || L.ended || L.paused) return;
-  if (!L.hold) { if (L.mic) Live.sendAudio(buf); return; }
+  const now = Date.now(), lvl = chunkLevel(buf);
+  if (!L.hold) {
+    if (!L.mic) return;
+    if (echoGate(L, buf, lvl, now)) { Live.sendAudio(buf); phrase(L, buf, lvl, now); }
+    return;
+  }
   L.pre.push(buf);
   if (L.pre.length > 3) L.pre.shift();
   if (!L.ptt && !L.pttEndPending) return;
-  if (L.pttSent) Live.sendAudio(buf);
+  if (L.pttSent) { Live.sendAudio(buf); if (L.utt && L.utt.chunks.length < 600) L.utt.chunks.push(buf); }
   else if (L.pttBuf.length < 240) L.pttBuf.push(buf);
+}
+// ---------- the student's voice: no echo of the teacher, no lost phrases ----------
+function chunkLevel(buf) {
+  const a = new Int16Array(buf);
+  let sq = 0;
+  for (let i = 0; i < a.length; i += 2) sq += a[i] * a[i];
+  return Math.sqrt(sq / Math.max(1, Math.ceil(a.length / 2))) / 32768;
+}
+// Without headphones the microphone hears the teacher from the speakers, and Google takes that for the student:
+// it cuts the teacher off and writes the teacher's words as the student's. While the teacher's sound plays, the
+// microphone stays out, unless the student is clearly louder than the echo: then they speak over the teacher.
+const ECHO_TAIL = 400;
+function echoGate(L, buf, lvl, now) {
+  const g = L.eg;
+  g.outs.push(Snd.outLevel());
+  if (g.outs.length > 8) g.outs.shift();
+  const playing = Snd.remaining() > 0.02;
+  if (playing) g.lastPlay = now;
+  if (!playing && now - g.lastPlay > ECHO_TAIL) {
+    if (g.open || g.ducked) endBarge(g);
+    g.over = 0;
+    g.ring.length = 0;
+    return true;
+  }
+  if (g.open) {
+    // Google did not take it for speech: the teacher goes on, its echo stays out
+    if (!g.cut && now - g.bargeAt > 1600) { endBarge(g); return false; }
+    return true;
+  }
+  const ref = Math.max(0.004, ...g.outs), want = Math.max(0.02, g.nf * 4, g.erl * ref * 2.5);
+  if (lvl > want) {
+    if (++g.over >= 3) {
+      g.open = true; g.cut = false; g.bargeAt = now; g.over = 0;
+      for (const b of g.ring) Live.sendAudio(b);
+      g.ring.length = 0;
+      Snd.duck(true, 0.2);
+      g.ducked = true;
+      L.bargeText = L.cur.t.slice(L.cur.turnFrom || 0);
+      return true;
+    }
+  } else {
+    g.over = 0;
+    // how loud the teacher's echo is in this room: learnt while the teacher speaks
+    if (ref > 0.01) { const r = lvl / ref; g.erl += (r - g.erl) * (r > g.erl ? 0.05 : 0.02); }
+  }
+  g.ring.push(buf);
+  if (g.ring.length > 6) g.ring.shift();
+  if (ref > 0.02) { g.echoN++; if (lvl > 0.035) g.echoHi++; }
+  if (!g.warned && g.echoN > 160 && g.echoHi > g.echoN * 0.3) { g.warned = 1; toast('Микрофон слышит учителя из колонок. В наушниках урок пойдёт лучше', 5200); }
+  return false;
+}
+function endBarge(g) {
+  g.open = false;
+  if (g.ducked) { Snd.duck(false); g.ducked = false; }
+}
+// the student's last phrase, as the page heard it: if Google lets it pass without a word, it is sent again
+function phrase(L, buf, lvl, now) {
+  const g = L.eg;
+  g.nf = lvl < g.nf ? g.nf * 0.8 + lvl * 0.2 : g.nf * 0.995 + lvl * 0.005;
+  const on = lvl > Math.max(0.02, g.nf * 4);
+  g.hist.push(buf);
+  if (g.hist.length > 8) g.hist.shift();
+  let u = L.utt;
+  if (!u || u.end) {
+    if (!on) { g.run = 0; return; }
+    if (++g.run < 4) return;
+    L.utt = u = { chunks: g.hist.slice(), at: now, end: 0, heard: false, tries: 0, hold: false, voiced: g.run };
+    g.sil = 0;
+    return;
+  }
+  if (u.chunks.length < 600) u.chunks.push(buf);
+  if (on) { g.sil = 0; u.voiced++; return; }
+  // 0.8 s of quiet ends the phrase; less than 0.4 s of voice was a noise
+  if (++g.sil >= 16) { u.end = now; if (u.voiced < 8) L.utt = null; }
+}
+function heard(L) { if (L && L.utt) L.utt.heard = true; }
+function resendPhrase(L, now) {
+  const u = L.utt;
+  if (!u || u.heard || !u.end || u.tries > 1 || now - u.end < (u.tries ? 3500 : u.hold ? 2500 : 3000)) return;
+  if (!Live.ready || L.ptt || L.pttEndPending || L.paused || L.failed || L.typing || Snd.remaining() > 0.05) return;
+  if (u.tries) { u.tries = 2; if (Live.sendText(MSG.unheard)) L.waitSince = now; return; }
+  if (u.chunks.length < 6) { L.utt = null; return; }
+  u.tries = 1;
+  // a little louder, in case Google missed it for being quiet
+  let peak = 1;
+  for (const b of u.chunks) { const a = new Int16Array(b); for (let i = 0; i < a.length; i += 4) { const v = Math.abs(a[i]); if (v > peak) peak = v; } }
+  const k = Math.min(3, 14000 / peak);
+  const out = k > 1.3 ? u.chunks.map(b => { const a = new Int16Array(b), o = new Int16Array(a.length); for (let i = 0; i < a.length; i++) o[i] = Math.max(-32768, Math.min(32767, Math.round(a[i] * k))); return o.buffer; }) : u.chunks;
+  if (u.hold && !Live.send({ realtimeInput: { activityStart: {} } })) return;
+  for (const b of out) Live.sendAudio(b);
+  if (u.hold && Live.send({ realtimeInput: { activityEnd: {} } })) L.waitSince = now;
+  u.end = now;
+}
+// the teacher's words that the microphone caught at the start of the student's phrase
+function stripEcho(x, t) {
+  const w = String(x || '').split(/\s+/).filter(Boolean), tw = ` ${norm(t).split(' ').slice(-40).join(' ')} `;
+  let k = 0;
+  while (k < w.length && tw.includes(` ${w.slice(0, k + 1).map(norm).filter(Boolean).join(' ')} `)) k++;
+  return k >= 2 ? w.slice(k).join(' ') : String(x || '');
 }
 const PTT_MIN = 300; // a shorter press is a tap, not speech
 function pttDown() {
@@ -1846,7 +2706,9 @@ function pttCommit() {
   Snd.flush();
   Snd.duck(false);
   if (!L.cur.tf) L.squelch = true;
-  for (const b of L.pttBuf.splice(0)) Live.sendAudio(b);
+  const pre = L.pttBuf.splice(0);
+  for (const b of pre) Live.sendAudio(b);
+  L.utt = { chunks: pre, at: Date.now(), end: 0, heard: false, tries: 0, hold: true };
 }
 function pttUp() {
   const L = S.L;
@@ -1868,7 +2730,7 @@ function pttUp() {
   L.pttEnd = setTimeout(() => {
     L.pttEndPending = false;
     L.squelch = false;
-    if (L.pttSent && Live.send({ realtimeInput: { activityEnd: {} } })) L.waitSince = Date.now();
+    if (L.pttSent && Live.send({ realtimeInput: { activityEnd: {} } })) { L.waitSince = Date.now(); if (L.utt) L.utt.end = Date.now(); }
     L.pttSent = false;
     paintMic();
   }, 300);
@@ -1954,11 +2816,12 @@ function seen(L, talk) {
 // then tell the student. If the student is silent, the teacher helps them, gently.
 function watch(L, now) {
   flushSoft(L, now);
+  resendPhrase(L, now);
   if (!Live.ready || L.ended || L.paused || L.failed || L.finishing || L.ending || L.typing || L.ptt || L.pttEndPending || Snd.remaining() > 0.05) return;
   const c = L.cur, min = Math.round(L.elapsed / 60000);
   let since = 0, lim = 0;
   if (L.waitSince) { since = L.waitSince; lim = 10000; }
-  else if (L.heardAt > L.lastOut) { since = L.heardAt; lim = 8000; }
+  else if (L.heardAt > L.lastOut) { since = L.heardAt; lim = 6000; }
   else if (L.toolAt > L.lastOut) { since = L.toolAt; lim = 9000; }
   else if (!c.tf && L.lastOut) { since = L.lastOut; lim = 8000; }
   if (since) {
@@ -2002,6 +2865,7 @@ function endLesson(how) {
   const full = how === 'time' || L.elapsed >= L.len * 60000 * 0.6;
   const log = L.log.filter(e => (e.r === 't' || e.r === 's') && e.x).slice(-120).map(e => e.tr ? { r: e.r, x: e.x, tr: e.tr } : { r: e.r, x: e.x });
   const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, teacher: L.t.id, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary || '', homework: L.homework || '', next: L.next || '', notes: L.notes, facts: L.facts, added: L.added.map(x => ({ t: x.t, g: x.g, why: x.why })), mistakes: L.mistakes, words: L.words, parked: L.parked, log, how };
+  Object.assign(rep, { xp: L.xp, right: L.right, total: taskStats(L).done, best: L.best });
   const real = L.live && L.elapsed > 15000;
   if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
   if (!L.trial && full) S.done[L.lesson.key] = true;
@@ -2009,6 +2873,20 @@ function endLesson(how) {
   if (L.trial && L.level) { S.level = L.level; S.trial = true; }
   else if (L.trial && (how === 'time' || L.elapsed >= L.len * 60000 * 0.6)) S.trial = true;
   S.parked = [...new Set([...L.parked, ...(full ? S.parked.filter(p => !L.review.includes(p)) : S.parked)])].slice(0, 8);
+  if (real) {
+    // points, the day, and friends for the milestones of this lesson
+    S.xp += L.xp;
+    const d = dayKey(new Date());
+    if (!S.days.includes(d)) S.days = [...S.days, d].slice(-90);
+    const got = palsNow(null), lessons = Object.keys(S.done).length, run = streak();
+    if (L.trial && L.level) unlock('chick', got);
+    if (!L.trial && full) unlock('penguin', got);
+    if (!L.trial && L.right >= 5 && !L.wrong) unlock('unicorn', got);
+    if (run >= 3) unlock('turtle', got);
+    if (run >= 7) unlock('lion', got);
+    if (lessons >= 5) unlock('dragon', got);
+    rep.pals = [...new Set([...L.newPals, ...got.map(p => p.id)])];
+  }
   S.pick = null;
   save();
   S.L = null;
@@ -2096,23 +2974,34 @@ async function wake(on) {
 // ---------- translations ----------
 // one short request to a small text model through the lesson server
 // a short translation needs no thinking: each model generation takes its own setting
-const thinkCfg = m => /^gemini-[3-9]/.test(m) ? { thinkingLevel: 'minimal' } : /^gemini-2/.test(m) ? { thinkingBudget: 0 } : null;
+const thinkCfg = (m, lv) => /^gemini-[3-9]/.test(m) ? { thinkingLevel: lv || 'minimal' } : /^gemini-2/.test(m) && !lv ? { thinkingBudget: 0 } : null;
 async function gen(system, text, o = {}) {
-  const cfg = { temperature: 0.2, maxOutputTokens: o.max || 600 };
+  const cfg = { temperature: o.temp == null ? 0.2 : o.temp, maxOutputTokens: o.max || 600 };
   if (o.json) cfg.responseMimeType = 'application/json';
+  if (o.schema) cfg.responseSchema = o.schema;
   const body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: cfg };
   const call = async (model, b) => {
-    const r = await fetch(`${SERVER}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), referrerPolicy: 'no-referrer', cache: 'no-store' });
-    let j = {};
-    try { j = await r.json(); } catch {}
-    return { ok: r.ok, status: r.status, j };
+    const ac = window.AbortController ? new AbortController() : null, to = ac ? setTimeout(() => ac.abort(), o.wait || 30000) : 0;
+    try {
+      const r = await fetch(`${SERVER}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), referrerPolicy: 'no-referrer', cache: 'no-store', signal: ac ? ac.signal : undefined });
+      let j = {};
+      try { j = await r.json(); } catch {}
+      return { ok: r.ok, status: r.status, j };
+    } catch { return { ok: false, status: 0, j: {} }; }
+    finally { clearTimeout(to); }
   };
-  let res = { ok: false, status: 0, j: {} };
-  for (let tries = 0; tries < 3; tries++) {
-    const model = S.tmodel || 'gemini-3.5-flash-lite', th = thinkCfg(model);
-    res = await call(model, th ? { ...body, generationConfig: { ...cfg, thinkingConfig: th } } : body);
+  const ask = async model => {
+    const th = thinkCfg(model, o.think);
+    let res = await call(model, th ? { ...body, generationConfig: { ...cfg, thinkingConfig: th } } : body);
     // a model that refuses the thinking setting gets the plain request
     if (!res.ok && res.status === 400 && th) res = await call(model, body);
+    return res;
+  };
+  let res = { ok: false, status: 0, j: {} };
+  if (o.model) res = await ask(o.model);
+  for (let tries = 0; !o.only && !res.ok && tries < 3; tries++) {
+    const model = S.tmodel || 'gemini-3.5-flash-lite';
+    res = await ask(model);
     if (res.ok || res.status !== 404) break;
     // Google retired this model: the next one on the list takes over
     S.tmodels = S.tmodels.filter(n => n !== model);
@@ -2121,9 +3010,10 @@ async function gen(system, text, o = {}) {
     if (!S.tmodel) break;
   }
   if (!res.ok) throw new Error((res.j.error && res.j.error.message) || 'failed');
-  const parts = ((((res.j.candidates || [])[0] || {}).content) || {}).parts || [];
+  const cand = (res.j.candidates || [])[0] || {}, parts = (cand.content || {}).parts || [];
   const out = parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('').trim();
   if (!out) throw new Error('empty');
+  if (o.json && cand.finishReason === 'MAX_TOKENS') throw new Error('cut');
   return out;
 }
 const gTranslate = text => gen('You translate lines from an English lesson for a Russian-speaking student. Translate the text into natural, simple Russian; keep Russian words as they are. Reply with the translation only.', text);
@@ -2331,11 +3221,13 @@ function renderCall() {
     ${auraHTML(null, 'id="c-aura"')}
     <header class="c-top">
       <ol class="c-prog" id="c-stages" aria-label="Этапы урока"></ol>
-      <div class="c-row"><p class="c-where"><span id="c-step"></span><span id="c-stat" role="status" data-k="wait">Подключаюсь…</span></p><button class="c-pill" id="c-notes" data-act="notes" aria-haspopup="dialog" aria-label="Конспект" hidden>${IC.notes}<span id="c-nn"></span></button><div class="clock" id="c-clock" data-open="false"><button class="ck" data-act="clock" aria-expanded="false" aria-label="Время урока" title="Время урока">${IC.clock}</button><span class="ckx"><span id="c-time"></span><button class="ckp" data-act="pause" aria-label="Пауза" title="Пауза">${IC.pause}</button></span></div></div>
+      <div class="c-row"><span class="c-mini">${orbHTML(t, '', 'id="c-orb2" data-mode="thinking"')}</span><p class="c-where"><span id="c-step"></span><span id="c-stat" role="status" data-k="wait">Подключаюсь…</span></p><span class="c-pill c-xp" id="c-xp" hidden>${IC.star}<span id="c-xpn">0</span><i id="c-combo"></i></span><button class="c-pill" id="c-desk" data-act="desk" hidden aria-label="Показать доску">${IC.cards}<span id="c-dn"></span></button><button class="c-pill" id="c-notes" data-act="notes" aria-haspopup="dialog" aria-label="Конспект" hidden>${IC.notes}<span id="c-nn"></span></button><div class="clock" id="c-clock" data-open="false"><button class="ck" data-act="clock" aria-expanded="false" aria-label="Время урока" title="Время урока">${IC.clock}</button><span class="ckx"><span id="c-time"></span><button class="ckp" data-act="pause" aria-label="Пауза" title="Пауза">${IC.pause}</button></span></div></div>
     </header>
+    <aside class="lrail" id="lrail" aria-label="Задания урока"><section class="tkw" id="tkw" hidden><header class="tk-h"><p class="nc-h">Задания</p><span class="tk-n" id="tk-n"></span></header><p class="tk-xp" id="tk-xp"></p><ol class="tk-list" id="tk-list"></ol></section></aside>
     <div class="stage" id="stage" data-board="false">
       <div class="hero">${orbHTML(t, 'huge', 'id="c-hero" data-mode="thinking"')}</div>
-      <div class="board" aria-label="Доска"><button class="b-pin" id="b-pin" data-act="pin" aria-pressed="false" aria-label="Закрепить окно" title="Закрепить">${IC.pin}</button><div class="b-body" id="b-body" data-tr></div></div>
+      <div class="desk" id="desk" data-n="1" aria-label="Доска"></div>
+      <div class="dots" id="dots" hidden></div>
     </div>
     <div class="side">
       <div class="capsbox" id="capsbox"><div class="caps" id="caps" aria-live="polite"></div></div>
@@ -2352,13 +3244,14 @@ function renderCall() {
     <div class="veil" id="veil" hidden></div>
   </section>`;
   watchCaps($('#caps'));
-  for (const id of ['#caps', '#b-body', '#nc-list']) {
+  for (const id of ['#caps', '#desk', '#nc-list']) {
     const e = $(id);
     e.addEventListener('scroll', edges, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(edges).observe(e);
   }
+  $('#desk').addEventListener('scroll', deskDot, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(() => placeAura()).observe($('#stage'));
-  paintStages(); paintTimer(L.len * 60000); paintBoard(); paintCaps(); paintNotes();
+  paintStages(); paintTimer(L.len * 60000); paintBoard(); paintCaps(); paintTasks();
   requestAnimationFrame(() => placeAura());
 }
 function paintMic() {
@@ -2413,7 +3306,7 @@ function openClock(on) {
 function placeAura() {
   const au = $('#c-aura'), call = $('.call'), st = $('#stage');
   if (!au || !call || !st) return;
-  const el = st.dataset.board === 'true' ? $('.board') : $('#c-hero');
+  const el = st.dataset.board === 'true' ? $('#desk .bcard') || $('#desk') : $('#c-hero');
   const cr = call.getBoundingClientRect(), r = el && el.getBoundingClientRect();
   if (!r || !r.width || !cr.width) return;
   const x = Math.round(r.left + r.width / 2 - cr.left) + 'px', y = Math.round(r.top + Math.min(r.height / 2, 170) - cr.top) + 'px';
@@ -2430,53 +3323,146 @@ function lastSentence(x) {
   const m = x.match(/^([\s\S]*[.!?…]["'»)\]]*\s+)(\S[\s\S]*)$/);
   return m && m[2].trim().length > 1 ? `<span class="pre">${esc(m[1])}</span>${esc(m[2])}` : esc(x);
 }
+const CARD_KIND = { rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', level: 'Твой уровень', goal: 'Цель урока', role: 'Диалог', sum: 'Итоги урока' };
+const TASK_KIND = { choose: 'Выбери', fill: 'Вставь', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь' };
+function cardHead(it) {
+  if (it.k === 'task') return `${it.review ? 'Повторим' : TASK_KIND[it.kind] || 'Задание'} · ${it.n} из ${it.of}`;
+  if (it.k === 'q') return `Вопрос ${it.n}`;
+  if (it.k === 'goal') return it.n ? `Урок ${it.n} · цель` : it.title || 'Мини-урок';
+  if (it.own) return 'Пробный урок';
+  return CARD_KIND[it.k] || 'Доска';
+}
+function cardBadge(it) {
+  if (it.k !== 'task' && it.k !== 'q') return '';
+  if (it.state === 'ok') return `<span class="bc-s ok">${IC.check}<span>+${it.xp || 0}</span></span>`;
+  if (it.state === 'try') return '<span class="bc-s try">Ещё попытка</span>';
+  if (it.state === 'bad') return it.k === 'q' || it.open ? '<span class="bc-s done">Принято</span>' : '<span class="bc-s bad">Разберём</span>';
+  return '';
+}
+// "She ___ to work." with a line for the gap; after the answer the gap holds the right words
+const gapHTML = (p, fill) => esc(p).replace(/_{2,}/g, () => fill ? `<b class="fill">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
 function boardHTML(it) {
-  const opts = it => it.options.length ? `<div class="opts ${it.options.every(o => o.length <= 12) ? 'row' : ''}" style="--n:${it.options.length === 4 ? 2 : Math.min(it.options.length, 3)}">${it.options.map((o, i) => `<button class="opt" data-act="opt" data-v="${i}" aria-pressed="${it.picked === i}">${esc(o)}</button>`).join('')}</div>` : '';
+  const fin = it.state === 'ok' || it.state === 'bad';
+  const opts = it => it.options.length ? `<div class="opts ${it.options.every(o => o.length <= 12) ? 'row' : ''}" style="--n:${it.options.length === 4 ? 2 : Math.min(it.options.length, 3)}">${it.options.map((o, i) => {
+    const right = fin && it.answer && cmpNorm(o) === cmpNorm(it.answer), wrong = (fin || it.state === 'try') && it.picked === i && !right && it.k === 'task';
+    return `<button class="opt${right && it.k === 'task' ? ' right' : wrong ? ' wrong' : ''}" data-act="opt" data-v="${it.uid}:${i}" aria-pressed="${it.picked === i}"${fin || wrong ? ' disabled' : ''}>${esc(o)}</button>`;
+  }).join('')}</div>` : '';
   switch (it.k) {
     case 'rule': return `<div class="bi">${it.back ? '<p class="kick">Из конспекта</p>' : ''}<h3>${titleHTML(it.title)}</h3><ul>${it.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${it.example ? `<p class="ex">${esc(it.example)}</p>` : ''}</div>`;
     case 'table': return `<div class="bi">${it.back ? '<p class="kick">Из конспекта</p>' : ''}<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
-    case 'task': case 'q': return `<div class="bi"><h3>${esc(it.prompt)}</h3>${opts(it)}</div>`;
-    case 'level': return `<div class="bi"><p class="kick">Твой уровень</p><div class="lv"><b>${esc(it.level)}</b><span>${LV_NAME[it.level] || ''}</span></div>${it.strengths ? `<p class="can">${esc(it.strengths)}</p>` : ''}</div>`;
-    case 'words': return `<div class="bi"><p class="kick">${it.back ? 'Слова из конспекта' : it.col ? 'Слова урока' : 'Новые слова'}</p>${it.words.map(w => `<div class="w"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>`;
-    case 'fix': return `<div class="bi"><p class="kick">Исправление</p><p class="was">${esc(it.said)}</p><p class="now">${esc(it.correct)}</p>${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}</div>`;
+    case 'task': case 'q': {
+      const gap = /_{2,}/.test(it.prompt), show = it.k === 'task' && !it.open && it.answer;
+      const fill = show && gap && fin && it.kind !== 'translate' && (it.state === 'ok' || it.state === 'bad') ? it.answer : '';
+      let h = `<p class="tp">${gapHTML(it.prompt, fill)}</p>${opts(it)}`;
+      if (it.state === 'try' && it.hint) h += `<p class="hint">${IC.bulb}<span>${esc(it.hint)}</span></p>`;
+      if (show && it.state === 'bad' && !fill) h += `<p class="ans"><small>Правильно</small>${esc(it.answer)}</p>`;
+      if (show && it.state === 'ok' && !fill && !it.options.length) h += `<p class="ans ok"><small>${it.kind === 'translate' ? 'Можно сказать так' : 'Верно'}</small>${esc(it.answer)}</p>`;
+      return `<div class="bi">${h}</div>`;
+    }
+    case 'level': return `<div class="bi"><div class="lv"><b>${esc(it.level)}</b><span>${LV_NAME[it.level] || ''}</span></div>${it.score ? `<p class="score">${IC.check}${esc(it.score)} верно</p>` : ''}${it.strengths ? `<p class="can">${esc(it.strengths)}</p>` : ''}</div>`;
+    case 'words': return `<div class="bi">${it.back || it.col ? `<p class="kick">${it.back ? 'Слова из конспекта' : 'Слова урока'}</p>` : ''}${it.words.map(w => `<div class="w"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>`;
+    case 'fix': return `<div class="bi"><p class="was">${esc(it.said)}</p><p class="now">${esc(it.correct)}</p>${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}</div>`;
+    case 'goal': return `<div class="bi"><p class="goal">${esc(it.goal)}</p>${it.n ? `<p class="small">${esc(it.title)}</p>` : ''}</div>`;
+    case 'role': return `<div class="bi"><p class="scene">${esc(it.scene)}</p>${it.start ? `<p class="say">«${esc(it.start)}»</p>` : ''}${it.phrases.length ? `<p class="kick">Фразы, которые пригодятся</p><ul>${it.phrases.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+    case 'sum': {
+      const L = S.L;
+      if (!L) return '';
+      const { done } = taskStats(L), fx = L.mistakes.slice(-3);
+      return `<div class="bi"><div class="stats"><div><b>${L.xp}</b><small>очков</small></div><div><b>${L.right} из ${done}</b><small>верно</small></div><div><b>${L.best}</b><small>подряд</small></div></div>${fx.length ? `<p class="kick" style="margin-top:16px">Повтори дома</p><ul>${fx.map(m => `<li>${esc(m.correct)}</li>`).join('')}</ul>` : ''}</div>`;
+    }
     default: return '';
   }
 }
+function cardHTML(L, it, peek) {
+  const side = it.k === 'task' || it.k === 'q' || it.k === 'fix' ? 'l' : 'r', on = L.wins.some(w => sameIt(w.it, it));
+  const head = peek ? `<span class="bc-k">${IC.notes}Конспект${it.lesson && it.lesson !== L.lesson.key ? ' · ' + esc(it.lt) : ''}</span>` : `<span class="bc-k">${esc(cardHead(it))}</span>`;
+  const pin = it.k === 'sum' ? '' : `<button class="bc-x" data-act="pin" data-v="${it.uid}" aria-pressed="${on}" aria-label="${on ? 'Открепить окно' : 'Закрепить в отдельном окне'}" title="${on ? 'Открепить' : 'Закрепить'}">${IC.pin}</button>`;
+  const close = peek ? `<button class="bc-x" data-act="peek-close" aria-label="Вернуться к доске" title="Закрыть">${IC.x}</button>` : '';
+  return `<article class="bcard k-${it.k}${it.state ? ' s-' + it.state : ''}" data-uid="${it.uid}" data-side="${side}" aria-label="${esc(cardHead(it))}"><header class="bc-h">${head}${cardBadge(it)}${pin}${close}</header><div class="bc-b" data-tr>${boardHTML(it)}</div></article>`;
+}
+// the board: the cards of the moment; when the two just talk, they step aside to their columns and the teacher comes back
+let lastNewest = null, deskKey = '';
 function paintBoard() {
-  const L = S.L, body = $('#b-body');
-  if (!body) return;
-  // a note opened from the notes covers the board until it is closed
-  const it = L.peek || L.boards[L.bi], st = $('#stage');
-  st.dataset.board = it ? 'true' : 'false';
+  const L = S.L, desk = $('#desk'), st = $('#stage');
+  if (!L || !desk || !st) return;
+  const list = L.peek ? [L.peek] : L.desk, on = !!L.peek || (!!L.desk.length && !L.deskAway);
+  if (st.dataset.board !== String(on)) st.dataset.board = String(on);
   st.toggleAttribute('data-peek', !!L.peek);
-  const fresh = L.painted !== it;
-  L.painted = it;
-  body.innerHTML = it ? (L.peek ? peekHTML(L, L.peek) : '') + boardHTML(it) : '';
-  const bi = body.querySelector('.bi');
-  if (fresh) body.scrollTop = 0;
-  else if (bi) bi.classList.add('still');
-  // the pin keeps what is on the board in a window of its own
-  const pin = $('#b-pin');
-  if (pin && it) {
-    const on = L.wins.some(w => sameIt(w.it, it));
-    if (pin.getAttribute('aria-pressed') !== String(on)) {
-      pin.setAttribute('aria-pressed', String(on));
-      pin.setAttribute('aria-label', on ? 'Открепить окно' : 'Закрепить окно');
-      pin.title = on ? 'Открепить' : 'Закрепить';
+  const call = $('.call');
+  if (call) call.classList.toggle('desk-on', on);
+  const dk = on && !L.peek ? L.desk.map(x => x.id || 0).join() : '';
+  if (dk !== deskKey) { deskKey = dk; paintNotes(); }
+  const n = String(Math.max(1, Math.min(list.length, 4)));
+  if (desk.dataset.n !== n) desk.dataset.n = n;
+  if (call) { const dn = on ? n : '1'; if (call.dataset.dn !== dn) call.dataset.dn = dn; }
+  const have = new Map();
+  for (const c of desk.children) have.set(c.dataset.uid, c);
+  let prev = null;
+  for (const it of list) {
+    const key = String(it.uid), h = cardHTML(L, it, it === L.peek);
+    let c = have.get(key);
+    have.delete(key);
+    if (!c || c._h !== h) {
+      const t = document.createElement('template');
+      t.innerHTML = h;
+      const nc = t.content.firstElementChild, keep = c ? c.querySelector('.bc-b').scrollTop : 0;
+      nc._h = h;
+      if (!c) nc.classList.add('fresh');
+      nc.querySelector('.bc-b').addEventListener('scroll', edges, { passive: true });
+      if (c) c.replaceWith(nc);
+      c = nc;
+      if (keep) c.querySelector('.bc-b').scrollTop = keep;
     }
+    const want = prev ? prev.nextElementSibling : desk.firstElementChild;
+    if (want !== c) desk.insertBefore(c, want);
+    prev = c;
+  }
+  for (const c of have.values()) c.remove();
+  // the newest card comes into view: on a phone the row slides to it
+  const nw = L.peek || L.newest;
+  if (on && nw && nw !== lastNewest) {
+    const c = desk.querySelector(`.bcard[data-uid="${nw.uid}"]`);
+    if (c) requestAnimationFrame(() => {
+      if (desk.scrollWidth > desk.clientWidth + 4) desk.scrollTo({ left: c.offsetLeft - (desk.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+      else if (c.offsetTop < desk.scrollTop || c.offsetTop + Math.min(c.offsetHeight, desk.clientHeight) > desk.scrollTop + desk.clientHeight) desk.scrollTo({ top: Math.max(0, c.offsetTop - 4), behavior: 'smooth' });
+    });
+  }
+  if (on) lastNewest = nw;
+  const dots = $('#dots');
+  if (dots) {
+    const show = on && list.length > 1;
+    if (dots.hidden === show) dots.hidden = !show;
+    const dh = show ? list.map((it, i) => `<button class="dot" data-act="dot" data-v="${i}" aria-label="${esc(cardHead(it))}"></button>`).join('') : '';
+    if (dots._h !== dh) { dots.innerHTML = dh; dots._h = dh; }
+    deskDot();
+  }
+  const pill = $('#c-desk');
+  if (pill) {
+    const show = !on && L.desk.length > 0;
+    if (pill.hidden === show) pill.hidden = !show;
+    const dn = $('#c-dn'), x = String(L.desk.length);
+    if (dn.textContent !== x) dn.textContent = x;
   }
   edges();
   paintWins();
   placeAura();
 }
-const peekHTML = (L, it) => `<div class="peek"><span>${IC.notes}Конспект${it.lesson && it.lesson !== L.lesson.key ? ' · ' + esc(it.lt) : ''}</span><button class="peek-x" data-act="peek-close" aria-label="Вернуться к доске">${IC.x}</button></div>`;
+// which card of the row is in front: its dot is the long one
+function deskDot() {
+  const desk = $('#desk'), dots = $('#dots');
+  if (!desk || !dots || dots.hidden) return;
+  const mid = desk.scrollLeft + desk.clientWidth / 2;
+  let best = 0, bd = Infinity;
+  [...desk.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  [...dots.children].forEach((d, i) => { const v = String(i === best); if (d.getAttribute('aria-current') !== v) d.setAttribute('aria-current', v); });
+}
 // the notes: a button with a count on a phone, a column beside the lesson on a wide screen
 function paintNotes(fresh) {
   const L = S.L;
   if (!L) return;
   const pill = $('#c-notes'), nn = $('#c-nn');
   if (pill) {
-    pill.hidden = !S.notes.length;
+    pill.hidden = !S.notes.length && !L.taskLog.length;
     const c = L.notes.length ? String(L.notes.length) : '';
     if (nn.textContent !== c) nn.textContent = c;
     pill.setAttribute('aria-label', L.notes.length ? `Конспект: ${L.notes.length}` : 'Конспект');
@@ -2485,7 +3471,12 @@ function paintNotes(fresh) {
   const col = $('#nc-list');
   if (col) {
     const h = notesColHTML(L), keep = col.scrollTop;
-    if (col._h !== h) { col.innerHTML = h; col._h = h; col.scrollTop = keep; }
+    if (col._h !== h) {
+      const had = col._ids, ids = new Set();
+      col.innerHTML = h; col._h = h; col.scrollTop = keep;
+      for (const c of col.querySelectorAll('.ncard')) { ids.add(c.dataset.v); if (had && !had.has(c.dataset.v)) c.classList.add('in'); }
+      col._ids = ids;
+    }
     // the card that just changed comes into view
     const c = notesFocus && col.querySelector(`.ncard[data-v="${notesFocus}"]`);
     notesFocus = 0;
@@ -2498,10 +3489,14 @@ function paintNotes(fresh) {
   }
   railOn();
 }
+function railNotes(L) {
+  const away = new Set(!L.peek && !L.deskAway ? L.desk.map(x => x.id).filter(Boolean) : []);
+  return L.notes.map(noteById).filter(n => n && !away.has(n.id));
+}
 function notesColHTML(L) {
   // in the order of the lesson, with the lesson's words at the end
   const cur = L.peek ? L.peek.id : 0;
-  const all = L.notes.map(noteById).filter(Boolean), mine = [...all.filter(n => n.k !== 'words'), ...all.filter(n => n.k === 'words')];
+  const all = railNotes(L), mine = [...all.filter(n => n.k !== 'words'), ...all.filter(n => n.k === 'words')];
   const past = S.notes.filter(n => !L.notes.includes(n.id)).slice(-12).reverse();
   let h = mine.length ? mine.map(n => `<div class="ncard" role="button" tabindex="0" data-act="note" data-v="${n.id}" aria-current="${n.id === cur}">${boardHTML({ ...noteItem(n), col: true })}</div>`).join('')
     : '<p class="nc-empty">Здесь соберутся правила, таблицы и слова с доски. Нажми на запись, и она откроется на доске.</p>';
@@ -2513,17 +3508,17 @@ function openNotes() {
   if (!L || !v) return;
   const all = L.notes.map(noteById).filter(Boolean), mine = [...all.filter(n => n.k !== 'words'), ...all.filter(n => n.k === 'words')], past = S.notes.filter(n => !L.notes.includes(n.id)).slice(-30).reverse();
   const row = n => `<button class="li" data-act="note" data-v="${n.id}"><span class="lt"><b>${esc(n.title)}</b><small>${KIND[n.k] || ''}${n.lesson !== L.lesson.key ? ' · ' + esc(n.lt) : ''}</small></span>${IC.chevR}</button>`;
-  v.innerHTML = `<div class="sheet lsheet nsheet" role="dialog" aria-modal="true" aria-labelledby="nsh"><h3 id="nsh">Конспект</h3><div class="llist nlist">${mine.length ? mine.map(row).join('') : '<p class="small empty">На этом уроке записей пока нет.</p>'}${past.length ? '<p class="nh">Прошлые уроки</p>' + past.map(row).join('') : ''}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`;
+  v.innerHTML = `<div class="sheet lsheet nsheet" role="dialog" aria-modal="true" aria-labelledby="nsh"><h3 id="nsh">${L.taskLog.length && !L.notes.length ? 'Задания' : 'Конспект'}</h3><div class="llist nlist">${L.taskLog.length ? `<p class="nh">Задания · ${taskStats(L).done} из ${taskStats(L).all}</p><ol class="tk-list">${tasksHTML(L)}</ol>` : ''}${mine.length ? mine.map(row).join('') : '<p class="small empty">На этом уроке записей пока нет.</p>'}${past.length ? '<p class="nh">Прошлые уроки</p>' + past.map(row).join('') : ''}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`;
   v.hidden = false;
 }
 function edges() {
-  const c = $('#caps'), b = $('#b-body'), n = $('#nc-list');
+  const c = $('#caps'), n = $('#nc-list');
   if (c) c.classList.toggle('up', c.scrollTop > 2);
-  if (b) b.classList.toggle('more', b.scrollHeight - b.scrollTop - b.clientHeight > 6);
-  if (n) { n.classList.toggle('up', n.scrollTop > 2); n.classList.toggle('more', n.scrollHeight - n.scrollTop - n.clientHeight > 6); }
+  for (const b of document.querySelectorAll('.bc-b')) b.classList.toggle('tail', b.scrollHeight - b.scrollTop - b.clientHeight > 6);
+  if (n) { n.classList.toggle('up', n.scrollTop > 2); n.classList.toggle('tail', n.scrollHeight - n.scrollTop - n.clientHeight > 6); }
 }
 // windows pinned from the board: in the column on the right on a wide screen, floating elsewhere; moved by the top, resized by the corner
-const WKIND = { rule: 'Правило', table: 'Таблица', task: 'Задание', q: 'Вопрос', words: 'Слова', fix: 'Исправление', level: 'Уровень' };
+const WKIND = { rule: 'Правило', table: 'Таблица', task: 'Задание', q: 'Вопрос', words: 'Слова', fix: 'Исправление', level: 'Уровень', goal: 'Цель', role: 'Диалог' };
 const wide = () => window.matchMedia('(min-width:1100px)').matches;
 const sameIt = (a, b) => a === b || !!(a && b && a.id != null && a.id === b.id && a.k === b.k);
 let winSeq = 0, winZ = 10, wdrag = null;
@@ -2543,8 +3538,8 @@ function newGeo(L) {
   const x = g ? g.x : W - w - (wide() ? 400 : 12), y = g ? g.y : (top ? top.getBoundingClientRect().bottom - cr.top : 60) + 10;
   return clampGeo({ x: x - n * 22, y: y + n * 22, w, h: g && g.h || 0 });
 }
-function pinBoard() {
-  const L = S.L, it = L && (L.peek || L.boards[L.bi]);
+function pinBoard(v) {
+  const L = S.L, it = L && (L.peek && String(L.peek.uid) === String(v) ? L.peek : L.desk.find(x => String(x.uid) === String(v)));
   if (!it) return;
   const have = L.wins.find(w => sameIt(w.it, it));
   if (have) { closeWin(have.id); return; }
@@ -2578,7 +3573,7 @@ function winAct(act, id) {
 function winHTML(w, dock) {
   const it = w.it, t = String(it.title || it.prompt || '').trim(), kind = WKIND[it.k] || 'Доска';
   // a copy of the board: answers are given on the board itself
-  const body = boardHTML(it).replace(/<button class="opt" data-act="opt"/g, '<button class="opt" disabled');
+  const body = boardHTML(it).replace(/ data-act="opt"/g, ' tabindex="-1"').replace(/<button class="opt([^"]*)"(?![^>]*disabled)/g, '<button class="opt$1" disabled');
   const btn = (act, label, icon, extra = '') => `<button class="wb" data-act="${act}" data-v="${w.id}" aria-label="${label}" title="${label}"${extra}>${icon}</button>`;
   return `<section class="win${dock ? ' docked' : ''}${w.min ? ' min' : ''}" data-w="${w.id}" aria-label="${esc(kind)}${t ? ': ' + esc(t) : ''}"><header class="win-h"><p class="win-t"><b>${esc(kind)}</b>${t ? `<span>${esc(t)}</span>` : ''}</p>${wide() ? btn(dock ? 'win-float' : 'win-dock', dock ? 'Вынести в окно' : 'Закрепить справа', dock ? IC.float : IC.dock) : ''}${btn('win-min', w.min ? 'Развернуть' : 'Свернуть', w.min ? IC.chevD : IC.minus, ` aria-expanded="${!w.min}"`)}${btn('win-x', 'Закрыть', IC.x)}</header><div class="win-c" data-tr>${body}</div>${dock ? '' : '<span class="win-rs" aria-hidden="true"></span>'}</section>`;
 }
@@ -2622,7 +3617,7 @@ function paintWins() {
 function railOn() {
   const L = S.L, call = $('.call');
   if (!L || !call) return;
-  const notes = !!(L.notes.length || S.notes.length);
+  const notes = !!(railNotes(L).length || S.notes.some(n => !L.notes.includes(n.id)));
   call.classList.toggle('rail-on', notes || (wide() && L.wins.some(w => w.docked)));
   const n = $('#ncw');
   if (n) n.hidden = !notes;
@@ -2638,33 +3633,68 @@ function depthCaps(el) {
     if ((n.dataset.d || '') !== v) { if (v) n.dataset.d = v; else delete n.dataset.d; }
   }
 }
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let capsT2 = 0;
+// the subtitles change height smoothly, kept at their newest line
+function capsMorph(c, change) {
+  const h0 = c.getBoundingClientRect().height;
+  change();
+  const h1 = c.getBoundingClientRect().height;
+  if (c._anim) c._anim.cancel();
+  c._anim = null;
+  if (Math.abs(h1 - h0) < 3 || !c.animate || reduced()) return;
+  const a = c._anim = c.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  const stick = () => { if (c._anim !== a) return; if (!capsAway) c.scrollTop = c.scrollHeight; if (a.playState === 'running') requestAnimationFrame(stick); };
+  requestAnimationFrame(stick);
+  a.onfinish = () => { if (c._anim === a) c._anim = null; };
+}
+function capsFog(mode) {
+  const call = $('.call');
+  if (!call) return;
+  call.classList.toggle('hist', mode === 'scroll');
+  call.classList.toggle('hist-g', mode === 'glance');
+}
 function openCaps(mode) {
   const box = $('#capsbox'), c = $('#caps');
   clearTimeout(capsT);
   if (!box || !c || capsMode === mode || (mode === 'glance' && capsMode === 'scroll') || !c.querySelector('.old')) return;
-  if (!capsMode) {
+  clearTimeout(capsT2);
+  box.classList.remove('fading', 'bgout');
+  if (!capsMode && !box.classList.contains('open')) {
     // the subtitles keep their place; the history opens upwards, never over the top bar
     const top = $('.c-top'), br = box.getBoundingClientRect(), lim = top ? top.getBoundingClientRect().bottom + 10 : 10;
     box.style.setProperty('--capsH', Math.round(br.height) + 'px');
     box.style.setProperty('--capsMax', Math.round(Math.max(150, Math.min(br.bottom - lim, window.innerHeight * 0.62))) + 'px');
   }
   capsMode = mode;
-  box.classList.add('open');
-  box.classList.toggle('glance', mode === 'glance');
-  box.classList.toggle('scroll', mode === 'scroll');
-  c.scrollTop = c.scrollHeight;
+  capsMorph(c, () => {
+    box.classList.add('open');
+    box.classList.toggle('glance', mode === 'glance');
+    box.classList.toggle('scroll', mode === 'scroll');
+    c.scrollTop = c.scrollHeight;
+  });
+  capsFog(mode);
   edges();
 }
-function closeCaps() {
+// the history folds away: the old lines fade, the panel shrinks to the newest lines, then its glass goes
+function closeCaps(now) {
   const box = $('#capsbox'), c = $('#caps');
   clearTimeout(capsT);
   if (!box || !capsMode) return;
   capsMode = '';
-  box.classList.remove('open', 'glance', 'scroll');
   capsAway = false;
   capsUser = 0;
-  if (c) { c.classList.remove('away'); c.scrollTop = c.scrollHeight; }
-  edges();
+  capsFog('');
+  if (c) c.classList.remove('away');
+  clearTimeout(capsT2);
+  const end = () => { box.classList.remove('open', 'glance', 'scroll', 'fading', 'bgout'); if (c) { if (c._anim) { c._anim.cancel(); c._anim = null; } c.scrollTop = c.scrollHeight; } edges(); };
+  if (now === true || !c || reduced()) { end(); return; }
+  box.classList.add('fading');
+  capsT2 = setTimeout(() => {
+    capsMorph(c, () => { box.classList.remove('glance', 'scroll', 'fading'); c.scrollTop = c.scrollHeight; });
+    box.classList.add('bgout');
+    capsT2 = setTimeout(end, 400);
+  }, 210);
 }
 // the conversation: every line stays, newest at the bottom; only changed lines are redrawn
 let capsUser = 0, capsAway = false;
@@ -2714,7 +3744,7 @@ function capItems() {
     }
   });
   if (liveS) out.push({ k: 'live', html: `<div class="s-wrap"><div class="s-bub live">${esc(liveS)}</div></div>` });
-  if (!out.length) out.push({ k: 'wait', html: `<p class="t-line dim">${!Live.everReady ? 'Подключаюсь к учителю…' : L.hold ? 'Держи кнопку микрофона, пока говоришь, и отпусти, когда закончишь.' : !L.mic ? 'Микрофон выключен.' : 'Говори вслух — учитель тебя слышит. Нажимай на слова, чтобы перевести.'}</p>` });
+  if (!out.length) out.push({ k: 'wait', html: `<p class="t-line dim">${!Live.everReady ? (L.prep ? 'Учитель готовит материал урока…' : 'Подключаюсь к учителю…') : L.hold ? 'Держи кнопку микрофона, пока говоришь, и отпусти, когда закончишь.' : !L.mic ? 'Микрофон выключен.' : 'Говори вслух — учитель тебя слышит. Нажимай на слова, чтобы перевести.'}</p>` });
   if (!L.hold && !L.mic && Live.everReady) out.push({ k: 'type', html: `<div class="tl-wrap"><button class="tlink" data-act="type">${IC.pen}<span>Ответить текстом</span></button></div>` });
   out.push({ k: 'latest', html: `<button class="c-latest" data-act="latest" tabindex="-1" aria-label="К последней фразе" title="К последней фразе">${IC.down}</button>` });
   return out;
@@ -2723,7 +3753,7 @@ function paintCaps(force) {
   const L = S.L, el = $('#caps');
   if (!L || !el) return;
   // reading earlier lines: the subtitles stay where the student scrolled, until they come back down
-  if (force) { capsAway = false; if (capsMode) closeCaps(); }
+  if (force) { capsAway = false; if (capsMode) closeCaps(true); }
   const keep = capsAway;
   const old = new Map();
   for (const n of el.children) old.set(n.dataset.k, n);
@@ -2757,6 +3787,7 @@ function paintStatus(reconnecting) {
   const talking = Snd.remaining() > 0.06 && !Snd.ducked, waiting = L.hush || (L.waitSince && Date.now() - L.waitSince < 12000);
   let s, go = false, k = 'listen';
   if (L.paused) { s = 'Пауза'; k = 'off'; }
+  else if (L.prep && !Live.everReady) { s = 'Готовлю урок…'; k = 'wait'; }
   else if (!Live.ready) { s = reconnecting || Live.everReady ? 'Переподключаюсь…' : 'Подключаюсь…'; k = 'wait'; }
   else if (L.hold && (L.ptt || L.pttEndPending)) { s = Snd.micLevel > 0.03 ? 'Слышит тебя' : 'Слушает тебя'; go = true; k = 'hear'; }
   else if (talking) { s = 'Говорит'; k = 'talk'; }
@@ -2788,6 +3819,8 @@ function loop() {
     if (o.dataset.mode !== mode) o.dataset.mode = mode;
     if (o._k !== k) { o.style.setProperty('--k', k); o._k = k; }
   }
+  const o2 = $('#c-orb2');
+  if (o2 && o2.dataset.mode !== mode) o2.dataset.mode = mode;
   const call = $('.call'), au = $('#c-aura');
   if (call) {
     const cm = L.paused ? 'paused' : mode;
@@ -2893,7 +3926,7 @@ document.addEventListener('click', e => {
       const n = noteById(Number(v));
       if (!n || !L) break;
       if ($('.nsheet')) $('#veil').hidden = true;
-      L.peek = noteItem(n);
+      L.peek = { ...noteItem(n), uid: 'n' + n.id };
       seen(L);
       paintBoard();
       paintNotes();
@@ -2926,7 +3959,10 @@ document.addEventListener('click', e => {
     case 'type': if (L) openType('', 'say'); break;
     case 'pause': if (L) { openClock(false); pauseLesson(); } break;
     case 'clock': { const c = $('#c-clock'); if (c) openClock(c.dataset.open !== 'true'); break; }
-    case 'pin': if (L) pinBoard(); break;
+    case 'pin': if (L) pinBoard(v); break;
+    case 'desk': if (L) { L.deskAway = false; L.deskTurns = 0; seen(L); paintBoard(); } break;
+    case 'dot': { const d = $('#desk'), c = d && d.children[Number(v)]; if (c) d.scrollTo({ left: c.offsetLeft - (d.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); break; }
+    case 'pals': openPals(); break;
     case 'win-x': closeWin(Number(v)); break;
     case 'win-min': case 'win-dock': case 'win-float': winAct(act, Number(v)); break;
     case 'resume': resumeLesson(); break;
@@ -2957,13 +3993,14 @@ document.addEventListener('click', e => {
       else Live.connect();
       break;
     case 'opt': {
-      const it = L && L.boards[L.bi];
-      if (!it || (it.k !== 'task' && it.k !== 'q')) break;
-      it.picked = Number(v);
+      const [uid, oi] = String(v).split(':').map(Number), it = L && L.desk.find(x => x.uid === uid);
+      if (!it || (it.k !== 'task' && it.k !== 'q') || it.state === 'ok' || it.state === 'bad' || !it.options[oi] || it.state === 'try' && it.picked === oi) break;
+      it.picked = oi;
       L.confused = 0;
       seen(L);
-      paintBoard();
-      Live.sendText(`[Ученик выбрал на доске: «${it.options[it.picked]}»]`);
+      const o = it.options[oi], ok = it.answer ? cmpNorm(o) === cmpNorm(it.answer) : null;
+      if (ok !== null) verdict(L, it, ok, 'tap'); else paintBoard();
+      Live.sendText(ok === null ? `[Ученик выбрал на экране: «${o}»]` : ok ? `[Ученик выбрал на экране: «${o}». Это верно, экран уже отметил ответ: check не нужен.]` : `[Ученик выбрал на экране: «${o}». Это неверно${it.k === 'q' ? '' : it.state === 'try' ? ', экран показал подсказку' : `, экран показал верный ответ «${it.answer}»`}: check не нужен.]`);
       L.waitSince = Date.now();
       break;
     }
@@ -3047,30 +4084,8 @@ document.addEventListener('keydown', e => {
   if (!L || L.ended || L.typing || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
   if (!$('#veil').hidden) return;
-  const i = L.bi + (e.key === 'ArrowRight' ? 1 : -1);
-  if (L.peek) { e.preventDefault(); L.peek = null; paintBoard(); paintNotes(); return; }
-  if (i >= 0 && i < L.boards.length) { e.preventDefault(); L.bi = i; paintBoard(); }
+  if (L.peek) { e.preventDefault(); L.peek = null; paintBoard(); paintNotes(); }
 });
-// swipe the board left and right
-let swipe = null;
-document.addEventListener('touchstart', e => {
-  swipe = null;
-  const body = e.target.closest && e.target.closest('#b-body');
-  if (!body || !S.L || e.touches.length !== 1) return;
-  const tw = e.target.closest('.tw');
-  if (tw && tw.scrollWidth > tw.clientWidth + 2) return;
-  swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() };
-}, { passive: true });
-document.addEventListener('touchend', e => {
-  const sw = swipe, L = S.L;
-  swipe = null;
-  if (!sw || !L || !e.changedTouches.length) return;
-  const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
-  if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6 || Date.now() - sw.at > 900) return;
-  const i = L.bi + (dx < 0 ? 1 : -1);
-  if (L.peek) { L.peek = null; paintBoard(); paintNotes(); return; }
-  if (i >= 0 && i < L.boards.length) { L.bi = i; paintBoard(); }
-}, { passive: true });
 // a window: dragged by its top, resized by its corner; let go over the column on the right, it goes there
 document.addEventListener('pointerdown', e => {
   const L = S.L, win = L && e.target.closest && e.target.closest('.win');
