@@ -1,0 +1,293 @@
+'use strict';
+// Sound in both directions and the connection to the teacher.
+
+// ---------- what the teacher says between two answers of the student ----------
+// Google sends the sound and its words faster than they are spoken. A turn keeps both on one time line, so the page
+// always knows which word is being heard: the subtitles and the cards follow the voice, and a cut-off line ends where
+// the sound ended.
+class Turn {
+  constructor() {
+    this.parts = [];      // { buf, off, dur, at, skip, src }: pieces of sound; off: their place in the turn, in seconds
+    this.len = 0;         // seconds of sound so far
+    this.raw = '';        // the words as they came
+    this.marks = [];      // { i, t }: the character i is said at second t
+    this.words = [];      // { x, gap, i, t }: the words as the student reads them
+    this.gen = 0;         // where in raw the newest piece of speech from Google begins
+    this.genAt = 0;       // and at which second
+    this.over = false;    // Google has sent all of it
+    this.held = false;    // it waits: the student may go on with the same phrase
+    this.state = 'new';   // new → play → end or cut
+    this.undo = [];       // how to take back what its tool calls did, if the student never hears it
+    this.born = Date.now();
+  }
+  say(text) {
+    if (!text) return;
+    this.marks.push({ i: this.raw.length, t: this.len });
+    this.raw += text;
+    this.read();
+  }
+  // the words the student reads: no markdown, no app messages in brackets, no tool calls written as words
+  read() {
+    const raw = this.raw, blank = m => '\u0000'.repeat(m.length);
+    const s = raw.replace(/\[[^\]]*(?:\]|$)/g, blank).replace(/\b[a-z]+(?:_[a-z]+)+\s*(?:\([^)]*(?:\)|$))?/g, blank).replace(/^\s*(?:\||#{1,4}\s|:?-{3,}).*$/gm, blank);
+    const out = [];
+    let w = null;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (c === '*' || c === '`') continue;
+      if (c === '\u0000' || /\s/.test(c)) { w = null; continue; }
+      if (!w) out.push(w = { x: '', gap: false, i, t: 0 });
+      w.x += c;
+    }
+    for (const x of out) if (x.x.includes('_')) { x.gap = !/[\p{L}\p{N}]/u.test(x.x); x.x = x.gap ? '___' + x.x.replace(/_+/g, '') : x.x.replace(/_+/g, ''); }
+    this.words = out.filter(x => x.x);
+    this.time();
+  }
+  // when each word is heard: known at the marks, even between them; the newest piece is a guess until the next one comes
+  time() {
+    const m = this.marks;
+    let k = 0;
+    for (const w of this.words) {
+      while (k + 1 < m.length && m[k + 1].i <= w.i) k++;
+      const a = m[k], b = m[k + 1], span = b ? b.i - a.i : this.raw.length - a.i, guess = a.t + span / 14;
+      const end = b ? b.t : this.over ? Math.max(a.t, this.len - 0.15) : guess;
+      w.t = a.t + (span ? (w.i - a.i) / span : 0) * Math.max(0, end - a.t);
+    }
+  }
+  // the second at which the character i is said
+  when(i) {
+    let t = 0;
+    for (const w of this.words) { if (w.i > i) break; t = w.t; }
+    return t;
+  }
+  get text() { return this.words.map(w => w.x).join(' '); }
+  // the words heard by second t
+  upTo(t) { return this.words.filter(w => w.t < t).map(w => w.x).join(' '); }
+}
+
+// ---------- audio ----------
+const Snd = {
+  ctx: null, out: null, an: null, buf: null, next: 0, stream: null, node: null, turn: null, low: false,
+  init(ctx) {
+    this.ctx = ctx;
+    // the volume the student hears; the microphone's ear gets the same sound, to know the echo from the student
+    this.out = ctx.createGain();
+    this.an = ctx.createAnalyser();
+    this.an.fftSize = 512;
+    this.buf = new Float32Array(this.an.fftSize);
+    this.out.connect(this.an);
+    this.an.connect(ctx.destination);
+    this.next = 0;
+    this.turn = null;
+    this.low = false;
+    ctx.onstatechange = () => { if (S.L && !S.L.ended && ctx.state !== 'running' && ctx.state !== 'closed') pauseLesson('audio'); };
+  },
+  // onFrame gets 32 ms at a time: { pcm: Int16Array(512) at 16 kHz, mic, ref: loudness of the microphone and of the teacher }
+  async startMic(onFrame) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch {}
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const ctx = this.ctx;
+    if (!ctx) { this.stream.getTracks().forEach(t => t.stop()); return; }
+    if (ctx.state === 'suspended') { try { await ctx.resume(); } catch {} }
+    await ctx.audioWorklet.addModule('worklet.js?v=' + VERSION);
+    const src = ctx.createMediaStreamSource(this.stream), sink = ctx.createGain();
+    sink.gain.value = 0;
+    sink.connect(ctx.destination);
+    const node = new AudioWorkletNode(ctx, 'capture-16k', { numberOfInputs: 2, numberOfOutputs: 1 });
+    node.port.onmessage = e => onFrame(e.data);
+    src.connect(node, 0, 0);
+    this.out.connect(node, 0, 1);
+    node.connect(sink);
+    this.node = node;
+    this.stream.getAudioTracks().forEach(t => { t.onended = () => { if (S.L && !S.L.ended && this.stream) pauseLesson('mic'); }; });
+  },
+  // one more piece of the teacher's voice
+  add(turn, b64, mime) {
+    const ctx = this.ctx;
+    if (!ctx || ctx.state === 'closed') return;
+    const rate = Number((/rate=(\d+)/.exec(mime || '') || [])[1]) || 24000, bin = atob(b64), n = bin.length >> 1;
+    if (!n) return;
+    const buf = ctx.createBuffer(1, n, rate), f = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 0x8000) v -= 0x10000; f[i] = v / 32768; }
+    const p = { buf, off: turn.len, dur: buf.duration, at: null, skip: 0, src: null };
+    turn.parts.push(p);
+    turn.len += p.dur;
+    if (!turn.held && turn.state !== 'cut') this.put(turn, p);
+  },
+  put(turn, p, skip = 0) {
+    const ctx = this.ctx, now = ctx.currentTime;
+    if (!turn.g) { turn.g = ctx.createGain(); turn.g.connect(this.out); }
+    const src = ctx.createBufferSource();
+    src.buffer = p.buf;
+    src.connect(turn.g);
+    // a little air before the first sound, so the next pieces arrive in time
+    p.at = this.next > now + 0.02 ? this.next : now + 0.08;
+    p.skip = skip;
+    p.src = src;
+    src.start(p.at, skip);
+    this.next = p.at + p.dur - skip;
+    turn.state = 'play';
+    this.turn = turn;
+  },
+  release(turn) {
+    if (!turn.held) return;
+    turn.held = false;
+    for (const p of turn.parts) if (p.at == null) this.put(turn, p);
+  },
+  // how many seconds of the turn have been heard by now
+  at(turn) {
+    if (!turn || !this.ctx) return 0;
+    if (turn.state === 'cut') return turn.stopAt;
+    const now = this.ctx.currentTime - Math.min(0.4, this.ctx.outputLatency || 0);
+    let o = turn.from || 0;
+    for (const p of turn.parts) { if (p.at == null || p.at > now) break; o = p.off + Math.min(p.dur, p.skip + now - p.at); }
+    return o;
+  },
+  // stops the turn where it is; what is left can still be played later
+  cut(turn) {
+    if (!turn || turn.state === 'cut') return;
+    const o = this.at(turn), g = turn.g, ctx = this.ctx;
+    turn.stopAt = o;
+    turn.state = 'cut';
+    if (g && ctx && ctx.state !== 'closed') {
+      const t = ctx.currentTime;
+      try { g.gain.setTargetAtTime(0, t, 0.02); } catch {}
+      for (const p of turn.parts) if (p.src) { try { p.src.stop(t + 0.12); } catch {} p.src = null; }
+    }
+    turn.g = null;
+    if (this.turn === turn) { this.next = 0; this.turn = null; }
+  },
+  // goes on from the place where it was cut, a moment earlier, so no word is lost
+  resume(turn) {
+    if (!turn || turn.state !== 'cut' || !this.ctx) return;
+    const from = Math.max(0, turn.stopAt - 0.25);
+    turn.from = from;
+    turn.state = 'play';
+    for (const p of turn.parts) { p.at = null; if (p.off + p.dur > from + 0.01) this.put(turn, p, Math.max(0, from - p.off)); }
+  },
+  // forgets everything after the given second: the student does not hear it
+  trim(turn, t) {
+    for (const p of turn.parts) if (p.off + p.dur > t && p.src) { try { p.src.stop(Math.max(this.ctx.currentTime, p.at + Math.max(0, t - p.off))); } catch {} }
+    turn.parts = turn.parts.filter(p => p.off < t);
+    const last = turn.parts[turn.parts.length - 1];
+    if (last && last.off + last.dur > t) last.dur = t - last.off;
+    turn.len = Math.min(turn.len, t);
+    this.next = last && last.at != null ? last.at + last.dur - last.skip : 0;
+    const w = turn.words.filter(x => x.t < t), end = w.length ? w[w.length - 1].i + w[w.length - 1].x.length : 0;
+    turn.raw = turn.raw.slice(0, end) + (end ? ' ' : '');
+    turn.marks = turn.marks.filter(m => m.i < end || !m.i);
+    turn.read();
+  },
+  // quieter while the page makes sure that the student has begun to speak
+  duck(on) {
+    this.low = on;
+    if (!this.out || !this.ctx) return;
+    try { const g = this.out.gain, t = this.ctx.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(on ? 0.25 : 1, t, on ? 0.012 : 0.05); } catch {}
+  },
+  left() { return this.ctx ? Math.max(0, this.next - this.ctx.currentTime) : 0; },
+  level() {
+    if (!this.an) return 0;
+    this.an.getFloatTimeDomainData(this.buf);
+    let sq = 0;
+    for (let i = 0; i < this.buf.length; i++) sq += this.buf[i] * this.buf[i];
+    return Math.sqrt(sq / this.buf.length);
+  },
+  stop() {
+    if (this.turn) this.cut(this.turn);
+    const st = this.stream;
+    this.stream = null;
+    try { st && st.getTracks().forEach(t => t.stop()); } catch {}
+    try { this.node && this.node.disconnect(); } catch {}
+    try { this.ctx && this.ctx.state !== 'closed' && this.ctx.close(); } catch {}
+    this.node = null; this.ctx = null; this.an = null; this.out = null;
+  }
+};
+function b64(list) {
+  let n = 0, at = 0, s = '';
+  for (const a of list) n += a.byteLength;
+  const u = new Uint8Array(n);
+  for (const a of list) { u.set(new Uint8Array(a.buffer, a.byteOffset, a.byteLength), at); at += a.byteLength; }
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// ---------- the connection to Gemini Live ----------
+// The page itself tells Google where the student's phrase begins and ends (activityStart, activityEnd). A phrase that
+// was said while the connection was down is kept and sent when it is back.
+const Live = {
+  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '', wait: [],
+  reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; this.wait = []; },
+  connect() {
+    const L = S.L;
+    if (!L || L.ended) return;
+    this.ready = false;
+    this.closing = false;
+    this.wait = [];
+    const prev = this.ws;
+    if (prev && prev.readyState < 2) { try { prev.close(1000); } catch {} }
+    let ws;
+    try { ws = new WebSocket(WS_URL + (this.everReady ? '' : `?need=${L.len || 0}`)); }
+    catch { return fatal('Не получилось подключиться к серверу урока. Проверь интернет.'); }
+    ws.binaryType = 'arraybuffer';
+    this.ws = ws;
+    this.usedHandle = !!this.handle;
+    ws.onopen = () => { if (ws === this.ws) ws.send(JSON.stringify({ setup: buildSetup(this.handle, this.compat) })); };
+    ws.onmessage = ev => {
+      if (ws !== this.ws) return;
+      const d = ev.data;
+      if (typeof d === 'string') onMessage(d);
+      else if (d instanceof ArrayBuffer) onMessage(new TextDecoder().decode(d));
+      else if (d instanceof Blob) d.text().then(x => { if (ws === this.ws) onMessage(x); });
+    };
+    ws.onclose = ev => this.onClose(ev, ws);
+    ws.onerror = () => {};
+  },
+  onClose(ev, ws) {
+    if (ws !== this.ws) return;
+    const was = this.ready, L = S.L, why = ev.reason || '';
+    this.ready = false;
+    if (this.closing || !L || L.ended) return;
+    // the lesson server's limits: today's minutes, lessons open at once; its own time for one connection just reconnects
+    if (ev.code >= 4400 && ev.code < 4600 && ev.code !== 4408) return fatal(limitText(ev.code, why));
+    if (ev.code === 4408) this.tries = 0;
+    if (!was && !this.everReady) {
+      // a setup field this model does not know: try again with a simpler setup
+      const hard = /api[ _-]?key|location|region|country|quota|exhausted|rate.?limit|not found/i.test(why);
+      if (!hard && this.compat < 3 && (ev.code === 1007 || /invalid|unknown|voice|speech|unsupported|not supported/i.test(why))) {
+        this.compat = /transcription|language|vocabulary/i.test(why) ? Math.max(2, this.compat + 1) : this.compat + 1;
+        return this.connect();
+      }
+      if (!why && this.tries < 2) { this.tries++; return void setTimeout(() => { if (this.ws === ws) this.connect(); }, 900 * this.tries); }
+      return why ? fatal(explain(why)) : serverDown();
+    }
+    if (/api[ _-]?key|location|quota|exhausted/i.test(why)) return fatal(explain(why));
+    if (this.tries >= 5) return fatal('Связь с учителем прервалась. Проверь интернет и продолжи урок.');
+    // the saved session may have expired: after a refusal, start a new one with a short reminder
+    if (!was && this.usedHandle && (this.tries >= 2 || ev.code === 1007 || ev.code === 1008 || /handle|session|resum/i.test(why))) this.handle = null;
+    this.tries++;
+    paintStatus();
+    setTimeout(() => { if (this.ws === ws && S.L === L && !L.ended && !this.closing) this.connect(); }, Math.min(4000, 350 * this.tries));
+  },
+  send(obj) { const ws = this.ws; if (ws && ws.readyState === 1) { ws.send(JSON.stringify(obj)); return true; } return false; },
+  // a message the teacher answers aloud
+  sendText(text, queue = true) {
+    if (this.ready && this.send({ realtimeInput: { text } })) return true;
+    if (queue && this.q.length < 6) this.q.push(text);
+    return false;
+  },
+  // a note the teacher reads without a word
+  note(text) { return !!text && this.ready && this.send({ clientContent: { turns: [{ role: 'user', parts: [{ text }] }], turnComplete: false } }); },
+  begin(note) { if (!this.ready) return; this.wait = []; this.send({ realtimeInput: { activityStart: {} } }); if (note) this.note(note); },
+  // two frames in one message: half the traffic for a thirtieth of a second
+  audio(pcm) {
+    if (!this.ready) return;
+    this.wait.push(pcm);
+    if (this.wait.length > 1) this.flush();
+  },
+  flush() {
+    const w = this.wait.splice(0);
+    if (w.length && this.ws && this.ws.bufferedAmount < 1024 * 1024) this.send({ realtimeInput: { audio: { data: b64(w), mimeType: 'audio/pcm;rate=16000' } } });
+  },
+  end() { if (!this.ready) return; this.flush(); this.send({ realtimeInput: { activityEnd: {} } }); },
+  close() { this.closing = true; this.ready = false; this.wait = []; try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
+};
