@@ -203,19 +203,27 @@ function paintCaps() {
   paintHint();
   if (drawerTab() === 'talk') paintDrawer();
 }
+// the student is right about what they have said: while an answer can still be taken back, the line shows what was heard
+function redoLine(L) {
+  const c = lastDone(L, null), it = c && c.it;
+  if (!it || c.by === 'tap' || it.v || it.talk || (it.k === 'q' ? L.stage !== 'test' : it.state === 'ok' || Date.now() - c.at > 15000)) return '';
+  const x = it.options[it.picked] || (c.log && c.log.x) || '', cut = x.length > 26 ? x.slice(0, 24).replace(/\s+\S*$/, '') + '…' : x;
+  return `${cut ? `Услышано «${esc(cut.replace(/[.!?]+$/, ''))}».` : 'Ответ записан.'} <button class="tlink" data-act="redo">Исправить</button>`;
+}
 // one quiet line under the captions, always in the same place: only what the student has to know now
 let tip = null;
 function toast(x, ms = 2800) { const o = tip = { x, till: Date.now() + ms }; paintHint(); setTimeout(() => { if (tip === o) { tip = null; paintHint(); } }, ms); }
 function paintHint() {
   const L = S.L, el = $('#c-hint');
   if (!L || !el) return;
-  const it = L.front, open = isTask(it) && !answered(it), said = L.log.length;
+  const it = L.front, open = isTask(it) && !answered(it), said = L.log.length, was = redoLine(L);
   const h = L.failed || L.paused ? ''
     : !Live.ready ? (Live.everReady ? 'Связь прервалась, переподключаюсь…' : L.prep ? 'Готовлю урок…' : 'Соединяю…')
     : tip ? esc(tip.x)
     : L.finishing || L.ending ? 'Подводим итоги…'
     : !L.hold && !L.mic ? 'Микрофон выключен. <button class="tlink" data-act="type">Написать ответ</button>'
     : L.hold && said < 5 ? 'Держи кнопку, пока говоришь'
+    : was ? was
     : said < 2 ? 'Просто говори, как по телефону'
     : open && it.options.length && L.taskLog.length < 2 ? 'Скажи ответ или нажми на него'
     : !S.trSeen && said < 14 ? 'Нажми на слово, чтобы увидеть перевод' : '';

@@ -5,6 +5,39 @@
 // Google sends the sound and its words faster than they are spoken. A turn keeps both on one time line, so the page
 // always knows which word is being heard: the subtitles and the cards follow the voice, and a cut-off line ends where
 // the sound ended.
+// A gap in a task is silence in the teacher's voice, so the words that were written down do not show it. The page knows
+// the task and puts the gap back where it was read: "I… very tired today" becomes "I ___ very tired today".
+const GAP_WORD = /^(?:blank|gap|space|dash|dots?|underscore|пропуск|пробел|прочерк|mm+|hmm+)$/;
+function markGaps(words, task) {
+  const want = task.p.split(/(_{2,})/).flatMap(x => /^_{2,}$/.test(x) ? [null] : norm(x).split(' ').filter(Boolean)), first = want.findIndex(x => x), tok = [];
+  if (first < 0) return;
+  words.forEach((w, i) => { if (w.i < task.from) return; const a = w.gap ? [] : norm(w.x).split(' ').filter(Boolean); if (a.length) for (const x of a) tok.push({ i, x }); else tok.push({ i, x: '' }); });
+  const idle = k => k >= 0 && k < tok.length && (!tok[k].x || GAP_WORD.test(tok[k].x));
+  for (let s = 0; s < tok.length; s++) {
+    if (tok[s].x !== want[first]) continue;
+    const gaps = [];
+    let k = s, hit = 0, sure = 0;
+    if (first > 0) { let j = s - 1; while (idle(j)) j--; gaps.push({ at: tok[s].i, drop: tok.slice(j + 1, s).map(x => x.i), hit: 0 }); }
+    for (let n = first; n < want.length; n++) {
+      if (!want[n]) { const a = k; while (idle(k)) k++; gaps.push({ at: k < tok.length ? tok[k].i : words.length, drop: tok.slice(a, k).map(x => x.i), hit, last: n === want.length - 1, stop: (/[.!?](?=\s*_{2,})/.exec(task.p) || [''])[0] }); continue; }
+      while (k < tok.length && !tok[k].x) k++;
+      if (k >= tok.length || tok[k].x !== want[n]) break;
+      k++;
+      hit++;
+    }
+    // a gap counts when the words on both its sides were said
+    const ok = gaps.filter(g => g.last ? hit === g.hit && g.hit >= Math.min(2, want.filter(Boolean).length) : hit > g.hit && hit >= Math.min(2, want.filter(Boolean).length));
+    if (!ok.length) continue;
+    const drop = new Set(ok.flatMap(g => g.drop));
+    for (const g of ok.reverse()) {
+      const next = words[g.at], prev = words[g.drop.length ? Math.min(...g.drop) - 1 : g.at - 1], tail = g.last && prev ? (/[.!?…]+$/.exec(prev.x) || [''])[0] : '';
+      if (prev) prev.x = prev.x.replace(/(?:\.{2,}|…|[–—-]+)$/, g.stop || '').replace(g.last ? /[.!?]+$/ : /$^/, '') || prev.x;
+      words.splice(g.at, 0, { x: '___' + (tail ? tail.replace(/\.{2,}|…/g, '.') : ''), gap: true, i: next ? next.i - 0.5 : prev ? prev.i + prev.x.length : 0, t: 0 });
+      for (const i of g.drop.slice().sort((a, b) => b - a)) words.splice(i, 1);
+    }
+    return;
+  }
+}
 class Turn {
   constructor() {
     this.parts = [];      // { buf, off, dur, at, skip, src }: pieces of sound; off: their place in the turn, in seconds
@@ -17,9 +50,12 @@ class Turn {
     this.over = false;    // Google has sent all of it
     this.held = false;    // it waits: the student may go on with the same phrase
     this.state = 'new';   // new → play → end or cut
+    this.tasks = [];      // { p, from }: tasks with a gap that may be read aloud in this turn, and since when
     this.undo = [];       // how to take back what its tool calls did, if the student never hears it
     this.born = Date.now();
   }
+  // the task on the screen has a gap: the teacher may be about to read it
+  expect(p) { if (p && !this.tasks.some(x => x.p === p)) this.tasks.push({ p, from: this.raw.length }); }
   say(text) {
     if (!text) return;
     this.marks.push({ i: this.raw.length, t: this.len });
@@ -41,6 +77,7 @@ class Turn {
     }
     for (const x of out) if (x.x.includes('_')) { x.gap = !/[\p{L}\p{N}]/u.test(x.x); x.x = x.gap ? '___' + x.x.replace(/_+/g, '') : x.x.replace(/_+/g, ''); }
     this.words = out.filter(x => x.x);
+    for (const x of this.tasks) markGaps(this.words, x);
     this.time();
   }
   // when each word is heard: known at the marks, even between them; the newest piece is a guess until the next one comes

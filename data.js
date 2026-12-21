@@ -1,5 +1,5 @@
 'use strict';
-// What the lessons are made of: teachers, levels, the course, the placement test, ready material
+// What the lessons are made of: teachers, levels, the course, ready material
 // and the material Google's text model writes for each lesson.
 // ---------- setup ----------
 const VERSION = '30'; // changes with every release, so browsers take the new files
@@ -89,26 +89,6 @@ const stageList = L => STAGES[L.trial ? 'trial' : L.first ? 'first' : 'lesson'];
 const stepMin = (L, id) => ((L.first ? FIRST_MIN : LESSON_MIN)[id] || 0) * L.len / 50;
 
 // ---------- lesson material ----------
-// The trial's placement test: three questions a level, from easy to hard. The teacher asks them word for word and
-// picks each next one by the answers; the app knows the right answers and shows every question on the screen.
-const TEST_BANK = [
-  { id: 'A1-1', lv: 'A1', p: 'I ___ from Russia.', o: ['am', 'is', 'are'], a: 'am' },
-  { id: 'A1-2', lv: 'A1', p: 'My sister ___ a teacher.', o: ['am', 'is', 'are'], a: 'is' },
-  { id: 'A1-3', lv: 'A1', p: 'Переведи: «Мы друзья».', a: 'We are friends.' },
-  { id: 'A2-1', lv: 'A2', p: 'Yesterday I ___ to the cinema.', o: ['go', 'went', 'gone'], a: 'went' },
-  { id: 'A2-2', lv: 'A2', p: '___ you see the match last night?', o: ['Do', 'Did', 'Were'], a: 'Did' },
-  { id: 'A2-3', lv: 'A2', p: 'Переведи: «Я не работал вчера».', a: "I didn't work yesterday." },
-  { id: 'B1-1', lv: 'B1', p: 'I ___ here since 2020.', o: ['live', 'lived', 'have lived'], a: 'have lived' },
-  { id: 'B1-2', lv: 'B1', p: 'If it rains tomorrow, we ___ at home.', o: ['stay', 'will stay', 'would stay'], a: 'will stay' },
-  { id: 'B1-3', lv: 'B1', p: 'Have you ever been abroad? Tell me about it.', open: true },
-  { id: 'B2-1', lv: 'B2', p: 'I wish I ___ more free time.', o: ['have', 'had', 'will have'], a: 'had' },
-  { id: 'B2-2', lv: 'B2', p: 'By the time we arrived, the film ___.', o: ['started', 'has started', 'had started'], a: 'had started' },
-  { id: 'B2-3', lv: 'B2', p: 'What is one thing you regret not doing? What would have happened if you had done it?', open: true },
-  { id: 'C1-1', lv: 'C1', p: 'Not only ___ late, but he also forgot the documents.', o: ['he was', 'was he', 'he were'], a: 'was he' },
-  { id: 'C1-2', lv: 'C1', p: '___ you need any help, just let me know.', o: ['Should', 'Would', 'Will'], a: 'Should' },
-  { id: 'C1-3', lv: 'C1', p: 'What do you think will be the biggest change in your field in the next ten years?', open: true }
-];
-const testQ = id => TEST_BANK.find(q => q.id === String(id || '').trim().toUpperCase()) || null;
 // a ready mini-lesson for the trial at each level, in the same shape as the material the app prepares for a course lesson
 const mkPack = (goal, rule, table, words, tasks, role, scene) => ({ goal, rule, table, words: words.map(([en, ru]) => ({ en, ru })), tasks: tasks.map(([k, p, o, a, h]) => ({ k, p, o, a, h })), role, scene });
 const DEMO = {
@@ -264,7 +244,7 @@ function reviewTasks() {
 }
 // the material as the teacher reads it
 const kindEn = { choose: 'choose', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
-const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${t.p}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review ? ' (a mistake from an earlier lesson)' : ''}`;
+const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review ? ' (a mistake from an earlier lesson)' : ''}`;
 function packText(pk, L) {
   const out = [];
   if (pk.goal) out.push(`Goal: ${pk.goal}`);

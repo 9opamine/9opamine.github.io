@@ -187,7 +187,7 @@ const CALL = {
     L.confused = 0;
     seen(L);
     verdict(L, it, ok, 'tap');
-    say(L, `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
+    say(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
   },
   confused(L) {
     if (!Live.ready) return;
@@ -201,6 +201,8 @@ const CALL = {
   type() { openType('', 'say'); },
   'type-close'() { closeType(); },
   fix(L) { const e = lastS(L); L.fixing = e; openType(e ? e.x : '', 'fix'); },
+  // the link in the line under the captions: the last answer was heard wrong, the student says it again
+  redo(L) { const c = lastDone(L, null); if (!c || L.failed || L.paused) return; seen(L); say(L, () => `[${takeBack(L, '', c)}]`); paintCaps(); },
   pause() { openClock(false); pauseLesson(); },
   resume() { resumeLesson(); },
   clock() { openClock($('#menu').hidden); },
@@ -265,17 +267,19 @@ document.addEventListener('submit', e => {
     const was = L.fixing && L.log.includes(L.fixing) ? L.fixing : lastS(L), old = was ? was.x : '';
     L.fixing = null;
     if (old === x) return;
+    // a task that was marked by these words is marked again, by the right ones
+    const c = L.lastCheck && L.lastCheck.log === was ? lastDone(L, null) : null;
     if (was) was.x = x; else addLog('s', x);
-    if (L.utt && L.utt.log === was) { L.utt.text = L.utt.full = x; }
+    if (L.utt && L.utt.log === was) { L.utt.text = L.utt.full = x; L.utt.redo = true; }
+    say(L, () => `[You misheard the student: they did not say «${old}» but «${x}». ${takeBack(L, x, c)}]`);
     paintCaps();
-    say(L, `[Your hearing was wrong: the student did not say «${old}» but «${x}». Forget the wrong version and answer what they really said.]`);
     return;
   }
-  addLog('s', x);
+  const e1 = addLog('s', x), m = misheard(x), c = m && m.sure ? lastDone(L, e1) : null;
   if (L.utt) L.utt.done = true;
-  autoCheck(L, x);
+  if (c) say(L, () => `[${takeBack(L, m.rest, c)}]`);
+  else say(L, () => { autoCheck(L, x); return x; });
   paintCaps();
-  say(L, x);
 });
 document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.input === 'name') { S.name = e.target.value.trim().slice(0, 40); save(); } });
 // selected text gets a "Перевести" button; Escape, scrolling or turning the phone closes the word card

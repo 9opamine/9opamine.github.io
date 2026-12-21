@@ -336,10 +336,11 @@
     if (all && ours / all < 0.5) return { text: '', why: 'junk' };
     x = x.replace(/_{2,}/g, ' ').replace(/[^\p{Script=Latin}\p{Script=Cyrillic}\p{N}\p{P}\p{S}\p{M}\s]/gu, '').replace(/\s+/g, ' ').trim();
     const words = flat(x).split(' ').filter(Boolean).length, chars = x.length;
+    // the teacher's own words came back through the speakers
+    if (o.barge && o.teacher && words >= 4 && echoed(x, o.teacher) >= 0.75 && !o.repeat) return { text: x, why: 'echo' };
     // nobody says a paragraph in half a second
     if (o.voiced > 0 && (chars > 24 + o.voiced / 1000 * 30 || words > 5 + o.voiced / 1000 * 6.5)) return { text: '', why: 'junk' };
     if (gap) return { text: x, why: 'junk' };
-    if (o.barge && o.teacher && words >= 4 && echoed(x, o.teacher) >= 0.75 && !o.repeat) return { text: x, why: 'echo' };
     return { text: x, why: '' };
   }
   // does the phrase sound cut off in the middle? then the teacher waits a little longer before the answer

@@ -60,6 +60,9 @@ function nearOption(it, x) {
   return all[0].d <= 0.3 && (all.length < 2 || all[1].r - all[0].r >= 0.14) ? all[0].o : null;
 }
 
+// the option the student meant: first the words that were written down, then the words the teacher heard, then the sound
+const optionOf = (it, x, said) => it.options.length ? saidOption(it, x) || saidOption(it, said) || nearOption(it, x) || nearOption(it, said) : null;
+
 // ---------- «я не так сказал» ----------
 // the student says that they were heard wrong, or takes their answer back
 const CLAIM = new RegExp([
