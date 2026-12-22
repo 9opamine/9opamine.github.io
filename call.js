@@ -184,7 +184,7 @@ function drawTurn(t) {
 // a line from long ago needs no words of its own
 function drawOld(e) {
   const el = e.el;
-  if (el._w.length || el._x !== e.x) { el._w = []; el._on = 0; el._x = e.x; el.firstChild.textContent = e.x; }
+  if (el._w.length || el._x !== e.x) { el._w = []; el._on = 0; el._x = e.x; el.firstChild.innerHTML = esc(e.x).replace(/_{2,}/g, '<i class="bl">___</i>'); }
 }
 function drawTr(e, el) {
   const h = e.trBusy ? 'Перевожу…' : e.wantTr ? 'Переведу, когда договорит…' : e.tr && !e.trHide ? e.tr : '';
@@ -563,9 +563,11 @@ function pinBoard(v) {
   const el = winEl(w.id) || $(`.chip[data-v="${w.id}"]`), r1 = el && el.getBoundingClientRect();
   if (r0 && r1) { el.getAnimations().forEach(a => a.cancel()); move(el, [{ transform: `translate(${r0.left + r0.width / 2 - r1.left - r1.width / 2}px,${r0.top + r0.height / 2 - r1.top - r1.height / 2}px) scale(1.15)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: SPRING }); }
 }
+// the first window stands where the student left the last one, the next ones beside it: left, right, a little lower
 function winPlace(L) {
-  const call = $('.call'), g = S.wgeo && typeof S.wgeo === 'object' ? S.wgeo : null, n = L.wins.filter(w => !(w.docked && wide())).length, w = Math.min(g && g.w || 320, call.clientWidth - 28);
-  return clampGeo({ x: (g ? g.x : 14) + n * 20, y: (g ? g.y : 84) + n * 20, w, h: g && g.h || 0 });
+  const W = $('.call').clientWidth, g = S.wgeo && typeof S.wgeo === 'object' ? S.wgeo : null, n = L.wins.filter(w => !(w.docked && wide())).length, w = Math.min(g && g.w || 320, W - 28);
+  if (g) return clampGeo({ x: g.x + n * 24, y: g.y + n * 24, w, h: g.h || 0 });
+  return clampGeo({ x: n % 2 ? W - w - 14 : 14, y: 84 + (n >> 1) * 48, w, h: 0 });
 }
 const winEl = id => $(`.win[data-w="${id}"]`);
 function closeWin(id) {

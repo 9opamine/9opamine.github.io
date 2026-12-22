@@ -104,7 +104,7 @@ class Turn {
 
 // ---------- audio ----------
 const Snd = {
-  ctx: null, out: null, an: null, buf: null, next: 0, stream: null, node: null, turn: null, low: false,
+  ctx: null, out: null, an: null, buf: null, next: 0, stream: null, node: null, turn: null, low: false, onFrame: null,
   init(ctx) {
     this.ctx = ctx;
     // the volume the student hears; the microphone's ear gets the same sound, to know the echo from the student
@@ -119,8 +119,12 @@ const Snd = {
     this.low = false;
     ctx.onstatechange = () => { if (S.L && !S.L.ended && ctx.state !== 'running' && ctx.state !== 'closed') pauseLesson('audio'); };
   },
+  // the microphone is open already: the page before the first lesson has opened it
+  get warm() { return !!(this.node && this.ctx && this.ctx.state === 'running' && this.stream && this.stream.getAudioTracks().some(t => t.readyState === 'live')); },
   // onFrame gets 32 ms at a time: { pcm: Int16Array(512) at 16 kHz, mic, ref: loudness of the microphone and of the teacher }
   async startMic(onFrame) {
+    this.onFrame = onFrame;
+    if (this.warm) return;
     try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch {}
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
     const ctx = this.ctx;
@@ -131,7 +135,7 @@ const Snd = {
     sink.gain.value = 0;
     sink.connect(ctx.destination);
     const node = new AudioWorkletNode(ctx, 'capture-16k', { numberOfInputs: 2, numberOfOutputs: 1 });
-    node.port.onmessage = e => onFrame(e.data);
+    node.port.onmessage = e => { if (this.onFrame) this.onFrame(e.data); };
     src.connect(node, 0, 0);
     this.out.connect(node, 0, 1);
     node.connect(sink);
@@ -236,7 +240,7 @@ const Snd = {
     try { st && st.getTracks().forEach(t => t.stop()); } catch {}
     try { this.node && this.node.disconnect(); } catch {}
     try { this.ctx && this.ctx.state !== 'closed' && this.ctx.close(); } catch {}
-    this.node = null; this.ctx = null; this.an = null; this.out = null;
+    this.node = null; this.ctx = null; this.an = null; this.out = null; this.onFrame = null;
   }
 };
 function b64(list) {

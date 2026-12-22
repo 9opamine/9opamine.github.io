@@ -138,7 +138,7 @@ padding:calc(12px + env(safe-area-inset-top,0px)) max(var(--m),env(safe-area-ins
 .caps-l{position:relative;display:grid;justify-items:var(--ji);text-align:var(--al);font-size:var(--cf);line-height:var(--cl);font-weight:400;letter-spacing:-.026em;transform-origin:var(--ox) 100%}
 .c-talk.open .caps-v{--cut:0px;overflow-y:auto}
 .c-talk.open .c-mid{opacity:.05;pointer-events:none}
-.t-line{overflow-wrap:anywhere;text-wrap:pretty}
+.t-line{overflow-wrap:anywhere}
 .m-t,.m-s{max-width:100%;padding-bottom:calc(var(--cl)*.3);transition:opacity .5s}
 .m-t:last-child,.m-s:last-child{padding-bottom:0}
 /* at rest only what is being said now is seen, with the words it answers; the whole talk opens with the captions */
@@ -334,7 +334,7 @@ mark{color:var(--acc);background:none}
 ::highlight(tapword){background:color-mix(in srgb,var(--o2) 45%,transparent)}
 
 /* ---------- the call on phones of other sizes ---------- */
-@media (max-width:374px){.call{--m:18px;--cf:23px;--cl:30px}.call[data-card=true]{--cf:19px;--cl:26px}.c-top .logo .wm{display:none}}
+@media (max-width:374px){.call{--m:18px;--cf:23px;--cl:30px}.call[data-card=true]{--cf:19px;--cl:26px}.c-top .logo .wm{display:none}.c-top{grid-template-columns:auto minmax(0,1fr) auto}.c-step{justify-self:center;padding:0 8px}}
 @media (max-height:719px){.call{--cf:24px;--cl:31px;--cn:3}.call[data-card=true]{--cf:19px;--cl:26px}.b-view{inset:0 0 34px}.b-bar{bottom:0;height:34px}.c-foot{padding-top:12px}}
 @media (max-height:599px){.call{--cf:21px;--cl:27px}.call[data-card=true]{--cf:17.5px;--cl:24px;--cn:2}.btns{grid-template-columns:76px 66px 76px}.cb{height:66px}.cb>i{width:46px;height:46px}.cb>i svg{width:21px;height:21px}.cb.mic>i{width:66px;height:66px}.cb.mic>i svg{width:26px;height:26px}.cb{font-size:12px;line-height:14px}}
 /* the keyboard of a phone is open: the hint and the steps give way */
@@ -342,7 +342,7 @@ mark{color:var(--acc);background:none}
 /* a phone on its side: the light and the cards on the left, the words and the buttons on the right */
 @media (max-height:519px) and (min-width:560px){.call{--col:none;--cn:3;--hint:26px;padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));grid-template:"top top" auto "mid caps" minmax(0,1fr) "mid hint" auto "mid foot" auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:36px}
 .call[data-card=true]{--cn:3}
-.c-top{row-gap:2px;grid-template-rows:3px 38px}.c-talk{display:contents}.c-mid{grid-area:mid}.caps{grid-area:caps;position:relative}.c-hint{grid-area:hint;z-index:2}.caps-v{bottom:0;--cut:calc(100% - min(100%,var(--capH)))}.c-foot{justify-items:start}.btns{justify-content:start}
+.c-top{row-gap:2px;grid-template-rows:3px 38px}.c-talk{display:contents}.c-mid{grid-area:mid}.caps{grid-area:caps;position:relative;align-self:end;height:var(--capH);max-height:100%}.c-hint{grid-area:hint;z-index:2}.caps-v{bottom:0;--cut:0px}.c-foot{justify-items:start}.btns{justify-content:start}
 .c-talk.open .c-mid{opacity:1}.b-view{inset:0 0 30px}.b-bar{height:30px}.c-mid,.caps{z-index:2}.pins{right:auto;left:180px;top:14px}.call[data-pins=true] .b-view{top:0}}
 
 /* ---------- a tablet and a computer: the same on one axis in the middle ---------- */
@@ -391,6 +391,36 @@ mark{color:var(--acc);background:none}
 .pins::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--fill);opacity:0;transition:opacity .25s;z-index:-1}
 .pins.drop::after{opacity:1}
 }
+
+/* ---------- the way into the first lesson: a sun of dots, the words, one button ---------- */
+.gate{position:relative;height:100vh;height:100dvh;display:grid;grid-template:"top" auto "mid" minmax(0,1fr)/minmax(0,760px);justify-content:center;overflow:hidden;padding:calc(12px + env(safe-area-inset-top,0px)) 22px 0}
+.g-sun{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.g-sun.fly{position:fixed;z-index:7}
+#app.in .g-sun{animation:sunup 1.6s var(--ease) backwards}
+@keyframes sunup{from{opacity:0;transform:translate3d(0,22%,0)}}
+/* without WebGL: the same sun as a plain gradient seen through dots */
+.gate.flat .g-sun{display:none}
+.gate.flat::before{content:"";position:absolute;inset:72% 0 0;background:radial-gradient(70% 100% at 50% 100%,var(--o1),var(--o2) 34%,var(--o3) 60%,transparent);-webkit-mask:radial-gradient(circle,#000 1px,transparent 1.5px) 0 0/4px 4px;mask:radial-gradient(circle,#000 1px,transparent 1.5px) 0 0/4px 4px}
+.g-top{grid-area:top;position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:11px}
+.g-top .ib{color:var(--ink2)}
+.g-mid{grid-area:mid;position:relative;display:grid;align-content:start;justify-items:start;padding-top:clamp(12px,6.4vh,64px)}
+.g-kick{font-size:15px;color:var(--ink3)}
+.g-mid h1{margin-top:8px;font-size:clamp(40px,12.2vw,68px);line-height:1.04;font-weight:500;letter-spacing:-.05em;font-feature-settings:"ss01"}
+.g-sub{margin-top:16px;max-width:23em;font-size:18px;line-height:1.44;color:var(--ink2);text-wrap:pretty}
+.g-sub.bad{color:var(--bad)}
+.g-who{display:flex;gap:6px;margin:20px 0 0 -13px}
+.g-who button{display:grid;justify-items:center;gap:7px;width:66px;padding:9px 0 8px;font-size:12.5px;line-height:1.2;color:var(--ink3);transition:color .25s}
+.g-who .orb{width:36px;height:36px;transition:transform .5s var(--spring),box-shadow .3s}
+.g-who button[aria-checked=true]{color:var(--ink)}
+.g-who button[aria-checked=true] .orb{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}
+@media (hover:hover){.g-who button:hover .orb{transform:scale(1.06)}}
+.g-who button:active .orb{transform:scale(.92)}
+.g-go{display:grid;gap:10px;justify-items:center;width:100%;max-width:420px;margin-top:22px}
+.g-go .btn{width:100%}
+.g-note{font-size:14px;line-height:22px;color:var(--ink3)}
+.g-mid>.link{margin-top:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+@media (max-height:700px){.g-mid{padding-top:8px}.g-mid h1{font-size:clamp(34px,10.6vw,44px)}.g-sub{margin-top:12px;font-size:16.5px}.g-who{margin-top:12px}.g-go{margin-top:14px;gap:6px}}
+@media (min-width:760px) and (min-height:520px){.gate{padding-top:calc(18px + env(safe-area-inset-top,0px))}.g-mid{justify-items:center;text-align:center;padding-top:clamp(20px,8vh,110px)}.g-mid h1{font-size:clamp(56px,7.2vw,92px)}.g-sub{font-size:19px;text-wrap:balance}.g-who{margin-left:0;gap:10px}.g-go{max-width:320px;margin-top:28px}}
 
 /* ---------- the other screens: one column on the same grid ---------- */
 .screen{position:relative;min-height:100vh;min-height:100dvh}

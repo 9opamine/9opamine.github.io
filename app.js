@@ -133,7 +133,11 @@ const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMot
 const ACT = {
   theme(b) { Theme.flip(b); },
   home() { renderHome(); toTop(); },
-  start() { startLesson(); },
+  // the first lesson has a page of its own before it
+  start() { if (nextLesson() === TRIAL) Gate.open(); else startLesson(); },
+  'gate-who'(b, v) { Gate.who(v); },
+  'gate-mic'() { Gate.mic(); },
+  'gate-go'() { Gate.leave(); },
   settings() { renderSettings(); toTop(); },
   words() { renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes'); toTop(); },
   wtab(b, v) { renderWords(v); },
@@ -309,6 +313,7 @@ document.addEventListener('keydown', e => {
     if (S.L && drawerTab()) return closeDrawer();
     if (S.L && Caps.open) return Caps.hide();
     if (!S.L && $('#veil') && !$('#veil').hidden) return hideVeil();
+    if (S.screen === 'gate') return ACT.home();
   }
   const L = S.L;
   if (!L || L.ended || L.typing || e.altKey || e.ctrlKey || e.metaKey || inField(e) || !$('#veil').hidden) return;
@@ -409,4 +414,4 @@ function fitViewport() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 fitViewport();
-renderHome();
+Nav.route();

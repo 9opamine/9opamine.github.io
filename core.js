@@ -27,7 +27,29 @@ const calmMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-mo
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const SPRING = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0,1)') ? 'linear(0,.0105,.0399 2.2%,.1501,.3021 7.6%,.6413 14.9%,.7717 18.5%,.8743 22.3%,.9477 26.3%,.9955 30.6%,1.0213 35.3%,1.0294 41.3%,1.0246 48.6%,1.0052 69.3%,1)' : EASE;
 const move = (el, frames, o) => { if (!el || !el.animate || calmMotion()) return null; try { return el.animate(frames, { easing: EASE, duration: 420, ...o }); } catch { return null; } };
-function screenIn(name) { if (name !== 'home') landStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+// every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
+// its report take the place of the page that led to them: "back" never returns into a lesson that is over
+const Nav = {
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', settings: '#settings', words: '#words' },
+  at(name) {
+    const h = this.paths[name], from = S.screen;
+    if (h == null || !from || location.hash === h || (h === '' && !location.hash)) return;
+    try { history[/^(?:gate|call|report)$/.test(from) ? 'replaceState' : 'pushState']({ s: name }, '', location.pathname + location.search + h); } catch {}
+  },
+  route() {
+    const h = location.hash;
+    if (h === '#start' && nextLesson() === TRIAL) Gate.open();
+    else if (h === '#settings') renderSettings();
+    else if (h === '#words') renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes');
+    else renderHome();
+  }
+};
+window.addEventListener('popstate', () => {
+  // in a lesson "back" asks first
+  if (S.L && !S.L.ended) { try { history.pushState({ s: 'call' }, '', location.pathname + location.search + '#lesson'); } catch {} return void askEnd(); }
+  Nav.route();
+});
+function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); if (name !== 'home') landStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, the pages follow the device and the lesson is dark
@@ -41,6 +63,8 @@ const Theme = {
     const m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема';
     if (m) m.content = v === 'dark' ? '#000000' : '#fbfbfd';
     for (const b of document.querySelectorAll('.thb')) { b.title = x; b.setAttribute('aria-label', x); }
+    // what is drawn on canvases takes the new colours in the same frame
+    document.dispatchEvent(new Event('theme'));
   },
   // the new colours open as a circle from the button (after the animated theme toggler of Magic UI, MIT)
   flip(btn) {

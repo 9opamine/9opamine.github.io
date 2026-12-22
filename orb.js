@@ -27,7 +27,7 @@ void main(){
   float g=mix(e1*.36+e2*.30+e3*.16,e1*.10+e2*.34+e3*.52,G.y)*br*mix(1.,run,.35+.65*RG);
   // from the edge outwards: the light of the teacher, then its depth, and the second colour drifts through it
   vec3 h=mix(c_,b_,clamp(e2*1.25,0.,1.));
-  h=mix(h,e_,clamp(smoothstep(-.16,.30,m+.16*sin(ang*1.3+W*.12))*smoothstep(.05,1.2,w)*.9,0.,1.));
+  h=mix(h,e_,clamp(smoothstep(-.16,.30,m+.16*sin(ang+W*.12))*smoothstep(.05,1.2,w)*.9,0.,1.));
   h=mix(h,a_,e1*.36);
   col=h*g*(DK>.5?1.:.6);al=max(col.r,max(col.g,col.b));
  }
@@ -87,6 +87,8 @@ void main(){
       if (window.IntersectionObserver) { this.io = new IntersectionObserver(es => { this.seen = es[es.length - 1].isIntersecting; if (this.seen) this.start(); }); this.io.observe(canvas); }
       this.vis = () => { if (!document.hidden) this.start(); };
       document.addEventListener('visibilitychange', this.vis);
+      this.lit = () => { if (this.ok && this.on) this.draw(); };
+      document.addEventListener('theme', this.lit);
       canvas.parentElement && canvas.parentElement.classList.add('gl');
       this.start();
     }
@@ -134,7 +136,7 @@ void main(){
       this.id = requestAnimationFrame(step);
     }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
-    end() { this.stop(); this.ok = false; if (this.io) this.io.disconnect(); document.removeEventListener('visibilitychange', this.vis); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    end() { this.stop(); this.ok = false; if (this.io) this.io.disconnect(); document.removeEventListener('visibilitychange', this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     frame(now) {
       if (!this.c.isConnected) return this.end();
       if (!this.seen || document.hidden) return this.stop();

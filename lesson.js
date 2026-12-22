@@ -35,6 +35,12 @@ function runFx(L, t, upTo) {
   }
 }
 const undoable = (L, back) => { if (L.turn && !L.fresh && !L.turn.done) L.turn.undo.push(back); };
+// the same for the cards in sight: if the student never hears the words, the cards go back too
+function laterSeen(L, run, off) {
+  let was = null;
+  undoable(L, () => { if (was) Object.assign(L, was); });
+  later(L, () => { was = { view: L.view, front: L.front }; run(); }, off);
+}
 // a card goes to the front; it takes the place of the one of its kind
 function place(list, it) {
   const out = list.filter(x => x !== it && x.slot !== it.slot);
@@ -52,7 +58,7 @@ function show(L, it, off) {
   L.boards.push(it);
   if (L.boards.length > 60) L.boards.shift();
   undoable(L, () => { L.desk = desk; L.on = on; });
-  later(L, () => {
+  laterSeen(L, () => {
     if (it.gone) return;
     L.view = place(L.view, it);
     L.peek = null;
@@ -934,7 +940,7 @@ function runTool(L, name, a) {
       const card = { k: 'level', level: lv, strengths: L.strengths, focus: L.focus, score: list.length ? `${list.filter(x => x.ok).length} из ${list.length}` : '' };
       L.desk = [];
       show(L, card);
-      later(L, () => { L.view = L.view.filter(x => x === card); paintBoard(); });
+      laterSeen(L, () => { L.view = L.view.filter(x => x === card); paintBoard(); });
       return `The level is ${lv === 'A0' ? 'A0, a complete beginner' : lv}: it is on the screen. Tell the student exactly this level in Russian, in one or two kind sentences, with what already works and what you will work on. Then start the mini-lesson with show_card scene. Its material:\n${packText(L.pack, L)}\n${cardsLeft(L)}`;
     }
     case 'show_card': {
@@ -1209,12 +1215,22 @@ async function translateEntry(e) {
 // ---------- the course of the lesson ----------
 let vadBin = null;
 const loadVad = () => vadBin || (vadBin = fetch('vad.bin?v=' + VERSION).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
-function startLesson() {
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC || !window.AudioWorkletNode || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.WebSocket) { alert('Этот браузер не умеет живой голос. Открой страницу в новой версии Safari или Chrome.'); return; }
-  const ctx = new AC({ latencyHint: 'interactive' });
+function canTalk() {
+  if ((window.AudioContext || window.webkitAudioContext) && window.AudioWorkletNode && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket) return true;
+  alert('Этот браузер не умеет живой голос. Открой страницу в новой версии Safari или Chrome.');
+  return false;
+}
+// made inside a tap: only then the browser lets the page sound
+function newAudio() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
   ctx.resume().catch(() => {});
   try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch {}
+  return ctx;
+}
+// early: what the page before the first lesson has already asked the server for
+function startLesson(early) {
+  if (!canTalk()) return;
+  if (!Snd.warm) { Snd.stop(); Snd.init(newAudio()); }
   const lesson = nextLesson(), trial = lesson === TRIAL;
   const L = S.L = {
     t: teacher(), lesson, len: trial ? 10 : 50, trial, first: !trial && !S.history.some(h => h.min >= 3), review: trial ? [] : S.parked.slice(0, 4),
@@ -1231,12 +1247,11 @@ function startLesson() {
   };
   if (!trial) setPack(L, S.packs[lesson.key] || null);
   Live.reset();
-  Snd.init(ctx);
   document.body.classList.add('in-call');
   renderCall();
   if (!trial && L.pack) stageCards(L, L.stage);
   wake(true);
-  const models = loadModels(), vad = loadVad();
+  const { models, vad } = early || { models: loadModels(), vad: loadVad() };
   const go = async () => {
     await Snd.startMic(f => { if (S.L === L && L.ear && !L.paused && !L.failed) L.ear.push(f); });
     let net = null;
