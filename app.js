@@ -83,7 +83,7 @@ function renderWords(tab = 'dict') {
     body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt" data-tr>${noteBox(n)}</div>`).join('')}`).join('')
       : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые преподаватель показывает на доске, сохраняются сюда сами.</small></div>`;
   } else {
-    body = S.dict.length ? `<div class="group wl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
+    body = S.dict.length ? `<div class="group dl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
       : `<div class="blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Преподаватель повторит эти слова на следующих уроках.</small></div>`;
   }
   const seg = `<div class="seg" data-i="${tab === 'notes' ? 1 : 0}" role="tablist" aria-label="Мои записи"><button role="tab" aria-selected="${tab !== 'notes'}" data-act="wtab" data-v="dict">Словарь · ${S.dict.length}</button><button role="tab" aria-selected="${tab === 'notes'}" data-act="wtab" data-v="notes">Конспект · ${S.notes.length}</button></div>`;
@@ -311,7 +311,10 @@ document.addEventListener('keydown', e => {
     if (S.L && Caps.open) return Caps.hide();
     if (!S.L && $('#veil') && !$('#veil').hidden) return hideVeil();
     if (S.screen === 'gate') return ACT.home();
+    if (S.screen === 'homework' && Work && Work.view !== 'list') return showWork();
   }
+  // a marked place in a text is pressed with the keys too
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role=button][data-act]:not(button)')) { e.preventDefault(); return void e.target.click(); }
   const L = S.L;
   if (!L || L.ended || e.altKey || e.ctrlKey || e.metaKey || inField(e) || !$('#veil').hidden) return;
   if (L.hold && e.code === 'Space') { e.preventDefault(); if (!e.repeat) pttDown(); return; }

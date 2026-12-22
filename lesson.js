@@ -461,6 +461,18 @@ const MSG = {
 // ---------- what the teacher knows before the lesson ----------
 // the marks of the felt pen are only for the report
 const unmark = x => String(x || '').replace(/==/g, '');
+// what came of the homework: the next lesson begins with it
+function workFacts(h) {
+  const w = h.hwk, s = w && w.sum, cut = (x, n) => unmark(x).replace(/\s+/g, ' ').trim().slice(0, n), text = h.hw ? ` The student wrote: «${cut(h.hw, 900)}».` : '';
+  if (!s) return h.homework ? ` Homework: ${unmark(h.homework)}${text ? `${text} Thank them, say what is right and go through the mistakes in it.` : ' It has not been done; ask how it went.'}` : '';
+  if (!s.begun) return ' The homework has not been opened: ask why, without reproach, and do one of its tasks together.';
+  const st = w.st || {}, t = st.text || {}, q = x => `«${cut(x, 90)}»`;
+  return ` Homework: ${s.done} of ${s.parts} parts done, ${s.ok} of ${s.all} answers right at once.`
+    + (w.hard && w.hard.length ? ` Hard places: ${w.hard.slice(-6).map(x => q(x.en)).join(', ')}. Bring two of them back early in the lesson.` : ' There were no hard places: praise that and go a little faster.')
+    + (text && t.ok ? `${text}${t.later ? ' Nobody has read it yet: say what is right and go through the mistakes.' : ' They have already put its mistakes right themselves: react to what it is about, not to the grammar.'}` : '')
+    + (st.talk && st.talk.ok && w.talk ? ` They have prepared a story to tell: ${q(w.talk.topic)}. Ask for it in the first minutes.` : '')
+    + (w.doubt && w.doubt.length ? ` They want to know whether their own translation is right too: ${w.doubt.slice(-3).map(x => `${q(x.ru)} as ${q(x.said)}`).join('; ')}. Answer that.` : '');
+}
 const ago = ts => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
 function memoryText(L) {
   const out = [], facts = S.mem.facts.slice(-20).map(f => '- ' + f.x);
@@ -470,7 +482,7 @@ function memoryText(L) {
     out.push('Your last lessons with the student, newest first:');
     for (const h of past) {
       const by = TEACHERS.find(x => x.id === h.teacher), mk = (h.mistakes || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
-      out.push(`- ${ago(h.at)}${by && by.id !== L.t.id ? `, taught by your colleague ${by.name}` : ''}: "${h.title}", ${h.min} min.${h.summary ? ' ' + unmark(h.summary) : ''}${h.homework ? ` Homework: ${unmark(h.homework)}${h.hw ? ` The student has done it in writing: «${h.hw.slice(0, 900)}». Thank them, say what is right and go through the mistakes in it.` : ' It has not been written; ask how it went.'}` : ''}${mk ? ` Mistakes: ${mk}.` : ''}${h.next ? ` Planned for next time: ${h.next}` : ''}`);
+      out.push(`- ${ago(h.at)}${by && by.id !== L.t.id ? `, taught by your colleague ${by.name}` : ''}: "${h.title}", ${h.min} min.${h.summary ? ' ' + unmark(h.summary) : ''}${workFacts(h)}${h.pulse ? ` The student found it ${h.pulse.v === 'up' ? 'useful' : 'not useful'}${h.pulse.x ? ` and wrote: «${unmark(h.pulse.x).slice(0, 300)}». Take it into account` : ''}.` : ''}${mk ? ` Mistakes: ${mk}.` : ''}${h.next ? ` Planned for next time: ${h.next}` : ''}`);
     }
     if (past[0].teacher !== L.t.id) out.push('The last lesson was with another tutor of this school. You have read their notes above; say so briefly.');
   }

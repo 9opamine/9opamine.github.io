@@ -309,21 +309,41 @@ const siltHTML = () => `<div class="silt" data-pen><p class="sl-n"></p><button c
 const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 let Reader = null;
 function readerStop() { if (Reader) { Reader.off.abort(); for (const o of Reader.obs) o.disconnect(); Reader = null; } }
-function openReader(rep) {
+// the light of the teacher stays on the upper edge of a window
+function edgeLight(c, t) {
+  if (!window.Orb || !c) return;
+  const o = new Orb(c, t.o, { mode: 'idle' });
+  if (!o.ok) return;
+  const W = c.clientWidth, H = c.clientHeight, R = Math.max(480, W * 1.35);
+  o.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(200, 90 + W * 0.09), b: 0, h: 1 }, true);
+}
+// A page of parts. Each of them comes when it is reached, then the pen goes over it; the part that is being read is bright,
+// the others step back. line: the thin scale that shows how much has been read
+function readParts(box, line = null) {
   readerStop();
-  const off = new AbortController(), o = { signal: off.signal, passive: true }, box = $('.rd-b'), head = $('.rd-h'), line = $('#rd-p'), own = () => box.scrollHeight > box.clientHeight + 1 && getComputedStyle(box).overflowY !== 'visible';
-  let raf = 0;
-  const read = () => { raf = 0; const e = own() ? box : document.scrollingElement, max = e.scrollHeight - e.clientHeight; setProg(line, max > 8 ? e.scrollTop / max : 1); }, tick = () => { if (!raf) raf = requestAnimationFrame(read); };
+  const off = new AbortController(), o = { signal: off.signal, passive: true }, head = $('.rd-h'), parts = [...box.querySelectorAll('.rd-s')];
+  let raf = 0, was = null, own = false;
+  const read = () => {
+    raf = 0;
+    const e = own ? box : document.scrollingElement, max = e.scrollHeight - e.clientHeight, k = max > 8 ? Math.min(1, Math.max(0, e.scrollTop / max)) : 1;
+    if (line) setProg(line, k);
+    // where the page itself moves, the head becomes glass as soon as something goes under it
+    if (head) head.classList.toggle('bg', !own && e.scrollTop > 10);
+    // the eye goes from the upper third of the screen to its lower part while the page is read
+    const y = window.innerHeight * (0.34 + 0.46 * k);
+    let on = parts[0];
+    for (const p of parts) if (p.offsetHeight && p.getBoundingClientRect().top < y) on = p;
+    if (on === was) return;
+    was = on;
+    for (const p of parts) p.classList.toggle('far', max > 60 && p !== on);
+  };
+  const tick = () => { if (!raf) raf = requestAnimationFrame(read); }, size = () => { own = box.scrollHeight > box.clientHeight + 1 && getComputedStyle(box).overflowY !== 'visible'; was = null; tick(); };
   window.addEventListener('scroll', tick, o);
-  window.addEventListener('resize', tick, o);
+  window.addEventListener('resize', size, o);
   box.addEventListener('scroll', tick, o);
   // on a computer the wheel moves the text wherever the pointer is
-  $('.rdr').addEventListener('wheel', e => { if (own() && !e.target.closest('.rd-b,.veil')) box.scrollBy(0, e.deltaY); }, o);
-  const small = new IntersectionObserver(es => { const e = es[es.length - 1]; head.classList.toggle('up', !e.isIntersecting && e.boundingClientRect.top < window.innerHeight / 2); }, { rootMargin: '-64px 0px 0px 0px' });
-  const title = $('.rd-top h1,.rd-top .big');
-  if (title) small.observe(title);
-  // each part comes when it is reached, and then the pen goes over it
-  const fit = new ResizeObserver(es => { for (const e of es) if (e.target._drawn) Pen.draw(e.target); });
+  $('.rdr').addEventListener('wheel', e => { if (own && !e.target.closest('.rd-b,.veil')) box.scrollBy(0, e.deltaY); }, o);
+  const fit = new ResizeObserver(es => { for (const e of es) if (e.target._drawn) Pen.draw(e.target); }), high = new ResizeObserver(size);
   const seen = new IntersectionObserver(es => {
     for (const e of es) {
       if (!e.isIntersecting) continue;
@@ -331,38 +351,99 @@ function openReader(rep) {
       e.target.classList.add('seen');
       for (const x of [e.target, ...e.target.querySelectorAll('[data-pen]')]) if (x.matches('[data-pen]') && !x._drawn) setTimeout(() => { if (x.isConnected) { Pen.draw(x, true); fit.observe(x); } }, calmMotion() ? 0 : x.matches('.rd-top') ? 620 : 380);
     }
-  }, { rootMargin: '0px 0px -14% 0px' });
-  for (const s of document.querySelectorAll('.rd-s')) seen.observe(s);
-  Reader = { off, obs: [small, fit, seen], rep };
-  const silt = $('.silt');
-  if (silt) Reader.silt = new Silt(silt, fixable(rep));
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const s of parts) seen.observe(s);
+  if (box.firstElementChild) high.observe(box.firstElementChild);
+  Reader = { off, o, obs: [fit, high, seen] };
   if (document.fonts) document.fonts.ready.then(() => { for (const x of document.querySelectorAll('[data-pen]')) if (x._drawn) Pen.draw(x); });
-  // homework in writing: it is kept by itself, and the teacher gets it with the next lesson
-  const hw = $('#hw-t');
-  if (hw) {
-    const fitHw = () => { hw.style.height = 'auto'; hw.style.height = hw.scrollHeight + 2 + 'px'; };
-    let t = 0;
-    hw.addEventListener('input', () => { fitHw(); clearTimeout(t); t = setTimeout(keep, 500); }, o);
-    const keep = () => { clearTimeout(t); rep.hw = hw.value.trim().slice(0, 1500); save(); $('.hw').dataset.ok = String(rep.hw.length > 2); };
-    hw.addEventListener('blur', keep, o);
-    fitHw();
-  }
+  size();
+  return Reader;
+}
+function openReader(rep) {
+  const R = readParts($('.rd-b'), $('#rd-p')), head = $('.rd-h'), title = $('.rd-top h1,.rd-top .big');
+  R.rep = rep;
+  const small = new IntersectionObserver(es => { const e = es[es.length - 1]; head.classList.toggle('up', !e.isIntersecting && e.boundingClientRect.top < window.innerHeight / 2); }, { rootMargin: '-64px 0px 0px 0px' });
+  if (title) small.observe(title);
+  R.obs.push(small);
+  const silt = $('.silt');
+  if (silt) R.silt = new Silt(silt, fixable(rep));
   // over a marked word its meaning comes up by itself where there is a mouse
   if (mouse()) for (const b of document.querySelectorAll('.mkw')) {
     let t = 0;
-    b.addEventListener('pointerenter', () => { t = setTimeout(() => { if (!pop) { openMarked(b); if (pop) pop.soft = true; } }, 140); }, o);
-    b.addEventListener('pointerleave', () => { clearTimeout(t); if (pop && pop.soft && pop.from === b) setTimeout(() => { if (pop && pop.soft && pop.from === b && !pop.el.matches(':hover')) closePop(); }, 160); }, o);
+    b.addEventListener('pointerenter', () => { t = setTimeout(() => { if (!pop) { openMarked(b); if (pop) pop.soft = true; } }, 140); }, R.o);
+    b.addEventListener('pointerleave', () => { clearTimeout(t); if (pop && pop.soft && pop.from === b) setTimeout(() => { if (pop && pop.soft && pop.from === b && !pop.el.matches(':hover')) closePop(); }, 160); }, R.o);
   }
-  read();
 }
 function openMarked(b) { const p = { word: b.textContent, en: b.dataset.en, ru: b.dataset.ru, ctx: b.closest('.wl-x').textContent.trim(), from: b }; showPop(p, b.getBoundingClientRect()); }
 const fixable = rep => rep.mistakes.map(m => ({ ...m, parts: wordDiff(m.said, m.correct) })).filter(m => m.parts && m.said.length < 160).slice(0, 12);
+
+// ---------- what stands behind a marked word of the summary ----------
+const wordRe = x => new RegExp(`(^|[^A-Za-z'’-])(${String(x).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![A-Za-z'’-])`, 'i');
+function citesOf(rep, x) {
+  const re = wordRe(x), put = s => { const m = re.exec(s), a = m ? m.index + m[1].length : 0; return m ? `${esc(s.slice(0, a))}<mark>${esc(m[2])}</mark>${esc(s.slice(a + m[2].length))}` : esc(s); };
+  const out = rep.mistakes.filter(m => re.test(m.correct) || re.test(m.said)).map(m => ({ k: 'Было на уроке', x: `<del>${esc(m.said)}</del>${put(m.correct)}`, s: txt(m.note || '') }));
+  if (!out.length) { const h = heardIn(rep, x); if (h) out.push({ k: 'Фраза с урока', x: put(h.a + h.w + h.b) }); }
+  return out.slice(0, 6);
+}
+// the marked words that have something behind them open it
+const cited = (rep, html) => html.replace(/<span class="mrk" data-m="hl">([^<]*)<\/span>/g, (m, x) => /[A-Za-z]/.test(x) && citesOf(rep, x.replace(/&#39;/g, "'")).length ? `<span class="mrk cite" role="button" tabindex="0" data-m="hl" data-act="cite" data-v="${x}">${x}</span>` : m);
+
+// ---------- the homework: the one bright card of the page ----------
+const workReady = rep => rep.hwk && rep.hwk.sum;
+function workCard(rep) {
+  const s = workReady(rep), end = s && s.done === s.parts, min = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`;
+  const [h, p, go] = !s ? ['Закрепи урок', 'Слова, диктант, перевод и рассказ о себе по теме этого урока.', 'Начать'] : end ? [`${s.ok} из ${s.all} верно сразу`, 'Разбор готов: что повторить и какие фразы забрать в речь.', 'Открыть разбор'] : s.begun ? [`Осталось около ${s.left} ${nWord(s.left, 'минуты', 'минут', 'минут')}`, `Готово частей: ${s.done} из ${s.parts}. Ответы сохранены.`, 'Продолжить'] : [`Закрепи урок за ${min(s.min)}`, 'Слова, диктант, перевод и рассказ о себе. Можно по частям.', 'Начать'];
+  return `<section class="rd-s rd-c hwc" id="hw"><p class="hwc-k">${rep.hwk === undefined && rep._make ? thinkHTML('Составляю задания') : 'Домашнее задание'}</p><h2>${txt(h)}</h2><p class="hwc-p">${txt(p)}</p>${s && s.begun && !end ? `<div class="hwc-l" style="--p:${(s.done / s.parts).toFixed(3)}"><i></i></div>` : ''}<button class="btn big" data-act="work" data-v="${rep.at}"><span>${go}</span>${IC.arrow}</button></section>`;
+}
+// the tasks are made while the results are read
+function makeWork(rep) {
+  if (rep.trial || rep.hwk) return;
+  rep._make = true;
+  loadStudy().then(() => prepWork(rep)).catch(() => {}).then(() => {
+    delete rep._make;
+    const el = $('#hw');
+    if (S.screen !== 'report' || !el || !Reader || Reader.rep !== rep) return;
+    const c = document.createElement('div');
+    c.innerHTML = workCard(rep);
+    // only what is written on the card changes, softly
+    for (const x of ['.hwc-k', 'h2', '.hwc-p']) { const a = $(x, el), b = $(x, c); if (a.innerHTML !== b.innerHTML) { a.innerHTML = b.innerHTML; move(a, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480 }); } }
+  });
+}
+async function openHomework(rep = lastWork(), part = '') {
+  if (!rep) return renderHome();
+  try { await loadStudy(); } catch { return renderHome(); }
+  openWork(rep, part);
+}
+
+// ---------- was the lesson useful ----------
+// two buttons, then one question ("Helpful Pulse" of SmoothUI); the teacher gets the answer before the next lesson
+const pulseAsk = v => v === 'up' ? 'Что понравилось больше всего?' : 'Что изменить на следующем уроке?';
+function pulseHTML(rep, t) {
+  const p = rep.pulse || {};
+  return `<section class="rd-s rd-c pls" data-st="${p.v ? 'done' : 'ask'}"><div class="pls-q"><h2>Урок был полезен?</h2><div class="pls-b">${[['up', 'Да'], ['dn', 'Нет']].map(([k, x]) => `<button type="button" data-act="pulse" data-v="${k}" aria-pressed="${p.v === k}" aria-label="${x}">${IC[k]}<i aria-hidden="true"></i></button>`).join('')}</div></div>
+    <div class="pls-p"><div><form class="pls-f"><input maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${pulseAsk(p.v || 'up')}" aria-label="${pulseAsk(p.v || 'up')}"><button class="ib" aria-label="Отправить">${IC.send}</button></form><p class="pls-t">${t.ru} учтёт это на следующем уроке.</p></div></div></section>`;
+}
+function pulse(b, v) {
+  const el = b.closest('.pls'), rep = Reader && Reader.rep, n = $('input', el);
+  if (!rep) return;
+  rep.pulse = { v, x: (rep.pulse || {}).x || '', at: Date.now() };
+  save();
+  for (const x of el.querySelectorAll('.pls-b button')) x.setAttribute('aria-pressed', String(x === b));
+  move($('i', b), [{ opacity: 0.55, transform: 'scale(.5)' }, { opacity: 0, transform: 'scale(1.9)' }], { duration: 620 });
+  move($('svg', b), [{ transform: `rotate(${v === 'up' ? -18 : 18}deg) scale(.86)` }, { transform: 'none' }], { duration: 620, easing: SPRING });
+  n.placeholder = pulseAsk(v);
+  n.setAttribute('aria-label', n.placeholder);
+  n.value = rep.pulse.x;
+  el.dataset.st = 'say';
+  if (mouse()) n.focus({ preventScroll: true });
+}
+function pulseSend(el) { const rep = Reader && Reader.rep; if (!rep || !rep.pulse) return; rep.pulse.x = $('input', el).value.trim().slice(0, 300); save(); if (document.activeElement) document.activeElement.blur(); el.dataset.st = 'done'; el.classList.add('just'); move($('.pls-t', el), [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480 }); }
 
 function renderReport(rep, fresh = false, at = '') {
   screenIn('report');
   document.title = 'Итоги урока · ' + BRAND;
   const t = TEACHERS.find(x => x.id === rep.teacher) || teacher(), found = rep.trial && rep.level;
-  const count = (x, k) => `${x}<small>${k}</small>`, sec = (cls, h, sub, body) => `<section class="rd-s ${cls}"${/mrk/.test(body) && !/data-pen/.test(body) ? ' data-pen' : ''}>${h ? `<h2>${h}</h2>` : ''}${sub ? `<p class="rd-q">${txt(sub)}</p>` : ''}${body}</section>`;
+  const count = (x, k) => `${x}<small>${k}</small>`, sec = (cls, h, sub, body) => `<section class="rd-s rd-c ${cls}"${/mrk/.test(body) && !/data-pen/.test(body) ? ' data-pen' : ''}>${h ? `<h2>${h}</h2>` : ''}${sub ? `<p class="rd-q">${txt(sub)}</p>` : ''}${body}</section>`;
   const mistakes = rep.mistakes.length ? `<div class="mks" data-tr>${rep.mistakes.map(m => `<div class="mk"><p class="was">${esc(m.said)}</p><p class="now">${esc(m.correct)}</p>${m.note ? `<small>${esc(m.note)}</small>` : ''}</div>`).join('')}</div>` : '';
   const talk = rep.log.length ? `<div class="d-talk" data-tr>${rep.log.map(x => x.r === 't' ? `<div class="m-t"><p class="t-line">${esc(x.x)}</p>${x.tr ? `<p class="tr">${esc(x.tr)}</p>` : ''}</div>` : `<div class="m-s"><span class="bub">${esc(x.x)}</span></div>`).join('')}</div>` : '';
   const added = (rep.added || []).map(a => `<div class="mk"><p class="now">${esc(a.t)}</p><small>${esc(a.why || a.g)}</small></div>`).join('');
@@ -376,35 +457,41 @@ function renderReport(rep, fresh = false, at = '') {
   if (found) {
     // after the trial: the level first, then what to work on and the course
     const all = LEVELS.slice(1).map(x => x.id), focus = (rep.focus || []).map((f, i) => i ? lowFirst(f) : f).join(', ');
-    top = `<section class="rd-s rd-top lvl" data-pen><p class="lead">Твой уровень</p><p class="big">${esc(rep.level)}</p><ol class="scale" aria-hidden="true">${all.map(x => `<li${x === rep.level ? ' class="on"' : ''}>${x}</li>`).join('')}</ol>${rep.strengths ? `<p class="say">${twoTone(rep.strengths)}</p>` : ''}</section>`
-      + sec('rd-next', '', '', `<p class="lead">Курс ${rep.level === 'A0' ? 'A1' : rep.level}, ${plan.length} ${nUrok(plan.length)} по 50 минут</p><h2>${esc(first.t)}</h2><p>${esc(first.g)}${focus ? `. Начнём с того, что сейчас труднее всего: ${esc(lowFirst(focus))}.` : ''}</p>${fresh ? `<button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button>` : ''}`);
+    top = `<section class="rd-s rd-top lvl" data-pen><p class="lead">Твой уровень</p><p class="big">${esc(rep.level)}</p><ol class="scale" aria-hidden="true">${all.map(x => `<li${x === rep.level ? ' class="on"' : ''}>${x}</li>`).join('')}</ol>${rep.strengths ? `<p class="say">${twoTone(rep.strengths)}</p>` : ''}</section>
+      <section class="rd-s rd-c hwc"><p class="hwc-k">Первый урок курса</p><h2>${esc(first.t)}</h2><p class="hwc-p">${txt(`${first.g}.${focus ? ` Начнём с того, что сейчас труднее всего: ${lowFirst(focus)}.` : ''}`)}</p>${fresh ? `<button class="btn big" data-act="start"><span>Начать урок</span>${IC.arrow}</button>` : ''}</section>`;
   } else {
-    const say = rep.trial ? 'Уровень пока не определён. <span class="soft">Урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.</span>' : rep.summary ? twoTone(rep.summary) : '';
+    const say = rep.trial ? 'Уровень пока не определён. <span class="soft">Урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.</span>' : rep.summary ? cited(rep, twoTone(rep.summary)) : '';
     top = `<section class="rd-s rd-top" data-pen><p class="lead">${rep.trial ? 'Пробный урок' : 'Итоги урока'}, ${minText(rep.min)}</p><h1>${esc(rep.title)}</h1>${n ? `<p class="score"><b class="mrk" data-m="ring">${rep.right || 0} из ${n}</b><span>${nWord(n, 'задания', 'заданий', 'заданий')} верно</span></p>` : ''}${say ? `<p class="say" data-tr>${say}</p>` : ''}</section>`;
   }
-  const body = (fix.length ? sec('', 'Работа над ошибками', fix.length > 1 ? 'Сотри неверные слова ластиком' : 'Сотри неверное слово ластиком', siltHTML()) : '')
+  const more = accHTML([['Конспект', notes], [count('Все ошибки', rep.mistakes.length), fix.length ? mistakes : ''], [count('Ошибки', rep.mistakes.length), fix.length ? '' : mistakes], [`${name} ${t.f ? 'добавила' : 'добавил'} в твой курс`, added], [`Что ${name} ${t.f ? 'запомнила' : 'запомнил'} о тебе`, facts && `<ul class="ls">${facts}</ul>`],
+    ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Преподаватель повторит это в начале следующего урока.</p>` : ''], ['Запись разговора', talk]]);
+  const work = !rep.trial && (rep.homework || rep.hwk || rep.min >= 5);
+  if (work && fresh && !rep.hwk) rep._make = true;
+  const body = (fix.length ? sec('mst', 'Работа над ошибками', fix.length > 1 ? 'Сотри неверные слова ластиком' : 'Сотри неверное слово ластиком', siltHTML()) : '')
     + (words ? sec('', 'Новые слова', `${mouse() ? 'Наведи' : 'Нажми'} на слово, чтобы увидеть перевод`, `<ul class="wls" data-tr>${words}</ul>`) : '')
     + (pics ? sec('', 'Рисунки урока', '', `<div class="pics">${pics}</div>`) : '')
-    + (rep.homework ? `<section class="rd-s hw" id="hw" data-pen data-ok="${!!rep.hw}"><h2>Домашнее задание</h2><p class="hw-q" data-tr>${penned(rep.homework, 'ul')}</p><label class="hw-f"><span class="vh">Твой ответ</span><textarea id="hw-t" rows="3" maxlength="1500" placeholder="Напиши ответ здесь" lang="en" autocapitalize="sentences" spellcheck="false">${esc(rep.hw || '')}</textarea><i class="hw-ok" aria-hidden="true">${IC.check}</i></label><p class="gnote">Ответ сохраняется сам. ${name} проверит его в начале следующего урока.${rep.next ? ` Тема следующего урока: ${esc(lowFirst(rep.next))}.`.replace(/\.\.$/, '.') : ''}</p></section>` : '')
-    + sec('rd-acc', '', '', accHTML([['Конспект', notes], [count('Все ошибки', rep.mistakes.length), fix.length ? mistakes : ''], [count('Ошибки', rep.mistakes.length), fix.length ? '' : mistakes], [`${name} ${t.f ? 'добавила' : 'добавил'} в твой курс`, added], [`Что ${name} ${t.f ? 'запомнила' : 'запомнил'} о тебе`, facts && `<ul class="ls">${facts}</ul>`],
-      ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Преподаватель повторит это в начале следующего урока.</p>` : ''], ['Запись разговора', talk]]));
-  app.innerHTML = `<div class="screen rdr" style="${tv(t)}"><canvas class="r-light" aria-hidden="true"></canvas><main class="rd"><header class="rd-h"><div class="rd-t">${LOGO}<p class="rd-n"><b>${found ? `Уровень ${esc(rep.level)}` : esc(rep.title)}</b><small>${rep.trial ? 'Пробный урок' : 'Итоги урока'}, ${minText(rep.min)}</small></p></div><div class="c-acts">${themeBtn()}<button class="ib" data-act="home" aria-label="Закрыть">${IC.x}</button></div>${progHTML('rd-p', 'Прочитано')}</header><div class="rd-b" tabindex="-1"><article class="rd-a">${top}${body}<footer class="rd-f"><button class="${fresh && found ? 'link' : 'btn big'}" data-act="home">${fresh && found ? 'На главную' : 'Готово'}</button></footer></article></div></main><div class="veil fix" id="veil" hidden></div></div>`;
+    + (work ? workCard(rep) : '') + (rep.log.length ? pulseHTML(rep, t) : '') + (/class="ac/.test(more) ? sec('rd-acc', '', '', more) : '');
+  app.innerHTML = `<div class="screen rdr" style="${tv(t)}"><canvas class="r-light" aria-hidden="true"></canvas><main class="rd"><header class="rd-h"><div class="rd-t">${LOGO}<p class="rd-n"><b>${found ? `Уровень ${esc(rep.level)}` : esc(rep.title)}</b><small>${rep.trial ? 'Пробный урок' : 'Итоги урока'}, ${minText(rep.min)}</small></p></div><div class="c-acts">${themeBtn()}<button class="ib" data-act="home" aria-label="Закрыть">${IC.x}</button></div>${progHTML('rd-p', 'Прочитано')}</header><div class="rd-b" tabindex="-1"><article class="rd-a">${top}${body}<footer class="rd-f"><button class="link" data-act="home">На главную</button></footer></article></div></main><div class="veil fix" id="veil" hidden></div></div>`;
   tidy(app);
-  // the light of the teacher stays on the upper edge
-  const c = $('.r-light');
-  if (window.Orb && c) { const o = new Orb(c, t.o, { mode: 'idle' }); if (o.ok) { const W = c.clientWidth, H = c.clientHeight, R = Math.max(480, W * 1.35); o.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(200, 90 + W * 0.09), b: 0, h: 1 }, true); } }
+  edgeLight($('.r-light'), t);
   openReader(rep);
+  $('.rdr').addEventListener('submit', e => { e.preventDefault(); const p = e.target.closest('.pls'); if (p) pulseSend(p); });
   const to = at && $('#' + at);
-  if (to) { for (const s of document.querySelectorAll('.rd-s')) s.classList.add('seen'); to.scrollIntoView({ block: 'start' }); } else $('.rd-b').focus({ preventScroll: true });
+  if (to) { for (const s of document.querySelectorAll('.rd-s')) s.classList.add('seen'); to.scrollIntoView({ block: 'center' }); } else $('.rd-b').focus({ preventScroll: true });
   if (fresh && (rep.level || rep.min >= 5)) cheers(t);
+  if (fresh && work) makeWork(rep);
+  else if (work) loadStudy().catch(() => {});
   prepPack(nextLesson());
 }
 Object.assign(ACT, {
   'sl-next'() { if (Reader && Reader.silt) Reader.silt.next(); },
   'sl-back'() { if (Reader && Reader.silt) Reader.silt.back(); },
   mark(b) { const same = pop && pop.from === b; if (same && !pop.soft) return closePop(); if (same) pop.soft = false; else openMarked(b); },
-  // homework of the last lesson, from the main page
-  hw() { const h = S.history.find(x => x.homework); if (h) renderReport(h, false, 'hw'); }
+  // homework: from the results of its lesson, or of the last one from the main page
+  hw() { openHomework(); },
+  work(b, v) { openHomework(S.history.find(h => String(h.at) === v) || (Reader && Reader.rep) || undefined); },
+  cite(b, v) { const rep = Reader && Reader.rep; if (!rep) return; loadStudy().then(() => openDeck(citesOf(rep, v), 0, { from: b, label: v })).catch(() => {}); },
+  pulse(b, v) { pulse(b, v); }
 });
 
 // the lesson is over: confetti from both lower corners in the colours of the teacher, with the sign of the school among

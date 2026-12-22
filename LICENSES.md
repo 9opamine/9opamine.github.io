@@ -16,6 +16,13 @@
 | [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
 | [Letter Silt](https://smoothui.dev/docs/components/letter-silt) | работа над ошибками с ластиком | `report.js`, `app.css` | smoothui, MIT |
 | [Marker Swipe](https://smoothui.dev/docs/components/marker-swipe) | новые слова урока под маркером | `report.js`, `app.css` | smoothui, MIT |
+| [AI Loader](https://smoothui.dev/docs/components/ai-loader) | «преподаватель думает» | `core.js`, `app.css` | smoothui, MIT |
+| [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `app.css` | smoothui, MIT |
+| [Contour Nav](https://smoothui.dev/docs/components/contour-nav) | ход домашнего задания | `homework.js`, `study.css` | smoothui, MIT |
+| [Morph Surface](https://smoothui.dev/docs/components/morph-surface) | подсказка по шагам | `train.js`, `study.css` | smoothui, MIT |
+| [Gravity Letters](https://smoothui.dev/docs/components/gravity-letters) | слово из букв | `train.js`, `study.css` | smoothui, MIT |
+| [Music Toggle](https://smoothui.dev/docs/components/music-toggle) | диктант и запись рассказа | `train.js`, `study.css` | smoothui, MIT |
+| [Cite Deck](https://smoothui.dev/docs/components/cite-deck) | объяснения к отмеченным местам | `train.js`, `study.css` | smoothui, MIT |
 | [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `report.js`, `app.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
@@ -24,6 +31,7 @@
 | [Animated Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler) | смена темы | `core.js`, `app.css` | Magic UI, MIT |
 | [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `report.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | понимает, что человек говорит | `ear.js`, `vad.bin` | Silero Team, MIT |
+| [TinySDF](https://github.com/mapbox/tiny-sdf) | край гелевого логотипа | `hills.js` | Mapbox, BSD-2-Clause |
 | [Simple Icons](https://simpleicons.org) | значки соцсетей | `data.js` | CC0 1.0 |
 | [MakeHuman](http://www.makehumancommunity.org) | основа модели руки | `hand.js`, `img/hand-*.webp`, `img/light-*.webp` | базовая модель, CC0 1.0 |
 | Lexend, Geologica | шрифт сайта | `fonts/` | SIL OFL 1.1, см. `fonts/OFL.txt` |
@@ -43,6 +51,17 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## BSD 2-Clause License
+
+TinySDF: Copyright (c) 2016-2024 Mapbox, Inc.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## ISC License
 

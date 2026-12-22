@@ -25,6 +25,9 @@ const IC = {
   check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="2.8"'),
   eye: sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   board: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/>'),
+  play: sv('<path d="M8.4 5.7v12.6c0 .6.7 1 1.2.7l9.9-6.3c.5-.3.5-1 0-1.4L9.6 5c-.5-.3-1.2.1-1.2.7z" fill="currentColor"/>', 'stroke-width="1.4"'),
+  up: sv('<path d="M7.2 11v8.6H4.4V11z"/><path d="M7.2 11l3.9-7c1.5 0 2.5 1.1 2.3 2.6l-.5 3h4.9c1.4 0 2.4 1.2 2.1 2.6l-1.2 5.6c-.2 1.1-1.1 1.8-2.2 1.8H7.2"/>'),
+  dn: sv('<g transform="rotate(180 12 12)"><path d="M7.2 11v8.6H4.4V11z"/><path d="M7.2 11l3.9-7c1.5 0 2.5 1.1 2.3 2.6l-.5 3h4.9c1.4 0 2.4 1.2 2.1 2.6l-1.2 5.6c-.2 1.1-1.1 1.8-2.2 1.8H7.2"/></g>'),
   pause: sv('<path d="M9 5.5v13M15 5.5v13"/>', 'stroke-width="2.8"'),
   tr: sv('<path d="M3.5 5.5h9M8 3.5v2M11 5.5c-.8 3.6-3.1 6.4-6 8M5.8 8.6c1 2 2.7 3.6 4.7 4.6"/><path d="M12.5 20.5l4-9.5 4 9.5M14 17h5"/>'),
   down: sv('<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>'),
@@ -245,9 +248,19 @@ function prepPack(ls) {
   }).catch(() => old || null).finally(() => { delete packing[ls.key]; });
   return packing[ls.key];
 }
-// mistakes from the last lessons come back as tasks in the review step
+// what was hard in the homework and the mistakes of the last lessons come back as tasks in the review step
 function reviewTasks() {
   const seen = new Set(), out = [];
+  const last = S.history.find(h => !h.trial), w = last && last.hwk;
+  // the last lesson's mistakes that were written right at once at home are learnt
+  if (w && w.st && Array.isArray(w.st.fix)) (w.fix || []).forEach((x, i) => { if (w.st.fix[i] === 1) seen.add(norm(x.en)); });
+  for (const x of (w && w.hard || []).slice().reverse()) {
+    const k = norm(x.en);
+    if (!x.ru || x.ru.length > 90 || x.en.length > 90 || seen.has(k)) continue;
+    seen.add(k);
+    out.push({ k: 'translate', p: x.ru, o: [], a: x.en, h: '', review: 'home' });
+    if (out.length >= 2) break;
+  }
   for (const h of S.history.filter(h => !h.trial).slice(0, 3)) for (const m of h.mistakes || []) {
     const said = String(m.said || '').trim(), right = String(m.correct || '').trim(), k = norm(right);
     if (!said || !right || said.length > 90 || right.length > 90 || norm(said) === k || seen.has(k)) continue;
@@ -259,7 +272,7 @@ function reviewTasks() {
 }
 // the material as the teacher reads it
 const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
-const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review ? ' (a mistake from an earlier lesson)' : ''}`;
+const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review === 'home' ? ' (was hard in the homework)' : t.review ? ' (a mistake from an earlier lesson)' : ''}`;
 function packText(pk, L) {
   const out = [];
   if (pk.goal) out.push(`Goal: ${pk.goal}`);

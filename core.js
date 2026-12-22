@@ -14,6 +14,8 @@ if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now
 try { ['key', 'xp', 'days', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
+// marks that live only while a page is open are not taken from the last time
+for (const h of S.history) delete h._make;
 const save = () => { for (const k of KEEP) store.set(k, S[k]); };
 
 // ---------- the name and the logo ----------
@@ -26,6 +28,9 @@ const $ = (s, r = document) => r.querySelector(s);
 // a part of the site that only some screens need
 const loaded = {};
 const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+// the homework and the repetition of words
+const loadStudy = () => Promise.all([loadStyle('study.css'), loadScript('train.js').then(() => loadScript('homework.js'))]);
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
 const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -67,7 +72,7 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', settings: '#settings', words: '#words' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', settings: '#settings', words: '#words' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash)) return;
@@ -76,6 +81,7 @@ const Nav = {
   route() {
     const h = location.hash;
     if (h === '#start' && nextLesson() === TRIAL) Gate.open();
+    else if (h === '#homework') openHomework();
     else if (h === '#settings') renderSettings();
     else if (h === '#words') renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes');
     else renderHome();
@@ -86,7 +92,7 @@ window.addEventListener('popstate', () => {
   if (S.L && !S.L.ended) { try { history.pushState({ s: 'call' }, '', location.pathname + location.search + '#lesson'); } catch {} return void askEnd(); }
   Nav.route();
 });
-function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (name !== 'home') landStop(); if (S.screen === 'report') readerStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (name !== 'home') landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
@@ -128,6 +134,8 @@ const themeBtn = (cls = 'ib') => `<button class="${cls} thb" type="button" data-
 // After "Scroll Progress" of SmoothUI (MIT, see LICENSES.md)
 // where a text will come: soft lines of its size, the last one shorter
 const skelHTML = (n = 2, cls = '') => `<span class="skel ${cls}" role="img" aria-label="Загрузка">${Array.from({ length: n }, (_, i) => `<i style="width:${n === 1 ? 62 : i === n - 1 ? 46 : 94 - i % 3 * 9}%"></i>`).join('')}</span>`;
+// somebody thinks: nine points light up along the diagonal (after "AI Loader" of SmoothUI)
+const thinkHTML = (label = '') => `<span class="thk" role="status"><span class="thk-g" aria-hidden="true">${'<i></i>'.repeat(9)}</span><span${label ? '' : ' class="vh"'}>${label || 'Загрузка'}</span></span>`;
 const progHTML = (id, label) => `<div class="prog" id="${id}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>`;
 function setProg(el, k, name = '') {
   if (!el) return;
@@ -160,6 +168,8 @@ function nextLesson() {
   const list = planFor(courseLevel() || 'A1');
   return list.find(l => l.key === S.pick) || list.find(l => !S.done[l.key]) || list[list.length - 1];
 }
+// the lesson for which there is homework now, if any
+const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h.min >= 5));
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 
