@@ -10,6 +10,10 @@
 | [Gel Type](https://smoothui.dev/docs/components/gel-type) | надпись Studella внизу | `hills.js` | smoothui, MIT |
 | [Porcelain Hills](https://smoothui.dev/docs/components/porcelain-hills) | горы внизу | `hills.js` | smoothui, MIT |
 | [Social Selector](https://smoothui.dev/docs/components/social-selector) | соцсети внизу | `land.js`, `land.css` | smoothui, MIT |
+| [Scroll Progress](https://smoothui.dev/docs/components/scroll-progress) | шкала урока и шагов главной | `core.js`, `app.css` | smoothui, MIT |
+| [Voice Bloom](https://smoothui.dev/docs/components/voice-bloom) | поле, в котором отвечают письменно | `write.js`, `app.css` | smoothui, MIT |
+| [Ink Studio](https://smoothui.dev/docs/components/ink-studio) | лист для рисунка | `ink.js`, `app.css` | smoothui, MIT |
+| [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
 | [Kinetic Text](https://magicui.design/docs/components/kinetic-text) | первый заголовок | `land.css` | Magic UI, MIT |
@@ -18,10 +22,10 @@
 | [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `app.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | понимает, что человек говорит | `ear.js`, `vad.bin` | Silero Team, MIT |
 | [Simple Icons](https://simpleicons.org) | значки соцсетей | `data.js` | CC0 1.0 |
-| [MakeHuman](http://www.makehumancommunity.org) | основа модели руки на картинках | `img/hand-*.webp` | базовая модель, CC0 1.0 |
+| [MakeHuman](http://www.makehumancommunity.org) | основа модели руки | `hand.js`, `img/hand-*.webp`, `img/light-*.webp` | базовая модель, CC0 1.0 |
 | Lexend, Geologica | шрифт сайта | `fonts/` | SIL OFL 1.1, см. `fonts/OFL.txt` |
 
-Телефон, ноутбук, поза руки, рукав и свет на картинках сделаны для этого сайта в Blender. Названия и знаки соцсетей принадлежат их владельцам.
+Телефон, ноутбук, позы руки, кожа, рукав и свет сделаны для этого сайта в Blender. Названия и знаки соцсетей принадлежат их владельцам.
 
 ## MIT License
 

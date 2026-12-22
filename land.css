@@ -69,16 +69,16 @@
 .ln-tour{position:relative;height:calc(100lvh + var(--n)*84lvh)}
 .ln-stage{position:sticky;top:0;height:100lvh;overflow:clip}
 .dv{position:absolute}
-.dv canvas,.dv-h{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dv canvas,.dv-h{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
 .dv-s{position:absolute;inset:0}
 /* a picture of the lesson, and over it the living one */
 .dv-i{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:46px;pointer-events:none}
 .dv iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;border-radius:46px;background:var(--bg);opacity:0;transition:opacity .16s;pointer-events:none}
-.dv.live.flat iframe{opacity:1;transition:opacity .5s}
-/* a device that stands still is a large picture, the canvas is only for the turn */
-.dv-h{opacity:0;transition:opacity .22s;pointer-events:none}
-.dv-h.on{opacity:1}
-.dv.rest canvas{opacity:0;transition:opacity 0s .3s}
+.dv.live iframe{opacity:1;transition:opacity .5s}
+/* the live hand comes over its own picture */
+.dv canvas{opacity:0;transition:opacity .25s}
+.dv.own canvas{opacity:1}
+.dv.own .dv-h{visibility:hidden;transition:visibility 0s .3s}
 .dv{opacity:0;transition:opacity .9s var(--ease)}
 .dv.has{opacity:1}
 .ln-fade{position:absolute;left:0;right:0;bottom:0;height:15%;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}

@@ -31,35 +31,11 @@ const FAQ = [
   ['Сколько это стоит?', 'Первый урок бесплатный. Дальше пакет из 5 уроков по 50 минут за $20, затем уроки можно докупать. Оплата появится позже.']
 ];
 
-// where the screen is in each picture: its corners from the upper left one round, in parts of the picture
-const HAND = [
-  [0.23215, 0.04239, 0.49159, 0.04395, 0.5852, 0.60138, 0.32411, 0.6191],
-  [0.23291, 0.04202, 0.49571, 0.0434, 0.58387, 0.60224, 0.31919, 0.61947],
-  [0.23366, 0.04165, 0.4997, 0.04288, 0.58253, 0.60308, 0.3144, 0.61979],
-  [0.2344, 0.04129, 0.50357, 0.04238, 0.58117, 0.60391, 0.30976, 0.62008],
-  [0.23514, 0.04095, 0.50731, 0.04191, 0.57981, 0.60472, 0.30525, 0.62032],
-  [0.23587, 0.04061, 0.51092, 0.04145, 0.57844, 0.60552, 0.30089, 0.62053],
-  [0.23658, 0.04029, 0.51439, 0.04102, 0.57707, 0.6063, 0.29668, 0.62069],
-  [0.23729, 0.03998, 0.51772, 0.04061, 0.57569, 0.60707, 0.29262, 0.62082],
-  [0.23799, 0.03968, 0.52091, 0.04022, 0.57431, 0.60781, 0.28872, 0.62092],
-  [0.23867, 0.03939, 0.52396, 0.03986, 0.57293, 0.60855, 0.28497, 0.62098],
-  [0.23934, 0.03912, 0.52686, 0.03951, 0.57154, 0.60926, 0.28138, 0.621],
-  [0.24, 0.03886, 0.52961, 0.03918, 0.57016, 0.60997, 0.27795, 0.621],
-  [0.24065, 0.0386, 0.53222, 0.03887, 0.56878, 0.61065, 0.27468, 0.62096],
-  [0.24128, 0.03836, 0.53467, 0.03859, 0.56741, 0.61132, 0.27158, 0.62089],
-  [0.24189, 0.03814, 0.53697, 0.03832, 0.56604, 0.61197, 0.26865, 0.62079],
-  [0.24249, 0.03792, 0.53911, 0.03807, 0.56467, 0.61261, 0.26588, 0.62066],
-  [0.24307, 0.03772, 0.54109, 0.03783, 0.56332, 0.61323, 0.26328, 0.62051],
-  [0.24364, 0.03753, 0.54291, 0.03762, 0.56197, 0.61383, 0.26084, 0.62033],
-  [0.24419, 0.03735, 0.54458, 0.03742, 0.56063, 0.61442, 0.25858, 0.62012],
-  [0.24472, 0.03718, 0.54607, 0.03723, 0.5593, 0.61499, 0.25649, 0.61989],
-  [0.24524, 0.03703, 0.54741, 0.03707, 0.55798, 0.61555, 0.25458, 0.61964],
-  [0.24574, 0.03689, 0.54858, 0.03691, 0.55668, 0.61609, 0.25283, 0.61937],
-  [0.24622, 0.03676, 0.54958, 0.03677, 0.55538, 0.61662, 0.25126, 0.61908],
-  [0.24669, 0.03664, 0.55042, 0.03665, 0.5541, 0.61713, 0.24985, 0.61877],
-  [0.24714, 0.03653, 0.55108, 0.03654, 0.55284, 0.61762, 0.24863, 0.61844],
-  [0.24757, 0.03644, 0.55158, 0.03644, 0.55158, 0.6181, 0.24757, 0.6181]
-];
+// The first view of the phone as a picture, for a computer and for a phone: where the screen is in it, its corners from the
+// upper left one round, in parts of the picture. The live model takes its place, see hand.js
+const STILL = { a: [0.23605, 0.04064, 0.5008, 0.04309, 0.58035, 0.60396, 0.31367, 0.61977], s: [0.23955, 0.039, 0.52172, 0.04047, 0.57292, 0.60837, 0.2882, 0.6208] };
+// a narrow screen is close to the eye: the phone turns less there
+const CALM = 0.74;
 // recorded voices of the teachers, voice/<id>.mp3. The string is how loud the voice is, twenty times a second: a character
 // from '0' (silence) to 'z' (loudest). A teacher without a line here has no button to listen
 const VOICE = {};
@@ -155,79 +131,62 @@ class Screen {
   theme() { this.look(); const a = this.api(); if (a) a.theme(); }
   end() { this.dead = true; this.play(this.part, false); }
 }
-// the phone in a hand: pictures of it at every angle with a hole where the screen is, and the page lies under the hole.
-// w, h: the size of the page inside; quads: the corners of the screen in each picture, in parts of its size
+// the phone in a hand: a live model (hand.js) with a hole where the screen is, and the page lies under the hole. Before the
+// model has come, and where there is none, its first view stands there as a picture. w, h: the size of the page inside
 class Device extends Screen {
   constructor(el, o) {
-    super(el, { ...o, c: el.querySelector('canvas'), img: [], big: [...el.querySelectorAll('.dv-h')], near: -1 });
-    this.x = this.c.getContext('2d');
+    super(el, { ...o, c: el.querySelector('canvas'), view: null, own: false, args: null, q: STILL[o.lite ? 's' : 'a'] });
+    const h = el.querySelector('.dv-h'), has = () => el.classList.add('has');
+    h.decode().then(has, has);
+    // a browser may take the memory of the model away, for example in the background
+    this.c.addEventListener('webglcontextlost', () => this.mine(false));
+    this.c.addEventListener('webglcontextrestored', () => this.load());
     this.size();
   }
+  mine(on) { this.own = on; this.el.classList.toggle('own', on); if (!on) { this.q = STILL[this.lite ? 's' : 'a']; this.pin(); } }
   size() {
-    const w = this.el.clientWidth, h = this.el.clientHeight, k = Math.min(2, window.devicePixelRatio || 1, 1200 / Math.max(1, h)), cw = Math.round(w * k), ch = Math.round(h * k);
-    // the bar of a phone browser hides and comes back while the page moves: the picture is not touched then
-    if (this.W === w && this.H === h && this.c.width === cw) return;
-    this.W = w; this.H = h;
-    this.c.width = cw; this.c.height = ch;
-    this.at = -1;
+    const el = this.el, W = el.clientWidth, H = el.clientHeight, s = el.parentElement, part = x => Math.max(0, Math.min(1, x));
+    if (!W || !H) return;
+    // only what can be seen is drawn: on a phone more than half of the picture is outside
+    const x0 = part(-el.offsetLeft / W), x1 = part((s.clientWidth - el.offsetLeft) / W), y0 = part(-el.offsetTop / H), y1 = part((s.clientHeight - el.offsetTop) / H), w = (x1 - x0) * W, h = (y1 - y0) * H;
+    const k = Math.min(2, window.devicePixelRatio || 1, Math.sqrt((this.lean ? 6e5 : this.lite ? 1.2e6 : 2.6e6) / Math.max(1, w * h))), key = [W, H, x0, x1, y0, y1, k].join();
+    if (key === this.key) return;
+    Object.assign(this, { key, W, H, frame: [x0 * W * k, y0 * H * k, W * k, H * k].map(Math.round) });
+    this.c.style.cssText = `left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%`;
+    this.c.width = Math.round(w * k); this.c.height = Math.round(h * k);
+    this.pin();
+    if (this.args) this.draw(...this.args);
   }
-  async get(src) {
-    const r = await fetch(`${src}?v=${VERSION}`);
-    if (!r.ok) throw new Error(src);
-    return createImageBitmap(await r.blob());
+  async load() {
+    try {
+      await loadScript('hand.js');
+      if (this.dead) return;
+      const v = new HandView(this.c, { names: this.names, src: n => `img/light-${n}${this.lite ? '-s' : ''}.webp?v=${VERSION}`, ball: n => `img/ball-${n}.webp?v=${VERSION}` });
+      if (!v.good) return;
+      this.view = v;
+      await v.load(0, () => this.wake());
+    } catch (e) { console.warn('hand:', e); }
   }
-  // the picture that is seen first comes first, then every eighth, every fourth and so on
-  async load(first) {
-    const n = this.quads.length, step = this.lite ? 2 : 1, order = [first];
-    for (let s = 8; s >= step; s = s / 2) for (let i = 0; i < n; i += s) order.push(i);
-    order.push(n - 1);
-    const list = [...new Set(order)].filter(i => i === first || i === n - 1 || i % step === 0), again = () => { this.at = -1; if (!this.dead) this.wake(); };
-    // the two ends of the turn, where the device stands still, are large pictures
-    const large = b => { b.onload = again; b.src = b.dataset.src; };
-    const one = async i => { if (this.dead || this.img[i]) return; try { this.img[i] = await this.get(this.src(i)); again(); } catch {} };
-    await one(list[0]);
-    this.el.classList.add('has');
-    if (!this.lite || !this.turns) large(this.big[0]);
-    if (!this.turns) return;
-    const rest = list.slice(1), run = async () => { while (rest.length && !this.dead) await one(rest.shift()); };
-    await Promise.all([run(), run(), run()]);
-    if (!this.dead) large(this.big[1]);
+  // t: the place between the views; o: how much it is turned besides, in degrees
+  draw(t, o) {
+    this.args = [t, o];
+    const v = this.view;
+    if (!v || !v.ok || v.pose(t, o).draw(1, this.frame) < 1) return;
+    this.q = v.quad();
+    this.pin();
+    if (!this.own) this.mine(true);
   }
-  // the nearest picture that has come
-  pick(i) { for (let d = 0; d < this.quads.length; d++) { if (this.img[i - d]) return i - d; if (this.img[i + d]) return i + d; } return -1; }
-  // t: the place between the pictures
-  draw(t) {
-    const n = this.quads.length - 1;
-    t = Math.max(0, Math.min(n, t));
-    if (Math.abs(t - this.at) < 0.0005) return;
-    this.at = t;
-    const still = t < 0.02 ? 0 : t > n - 0.02 ? 1 : -1, up = still >= 0 && this.big[still].complete && this.big[still].naturalWidth > 0 ? still : -1;
-    if (up !== this.near) { this.near = up; this.big.forEach((b, i) => b.classList.toggle('on', i === up)); this.el.classList.toggle('rest', up >= 0); }
-    const x = this.x, W = this.c.width, H = this.c.height;
-    let a = Math.floor(t), b = Math.min(n, a + 1), k = t - a;
-    // between two pictures: a share of each, so the turn is even
-    const has = i => !!this.img[i];
-    if (!has(a) || !has(b)) { let lo = a, hi = b; while (lo > 0 && !has(lo)) lo--; while (hi < n && !has(hi)) hi++; if (has(lo) && has(hi) && hi > lo) { a = lo; b = hi; k = (t - lo) / (hi - lo); if (hi - lo > 2) k = Math.round(k); } else { a = b = this.pick(Math.round(t)); k = 0; } }
-    x.globalCompositeOperation = 'copy';
-    if (a >= 0) {
-      const put = (im, v) => { x.globalAlpha = v; x.drawImage(im, 0, 0, W, H); x.globalCompositeOperation = 'lighter'; };
-      if (k < 1) put(this.img[a], 1 - k);
-      if (k > 0) put(this.img[b], k);
-      x.globalAlpha = 1;
-    } else x.clearRect(0, 0, W, H);
-    this.pin(t);
+  // the page inside is laid on the screen of the phone
+  pin() {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = this.q.map((v, j) => v * (j % 2 ? this.H : this.W));
+    const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, D = ax * by - bx * ay, g = (cx * by - bx * cy) / D, h = (ax * cy - cx * ay) / D, w = this.w, l = this.h;
+    const a = (x1 - x0 + g * x1) / w, b = (y1 - y0 + g * y1) / w, c = (x3 - x0 + h * x3) / l, d = (y3 - y0 + h * y3) / l;
+    // the whole matrix times one number is the same turn. With this number its scale never changes, and Safari does not draw
+    // the page anew in every frame
+    const k = Math.max(1, this.W * 0.303 / w) / Math.max(Math.hypot(a, b), Math.hypot(c, d));
+    this.shot.style.transform = this.f.style.transform = `matrix3d(${[a * k, b * k, 0, g / w * k, c * k, d * k, 0, h / l * k, 0, 0, 1, 0, x0 * k, y0 * k, 0, k].map(v => +v.toFixed(8)).join()})`;
   }
-  // the page inside is laid on the screen of the picture. A phone turns only the picture of the lesson: to turn the page
-  // itself Safari would draw all of it anew in every frame
-  pin(t) {
-    const i = Math.floor(t), k = t - i, A = this.quads[i], B = this.quads[Math.min(this.quads.length - 1, i + 1)], q = A.map((v, j) => (v + (B[j] - v) * k) * (j % 2 ? this.H : this.W)), [x0, y0, x1, y1, x2, y2, x3, y3] = q;
-    const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, D = ax * by - bx * ay, g = (cx * by - bx * cy) / D, h = (ax * cy - cx * ay) / D, w = this.w, l = this.h, f = v => +v.toFixed(8);
-    const m = Math.abs(g) + Math.abs(h) < 1e-4 ? `matrix(${[(x1 - x0) / w, (y1 - y0) / w, (x3 - x0) / l, (y3 - y0) / l, x0, y0].map(f).join()})` : `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + h * x3) / l, (y3 - y0 + h * y3) / l, 0, h / l, 0, 0, 1, 0, x0, y0, 0, 1].map(f).join()})`, flat = !this.lite || !this.turns || t > this.quads.length - 1.02;
-    this.shot.style.transform = m;
-    if (flat) this.f.style.transform = m;
-    if (flat !== this.flat) { this.flat = flat; this.el.classList.toggle('flat', flat); }
-  }
-  end() { super.end(); for (const b of this.img) if (b && b.close) b.close(); this.img = []; }
+  end() { super.end(); if (this.view) this.view.end(); }
 }
 // the computer: its lower half is a few pictures in the light of the lid at different angles, and the lid is real: flat
 // sheets in the same space, seen by the same camera as in the pictures. So it opens without steps, and its screen is sharp
@@ -286,7 +245,9 @@ function navHTML({ trial, wide }) {
 }
 // the size of the lesson in the phone: narrower than a real one, so that everything on it is large enough to be seen
 const PH = [330, 717];
-const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><img class="dv-i" alt="" style="width:${w}px;height:${h}px"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas>${['a', 'b'].map(x => `<img class="dv-h" alt="" data-src="img/hand-${x}.webp?v=${VERSION}">`).join('')}</div>`;
+// a phone and a narrow window: lighter pictures, and no living page where it would be too heavy
+const small = () => window.innerWidth < 900 || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600);
+const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><img class="dv-i" alt="" style="width:${w}px;height:${h}px"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas><img class="dv-h" alt="" src="img/hand-${small() ? 's' : 'a'}.webp?v=${VERSION}"></div>`;
 function heroHTML({ L, trial, lv, wide }) {
   if (trial && !wide) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.']], 'kin')}
@@ -352,21 +313,24 @@ const MIST = ['#a9c3ee', '#0b1536'];
 const footHTML = () => `<footer class="ln-foot" id="foot"><canvas aria-hidden="true"></canvas><div class="ln-land"><div class="gel" role="img" aria-label="${BRAND}"></div>
     <div class="soc" style="--i:0"><div><i class="soc-r" aria-hidden="true"></i>${SOCIAL.map((s, i) => `<button data-act="soc" data-v="${i}" aria-label="${esc(s.name)}" aria-pressed="${!i}"><svg viewBox="0 0 24 24"><path d="${s.d}"/></svg></button>`).join('')}</div><p id="soc-t" aria-live="polite"><span>${socHTML(0)}</span></p></div></div></footer>`;
 
+// the way from one step to the next: slow at both ends
+const between = f => f * 0.25 + f * f * (3 - 2 * f) * 0.75;
+
 // ---------- the page lives ----------
 const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { trial: h.trial, wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: walk(h.wide), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, low: null, q: -1, slow: 0, lean: false, off: [] });
-    // a phone and a narrow window: the devices show pictures where a living page would be too heavy
-    const lite = this.lite = window.innerWidth < 900 || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600);
+    Object.assign(this, { trial: h.trial, wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: walk(h.wide), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, low: null, q: -1, slow: 0, lean: false, off: [] });
+    const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
-    this.phone = new Device($('.dv-phone'), { kind: 'phone', w: PH[0], h: PH[1], quads: HAND, lite, turns: h.trial, src: i => `img/hand-${String(i).padStart(2, '0')}.webp`, wake });
+    this.phone = new Device($('.dv-phone'), { kind: 'phone', w: PH[0], h: PH[1], lite, names: ['hero', ...(h.trial ? this.steps.map(x => x[0]) : [])], wake });
     this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac', lite });
     this.prog = $('#ln-p'); this.hero = $('.tx.hero');
     this.phone.part = 'talk';
-    this.phone.load(0);
+    // on a computer the phone turns a little after the pointer
+    if (!lite && matchMedia('(hover:hover) and (pointer:fine)').matches) on(window, 'pointermove', e => { this.aim = [(e.clientX / window.innerWidth - 0.5) * 7, (e.clientY / window.innerHeight - 0.5) * 4]; if (window.scrollY < this.y0 + this.len + this.vh) wake(); }, { passive: true });
     on(window, 'scroll', () => { this.rest(); this.wake(); }, { passive: true });
     // a phone is turned, a window gets narrow: the page is made anew for the other shape and stays at the same place
     on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
@@ -385,8 +349,8 @@ const Land = {
     for (const el of [this.mac, $('#who'), $('#foot')]) if (el) { this.far.observe(el); this.soon.observe(el); }
     this.size();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); this.size(); } });
-    // the lesson in the phone starts after the page itself is drawn
-    setTimeout(() => { if (this.up) this.phone.open(); }, 350);
+    // the lesson in the phone and the hand come to life after the page itself is drawn
+    setTimeout(() => { if (this.up) { this.phone.open(); this.phone.load(); } }, 350);
   },
   size() {
     const top = el => el ? el.getBoundingClientRect().top + window.scrollY : 0;
@@ -422,7 +386,7 @@ const Land = {
     c.toggle('on', !!(k & 1)); c.toggle('past', k > 1);
   },
   // the page goes in jerks: it gives up what is not needed to understand it
-  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.lvs-t,.soc-r')) el.style.backdropFilter = ''; for (const d of [this.phone, this.lap]) if (d) { d.lean = true; const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
+  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.lvs-t,.soc-r')) el.style.backdropFilter = ''; for (const d of [this.phone, this.lap]) if (d) { d.lean = true; d.size(); const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
   // ---------- heavy parts: the computer, the light of a teacher, the hills ----------
   rest() { clearTimeout(this.restT); if (this.up && this.todo.size) this.restT = setTimeout(() => { if (!this.up || document.hidden) return; const [el] = this.todo; if (el) { this.make(el); this.rest(); } }, 280); },
   make(el) {
@@ -447,14 +411,17 @@ const Land = {
     this.cur = this.cur.map((v, i) => { const d = goal[i] - v; if (Math.abs(d) < 0.0006) return goal[i]; busy = true; return v + d * (1 - Math.exp(-dt * 9)); });
     const seen = !document.hidden && y < this.y0 + this.len + this.vh, ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     if (seen) {
-      const turn = this.trial ? ease((this.cur[0] - 0.06) / 0.86) : 0, n = HAND.length - 1, q = this.cur[0] / N;
+      const turn = this.trial ? ease((this.cur[0] - 0.06) / 0.86) : 0, q = this.cur[0] / N;
       if (turn !== this.turn) { this.turn = turn; for (const x of [this.phone.el, this.hero]) x.style.setProperty('--turn', turn.toFixed(4)); }
-      this.phone.draw(calm && this.trial ? n : turn * n);
+      for (const i of [0, 1]) { const d = calm ? 0 : this.aim[i] - this.look[i]; if (Math.abs(d) > 0.02) { this.look[i] += d * (1 - Math.exp(-dt * 6)); busy = true; } }
+      // the phone waits at every step and turns while the words change
+      const at = calm && this.trial ? 1 : this.cur[0] < 1 ? turn : Math.floor(this.cur[0]) + between(this.cur[0] % 1);
+      this.phone.draw(at, { yaw: this.look[0], pitch: this.look[1], calm: this.lite ? CALM : 1 });
       if (this.prog && Math.abs(q - this.q) > 0.0008) this.prog.style.setProperty('--p', (this.q = q).toFixed(4));
       const s = Math.round(p);
       if (s !== this.step) this.show(s);
     }
-    this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen && this.phone.flat !== false);
+    this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen);
     if (this.lap) {
       const b = !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh;
       if (b) this.lap.draw(ease(this.cur[1]));

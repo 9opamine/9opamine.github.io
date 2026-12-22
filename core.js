@@ -38,13 +38,14 @@ const move = (el, frames, o) => { if (!el || !el.animate || calmMotion()) return
 // Programs of the graphics card. The driver builds them beside the page; whoever asks for the result too early stops the
 // whole page until it is there, so it is asked for only when the driver says that it is done.
 class Shaders {
-  // list: [vertex, fragment, names of the settings]
+  // list: [vertex, fragment, names of the settings, names of what every point has, in their order]
   constructor(gl, list) {
     this.gl = gl;
     this.par = gl.getExtension('KHR_parallel_shader_compile');
     this.n = 0;
-    this.list = list.map(([v, f, names]) => {
+    this.list = list.map(([v, f, names, points = []]) => {
       const p = gl.createProgram(), parts = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([type, x]) => { const s = gl.createShader(type); gl.shaderSource(s, x); gl.compileShader(s); gl.attachShader(p, s); return s; });
+      points.forEach((x, i) => gl.bindAttribLocation(p, i, x));
       gl.linkProgram(p);
       return { p, parts, names };
     });

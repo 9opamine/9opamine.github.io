@@ -689,7 +689,7 @@ mark{color:var(--acc);background:none}
 .pv-mac{--sat:0px;--sab:0px}
 .pv-phone{--sat:43px;--sab:17px}
 .pv-phone :is(.c-acts,.b-bar,#c-write,.cb>span){display:none}
-.pv-phone .call{--top:34px}
+.pv-phone .call{--top:34px;--m:29px}
 .pv-phone .c-hint:not(:has(button)){visibility:hidden}
 .pv-phone .cb{align-content:center}
 .pv body{pointer-events:none;-webkit-user-select:none;user-select:none}
