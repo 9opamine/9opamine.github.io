@@ -29,14 +29,6 @@ function openLevels() {
   const sub = { '?': 'Определит пробный урок', A0: 'Начнём с самых первых слов' };
   openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lvh" style="${tv(teacher())}"><h3 id="lvh">Уровень</h3><p>Если сомневаешься, выбери «Не знаю»: уровень определит пробный урок.</p><div class="group scroll" role="radiogroup" aria-labelledby="lvh">${LEVELS.map(l => { const on = S.level === l.id; return `<button class="row" role="radio" aria-checked="${on}" data-act="level" data-v="${l.id}"><span class="rl"><b>${l.chip}</b><small>${sub[l.id] || LV_NAME[l.id]}</small></span>${on ? IC.check : ''}</button>`; }).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
 }
-function landStop() {}
-function renderHome() {
-  screenIn('home');
-  document.title = `${BRAND} — английский голосом`;
-  const L = nextLesson();
-  app.innerHTML = page('home', `<h1>${esc(L.t)}</h1><button class="btn" data-act="start">Начать урок</button><button class="btn glass" data-act="settings">Настройки</button>`);
-  prepPack(L);
-}
 
 // everything that is set once lives here, away from the lesson
 function renderSettings() {
@@ -173,6 +165,7 @@ function renderWords(tab = 'dict') {
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
 const ACT = {
+  ...LAND,
   theme(b) { Theme.flip(b); },
   // light, dark, or as the device has it
   look(b, v) { S.theme = v; save(); Theme.put(); b.closest('.seg').dataset.i = String([...b.parentElement.children].indexOf(b)); for (const x of b.parentElement.children) x.setAttribute('aria-checked', String(x === b)); },
@@ -193,7 +186,7 @@ const ACT = {
   lessons() { openLessons(); },
   levels() { openLevels(); },
   'sheet-close'() { hideVeil(); },
-  teacher(b, v) { S.teacher = v; save(); if (S.screen === 'settings') renderSettings(); else renderHome(); },
+  teacher(b, v) { S.teacher = v; save(); if (S.screen === 'settings') return renderSettings(); hideVeil(); Land.choose(v); Land.who(v); },
   // a known level skips the trial; "Не знаю" brings it back
   level(b, v) { S.level = v; S.trial = v !== '?'; S.pick = null; save(); renderSettings(); },
   retrial() { S.trial = false; S.pick = null; save(); renderHome(); toTop(); },

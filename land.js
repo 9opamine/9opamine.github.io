@@ -1,0 +1,491 @@
+'use strict';
+// The main page. The lesson is explained by the lesson itself: inside the phone and the computer runs the real page of the
+// call (preview.js), only without a sound. A student who has had the first lesson sees the next one here.
+const SECS = [['how', 'Как это работает'], ['course', 'Курс'], ['price', 'Цена'], ['faq', 'Вопросы']];
+// what the phone shows while the page is scrolled: a part of the lesson, a line about it, and what it means
+const TOUR = [
+  ['talk', 'Говоришь, как\u00a0по\u00a0телефону.', 'Скажи фразу, и учитель сразу ответит. Задумаешься — он подождёт.'],
+  ['rule', 'Видишь, о\u00a0чём речь.', 'Правило, таблица или задание появляются в ту секунду, когда учитель о них говорит.'],
+  ['task', 'Отвечаешь вслух.', 'Скажи ответ, и слово само встанет в\u00a0пропуск.'],
+  ['fix', 'Услышал не\u00a0так? Исправь.', 'Нажми «Исправить» и повтори. Ошибка не\u00a0засчитается.'],
+  ['notes', 'Всё остаётся в\u00a0конспекте.', 'Правила, слова и задания записываются сами. Открой их в любой момент урока или после него.']
+];
+const FIRST = [
+  ['Знакомство', 'Учитель спросит, как тебя зовут и зачем тебе английский.'],
+  ['Тест', 'Несколько вопросов голосом. Каждый следующий зависит от твоего ответа.'],
+  ['Урок', 'Одна тема твоего уровня: правило, таблица и пара заданий.'],
+  ['Итог', 'Твой уровень, разбор ошибок и курс, который начнётся с нужного места.']
+];
+const FAQ = [
+  ['Нужно регистрироваться?', 'Нет. Уроки, словарь и память учителя хранятся в этом браузере. Если очистить данные браузера или открыть сайт на другом устройстве, всё начнётся заново.'],
+  ['Что нужно для урока?', 'Микрофон и интернет. Лучше в наушниках: так учитель не слышит сам себя. Подойдёт Safari на iPhone или Chrome на компьютере и Android.'],
+  ['Это живой человек?', 'Нет, это ИИ-учитель. Он слышит тебя и сразу отвечает голосом, но иногда может ошибиться. Тогда переспроси, нажми «Непонятно» или исправь то, что он услышал.'],
+  ['Чем это отличается от приложений?', 'В приложениях чаще выбираешь ответы на карточках. Здесь ты весь урок говоришь, а учитель поправляет, объясняет по-русски и меняет программу под тебя.'],
+  ['А от репетитора?', `Живой репетитор — хороший выбор, если есть время и бюджет. ${BRAND} нужна, чтобы говорить каждый день, когда удобно, и платить за урок $4.`],
+  ['С какого уровня можно начать?', 'С любого: от нуля до C1. Первый урок определит уровень, а поменять его можно в настройках.'],
+  ['Подходит детям?', 'Курс рассчитан на взрослых, но сценки с семьёй Браун добрые и понятные. С ребёнком лучше заниматься вместе.'],
+  ['Что учитель запоминает?', 'Короткие заметки: как тебя зовут, твой уровень, частые ошибки и интересы. Их видно в настройках, лишнее можно удалить.'],
+  ['Сколько стоит?', 'Первый урок бесплатный. Дальше пакет из 5 уроков по 50 минут за $20, потом можно докупать уроки. Оплата появится позже.']
+];
+
+// where the screen is in each picture: its corners from the upper left one round, in parts of the picture
+const HAND = [
+  [0.23215, 0.04239, 0.49159, 0.04395, 0.5852, 0.60138, 0.32411, 0.6191],
+  [0.23291, 0.04202, 0.49571, 0.0434, 0.58387, 0.60224, 0.31919, 0.61947],
+  [0.23366, 0.04165, 0.4997, 0.04288, 0.58253, 0.60308, 0.3144, 0.61979],
+  [0.2344, 0.04129, 0.50357, 0.04238, 0.58117, 0.60391, 0.30976, 0.62008],
+  [0.23514, 0.04095, 0.50731, 0.04191, 0.57981, 0.60472, 0.30525, 0.62032],
+  [0.23587, 0.04061, 0.51092, 0.04145, 0.57844, 0.60552, 0.30089, 0.62053],
+  [0.23658, 0.04029, 0.51439, 0.04102, 0.57707, 0.6063, 0.29668, 0.62069],
+  [0.23729, 0.03998, 0.51772, 0.04061, 0.57569, 0.60707, 0.29262, 0.62082],
+  [0.23799, 0.03968, 0.52091, 0.04022, 0.57431, 0.60781, 0.28872, 0.62092],
+  [0.23867, 0.03939, 0.52396, 0.03986, 0.57293, 0.60855, 0.28497, 0.62098],
+  [0.23934, 0.03912, 0.52686, 0.03951, 0.57154, 0.60926, 0.28138, 0.621],
+  [0.24, 0.03886, 0.52961, 0.03918, 0.57016, 0.60997, 0.27795, 0.621],
+  [0.24065, 0.0386, 0.53222, 0.03887, 0.56878, 0.61065, 0.27468, 0.62096],
+  [0.24128, 0.03836, 0.53467, 0.03859, 0.56741, 0.61132, 0.27158, 0.62089],
+  [0.24189, 0.03814, 0.53697, 0.03832, 0.56604, 0.61197, 0.26865, 0.62079],
+  [0.24249, 0.03792, 0.53911, 0.03807, 0.56467, 0.61261, 0.26588, 0.62066],
+  [0.24307, 0.03772, 0.54109, 0.03783, 0.56332, 0.61323, 0.26328, 0.62051],
+  [0.24364, 0.03753, 0.54291, 0.03762, 0.56197, 0.61383, 0.26084, 0.62033],
+  [0.24419, 0.03735, 0.54458, 0.03742, 0.56063, 0.61442, 0.25858, 0.62012],
+  [0.24472, 0.03718, 0.54607, 0.03723, 0.5593, 0.61499, 0.25649, 0.61989],
+  [0.24524, 0.03703, 0.54741, 0.03707, 0.55798, 0.61555, 0.25458, 0.61964],
+  [0.24574, 0.03689, 0.54858, 0.03691, 0.55668, 0.61609, 0.25283, 0.61937],
+  [0.24622, 0.03676, 0.54958, 0.03677, 0.55538, 0.61662, 0.25126, 0.61908],
+  [0.24669, 0.03664, 0.55042, 0.03665, 0.5541, 0.61713, 0.24985, 0.61877],
+  [0.24714, 0.03653, 0.55108, 0.03654, 0.55284, 0.61762, 0.24863, 0.61844],
+  [0.24757, 0.03644, 0.55158, 0.03644, 0.55158, 0.6181, 0.24757, 0.6181]
+];
+const MACQ = [
+  [0.14, 0.06, 0.86, 0.06, 0.86, 0.735, 0.14, 0.735]
+];
+// how loud the voice of each teacher is, twenty times a second
+const VOICE = { emma: '0', jake: '0', mia: '0', sam: '0' };
+
+// ---------- letters ----------
+// a heading whose letters come from both ends to the middle ("Stagger From Edges" of smoothui, MIT, see LICENSES.md).
+// parts: [text, is it the quiet part of the line]
+function edges(tag, parts, cls = '', attrs = '') {
+  const all = parts.map(p => p[0]).join(' '), n = [...all].length;
+  let i = 0;
+  const word = w => `<span class="sw">${[...w].map(c => { const k = Math.min(i, n - 1 - i); i++; return `<i style="--k:${k}">${esc(c)}</i>`; }).join('')}</span>`;
+  const html = parts.map(([x, soft]) => { const h = x.split(/( |\u00a0)/).map(w => w === ' ' || w === '\u00a0' ? (i++, w) : word(w)).join(''); i++; return `<span class="${soft ? 'soft' : 'lit'}">${h}</span>`; }).join(' ');
+  return `<${tag} class="st ${cls}" ${attrs} aria-label="${esc(all.replace(/\u00a0/g, ' '))}"><span aria-hidden="true">${html}</span></${tag}>`;
+}
+// letters that stand apart lose their kerning: it is measured on the whole word and given back
+function kern(root) {
+  const r = document.createRange(), set = [...root.querySelectorAll('.sw')].filter(w => w.children.length > 1).map(w => { const p = document.createElement('span'); p.className = 'sw plain'; p.textContent = w.textContent; w.after(p); return [w, p]; });
+  const all = set.map(([w, p]) => {
+    const f = parseFloat(getComputedStyle(p).fontSize), t = p.firstChild, a = [...w.children];
+    let o = 0;
+    const left = a.map(c => { r.setStart(t, o); r.setEnd(t, o += c.textContent.length); return r.getBoundingClientRect().left; }), wide = a.map(c => c.getBoundingClientRect().width);
+    return a.map((c, i) => [c, i ? (left[i] - left[i - 1] - wide[i - 1]) / f : 0]);
+  });
+  for (const w of all) for (const [c, d] of w) if (Math.abs(d) > 0.002) c.style.marginLeft = d.toFixed(4) + 'em';
+  for (const [, p] of set) p.remove();
+}
+// a link that a spectrum runs through ("Spectrum Link" of smoothui, MIT)
+const spx = x => `<span class="spx" aria-hidden="true">${[...x].map(c => `<span><i></i>${esc(c)}</span>`).join('')}</span><span class="vh">${esc(x)}</span>`;
+function sweep(a) {
+  if (calmMotion()) return;
+  const step = f => f.map(x => ({ ...x, easing: 'steps(1,end)' }));
+  a.querySelectorAll('.spx>span').forEach((g, i) => {
+    const o = { delay: i * 12, duration: 190 }, hue = i * 11, tint = d => `oklch(from var(--blue) calc(l + .1) c ${209 + d})`, b = g.firstElementChild;
+    for (const n of [g, b]) for (const x of n.getAnimations()) x.cancel();
+    try {
+      g.animate(step([{ color: 'transparent' }, { color: tint(hue), offset: 0.4 }, { color: tint(hue + 60), offset: 0.7 }, { color: tint(hue + 60) }]), o);
+      b.animate(step([{ opacity: 0 }, { background: tint(hue), offset: 0.01, opacity: 1, transform: 'none' }, { background: tint(hue + 40), offset: 0.15, opacity: 1, transform: 'translateX(28%) scaleX(.5)' }, { background: tint(hue - 40), offset: 0.29, opacity: 1, transform: 'translateX(-12%) scaleY(.3)' }, { offset: 0.42, opacity: 0 }, { opacity: 0 }]), o);
+    } catch {}
+  });
+}
+document.addEventListener('pointerover', e => { const a = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.sp'); if (a && !a.contains(e.relatedTarget)) sweep(a); });
+document.addEventListener('focusin', e => { const a = e.target.closest && e.target.closest('.sp'); if (a && a.matches(':focus-visible')) sweep(a); });
+
+// ---------- liquid glass ----------
+// the edge of thick glass bends what is behind it. Only Chromium can bend what lies behind an element of a page, the
+// others show the usual frosted glass from the styles
+const Glass = {
+  can: !!(navigator.userAgentData && window.CSS && CSS.supports('backdrop-filter', 'url(#a)')),
+  n: 0,
+  // where each point of the glass takes its picture from: red is the shift to the side, green is up and down
+  map(w, h, r, d) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'), im = x.createImageData(w, h), a = im.data;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const u = i + 0.5 - w / 2, v = j + 0.5 - h / 2, px = Math.abs(u) - (w / 2 - r), py = Math.abs(v) - (h / 2 - r), ax = Math.max(px, 0), ay = Math.max(py, 0), out = Math.hypot(ax, ay);
+      const t = Math.max(0, Math.min(1, 1 - (r - out - Math.min(Math.max(px, py), 0)) / d)), m = 1 - Math.sqrt(1 - t * t), k = (j * w + i) * 4;
+      const nx = out > 0 ? ax / out : px > py ? 1 : 0, ny = out > 0 ? ay / out : px > py ? 0 : 1;
+      a[k] = 128 - Math.sign(u) * nx * m * 127; a[k + 1] = 128 - Math.sign(v) * ny * m * 127; a[k + 2] = 128; a[k + 3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    return c.toDataURL();
+  },
+  // o: how deep the edge is, how strong it bends, how much is blurred behind it
+  on(el, o) {
+    if (!el || !this.can) return;
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight), was = el._lens;
+    if (!w || !h || (was && was.w === w && was.h === h)) return;
+    const id = was ? was.id : 'lens' + ++this.n, r = Math.min(o.r || h / 2, w / 2, h / 2);
+    let s = document.getElementById('lenses');
+    if (!s) { document.body.insertAdjacentHTML('beforeend', '<svg id="lenses" class="vh" aria-hidden="true"></svg>'); s = document.getElementById('lenses'); }
+    const f = s.querySelector('#' + id);
+    if (f) f.remove();
+    s.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${this.map(w, h, r, o.d)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="${o.b || 0}" result="b"/><feDisplacementMap in="b" in2="m" scale="${o.s}" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+    el.style.backdropFilter = `url(#${id}) saturate(1.5)`;
+    el._lens = { id, w, h };
+  }
+};
+
+// ---------- a device: pictures of it at every angle, and the living lesson in the hole of its screen ----------
+// w, h: the size of the page inside; quads: the corners of the screen in each picture, in parts of its size
+class Device {
+  constructor(el, o) {
+    Object.assign(this, o, { el, c: el.querySelector('canvas'), f: el.querySelector('iframe'), img: [], sharp: {}, near: 0, at: -1, ready: false, part: '', on: false, dead: false });
+    this.x = this.c.getContext('2d');
+    this.size();
+  }
+  size() {
+    const w = this.el.clientWidth, h = this.el.clientHeight, k = Math.min(2, window.devicePixelRatio || 1, 2400 / Math.max(1, h));
+    this.W = w; this.H = h;
+    this.c.width = Math.round(w * k); this.c.height = Math.round(h * k);
+    this.at = -1;
+  }
+  async get(src) {
+    const r = await fetch(`${src}?v=${VERSION}`);
+    if (!r.ok) throw new Error(src);
+    return createImageBitmap(await r.blob());
+  }
+  // the picture that is seen first comes first, then every eighth, every fourth and so on
+  async load(first) {
+    const n = this.quads.length, small = this.small && window.innerWidth < 760, step = small ? 2 : 1, order = [first];
+    for (let s = 8; s >= step; s = s / 2) for (let i = 0; i < n; i += s) order.push(i);
+    order.push(n - 1);
+    const list = [...new Set(order)].filter(i => i === first || i === n - 1 || i % step === 0), still = async i => { if (this.stills[i]) try { this.sharp[i] = await this.get(this.stills[i]); this.at = -1; if (!this.dead) this.wake(); } catch {} };
+    const one = async i => { if (this.dead || this.img[i]) return; try { this.img[i] = await this.get(this.src(i)); this.at = -1; if (!this.dead) this.wake(); } catch {} };
+    await one(list[0]);
+    this.el.classList.add('has');
+    await still(first);
+    const rest = list.slice(1), run = async () => { while (rest.length && !this.dead) await one(rest.shift()); };
+    await Promise.all([run(), run(), run()]);
+    for (const i of Object.keys(this.stills)) if (Number(i) !== first && !this.dead) await still(Number(i));
+  }
+  // the nearest picture that has come
+  pick(i) { for (let d = 0; d < this.quads.length; d++) { if (this.img[i - d]) return i - d; if (this.img[i + d]) return i + d; } return -1; }
+  // t: the place between the pictures. True while there is something left to draw
+  draw(t, dt = 0) {
+    const n = this.quads.length - 1;
+    t = Math.max(0, Math.min(n, t));
+    // a still device is drawn from a large picture
+    const r = Math.round(t), rest = Math.abs(t - r) < 0.02 && this.sharp[r], was = this.near;
+    this.near = rest ? Math.min(1, was + (calmMotion() ? 1 : dt * 4)) : 0;
+    if (Math.abs(t - this.at) < 0.0005 && was === this.near) return false;
+    this.at = t;
+    const x = this.x, W = this.c.width, H = this.c.height;
+    let a = Math.floor(t), b = Math.min(n, a + 1), k = t - a;
+    // between two pictures: a share of each, so the turn is even
+    const has = i => !!this.img[i];
+    if (!has(a) || !has(b)) { let lo = a, hi = b; while (lo > 0 && !has(lo)) lo--; while (hi < n && !has(hi)) hi++; if (has(lo) && has(hi) && hi > lo) { a = lo; b = hi; k = (t - lo) / (hi - lo); if (hi - lo > 2) { k = Math.round(k); } } else { a = b = this.pick(r); k = 0; } }
+    x.globalCompositeOperation = 'copy';
+    if (a >= 0) {
+      const put = (im, v) => { x.globalAlpha = v; x.drawImage(im, 0, 0, W, H); x.globalCompositeOperation = 'lighter'; };
+      const s = this.near * this.near * (3 - 2 * this.near), base = 1 - s;
+      if (k < 1 && base) put(this.img[a], base * (1 - k)); else x.clearRect(0, 0, W, H);
+      x.globalCompositeOperation = 'lighter';
+      if (k > 0 && base) put(this.img[b], base * k);
+      if (s) put(this.sharp[r], s);
+      x.globalAlpha = 1;
+    } else x.clearRect(0, 0, W, H);
+    this.pin(t);
+    return this.near > 0 && this.near < 1;
+  }
+  // the page inside is laid on the screen of the picture
+  pin(t) {
+    const i = Math.floor(t), k = t - i, A = this.quads[i], B = this.quads[Math.min(this.quads.length - 1, i + 1)], q = A.map((v, j) => (v + (B[j] - v) * k) * (j % 2 ? this.H : this.W)), [x0, y0, x1, y1, x2, y2, x3, y3] = q;
+    const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, D = ax * by - bx * ay, g = (cx * by - bx * cy) / D, h = (ax * cy - cx * ay) / D, w = this.w, l = this.h;
+    this.f.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + h * x3) / l, (y3 - y0 + h * y3) / l, 0, h / l, 0, 0, 1, 0, x0, y0, 0, 1].map(v => +v.toFixed(8)).join()})`;
+  }
+  api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
+  open() { if (!this.f.src) this.f.src = `${location.pathname}?preview=${this.kind}`; }
+  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.part) a.go(this.part); a.run(this.on); } }
+  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (a && a.part !== part) a.go(part); }
+  end() { this.dead = true; this.play(this.part, false); for (const b of [...this.img, ...Object.values(this.sharp)]) if (b && b.close) b.close(); this.img = []; this.sharp = {}; }
+}
+
+// ---------- the parts of the page ----------
+const homeNow = () => { const L = nextLesson(), trial = L === TRIAL; return { L, trial, lv: trial ? null : L.level || courseLevel() || 'A1' }; };
+function navHTML({ trial }) {
+  const links = SECS.filter(([id]) => trial || id === 'course' || id === 'faq'), words = S.dict.length || S.notes.length;
+  return `<header class="ln-nav"><div class="ln-w ln-bar"><i class="ln-glass" aria-hidden="true"></i>
+    <button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button>
+    <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
+    <div class="ln-acts">${words ? `<button class="ib ln-wide" data-act="words" aria-label="Мои записи" title="Мои записи">${IC.book}</button>` : ''}${trial ? '' : `<button class="ib ln-wide" data-act="settings" aria-label="Настройки" title="Настройки">${IC.tune}</button>`}${themeBtn()}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button><button class="btn ln-go" data-act="start">Начать</button></div>
+    <div class="menu glass" id="ln-menu" hidden>${links.map(([id, x]) => `<button data-act="go" data-v="${id}">${x}</button>`).join('')}${words ? `<button data-act="words">Мои записи${IC.book}</button>` : ''}<button data-act="settings">Настройки${IC.tune}</button></div>
+  </div></header>`;
+}
+const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas></div>`;
+function heroHTML({ L, trial, lv }) {
+  if (trial) return `<div class="tx hero on" data-i="0">
+      ${edges('h1', [['Говори по-английски.'], ['Учитель на\u00a0связи.', true]], 'kin')}
+      <p class="rv">Урок идёт как звонок: ты говоришь, ИИ-учитель слышит, отвечает голосом и показывает правила на экране.</p>
+      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button><small>10 минут, бесплатно, без регистрации</small></div></div>`;
+  const list = planFor(lv), done = list.filter(x => S.done[x.key]).length, t = teacher();
+  return `<div class="tx hero own on" data-i="0">
+      <p class="ovr rv">${lv}, урок ${L.n} из ${list.length}</p>
+      ${edges('h1', [[L.t]], L.t.length > 22 ? 'long' : '')}
+      <p class="rv">${esc(L.added && L.why ? L.why : L.g)}</p>
+      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать урок</span>${IC.arrow}</button><small>50 минут голосом</small></div>
+      <div class="own-l rv"><button class="row" data-act="lessons" aria-haspopup="dialog"><span class="rl"><b>Все уроки ${lv}</b><small>Пройдено ${done} из ${list.length}</small></span>${IC.chevR}</button><button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl"><b>Учитель</b><small id="own-t">${t.ru}</small></span>${IC.chevR}</button></div></div>`;
+}
+const tourHTML = h => `<section class="ln-tour${h.trial ? '' : ' one'}" id="how" style="--n:${h.trial ? TOUR.length : 0}"><div class="ln-stage">
+    <div class="ln-w ln-tx">${heroHTML(h)}${h.trial ? TOUR.map(([, a, b], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${b}</p></div>`).join('') : ''}
+      ${h.trial ? `<ol class="ln-bars" aria-hidden="true">${TOUR.map((x, i) => `<li data-act="tour" data-v="${i + 1}"><i></i></li>`).join('')}</ol>` : ''}</div>
+    ${deviceHTML('phone', 402, 874)}<i class="ln-fade"></i></div></section>`;
+// the first lesson in four layers ("Step Layers" of smoothui, MIT)
+function firstHTML() {
+  const t = teacher(), d = DEMO.A2;
+  const inside = [
+    `<b>Hi! I’m ${t.name}.</b><span>And what’s your name?</span>`,
+    `<b>She <u></u> in Paris.</b><span class="o"><i>live</i><i class="on">lives</i><i>living</i></span>`,
+    `<b>${d.rule.title.split(':')[0]}</b><span class="g">${d.table.rows.slice(0, 3).map(r => `<i>${r[0]}</i><i>${r[1]}</i>`).join('')}</span>`,
+    `<b class="xl">A2</b><span>Твой уровень</span>`
+  ];
+  return `<section class="ln-sec ln-first"><div class="ln-w">
+    <header class="sh">${edges('h2', [['Первый урок.'], ['Десять минут, бесплатно.', true]])}</header>
+    <figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
+    <ol class="ly-l rv">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
+}
+const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header class="sh mid">${edges('h2', [['На компьютере правило можно закрепить.'], ['И отвечать, глядя на него.', true]])}</header></div>${deviceHTML('mac', 1360, 850)}</section>`;
+// teachers: a row opens under the pointer ("Hover Expand" of Unlumen UI, MIT), and the light of the teacher rises in it
+const whoHTML = () => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', [['Четыре учителя.'], ['Четыре характера.', true]])}<p class="rv">Учитель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p></header>
+    <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b><span>${t.tag}</span></button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${esc(t.about)}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button><button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button></div></div></li>`).join('')}</ul></div></section>`;
+function topicsHTML(lv) {
+  const list = planFor(lv), next = homeNow();
+  return list.map((x, i) => `<li style="--d:${i}" class="${S.done[x.key] ? 'done' : !next.trial && next.L.key === x.key ? 'cur' : ''}"><i>${S.done[x.key] ? IC.check : x.n}</i><b>${esc(x.t)}</b><span>${esc(x.g)}</span></li>`).join('');
+}
+function courseHTML({ lv }) {
+  const at = Math.max(0, LV.indexOf(lv || 'A1')), total = LV.reduce((n, l) => n + planFor(l).length, 0);
+  return `<section class="ln-sec ln-course" id="course"><div class="ln-w"><header class="sh">${edges('h2', [[`${total} ${nUrok(total)}`], ['от\u00a0A1 до\u00a0C1.', true]])}<p class="rv">Каждый урок — 50 минут разговора на одну тему. Если <span class="nb">что-то</span> не получается, учитель добавит урок, чтобы повторить.</p></header>
+    <div class="lvs rv" role="tablist" aria-label="Уровень" style="--i:${at}"><i class="lvs-t" aria-hidden="true"></i>${LV.map((l, i) => `<button role="tab" id="lv-${l}" aria-controls="tp" aria-selected="${i === at}" data-act="lv" data-v="${l}"><b>${l}</b><span>${LV_NAME[l]}</span></button>`).join('')}</div>
+    <ol class="tps rv" id="tp" role="tabpanel" aria-labelledby="lv-${LV[at]}">${topicsHTML(LV[at])}</ol></div></section>`;
+}
+const priceHTML = () => `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Сначала бесплатно.'], ['Дальше $4 за\u00a0урок.', true]])}</header>
+    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, тест голосом и урок твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$4</b><p>50 минут. Продаётся пакетом из пяти уроков за $20, потом можно докупать. Оплата появится позже.</p></dd></div></dl></div></section>`;
+const faqHTML = () => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', [['Вопросы'], ['и ответы.', true]])}</header><div class="rv">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}</div></div></section>`;
+const lastHTML = ({ L, trial }) => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', trial ? [['Поговорим?']] : [['Продолжим?']], 'xl')}<div class="cta rv"><button class="btn big" data-act="start"><span>${trial ? 'Начать первый урок' : 'Начать урок'}</span>${IC.arrow}</button><small>${trial ? '10 минут, и ты знаешь свой уровень' : esc(L.t)}</small></div></div></section>`;
+// the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
+function socHTML(i) {
+  const s = SOCIAL[i];
+  return s.url ? `Новости в <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.name)}</b></a><br><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.at || s.name)}</a>` : `Новости в <b>${esc(s.name)}</b><br><span>Скоро</span>`;
+}
+const footHTML = () => `<footer class="ln-foot" id="foot"><canvas aria-hidden="true"></canvas><div class="gel" role="img" aria-label="${BRAND}"></div>
+    <div class="soc" style="--i:0"><div><i class="soc-r" aria-hidden="true"></i>${SOCIAL.map((s, i) => `<button data-act="soc" data-v="${i}" aria-label="${esc(s.name)}" aria-pressed="${!i}"><svg viewBox="0 0 24 24"><path d="${s.d}"/></svg></button>`).join('')}</div><p id="soc-t" aria-live="polite"><span>${socHTML(0)}</span></p></div></footer>`;
+
+// ---------- the page lives ----------
+const Land = {
+  up: false,
+  open(h) {
+    this.up = true;
+    Object.assign(this, { trial: h.trial, id: 0, last: 0, cur: null, step: 0, hx: '', orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, off: [] });
+    const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
+    this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
+    this.phone = new Device($('.dv-phone'), { kind: 'phone', w: 402, h: 874, quads: HAND, small: true, src: i => `img/hand-${String(i).padStart(2, '0')}.webp`, stills: { 0: 'img/hand-a.webp', [HAND.length - 1]: 'img/hand-b.webp' }, wake });
+    this.lap = this.mac && new Device($('.dv-mac'), { kind: 'mac', w: 1360, h: 850, quads: MACQ, src: i => `img/mac-${String(i).padStart(2, '0')}.webp`, stills: { [MACQ.length - 1]: 'img/mac-b.webp' }, wake });
+    this.phone.part = 'talk';
+    this.phone.load(0);
+    on(window, 'scroll', () => { this.nav(); this.wake(); }, { passive: true });
+    on(window, 'resize', () => this.size());
+    on(document, 'visibilitychange', () => this.wake());
+    on(document, 'theme', () => { for (const d of [this.phone, this.lap]) { const a = d && d.api(); if (a) a.theme(); } });
+    on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = e.data.preview === 'phone' ? this.phone : e.data.preview === 'mac' ? this.lap : null; if (d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
+    const hx = $('.hx');
+    if (hx) on(hx, 'pointerover', e => { const r = e.pointerType === 'mouse' && e.target.closest('.hx-r'); if (r && !r.classList.contains('open')) { clearTimeout(this.hxT); this.hxT = setTimeout(() => this.who(r.dataset.t), 70); } });
+    // what comes into sight appears once; what is far away is not even loaded
+    this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); this.see.unobserve(e.target); if (e.target.classList.contains('lay')) this.layers(); } }, { rootMargin: '0px 0px -12% 0px' });
+    for (const x of document.querySelectorAll('.land .st,.land .rv')) this.see.observe(x);
+    this.far = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.far.unobserve(e.target); if (e.target === this.mac) { this.lap.load(0); this.lap.part = 'pin'; this.lap.open(); } else this.bottom(e.target); } }, { rootMargin: '900px 0px' });
+    if (this.mac) this.far.observe(this.mac);
+    this.far.observe($('#foot'));
+    this.size();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); app.classList.add('lettered'); } });
+    // the lesson in the phone starts after the page itself is drawn
+    setTimeout(() => { if (this.up) this.phone.open(); }, 350);
+  },
+  size() {
+    const top = el => el ? el.getBoundingClientRect().top + window.scrollY : 0;
+    this.vh = window.innerHeight;
+    this.y0 = top(this.tour);
+    this.len = Math.max(1, this.tour.offsetHeight - this.stage.offsetHeight);
+    for (const d of [this.phone, this.lap]) if (d) d.size();
+    if (this.lap) { const b = this.lap.el.getBoundingClientRect(); this.m0 = b.top + window.scrollY; this.mh = b.height; }
+    Glass.on($('.ln-glass'), { d: 18, s: 54, b: 3 });
+    Glass.on($('.lvs-t'), { d: 14, s: 40, b: 0, r: 24 });
+    Glass.on($('.soc-r'), { d: 13, s: 46, b: 0 });
+    this.nav();
+    this.wake();
+  },
+  nav() { $('.ln-nav').classList.toggle('on', window.scrollY > 12); const past = this.trial ? window.scrollY > this.y0 + this.vh * 0.6 : window.scrollY > this.vh * 0.6; $('.ln-nav').classList.toggle('past', past); },
+  wake() { if (this.up && !this.id) { this.last = 0; this.id = requestAnimationFrame(n => this.tick(n)); } },
+  tick(now) {
+    this.id = 0;
+    if (!this.up) return;
+    const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60, y = window.scrollY, calm = calmMotion(), N = TOUR.length;
+    this.last = now;
+    // the phone turns to the student, then the parts of the lesson follow each other
+    const p = this.trial ? Math.max(0, Math.min(N, (y - this.y0) / this.len * N)) : 0;
+    let busy = false;
+    const goal = [p, this.lap ? Math.max(0, Math.min(1, (y + this.vh * 0.98 - this.m0) / (this.vh * 0.72))) : 0];
+    if (!this.cur || calm) this.cur = goal.slice();
+    this.cur = this.cur.map((v, i) => { const d = goal[i] - v; if (Math.abs(d) < 0.0006) return goal[i]; busy = true; return v + d * (1 - Math.exp(-dt * 9)); });
+    const seen = !document.hidden && y < this.y0 + this.len + this.vh, ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    if (seen) {
+      const turn = this.trial ? ease((this.cur[0] - 0.06) / 0.86) : 0, n = HAND.length - 1;
+      this.stage.style.setProperty('--turn', turn.toFixed(4));
+      if (this.phone.draw(calm && this.trial ? n : turn * n, dt)) busy = true;
+      const s = Math.round(p);
+      if (s !== this.step) this.show(s);
+    }
+    this.phone.play(this.step ? TOUR[this.step - 1][0] : 'talk', seen);
+    if (this.lap) {
+      const b = !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh;
+      if (b && this.lap.draw(ease(this.cur[1]) * (MACQ.length - 1), dt)) busy = true;
+      this.lap.play('pin', b);
+    }
+    if (this.voice) { busy = true; this.listen(); }
+    if (busy) this.id = requestAnimationFrame(n => this.tick(n)); else this.last = 0;
+  },
+  // another line about the lesson takes the place of the last one
+  show(s) {
+    const was = this.step;
+    this.step = s;
+    for (const x of document.querySelectorAll('.tx')) { const i = Number(x.dataset.i); x.classList.toggle('on', i === s); x.classList.toggle('up', i < s); x.inert = i !== s; }
+    document.querySelectorAll('.ln-bars li').forEach((x, i) => x.classList.toggle('on', i < s));
+    this.stage.classList.toggle('go', s > 0);
+    if (!was && s && this.phone.f.src === '') this.phone.open();
+  },
+  // the layers change by themselves until the student touches them
+  layers(i, hand) {
+    const n = FIRST.length;
+    clearTimeout(this.layT);
+    if (hand) this.held = true;
+    this.layer = i == null ? (this.layer + 1) % n : i;
+    document.querySelectorAll('.ly').forEach((x, k) => x.classList.toggle('on', k === this.layer));
+    document.querySelectorAll('.ly-l li').forEach((x, k) => { x.classList.toggle('on', k === this.layer); x.firstElementChild.setAttribute('aria-pressed', String(k === this.layer)); });
+    if (!this.held && !calmMotion()) this.layT = setTimeout(() => { if (this.up) this.layers(); }, 3200);
+  },
+  // ---------- teachers ----------
+  who(id) {
+    if (id === this.hx) return;
+    this.hx = id;
+    if (this.voice) this.quiet();
+    for (const r of document.querySelectorAll('.hx-r')) {
+      const on = r.dataset.t === id, t = TEACHERS.find(x => x.id === r.dataset.t), o = this.orbs[t.id];
+      r.classList.toggle('open', on);
+      r.querySelector('.hx-h').setAttribute('aria-expanded', String(on));
+      r.querySelector('.hx-p').inert = !on;
+      if (on && !o && window.Orb) {
+        const c = r.querySelector('canvas'), b = new Orb(c, t.o, { mode: 'idle' });
+        this.orbs[t.id] = b;
+        if (b.ok) this.light(b, true);
+      } else if (o && o.ok) { if (on) { o.start(); this.light(o); } else { o.set('idle', 0); setTimeout(() => { if (this.hx !== t.id && o.ok) o.stop(); }, 600); } }
+    }
+  },
+  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, wide = window.innerWidth >= 900, r = wide ? 190 : 150; o.place({ x: wide ? w * 0.52 : w - r * 0.8, y: wide ? h + r * 0.32 : h * 0.5, r, g: r * 0.62, b: 1, h: 0 }, now); },
+  mine() { for (const b of document.querySelectorAll('.hx-c')) { const me = b.dataset.v === S.teacher; b.disabled = me; b.textContent = me ? 'Твой учитель' : 'Выбрать'; } },
+  // the student has chosen: the lesson on the screens goes on with this teacher
+  choose(id) {
+    this.mine();
+    for (const d of [this.phone, this.lap]) { const a = d && d.api(); if (a) a.who(id); }
+    const n = $('#own-t');
+    if (n) n.textContent = teacher().ru;
+  },
+  // a few words in the voice of the teacher; the light moves with them
+  hear(id) {
+    if (this.voice && this.voice.id === id) return this.quiet();
+    this.quiet();
+    const v = VOICE[id], a = new Audio(`voice/${id}.mp3?v=${VERSION}`), b = $(`.hx-b [data-act=hear][data-v=${id}]`);
+    this.voice = { id, a, v, b };
+    b.classList.add('on');
+    a.onended = a.onerror = () => this.quiet();
+    a.play().catch(() => this.quiet());
+    this.wake();
+  },
+  listen() { const { id, a, v } = this.voice, o = this.orbs[id], k = v.charCodeAt(Math.floor(a.currentTime * 20)); if (o && o.ok) o.set('speak', a.paused || !k ? 0 : (k - 48) / 74 * 0.24); },
+  quiet() { const v = this.voice; if (!v) return; this.voice = null; v.a.pause(); v.a.onended = v.a.onerror = null; v.b.classList.remove('on'); const o = this.orbs[v.id]; if (o && o.ok) o.set('idle', 0); },
+  // ---------- the bottom ----------
+  async bottom(el) {
+    try { await loadScript('hills.js'); } catch { return; }
+    if (!this.up) return;
+    this.hills = new Hills.Scene(el, el.querySelector('canvas'), el.querySelector('.gel'), ['#2f5bff', '#6d9cff', '#2450f0', '#9bbcff'], ['#2f5bff', '#8db4ff', '#3f74ff', '#dfe9ff']);
+  },
+  close() {
+    if (!this.up) return;
+    this.up = false;
+    cancelAnimationFrame(this.id);
+    clearTimeout(this.layT); clearTimeout(this.hxT);
+    this.quiet();
+    for (const f of this.off) f();
+    this.see.disconnect(); this.far.disconnect();
+    for (const d of [this.phone, this.lap]) if (d) d.end();
+    for (const o of Object.values(this.orbs)) o.end();
+    if (this.hills && this.hills.ok) this.hills.end();
+    const s = document.getElementById('lenses');
+    if (s) s.remove();
+    app.classList.remove('lettered');
+  }
+};
+const landStop = () => Land.close();
+function renderHome() {
+  Land.close();
+  screenIn('home');
+  document.title = `${BRAND} — английский голосом`;
+  const h = homeNow();
+  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${h.trial ? firstHTML() + macHTML() : ''}${whoHTML()}${courseHTML(h)}${h.trial ? priceHTML() : ''}${faqHTML()}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  Theme.put();
+  Land.open(h);
+  Land.mine();
+  Land.who(S.teacher);
+  prepPack(h.L);
+}
+// what a click on the page does
+const LAND = {
+  top() { toTop(true); },
+  go(b, v) {
+    const el = document.getElementById(v), m = $('#ln-menu');
+    if (m) LAND.menu(null, null, null, false);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (v === 'how' ? Land.len / TOUR.length : -6), behavior: calmMotion() ? 'auto' : 'smooth' });
+  },
+  tour(b, v) { window.scrollTo({ top: Land.y0 + Land.len * v / TOUR.length, behavior: calmMotion() ? 'auto' : 'smooth' }); },
+  menu(b, v, e, on = $('#ln-menu').hidden) {
+    const m = $('#ln-menu'), x = $('.ln-more');
+    if (m.hidden === !on) return;
+    x.setAttribute('aria-expanded', String(on));
+    if (on) { m.hidden = false; move(m, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING }); return; }
+    const a = move(m, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.95)' }], { duration: 160 });
+    if (a) a.onfinish = () => { m.hidden = true; }; else m.hidden = true;
+  },
+  layer(b, v) { Land.layers(Number(v), true); },
+  hx(b, v) { Land.who(v); },
+  mine(b, v) { S.teacher = v; save(); Land.choose(v); },
+  hear(b, v) { Land.hear(v); },
+  lv(b, v) {
+    const s = b.parentElement, i = LV.indexOf(v), p = $('#tp');
+    if (s.style.getPropertyValue('--i') === String(i)) return;
+    s.style.setProperty('--i', i);
+    for (const x of s.querySelectorAll('button')) x.setAttribute('aria-selected', String(x === b));
+    p.setAttribute('aria-labelledby', 'lv-' + v);
+    p.innerHTML = topicsHTML(v);
+    [...p.children].forEach((x, k) => move(x, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: k * 22, fill: 'backwards' }));
+  },
+  soc(b, v) {
+    const s = b.closest('.soc'), t = $('#soc-t');
+    if (s.style.getPropertyValue('--i') === v) return;
+    s.style.setProperty('--i', v);
+    for (const x of s.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+    t.innerHTML = `<span>${socHTML(Number(v))}</span>`;
+    move(t.firstElementChild, [{ opacity: 0, filter: 'blur(5px)', transform: 'translate3d(0,10px,0)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 300 });
+  }
+};
+// a tap outside the small menu closes it
+document.addEventListener('pointerdown', e => { const m = $('#ln-menu'); if (m && !m.hidden && !e.target.closest('#ln-menu,.ln-more')) LAND.menu(null, null, null, false); });
