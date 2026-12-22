@@ -244,7 +244,8 @@ function navHTML(h) {
     <button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button>
     <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
     <div class="ln-acts">${wide && window.innerHeight > 500 ? themeBtn() : ''}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button>${door && wide && window.innerHeight > 500 ? `<button class="ln-in" data-act="enter" data-v="in">${door}</button>` : ''}${goBtn(h, 'ln-go', h.go[3])}</div>
-    <div class="menu glass" id="ln-menu" hidden>${links.map(([id, x]) => `<button data-act="go" data-v="${id}">${x}</button>`).join('')}${door ? `<button data-act="enter" data-v="in">${door}</button>` : ''}${wide && window.innerHeight > 500 ? '' : `<button data-act="theme"><span class="on-l">Тёмная тема</span><span class="on-d">Светлая тема</span><span class="thb">${IC.sun}${IC.moon}</span></button>`}</div>
+    <div class="ln-mn glass" id="ln-menu" hidden><nav aria-label="Разделы">${links.map(([id, x]) => `<button data-act="go" data-v="${id}"><span>${x}</span>${IC.chevR}</button>`).join('')}</nav>
+      <div class="ln-mb">${door ? `<button class="btn big" data-act="enter" data-v="in">${door}</button>` : goBtn(h, 'big')}${themeBtn()}</div></div>
   </div></header>`;
 }
 // the size of the lesson in the phone: narrower than a real one, so that everything on it is large enough to be seen
@@ -531,7 +532,13 @@ const LAND = {
     const m = $('#ln-menu'), x = $('.ln-more');
     if (!m || m.hidden === !on) return;
     x.setAttribute('aria-expanded', String(on));
-    if (on) { m.hidden = false; move(m, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING }); return; }
+    $('.ln-nav').classList.toggle('open', on);
+    if (on) {
+      m.hidden = false;
+      move(m, [{ opacity: 0, transform: 'translate3d(0,-10px,0) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SPRING });
+      [...m.firstElementChild.children, m.lastElementChild].forEach((el, i) => move(el, [{ opacity: 0, transform: 'translate3d(0,-12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 30 + i * 34, fill: 'backwards' }));
+      return;
+    }
     const a = move(m, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.95)' }], { duration: 160 });
     if (a) a.onfinish = () => { m.hidden = true; }; else m.hidden = true;
   },

@@ -1,7 +1,7 @@
 /* ---------- type: Lexend for English, as in the logo, Geologica for Russian, brought to one weight and one height ---------- */
-@font-face{font-family:Studella;font-weight:300 700;font-display:swap;src:url(fonts/studella-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
-@font-face{font-family:Studella;font-weight:300 700;font-display:swap;src:url(fonts/studella-lat.woff2) format("woff2");unicode-range:U+0020-00FF,U+2009-200A,U+2010-2030,U+20AC,U+2212}
-@font-face{font-family:Studella;font-weight:300 700;font-display:swap;src:url(fonts/studella-sign.woff2) format("woff2");unicode-range:U+20BD,U+2190-2193}
+@font-face{font-family:Studella;font-weight:300 700;font-display:swap;src:url(fonts/studella-cyr.woff2?2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Studella;font-weight:300 700;font-display:swap;src:url(fonts/studella-lat.woff2?2) format("woff2");unicode-range:U+0020-00FF,U+2009-200A,U+2010-2030,U+20AC,U+2212}
+@font-face{font-family:Studella;font-weight:300 700;font-display:swap;src:url(fonts/studella-sign.woff2?2) format("woff2");unicode-range:U+20BD,U+2190-2193}
 
 /* ---------- colours: black, white, greys and the light of the teacher. <html data-theme> says light or dark ---------- */
 :root{color-scheme:light;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
