@@ -373,7 +373,7 @@ const Land = {
     // on a phone the device waits under the words of the first screen
     if (window.innerWidth < 900) { const h = $('.tx.hero'), d = this.phone.el; this.stage.style.setProperty('--drop', Math.max(30, Math.round(h.offsetTop + h.offsetHeight + 30 - d.offsetTop - d.offsetHeight * 0.036)) + 'px'); }
     if (this.lap) { const b = this.lap.el.getBoundingClientRect(); this.m0 = b.top + window.scrollY; this.mh = b.height; }
-    Glass.on($('.ln-glass'), { d: 18, s: 54, b: 3 });
+    Glass.on($('.ln-glass'), { d: 18, s: 54, b: 8 });
     Glass.on($('.lvs-t'), { d: 14, s: window.innerWidth < 760 ? 22 : 40, b: 0, r: 24 });
     Glass.on($('.soc-r'), { d: 13, s: 46, b: 0 });
     this.nav(window.scrollY);
