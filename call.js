@@ -20,7 +20,7 @@ function renderCall() {
         ${themeBtn()}
         <button class="ib" id="c-clock" data-act="clock" aria-haspopup="menu" aria-expanded="false" aria-label="Время и пауза"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle class="ck0" cx="12" cy="12" r="8.5"/><circle class="ck1" id="ck1" cx="12" cy="12" r="8.5" pathLength="100"/><path d="M12 7.8V12l2.8 1.8"/></svg></button>
       </div>
-      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>до конца<br>урока</span></div>${item('type', IC.kb, 'Написать ответ')}${item('drawer', IC.chat, 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Поставить на паузу')}</div>
+      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>до конца<br>урока</span></div>${item('type', IC.kb, 'Написать ответ')}${item('ink', IC.draw, 'Нарисовать')}${item('drawer', IC.chat, 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Поставить на паузу')}${item('end', IC.end, 'Завершить урок').replace('<button', '<button class="mn-e"')}</div>
     </header>
     <section class="pins" id="pins" aria-label="Закреплённые карточки"></section>
     <main class="c-talk" id="c-talk">
@@ -41,7 +41,7 @@ function renderCall() {
         ${L.hold ? cb('ptt', `<b class="ring"></b>${IC.mic}`, 'Держи и говори', 'mic', 'id="mic"') : cb('mic', `<b class="ring"></b>${IC.mic}`, 'Микрофон', 'mic', 'id="mic" aria-pressed="true"')}
         ${cb('end', IC.end, 'Завершить', 'end')}
       </div>
-      <form class="type" data-form="type" hidden><button class="ib" type="button" data-act="type-close" aria-label="Закрыть">${IC.x}</button><input id="c-text" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="400" aria-label="Ответ текстом"><button class="ib go" type="submit" aria-label="Отправить">${IC.send}</button></form>
+      ${typeHTML()}
     </footer>
     <div class="wins" id="wins"></div>
     <div class="dim" id="dim" data-act="drawer-close" hidden></div>
@@ -221,7 +221,7 @@ function paintCaps() {
   Caps.key = capsKey(L);
   const t = L.turn && !L.turn.gone ? L.turn : null;
   Caps.glide(() => {
-    const els = [], log = L.log.filter(e => e.x).slice(-160), n = log.length;
+    const els = [], log = L.log.filter(e => e.x && !e.card).slice(-160), n = log.length;
     // what is being said now stands out, with the student's words it answers; older lines are quieter
     let from = -1;
     log.forEach((e, i) => { if (e.r === 't') from = i; });
@@ -257,7 +257,7 @@ function paintCaps() {
 // the student is right about what they have said: while an answer can still be taken back, the line shows what was heard
 function redoLine(L) {
   const c = lastDone(L, null), it = c && c.it;
-  if (!it || c.by === 'tap' || it.v || it.talk || (it.k === 'q' ? L.stage !== 'test' : it.state === 'ok' || Date.now() - c.at > 15000)) return '';
+  if (!it || c.by === 'tap' || it.kind === 'write' || it.kind === 'draw' || it.v || it.talk || (it.k === 'q' ? L.stage !== 'test' : it.state === 'ok' || Date.now() - c.at > 15000)) return '';
   const x = String(it.options[it.picked] || (c.log && c.log.x) || '').trim().replace(/[.!?]+$/, '');
   // on a narrow screen the words give way, never the button
   return `<span class="heard">${x ? `Услышано «<span>${esc(x.length > 44 ? x.slice(0, 42).replace(/\s+\S*$/, '') + '…' : x)}</span>».` : 'Ответ записан.'} <button class="tlink" data-act="redo">Исправить</button></span>`;
@@ -274,11 +274,15 @@ function paintHint() {
     : tip ? esc(tip.x)
     : L.finishing || L.ending ? 'Подводим итоги…'
     : !L.hold && !L.mic ? 'Микрофон выключен. <button class="tlink" data-act="type">Написать ответ</button>'
+    : it && it.pad && !it.pad.shown && it.pad.lines.length ? 'Когда закончишь, нажми на стрелку'
     : L.hold && said < 5 ? 'Держи кнопку, пока говоришь'
     : was ? was
     : said < 2 ? 'Просто говори, как по телефону'
     : open && it.options.length && L.taskLog.length < 2 ? 'Скажи ответ или нажми на него'
     : !S.trSeen && said < 14 ? 'Нажми на слово, чтобы увидеть перевод' : '';
+  // the open field has its own place for what matters now, without the advice how to speak
+  const news = L.failed || L.paused ? '' : !Live.ready || tip || L.finishing || L.ending ? h : '', ty = $('#ty-h');
+  if (ty._h !== news) { ty._h = news; ty.innerHTML = news; if (news) move(ty, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); }
   if (el._h === h) return;
   el._h = h;
   el.innerHTML = h;
@@ -287,8 +291,8 @@ function paintHint() {
 const paintStatus = () => paintHint();
 
 // ---------- the board: the card the teacher speaks about ----------
-const CARD_KIND = { rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
-const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь', write: 'Напиши', draw: 'Нарисуй' };
+const CARD_KIND = { ink: 'Рисунок', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
+const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
 const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
 function titleHTML(x) {
@@ -321,10 +325,13 @@ function boardHTML(it, copy) {
     case 'task': case 'q': {
       const show = it.k === 'task' && !it.open && it.answer, ok = s.state === 'ok', fill = show && fin && /_{2,}/.test(it.prompt) && it.kind !== 'translate' ? it.answer : '';
       const opts = it.options.length ? optsHTML(it, s, copy) : '';
+      if (it.kind === 'draw') return `${head}<p class="tp long">${esc(it.prompt)}</p>${padHTML}`;
+      if (it.kind === 'write') return `${head}<p class="tp long">${esc(it.prompt)}</p>${it.said ? `<p class="wrote${ok ? ' ok' : ''}">${esc(it.said)}</p>` : it.hint ? `<p class="note">${txt(it.hint)}</p>` : ''}`;
       return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${opts}`
         + (s.state === 'try' && it.hint ? `<p class="note">${txt(it.hint)}</p>` : '')
         + (show && fin && !fill && !opts ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
     }
+    case 'ink': return `${padHTML}<button class="ib sm pd-x" data-act="ink-close" aria-label="Убрать лист" title="Убрать лист">${IC.x}</button>`;
     case 'level': return `<p class="lv">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
     case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : txt(w.ru).replace(/\S*$/, x => `<span class="nw">${x}${waddHTML(w.en, w.ru)}</span>`)]), ' ax wd');
     case 'fix': return `<p class="was">${esc(it.said)}</p><p class="tp">${esc(it.correct)}</p>${it.note ? `<p class="note">${txt(it.note)}</p>` : ''}`;
@@ -366,11 +373,12 @@ function paintBoard() {
   $('#board').inert = !it;
   paintDots(L, it);
   paintStages();
-  pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || !!it.own;
+  pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || it.k === 'ink' || !!it.own;
   if (it) { const on = L.wins.some(w => sameIt(w.it, it)); pin.dataset.v = String(it.uid); pin.setAttribute('aria-pressed', String(on)); pin.title = on ? 'Открепить' : 'Закрепить, чтобы оставалось на виду'; pin.setAttribute('aria-label', pin.title); }
   const html = it ? boardHTML(it) : '';
   if (cur && cur._it === it) {
     if (cur._h !== html) { cur._h = html; swap(cur.firstChild, html); tails(cur); }
+    mountPad(cur, it);
   } else {
     if (cur) {
       box._cur = null;
@@ -382,7 +390,7 @@ function paintBoard() {
     }
     if (it) {
       const el = document.createElement('div');
-      el.className = `slide k-${it.k}`;
+      el.className = `slide k-${it.k}${it.k === 'ink' || it.kind === 'draw' ? ' dw' : ''}`;
       el.tabIndex = -1;
       el._it = it;
       el._h = html;
@@ -391,10 +399,15 @@ function paintBoard() {
       box.append(el);
       box._cur = el;
       cutOpts(el);
+      mountPad(el, it);
       tails(el);
       move(el, [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: cur ? 120 : 200, fill: 'backwards' });
     }
   }
+  // a task to write brings the field with it, and the field leaves with the task
+  const own = !!it && it.kind === 'write' && !answered(it) && !it.said;
+  if (own && !it.field && !PREVIEW) { it.field = true; if (!typeOn()) openType('', 'say', { auto: true, quiet: true }); }
+  else if (!own && L.typeOnce && !L.text && L.typing === 'say' && typeOn() && !$('#c-text').value.trim()) closeType();
   paintWins();
   paintHint();
 }
@@ -458,29 +471,6 @@ function paintMic() {
   const h = `<b class="ring"></b>${L.mic ? IC.mic : IC.micOff}`, i = m.firstElementChild;
   if (i._h !== h) { i._h = h; i.innerHTML = h; lab.textContent = L.mic ? 'Микрофон' : 'Включить'; }
 }
-// ---------- the student types instead of speaking ----------
-function openType(prefill = '', mode = 'say') {
-  const L = S.L, f = $('[data-form=type]'), call = $('.call');
-  if (!L || !f) return;
-  openClock(false);
-  L.typing = mode;
-  f.hidden = false;
-  call.dataset.type = 'true';
-  const i = $('#c-text');
-  i.value = prefill;
-  i.placeholder = mode === 'fix' ? 'Как было на самом деле?' : 'Напиши ответ';
-  i.focus();
-  move(f, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: SPRING });
-}
-function closeType() {
-  const f = $('[data-form=type]'), call = $('.call');
-  if (S.L) S.L.typing = '';
-  if (!f || f.hidden) return;
-  f.hidden = true;
-  call.dataset.type = 'false';
-  move($('#btns'), [{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
-}
-
 // ---------- every frame ----------
 function loop() {
   const L = S.L;
@@ -513,5 +503,7 @@ function loop() {
   }
   const m = $('#mic');
   if (m) { L.lv += (lv - L.lv) * (lv > L.lv ? 0.5 : 0.14); const x = L.lv < 0.015 ? '0' : L.lv.toFixed(2); if (m._lv !== x) { m._lv = x; m.style.setProperty('--lv', x); } }
-  if (now - L.watchAt > 400) { L.watchAt = now; watch(L, now); }
+  const f = L.typing ? typeForm() : null;
+  if (f && f._bloom) { f._bloom.busy = !!L.waitSince || !Live.ready; f._bloom.want = L.lv; }
+  if (now - L.watchAt > 400) { L.watchAt = now; if (L.typing && L.ear && !L.ear.open && L.mic && !typingNow(L)) L.ear.open = true; watch(L, now); }
 }

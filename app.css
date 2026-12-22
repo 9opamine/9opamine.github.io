@@ -235,6 +235,34 @@ mark{color:var(--acc);background:none}
 .opt:active:not(:disabled){transform:scale(.96)}
 .opt:disabled{cursor:default}
 .opts-ok{min-height:48px;padding:0 24px;font-size:16px;margin-top:-4px}
+/* a sheet to draw on: the pens stand on its lower edge */
+.slide.dw .bd{align-self:stretch;margin:0;grid-template-rows:auto auto minmax(230px,1fr);gap:14px;padding:4px 0 0}
+.slide.k-ink .bd{grid-template-rows:minmax(230px,1fr)}
+.pad{position:relative;width:100%;min-height:0;margin-bottom:6px}
+.pd-s{position:absolute;inset:0 0 32px;border-radius:26px;overflow:hidden;background:radial-gradient(var(--fill3) 1px,transparent 1.4px) 50% 50%/18px 18px,var(--fill);cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none;transition:inset .55s var(--ease),box-shadow .4s}
+.pd-s.er{cursor:cell}
+.pd-s canvas{position:absolute;inset:0;width:100%;height:100%}
+.pd-h{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px 24px;font-size:15px;color:var(--ink3);text-align:center;pointer-events:none;transition:opacity .3s}
+.pad.has .pd-h{opacity:0}
+.pd-t{position:absolute;left:50%;bottom:0;display:flex;align-items:center;gap:2px;height:60px;padding:0 8px;border-radius:24px;transform:translateX(-50%);background:var(--card);box-shadow:var(--shade),0 0 0 .5px var(--line);transition:transform .5s var(--ease),opacity .3s}
+.pen{position:relative;width:36px;height:60px;overflow:hidden;border-radius:12px;color:var(--pc)}
+.pen i{position:absolute;left:11px;bottom:-9px;width:14px;height:42px;color:inherit;background:linear-gradient(currentColor,currentColor) 0 0/100% 17px no-repeat,linear-gradient(currentColor,currentColor) 0 24px/100% 3px no-repeat,linear-gradient(90deg,#c9cad1,#f6f6f8 45%,#b4b5bd) 0 17px/100% 25px no-repeat;clip-path:polygon(42% 0,58% 0,100% 17px,100% 100%,0 100%,0 17px);transform:none;transition:transform .5s var(--spring)}
+.pen.mk i{left:9px;width:18px;clip-path:polygon(16% 3px,84% 0,84% 13px,100% 17px,100% 100%,0 100%,0 17px,16% 13px)}
+.pen[aria-pressed=true] i{transform:translateY(-11px)}
+@media (hover:hover){.pen:hover:not([aria-pressed=true]) i{transform:translateY(-4px)}}
+.rub[aria-pressed=true]{background:var(--fill2);color:var(--ink)}
+.pd-t .ib{width:40px;height:40px;flex:none}
+.pd-t .ib:disabled{opacity:.35}
+.pd-t .go{width:44px;height:44px;margin-left:4px;color:var(--on);background:var(--solid)}
+.pad.shown .pd-t{opacity:0;transform:translate(-50%,24px) scale(.94);pointer-events:none}
+.pad.shown .pd-s{inset:0;cursor:default}
+.pad.ok .pd-s{box-shadow:inset 0 0 0 2px var(--ok)}
+.pd-x{position:absolute;right:16px;top:12px;z-index:1}
+.wrote{width:100%;max-width:34em;font-size:var(--f);line-height:1.45;text-align:left;padding:14px 18px;border-radius:20px;background:var(--fill)}
+.wrote.ok{background:var(--okb)}
+.ink{display:block;width:100%;max-width:260px;height:auto;border-radius:16px;background:#fff}
+.d-talk .ink{justify-self:end;max-width:200px}
+.tk .ink{max-width:180px;margin-top:8px}
 .tw{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tw table{border-collapse:collapse;font-size:var(--f);line-height:1.3;text-align:left}
 .tw :is(th,td){padding:.46em 0 .46em clamp(16px,5cqi,44px)}
@@ -272,12 +300,29 @@ mark{color:var(--acc);background:none}
 .ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px var(--solid);transform:scale(calc(1 + var(--lv,0)*.24));opacity:calc(var(--lv,0)*.55)}
 .cb.ptt,.cb[data-act=ptt]{touch-action:none;-webkit-touch-callout:none}
 .cb.mic.on>i{transform:scale(1.08)}
-.type{background:var(--fill2);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);display:flex;align-items:center;gap:2px;width:100%;max-width:560px;height:58px;padding:0 7px;border-radius:29px}
-.type input{flex:1;height:48px;padding:0 6px;border:0;outline:0;background:none;font-size:17px;font-weight:420}
-.type input::placeholder{color:var(--ink3);font-weight:380}
-.type .ib{z-index:2}
-.type .ib:first-child{color:var(--ink2)}
+/* the field to write in grows out of the microphone, the buttons beside it flow into it */
+.cb{transition:opacity .3s,transform .55s var(--spring)}
+.call[data-type=true] .cb{opacity:0;pointer-events:none}
+.call[data-type=true] .cb.q{transform:translate3d(46px,0,0) scale(.7)}
+.call[data-type=true] .cb.end{transform:translate3d(-46px,0,0) scale(.7)}
+.type{position:absolute;left:0;right:0;bottom:0;z-index:4;width:100%;max-width:620px;margin:0 auto;display:grid;gap:6px;padding:15px 8px 8px;border-radius:28px;overflow:hidden;background:var(--fill2);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.type textarea{position:relative;display:block;width:100%;height:25px;margin:0;padding:0 12px;border:0;outline:0;resize:none;border-radius:0;background:none;color:inherit;font:420 17px/25px var(--sans);letter-spacing:-.015em;scrollbar-width:none}
+.type textarea::placeholder{color:var(--ink3);font-weight:380;opacity:1}
+.ty-d{position:absolute;left:0;bottom:0;width:100%;height:76px;pointer-events:none}
+.ty-s{position:absolute;inset:0;background:var(--solid);opacity:0;pointer-events:none}
+.ty-b{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px}
+.ty-l{display:flex}
+.ty-l .ib{color:var(--ink2)}
+.ty-h{font-size:12.5px;line-height:18px;color:var(--ink2);text-align:center;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ty-r{display:grid}
+.ty-r>.ib{grid-area:1/1;transition:transform .45s var(--spring),opacity .2s,background-color .2s}
+.ty-m{background:var(--fill2)}
 .type .go{color:var(--on);background:var(--solid)}
+.type:not(.has) .go,.type.has .ty-m{opacity:0;transform:scale(.5);pointer-events:none}
+.call[data-type=true]{--hint:var(--tyh,32px)}
+.call[data-type=true] :is(.c-hint,#c-write){opacity:0;pointer-events:none}
+.c-hint{transition:opacity .3s}
+.call:not([data-type=true]) .mn-e,.call[data-type=true] .menu [data-act=type]{display:none}
 
 /* ---------- pinned cards ---------- */
 /* a phone has no room for windows: a pinned card is a small tab under the top line and opens over the lesson */
@@ -428,8 +473,8 @@ mark{color:var(--acc);background:none}
 @media (max-width:374px){.call{--m:18px;--cf:23px;--cl:30px}.call[data-card=true]{--cf:19px;--cl:26px}}
 @media (max-height:719px){.call{--cf:24px;--cl:31px;--cn:3}.call[data-card=true]{--cf:19px;--cl:26px}.call{--top:56px}.b-view{inset:0 0 calc(var(--top) + 2px)}.b-bar{bottom:20px;height:34px}.c-foot{padding-top:12px}}
 @media (max-height:599px){.call{--cf:21px;--cl:27px}.call[data-card=true]{--cf:17.5px;--cl:24px;--cn:2}.btns{grid-template-columns:76px 66px 76px}.cb{height:66px}.cb>i{width:46px;height:46px}.cb>i svg{width:21px;height:21px}.cb.mic>i{width:66px;height:66px}.cb.mic>i svg{width:26px;height:26px}.cb{font-size:12px;line-height:14px}}
-/* the keyboard of a phone is open: the hint and the steps give way */
-@media (max-width:759px){.call[data-type=true]{--hint:0px;--cn:2}.call[data-type=true] .c-hint{visibility:hidden}}
+/* the keyboard of a phone is open: every line counts */
+@media (max-width:759px){.call[data-kb=true][data-type=true]{--cn:2;padding-bottom:10px}.call[data-kb=true][data-type=true] .c-foot{padding-top:8px}.call[data-kb=true][data-type=true] .btns{height:78px;overflow:hidden}}
 /* a phone on its side: the light and the cards on the left, the words and the buttons on the right */
 @media (max-height:519px) and (min-width:560px){.call{--col:none;--cn:3;--hint:26px;padding-top:8px;padding-bottom:calc(10px + var(--sab));grid-template:"top top" auto "mid caps" minmax(0,1fr) "mid hint" auto "mid foot" auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:36px}
 .call[data-card=true]{--cn:3}

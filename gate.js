@@ -181,7 +181,7 @@ const Gate = {
     this.step = step;
     const [k, h, p] = this.text(step, note);
     const who = step === 'ask' ? `<div class="g-who" role="radiogroup" aria-label="Преподаватель">${TEACHERS.map(x => `<button role="radio" data-act="gate-who" data-v="${x.id}" aria-checked="${x.id === t.id}" aria-label="${x.ru}: ${x.tag.toLowerCase()}">${orbHTML(x)}<span>${x.ru}</span></button>`).join('')}</div>` : '';
-    const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button>${note ? '' : '<p class="g-note">Браузер спросит разрешение</p>'}</div>`
+    const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button><button class="link" data-act="gate-text">Сейчас не могу говорить</button></div>`
       : step === 'hear' ? '<button class="link" data-act="gate-go">Начать без проверки</button>' : '';
     mid.innerHTML = `<p class="g-kick">${k}</p><h1>${h}</h1>${p ? `<p class="g-sub${note ? ' bad' : ''}">${esc(p)}</p>` : ''}${who}${foot}`;
     tidy(mid);
@@ -220,13 +220,14 @@ const Gate = {
   },
   heard() { if (this.step !== 'hear') return; this.show('go'); setTimeout(() => { if (S.screen === 'gate' && this.step === 'go') this.leave(); }, 650); },
   // into the lesson: the words go, the sun flies to the place of the teacher's light and gives way to it
-  leave() {
+  // text: without a microphone, the student answers in writing
+  leave(text = false) {
     const cv = $('.g-sun'), sun = this.sun;
     this.ear = null;
     this.step = '';
     this.sun = null;
     if (cv && sun && sun.ok && !calmMotion()) { cv.className = 'g-sun fly'; document.body.append(cv); } else { if (sun) sun.end(); if (cv) cv.remove(); }
-    startLesson(this.early && Date.now() - this.early.at < 120000 ? this.early : null);
+    startLesson(this.early && Date.now() - this.early.at < 120000 ? this.early : null, text);
     if (!cv || !cv.isConnected) return;
     const at = S.L && S.L.orb && S.L.orb.to, c = $('.c-light');
     if (!at) { sun.end(); return cv.remove(); }

@@ -330,5 +330,13 @@ const Live = {
     if (w.length && this.ws && this.ws.bufferedAmount < 1024 * 1024) this.send({ realtimeInput: { audio: { data: b64(w), mimeType: 'audio/pcm;rate=16000' } } });
   },
   end() { if (!this.ready) return; this.flush(); this.send({ realtimeInput: { activityEnd: {} } }); },
+  // a picture and a few words about it, as one phrase of the student
+  look(data, text) {
+    if (!this.ready) return this.sendText(text);
+    this.send({ realtimeInput: { activityStart: {} } });
+    this.send({ realtimeInput: { video: { data, mimeType: 'image/jpeg' } } });
+    this.send({ realtimeInput: { text } });
+    return this.send({ realtimeInput: { activityEnd: {} } });
+  },
   close() { this.closing = true; this.ready = false; this.wait = []; try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
 };

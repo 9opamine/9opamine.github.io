@@ -41,6 +41,8 @@ function runFx(L, t, upTo) {
   }
 }
 const undoable = (L, back) => { if (L.turn && !L.fresh && !L.turn.done) L.turn.undo.push(back); };
+// the student has answered a card on the screen: it stays, even if the teacher has not said a word about it yet
+const acted = L => { if (L.turn && !L.turn.done) L.turn.undo = []; };
 // the same for the cards in sight: if the student never hears the words, the cards go back too
 function laterSeen(L, run, off) {
   let was = null;
@@ -67,7 +69,8 @@ function show(L, it, off) {
   laterSeen(L, () => {
     if (it.gone) return;
     L.view = place(L.view, it);
-    L.peek = null;
+    // a sheet the student is drawing on stays under their hand
+    if (!L.peek || L.peek.k !== 'ink' || !L.peek.pad || !L.peek.pad.lines.length || L.peek.pad.shown) L.peek = null;
     // a card the student has pinned is in sight already: it lights up in its place, the board keeps the open task
     const pin = L.front && isTask(L.front) && !answered(L.front) && !isTask(it) ? onShelf(L, it) : null;
     if (pin) glow(pin.id); else L.front = it;
@@ -84,7 +87,8 @@ const dots = x => String(x || '').replace(/_{2,}/g, '…');
 const optList = it => it.options.length ? ` (${it.options.join(' / ')})` : '';
 function cardText(it) {
   if (!it) return 'no card, only the captions of what you say';
-  const st = !isTask(it) ? '' : it.state === 'ok' ? ', answered right' : it.state === 'bad' ? ', answered' : it.state === 'try' ? ', one wrong try, the hint is shown' : ', not answered yet';
+  if (it.k === 'ink') return it.pad && it.pad.shown ? 'the student\'s own drawing' : 'a blank sheet, the student is drawing on it';
+  const st = !isTask(it) ? '' : it.pad && !it.pad.shown && it.pad.lines.length ? ', the student is drawing' : it.state === 'ok' ? ', answered right' : it.state === 'bad' ? ', answered' : it.state === 'try' ? ', one wrong try, the hint is shown' : ', not answered yet';
   switch (it.k) {
     case 'task': return `${it.n ? `task ${it.n}` : 'your own task'} «${dots(it.prompt)}»${optList(it)}${st}`;
     case 'q': return `test question ${it.n} «${dots(it.prompt)}»${optList(it)}${st}`;
@@ -156,7 +160,9 @@ function withdraw(L, it) {
   if (L.on === it) L.on = null;
 }
 const GAP = 'at the three dots stop for half a second in silence and say nothing in their place';
-const readIt = it => it.kind === 'pick' ? 'Read the question aloud, name the options and say that more than one is right. Then stop and wait for the answer.' : `${/_{2,}/.test(it.prompt) ? `Read it aloud: ${GAP}` : 'Read it aloud'}${it.options.length ? '; then name the options' : ''}. Then stop and wait for the answer.`;
+const readIt = it => it.kind === 'draw' ? 'Tell the student in one short sentence to draw it on the screen and to press the arrow when it is ready. Read the sentence twice, slowly. Then stop and wait in silence: the drawing comes to you as a picture.'
+  : it.kind === 'write' ? 'Tell the student in one or two short sentences what to write; they type it on the screen. Then stop and wait in silence until the text comes.'
+  : it.kind === 'pick' ? 'Read the question aloud, name the options and say that more than one is right. Then stop and wait for the answer.' : `${/_{2,}/.test(it.prompt) ? `Read it aloud: ${GAP}` : 'Read it aloud'}${it.options.length ? '; then name the options' : ''}. Then stop and wait for the answer.`;
 const askLine = it => it.talk
   ? `The last question of the test is a talk, it is on the screen: «${it.prompt}» Ask it, then listen and do not interrupt. If the student says only a few words, ask one short question more. Then call check with level: the level of English you have just heard.`
   : `Question ${it.n} of the test is on the screen: «${dots(it.prompt)}»${optList(it)}. ${readIt(it)}`;
@@ -396,7 +402,7 @@ const addWords = (L, list) => { for (const x of list) if (!L.words.some(y => y.e
 // ---------- tools ----------
 const STR = { type: 'STRING' }, STRS = { type: 'ARRAY', items: STR };
 const BOARD_TOOLS = [
-  { name: 'show_task', description: 'Put a task on the screen. Call it before you read the task aloud: the student does not see the task until then. For a task of today\'s material give only its number. For a task of your own give prompt, answer, and options when the student picks one of ready answers.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'the number of a task of today\'s material' }, prompt: { type: 'STRING', description: 'only for a task of your own; ___ stands for a missing word' }, options: { ...STRS, description: '2 to 6 short possible answers; leave out for open tasks' }, answer: { type: 'STRING', description: 'the right answer to a task of your own; when several of the options are right, all of them with " | " between them' } } } },
+  { name: 'show_task', description: 'Put a task on the screen. Call it before you read the task aloud: the student does not see the task until then. For a task of today\'s material give only its number. For a task of your own give prompt, answer, and options when the student picks one of ready answers.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'the number of a task of today\'s material' }, prompt: { type: 'STRING', description: 'only for a task of your own; ___ stands for a missing word' }, options: { ...STRS, description: '2 to 6 short possible answers; leave out for open tasks' }, answer: { type: 'STRING', description: 'the right answer to a task of your own; when several of the options are right, all of them with " | " between them' }, by: { type: 'STRING', format: 'enum', enum: ['voice', 'write', 'draw'], description: 'how the student answers a task of your own that has no options: aloud (voice), a short text they type (write), or a drawing (draw)' } } } },
   { name: 'check', description: 'Call it first, before you speak, every time the student has answered the task or the test question on the screen. The screen marks the answer, and the app tells you what comes next.', parameters: { type: 'OBJECT', properties: { correct: { type: 'BOOLEAN', description: 'was the answer right; false also when the student does not know' }, said: { type: 'STRING', description: 'what the student said, word for word, mistakes included' }, number: { type: 'INTEGER', description: 'the task number, only if it is not the task on the screen' } }, required: ['correct', 'said'] } },
   { name: 'take_back', description: 'Call it first, before any word, when the student says that you heard them wrong or corrects their last answer (for example «я не так сказал», «я сказал went», "that is not what I said"). The app takes the last mark back and tells you what to do.', parameters: { type: 'OBJECT', properties: { said: { type: 'STRING', description: 'what they really said, word for word, if they have told you' } } } },
   { name: 'show_card', description: 'Bring a card of today\'s material to the front of the screen. Call it before you speak about that card.', parameters: { type: 'OBJECT', properties: { card: { type: 'STRING', format: 'enum', enum: ['goal', 'scene', 'rule', 'table', 'words', 'role'] } }, required: ['card'] } },
@@ -483,6 +489,7 @@ const SCREEN_RULES = [
   '- One task at a time: show_task, read it aloud, stop and wait. Never say the answer yourself and never read two tasks in one turn.',
   '- Three dots in a task stand for a missing word. Reading it aloud, be silent there for half a second and go on: never say "blank", "gap", "dots", "underscore", "dash" or «пропуск», and never put a word of your own there.',
   '- When the student has answered a task or a test question, call check first, before any word. The app tells you what comes next: follow it.',
+  '- Not every answer is spoken. A task to write is typed by the student and comes to you as text; a task to draw comes as a picture, and you see it. While the student writes or draws, keep silent. Judge a drawing only by its meaning.',
   '- Do not read a rule or a table aloud word for word: explain it in your own words. Read only tasks and scenes aloud.',
   '- A tool is used only by calling it. Never say a tool\'s name, its arguments, the words "tool" or "app", or anything in square brackets. Do not announce that you are opening or showing something.'
 ];
@@ -498,7 +505,7 @@ const TALK_RULES = [
   '- Speak only English and Russian. In Russian use the informal «ты».',
   '- Notes in square brackets come from the app, not from the student. Follow them silently.'
 ];
-const FACTS = 'a regular lesson lasts 50 minutes, by voice, on a phone or a computer; the course goes level by level from A1 to C1, about 12 lessons per level, and you add lessons when the student needs more practice; you remember the student and your lessons; after each lesson the student gets a summary with mistakes, new words and homework; rules and tables are saved in their notes, and they can tap any word to translate it and add it to their dictionary; a pack of 5 lessons costs 20 dollars';
+const FACTS = 'a regular lesson lasts 50 minutes, by voice, on a phone or a computer; the course goes level by level from A1 to C1, about 12 lessons per level, and you add lessons when the student needs more practice; you remember the student and your lessons; after each lesson the student gets a summary with mistakes, new words and homework; rules and tables are saved in their notes, and they can tap any word to translate it and add it to their dictionary; they can answer by voice or in writing, and there are tasks to write and to draw; a pack of 5 lessons costs 20 dollars';
 function systemText(L) {
   const t = L.t, ls = L.lesson, mem = memoryText(L), today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const who = `You are ${t.name}, an English tutor on a live voice call with a Russian-speaking adult.${S.name ? ` The student's name is ${S.name}.` : ''} Today is ${today}.\nYour manner: ${t.style}`;
@@ -515,6 +522,7 @@ function systemText(L) {
     '4. A mini-lesson with the material you get from set_level. show_card scene: read the scene aloud and ask one simple question about it. show_card rule: explain the rule in two or three sentences of your own, with the memory trick and one example. Then the tasks one by one: show_task, read, wait, check. Then two sentences of the student\'s own, then show_card role and play the role-play until the app tells you to stop.',
     `5. Questions, when the app tells you. Facts about the lessons: ${FACTS}. If you do not know something, say so.`, '',
     ...TALK_RULES,
+    L.text ? `- ${TEXT_RULE}` : null,
     '- Start with slow, simple English. Use Russian for instructions when the student is a beginner or seems lost.'
   ].filter(x => x != null).join('\n');
   return [
@@ -534,6 +542,7 @@ function systemText(L) {
     'Understanding comes first: go on from a point only when the student has used it correctly two or three times on their own. If they repeat a mistake or say they do not understand, explain it another way (simpler words, Russian, a new example, a new scene), give an easier task, then a normal one. If they need much more work on something or ask for a topic, call add_lesson and tell them.',
     `The lesson lasts the full ${L.len} minutes. Never say goodbye or call finish_lesson before the app says that the time is almost up, unless the student asks to finish. If the material runs out, do more practice and conversation on today's topic.`, '',
     ...TALK_RULES,
+    L.text ? `- ${TEXT_RULE}` : null,
     '- Speak English suited to the student\'s level. Use Russian to explain what they did not understand, or for a beginner.'
   ].filter(x => x != null).join('\n');
 }
@@ -543,7 +552,7 @@ const STEP_TEXT = {
   meet: 'Get to know the student: greet them by name, say you are glad to start the course together. Then one question at a time, each with a follow-up: their work or studies; why they learn English and what they want to be able to do; what they enjoy in their free time; what is hard for them; what they already know about today\'s topic. Call remember for each thing worth keeping.',
   review: 'Go back over the last lessons: the mistakes, the homework, the dictionary words listed above and the topics not yet understood. The student uses each in a sentence of their own.',
   new: 'Teach today\'s grammar one part at a time, waiting for the student after each: a short scene with the Browns (show_scene) and one question about it; a short rule (show_rule) with one example and a memory trick; a table of forms (show_table) when useful; the new words (show_words); examples from the student\'s life; three or four short questions; three sentences of the student\'s own.',
-  practice: 'At least six exercises that get harder, one show_task each: choose the form, finish the sentence, translate from Russian, find and fix the mistake, make your own sentence. After an answer sometimes ask why.',
+  practice: 'At least six exercises that get harder, one show_task each: choose the form, finish the sentence, translate from Russian, find and fix the mistake, a picture to draw from your words, a short text to write, make your own sentence. After an answer sometimes ask why.',
   speaking: 'A conversation or a role-play on today\'s topic in which the student uses the new grammar and words. The student talks more than you. At least ten exchanges.',
   wrapup: 'Two or three quick questions on the main points. Then sum up in Russian: what we learned, what went well, one thing to practise, the homework. When the app tells you the time is nearly up, call finish_lesson and say goodbye.'
 };
@@ -582,8 +591,9 @@ function buildSetup(handle, compat) {
 }
 function kickoff(L) {
   L.told = screenText(L);
-  if (L.trial) return `[The lesson begins now. Step 1: greet the student and introduce yourself. ${L.told}]`;
-  return `[The lesson begins now. ${S.history.some(h => h.min >= 3) ? 'Greet the student like someone you know: you remember them and your lessons.' : 'This is your first lesson together: greet the student and start getting to know them.'} ${L.told}]`;
+  const how = L.text ? ' The student answers in writing today.' : '';
+  if (L.trial) return `[The lesson begins now.${how} Step 1: greet the student and introduce yourself. ${L.told}]`;
+  return `[The lesson begins now.${how} ${S.history.some(h => h.min >= 3) ? 'Greet the student like someone you know: you remember them and your lessons.' : 'This is your first lesson together: greet the student and start getting to know them.'} ${L.told}]`;
 }
 // a new session knows nothing: tell it where the lesson is and what was just said
 function rejoin(L) {
@@ -726,7 +736,8 @@ function stopTurn(L, t) {
 }
 // a message the teacher answers aloud; whatever it was saying stops. A text that comes with a change on the screen is a
 // function: the change is made when the old turn is over, or it would be taken back together with that turn
-function say(L, text) {
+// pic: a picture the teacher looks at, as JPEG in base64
+function say(L, text, pic) {
   const t = L.turn, u = L.utt;
   // a phrase that has just begun gives way: the student tapped or typed instead
   if (u && !u.over) { if (L.ear) L.ear.drop(); u.over = true; if (u.sent) Live.end(); }
@@ -741,7 +752,8 @@ function say(L, text) {
   if (!text) { L.waitSince = 0; return false; }
   const s = screenText(L), note = [...L.notesTo.splice(0), s !== L.told && !text.includes(s) ? s : ''].filter(Boolean).join(' ');
   if (Live.ready) L.told = s;
-  return Live.sendText(note ? `[${note}]\n${text}` : text);
+  const all = note ? `[${note}]\n${text}` : text;
+  return pic ? Live.look(pic, all) : Live.sendText(all);
 }
 
 // ---------- the student speaks ----------
@@ -901,7 +913,7 @@ function runTool(L, name, a) {
       const o = arr(a.options, 6).map(x => str(x, 80)).filter(Boolean), k = L.tasks.findIndex(t => sameAnswer(p, t.p));
       if (k >= 0) { const it = showTask(L, k + 1); return `Task ${k + 1} is on the screen: «${dots(it.prompt)}»${optList(it)}. ${readIt(it)}`; }
       if (isTask(L.on) && !answered(L.on) && sameAnswer(p, L.on.prompt)) return 'It is already on the screen. Wait for the answer.';
-      const it = taskCard({ k: o.length > 2 && manyOf(a.answer).length > 1 ? 'pick' : o.length > 1 ? 'choose' : 'answer', p, o: o.length > 1 ? o : [], a: str(a.answer, 200) }, 0, 0);
+      const it = taskCard({ k: o.length > 2 && manyOf(a.answer).length > 1 ? 'pick' : o.length > 1 ? 'choose' : a.by === 'write' || a.by === 'draw' ? a.by : 'answer', p, o: o.length > 1 ? o : [], a: str(a.answer, 200) }, 0, 0);
       L.taskLog.push(it);
       undoable(L, () => { L.taskLog = L.taskLog.filter(x => x !== it); });
       show(L, it);
@@ -929,7 +941,7 @@ function runTool(L, name, a) {
         return `${ok !== TRUE(a.correct) ? `The student named «${selText(it, set)}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
       }
       const opt = it.answer ? optionOf(it, text, said) : null, ok = opt ? cmpNorm(opt) === cmpNorm(it.answer) : TRUE(a.correct);
-      if (opt) it.picked = it.options.indexOf(opt); else it.said = text || said;
+      if (opt) it.picked = it.options.indexOf(opt); else if (it.kind !== 'draw' && !(it.kind === 'write' && it.said)) it.said = text || said;
       verdict(L, it, ok, 'teacher');
       return `${opt && ok !== TRUE(a.correct) ? `The student said «${opt}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
     }
@@ -1233,6 +1245,7 @@ async function translateEntry(e) {
 let vadBin = null;
 const loadVad = () => vadBin || (vadBin = fetch('vad.bin?v=' + VERSION).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
 const canTalk = () => !!((window.AudioContext || window.webkitAudioContext) && window.AudioWorkletNode && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket);
+const canHear = () => !!((window.AudioContext || window.webkitAudioContext) && window.WebSocket);
 const NO_VOICE = 'Этот браузер не умеет живой голос. Открой сайт в Safari или Chrome.';
 // made inside a tap: only then the browser lets the page sound
 function newAudio() {
@@ -1242,8 +1255,8 @@ function newAudio() {
   return ctx;
 }
 // early: what the page before the first lesson has already asked the server for
-function startLesson(early) {
-  if (!canTalk()) return openVeil(sheet('dialog', 'Нужен другой браузер', NO_VOICE, '<button class="btn wide" data-act="sheet-close">Понятно</button>'));
+function startLesson(early, text = S.answer === 'type') {
+  if (!(text ? canHear() : canTalk())) return openVeil(sheet('dialog', 'Нужен другой браузер', NO_VOICE, '<button class="btn wide" data-act="sheet-close">Понятно</button>'));
   if (!Snd.warm) { Snd.stop(); Snd.init(newAudio()); }
   const lesson = nextLesson(), trial = lesson === TRIAL;
   const L = S.L = {
@@ -1257,27 +1270,30 @@ function startLesson(early) {
     turn: null, fresh: true, utt: null, log: [], seq: 0, holdUntil: 0, mute: false, dropping: 0, notesTo: [], soft: [], softAt: 0, lastSaid: '', saidAt: 0, heardAt: 0,
     stage: trial ? 'hello' : 'warmup', stageAt: 0, nudged: [], live: false, elapsed: 0, t0: 0, tick: null, warned: trial, timeUp: false, ending: 0, finishing: 0, confused: 0,
     lastOut: 0, lastEnd: 0, lastIn: 0, actAt: Date.now(), toolAt: 0, waitSince: 0, kicks: 0, kickAt: 0, pokes: 0, pokeAt: 0, watchAt: 0,
-    mic: true, hold: S.answer === 'hold', ear: null, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0
+    mic: !text, text, hold: !text && S.answer === 'hold', ear: null, typedAt: 0, typeOnce: false, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0
   };
   if (!trial) setPack(L, S.packs[lesson.key] || null);
   Live.reset();
   document.body.classList.add('in-call');
   renderCall();
   if (!trial && L.pack) stageCards(L, L.stage);
+  if (text) openType('', 'say', { quiet: true });
   wake(true);
   const { models, vad } = early || { models: loadModels(), vad: loadVad() };
   const go = async () => {
-    await Snd.startMic(f => { if (S.L === L && L.ear && !L.paused && !L.failed) L.ear.push(f); });
-    let net = null;
-    try { const buf = await vad; net = buf ? new Hear.Vad(buf.slice(0)) : null; } catch {}
-    L.ear = makeEar(L, net);
+    if (!L.text) {
+      await Snd.startMic(f => { if (S.L === L && L.ear && !L.paused && !L.failed) L.ear.push(f); });
+      let net = null;
+      try { const buf = await vad; net = buf ? new Hear.Vad(buf.slice(0)) : null; } catch {}
+      if (!L.text) L.ear = makeEar(L, net);
+    }
     const m = await models;
     if (!trial && !L.pack && m.ok) await waitPack(L, lesson);
     if (S.L !== L || L.ended || L.paused || L.failed) return;
     if (!m.ok && !m.net) return fatal(m.why);
     Live.connect();
   };
-  go().catch(err => fatal(micError(err)));
+  go().catch(err => noMic(err));
   requestAnimationFrame(loop);
 }
 // hold-to-talk: the same ear, the button says where the phrase begins and ends
@@ -1313,6 +1329,8 @@ function micError(err) {
   if (n === 'NotReadableError' || n === 'AbortError') return 'Микрофон занят другой программой. Закрой её и попробуй ещё раз.';
   return 'Не получилось включить микрофон. Обнови страницу или открой сайт в другом браузере.';
 }
+// the lesson can go on in writing
+function noMic(err) { fatal(micError(err), 'Микрофон не включился', '<button class="btn glass wide" data-act="by-text">Отвечать письменно</button>'); }
 function startClock() {
   const L = S.L;
   clearInterval(L.tick);
@@ -1362,7 +1380,7 @@ function appSay(L, text) {
 }
 function flushSoft(L, now) {
   if (L.finishing) L.soft = [];
-  if (!L.soft.length || !Live.ready || L.paused || L.failed || L.typing || L.ptt || (L.ear && L.ear.state !== 'idle')) return;
+  if (!L.soft.length || !Live.ready || L.paused || L.failed || typingNow(L) || inkNow(L) || L.ptt || (L.ear && L.ear.state !== 'idle')) return;
   const ok = calm(L) && now - Math.max(L.lastEnd, L.lastIn) > 1200;
   // the student is about to answer a task: that comes first
   const busy = isTask(L.on) && !answered(L.on) && now - L.lastEnd < 9000;
@@ -1399,7 +1417,7 @@ function stuckTest(L, now) {
 // If the student is silent, the teacher helps them, gently.
 function watch(L, now) {
   flushSoft(L, now);
-  if (!Live.ready || L.ended || L.paused || L.failed || L.typing || L.ptt || (L.ear && L.ear.state !== 'idle')) return;
+  if (!Live.ready || L.ended || L.paused || L.failed || typingNow(L) || inkNow(L) || L.ptt || (L.ear && L.ear.state !== 'idle')) return;
   const u = L.utt, t = L.turn, talking = t && !t.done;
   if (u && u.over && !u.done && (!u.raw || u.junk && u.voiced < 450) && !talking) {
     // a noise cut the teacher off
@@ -1416,14 +1434,15 @@ function watch(L, now) {
     L.kickAt = now;
     L.kicks++;
     const text = owed ? MSG.reply(owed.slice(0, 300)) : MSG.goOn;
-    if (L.kicks === 1) say(L, text);
+    // what the teacher has put up before it fell silent is on the screen already: it stays
+    if (L.kicks === 1) { acted(L); say(L, text); }
     else if (L.kicks === 2) { Live.after = text; Live.planned = true; Live.connect(); paintStatus(); }
     else fatal('Преподаватель перестал отвечать. Нажми «Попробовать снова», и он продолжит с того же места.');
     return;
   }
   // nothing is owed: the teacher finished and waits for the student
-  if (!L.live || (!L.hold && !L.mic) || !$('#veil').hidden || pop || L.peek || L.soft.length) return;
-  const lv = levelNow(L), wait = (L.hold ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
+  if (!L.live || (!L.hold && !L.mic && !L.text) || !$('#veil').hidden || pop || L.peek && L.peek.k !== 'ink' || L.soft.length) return;
+  const lv = levelNow(L), slow = isTask(L.on) && !answered(L.on) && (L.on.kind === 'write' || L.on.kind === 'draw') || !!L.peek, wait = (slow ? 50000 : L.hold || L.text ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
   if (now - Math.max(since, L.pokeAt) < wait) return;
   if (L.pokes >= 3) return pauseLesson('away');
   L.pokes++;
@@ -1469,7 +1488,7 @@ function endLesson(how) {
 }
 const sheet = (role, title, body, buttons) => `<div class="sheet" role="${role}" aria-modal="true" aria-labelledby="shh"><h3 id="shh">${title}</h3><p>${body}</p>${buttons}</div>`;
 function openVeil(html) { const v = $('#veil'); if (!v) return; v.innerHTML = html; tidy(v); v.hidden = false; }
-function fatal(msg) {
+function fatal(msg, title = 'Урок остановился', extra = '') {
   const L = S.L;
   if (!L || L.ended || !$('#veil')) return;
   L.failed = true;
@@ -1479,7 +1498,7 @@ function fatal(msg) {
   if (L.turn && !L.turn.done) stopTurn(L, L.turn);
   Snd.duck(false);
   if (L.ear) L.ear.reset();
-  openVeil(sheet('alertdialog', 'Урок остановился', esc(msg), '<button class="btn wide" data-act="retry">Попробовать снова</button><button class="btn glass wide" data-act="quit">Выйти</button>'));
+  openVeil(sheet('alertdialog', title, esc(msg), `<button class="btn wide" data-act="retry">Попробовать снова</button>${extra}<button class="btn glass wide" data-act="quit">Выйти</button>`));
   paintStatus();
 }
 // iPhone stops the sound when a call comes in or the app is hidden: the lesson waits on a pause
@@ -1514,12 +1533,12 @@ function reopen(L) {
   Live.closing = false;
   Live.tries = 0;
   const live = Snd.stream && Snd.stream.getAudioTracks().some(t => t.readyState === 'live');
-  if (live) return Live.connect();
+  if (live || L.text) return Live.connect();
   try { Snd.node && Snd.node.disconnect(); } catch {}
   Snd.startMic(f => { if (S.L === L && L.ear && !L.paused && !L.failed) L.ear.push(f); }).then(async () => {
     if (!L.ear) { let net = null; try { const b = await loadVad(); net = b ? new Hear.Vad(b.slice(0)) : null; } catch {} L.ear = makeEar(L, net); }
     if (S.L === L && !L.ended && !L.paused) Live.connect();
-  }).catch(err => fatal(micError(err)));
+  }).catch(err => noMic(err));
 }
 function resumeLesson() {
   const L = S.L;
@@ -1531,6 +1550,7 @@ function resumeLesson() {
   L.paused = false;
   seen(L);
   if (Live.everReady) Live.after = L.ending ? MSG.end : MSG.back;
+  if (L.text) openType('', 'say', { quiet: true });
   reopen(L);
   if (L.live) startClock();
   paintStatus();

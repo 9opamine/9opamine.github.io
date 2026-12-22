@@ -87,8 +87,8 @@ function taskRow(it) {
   const s = vis(it).state, ask = it.k === 'q' || it.open, fin = s === 'ok' || s === 'bad', st = ask ? (fin ? 'done' : 'todo') : fin ? s : s === 'try' ? 'try' : 'todo';
   const gap = /_{2,}/.test(it.prompt), mine = String(it.answers ? selText(it, [...it.sel, ...it.bad].sort()) : it.options[it.picked] || it.said || '').trim();
   const p = gapHTML(it.prompt, !ask && fin && gap && it.kind !== 'translate' ? it.answer : '', st === 'ok');
-  const sub = st === 'todo' ? 'Ждёт ответа' : st === 'try' ? 'Ещё одна попытка' : st === 'bad' && mine && cmpNorm(mine) !== cmpNorm(it.answer) ? `Твой ответ: ${esc(mine)}` : !ask && !gap && it.answer ? esc(it.answer) : '';
-  return `<button class="tk ${st}" data-act="tk" data-v="${it.uid}"><i class="tk-i">${st === 'ok' || st === 'done' ? IC.check : st === 'bad' ? IC.x : ''}</i><span><b>${p}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  const sub = st === 'todo' ? 'Ждёт ответа' : st === 'try' ? 'Ещё одна попытка' : st === 'bad' && mine && cmpNorm(mine) !== cmpNorm(it.answer) ? `Твой ответ: ${esc(mine)}` : !ask && !gap && it.answer ? esc(it.answer) : it.kind === 'write' && it.said ? esc(it.said) : '';
+  return `<button class="tk ${st}" data-act="tk" data-v="${it.uid}"><i class="tk-i">${st === 'ok' || st === 'done' ? IC.check : st === 'bad' ? IC.x : ''}</i><span><b>${p}</b>${sub ? `<small>${sub}</small>` : ''}${it.img ? `<img class="ink" src="${it.img}" alt="Твой рисунок">` : ''}</span></button>`;
 }
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m > 1 && m < 5 && (h < 12 || h > 14) ? b : c; };
 function tasksHTML(L) {
@@ -101,7 +101,7 @@ function talkHTML(L) {
   const list = L.log.filter(e => e.x);
   if (!list.length) return blankHTML(IC.chat, 'Здесь будет весь разговор', 'Каждую фразу можно перечитать и перевести.');
   const en = x => /[a-z]{2}/i.test(x);
-  return `<div class="d-talk" data-tr>${list.map(e => e.r !== 't' ? `<p class="s-line">${esc(e.x)}</p>` : `<div class="tl"><p class="t-line" data-id="${e.id}">${esc(e.x)}</p>${en(e.x) ? `<button class="ib sm" data-act="tl-tr" data-v="${e.id}" aria-pressed="${!!(e.tr || e.trBusy) && !e.trHide}" aria-label="Перевод фразы" title="Перевод фразы">${IC.tr}</button>` : ''}${e.trHide ? '' : e.tr ? `<p class="tr">${esc(e.tr)}</p>` : e.trBusy ? skelHTML(1 + Math.min(2, e.x.length / 60 | 0), 'tr') : ''}</div>`).join('')}</div>`;
+  return `<div class="d-talk" data-tr>${list.map(e => e.img ? `<img class="ink" src="${e.img}" alt="Мой рисунок">` : e.r !== 't' ? `<p class="s-line">${esc(e.x)}</p>` : `<div class="tl"><p class="t-line" data-id="${e.id}">${esc(e.x)}</p>${en(e.x) ? `<button class="ib sm" data-act="tl-tr" data-v="${e.id}" aria-pressed="${!!(e.tr || e.trBusy) && !e.trHide}" aria-label="Перевод фразы" title="Перевод фразы">${IC.tr}</button>` : ''}${e.trHide ? '' : e.tr ? `<p class="tr">${esc(e.tr)}</p>` : e.trBusy ? skelHTML(1 + Math.min(2, e.x.length / 60 | 0), 'tr') : ''}</div>`).join('')}</div>`;
 }
 const leftText = L => { const m = Math.max(0, Math.ceil((L.len * 60000 - L.elapsed) / 60000)); return `${m} ${plural(m, 'минута', 'минуты', 'минут')}`; };
 function paintDrawer(fresh) {

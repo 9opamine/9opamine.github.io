@@ -1,7 +1,8 @@
 'use strict';
 // The screens around the lesson and everything the student does with a finger, a mouse or the keyboard.
 const lvText = () => S.level === '?' ? 'Не знаю' : S.level === 'A0' ? 'С нуля' : `${S.level} · ${(LV_NAME[S.level] || '').toLowerCase()}`;
-const ansAbout = () => S.answer === 'hold' ? 'Держи кнопку, пока говоришь: преподаватель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если преподаватель перебивает, пока ты думаешь, выбери «Держу кнопку».';
+const ansAbout = () => S.answer === 'type' ? 'Преподаватель говорит, ты отвечаешь текстом. Микрофон не понадобится, а включить его можно прямо на уроке.' : S.answer === 'hold' ? 'Держи кнопку, пока говоришь: преподаватель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если преподаватель перебивает, пока ты думаешь, выбери «По кнопке».';
+const ANSWERS = [['auto', 'Голосом'], ['hold', 'По кнопке'], ['type', 'Письменно']];
 const nWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 const nUrok = n => nWord(n, 'урок', 'урока', 'уроков');
 // the line on top of a page stands exactly where the line of the lesson stands
@@ -45,7 +46,7 @@ function renderSettings() {
     </div>
     <p class="gnote">${S.trial ? 'Поменяй уровень, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
     <h2 class="gh" id="ans-h">Как отвечать преподавателю</h2>
-    <div class="seg" data-i="${S.answer === 'hold' ? 1 : 0}" role="radiogroup" aria-labelledby="ans-h"><button role="radio" aria-checked="${S.answer !== 'hold'}" data-act="answer" data-v="auto">Просто говорю</button><button role="radio" aria-checked="${S.answer === 'hold'}" data-act="answer" data-v="hold">Держу кнопку</button></div>
+    <div class="seg" data-i="${Math.max(0, ANSWERS.findIndex(x => x[0] === S.answer))}" style="--n:3" role="radiogroup" aria-labelledby="ans-h">${ANSWERS.map(([v, x]) => `<button role="radio" aria-checked="${(S.answer || 'auto') === v}" data-act="answer" data-v="${v}">${x}</button>`).join('')}</div>
     <p class="gnote" id="ans-about">${ansAbout()}</p>
     <h2 class="gh" id="thm-h">Оформление</h2>
     <div class="seg" id="thm" data-i="${S.theme === 'dark' ? 2 : S.theme === 'light' ? 1 : 0}" style="--n:3" role="radiogroup" aria-labelledby="thm-h">${[['', 'Системное'], ['light', 'Светлое'], ['dark', 'Тёмное']].map(([v, x]) => `<button role="radio" aria-checked="${(S.theme || '') === v}" data-act="look" data-v="${v}">${x}</button>`).join('')}</div>
@@ -180,6 +181,7 @@ const ACT = {
   'gate-who'(b, v) { Gate.who(v); },
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
+  'gate-text'() { Gate.leave(true); },
   settings() { renderSettings(); toTop(); },
   words() { renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes'); toTop(); },
   wtab(b, v) { renderWords(v); },
@@ -197,10 +199,10 @@ const ACT = {
   pick(b, v) { S.pick = v; save(); renderHome(); toTop(); },
   open(b, v) { const h = S.history[Number(v)]; if (h) { renderReport(h, false); toTop(); } },
   answer(b, v) {
-    S.answer = v === 'hold' ? 'hold' : 'auto';
+    S.answer = ANSWERS.some(x => x[0] === v) ? v : 'auto';
     save();
     const sg = b.closest('.seg'), ab = $('#ans-about');
-    sg.dataset.i = S.answer === 'hold' ? '1' : '0';
+    sg.dataset.i = String(ANSWERS.findIndex(x => x[0] === S.answer));
     for (const x of sg.children) x.setAttribute('aria-checked', String(x.dataset.v === S.answer));
     if (ab) ab.textContent = ansAbout();
   },
@@ -226,6 +228,7 @@ const CALL = {
     const o = it.options[oi], ok = cmpNorm(o) === cmpNorm(it.answer);
     // a tap on a card that is not the one the teacher talks about brings it back into the talk
     if (L.on !== it) { L.on = it; L.front = it; }
+    acted(L);
     // several answers: each tap adds one or takes it away, the button under them sends the answer
     if (it.answers) { it.sel = it.sel.includes(oi) ? it.sel.filter(i => i !== oi) : [...it.sel, oi].sort((p, q) => p - q); seen(L); return paintBoard(); }
     it.picked = oi;
@@ -243,6 +246,7 @@ const CALL = {
     const it = L.view.find(x => String(x.uid) === v);
     if (!it || answered(it) || !it.sel.length || L.failed || L.paused) return;
     const ok = allGood(it, it.sel), x = selText(it, it.sel);
+    acted(L);
     L.saidAt = Date.now();
     L.confused = 0;
     seen(L);
@@ -259,7 +263,14 @@ const CALL = {
   },
   mic(L) { if (!L.hold) setMic(!L.mic); },
   type() { openType('', 'say'); },
-  'type-close'() { closeType(); },
+  'type-close'(L) { if (L.text) voiceOn(); else closeType(); },
+  'by-text'() { textOn(); },
+  ink() { openSheet(); },
+  pen(L, b) { const p = padNow(); if (p) p.use(+b.dataset.v); },
+  'ink-undo'() { const p = padNow(); if (p) p.undo(); },
+  'ink-send'() { showInk(); },
+  'ink-close'() { closeSheet(); },
+  'veil-close'() { hideVeil(); },
   fix(L) { const e = lastS(L); L.fixing = e; openType(e ? e.x : '', 'fix'); },
   // the link in the line under the captions: the last answer was heard wrong, the student says it again
   redo(L) { const c = lastDone(L, null); if (!c || L.failed || L.paused) return; seen(L); say(L, () => `[${takeBack(L, '', c)}]`); paintCaps(); },
@@ -337,35 +348,6 @@ document.addEventListener('click', e => {
   if (ACT[act]) ACT[act](b, v, e);
   else if (S.L && CALL[act]) CALL[act](S.L, b, v);
 });
-document.addEventListener('submit', e => {
-  e.preventDefault();
-  const L = S.L, i = $('#c-text');
-  if (e.target.dataset.form !== 'type' || !L || !i) return;
-  const x = i.value.trim(), mode = L.typing;
-  if (!x) return;
-  seen(L, true);
-  i.value = '';
-  closeType();
-  L.confused = 0;
-  L.saidAt = Date.now();
-  if (mode === 'fix') {
-    const was = L.fixing && L.log.includes(L.fixing) ? L.fixing : lastS(L), old = was ? was.x : '';
-    L.fixing = null;
-    if (old === x) return;
-    // a task that was marked by these words is marked again, by the right ones
-    const c = L.lastCheck && L.lastCheck.log === was ? lastDone(L, null) : null;
-    if (was) was.x = x; else addLog('s', x);
-    if (L.utt && L.utt.log === was) { L.utt.text = L.utt.full = x; L.utt.redo = true; }
-    say(L, () => `[You misheard the student: they did not say «${old}» but «${x}». ${takeBack(L, x, c)}]`);
-    paintCaps();
-    return;
-  }
-  const e1 = addLog('s', x), m = misheard(x), c = m && m.sure ? lastDone(L, e1) : null;
-  if (L.utt) L.utt.done = true;
-  if (c) say(L, () => `[${takeBack(L, m.rest, c)}]`);
-  else say(L, () => { autoCheck(L, x); return x; });
-  paintCaps();
-});
 document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.input === 'name') { S.name = e.target.value.trim().slice(0, 40); save(); } });
 // selected text gets a "Перевести" button; Escape, scrolling or turning the phone closes the word card
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(paintSelBar, 250); });
@@ -388,7 +370,7 @@ const inField = e => !!(e.target.closest && e.target.closest('input,textarea,sel
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (pop) return closePop();
-    if (S.L && S.L.typing) return closeType();
+    if (S.L && S.L.typing) return S.L.text ? $('#c-text').blur() : closeType();
     if (S.L && !$('#menu').hidden) return openClock(false);
     if (S.L && drawerTab()) return closeDrawer();
     if (S.L && Caps.open) return Caps.hide();
@@ -396,10 +378,10 @@ document.addEventListener('keydown', e => {
     if (S.screen === 'gate') return ACT.home();
   }
   const L = S.L;
-  if (!L || L.ended || L.typing || e.altKey || e.ctrlKey || e.metaKey || inField(e) || !$('#veil').hidden) return;
+  if (!L || L.ended || e.altKey || e.ctrlKey || e.metaKey || inField(e) || !$('#veil').hidden) return;
   if (L.hold && e.code === 'Space') { e.preventDefault(); if (!e.repeat) pttDown(); return; }
   if (e.repeat) return;
-  if (/^[a-zа-яё]$/i.test(e.key)) { e.preventDefault(); return openType(e.key, 'say'); }
+  if (/^[a-zа-яё]$/i.test(e.key)) { e.preventDefault(); const i = $('#c-text'), x = typeOn() ? i.value + e.key : e.key; openType(x, L.typing || 'say'); i.dispatchEvent(new Event('input', { bubbles: true })); return; }
   // the arrows change the card on the board
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && L.view.length) {
     e.preventDefault();
@@ -471,6 +453,7 @@ window.addEventListener('resize', () => {
     const L = S.L;
     if (!L || S.screen !== 'call') return;
     for (const w of L.wins) { const el = $(`.win[data-w="${w.id}"]`); Object.assign(w, clampGeo(w, el ? el.offsetHeight : 0)); }
+    if (typeOn()) sizeType();
     Caps.size();
     placeLight();
     paintBoard();
@@ -490,7 +473,7 @@ function fitViewport() {
   if (!vv) return;
   r.setProperty('--vvh', vv.height + 'px');
   r.setProperty('--vvt', vv.offsetTop + 'px');
-  if (S.L && Caps.v) { Caps.size(); placeLight(); }
+  if (S.L && Caps.v) { Caps.size(); placeLight(); if (typeOn()) sizeType(); }
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 fitViewport();
