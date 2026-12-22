@@ -1,7 +1,8 @@
 'use strict';
 // The call. The teacher's light stands in the middle, its words are under it, three buttons below. A card comes when the
-// teacher speaks about it: the light moves up and the card takes the middle. Everything else waits behind the two small
-// buttons at the top. Each part has its own place, so nothing pushes anything else; what moves, moves by transforms.
+// teacher speaks about it: the light sinks below the edge of the screen and the card takes the middle. Everything else
+// waits behind the small buttons at the top. Each part has its own place, so nothing pushes anything else; what moves,
+// moves by transforms.
 
 function renderCall() {
   const L = S.L, t = L.t;
@@ -9,19 +10,22 @@ function renderCall() {
   document.title = `${L.lesson.t} · ${BRAND}`;
   const cb = (act, ic, label, cls = '', attrs = '') => `<button class="cb ${cls}" data-act="${act}" ${attrs}><i>${ic}</i><span>${label}</span></button>`;
   const item = (act, ic, x, v = '') => `<button role="menuitem" data-act="${act}"${v ? ` data-v="${v}"` : ''}><span>${x}</span>${ic}</button>`;
-  app.innerHTML = `<div class="call${L.hold ? ' hold' : ''}" style="${tv(t)}" data-type="false" data-card="false">
+  app.innerHTML = `<div class="call${L.hold ? ' hold' : ''}" style="${tv(t)}" data-type="false" data-card="false" data-pins="false">
+    <canvas class="c-light" id="c-light" aria-hidden="true"></canvas>
     <header class="c-top">
       <ol class="c-steps" id="c-steps" aria-label="Шаги урока">${stageList(L).map(([, x]) => `<li><span class="vh">${x}</span></li>`).join('')}</ol>
       ${LOGO}<p class="c-step" id="c-step"></p>
       <div class="c-acts">
         <button class="ib" id="c-notes" data-act="drawer" data-v="notes" aria-label="Конспект, задания и весь разговор" hidden>${IC.notes}</button>
+        ${themeBtn()}
         <button class="ib" id="c-clock" data-act="clock" aria-haspopup="menu" aria-expanded="false" aria-label="Время и пауза"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle class="ck0" cx="12" cy="12" r="8.5"/><circle class="ck1" id="ck1" cx="12" cy="12" r="8.5" pathLength="100"/><path d="M12 7.8V12l2.8 1.8"/></svg></button>
       </div>
       <div class="menu glass" id="menu" role="menu" hidden><p>Осталось <b id="c-time">${mmss(L.len * 60000)}</b></p>${item('type', IC.kb, 'Написать ответ')}${item('drawer', IC.chat, 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Пауза')}</div>
     </header>
+    <section class="pins" id="pins" aria-label="Закреплённые карточки"></section>
     <main class="c-talk" id="c-talk">
       <div class="c-mid">
-        <div class="c-orb" id="c-orb">${orbHTML(t, 'xl')}<canvas id="orb-gl" aria-hidden="true"></canvas></div>
+        <div class="c-orb">${orbHTML(t, 'xl')}</div>
         <section class="board" id="board" aria-label="Доска">
           <div class="b-view" id="b-view"></div>
           <div class="b-bar"><div class="b-dots" id="b-dots" role="tablist" aria-label="Карточки на доске"></div><button class="ib sm" id="b-pin" data-act="pin" hidden>${IC.pin}</button></div>
@@ -32,13 +36,12 @@ function renderCall() {
     </main>
     <footer class="c-foot">
       <div class="btns" id="btns">
-        ${cb('confused', IC.help, 'Непонятно')}
+        ${cb('confused', IC.help, 'Непонятно', 'q')}
         ${L.hold ? cb('ptt', `<b class="ring"></b>${IC.mic}`, 'Держи и говори', 'mic', 'id="mic"') : cb('mic', `<b class="ring"></b>${IC.mic}`, 'Микрофон', 'mic', 'id="mic" aria-pressed="true"')}
         ${cb('end', IC.end, 'Завершить', 'end')}
       </div>
       <form class="type" data-form="type" hidden><button class="ib" type="button" data-act="type-close" aria-label="Закрыть">${IC.x}</button><input id="c-text" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="400" aria-label="Ответ текстом"><button class="ib go" type="submit" aria-label="Отправить">${IC.send}</button></form>
     </footer>
-    <section class="pins" id="pins" aria-label="Закреплённые карточки"></section>
     <div class="wins" id="wins"></div>
     <div class="dim" id="dim" data-act="drawer-close" hidden></div>
     <aside class="drawer glass" id="drawer" role="dialog" aria-label="Записи урока" hidden></aside>
@@ -46,23 +49,35 @@ function renderCall() {
     <div class="veil" id="veil" hidden></div>
   </div>`;
   Caps.start();
-  L.orb = window.Orb ? new Orb($('#orb-gl'), t.o, { mode: 'wait', dark: true }) : null;
+  L.orb = window.Orb ? new Orb($('#c-light'), t.o, { mode: 'wait' }) : null;
+  placeLight(true);
+  Theme.put();
   paintBoard();
   paintMic();
   paintCaps();
   paintNotes();
 }
 
+// where the light stands: a ball in the middle while you only talk, or below the edge of the screen under a card
+function placeLight(now) {
+  const L = S.L, call = $('.call'), mid = $('.c-mid');
+  if (!L || !L.orb || !L.orb.ok || !mid) return;
+  const W = call.clientWidth, H = call.clientHeight;
+  if (call.dataset.card === 'true') { const R = Math.max(480, W * 1.35); return L.orb.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(210, 96 + W * 0.09), b: 0, h: 1 }, now); }
+  const c = call.getBoundingClientRect(), m = mid.getBoundingClientRect(), r = Math.round(Math.max(48, Math.min(m.width * 0.29, m.height * 0.35, 150)));
+  L.orb.place({ x: m.left - c.left + m.width / 2, y: m.top - c.top + m.height * 0.5, r, g: r * 1.05, b: 1, h: 0 }, now);
+}
+
 // ---------- the captions ----------
 // The words of the teacher stand in their places before they are heard and light up with the voice, so a line never
-// jumps. The newest line stays at the bottom; what was said before slides up. With the mouse over them the captions
-// open upwards and show the whole talk.
+// jumps. What is being said now is bright, what has been said is grey. The newest line stays at the bottom; what was
+// said before slides up. With the mouse over them the captions open upwards and show the whole talk.
 const Caps = {
   v: null, l: null, box: null, open: false, away: false, over: false, t: 0, y: -1, key: '', pad: 0,
   start() {
     const box = this.box = $('#caps'), v = this.v = $('#caps-v');
     this.l = $('#caps-l');
-    Object.assign(this, { open: false, away: false, over: false, y: -1, key: '', pad: 0 });
+    Object.assign(this, { open: false, away: false, over: false, y: -1, key: '', pad: 0, snap: 0 });
     clearTimeout(this.t);
     this.size();
     const wait = (ms, run) => { clearTimeout(this.t); this.t = setTimeout(run, ms); };
@@ -97,14 +112,29 @@ const Caps = {
     const { v, l } = this, ref = l.lastElementChild, a = ref ? ref.offsetTop - v.scrollTop : 0;
     if (change) change();
     if (!this.away) v.scrollTop = this.end();
+    this.trim();
     const on = ref && ref.isConnected ? ref : null, d = on ? a - (on.offsetTop - v.scrollTop) : 0;
     if (Math.abs(d) > 1 && Math.abs(d) < 600) move(l, [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: 620, composite: 'add' });
+  },
+  // the top edge never cuts a line in half: it moves down to a whole line. When the student has answered, what does not
+  // fit above the answer is not shown at all
+  trim() {
+    const { v, l, box } = this, top = v.scrollTop + v.clientHeight - box.clientHeight, lh = parseFloat(getComputedStyle(l).lineHeight) || 30, last = l.lastElementChild;
+    let snap = 0;
+    for (const el of this.open ? [] : l.children) {
+      const y = el.offsetTop, h = el.offsetHeight, part = y < top - 1 && y + h > top;
+      el.classList.toggle('cut', el !== last && y < top - 1);
+      if (part && el === last) snap = Math.max(0, Math.min(box.clientHeight, y + Math.ceil((top - y - 1) / lh) * lh - top));
+    }
+    if (this.snap !== snap) { this.snap = snap; v.style.setProperty('--snap', Math.round(snap) + 'px'); }
   },
   show() {
     const { v } = this;
     if (this.open || !v || !v.isConnected || this.end() + v.clientHeight - this.box.clientHeight <= this.pad + 6) return;
     this.open = true;
+    this.trim();
     $('#c-talk').classList.add('open');
+    $('.call').dataset.talk = 'true';
     this.size();
   },
   hide() {
@@ -113,6 +143,7 @@ const Caps = {
     this.open = false;
     this.away = false;
     $('#c-talk').classList.remove('open');
+    delete $('.call').dataset.talk;
     this.glide(() => this.size());
   }
 };
@@ -127,12 +158,20 @@ function capItem(r) {
 // the first n words are heard
 function light(el, n) {
   for (let k = 0; el._on < n && el._on < el._w.length; k++) { const s = el._w[el._on++]; if (k) s.style.transitionDelay = k * 34 + 'ms'; s.classList.add('on'); }
+  // the thought that is being said stays bright, the ones before it go grey
+  const q = el._on ? el._w[el._on - 1]._q : 0;
+  if (el._q !== q) { el._q = q; for (const s of el._w) s.classList.toggle('past', s._q < q); }
 }
+const STOP = /[.!?…]["»”')\]]*$/;
 function drawTurn(t) {
   const el = t.el, p = el.firstChild, sp = el._w, cut = t.done && t.state === 'cut', ws = cut ? t.words.filter(w => w.t < t.stopAt - 0.05) : t.words;
+  let q = 0, len = 0;
   ws.forEach((w, i) => {
     let s = sp[i];
     if (!s) { s = document.createElement('span'); s.className = 'w'; sp.push(s); p.append(s, ' '); }
+    // a thought is a sentence of four words or more; "Отлично!" goes with what follows it
+    s._q = q;
+    if (++len > 3 && !w.gap && STOP.test(w.x)) { q++; len = 0; }
     const x = cut && i === ws.length - 1 && t.words.length > ws.length ? w.x.replace(/[,.;:–—-]+$/, '') + '…' : w.x;
     if (s._x === x) return;
     s._x = x;
@@ -312,7 +351,7 @@ function paintBoard() {
   const L = S.L, box = $('#b-view');
   if (!L || !box) return;
   const it = frontOf(L), cur = box._cur, call = $('.call'), pin = $('#b-pin');
-  call.dataset.card = String(!!it);
+  if (call.dataset.card !== String(!!it)) { call.dataset.card = String(!!it); placeLight(); Caps.glide(() => Caps.size()); }
   $('#board').inert = !it;
   paintDots(L, it);
   paintStages();
@@ -521,7 +560,7 @@ function pinBoard(v) {
   L.front = task || null;
   paintBoard();
   // the card flies from the middle to its new place
-  const el = winEl(w.id), r1 = el && el.getBoundingClientRect();
+  const el = winEl(w.id) || $(`.chip[data-v="${w.id}"]`), r1 = el && el.getBoundingClientRect();
   if (r0 && r1) { el.getAnimations().forEach(a => a.cancel()); move(el, [{ transform: `translate(${r0.left + r0.width / 2 - r1.left - r1.width / 2}px,${r0.top + r0.height / 2 - r1.top - r1.height / 2}px) scale(1.15)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: SPRING }); }
 }
 function winPlace(L) {
@@ -536,7 +575,7 @@ function closeWin(id) {
   if (a) a.onfinish = done; else done();
 }
 // a pinned card the teacher speaks about
-const glow = id => move(winEl(id), [{ transform: 'none' }, { transform: 'scale(1.035)' }, { transform: 'none' }], { duration: 900 });
+const glow = id => move(winEl(id) || $(`.chip[data-v="${id}"]`), [{ transform: 'none' }, { transform: 'scale(1.035)' }, { transform: 'none' }], { duration: 900 });
 function winMin(id) { const L = S.L, w = L && L.wins.find(x => x.id === id); if (w) { w.min = !w.min; paintWins(); } }
 // from the side into a window and back: the card flies between the two places
 function winDock(id, on) {
@@ -546,13 +585,43 @@ function winDock(id, on) {
   w.docked = on;
   paintWins();
 }
-function winHTML(w, dock) {
+function winHTML(w, dock, tab) {
   const it = w.it, btn = (act, label, icon, extra = '') => `<button class="wb" data-act="${act}" data-v="${w.id}" aria-label="${label}" title="${label}"${extra}>${icon}</button>`;
-  return `<header class="win-h"><p class="win-t">${esc(it.title || tabName(it))}</p>${dock ? '' : btn('win-min', w.min ? 'Развернуть' : 'Свернуть', w.min ? IC.chevD : IC.minus, ` aria-expanded="${!w.min}"`)}${btn('win-x', 'Открепить', IC.x)}</header><div class="win-c"><div class="bd" data-tr>${boardHTML(it, true)}</div></div>${dock ? '' : '<span class="win-rs" aria-hidden="true"></span>'}`;
+  return `<header class="win-h"><p class="win-t">${esc(it.title || tabName(it))}</p>${dock ? '' : btn('win-min', w.min ? 'Развернуть' : 'Свернуть', w.min ? IC.chevD : IC.minus, ` aria-expanded="${!w.min}"`)}${tab ? btn('win-x', 'Открепить', IC.pinOff) + btn('chip', 'Закрыть', IC.x) : btn('win-x', 'Открепить', IC.x)}</header><div class="win-c"><div class="bd" data-tr>${boardHTML(it, true)}</div></div>${dock ? '' : '<span class="win-rs" aria-hidden="true"></span>'}`;
+}
+// a phone has no room for windows: pinned cards are small tabs under the top line, and a tap opens one over the lesson
+function paintChips(L, fl, dk) {
+  const open = L.wins.find(w => w.id === L.chip) || null;
+  for (const n of [...fl.children, ...dk.children]) if (n.matches('.win:not(.tab)')) n.remove();
+  const h = L.wins.map(w => `<button class="chip lens" type="button" data-act="chip" data-v="${w.id}">${esc(w.it.title || tabName(w.it))}</button>`).join('');
+  if (dk._h !== h) { dk._h = h; dk.innerHTML = h; }
+  for (const b of dk.children) b.setAttribute('aria-expanded', String(!!open && b.dataset.v === String(open.id)));
+  let n = $('.win.tab', fl);
+  if (n && !(open && n.dataset.w === String(open.id))) {
+    const old = n, a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 160, fill: 'forwards' });
+    old.classList.add('out');
+    if (a) a.onfinish = () => old.remove(); else old.remove();
+    n = null;
+  }
+  if (!open || n) return;
+  n = document.createElement('section');
+  n.className = 'win glass tab';
+  n.dataset.w = String(open.id);
+  n.setAttribute('aria-label', tabName(open.it));
+  n.innerHTML = winHTML(open, true, true);
+  fl.append(n);
+  const c = $('.win-c', n);
+  c.addEventListener('scroll', () => tails(c), { passive: true });
+  tails(c);
+  move(n, [{ opacity: 0, transform: 'translateY(-10px) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING });
 }
 function paintWins() {
   const L = S.L, fl = $('#wins'), dk = $('#pins');
   if (!L || !fl) return;
+  const small = !pc();
+  $('.call').dataset.pins = String(small && !!L.wins.length);
+  if (small) return paintChips(L, fl, dk);
+  if (dk._h) { dk._h = ''; dk.innerHTML = ''; for (const n of fl.querySelectorAll('.tab')) n.remove(); }
   const big = wide(), have = new Map([...fl.children, ...dk.children].map(n => [n.dataset.w, n]));
   for (const w of L.wins) {
     const key = String(w.id), dock = big && w.docked, box = dock ? dk : fl, h = winHTML(w, dock);

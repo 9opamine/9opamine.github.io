@@ -2,7 +2,7 @@
 // What the lessons are made of: teachers, levels, the course, ready material
 // and the material Google's text model writes for each lesson.
 // ---------- setup ----------
-const VERSION = '30'; // changes with every release, so browsers take the new files
+const VERSION = '31'; // changes with every release, so browsers take the new files
 const DEFAULT_MODEL = 'gemini-4-live';
 // the lesson server keeps the Google key, so the page never asks for one
 const SERVER = 'https://ai-tutor.nazarpodvusochkui.workers.dev';
@@ -37,10 +37,13 @@ const IC = {
   book: sv('<path d="M5 19V6a2.5 2.5 0 0 1 2.5-2.5H19v13H7.5A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5H19"/><path d="M9 8h6"/>'),
   clock: sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pin: sv('<path d="M12 16.5V21"/><path d="M8.5 3.5h7M9.5 3.5v5.2L6.5 13v1.5h11V13l-3-4.3V3.5"/>'),
+  pinOff: sv('<path d="M12 16.5V21M9.6 4.2V3.5h5.9M14.5 3.5v5.2L17.5 13v1.5h-1M13 14.5H6.5V13l2.6-3.7M4 4l16 16"/>'),
   float: sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><rect x="11.5" y="11" width="6.5" height="5.5" rx="1.2"/>'),
   dock: sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M14.5 4.5v15"/>'),
   minus: sv('<path d="M6 12h12"/>', 'stroke-width="2.4"'),
   cards: sv('<rect x="3.5" y="6" width="11" height="13.5" rx="2.5"/><path d="M8 3.5h8.5A3.5 3.5 0 0 1 20 7v9"/>'),
+  sun: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.8M12 19.4v1.8M2.8 12h1.8M19.4 12h1.8M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M5.5 18.5l1.3-1.3M17.2 6.8l1.3-1.3"/>').replace('<svg', '<svg class="sun"'),
+  moon: sv('<path d="M20 14.3A8.4 8.4 0 0 1 9.7 4a8.4 8.4 0 1 0 10.3 10.3z"/>').replace('<svg', '<svg class="moon"'),
   menu: sv('<path d="M4 8.5h16"/><path d="M4 15.5h16"/>'),
   paw: sv('<circle cx="7.5" cy="9.5" r="1.5"/><circle cx="10.5" cy="6" r="1.5"/><circle cx="13.5" cy="6" r="1.5"/><circle cx="16.5" cy="9.5" r="1.5"/><path d="M12 11.5c-2.5 0-4.5 2.3-4.5 4.5 0 1.5 1.1 2.5 2.4 2.5.9 0 1.4-.4 2.1-.4s1.2.4 2.1.4c1.3 0 2.4-1 2.4-2.5 0-2.2-2-4.5-4.5-4.5z"/>'),
   more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>',
@@ -50,10 +53,10 @@ const IC = {
 
 // each teacher = a character, a Gemini voice and a colour; the face is an abstract orb
 const TEACHERS = [
-  { id: 'emma', f: true, ins: 'Эммой', name: 'Emma', ru: 'Эмма', voice: 'Aoede', tag: 'Спокойная', about: 'Объясняет медленно и по шагам. Подходит, если начинаешь с нуля или стесняешься говорить.', style: 'Patient and calm. Slow, clear structure, plenty of examples and encouragement; celebrate small wins.', o: ['#ffe6d6', '#ff8f66', '#d63f2c', '#ffb488'] },
-  { id: 'jake', ins: 'Джейком', name: 'Jake', ru: 'Джейк', voice: 'Puck', tag: 'Энергичный', about: 'Минимум теории, максимум живой речи. Разговорит даже самых стеснительных.', style: 'Energetic and friendly. Keep the conversation flowing with follow-up questions, natural everyday English and light humour; theory only when needed.', o: ['#dff0ff', '#4aa5ff', '#0b56c9', '#8cc6ff'] },
-  { id: 'mia', f: true, ins: 'Мией', name: 'Mia', ru: 'Мия', voice: 'Kore', tag: 'Для работы', about: 'Деловой английский, созвоны и собеседования. Не пропускает важные ошибки.', style: 'Precise and demanding but kind. Focus on accuracy and professional English (meetings, interviews, emails). Ask the student to repeat a corrected sentence.', o: ['#dcffec', '#3fdc92', '#0b7d4e', '#8df0bd'] },
-  { id: 'sam', ins: 'Сэмом', name: 'Sam', ru: 'Сэм', voice: 'Fenrir', tag: 'Весёлый', about: 'Сериалы, музыка, путешествия и сленг. Учит говорить так, как говорят в жизни.', style: 'Playful and relaxed. Use pop culture, travel and daily-life topics, teach natural phrases and idioms that suit the level, keep it fun.', o: ['#fff2cf', '#ffc54d', '#c97a06', '#ffd98a'] }
+  { id: 'emma', f: true, ins: 'Эммой', name: 'Emma', ru: 'Эмма', voice: 'Aoede', tag: 'Спокойная', about: 'Объясняет медленно и по шагам. Подходит, если начинаешь с нуля или стесняешься говорить.', style: 'Patient and calm. Slow, clear structure, plenty of examples and encouragement; celebrate small wins.', o: ['#ffd9b8', '#ff7d6b', '#f2497e', '#b89cff'] },
+  { id: 'jake', ins: 'Джейком', name: 'Jake', ru: 'Джейк', voice: 'Puck', tag: 'Энергичный', about: 'Минимум теории, максимум живой речи. Разговорит даже самых стеснительных.', style: 'Energetic and friendly. Keep the conversation flowing with follow-up questions, natural everyday English and light humour; theory only when needed.', o: ['#c4f1ff', '#45a8ff', '#2a5df0', '#a58bff'] },
+  { id: 'mia', f: true, ins: 'Мией', name: 'Mia', ru: 'Мия', voice: 'Kore', tag: 'Для работы', about: 'Деловой английский, созвоны и собеседования. Не пропускает важные ошибки.', style: 'Precise and demanding but kind. Focus on accuracy and professional English (meetings, interviews, emails). Ask the student to repeat a corrected sentence.', o: ['#d9fbe9', '#3ccf9b', '#0e8a73', '#7cc8ff'] },
+  { id: 'sam', ins: 'Сэмом', name: 'Sam', ru: 'Сэм', voice: 'Fenrir', tag: 'Весёлый', about: 'Сериалы, музыка, путешествия и сленг. Учит говорить так, как говорят в жизни.', style: 'Playful and relaxed. Use pop culture, travel and daily-life topics, teach natural phrases and idioms that suit the level, keep it fun.', o: ['#fff0a3', '#ffb23c', '#f7672a', '#ff7aa8'] }
 ];
 const LEVELS = [{ id: '?', chip: 'Не знаю' }, { id: 'A0', chip: 'С нуля' }, { id: 'A1', chip: 'A1' }, { id: 'A2', chip: 'A2' }, { id: 'B1', chip: 'B1' }, { id: 'B2', chip: 'B2' }, { id: 'C1', chip: 'C1' }];
 const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];

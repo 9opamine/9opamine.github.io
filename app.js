@@ -1,8 +1,5 @@
 'use strict';
 // The screens around the lesson and everything the student does with a finger, a mouse or the keyboard.
-const BRAND = 'studella';
-// the logo: while it is being drawn, the name itself. An <svg> put here will show up everywhere at once
-const LOGO = '<span class="logo">studella</span>';
 const lvText = () => S.level === '?' ? 'Не знаю' : S.level === 'A0' ? 'С нуля' : `${S.level} · ${(LV_NAME[S.level] || '').toLowerCase()}`;
 const ansAbout = () => S.answer === 'hold' ? 'Держи кнопку, пока говоришь: учитель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если учитель перебивает, пока ты думаешь, выбери «Держу кнопку».';
 const nWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
@@ -134,6 +131,7 @@ function renderWords(tab = 'dict') {
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
 const ACT = {
+  theme(b) { Theme.flip(b); },
   home() { renderHome(); toTop(); },
   start() { startLesson(); },
   settings() { renderSettings(); toTop(); },
@@ -209,6 +207,7 @@ const CALL = {
   tab(L, b, v) { const it = L.view.find(x => String(x.uid) === v); seen(L); if (!it) return; L.peek = null; L.front = it; paintBoard(); },
   pin(L, b, v) { pinBoard(v); },
   'win-x'(L, b, v) { closeWin(Number(v)); },
+  chip(L, b, v) { L.chip = L.chip === Number(v) ? 0 : Number(v); paintWins(); },
   'win-min'(L, b, v) { winMin(Number(v)); },
   'win-dock'(L, b, v) { winDock(Number(v), true); },
   'win-float'(L, b, v) { winDock(Number(v), false); },
@@ -242,6 +241,8 @@ document.addEventListener('click', e => {
   if (pop && !pop.el.contains(e.target)) closePop();
   // a tap outside the small menu closes it
   if (S.L && $('#menu') && !$('#menu').hidden && !e.target.closest('#menu,#c-clock')) openClock(false);
+  // a tap beside an open pinned card closes it
+  if (S.L && S.L.chip && !e.target.closest('.win.tab,.chip,.wpop')) { S.L.chip = 0; paintWins(); }
   // a tap beside a list closes it
   if (e.target.id === 'veil' && !S.L) { e.target.hidden = true; return; }
   const b = e.target.closest && e.target.closest('[data-act]');
@@ -386,6 +387,7 @@ window.addEventListener('resize', () => {
     if (!L || S.screen !== 'call') return;
     for (const w of L.wins) { const el = $(`.win[data-w="${w.id}"]`); Object.assign(w, clampGeo(w, el ? el.offsetHeight : 0)); }
     Caps.size();
+    placeLight();
     paintBoard();
     if ($('#b-view')._cur) tails($('#b-view')._cur);
   }, 80);
@@ -403,7 +405,7 @@ function fitViewport() {
   if (!vv) return;
   r.setProperty('--vvh', vv.height + 'px');
   r.setProperty('--vvt', vv.offsetTop + 'px');
-  if (S.L && Caps.v) Caps.size();
+  if (S.L && Caps.v) { Caps.size(); placeLight(); }
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 fitViewport();

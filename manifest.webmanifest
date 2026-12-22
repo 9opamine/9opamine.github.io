@@ -1,11 +1,11 @@
 {
-  "name": "studella — английский голосом",
-  "short_name": "studella",
+  "name": "Studella — английский голосом",
+  "short_name": "Studella",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f2f7",
-  "theme_color": "#f2f2f7",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "ru",
   "icons": [
     {
