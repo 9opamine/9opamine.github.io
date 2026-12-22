@@ -124,6 +124,11 @@ const Theme = {
 if (deviceDark.addEventListener) deviceDark.addEventListener('change', () => Theme.put());
 const themeBtn = (cls = 'ib') => `<button class="${cls} thb" type="button" data-act="theme">${IC.sun}${IC.moon}</button>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// a short word never stays alone at the end of a line: txt is esc for sentences
+const hang = x => { const f = y => y.replace(/(^|[ \u00a0(«])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0'); return f(f(String(x ?? ''))); };
+const txt = x => esc(hang(x));
+// the same for everything written on a page
+function tidy(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, x = hang(n.data); if (x !== n.data) n.data = x; } }
 const teacher = () => TEACHERS.find(t => t.id === S.teacher) || TEACHERS[0];
 // a teacher's colours for the styles: as they are, as numbers for see-through light, and one for text on a light or dark page
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));

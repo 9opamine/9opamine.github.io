@@ -64,8 +64,6 @@ const VOICE = {};
 // ---------- letters ----------
 // a heading whose letters come from both ends to the middle ("Stagger From Edges" of smoothui, MIT, see LICENSES.md).
 // parts: [text, is it the quiet part of the line]
-// a short word never stays alone at the end of a line
-const hang = x => x.replace(/(^|[ (])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0');
 function edges(tag, parts, cls = '', attrs = '') {
   parts = parts.map(([x, soft]) => [hang(x), soft]);
   const all = parts.map(p => p[0]).join(' '), n = [...all].length;
@@ -511,6 +509,7 @@ function renderHome() {
   document.title = `${BRAND} — английский голосом`;
   const h = homeNow();
   app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${h.trial ? firstHTML() + macHTML() : ''}${whoHTML()}${courseHTML(h)}${h.trial ? priceHTML() : ''}${faqHTML()}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  tidy(app);
   Theme.put();
   Land.open(h);
   Land.mine();
@@ -545,6 +544,7 @@ const LAND = {
     for (const x of s.querySelectorAll('button')) x.setAttribute('aria-selected', String(x === b));
     p.setAttribute('aria-labelledby', 'lv-' + v);
     p.innerHTML = topicsHTML(v);
+    tidy(p);
     [...p.children].forEach((x, k) => move(x, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: k * 22, fill: 'backwards' }));
   },
   soc(b, v) {

@@ -184,6 +184,7 @@ const Gate = {
     const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button>${note ? '' : '<p class="g-note">Браузер спросит разрешение</p>'}</div>`
       : step === 'hear' ? '<button class="link" data-act="gate-go">Начать без проверки</button>' : '';
     mid.innerHTML = `<p class="g-kick">${k}</p><h1>${h}</h1>${p ? `<p class="g-sub${note ? ' bad' : ''}">${esc(p)}</p>` : ''}${who}${foot}`;
+    tidy(mid);
     if (fresh) [...mid.children].forEach((n, i) => move(n, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: 50 * i, fill: 'backwards' }));
     if (this.sun && this.sun.ok) this.sun.fly(this.place(), 900);
   },

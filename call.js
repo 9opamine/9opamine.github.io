@@ -246,8 +246,9 @@ function paintCaps() {
 function redoLine(L) {
   const c = lastDone(L, null), it = c && c.it;
   if (!it || c.by === 'tap' || it.v || it.talk || (it.k === 'q' ? L.stage !== 'test' : it.state === 'ok' || Date.now() - c.at > 15000)) return '';
-  const x = it.options[it.picked] || (c.log && c.log.x) || '', cut = x.length > 26 ? x.slice(0, 24).replace(/\s+\S*$/, '') + '…' : x;
-  return `${cut ? `Услышано «${esc(cut.replace(/[.!?]+$/, ''))}».` : 'Ответ записан.'} <button class="tlink" data-act="redo">Исправить</button>`;
+  const x = String(it.options[it.picked] || (c.log && c.log.x) || '').trim().replace(/[.!?]+$/, '');
+  // on a narrow screen the words give way, never the button
+  return `<span class="heard">${x ? `Услышано «<span>${esc(x.length > 44 ? x.slice(0, 42).replace(/\s+\S*$/, '') + '…' : x)}</span>».` : 'Ответ записан.'} <button class="tlink" data-act="redo">Исправить</button></span>`;
 }
 // one quiet line under the captions, always in the same place: only what the student has to know now
 let tip = null;
@@ -280,14 +281,15 @@ const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'q' ? 'Те�
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
 function titleHTML(x) {
   const m = String(x).match(/^(.{2,40}?)\s*:\s+(.+)$/);
-  return m ? `${esc(m[1])}<span class="soft"><span class="vh">: </span>${esc(m[2])}</span>` : esc(x);
+  return m ? `${txt(m[1])}<span class="soft"><span class="vh">: </span>${txt(m[2])}</span>` : txt(x);
 }
-const marked = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/\*/g, '');
+const marked = x => txt(x).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/\*/g, '');
 // rules, scenes and words stand on one axis: the label on its left, the text on its right
 const rowsHTML = (rows, cls = '') => `<dl class="pr${cls}">${rows.map(([a, b, c]) => `<dt>${a}</dt><dd${c ? ` class="${c}"` : ''}>${b}</dd>`).join('')}</dl>`;
 function linesHTML(lines) {
-  const r = lines.map(x => { const m = String(x).match(/^([^→:—()]{1,34}?)\s*(?:→|—|:)\s+(.+)$/); return m ? [esc(m[1]), esc(m[2])] : ['', esc(x)]; });
-  return r.filter(x => x[0]).length < 2 ? `<ul class="ls">${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : rowsHTML(r, r.every(x => x[0].length <= 22 && x[1].length <= 22) ? ' ax' : '');
+  // two columns only when every line has a short name of its own; otherwise the lines stay sentences
+  const r = lines.map(x => String(x).match(/^([^→:—()]{1,18}?)\s*(?:→|—|:)\s+(.+)$/));
+  return r.length < 2 || r.some(m => !m) ? `<ul class="ls">${lines.map(x => `<li>${txt(x)}</li>`).join('')}</ul>` : rowsHTML(r.map(m => [txt(m[1]), txt(m[2])]), r.every(m => m[1].length <= 22 && m[2].length <= 22) ? ' ax' : '');
 }
 function sceneRow(x) {
   const s = String(x).trim(), m = s.match(/^([^:()]{1,24}):\s*(.+)$/);
@@ -301,9 +303,9 @@ const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
-    case 'rule': return `<h3>${titleHTML(it.title)}</h3>${linesHTML(it.lines)}${it.example ? `<p class="ex">${esc(it.example)}</p>` : ''}${hookHTML(it.hook)}`;
-    case 'scene': return `${it.title ? `<h3>${esc(it.title)}</h3>` : ''}${rowsHTML((it.lines || []).map(sceneRow), ' sc')}`;
-    case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'rule': return `<h3>${titleHTML(it.title)}</h3>${linesHTML(it.lines)}${it.example ? `<p class="ex">${txt(it.example)}</p>` : ''}${hookHTML(it.hook)}`;
+    case 'scene': return `${it.title ? `<h3>${txt(it.title)}</h3>` : ''}${rowsHTML((it.lines || []).map(sceneRow), ' sc')}`;
+    case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${txt(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'task': case 'q': {
       const show = it.k === 'task' && !it.open && it.answer, ok = s.state === 'ok', fill = show && fin && /_{2,}/.test(it.prompt) && it.kind !== 'translate' ? it.answer : '';
       const opts = it.options.length ? `<div class="opts${it.options.every(o => o.length <= 14) ? ' ln' : ''}${show && fin ? ' over' : ''}">${it.options.map((o, i) => {
@@ -311,19 +313,19 @@ function boardHTML(it, copy) {
         return `<button class="opt${right ? ' right' : wrong ? ' wrong' : ''}" ${copy ? 'tabindex="-1" disabled' : `data-act="opt" data-v="${it.uid}:${i}"`} aria-pressed="${s.picked === i}"${!copy && (fin || wrong) ? ' disabled' : ''}>${esc(o)}</button>`;
       }).join('')}</div>` : '';
       return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${opts}`
-        + (s.state === 'try' && it.hint ? `<p class="note">${esc(it.hint)}</p>` : '')
+        + (s.state === 'try' && it.hint ? `<p class="note">${txt(it.hint)}</p>` : '')
         + (show && fin && !fill ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
     }
-    case 'level': return `<p class="lv">${esc(it.level)}</p>${it.strengths ? `<p class="can">${esc(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
-    case 'words': return rowsHTML(it.words.map(w => [esc(w.en), `${esc(w.ru)}${copy ? '' : waddHTML(w.en, w.ru)}`]), ' ax wd');
-    case 'fix': return `<p class="was">${esc(it.said)}</p><p class="tp">${esc(it.correct)}</p>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}`;
-    case 'goal': return `<p class="can big">${esc(it.goal)}</p>`;
-    case 'role': return `<p class="can big">${esc(it.scene)}</p>${it.start ? `<p class="ex">«${esc(it.start)}»</p>` : ''}${it.phrases.length ? `<ul class="ls">${it.phrases.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+    case 'level': return `<p class="lv">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
+    case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : txt(w.ru).replace(/\S*$/, x => `<span class="nw">${x}${waddHTML(w.en, w.ru)}</span>`)]), ' ax wd');
+    case 'fix': return `<p class="was">${esc(it.said)}</p><p class="tp">${esc(it.correct)}</p>${it.note ? `<p class="note">${txt(it.note)}</p>` : ''}`;
+    case 'goal': return `<p class="can big">${txt(it.goal)}</p>`;
+    case 'role': return `<p class="can big">${txt(it.scene)}</p>${it.start ? `<p class="ex">«${txt(it.start)}»</p>` : ''}${it.phrases.length ? `<ul class="ls">${it.phrases.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
     case 'sum': {
       const L = S.L;
       if (!L) return '';
       const { done } = taskStats(L), fx = L.mistakes.slice(-3);
-      return `<p class="can big">${done ? `${L.right} из ${done} заданий верно` : 'Подводим итоги'}</p>${fx.length ? `<ul class="ls">${fx.map(m => `<li>${esc(m.correct)}</li>`).join('')}</ul>` : ''}`;
+      return `<p class="can big">${done ? `${L.right} из ${done} заданий верно` : 'Подводим итоги'}</p>${fx.length ? rowsHTML(fx.map(m => [`<s>${esc(m.said)}</s>`, esc(m.correct)]), ' ax') : ''}`;
     }
     default: return '';
   }

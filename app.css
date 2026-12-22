@@ -158,6 +158,9 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 .tr.wait{animation:think 1.4s ease-in-out infinite}
 @keyframes think{50%{opacity:.45}}
 .c-hint{align-self:end;height:22px;font-size:14px;line-height:22px;color:var(--ink2);text-align:var(--al);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heard{display:flex;justify-content:var(--ji);white-space:pre}
+.heard>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.heard>button{flex:none}
 
 /* ---------- a card: straight on the black, without a box ---------- */
 .board{position:absolute;inset:0;transition:opacity .4s}
@@ -182,12 +185,14 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 /* two columns: the name on the left, the meaning on the right */
 .pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.58em 1.2em;text-align:left;font-size:var(--f);line-height:1.36}
 .pr dt{color:var(--ink2);max-width:10.5em}
-.pr dd{font-weight:460}
+.pr dd{font-weight:460;text-wrap:pretty}
 .pr .q{color:var(--ink3);font-weight:380}
 .pr.wd dt{font-weight:480;color:var(--ink)}
-.pr.wd dd{color:var(--ink2);font-weight:390;display:flex;align-items:center;gap:4px}
-.ls{display:grid;gap:.6em;font-size:var(--f,17px);line-height:1.4;font-weight:420}
-.bd .ex{font-size:var(--f);line-height:1.4;color:var(--ink2)}
+.pr.wd dd{color:var(--ink2);font-weight:390}
+.pr.wd .wadd{margin:-8px 0 -8px 4px;vertical-align:middle}
+.nw{white-space:nowrap}
+.ls{display:grid;gap:.6em;font-size:var(--f,17px);line-height:1.4;font-weight:420;text-wrap:pretty}
+.bd .ex{font-size:var(--f);line-height:1.4;color:var(--ink2);text-wrap:pretty}
 .note{font-size:clamp(14.5px,min(3.9cqi,4.3cqh),18px);line-height:1.46;color:var(--ink2);max-width:34em;text-wrap:pretty}
 mark{color:var(--acc);background:none}
 .tp{font-size:clamp(28px,min(9.6cqi,13cqh),60px);line-height:1.12;font-weight:480;letter-spacing:-.045em;text-wrap:balance}
@@ -342,7 +347,7 @@ mark{color:var(--acc);background:none}
 /* a phone on its side: the light and the cards on the left, the words and the buttons on the right */
 @media (max-height:519px) and (min-width:560px){.call{--col:none;--cn:3;--hint:26px;padding-top:8px;padding-bottom:calc(10px + var(--sab));grid-template:"top top" auto "mid caps" minmax(0,1fr) "mid hint" auto "mid foot" auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:36px}
 .call[data-card=true]{--cn:3}
-.c-top{row-gap:2px;grid-template-rows:3px 38px}.c-talk{display:contents}.c-mid{grid-area:mid}.caps{grid-area:caps;position:relative;align-self:end;height:var(--capH);max-height:100%}.c-hint{grid-area:hint;z-index:2}.caps-v{bottom:0;--cut:0px}.c-foot{justify-items:start}.btns{justify-content:start}
+.c-top{row-gap:2px;grid-template-rows:3px 38px}.c-talk{display:contents}.c-mid{grid-area:mid}.caps{grid-area:caps;position:relative;align-self:end;height:var(--capH);max-height:100%}.c-hint{grid-area:hint;z-index:2;margin-top:5px}.caps-v{bottom:0;--cut:0px}.c-foot{justify-items:start}.btns{justify-content:start}
 .c-talk.open .c-mid{opacity:1}.b-view{inset:0 0 30px}.b-bar{height:30px}.c-mid,.caps{z-index:2}.pins{right:auto;left:180px;top:14px}.call[data-pins=true] .b-view{top:0}}
 
 /* ---------- a tablet and a computer: the same on one axis in the middle ---------- */

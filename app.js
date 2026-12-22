@@ -52,6 +52,7 @@ function renderSettings() {
     ${mem}${hist}
     ${S.trial ? `<h2 class="gh">Проверка уровня</h2><div class="group"><button class="row" data-act="retrial"><span class="rl">Пройти пробный урок ещё раз</span>${IC.chevR}</button></div>` : ''}
     <p class="gnote">В наушниках учитель слышит тебя лучше: без них он может услышать сам себя.</p>`);
+  tidy(app);
 }
 
 // ---------- after a lesson ----------
@@ -85,6 +86,7 @@ function renderReport(rep, fresh = false) {
         ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Учитель повторит это в начале следующего урока.</p>` : ''], ['Весь разговор', talk]]);
   }
   app.innerHTML = page('rep', `<canvas class="r-light" aria-hidden="true"></canvas>${topBar(LOGO)}${head}${body}<div class="pfoot"><button class="${fresh && rep.trial && rep.level ? 'link' : 'btn big'}" data-act="home">${fresh && rep.trial && rep.level ? 'На главную' : 'Готово'}</button></div>`, t);
+  tidy(app);
   // the light of the teacher stays on the upper edge
   const c = $('.r-light');
   if (window.Orb && c) { const o = new Orb(c, t.o, { mode: 'idle' }); if (o.ok) { const W = c.clientWidth, H = c.clientHeight, R = Math.max(480, W * 1.35); o.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(200, 90 + W * 0.09), b: 0, h: 1 }, true); } }
@@ -155,10 +157,12 @@ function renderWords(tab = 'dict') {
     sg.dataset.i = tab === 'notes' ? '1' : '0';
     [...sg.children].forEach((b, i) => { b.setAttribute('aria-selected', String((i === 1) === (tab === 'notes'))); b.textContent = i ? `Конспект · ${S.notes.length}` : `Словарь · ${S.dict.length}`; });
     $('#w-body').innerHTML = body;
+    tidy($('#w-body'));
     move($('#w-body'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }]);
     return;
   }
   app.innerHTML = page('words', `${back('Мои записи')}${seg}<div id="w-body">${body}</div>`);
+  tidy(app);
 }
 
 // ---------- events ----------

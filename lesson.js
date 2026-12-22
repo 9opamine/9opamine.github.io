@@ -748,7 +748,7 @@ function makeEar(L, vad) {
     start: i => studentStarts(L, i),
     audio: pcm => { const u = L.utt; if (!u || u.over) return; if (u.frames.length < 1500) u.frames.push(pcm); if (u.sent) Live.audio(pcm); },
     end: i => studentEnds(L, i),
-    far: () => { if (S.L === L) toast('Тебя плохо слышно. Сядь чуть ближе к микрофону', 4200); }
+    far: () => { if (S.L === L) toast('Плохо слышно. Сядь ближе к микрофону', 4200); }
   });
   ear.pause = ms => pauseMs(L, ms);
   ear.auto = !L.hold;
@@ -1207,8 +1207,8 @@ async function translateEntry(e) {
   try { out = await trText(e.x.slice(0, 1500)); } catch {}
   e.trBusy = false;
   if (out) e.tr = out;
-  else if (S.L === L && !L.ended && !L.paused && Live.ready) { say(L, MSG.translate(e.x.slice(0, 400))); toast('Перевод не загрузился, учитель переведёт голосом'); }
-  else toast('Не получилось перевести. Попробуй ещё раз.');
+  else if (S.L === L && !L.ended && !L.paused && Live.ready) { say(L, MSG.translate(e.x.slice(0, 400))); toast('Учитель переведёт голосом'); }
+  else toast('Не перевелось. Попробуй ещё раз');
   if (S.L === L) paintCaps();
 }
 
@@ -1451,7 +1451,7 @@ function endLesson(how) {
   window.scrollTo(0, 0);
 }
 const sheet = (role, title, body, buttons) => `<div class="sheet" role="${role}" aria-modal="true" aria-labelledby="shh"><h3 id="shh">${title}</h3><p>${body}</p>${buttons}</div>`;
-function openVeil(html) { const v = $('#veil'); if (!v) return; v.innerHTML = html; v.hidden = false; }
+function openVeil(html) { const v = $('#veil'); if (!v) return; v.innerHTML = html; tidy(v); v.hidden = false; }
 function fatal(msg) {
   const L = S.L;
   if (!L || L.ended || !$('#veil')) return;
