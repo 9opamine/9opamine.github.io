@@ -152,34 +152,34 @@ const Safe = {
     if (Enter.run === run && Enter.back) Enter.back();
   },
   // a mistake that is not about what was typed
-  async stop(r) { await Enter.ask({ cap: 'Вход и\u00a0защита', h: 'Не получилось', sub: r.err === 'way' ? 'Выйди и\u00a0войди снова: так мы убедимся, что это ты.' : r.err === 'confirm' ? 'Прошло много времени. Начни изменение ещё раз.' : wrongText(r), b: 'Назад' }); return ''; },
+  async stop(r) { await Enter.ask({ h: 'Не|получилось', sub: r.err === 'way' ? 'Выйди и\u00a0войди снова: так мы убедимся, что это ты.' : r.err === 'confirm' ? 'Прошло много времени. Начни изменение ещё раз.' : wrongText(r), b: 'Назад' }); return ''; },
   // the proof: a passkey, a code of the application, a code of a letter or the password, whichever this account has
   async may() {
     let m = this.m;
-    if (!m || (m.ok && m.till < Date.now() + 60000)) { Enter.busyLook(''); m = await Acc.call('may'); if (m.ok) m = { ok: true, till: Date.now() + m.left * 1000 }; Enter.calm(); }
+    if (!m || (m.ok && m.till < Date.now() + 60000)) { Enter.busyLook('Проверяем|доступ'); m = await Acc.call('may'); if (m.ok) m = { ok: true, till: Date.now() + m.left * 1000 }; if (Enter.orb) Enter.orb.wait(false); }
     if (m.ok) return true;
     if (m.err !== 'confirm') return this.stop(m);
-    const NAME = { passkey: KEY_AS[0] === 'ключу' ? 'Подтвердить без\u00a0пароля' : `Подтвердить по\u00a0${KEY_AS[0]}`, totp: 'Код из\u00a0приложения', mail: 'Код из\u00a0письма', pass: 'Пароль' }, at = w => ['pass', 'passkey', 'totp', 'mail'].indexOf(w), ways = m.ways.filter(w => w !== 'passkey' || canKey()).sort((a, b) => at(a) - at(b)), cap = 'Подтверждение';
+    const NAME = { passkey: { отпечатку: 'Отпечаток', ключу: 'Без\u00a0пароля' }[KEY_AS[0]] || KEY_AS[0], totp: 'Код из\u00a0приложения', mail: 'Код из\u00a0письма', pass: 'Пароль' }, at = w => ['pass', 'passkey', 'totp', 'mail'].indexOf(w), ways = m.ways.filter(w => w !== 'passkey' || canKey()).sort((a, b) => at(a) - at(b)), why = 'Так мы\u00a0убедимся, что это\u00a0ты';
     for (let i = 0; ;) {
       const w = ways[i], low = ways.filter(x => x !== w).map(x => [NAME[x], x]);
       let a;
-      if (w === 'passkey') { const q = await Enter.keyAsk(); if (q.err) return this.stop(q); a = await Enter.ask({ cap, h: 'Это точно\u00a0ты?', sub: 'Перед изменением защиты нужно подтвердить вход.', html: this.glyph(), b: NAME.passkey, low, check: async () => { try { return await Acc.call('sure', { t: q.t, cred: await Enter.keyGet(q) }); } catch { return { err: 'nosign' }; } } }); }
-      else if (w === 'pass') a = await Enter.ask({ f: 'pass', cap, h: 'Введи пароль', b: 'Подтвердить', low, who: Acc.me.mail, check: v => Acc.call('sure', { pass: v }) });
-      else if (w === 'totp') a = await Enter.ask({ f: 'app', cap, h: 'Код из\u00a0приложения', sub: 'Подойдёт и\u00a0запасной код.', low: [['Запасной код', 'spare'], ...low], check: v => Acc.call('sure', { code: v }) });
-      else if (w === 'spare') a = await Enter.ask({ f: 'spare', cap, h: 'Запасной код', b: 'Подтвердить', low, check: v => Acc.call('sure', { code: v }) });
-      else { a = await Enter.slots({ cap: `Подтверждение, ${m.mail}`, low, first: () => Acc.call('sure/letter'), check: v => Acc.call('sure', { code: v }) }); if (a.err) return this.stop(a); }
+      if (w === 'passkey') { const q = await Enter.keyAsk(); if (q.err) return this.stop(q); a = await Enter.ask({ h: 'Это точно|ты?', sub: 'Подтверди вход перед изменением', hero: this.glyph(), b: 'Подтвердить', low, check: async () => { try { return await Acc.call('sure', { t: q.t, cred: await Enter.keyGet(q) }); } catch { return { err: 'nosign' }; } } }); }
+      else if (w === 'pass') a = await Enter.ask({ f: 'pass', h: 'Введи|пароль', sub: why, b: 'Подтвердить', low, who: Acc.me.mail, check: v => Acc.call('sure', { pass: v }) });
+      else if (w === 'totp') a = await Enter.ask({ f: 'app', h: 'Код из|приложения', sub: why, low: [['Запасной код', 'spare'], ...low], check: v => Acc.call('sure', { code: v }) });
+      else if (w === 'spare') a = await Enter.ask({ f: 'spare', h: 'Запасной|код', sub: 'Каждый код срабатывает один раз', b: 'Подтвердить', low, check: v => Acc.call('sure', { code: v }) });
+      else { a = await Enter.slots({ to: m.mail, low, first: () => Acc.call('sure/letter'), check: v => Acc.call('sure', { code: v }) }); if (a.err) return this.stop(a); }
       if (a.go) { const k = ways.indexOf(a.go); if (k < 0) { ways.push(a.go); i = ways.length - 1; } else i = k; continue; }
       this.m = { ok: true, till: Date.now() + 540000 };
       return true;
     }
   },
-  glyph: () => `<span class="sf-g">${WAY_IC[KEY_AS[1]]}</span>`,
+  glyph: () => `<span class="sf-g" aria-hidden="true">${WAY_IC[KEY_AS[1]]}</span>`,
   // ---------- each of the changes ----------
   async mail() {
     if (!(await this.may())) return '';
     for (;;) {
-      const a = await Enter.ask({ f: 'mail', cap: Acc.me.mail ? `Сейчас ${Acc.me.mail}` : 'Вход и\u00a0защита', h: 'Новая почта', sub: 'Пришлём на\u00a0неё код.', b: 'Получить код', check: v => Acc.call('mail/start', { mail: v }) });
-      const b = await Enter.slots({ cap: a.v, got: a.r, low: [['Другая почта', 'mail']], first: () => Acc.call('mail/start', { mail: a.v }), check: v => Acc.call('mail/set', { mail: a.v, code: v }) });
+      const a = await Enter.ask({ f: 'mail', h: Acc.me.mail ? 'Новая|почта' : 'Добавь|почту', sub: Acc.me.mail ? `Сейчас ${Acc.me.mail}` : 'Пришлём на\u00a0неё код', b: 'Получить код', check: v => Acc.call('mail/start', { mail: v }) });
+      const b = await Enter.slots({ to: a.v, got: a.r, back: 'mail', first: () => Acc.call('mail/start', { mail: a.v }), check: v => Acc.call('mail/set', { mail: a.v, code: v }) });
       if (b.err) return this.stop(b);
       if (b.go) continue;
       return 'done';
@@ -188,13 +188,13 @@ const Safe = {
   async pass() {
     if (!(await this.may())) return '';
     const pw = Acc.me.pw;
-    await Enter.ask({ f: 'fresh', cap: 'Вход и\u00a0защита', h: pw ? 'Новый пароль' : 'Придумай пароль', sub: `От\u00a08 знаков.${pw ? ' На\u00a0других устройствах нужно будет войти снова.' : ''}`, b: 'Сохранить', who: Acc.me.mail, check: v => [...v].length < 8 ? { err: 'weak', why: 'short' } : Acc.call('pass/set', { pass: v }) });
+    await Enter.ask({ f: 'fresh', h: pw ? 'Новый|пароль' : 'Придумай|пароль', sub: pw ? 'На\u00a0других устройствах нужно будет войти снова' : 'С\u00a0ним входить быстрее', b: 'Сохранить', who: Acc.me.mail, check: v => [...v].length < 8 ? { err: 'weak', why: 'short' } : Acc.call('pass/set', { pass: v }) });
     return 'done';
   },
   // when a letter is asked for besides the password
   async ask() {
     if (!(await this.may())) return '';
-    const all = Acc.me.ask === 'always', a = await Enter.ask({ cap: 'Вход и\u00a0защита', h: 'Код из\u00a0письма', sub: all ? 'Сейчас нужен при\u00a0каждом входе.' : 'Сейчас нужен только на\u00a0новом устройстве.', b: all ? 'Только на\u00a0новом устройстве' : 'Спрашивать каждый раз', low: [['Оставить как есть', 'no']], check: () => Acc.call('pass/ask', { always: !all }) });
+    const all = Acc.me.ask === 'always', a = await Enter.ask({ h: 'Код из|письма', sub: all ? 'Сейчас нужен при\u00a0каждом входе' : 'Сейчас нужен только на\u00a0новом устройстве', b: all ? 'Только на\u00a0новом' : 'Спрашивать всегда', low: [['Оставить как есть', 'no']], check: () => Acc.call('pass/ask', { always: !all }) });
     return a.go ? '' : 'done';
   },
   async key() {
@@ -203,7 +203,7 @@ const Safe = {
     if (q.err) return this.stop(q);
     const on = KEY_AS[0], many = q.have.map(id => ({ type: 'public-key', id: unb64url(id) }));
     await Enter.ask({
-      cap: 'Вход без\u00a0пароля', h: on === 'ключу' ? 'Быстрый вход' : on === 'отпечатку' ? 'Вход по\u00a0отпечатку' : on, sub: onApple ? 'Лицо остаётся на\u00a0твоём устройстве, к\u00a0нам приходит только подтверждение.' : 'Всё остаётся на\u00a0твоём устройстве, к\u00a0нам приходит только подтверждение.', html: this.glyph(), b: 'Включить',
+      h: on === 'ключу' ? 'Быстрый|вход' : `Вход по|${on}`, sub: `${onApple ? 'Лицо' : 'Всё'} остаётся на\u00a0твоём устройстве, к\u00a0нам приходит только подтверждение`, hero: this.glyph(), b: 'Включить',
       check: async () => {
         try {
           const c = await navigator.credentials.create({ publicKey: { challenge: unb64url(q.c), rp: { id: q.rp, name: BRAND }, user: { id: unb64url(q.user), name: q.name, displayName: q.show }, pubKeyCredParams: q.algs.map(alg => ({ type: 'public-key', alg })), excludeCredentials: many, authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' }, attestation: 'none', timeout: 120000 } });
@@ -216,39 +216,39 @@ const Safe = {
   async totp() {
     if (!(await this.may())) return '';
     if (Acc.me.totp) {
-      const n = Acc.me.spare, a = await Enter.ask({ cap: 'Приложение с\u00a0кодами', h: 'Подключено', sub: n ? `Запасных кодов осталось: ${n}. Новые заменят старые.` : 'Запасных кодов не осталось. Создай новые.', b: 'Новые запасные коды', low: [['Отключить приложение', 'off']] });
-      if (a.go) { const b = await Enter.ask({ cap: 'Приложение с\u00a0кодами', h: 'Отключить?', sub: 'Вместо него на\u00a0новом устройстве придёт код в\u00a0письме.', b: 'Отключить', red: true, low: [['Оставить', 'no']], check: () => Acc.call('totp/off') }); return b.go ? '' : 'done'; }
+      const n = Acc.me.spare, a = await Enter.ask({ h: 'Приложение|подключено', sub: n ? `Запасных кодов осталось:\u00a0${n}. Новые заменят старые.` : 'Запасных кодов не осталось, создай новые', b: 'Новые коды', low: [['Отключить приложение', 'off']] });
+      if (a.go) { const b = await Enter.ask({ h: 'Отключить|приложение?', sub: 'Вместо него на\u00a0новом устройстве придёт код в\u00a0письме', b: 'Отключить', red: true, low: [['Оставить', 'no']], check: () => Acc.call('totp/off') }); return b.go ? '' : 'done'; }
       const r = await Acc.call('totp/spare');
-      return r.err ? this.stop(r) : this.spare(r.spare, 'Запасные коды обновлены');
+      return r.err ? this.stop(r) : this.spare(r.spare);
     }
     const r = await Acc.call('totp/start');
     if (r.err) return this.stop(r);
     const near = !mouse(), key = r.key.match(/.{1,4}/g).map(x => `<i>${x}</i>`).join(' ');
     for (let word = near; ;) {
-      const a = await Enter.ask({ cap: 'Подключение', h: near ? 'Приложение с\u00a0кодами' : word ? 'Ключ для\u00a0приложения' : 'Наведи камеру', sub: near ? 'Подойдут «Пароли» на\u00a0iPhone, Google Authenticator и\u00a0другие.' : word ? 'Добавь его в\u00a0приложение с\u00a0кодами вручную.' : 'Открой на\u00a0телефоне «Пароли», Google Authenticator или\u00a0другое приложение с\u00a0кодами.', html: word ? `<button class="sf-k" type="button" data-act="sf-copy" data-v="${r.key}" aria-label="Скопировать ключ"><b>${key}</b></button>` : `<span class="sf-q">${QR.svg(r.url)}</span>`, b: near ? 'Добавить в\u00a0приложение' : 'Дальше', link: near ? r.url : '', low: near ? [['Скопировать ключ', 'copy']] : [[word ? 'Показать QR-код' : 'Ввести ключ вручную', 'word']] });
+      const a = await Enter.ask({ h: near ? 'Приложение|с\u00a0кодами' : word ? 'Ключ для|приложения' : 'Наведи|камеру', sub: near ? 'Подойдут «Пароли», Google Authenticator и\u00a0другие' : word ? 'Добавь его в\u00a0приложение с\u00a0кодами' : 'Открой на\u00a0телефоне «Пароли» или\u00a0Google Authenticator', html: word ? `<button class="sf-k" type="button" data-act="sf-copy" data-v="${r.key}" aria-label="Скопировать ключ"><b>${key}</b></button>` : `<span class="sf-q">${QR.svg(r.url)}</span>`, b: near ? 'Добавить' : 'Дальше', link: near ? r.url : '', low: near ? [['Скопировать ключ', 'copy']] : [[word ? 'Показать QR-код' : 'Ввести ключ', 'word']] });
       if (a.go === 'word') { word = !word; continue; }
-      if (a.go === 'copy') { const ok = await copyText(r.key); Enter.say(ok ? 'Ключ скопирован. Вставь его в\u00a0приложение.' : 'Выдели ключ и\u00a0скопируй его.'); await new Promise(t => setTimeout(t, 1400)); }
-      const b = await Enter.ask({ f: 'app', cap: 'Подключение', h: 'Код из\u00a0приложения', sub: 'Studella уже в\u00a0списке приложения. Введи шесть цифр.', low: [['Назад к\u00a0ключу', 'back']], check: v => Acc.call('totp/on', { code: v }) });
+      if (a.go === 'copy') { const ok = await copyText(r.key); Enter.say(ok ? 'Ключ скопирован, вставь его в\u00a0приложение' : 'Выдели ключ и\u00a0скопируй его'); await new Promise(t => setTimeout(t, 1400)); }
+      const b = await Enter.ask({ f: 'app', h: 'Код из|приложения', sub: 'Studella уже в\u00a0его списке', back: 'back', check: v => Acc.call('totp/on', { code: v }) });
       if (b.go) continue;
-      return this.spare(b.r.spare, 'Приложение подключено');
+      return this.spare(b.r.spare);
     }
   },
   // eight codes for the day when the phone is not here; they are shown once
-  async spare(list, cap) {
+  async spare(list) {
     if (Enter.orb) Enter.orb.flash();
     const text = `Запасные коды ${BRAND}. Каждый срабатывает один раз.\n\n${list.join('\n')}\n`;
-    let sub = 'Помогут войти без\u00a0телефона. Каждый срабатывает один раз.', b = 'Скопировать', saved = false;
+    let sub = 'Помогут войти без\u00a0телефона', b = 'Скопировать', saved = false;
     for (;;) {
-      const a = await Enter.ask({ cap, h: 'Запасные коды', sub, html: `<ol class="sf-s">${list.map(x => `<li>${x}</li>`).join('')}</ol>`, still: saved, b, low: saved ? [] : [['Скачать файлом', 'file']] });
+      const a = await Enter.ask({ h: 'Запасные|коды', sub, html: `<ol class="sf-s">${list.map(x => `<li>${x}</li>`).join('')}</ol>`, still: saved, b, low: saved ? [] : [['Скачать файлом', 'file']] });
       if (saved) return '';
       if (a.go) saveFile('studella-codes.txt', text, 'text/plain'); else if (!(await copyText(list.join('\n')))) saveFile('studella-codes.txt', text, 'text/plain');
-      sub = a.go ? 'Файл сохранён. Держи его в\u00a0надёжном месте.' : 'Скопировано. Сохрани их в\u00a0надёжном месте.'; b = 'Готово'; saved = true;
+      sub = a.go ? 'Файл сохранён, держи его в\u00a0надёжном месте' : 'Скопировано, сохрани их в\u00a0надёжном месте'; b = 'Готово'; saved = true;
     }
   },
   async wipe() {
     if (!(await this.may())) return '';
     const n = S.history.length, w = S.dict.length, what = [n && `${n} ${nUrok(n)}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`].filter(Boolean).join(' и\u00a0');
-    const a = await Enter.ask({ cap: Acc.me.mail || 'Вход и\u00a0защита', h: 'Удалить аккаунт?', sub: `${what ? `Исчезнут ${what}, план и\u00a0память преподавателя.` : 'Исчезнут план и\u00a0память преподавателя.'} Вернуть их будет нельзя.`, b: 'Удалить навсегда', red: true, low: [['Оставить', 'no']], check: () => Acc.call('wipe') });
+    const a = await Enter.ask({ h: 'Удалить|аккаунт?', sub: `${what ? `Исчезнут ${what}, план и\u00a0память преподавателя.` : 'Исчезнут план и\u00a0память преподавателя.'} Вернуть их будет нельзя.`, b: 'Удалить навсегда', red: true, low: [['Оставить', 'no']], check: () => Acc.call('wipe') });
     if (a.go) return '';
     if (Enter.orb) Enter.orb.flash();
     Enter.say('Аккаунт удалён');
@@ -282,5 +282,5 @@ Object.assign(ACT, {
   async 'sf-dev'(b, v) { const li = b.closest('li'); undoRow(li, 'Сеанс завершён', async () => { const r = await Acc.call('leave', { which: v }); if (r.err) Safe.sorry(r); else Safe.draw(); }); },
   async 'sf-others'(b) { b.disabled = true; const r = await Acc.call('leave', { which: 'others' }); if (r.err) { b.disabled = false; Safe.sorry(r); } else Safe.draw(); },
   'sf-more'(b) { Safe.more(b); },
-  async 'sf-copy'(b, v) { Enter.say(await copyText(v) ? 'Ключ скопирован' : 'Выдели ключ и\u00a0скопируй его.'); }
+  async 'sf-copy'(b, v) { Enter.say(await copyText(v) ? 'Ключ скопирован' : 'Выдели ключ и\u00a0скопируй его'); }
 });

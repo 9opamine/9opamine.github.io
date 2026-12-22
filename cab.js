@@ -9,10 +9,18 @@ function swapText(el, x, still = false) {
   const was = el.querySelector('.sx:not(.go)'), calm = still || el._x == null || calmMotion(), s = document.createElement('span');
   el._x = x;
   s.className = 'sx' + (calm ? ' still' : '');
-  s.innerHTML = hang(x).split(' ').map((w, i) => `<i style="--w:${i}">${esc(w)}</i>`).join(' ');
+  // «|» ends a line, and what stands after it is strong
+  let n = 0;
+  s.innerHTML = hang(x).split('|').map((l, k) => l.split(' ').map(w => `<i${k ? ' class="b"' : ''} style="--w:${n++}">${esc(w)}</i>`).join(' ')).join(' <br>');
   for (const o of el.querySelectorAll('.sx.go')) o.remove();
+  const at = was && !calm ? [...was.children].map(i => [i, i.textContent, i.getBoundingClientRect()]) : [];
   if (was && !calm) { was.classList.add('go'); was.classList.remove('still'); was.setAttribute('aria-hidden', 'true'); setTimeout(() => was.remove(), 300); } else if (was) was.remove();
   el.append(s);
+  // the same word at the same place does not move at all
+  for (const i of at.length ? s.children : []) {
+    const r = i.getBoundingClientRect(), o = at.find(([, t, b]) => t === i.textContent && Math.abs(b.left - r.left) < 1.5 && Math.abs(b.top - r.top) < 1.5);
+    if (o) { i.style.animation = 'none'; o[0].style.visibility = 'hidden'; }
+  }
 }
 
 const SECT = [
@@ -36,12 +44,9 @@ const Today = {
   open() {
     this.hw = !!this.work();
     this.text(true);
-    const c = $('#cb-light'), k = this.given;
-    this.given = null;
-    // the light of the way in goes on here
-    if (k) { k.c.className = 'cb-light'; k.c.id = 'cb-light'; c.replaceWith(k.c); this.orb = k.orb; this.orb.colors(teacher().o); } else this.orb = window.Orb ? new Orb(c, teacher().o, { mode: 'talk' }) : null;
-    this.size(!k);
-    let seen = !k;
+    this.orb = window.Orb ? new Orb($('#cb-light'), teacher().o, { mode: 'talk' }) : null;
+    this.size(true);
+    let seen = true;
     this.ro = new ResizeObserver(() => { if (seen) this.size(true); seen = true; });
     this.ro.observe($('#td'));
     this.speak(420);

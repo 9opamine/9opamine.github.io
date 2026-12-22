@@ -1,6 +1,7 @@
 'use strict';
-// The way in, and every change of the account: one thing at a time on one scene. What is typed stands on a line of light,
-// and the light answers: it jumps with every letter, runs while the server thinks and turns green when the way is open.
+// The way in, and every change of the account, in one frame: a living panel of light (glow.js) and beside it, or under it on a
+// phone, one question, its answer and one large button. The light answers too: it brightens with every letter, runs round the
+// panel while the server thinks and turns green when the way is open.
 
 // ---------- the marks of the other ways in ----------
 const WAY_IC = {
@@ -10,6 +11,17 @@ const WAY_IC = {
   hand: sv('<path d="M12 10.6v3.1c0 2.3-.4 4.3-1.3 6.2M8.5 19c.7-1.6 1-3.3 1-5.2v-2.9a2.5 2.5 0 0 1 5 0v2.6c0 2.3-.3 4.3-.9 6.2M5.5 16.3c.4-1.2.6-2.4.6-3.7v-1.7a5.9 5.9 0 0 1 9.3-4.8M17.5 8.9c.3.6.4 1.3.4 2v2.3c0 1.8-.2 3.5-.5 5.1M4.3 7.7A9 9 0 0 1 12 3.3c3.1 0 5.8 1.6 7.4 4"/>', 'stroke-width="1.7"'),
   key: sv('<circle cx="8.3" cy="12" r="4.3"/><path d="M12.6 12H21M18 12v3.2M15.2 12v2"/>', 'stroke-width="1.8"')
 };
+// the marks in the round places of the fields and buttons (Lucide, ISC, see LICENSES.md)
+const MARKS = Object.fromEntries(Object.entries({
+  at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  key: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+  user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  again: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  trash: '<path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
+}).map(([k, v]) => [k, sv(v, 'stroke-width="1.7"')]));
 const onApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // a passkey under the name this device gives it: [in the line «Вход по …», its mark]
 const KEY_AS = onApple ? ['Face ID', 'face'] : /Mac/.test(navigator.platform) ? ['Touch ID', 'hand'] : /Android/.test(navigator.userAgent) ? ['отпечатку', 'hand'] : /Win/.test(navigator.platform) ? ['Windows Hello', 'key'] : ['ключу', 'key'];
@@ -65,7 +77,7 @@ const Toil = (() => {
 // ---------- a code in six places ----------
 // After "OTP Slots" of SmoothUI (MIT, see LICENSES.md): one field under six places, a digit rises into its place and fills it.
 // When the code is right, the places run together into one circle
-const otpHTML = (name, auto) => { const g = '<span class="otp-g"><i></i><i></i><i></i></span>'; return `<div class="otp"><input class="otp-x" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="${auto ? 'one-time-code' : 'off'}" autocorrect="off" spellcheck="false" aria-label="${name}">${g}<b aria-hidden="true"></b>${g}</div>`; };
+const otpHTML = (name, auto) => `<div class="otp"><input class="otp-x" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="${auto ? 'one-time-code' : 'off'}" autocorrect="off" spellcheck="false" aria-label="${name}">${'<i></i>'.repeat(6)}</div>`;
 class Otp {
   constructor(box, full, hit) {
     Object.assign(this, { box, full, hit, x: box.querySelector('input'), at: [...box.querySelectorAll('i')], v: '' });
@@ -104,7 +116,7 @@ class Otp {
     this.box.classList.add('done');
     if (calmMotion()) { this.box.classList.add('calm'); return o; }
     const E = 'cubic-bezier(.6,0,.15,1)';
-    this.at.forEach((s, i) => { const b = s.getBoundingClientRect(), d = mid - (b.left + b.width / 2); s.animate([{ transform: 'none', borderRadius: getComputedStyle(s).borderRadius }, { transform: `translate3d(${d}px,0,0) scale(1,${(60 / b.height).toFixed(3)})`, borderRadius: '30px' }], { duration: 460, delay: Math.abs(i - 2.5) * 16, easing: E, fill: 'both' }); });
+    this.at.forEach((s, i) => { const b = s.getBoundingClientRect(), d = mid - (b.left + b.width / 2); s.animate([{ transform: 'none', borderRadius: getComputedStyle(s).borderRadius }, { transform: `translate3d(${d}px,0,0) scale(${(62 / b.width).toFixed(3)},${(62 / b.height).toFixed(3)})`, borderRadius: `${(b.width / 2).toFixed(1)}px / ${(b.height / 2).toFixed(1)}px` }], { duration: 460, delay: Math.abs(i - 2.5) * 16, easing: E, fill: 'both' }); });
     o.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.72)' }, { opacity: 1, offset: 0.3 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 300, delay: 300, easing: 'cubic-bezier(.2,1.5,.4,1)', fill: 'both' });
     o.firstElementChild.firstElementChild.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 260, delay: 470, easing: 'cubic-bezier(.3,0,.1,1)', fill: 'both' });
     await new Promise(ok => setTimeout(ok, 640));
@@ -145,9 +157,13 @@ function wrongText(r) {
 const Enter = {
   mail: '', pw: '',
   html() {
-    return `<div class="screen ent" style="${tv(teacher())}"><canvas class="cb-light" id="ent-l" aria-hidden="true"></canvas>
-      <header class="cb-top"><button class="cb-logo" data-act="ent-x" aria-label="${BRAND}, выйти">${LOGO}</button><div class="c-acts">${themeBtn()}<button class="ib" data-act="ent-x" aria-label="Закрыть">${IC.x}</button></div></header>
-      <form class="ent-m" id="ent-m" novalidate><div class="ent-q"><p class="ent-o" id="ent-o"></p><h1 class="ent-h" id="ent-h"></h1></div><div class="ent-f" id="ent-f"></div><p class="ent-s" id="ent-s" role="status"></p><div class="ent-b" id="ent-b"></div></form>
+    return `<div class="screen ent" style="${tv(teacher())}"><i class="en-p" id="ent-pn"></i><i class="en-k"></i><canvas class="en-l" id="ent-l" aria-hidden="true"></canvas>
+      <button class="en-b en-x" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
+      <header class="en-t"><button class="en-b en-w" id="ent-w" type="button" data-act="ent-go" aria-label="Назад" hidden>${IC.chevL}</button><div class="en-c" id="ent-c"></div>${themeBtn('en-b')}</header>
+      <div class="en-o" id="ent-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="en-y" id="ent-y" aria-hidden="true">${LOGO}</div>
+      <div class="en-q" id="ent-q"><h1 class="en-h" id="ent-h"></h1><p class="en-a" id="ent-s" role="status"></p></div>
+      <form class="en-f" id="ent-m" novalidate><div class="en-g" id="ent-f"></div><div class="en-d" id="ent-b"></div></form>
+      <p class="en-n" id="ent-nt"></p>
       <div class="veil fix" id="veil" hidden></div></div>`;
   },
   // flow: what is asked here, a chain of questions; back: the page to go back to
@@ -160,95 +176,148 @@ const Enter = {
     document.title = `${back ? 'Защита' : 'Вход'} · ${BRAND}`;
     this.back = back || null;
     this.run = {};
+    this.miss = 0;
+    this.sized = false;
     this.end = new AbortController();
-    this.orb = window.Orb ? new Orb($('#ent-l'), teacher().o, { mode: 'talk' }) : null;
-    this.calm();
+    this.orb = window.Glow ? new Glow($('#ent-l')) : null;
     const f = $('#ent-m'), s = { signal: this.end.signal };
     f.addEventListener('submit', () => this.send());
+    // a tap on a button keeps the keyboard of the phone open
     f.addEventListener('mousedown', e => { if (e.target.closest('button') && document.activeElement && document.activeElement.tagName === 'INPUT') e.preventDefault(); });
     this.ro = new ResizeObserver(() => this.size());
-    this.ro.observe($('.ent')); this.ro.observe($('#ent-f'));
+    for (const x of ['.ent', '#ent-pn', '#ent-o']) this.ro.observe($(x));
     if (window.visualViewport) visualViewport.addEventListener('resize', () => this.size(), s);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#veil').hidden) ACT['ent-x'](); }, s);
+    Theme.tone = ['#efeff3', '#000000'];
     Theme.put();
     flow(this.run);
   },
   stop() {
     this.run = null;
     this.pw = '';
-    this.held = false;
-    clearInterval(this.tick); clearTimeout(this.hush);
-    if (this.end) this.end.abort();
+    clearInterval(this.tick);
+    if (this.end) { this.end.abort(); Theme.tone = null; }
     if (this.ro) this.ro.disconnect();
     if (this.keys) this.keys.abort();
     if (this.orb) this.orb.end();
     if (this.field) this.field.remove();
     if (this.wk) this.wk.stop.abort();
-    this.orb = this.ro = this.end = this.keys = this.step = this.field = this.wk = null;
+    this.orb = this.ro = this.end = this.keys = this.step = this.field = this.wk = this.otp = null;
   },
-  // the light is the line under the field
+  // the light fills the panel, the glass stands in the free place over the words
   size() {
-    const box = $('.ent'), f = $('#ent-f'), H = box ? box.clientHeight : 0;
+    const box = $('.ent'), H = box ? box.clientHeight : 0, g = this.orb;
     if (!H) return;
-    box.dataset.low = H < 360 ? 2 : H < 470 ? 1 : 0;
-    if (!this.orb || !this.orb.ok || this.held) return;
-    // the interview on a phone that lies on its side: the answers are beside the question, the light stays at the bottom
-    const W = box.clientWidth, a = box.getBoundingClientRect(), b = f.getBoundingClientRect(), r = W * (W < 760 ? 8 : 4.6), y = this.side() ? H - 3 : Math.round(b.bottom - a.top) + (W < 760 ? 10 : 18);
-    this.orb.place({ x: W / 2, y: y + r, r, g: Math.min(240, 84 + W * 0.09), b: 0, h: 1 }, !this.sized);
+    box.dataset.low = box.clientWidth > 559 ? 0 : H < 340 ? 2 : H < 480 ? 1 : 0;
+    if (!g || !g.ok) return;
+    const a = box.getBoundingClientRect(), p = $('#ent-pn').getBoundingClientRect(), o = $('#ent-o').getBoundingClientRect(), wide = p.height > a.height * 0.9, k = Math.min((o.height - (wide ? 0 : 30)) / (wide ? 290 : 116), p.width * (wide ? 0.42 : 0.46) / 126, wide ? 4.4 : 1.75);
+    g.place({ x: p.left - a.left + p.width / 2, y: p.top - a.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle($('#ent-pn')).borderTopLeftRadius) || 44, lx: 0, ly: p.top + p.height / 2 - o.top - o.height / 2, k: this.show === 'none' || k < 0.42 ? 0 : k * (this.show === 'ball' ? 1.12 : 1), mo: this.show === 'ball' ? 1 : 0 }, !this.sized);
     this.sized = true;
   },
-  side() { const f = this.step ? this.step.o.f : ''; return window.innerWidth >= 560 && window.innerHeight < 520 && /^(?:list|who|len|likes|age|sum)$/.test(f); },
-  calm() { if (this.orb) this.orb.set('talk', 0.16); },
-  hit(more = true) { if (!this.orb) return; this.orb.set('talk', more ? 0.55 + Math.random() * 0.45 : 0.3); clearTimeout(this.hush); this.hush = setTimeout(() => this.calm(), 130); },
+  // a computer: the light stands beside the card and has a lot of room
+  get wide() { return window.matchMedia('(min-width:900px) and (min-height:520px)').matches; },
+  hit(more = true) { if (this.orb) this.orb.hit(more ? 1 : 0.4); },
 
   // ---------- one question ----------
-  // o: { cap, h, sub, f (the field), b (the button), low: [[text, name]] at the bottom, check(v) → { err } or the answer }
+  // o: { h, sub, f (the field), b (the word on the button), note (small, at the foot of the card),
+  //   tabs ('in' or 'new'), at ([which, of how many]), back (the name of the way back), low: [[text, name]] other ways,
+  //   show ('ball', 'none' or the glass), hero (what stands in the light instead of it), check(v) → { err } or the answer }
   // gives { v, r } when the check has let it through, or { go: name } when another way was chosen
   ask(o) {
     const run = this.run;
     return new Promise(ok => {
-      const back = !!this.step, wide = window.innerWidth >= 760 && window.innerHeight >= 520;
-      // where the words and the buttons stand now: they glide to their new places
-      const parts = back ? [['.ent-q', wide ? 'bottom' : 'top'], ['#ent-s', 'top'], ['#ent-b', wide ? 'top' : 'bottom']].map(([x, k]) => ({ el: $(x), k, at: $(x).getBoundingClientRect()[k] })) : [];
+      const back = !!this.step, box = $('.ent'), parts = back ? ['#ent-q', '#ent-b'].map(x => ({ el: $(x), at: $(x).getBoundingClientRect() })) : [];
       this.step = { o, ok: x => { if (this.run === run && run) ok(x); }, n: (this.step ? this.step.n : 0) + 1 };
       this.busy = false;
       const l = $('.ent-n');
       if (l) ACT['ent-n'](l);
-      swapText($('#ent-o'), o.cap || '', !back);
+      box.dataset.f = o.f || '';
+      box.classList.toggle('en-ask', !!o.at);
+      this.top(o, !back);
       swapText($('#ent-h'), o.h, !back);
       this.say(o.sub || '', false, !back);
+      const nt = $('#ent-nt');
+      if (nt.innerHTML !== (o.note || '')) { nt.innerHTML = o.note || ''; if (back) move(nt, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 200, fill: 'backwards' }); }
+      const y = $('#ent-y');
+      if (!y.querySelector('.logo')) y.innerHTML = LOGO;
+      this.hero(o, !back);
       this.put(o, back);
-      const b = $('#ent-b'), low = (o.low || []).filter(Boolean);
-      b.innerHTML = `${o.b ? o.link ? `<a class="btn big" id="ent-go" href="${esc(o.link)}">${o.b}</a>` : `<button class="btn big${o.red ? ' red' : ''}" id="ent-go" type="submit">${o.b}</button>` : ''}${low.map(([x, v]) => `<button class="me-a" type="button" data-act="ent-go" data-v="${v}">${x}</button>`).join('')}${o.ways ? '<div class="ent-w" id="ent-w" hidden></div>' : ''}${o.fine || ''}`;
-      if (back) move(b, [{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 80, fill: 'backwards' });
+      const b = $('#ent-b'), low = (o.low || []).filter(Boolean), word = `<span>${''}</span><i>${IC.arrow}</i>`;
+      b.innerHTML = `${o.b ? o.link ? `<a class="en-go" id="ent-go" href="${esc(o.link)}">${word}</a>` : `<button class="en-go${o.red ? ' red' : ''}" id="ent-go" type="submit">${word}</button>` : ''}${o.ways ? '<div class="en-j" id="ent-j" hidden></div>' : ''}${low.length ? `<div class="en-j">${low.map(([x, v]) => `<button class="en-v" type="button" data-act="ent-go" data-v="${v}">${x}</button>`).join('')}</div>` : ''}`;
+      if (o.b) this.btn({ x: o.b, ic: o.ic, soft: o.soft, off: o.off, v: o.bv }, true);
       // the application opens over the page; when the student is back, the next question is here
       if (o.link) b.firstElementChild.addEventListener('click', () => { const s = this.step; setTimeout(() => { if (this.step === s) s.ok({ v: '' }); }, 900); });
-      $('.ent').dataset.f = o.f || '';
-      this.ready();
       if (o.ways) this.ways(o);
       this.size();
-      for (const q of parts) { if (q.el._go) q.el._go.cancel(); const d = q.at - q.el.getBoundingClientRect()[q.k]; q.el._go = Math.abs(d) > 1 ? move(q.el, [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 640 }) : null; }
+      for (const q of parts) {
+        if (q.el._go) q.el._go.cancel();
+        const r = q.el.getBoundingClientRect(), dx = q.at.left + q.at.width / 2 - r.left - r.width / 2, dy = q.el.id === 'ent-q' ? q.at.bottom - r.bottom : q.at.top - r.top;
+        q.el._go = Math.abs(dx) + Math.abs(dy) > 1 ? move(q.el, [{ transform: `translate3d(${dx}px,${dy}px,0)` }, { transform: 'none' }], { duration: 560 }) : null;
+      }
     });
   },
-  // the line under the light: a hint, or what went wrong. The place is the same, so nothing moves
-  say(x, bad, now, link) {
+  // over the words: the way back, and in the middle the choice between the two doors, how far the talk is, or the name
+  top(o, now) {
+    const c = $('#ent-c'), w = $('#ent-w'), kind = o.tabs ? 'tabs' : o.at ? 'at' : 'name';
+    w.hidden = !o.back;
+    w.dataset.v = o.back || '';
+    $('.ent').classList.toggle('en-bk', !!o.back);
+    if (c.dataset.k !== kind) {
+      c.dataset.k = kind;
+      c.innerHTML = kind === 'tabs' ? '<div class="en-s" role="group" aria-label="Вход или регистрация"><b></b><button type="button" data-act="ent-go" data-v="in">Вход</button><button type="button" data-act="ent-go" data-v="new">Регистрация</button></div>' : kind === 'at' ? `<div class="en-r">${progHTML('ent-at', 'Вопросы')}</div>` : `<span class="en-z">${LOGO}</span>`;
+      if (!now) move(c.firstElementChild, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
+      if (kind === 'at') c.getBoundingClientRect();
+    }
+    if (kind === 'tabs') { c.firstElementChild.dataset.on = o.tabs; for (const b of c.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === o.tabs)); }
+    if (kind === 'at') { const p = $('#ent-at'), [i, n] = o.at; p.style.setProperty('--p', i / n); p.setAttribute('aria-valuenow', Math.round(i / n * 100)); p.setAttribute('aria-valuetext', `${i} из ${n}`); }
+  },
+  // what stands in the light: the glass, the ball of a teacher, or a thing of the question itself
+  hero(o, now) {
+    const w = $('#ent-o'), old = w.querySelector('.en-u:not(.go)'), html = o.hero || '';
+    this.show = o.show || (html ? 'none' : '');
+    if ((w._h || '') === html) return;
+    w._h = html;
+    if (old) { old.classList.add('go'); const a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, fill: 'forwards' }); if (a) a.onfinish = () => old.remove(); else old.remove(); }
+    if (!html) return;
+    const d = document.createElement('div');
+    d.className = 'en-u';
+    d.innerHTML = html;
+    w.append(d);
+    if (!now) move(d, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 120, fill: 'backwards' });
+  },
+  // the large button: its word, its mark, and whether it calls (dark) or waits (quiet). v: another way instead of the answer
+  btn({ x, ic = 'arrow', soft = false, off = false, v = '' }, now) {
+    const b = $('#ent-go');
+    if (!b) return;
+    swapText(b.firstElementChild, x, now);
+    if (b.dataset.ic !== ic) { b.dataset.ic = ic; b.lastElementChild.innerHTML = MARKS[ic] || IC[ic] || ''; }
+    b.classList.toggle('soft', soft);
+    if (b.tagName !== 'BUTTON') return;
+    b.disabled = off;
+    b.type = v ? 'button' : 'submit';
+    if (v) { b.dataset.act = 'ent-go'; b.dataset.v = v; } else { delete b.dataset.act; delete b.dataset.v; }
+  },
+  // the line under the title: a hint, or what went wrong. The place is the same, so nothing moves
+  say(x, bad, now, en) {
     const s = $('#ent-s');
     if (!s) return;
-    clearInterval(this.tick);
     s.classList.toggle('bad', !!bad);
-    if (link) { s._x = null; s.innerHTML = `<button class="me-a" type="button" data-act="ent-go" data-v="${link[1]}">${link[0]}</button>`; if (!now) move(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 320 }); return; }
-    if (s.querySelector('button')) { s.innerHTML = ''; s._x = null; }
-    swapText(s, x, now);
+    s.lang = en ? 'en' : 'ru';
+    // one sentence on a plate needs no full stop
+    swapText(s, bad && !/[.!?]\s/.test(x) ? x.replace(/\.$/, '') : x, now);
   },
-  eye: `<button class="ib ent-e" type="button" data-act="ent-eye" aria-label="Показать пароль" aria-pressed="false">${IC.eye}</button>`,
+  eye: `<button class="en-e" type="button" data-act="ent-eye" aria-label="Показать пароль" aria-pressed="false">${IC.eye}</button>`,
+  row: (ic, input, end = '') => `<label class="en-i"><i>${MARKS[ic]}</i>${input}${end}</label>`,
   fields: {
     // the address over the password, both in one form: the browser offers them together and keeps them together
-    both: v => `<div class="ent-r"><input class="ent-i" id="ent-x" type="email" name="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next" placeholder="Почта" aria-label="Почта" value="${esc(v.mail || '')}"></div><div class="ent-r"><input class="ent-i eyed" id="ent-p" type="password" name="password" maxlength="200" enterkeyhint="go" aria-label="Пароль" value="${esc(v.pass || '')}">${Enter.eye}</div>`,
-    mail: v => `<input class="ent-i" id="ent-x" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="go" placeholder="Почта" aria-label="Почта" value="${esc(v || '')}">`,
-    name: v => `<input class="ent-i" id="ent-x" type="text" name="given-name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Имя" aria-label="Имя" value="${esc(v || '')}">`,
-    pass: (v, m) => `<input class="vh" type="text" name="username" autocomplete="username" value="${esc(m || '')}" tabindex="-1" aria-hidden="true" readonly><input class="ent-i eyed" id="ent-x" type="password" name="password" autocomplete="current-password" maxlength="200" enterkeyhint="go" placeholder="Пароль" aria-label="Пароль">${Enter.eye}`,
-    fresh: (v, m) => `<input class="vh" type="text" name="username" autocomplete="username" value="${esc(m || '')}" tabindex="-1" aria-hidden="true" readonly><input class="ent-i eyed" id="ent-x" type="password" name="new-password" autocomplete="new-password" maxlength="200" enterkeyhint="go" placeholder="Новый пароль" aria-label="Новый пароль">${Enter.eye}`,
-    spare: () => '<input class="ent-i mono" id="ent-x" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="11" enterkeyhint="go" placeholder="XXXXX-XXXXX" aria-label="Запасной код">',
+    both: v => Enter.row('at', `<input id="ent-x" type="email" name="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next" placeholder="Почта" aria-label="Почта" value="${esc(v.mail || '')}">`)
+      + Enter.row('key', `<input id="ent-p" type="password" name="password" maxlength="200" enterkeyhint="go" placeholder="Пароль" aria-label="Пароль" value="${esc(v.pass || '')}">`, `<u id="ent-z"></u>${Enter.eye}`)
+      + '<div class="en-aid" id="ent-u" inert><div><button class="en-v" type="button" data-act="ent-go" data-v="lost">Не помню пароль</button></div></div>',
+    mail: v => Enter.row('at', `<input id="ent-x" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="go" placeholder="Новая почта" aria-label="Новая почта" value="${esc(v || '')}">`),
+    name: v => Enter.row('user', `<input id="ent-x" type="text" name="given-name" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="go" placeholder="Имя" aria-label="Имя" value="${esc(v || '')}">`),
+    pass: (v, m) => `<input class="vh" type="text" name="username" autocomplete="username" value="${esc(m || '')}" tabindex="-1" aria-hidden="true" readonly>${Enter.row('key', '<input id="ent-x" type="password" name="password" autocomplete="current-password" maxlength="200" enterkeyhint="go" placeholder="Пароль" aria-label="Пароль">', Enter.eye)}`,
+    fresh: (v, m) => `<input class="vh" type="text" name="username" autocomplete="username" value="${esc(m || '')}" tabindex="-1" aria-hidden="true" readonly>${Enter.row('key', '<input id="ent-x" type="password" name="new-password" autocomplete="new-password" maxlength="200" enterkeyhint="go" placeholder="Новый пароль" aria-label="Новый пароль">', `<u id="ent-z"></u>${Enter.eye}`)}`,
+    spare: () => Enter.row('shield', '<input class="mono" id="ent-x" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="11" enterkeyhint="go" placeholder="XXXXX-XXXXX" aria-label="Запасной код">'),
     code: () => otpHTML('Код из письма', true),
     app: () => otpHTML('Код из приложения', true)
   },
@@ -259,7 +328,7 @@ const Enter = {
     // the way in, a new account and a new password are the same two fields: they stay where they are
     if (was && o.f === 'both' && was.dataset.f === 'both') return this.dress(was, o);
     const box = $('#ent-f'), el = document.createElement('div');
-    el.className = 'ent-fi';
+    el.className = 'en-fi';
     el.dataset.f = o.f || '';
     el.innerHTML = o.html || (this.fields[o.f] ? this.fields[o.f](o.v || '', o.who || this.mail) : '');
     this.field = el;
@@ -272,15 +341,18 @@ const Enter = {
       x.addEventListener('keydown', e => { if (e.key === 'Enter' && !p.value) { e.preventDefault(); p.focus({ preventScroll: true }); } });
     }
     if (el.querySelector('.otp')) this.otp = new Otp(el.querySelector('.otp'), v => this.send(v), more => { this.hit(more); if (more) this.clean(); });
-    else for (const i of [x, p]) if (i) i.addEventListener('input', () => { if (o.f === 'spare') { const v = x.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); x.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v; } this.hit(); this.clean(); this.ready(); if (i === x) this.count(); });
+    else for (const i of [x, p]) if (i) i.addEventListener('input', () => { if (o.f === 'spare') { const v = x.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); x.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v; } this.hit(); this.clean(); this.long(); if (i === x) this.count(); });
+    this.long();
     // on a phone the first question is seen whole, so the keyboard waits for a tap
     if (x && (mouse() || back)) (p && x.value ? p : x).focus({ preventScroll: true });
     if (was) {
       was.inert = true;
       was.classList.add('go');
-      const gone = () => was.remove(), a = move(was, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-10px,0)' }], { duration: 200, fill: 'forwards' });
+      const gone = () => was.remove(), a = move(was, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
       if (a) a.onfinish = gone; else gone();
-      move(el, [{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 90, fill: 'backwards' });
+      // one after another, from below
+      const items = el.children.length === 1 && el.firstElementChild.children.length > 1 && !el.querySelector('.en-i,.otp,.qa-n') ? el.firstElementChild.children : el.children;
+      [...items].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 90 + i * 28, fill: 'backwards' }));
     }
   },
   // which password this is, for the student and for the browser that remembers it
@@ -290,39 +362,61 @@ const Enter = {
     p.autocomplete = o.fresh ? 'new-password' : 'current-password';
     p.placeholder = t;
     p.setAttribute('aria-label', o.fresh ? 'Новый пароль' : 'Пароль');
-    if (was && was !== t && !p.value) move(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 420 });
+    if (was !== t && !p.value) move(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 420 });
+    this.aid(o.tabs === 'in' && this.miss > 1);
+    this.long(o);
     this.count(o);
   },
+  // how much is missing in a new password, at the end of its line
+  long(o = this.step && this.step.o) {
+    const z = $('#ent-z'), i = z && z.parentElement.querySelector('input');
+    if (!z || !o) return;
+    const n = [...i.value.trim()].length, fresh = o.fresh || o.f === 'fresh';
+    z.textContent = !fresh || n >= 8 ? '' : n ? `ещё ${8 - n}` : window.innerWidth < 375 ? 'от\u00a08' : 'от\u00a08 знаков';
+    i.closest('.en-i').classList.toggle('full', !!i.value);
+  },
+  // the way out for who has forgotten: it comes after the second password that did not fit
+  aid(on) { const u = $('#ent-u'); if (!u || u.classList.contains('on') === on) return; u.classList.toggle('on', on); u.inert = !on; },
   get v() {
     const f = this.field, x = f && f.querySelector('#ent-x'), p = f && f.querySelector('#ent-p');
     return this.otp ? this.otp.v : p ? { mail: x.value.trim(), pass: p.value.trim() } : x ? x.value.trim() : '';
   },
   // typing again takes the reproach away
-  clean() { const s = $('#ent-s'); if (s && s.classList.contains('bad') && this.step) { this.say(this.step.o.sub || ''); if (this.step.o.tick) this.step.o.tick(); } },
+  clean() { for (const x of document.querySelectorAll('.en-i.bad')) x.classList.remove('bad'); const s = $('#ent-s'); if (s && s.classList.contains('bad') && this.step) this.say(this.step.o.sub || ''); },
   isMail: v => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v),
-  good(o, v) { return o.f === 'both' ? this.isMail(v.mail) && !!v.pass : o.f === 'mail' ? this.isMail(v) : o.f === 'spare' ? v.length === 11 : o.f === 'code' || o.f === 'app' ? v.length === 6 : o.f === 'fresh' || o.f === 'pass' || o.f === 'name' ? v.length > 0 : true; },
-  ready() { const b = $('#ent-go'), s = this.step; if (b && s) b.disabled = !this.good(s.o, this.v); },
+  good(o, v) { return o.f === 'both' ? this.isMail(v.mail) && !!v.pass || this.filled() : o.f === 'mail' ? this.isMail(v) : o.f === 'spare' ? v.length === 11 : o.f === 'code' || o.f === 'app' ? v.length === 6 : o.f === 'fresh' || o.f === 'pass' || o.f === 'name' ? v.length > 0 : true; },
+  filled() { try { return !!this.field.querySelector('#ent-p:autofill'); } catch { return false; } },
+  // the button of a form always calls: pressed too early, it goes to what is missing
+  lack() {
+    const o = this.step.o, f = this.field, x = f && f.querySelector('#ent-x'), p = f && f.querySelector('#ent-p'), i = p && this.isMail(x.value.trim()) ? p : x || f && f.querySelector('.otp-x');
+    if (!i) return;
+    i.focus({ preventScroll: true });
+    if (i === x && x.value.trim() && (o.f === 'both' || o.f === 'mail')) { this.say('Проверь адрес почты', true); x.closest('.en-i').classList.add('bad'); }
+    move(i.closest('.en-i') || i.parentElement, [0, -7, 6, -4, 2, 0].map(x => ({ transform: `translate3d(${x}px,0,0)` })), { duration: 400, easing: 'linear' });
+  },
   async send(code) {
     const s = this.step, v = code || this.v;
-    if (!s || this.busy || !this.good(s.o, v)) return;
+    if (!s || this.busy) return;
+    if (!this.good(s.o, v)) return this.lack();
     const o = s.o, b = $('#ent-go');
-    if (b && b.disabled) return;
+    if (b && b.disabled && !code) return;
     if (!o.check) return s.ok({ v });
     this.busy = true;
-    if (b) b.disabled = true;
+    if (b && !code) { b.disabled = true; b.classList.add('busy'); }
     if (this.otp) this.otp.busy(true);
-    clearTimeout(this.hush);
     // a quick answer needs no sign of waiting
-    const t = setTimeout(() => { if (this.orb) this.orb.set('wait'); }, 220), r = await o.check(v) || {};
+    const t = setTimeout(() => { if (this.orb) this.orb.wait(true); }, 220), r = await o.check(v) || {};
     clearTimeout(t);
+    if (this.orb) this.orb.wait(false);
     if (this.step !== s || !this.run) return;
     this.busy = false;
-    this.calm();
+    if (b) b.classList.remove('busy');
     if (r.err) {
-      if (this.otp) this.otp.bad(); else move(this.field, [0, -7, 6, -4, 2, 0].map(x => ({ transform: `translate3d(${x}px,0,0)` })), { duration: 400, easing: 'linear' });
+      const x = this.field.querySelector(o.f === 'both' && r.err !== 'mail' ? '#ent-p' : 'input:not(.vh)'), row = x && x.closest('.en-i');
+      if (this.otp) this.otp.bad(); else if (row) { row.classList.add('bad'); move(row, [0, -7, 6, -4, 2, 0].map(x => ({ transform: `translate3d(${x}px,0,0)` })), { duration: 400, easing: 'linear' }); }
+      if (this.orb) this.orb.flash(true);
       this.say(wrongText(r), true);
-      this.ready();
-      const x = this.field.querySelector(o.f === 'both' && r.err !== 'mail' ? '#ent-p' : 'input:not(.vh)');
+      if (b && !code) b.disabled = false;
       if (x && (mouse() || this.field.contains(document.activeElement))) { x.focus({ preventScroll: true }); if (o.f === 'both') x.select(); }
       return;
     }
@@ -333,15 +427,14 @@ const Enter = {
   // what the server can do, and the question for the work before a letter
   async greet(again) { if (again || !this.hello || this.hello.err || Date.now() - this.hello.at > 1200000) this.hello = { ...(await Acc.ask('hello')), at: Date.now() }; return this.hello; },
   async ways(o) {
-    const run = this.run, w = $('#ent-w'), h = await this.greet(), list = h.ways ? ['google', 'apple'].filter(k => h.ways[k]) : [];
+    const run = this.run, w = $('#ent-j'), known = this.hello && this.hello.ways, h = await this.greet(), list = h.ways ? ['google', 'apple'].filter(k => h.ways[k]) : [];
     if (this.run !== run || !w.isConnected) return;
     if (list.length) {
-      const b = $('#ent-go'), y = b.getBoundingClientRect().top;
-      w.innerHTML = list.map(k => `<button class="lens" type="button" data-act="ent-way" data-v="${k}" aria-label="Войти через ${k === 'apple' ? 'Apple' : 'Google'}">${WAY_IC[k]}</button>`).join('');
+      w.innerHTML = list.map(k => `<button class="en-v" type="button" data-act="ent-way" data-v="${k}">${WAY_IC[k]}${k === 'apple' ? 'Apple' : 'Google'}</button>`).join('');
+      w.setAttribute('role', 'group');
+      w.setAttribute('aria-label', 'Войти через');
       w.hidden = false;
-      const d = y - b.getBoundingClientRect().top;
-      for (const x of $('#ent-b').children) if (x !== w && d) move(x, [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 520 });
-      move(w, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 });
+      if (!known) move(w, [{ opacity: 0, transform: 'translate3d(0,10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 });
     }
     if (h.ways && !h.ways.mail) this.say(list.length ? 'По почте сейчас войти нельзя. Выбери другой способ.' : 'Вход скоро откроется. Прогресс на этом устройстве сохранён.');
     if (o.fresh) this.count(); else if (canKey() && !h.err) this.keyList(run);
@@ -390,9 +483,9 @@ const Enter = {
       this.keys = new AbortController();
       const cred = await this.keyGet(a, { mediation: 'conditional', signal: this.keys.signal });
       if (this.run !== run) return;
-      if (this.orb) this.orb.set('wait');
+      if (this.orb) this.orb.wait(true);
       const r = await Acc.ask('passkey', { t: a.t, cred, key: await Acc.key() });
-      this.calm();
+      if (this.orb) this.orb.wait(false);
       if (r.err) { this.say(wrongText(r), true); return this.keyList(run); }
       this.step.ok({ in: r });
     } catch {}
@@ -403,20 +496,24 @@ const Enter = {
   async in(mode, note = '') {
     if (!mode) mode = S.trial ? 'new' : 'in';
     for (;;) {
-      const old = mode === 'in', lost = mode === 'lost';
+      const old = mode === 'in', lost = mode === 'lost', lv = S.trial && S.level !== '?' ? S.level : '';
       const a = await this.ask({
-        f: 'both', fresh: !old, ways: true, v: { mail: this.mail, pass: this.pw },
-        cap: old ? 'Вход' : lost ? 'Восстановление доступа' : S.trial && S.level !== '?' ? `Сохраним уровень ${S.level} и\u00a0план` : 'Регистрация',
-        h: old ? 'С\u00a0возвращением' : lost ? 'Новый пароль' : 'Создай аккаунт',
-        sub: note || (old ? '' : 'Пароль от\u00a08 знаков. На\u00a0почту придёт код.'),
-        b: old ? 'Войти' : 'Продолжить',
-        low: old ? [['Не помню пароль', 'lost'], ['Создать аккаунт', 'new']] : lost ? [['Назад ко\u00a0входу', 'in']] : [['Уже есть аккаунт', 'in']],
-        check: async v => old ? Acc.ask('password', { mail: v.mail, pass: v.pass, key: await Acc.key() }) : [...v.pass].length < 8 ? { err: 'weak', why: 'short' } : this.letter(v.mail, v.pass)
+        f: 'both', fresh: !old, ways: !lost, v: { mail: this.mail, pass: this.pw }, tabs: lost ? '' : mode, back: lost ? 'in' : '',
+        h: old ? 'Продолжим|разговор' : lost ? 'Новый|пароль' : 'Начнём|разговор',
+        sub: note || (old ? 'Преподаватель помнит, на\u00a0чём вы остановились' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : lv ? `Сохраним уровень ${lv} и\u00a0соберём программу под\u00a0тебя` : 'Создай аккаунт, и\u00a0мы соберём программу под\u00a0тебя'),
+        b: old ? 'Войти' : lost ? 'Получить код' : 'Создать аккаунт',
+        note: old ? 'На\u00a0новом устройстве попросим код из\u00a0письма' : lost || S.trial ? '' : 'Первый урок бесплатный: 10\u00a0минут, без\u00a0карты',
+        check: async v => {
+          if (!old) return [...v.pass].length < 8 ? { err: 'weak', why: 'short' } : this.letter(v.mail, v.pass);
+          const r = await Acc.ask('password', { mail: v.mail, pass: v.pass, key: await Acc.key() });
+          if (r.err === 'pass' && ++this.miss > 1 || r.err === 'often') this.aid(true);
+          return r;
+        }
       });
       note = '';
       if (this.keys) this.keys.abort();
       if (a.in) return this.came(a.in);
-      if (a.go) { mode = a.go; continue; }
+      if (a.go) { const v = this.v; if (v && v.mail != null) { this.mail = v.mail; this.pw = ''; } mode = a.go; continue; }
       this.mail = a.v.mail; this.pw = a.v.pass;
       const r = old ? await this.second(a.r) : await this.code(a.r);
       if (r && r.note) note = r.note; else if (r) return this.came(r);
@@ -426,7 +523,7 @@ const Enter = {
   async code(got) {
     // the first talk comes right after the code: its files are asked for now
     loadStyle('meet.css').catch(() => {}); loadScript('meet.js').catch(() => {}); loadScript('meadow.js').catch(() => {});
-    const a = await this.slots({ cap: this.mail, got, low: [['Другая почта', 'mail']], first: () => this.letter(this.mail, this.pw), check: async v => Acc.ask('enter', { mail: this.mail, code: v, pass: this.pw, key: await Acc.key() }) });
+    const a = await this.slots({ to: this.mail, got, back: 'mail', first: () => this.letter(this.mail, this.pw), check: async v => Acc.ask('enter', { mail: this.mail, code: v, pass: this.pw, key: await Acc.key() }) });
     return a.go ? null : this.second(a.r);
   },
   // the second step, when it is needed: a letter on a new device, or the application with codes for who has added it
@@ -434,35 +531,38 @@ const Enter = {
     if (!r.need) return r;
     const key = await Acc.key(), check = v => Acc.ask('second', { p: r.p, code: v, key, pass: this.pw || undefined });
     if (r.need === 'mail') {
-      const a = await this.slots({ cap: this.mail ? `Новое устройство, ${this.mail}` : 'Новое устройство', got: r, low: [['Назад ко\u00a0входу', 'in']], first: () => Acc.ask('second/again', { p: r.p, key }), check });
+      const a = await this.slots({ to: this.mail, sub: 'Новое устройство. ', got: r, back: 'in', first: () => Acc.ask('second/again', { p: r.p, key }), check });
       return a.go ? null : a.r;
     }
     for (let spare = false; ;) {
-      const a = await this.ask({ f: spare ? 'spare' : 'app', cap: 'Подтверждение входа', h: spare ? 'Запасной код' : 'Код из\u00a0приложения', sub: spare ? 'Каждый код срабатывает один раз.' : 'Открой приложение с\u00a0кодами на\u00a0телефоне.', b: spare ? 'Войти' : '', low: [[spare ? 'Код из\u00a0приложения' : 'Запасной код', 'other']], check });
-      if (a.go) { spare = !spare; continue; }
-      return a.r;
+      const a = await this.ask({ f: spare ? 'spare' : 'app', h: spare ? 'Запасной|код' : 'Код из|приложения', sub: spare ? 'Каждый код срабатывает один раз' : 'Открой приложение с\u00a0кодами на\u00a0телефоне', back: 'in', b: spare ? 'Войти' : '', low: [[spare ? 'Код из\u00a0приложения' : 'Запасной код', 'other']], check });
+      if (a.go === 'other') { spare = !spare; continue; }
+      return a.go ? null : a.r;
     }
   },
   // six digits of a letter. first() sends it, got: it is on its way already. A new one can be sent after a while
-  async slots({ cap, low = [], first, check, got }) {
+  async slots({ to = '', sub = '', low = [], back = '', first, check, got }) {
     let r = got || null;
+    const sent = sub + (to ? `${sub ? 'Код отправили' : 'Отправили код'} на\u00a0${to}` : 'Отправили код на\u00a0почту');
     for (let n = 0; ; n++) {
       let until = 0;
-      const tick = () => { const n = Math.ceil((until - Date.now()) / 1000), s = $('#ent-s'); if (!s || s.classList.contains('bad')) return; if (n > 0) this.tickText(`Новый код через ${mmss(n * 1000)}`); else { clearInterval(this.tick); this.say('', false, false, ['Отправить новый код', 'again']); } };
-      const go = () => { clearInterval(this.tick); if (!until) return; tick(); this.tick = setInterval(tick, 1000); };
-      const p = this.ask({ f: 'code', cap, h: 'Код из\u00a0письма', sub: r ? '' : 'Отправляем код', still: n > 0, low, check, tick: go });
+      const wait = { ic: 'again', soft: true, v: 'again' };
+      const tick = () => { const k = Math.ceil((until - Date.now()) / 1000); if (k > 0) return this.btn({ ...wait, x: `Новый код через ${mmss(k * 1000)}`, off: true }, true); clearInterval(this.tick); this.btn({ ...wait, x: 'Отправить новый код' }); };
+      const p = this.ask({ f: 'code', h: 'Проверь|почту', sub: r ? sent : 'Отправляем код', still: n > 0, low, back, check, b: 'Отправляем код', ic: 'again', soft: true, off: true, bv: 'again' });
       if (!r) r = await first();
       if (r.err && !n && r.err !== 'often') return r;
       // the letter did not go out: the reason, and in a moment one more try
-      if (r.err) { this.say(wrongText(r), true); until = Date.now() + Math.min(r.wait || 8, 60) * 1000; setTimeout(() => { const s = $('#ent-s'); if (s && this.step && this.step.o.check === check) { s.classList.remove('bad'); go(); } }, 4200); }
-      else { until = Date.now() + (r.wait || 45) * 1000; go(); if (r.letter) this.post(r.letter); }
+      if (r.err) { this.say(wrongText(r), true); until = Date.now() + Math.min(r.wait || 8, 60) * 1000; }
+      else { this.step.o.sub = sent; this.say(sent); until = Date.now() + (r.wait || 45) * 1000; if (r.letter) this.post(r.letter); }
+      clearInterval(this.tick);
+      tick();
+      this.tick = setInterval(tick, 1000);
       const a = await p;
       clearInterval(this.tick);
       if (a.go === 'again') { r = null; continue; }
       return a;
     }
   },
-  tickText(x) { const s = $('#ent-s'), i = s.querySelector('.sx:not(.go)'); if (!i || s.querySelector('button')) return this.say(x); s._x = x; i.className = 'sx still'; i.innerHTML = x.split(' ').map(w => `<i>${esc(w)}</i>`).join(' '); },
   // the door is open: the light turns green, the things of this student come from the server
   async came(r) {
     const run = this.run, ring = this.otp ? this.otp.good() : null, l = $('.ent-n');
@@ -470,45 +570,50 @@ const Enter = {
     this.pw = '';
     if (this.orb) this.orb.flash();
     this.say(r.fresh ? 'Создаём аккаунт' : 'Готово');
+    const b = $('#ent-go');
+    if (b && !ring) this.btn({ x: 'Готово', ic: 'check' }); else if (b) { move(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }); b.disabled = true; }
     await Acc.took(r);
-    const o = ring ? await ring : null;
+    if (ring) await ring;
     if (this.run !== run) return;
     // a new student is asked a few questions first
     if (!S.met && !S.history.some(h => !h.trial)) return this.meet();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    this.home(o);
+    this.home();
   },
   // the first talk: a file of its own
   async meet() {
     const run = this.run;
-    try { await loadScript('meet.js'); } catch { return this.home(null); }
+    try { await loadScript('meet.js'); } catch { return this.home(); }
     if (this.run === run) Meet.start();
   },
   // back from Google or Apple
   async hand(t) {
     this.busyLook('Входим');
     const r = t === 'no' ? { err: 'none' } : await Acc.ask('handoff', { t, key: await Acc.key() });
+    if (this.orb) this.orb.wait(false);
     if (!this.run) return;
     if (r.err) return this.in('in', t === 'no' ? 'Вход отменён. Попробуй ещё раз или выбери другой способ.' : wrongText(r.err === 'old' ? {} : r));
     const x = await this.second(r);
     if (x) this.came(x); else this.in('in');
   },
-  busyLook(h) { swapText($('#ent-h'), h, true); if (this.orb) this.orb.set('wait'); this.size(); },
-  // into the profile: the light goes over to it, the circle becomes the button of the lesson
-  home(o) {
-    const lit = this.orb && this.orb.ok && !calmMotion() ? { c: $('#ent-l'), orb: this.orb } : null, b = o && o.getBoundingClientRect();
-    if (lit) { this.orb = null; Today.given = lit; }
+  busyLook(h) { this.top({}, true); swapText($('#ent-h'), h, true); if (this.orb) this.orb.wait(true); this.size(); },
+  // into the profile: the light floods the screen, and when it goes the page is there
+  home() {
+    const el = $('.ent'), g = this.orb, lit = el && g && g.ok && !calmMotion() ? g : null, W = el ? el.clientWidth : 0, H = el ? el.clientHeight : 0;
+    if (lit) this.orb = null;
     this.stop();
     try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
     S.screen = '';
-    Cab.open('today');
-    const g = $('#td-go');
-    if (!b || !b.width || !g || calmMotion()) return;
-    const a = g.getBoundingClientRect(), f = document.createElement('div'), at = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    f.className = 'cb-mic';
-    document.body.append(f);
-    g.style.opacity = '0';
-    f.animate([at(b), at(a)], { duration: 720, easing: 'cubic-bezier(.5,0,.1,1)', fill: 'forwards' }).onfinish = () => { g.style.opacity = ''; f.remove(); };
+    if (!lit) return Cab.open('today');
+    el.inert = true;
+    el.classList.add('en-off');
+    lit.place({ x: W / 2, y: H / 2, w: W + 4, h: H + 4, r: 0, k: 0 });
+    setTimeout(() => {
+      document.body.append(el);
+      Cab.open('today');
+      const gone = () => { lit.end(); el.remove(); }, a = move(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 620, fill: 'forwards', easing: 'cubic-bezier(.4,0,.5,1)' });
+      if (a) a.onfinish = gone; else gone();
+    }, 430);
   },
   // the letter of a preview, where no mail is sent
   post(l) {
@@ -527,7 +632,7 @@ const Enter = {
 Object.assign(ACT, {
   // out of the scene: to the page it was opened from
   'ent-x'() { if (typeof Meet !== 'undefined' && Meet.on) return Meet.skip(); const b = Enter.back; Enter.stop(); if (b) return b(); renderHome(); toTop(); },
-  'ent-go'(b, v) { const s = Enter.step; if (s && !Enter.busy) s.ok({ go: v }); },
+  'ent-go'(b, v) { const s = Enter.step; if (s && !Enter.busy && !(s.o.tabs && s.o.tabs === v)) s.ok({ go: v }); },
   'ent-eye'(b) { const x = b.parentNode.querySelector('input:not(.vh)'), on = x.type === 'password', n = x.value.length; x.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Скрыть пароль' : 'Показать пароль'); x.focus({ preventScroll: true }); x.setSelectionRange(n, n); },
   'ent-n'(b, v) { if (v && Enter.otp) Enter.otp.put(v); const a = move(b, [{ transform: 'translate3d(-50%,0,0)' }, { transform: 'translate3d(-50%,-130%,0)' }], { duration: 320, fill: 'forwards' }); if (a) a.onfinish = () => b.remove(); else b.remove(); },
   async 'ent-way'(b, v) {

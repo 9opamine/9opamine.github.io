@@ -24,6 +24,8 @@
 | [Cite Deck](https://smoothui.dev/docs/components/cite-deck) | объяснения к отмеченным местам | `train.js`, `study.css` | smoothui, MIT |
 | [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане | `cab.js`, `cab.css` | smoothui, MIT |
 | [Undo Row](https://smoothui.dev/docs/components/undo-row) | возврат удалённого слова | `words.js`, `cab.css` | smoothui, MIT |
+| [OTP Slots](https://smoothui.dev/docs/components/otp-slots) | код из письма | `enter.js`, `enter.css` | smoothui, MIT |
+| [Meadow Type](https://smoothui.dev/docs/components/meadow-type) | имя из цветов после регистрации | `meadow.js`, `meet.css` | smoothui, MIT |
 | [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `report.js`, `app.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
@@ -33,7 +35,8 @@
 | [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `report.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | понимает, что человек говорит | `ear.js`, `vad.bin` | Silero Team, MIT |
 | [TinySDF](https://github.com/mapbox/tiny-sdf) | край гелевого логотипа | `hills.js` | Mapbox, BSD-2-Clause |
-| [Simple Icons](https://simpleicons.org) | значки соцсетей | `data.js` | CC0 1.0 |
+| [Simple Icons](https://simpleicons.org) | значки соцсетей и Apple | `data.js`, `enter.js` | CC0 1.0 |
+| [Lucide](https://lucide.dev) | значки входа и интервью | `enter.js`, `meet.js` | Lucide Icons, ISC |
 | [MakeHuman](http://www.makehumancommunity.org) | основа модели руки | `hand.js`, `img/hand-*.webp`, `img/light-*.webp` | базовая модель, CC0 1.0 |
 | Lexend, Geologica | шрифт сайта | `fonts/` | SIL OFL 1.1, см. `fonts/OFL.txt` |
 
@@ -67,6 +70,8 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## ISC License
 
 canvas-confetti: Copyright (c) 2020, Kiril Vatev
+
+Lucide Icons: Copyright (c) 2026 Lucide Icons and Contributors
 
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
 

@@ -45,7 +45,7 @@ const openReport = (rep, fresh = false, at = '') => openStudy(() => renderReport
 const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
 
 // the way in is a file of its own as well, and so is everything about the protection of the account
-const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
+const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 async function openEnter(o = {}) {
   const t = setTimeout(() => { screenIn('enter'); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML('Открываю вход')}</div>`; }, S.screen ? 260 : 0);
   try { await loadEnter(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть вход. Проверь интернет и попробуй ещё раз.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }

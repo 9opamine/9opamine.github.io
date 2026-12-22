@@ -1,123 +1,139 @@
-/* The first talk with a new student, in the scene of the sign-in. The answers are lines of large words that stand in the
-   light; the line of light goes under the one that was chosen, the others step back. */
-.ent[data-f=list] .ent-s,.ent[data-f=who] .ent-s,.ent[data-f=len] .ent-s,.ent[data-f=sum] .ent-s{min-height:0;margin-top:0}
-.qa-l{display:grid}
-.qa-l button{display:grid;align-items:center;min-height:56px;padding:0;text-align:left;border-top:.5px solid rgb(from var(--ink) r g b/.13);transition:opacity .34s,border-color .34s}
-.qa-l button:first-child{border-top-color:transparent}
-.qa-l span{display:block;font-size:24px;line-height:1.2;font-weight:460;letter-spacing:-.036em;transition:transform .5s var(--spring)}
-.qa-l button:active span{transform:translate3d(8px,0,0)}
-.qa-l.done{pointer-events:none}
-.qa-l.done button{border-color:transparent}
-.qa-l.done button:not(.on){opacity:.12}
-.qa-l small{font-size:15px;line-height:1.3;font-weight:420;letter-spacing:-.012em;color:var(--ink2)}
-.qa-l b{font-weight:inherit}
-/* the teachers: a ball of their light, the name, what the lessons are like */
-.ent[data-f=who] .qa-l button{min-height:70px}
-.ent[data-f=who] .qa-l span{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-items:center}
-.ent[data-f=who] .qa-l .orb{grid-row:1/3;width:44px;height:44px}
+/* The first talk with a new student, in the frame of the sign-in. The answers are panels of one size with the same gap; the
+   chosen one is filled, and the light shows what was chosen. */
+.ent{--r:clamp(46px,7.7svh,62px);--rh:calc(var(--r) - 14px)}
+.qa-l{display:grid;gap:var(--gp);min-width:0}
+.qa-l button{position:relative;display:grid;grid-template-columns:var(--rh) minmax(0,1fr) auto;align-items:center;column-gap:13px;height:var(--r);padding:0 calc((var(--r) - var(--rh))/2);border-radius:calc(var(--r)/2);background:var(--fc);text-align:left;font-size:17.5px;line-height:1.15;letter-spacing:-.026em;transition:background-color .3s,color .3s,transform .45s var(--spring)}
+.qa-l button:active{transform:scale(.975)}
+.qa-l i{display:grid;place-items:center;width:var(--rh);height:var(--rh);border-radius:50%;background:var(--k2);transition:background-color .3s,color .3s;font-style:normal}
+.qa-l i svg{width:21px;height:21px}
+.qa-l b{font-weight:500}
+.qa-l u{display:grid;place-items:center;width:var(--rh);height:var(--rh);opacity:0;transform:scale(.3) rotate(-20deg);transition:opacity .2s,transform .5s var(--spring)}
+.qa-l u svg{width:22px;height:22px}
+.qa-l [aria-pressed=true],.qa-g [aria-pressed=true]{background:var(--solid);color:var(--on)}
+.qa-l [aria-pressed=true] i{background:var(--on);color:var(--solid)}
+.qa-l [aria-pressed=true] u{opacity:1;transform:none}
+.qa-l small{font-size:14.5px;letter-spacing:-.014em;color:rgb(from currentColor r g b/.62)}
+/* the teachers: the ball of their light, the name, what the lessons are like */
+.ent[data-f=who]{--r:clamp(52px,8.4svh,64px)}
+.ent[data-f=who] .orb{grid-row:1/3;width:var(--rh);height:var(--rh)}
 .ent[data-f=who] .qa-l b{align-self:end}
-.ent[data-f=who] .qa-l small{align-self:start;margin-top:2px}
-/* the time of a lesson: a large number, its word, what goes into it */
-.ent[data-f=len] .qa-l button{min-height:88px;padding:4px 0 8px}
-.ent[data-f=len] .qa-l span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:baseline}
-.ent[data-f=len] .qa-l b{font-size:46px;line-height:1;font-weight:480;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-.ent[data-f=len] .qa-l i{font-style:normal;font-size:20px}
-.ent[data-f=len] .qa-l small{grid-column:1/-1;margin-top:5px}
+.ent[data-f=who] .qa-l small{grid-column:2;grid-row:2;align-self:start;margin-top:2px}
+.ent[data-f=who] .qa-l u{grid-column:3;grid-row:1/3}
+/* the time of a lesson: three panels side by side */
+.ent[data-f=len] .qa-l{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.ent[data-f=len] .qa-l button{grid-template-columns:none;align-content:center;justify-items:center;row-gap:7px;height:clamp(96px,17svh,124px);padding:0;border-radius:30px;text-align:center}
+.ent[data-f=len] .qa-l b{font-size:44px;line-height:.9;font-weight:380;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.ent[data-f=len] .qa-l i{display:block;width:auto;height:auto;background:none;color:inherit;font-size:14.5px;letter-spacing:-.014em;opacity:.66}
+.ent[data-f=len] .qa-l small{display:none}
+/* what the student likes: sixteen equal squares */
+.qa-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gp)}
+.qa-g button{display:grid;align-content:center;justify-items:center;gap:7px;height:clamp(54px,9.9svh,82px);padding:0 2px;border-radius:22px;background:var(--fc);text-align:center;transition:background-color .3s,color .3s,transform .45s var(--spring)}
+.qa-g button:active{transform:scale(.94)}
+.qa-g svg{width:22px;height:22px}
+.qa-g span{font-size:clamp(10.4px,3.25vw,13px);line-height:1.1;font-weight:470;letter-spacing:-.024em}
 
-/* the age: a number in the light, and a tape that is pulled under it */
-.qa-n{position:relative;display:grid;outline:0;touch-action:none;cursor:grab;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.qa-l button:focus-visible,.qa-g button:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.qa-l [aria-pressed=true]:focus-visible,.qa-g [aria-pressed=true]:focus-visible{box-shadow:0 0 0 2px var(--fc),0 0 0 3.5px var(--ink)}
+
+/* the light says the answer in English */
+.qa-t{position:relative;font-size:min(13.4cqw,24cqh);line-height:1;font-weight:380;letter-spacing:-.062em;text-align:center;white-space:nowrap}
+/* the age: a number in the light, and a scale that is pulled under it */
+.qa-age{display:block;font-size:min(98cqh,50cqw);line-height:.78;font-weight:320;letter-spacing:-.075em;padding-right:.05em;font-variant-numeric:tabular-nums;font-feature-settings:"ss01","tnum";color:rgb(from var(--ink) r g b/.3);transition:color .35s}
+.qa-age.set{color:var(--ink)}
+.qa-n{position:relative;height:clamp(96px,16.5svh,124px);border-radius:34px;background:var(--fc);outline:0;overflow:hidden;touch-action:none;cursor:grab;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .qa-n:active{cursor:grabbing}
-.qa-n output{display:block;text-align:center;font-size:min(38vw,20svh,150px);line-height:.92;font-weight:460;letter-spacing:-.075em;font-variant-numeric:tabular-nums;font-feature-settings:"ss01","tnum";color:rgb(from var(--ink) r g b/.2);transition:color .3s}
-.qa-n.set output{color:var(--ink)}
-.qa-n canvas{display:block;width:calc(100% + 2*var(--g));height:58px;margin:14px calc(-1*var(--g)) -10px}
-.qa-n:focus-visible canvas{outline:2px solid var(--blue);outline-offset:2px;border-radius:12px}
+.qa-n:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.qa-n canvas{display:block;width:100%;height:100%}
+/* the minutes on a clock */
+.qa-o{position:relative;display:grid;place-items:center;width:min(94cqh,64cqw);aspect-ratio:1}
+.qa-o svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.qa-o line{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:.2;transition:opacity .3s calc(var(--n)*7ms),stroke-width .3s calc(var(--n)*7ms)}
+.qa-o line.on{opacity:1;stroke-width:3.2}
+.qa-o output{position:relative;font-size:min(41cqh,28cqw);line-height:1;font-weight:340;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
 
-/* what the student likes: the words themselves are in cab.css */
-.ent[data-f=likes] .ent-h,.ent[data-f=age] .ent-h{text-wrap:balance}
+/* the programme: the topics run past in the light, what it is made of comes in under it */
+.qa-r{position:relative;width:calc(100% - 28px);height:100%;perspective:900px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.qa-r>div{position:absolute;inset:0;display:grid;place-items:center;will-change:transform,opacity}
+.qa-r span{white-space:nowrap;font-size:clamp(25px,8.6cqw,36px);line-height:1.1;font-weight:520;letter-spacing:-.05em}
+.qa-f{position:absolute;left:0;right:0;bottom:calc(50% + 28px);font-size:15px;letter-spacing:-.016em;text-align:center;color:rgb(from var(--ink) r g b/.72);opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s .1s,transform .7s .1s var(--ease)}
+.qa-f.on{opacity:1;transform:none}
+.ent[data-f=sum]{--r:clamp(40px,6.6svh,56px);--rh:calc(var(--r) - 12px)}
+.qa-z{display:grid;gap:var(--gp);list-style:none;margin:0;padding:0}
+.qa-z li{display:grid;grid-template-columns:var(--rh) minmax(0,1fr) auto;align-items:center;column-gap:12px;height:var(--r);padding:0 calc(var(--r)*.38) 0 calc((var(--r) - var(--rh))/2);border-radius:calc(var(--r)/2);background:var(--fc);font-size:16.5px;letter-spacing:-.024em;animation:qaIn .7s calc(var(--w)*420ms + 420ms) cubic-bezier(.16,1,.3,1) backwards}
+@keyframes qaIn{from{opacity:0;transform:translate3d(0,20px,0) scale(.97)}}
+.qa-z i{display:grid;place-items:center;width:var(--rh);height:var(--rh);border-radius:50%;background:var(--k2);font-style:normal}
+.qa-z i svg{width:19px;height:19px}
+.qa-z i .orb{width:100%;height:100%}
+.qa-z span{color:var(--ink2)}
+.qa-z b{font-weight:520}
 
-/* the programme: one sentence of the answers, and a drum with the topics over the light */
-.ent[data-f=sum] .ent-h{font-size:clamp(30px,8.9vw,38px);line-height:1.1;letter-spacing:-.046em;text-wrap:pretty}
-.ent-h .ent-d{color:var(--ink3)}
-.qa-r{position:relative;height:168px;perspective:900px;-webkit-mask:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
-.qa-r>div{position:absolute;inset:0;display:flex;align-items:center;will-change:transform,opacity;transform-origin:0 50%}
-.qa-r span{flex:none;white-space:nowrap;font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-.045em}
-.qa-r i{display:inline-block;font-style:normal}
+/* the greeting: the name grows in a meadow under the light */
+.hi{position:absolute!important;inset:0;grid-area:1/1/4/2;border-radius:var(--rad);overflow:hidden}
+.hi canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hi-h{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:clamp(44px,13vw,120px);line-height:1;font-weight:560;letter-spacing:-.05em;color:transparent;pointer-events:none}
+.hi.plain .hi-h{color:var(--ink)}
+.hi-h span{display:inline-block}
+/* on a phone the name in the grass is the title, and one line is under it */
+.ent[data-f=hi] .en-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ent[data-f=hi]:has(.hi:not(.plain)) .en-a{color:#fff;font-weight:500;font-size:17px;text-shadow:0 1px 12px rgba(0,20,0,.5)}
+.ent[data-f=hi] .en-y{opacity:0}
 
-/* the greeting */
-.hi-f{position:absolute;left:var(--g);right:var(--g);bottom:calc(20px + var(--sab));display:grid;gap:18px;justify-items:center;text-align:center;animation:wIn .8s 1.7s var(--ease) backwards}
-.hi-f p{font-size:17px;line-height:1.35;letter-spacing:-.018em;color:#fff}
-.hi-f .btn{width:100%}
-.hi.plain .hi-f p{color:var(--ink2)}
-
-/* a small phone, or its keyboard is open */
-@media (max-height:640px) and (max-width:559px){
-.qa-l button{min-height:46px}
-.qa-l span{font-size:21px}
-.ent[data-f=who] .qa-l button{min-height:58px}
-.ent[data-f=who] .qa-l span{grid-template-columns:38px minmax(0,1fr)}
-.ent[data-f=who] .qa-l .orb{width:38px;height:38px}
-.ent[data-f=len] .qa-l button{min-height:70px}
-.ent[data-f=len] .qa-l b{font-size:38px}
-.qa-w{gap:0 14px}
-.qa-w button{min-height:33px;font-size:18px}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-m{padding-top:calc(78px + var(--sat));padding-bottom:10px}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age]) .ent-h{font-size:34px}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age]) .ent-f{margin-top:14px}
-.qa-r{height:132px}
+/* a computer: the panels fill the card, the light has the answer in large */
+@media (min-width:900px) and (min-height:520px){
+.ent{--r:calc(76*var(--u));--rh:calc(52*var(--u))}
+.qa-l,.qa-z{min-height:0;grid-auto-rows:minmax(0,var(--r))}
+.qa-l button{height:auto;min-height:0;column-gap:calc(16*var(--u));padding:0 calc(12*var(--u));border-radius:calc(38*var(--u));font-size:calc(20*var(--u))}
+.qa-l i svg,.qa-l u svg{width:calc(23*var(--u));height:calc(23*var(--u))}
+.qa-l small{font-size:calc(15.5*var(--u))}
+.ent[data-f=who]{--r:calc(86*var(--u));--rh:calc(56*var(--u))}
+.ent[data-f=len]{--r:calc(112*var(--u))}
+.ent[data-f=len] .qa-l{grid-auto-flow:row;grid-auto-columns:auto}
+.ent[data-f=len] .qa-l button{grid-template-columns:calc(92*var(--u)) minmax(0,1fr);grid-template-rows:auto auto;column-gap:calc(18*var(--u));row-gap:calc(4*var(--u));justify-items:start;height:auto;padding:0 calc(24*var(--u));text-align:left}
+.ent[data-f=len] .qa-l b{grid-row:1/3;justify-self:center;font-size:calc(66*var(--u))}
+.ent[data-f=len] .qa-l i{font-size:calc(20*var(--u));opacity:1;align-self:end}
+.ent[data-f=len] .qa-l small{display:block;align-self:start}
+.qa-g{min-height:0;grid-auto-rows:minmax(0,calc(94*var(--u)))}
+.qa-g button{height:auto;min-height:0;gap:calc(9*var(--u));border-radius:calc(26*var(--u))}
+.qa-g svg{width:calc(25*var(--u));height:calc(25*var(--u))}
+.qa-g span{font-size:calc(13.2*var(--u))}
+.qa-n{height:calc(190*var(--u));border-radius:calc(38*var(--u))}
+.qa-age{font-size:min(56cqh,44cqw)}
+.qa-t{font-size:min(12.6cqw,24cqh)}
+.qa-o{width:min(56cqh,52cqw)}
+.qa-o output{font-size:min(24cqh,22cqw)}
+.qa-r{width:86%;height:min(100%,calc(470*var(--u)))}
+.qa-r span{font-size:min(7.6cqw,11cqh)}
+.qa-f{bottom:calc(50% + 6cqw);font-size:calc(20*var(--u))}
+.ent[data-f=sum]{--r:calc(66*var(--u));--rh:calc(48*var(--u))}
+.qa-z li{column-gap:calc(15*var(--u));font-size:calc(18*var(--u));padding-right:calc(26*var(--u))}
+.qa-z i svg{width:calc(22*var(--u));height:calc(22*var(--u))}
+.en-y .sx{font-size:calc(34*var(--u));font-weight:480;letter-spacing:-.045em}
+.hi{grid-area:1/1/-1/2}
+.ent[data-f=hi] .en-h{position:relative;width:auto;height:auto;overflow:visible;clip-path:none}
+.ent[data-f=hi]:has(.hi:not(.plain)) .en-a{color:var(--ink2);font-weight:inherit;font-size:calc(17*var(--u));text-shadow:none}
 }
-
-/* a computer, a tablet: all on one axis; the teachers and the times stand side by side */
-@media (min-width:760px) and (min-height:520px){
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-m{grid-template-rows:minmax(0,1fr) auto auto minmax(0,.62fr)}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age]) .ent-h{font-size:clamp(44px,min(5.4vw,9.6svh),170px)}
-.ent:is([data-f=list],[data-f=age]) .ent-f{margin-top:calc(26*var(--s))}
-.qa-l button{min-height:calc(62*var(--s));text-align:center}
-.qa-l span{font-size:calc(29*var(--s))}
-.qa-l button:active span{transform:scale(.97)}
-.qa-l small{font-size:max(15px,calc(17*var(--s)))}
-.ent:is([data-f=who],[data-f=len]) .ent-f{margin-top:calc(46*var(--s));width:min(100%,calc(1040*var(--s)))}
-.ent:is([data-f=who],[data-f=len]) .qa-l{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.ent:is([data-f=who],[data-f=len]) .qa-l button{align-items:start;min-height:0;padding:calc(10*var(--s)) calc(12*var(--s)) calc(26*var(--s));border-top:0;border-left:.5px solid rgb(from var(--ink) r g b/.13)}
-.ent:is([data-f=who],[data-f=len]) .qa-l button:first-child{border-left-color:transparent}
-.ent[data-f=who] .qa-l span{grid-template-columns:none;justify-items:center;row-gap:0}
-.ent[data-f=who] .qa-l .orb{grid-row:auto;width:calc(112*var(--s));height:calc(112*var(--s));margin-bottom:calc(22*var(--s))}
-.ent[data-f=who] .qa-l small{margin-top:calc(6*var(--s))}
-.ent[data-f=len] .qa-l span{grid-template-columns:none;justify-items:center}
-.ent[data-f=len] .qa-l b{font-size:calc(112*var(--s))}
-.ent[data-f=len] .qa-l i{margin-top:calc(8*var(--s));font-size:calc(24*var(--s))}
-.ent[data-f=len] .qa-l small{margin-top:calc(8*var(--s))}
-.qa-n output{font-size:min(calc(210*var(--s)),26svh)}
-.qa-n canvas{width:100%;height:calc(70*var(--s));margin:calc(18*var(--s)) 0 calc(-18*var(--s))}
-.ent[data-f=likes] .ent-f{margin-top:calc(34*var(--s));width:min(100%,calc(900*var(--s)))}
-.qa-w{justify-content:center;gap:calc(4*var(--s)) calc(30*var(--s))}
-.qa-w button{min-height:calc(56*var(--s));font-size:calc(33*var(--s))}
-.ent[data-f=sum] .ent-h{font-size:clamp(34px,min(4vw,7.2svh),130px);line-height:1.08;max-width:19em}
-.ent[data-f=sum] .ent-f{width:100%;margin-top:calc(20*var(--s))}
-.qa-r{height:calc(250*var(--s))}
-.qa-r>div{justify-content:center;transform-origin:50% 50%}
-.qa-r span{font-size:calc(58*var(--s))}
-.hi-f{bottom:calc(48*var(--s));gap:calc(22*var(--s))}
-.hi-f p{font-size:max(17px,calc(20*var(--s)))}
-.hi-f .btn{width:auto;min-width:calc(260*var(--s));min-height:calc(62*var(--s));font-size:calc(18.5*var(--s))}
+/* a tablet that stands */
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){
+.ent{--r:66px}
+.qa-l button{font-size:19px}
+.qa-g button{height:92px;border-radius:26px}
+.qa-g span{font-size:15px}
+.qa-t{font-size:min(12cqw,24cqh)}
 }
-/* a phone on its side: the question on the left, the answers on the right */
+/* a phone on its side */
 @media (min-width:560px) and (max-height:519px){
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-m{left:0;right:0;width:auto;transform:none;grid-template:"q f" auto "s f" auto "b f" minmax(0,1fr)/minmax(0,.8fr) minmax(0,1fr);column-gap:44px;padding-top:calc(74px + var(--sat));padding-bottom:16px}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-q{grid-area:q}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-f{grid-area:f;align-self:center;margin:0}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-s{grid-area:s;margin-top:10px}
-.ent:is([data-f=list],[data-f=who],[data-f=len],[data-f=likes],[data-f=age],[data-f=sum]) .ent-b{grid-area:b}
-.qa-l button{min-height:46px}
-.qa-l span{font-size:21px}
-.ent[data-f=who] .qa-l button,.ent[data-f=len] .qa-l button{min-height:58px}
-.ent[data-f=len] .qa-l b{font-size:34px}
-.ent[data-f=len] .qa-l small{margin-top:1px}
-.qa-w button{min-height:36px;font-size:19px}
-.qa-n output{font-size:110px}
-.qa-n canvas{width:100%;margin-inline:0}
-.ent[data-f=sum] .ent-h{font-size:27px}
-.hi-f{gap:10px;bottom:14px}
-.hi-f .btn{width:auto;min-width:240px}
+.ent{--r:min(50px,calc((100svh - 156px)/5));--rh:calc(var(--r) - 10px)}
+.qa-l button{font-size:16.5px}
+.ent[data-f=who]{--r:min(58px,calc((100svh - 150px)/4))}
+.ent[data-f=len] .qa-l button{height:min(132px,40svh)}
+.qa-g{gap:6px}
+.qa-g button{height:min(54px,calc((100svh - 150px)/4));gap:4px;border-radius:17px}
+.qa-g svg{width:19px;height:19px}
+.qa-g span{font-size:12px}
+.qa-n{height:min(120px,36svh)}
+.ent[data-f=sum]{--r:min(46px,calc((100svh - 156px)/5));--rh:calc(var(--r) - 8px)}
+.qa-z li{font-size:15.5px}
+.hi{grid-area:1/1/-1/2}
 }
-@media (hover:hover){.qa-l:not(.done):hover button:not(:hover):not(:focus-visible){opacity:.42}}
-@media (prefers-reduced-motion:reduce){.qa-l span{transition:none}}
+@media (hover:hover){.qa-l button:hover:not([aria-pressed=true]),.qa-g button:hover:not([aria-pressed=true]){background:var(--k3)}[data-theme=light] .qa-l button:hover:not([aria-pressed=true]),[data-theme=light] .qa-g button:hover:not([aria-pressed=true]){background:rgb(from var(--ink) r g b/.09)}}
+@media (prefers-reduced-motion:reduce){.qa-z li{animation:none}.qa-o line{transition:none}}
