@@ -4,25 +4,30 @@ const lvText = () => S.level === '?' ? 'Не знаю' : S.level === 'A0' ? 'С 
 const ansAbout = () => S.answer === 'hold' ? 'Держи кнопку, пока говоришь: учитель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если учитель перебивает, пока ты думаешь, выбери «Держу кнопку».';
 const nWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 const nUrok = n => nWord(n, 'урок', 'урока', 'уроков');
-const back = title => `<div class="bar"><button class="tb glass" data-act="home" aria-label="Назад">${IC.chevL}</button><h1>${title}</h1></div>`;
+// the line on top of a page stands exactly where the line of the lesson stands
+const topBar = left => `<header class="bar">${left}<div class="c-acts">${themeBtn()}${left === LOGO ? `<button class="ib" data-act="home" aria-label="На главную">${IC.x}</button>` : ''}</div></header>`;
+const back = title => `${topBar(`<button class="ib" data-act="home" aria-label="Назад">${IC.chevL}</button>`)}<h1>${title}</h1>`;
 const page = (cls, body, t = teacher()) => `<div class="screen" style="${tv(t)}"><main class="page ${cls}">${body}</main><div class="veil fix" id="veil" hidden></div></div>`;
+// rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
+// the open one grows a little, its plus turns into a minus
+const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 
 // ---------- lists that open over the page ----------
 function openTeachers() {
   const t = teacher();
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Учитель</h3><div class="group" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button class="row" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="rl"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div><button class="btn glass wide" data-act="sheet-close">Закрыть</button></div>`);
+  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Учитель</h3><div class="group" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button class="row" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="rl"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
 }
 function openLessons() {
   const L = nextLesson();
   if (L === TRIAL) return;
   const lv = courseLevel() || 'A1', list = planFor(lv);
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lh" style="${tv(teacher())}"><h3 id="lh">Уроки ${lv}</h3><p>Пройдено ${list.filter(x => S.done[x.key]).length} из ${list.length}</p><div class="group scroll">${list.map(x => `<button class="row" data-act="pick" data-v="${esc(x.key)}" aria-current="${x.key === L.key}"><span class="num${S.done[x.key] ? ' done' : ''}">${S.done[x.key] ? IC.check : x.n}</span><span class="rl"><b>${esc(x.t)}${x.added ? '<em class="tag">для тебя</em>' : ''}</b><small>${esc(x.added && x.why ? x.why : x.g)}</small></span></button>`).join('')}</div><button class="btn glass wide" data-act="sheet-close">Закрыть</button></div>`);
+  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lh" style="${tv(teacher())}"><h3 id="lh">Уроки ${lv}</h3><p>Пройдено ${list.filter(x => S.done[x.key]).length} из ${list.length}</p><div class="group scroll">${list.map(x => `<button class="row" data-act="pick" data-v="${esc(x.key)}" aria-current="${x.key === L.key}"><span class="num${S.done[x.key] ? ' done' : ''}">${S.done[x.key] ? IC.check : x.n}</span><span class="rl"><b>${esc(x.t)}${x.added ? '<em class="tag">для тебя</em>' : ''}</b><small>${esc(x.added && x.why ? x.why : x.g)}</small></span></button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
   const cur = $('#veil .row[aria-current=true]');
   if (cur) cur.scrollIntoView({ block: 'center' });
 }
 function openLevels() {
   const sub = { '?': 'Определит пробный урок', A0: 'Начнём с самых первых слов' };
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lvh" style="${tv(teacher())}"><h3 id="lvh">Уровень</h3><p>Если сомневаешься, выбери «Не знаю»: уровень определит пробный урок.</p><div class="group scroll" role="radiogroup" aria-labelledby="lvh">${LEVELS.map(l => { const on = S.level === l.id; return `<button class="row" role="radio" aria-checked="${on}" data-act="level" data-v="${l.id}"><span class="rl"><b>${l.chip}</b><small>${sub[l.id] || LV_NAME[l.id]}</small></span>${on ? IC.check : ''}</button>`; }).join('')}</div><button class="btn glass wide" data-act="sheet-close">Закрыть</button></div>`);
+  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lvh" style="${tv(teacher())}"><h3 id="lvh">Уровень</h3><p>Если сомневаешься, выбери «Не знаю»: уровень определит пробный урок.</p><div class="group scroll" role="radiogroup" aria-labelledby="lvh">${LEVELS.map(l => { const on = S.level === l.id; return `<button class="row" role="radio" aria-checked="${on}" data-act="level" data-v="${l.id}"><span class="rl"><b>${l.chip}</b><small>${sub[l.id] || LV_NAME[l.id]}</small></span>${on ? IC.check : ''}</button>`; }).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
 }
 function landStop() {}
 function renderHome() {
@@ -38,61 +43,98 @@ function renderSettings() {
   screenIn('settings');
   document.title = 'Настройки · ' + BRAND;
   const t = teacher();
-  const mem = S.mem.facts.length ? `<h2 class="gh">Что помнит учитель</h2><div class="group glass">${S.mem.facts.map((f, i) => `<div class="row"><span class="rl">${esc(f.x)}</span><button class="tb sm" data-act="forget" data-v="${i}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></div>`).reverse().join('')}</div><p class="gnote">Учитель запоминает важное о тебе, чтобы уроки были про тебя. Лишнее можно удалить.</p>` : '';
-  const hist = S.history.length ? `<h2 class="gh">Прошлые уроки</h2><div class="group glass">${S.history.slice(0, 10).map((h, i) => `<button class="row" data-act="open" data-v="${i}"><span class="rl"><b>${esc(h.title)}${h.trial && h.level ? ' · ' + esc(h.level) : ''}</b><small>${fmtDate(h.at)} · ${h.min} мин</small></span>${IC.chevR}</button>`).join('')}</div>` : '';
+  const mem = S.mem.facts.length ? `<h2 class="gh">Что помнит учитель</h2><div class="group">${S.mem.facts.map((f, i) => `<div class="row"><span class="rl">${esc(f.x)}</span><button class="tb sm" data-act="forget" data-v="${i}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></div>`).reverse().join('')}</div><p class="gnote">Учитель запоминает важное о тебе, чтобы уроки были про тебя. Лишнее можно удалить.</p>` : '';
+  const hist = S.history.length ? `<h2 class="gh">Прошлые уроки</h2><div class="group">${S.history.slice(0, 10).map((h, i) => `<button class="row" data-act="open" data-v="${i}"><span class="rl"><b>${esc(h.title)}${h.trial && h.level ? ' · ' + esc(h.level) : ''}</b><small>${fmtDate(h.at)} · ${h.min} мин</small></span>${IC.chevR}</button>`).join('')}</div>` : '';
   app.innerHTML = page('settings', `${back('Настройки')}
-    <h2 class="gh">Профиль</h2>
-    <div class="group glass">
+    <div class="group first">
       <label class="row" for="nm"><span class="rl">Имя</span><input class="rin" id="nm" data-input="name" value="${esc(S.name)}" placeholder="Необязательно" autocomplete="given-name" maxlength="40"></label>
       <button class="row" data-act="levels" aria-haspopup="dialog"><span class="rl">Уровень</span><span class="rval" id="set-lv">${lvText()}</span>${IC.chevR}</button>
-    </div>
-    <p class="gnote">${S.trial ? 'Поменяй, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
-    <h2 class="gh">Урок</h2>
-    <div class="group glass">
       <button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl">Учитель</span><span class="rval">${orbHTML(t, 'xs')}${t.ru}</span>${IC.chevR}</button>
-      <div class="row col"><span class="rl" id="ans-h">Как отвечать</span><div class="seg" data-i="${S.answer === 'hold' ? 1 : 0}" role="radiogroup" aria-labelledby="ans-h"><button role="radio" aria-checked="${S.answer !== 'hold'}" data-act="answer" data-v="auto">Просто говорю</button><button role="radio" aria-checked="${S.answer === 'hold'}" data-act="answer" data-v="hold">Держу кнопку</button></div></div>
     </div>
+    <p class="gnote">${S.trial ? 'Поменяй уровень, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
+    <h2 class="gh" id="ans-h">Как отвечать учителю</h2>
+    <div class="seg" data-i="${S.answer === 'hold' ? 1 : 0}" role="radiogroup" aria-labelledby="ans-h"><button role="radio" aria-checked="${S.answer !== 'hold'}" data-act="answer" data-v="auto">Просто говорю</button><button role="radio" aria-checked="${S.answer === 'hold'}" data-act="answer" data-v="hold">Держу кнопку</button></div>
     <p class="gnote" id="ans-about">${ansAbout()}</p>
+    <h2 class="gh" id="thm-h">Оформление</h2>
+    <div class="seg" id="thm" data-i="${S.theme === 'dark' ? 2 : S.theme === 'light' ? 1 : 0}" style="--n:3" role="radiogroup" aria-labelledby="thm-h">${[['', 'Системное'], ['light', 'Светлое'], ['dark', 'Тёмное']].map(([v, x]) => `<button role="radio" aria-checked="${(S.theme || '') === v}" data-act="look" data-v="${v}">${x}</button>`).join('')}</div>
     ${mem}${hist}
-    ${S.trial ? `<div class="group glass gap"><button class="row" data-act="retrial"><span class="rl">Пройти пробный урок ещё раз</span>${IC.chevR}</button></div>` : ''}
+    ${S.trial ? `<h2 class="gh">Проверка уровня</h2><div class="group"><button class="row" data-act="retrial"><span class="rl">Пройти пробный урок ещё раз</span>${IC.chevR}</button></div>` : ''}
     <p class="gnote">В наушниках учитель слышит тебя лучше: без них он может услышать сам себя.</p>`);
 }
 
-// after a lesson
+// ---------- after a lesson ----------
+// a line of thought: what matters first is bright, the rest is grey, as in the captions
+const twoTone = x => { const m = /^(.+?[.!?…])\s+([\s\S]+)$/.exec(String(x || '').trim()); return m ? `${esc(m[1])} <span class="soft">${esc(m[2])}</span>` : esc(x); };
+const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
 function renderReport(rep, fresh = false) {
   screenIn('report');
   document.title = 'Итоги урока · ' + BRAND;
   const t = TEACHERS.find(x => x.id === rep.teacher) || teacher();
-  const sec = (title, html, cls = '') => html ? `<section class="rs"><h2 class="gh">${title}</h2><div class="card glass ${cls}">${html}</div></section>` : '';
   const mistakes = rep.mistakes.length ? `<div class="mks" data-tr>${rep.mistakes.map(m => `<div class="mk"><p class="was">${esc(m.said)}</p><p class="now">${esc(m.correct)}</p>${m.note ? `<small>${esc(m.note)}</small>` : ''}</div>`).join('')}</div>` : '';
   const words = rep.words.length ? `<div class="ws" data-tr>${rep.words.map(w => `<div class="w2"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>` : '';
   const talk = rep.log.length ? `<div class="d-talk" data-tr>${rep.log.map(x => x.r === 't' ? `<div class="m-t"><p class="t-line">${esc(x.x)}</p>${x.tr ? `<p class="tr">${esc(x.tr)}</p>` : ''}</div>` : `<div class="m-s"><span class="bub">${esc(x.x)}</span></div>`).join('')}</div>` : '';
-  const more = (title, html) => html ? `<details class="card glass more"><summary><span>${title}</span>${IC.chevD}</summary><div class="mb">${html}</div></details>` : '';
-  const n = rep.total || 0;
-  let head, body, foot;
+  const added = (rep.added || []).map(a => `<div class="mk"><p class="now">${esc(a.t)}</p><small>${esc(a.why || a.g)}</small></div>`).join('');
+  const notes = (rep.notes || []).map(noteById).filter(Boolean).map(x => `<div class="nt k-${x.k}"><p class="kick">${KIND[x.k] || ''}</p>${noteHTML(x)}</div>`).join('');
+  const facts = (rep.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
+  const n = rep.total || 0, count = (x, k) => `${x}<small>${k}</small>`;
+  let head, body;
   if (rep.trial && rep.level) {
     // after the trial: the level first, then what to work on and the course
-    const lv = rep.level === 'A0' ? 'A1' : rep.level, plan = planFor(lv), first = plan[0];
-    const focus = (rep.focus || []).map((f, i) => i && /^[А-ЯЁ][а-яё]/.test(f) ? f[0].toLowerCase() + f.slice(1) : f).join(', ');
-    head = `<header class="rhero"><p class="lead">Твой уровень</p><div class="lv"><b>${esc(rep.level)}</b><span>${LV_NAME[rep.level] || ''}</span></div>${rep.strengths ? `<p class="can">${esc(rep.strengths)}</p>` : ''}</header>`;
-    body = `<section class="card glass next"><small>Курс ${lv} · ${plan.length} ${nUrok(plan.length)} по 50 минут</small><b>Урок 1. ${esc(first.t)}</b><span>${esc(first.g)}</span>${focus ? `<p>Начнём с того, что сейчас труднее всего: ${esc(focus)}.</p>` : ''}</section>` + more('Ошибки', mistakes) + more('Новые слова', words) + more('Весь разговор', talk);
-    foot = fresh ? `<button class="btn big wide" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button><button class="link" data-act="home">На главную</button>` : '<button class="btn big wide" data-act="home">Готово</button>';
+    const lv = rep.level === 'A0' ? 'A1' : rep.level, plan = planFor(lv), first = plan[0], all = LEVELS.slice(1).map(x => x.id);
+    const focus = (rep.focus || []).map((f, i) => i ? lowFirst(f) : f).join(', ');
+    head = `<header class="rhero lvl"><p class="lead">Твой уровень</p><p class="big">${esc(rep.level)}</p><ol class="scale" aria-hidden="true">${all.map(x => `<li${x === rep.level ? ' class="on"' : ''}>${x}</li>`).join('')}</ol>${rep.strengths ? `<p class="say">${twoTone(rep.strengths)}</p>` : ''}</header>`;
+    body = `<section class="next"><p class="lead">Курс ${lv}, ${plan.length} ${nUrok(plan.length)} по 50 минут</p><h2>${esc(first.t)}</h2><p>${esc(first.g)}${focus ? `. Начнём с того, что сейчас труднее всего: ${esc(lowFirst(focus))}.` : ''}</p>${fresh ? `<button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button>` : ''}</section>`
+      + accHTML([[count('Ошибки', rep.mistakes.length), mistakes], [count('Новые слова', rep.words.length), words], ['Весь разговор', talk]]);
   } else {
-    head = `<header class="rhero"><h1>Урок окончен</h1><p class="lead">${esc(rep.title)} · ${rep.min} мин</p>${n ? `<p class="score">${IC.check}<span>Задания: ${rep.right || 0} из ${n} верно</span></p>` : ''}</header>`;
-    const added = (rep.added || []).map(a => `<div class="mk"><p class="now">${esc(a.t)}</p><small>${esc(a.why || a.g)}</small></div>`).join('');
-    const notes = (rep.notes || []).map(noteById).filter(Boolean).map(x => `<div class="nt k-${x.k}"><p class="kick">${KIND[x.k] || ''}</p>${noteHTML(x)}</div>`).join('');
-    const facts = (rep.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
-    body = (rep.trial ? '<section class="card glass"><p>Уровень не определился: урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.</p></section>' : '')
-      + (rep.summary ? `<section class="card glass"><p>${esc(rep.summary)}</p>${rep.next ? `<p class="sub">В следующий раз: ${esc(rep.next)}</p>` : ''}</section>` : '')
-      + sec('Домашнее задание', rep.homework ? `<p>${esc(rep.homework)}</p>` : '')
-      + sec(`${esc(t.ru)} ${t.f ? 'добавила' : 'добавил'} в твой курс`, added)
-      + sec('Ошибки', mistakes) + sec('Новые слова', words, 'tight')
-      + sec('Вернёмся позже', rep.parked.length ? `<p>${rep.parked.map(esc).join(' · ')}</p><p class="sub">Учитель повторит это в начале следующего урока.</p>` : '')
-      + more('Конспект', notes) + more(`Что ${t.ru} ${t.f ? 'запомнила' : 'запомнил'}`, facts && `<ul class="ls">${facts}</ul>`) + more('Весь разговор', talk);
-    foot = '<button class="btn big wide" data-act="home">Готово</button>';
+    head = `<header class="rhero"><p class="lead">${rep.trial ? 'Пробный урок' : 'Урок окончен'}, ${rep.min} мин</p><h1>${esc(rep.title)}</h1>${n ? `<p class="score"><b>${rep.right || 0} из ${n}</b> ${nWord(n, 'задания', 'заданий', 'заданий')} верно</p>` : ''}${rep.trial ? '<p class="say">Уровень не определился. <span class="soft">Урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.</span></p>' : rep.summary ? `<p class="say">${twoTone(rep.summary)}</p>` : ''}</header>`;
+    body = (rep.homework ? `<section class="next"><p class="lead">Домашнее задание</p><p class="hw">${esc(rep.homework)}</p>${rep.next ? `<p>В следующий раз: ${esc(lowFirst(rep.next))}</p>` : ''}</section>` : '')
+      + accHTML([[count('Ошибки', rep.mistakes.length), mistakes], [count('Новые слова', rep.words.length), words], ['Конспект', notes],
+        [`${esc(t.ru)} ${t.f ? 'добавила' : 'добавил'} в твой курс`, added], [`Что ${esc(t.ru)} ${t.f ? 'запомнила' : 'запомнил'} о тебе`, facts && `<ul class="ls">${facts}</ul>`],
+        ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Учитель повторит это в начале следующего урока.</p>` : ''], ['Весь разговор', talk]]);
   }
-  app.innerHTML = page('rep', `${head}${body}<div class="pfoot">${foot}</div>`, t);
+  app.innerHTML = page('rep', `<canvas class="r-light" aria-hidden="true"></canvas>${topBar(LOGO)}${head}${body}<div class="pfoot"><button class="${fresh && rep.trial && rep.level ? 'link' : 'btn big'}" data-act="home">${fresh && rep.trial && rep.level ? 'На главную' : 'Готово'}</button></div>`, t);
+  // the light of the teacher stays on the upper edge
+  const c = $('.r-light');
+  if (window.Orb && c) { const o = new Orb(c, t.o, { mode: 'idle' }); if (o.ok) { const W = c.clientWidth, H = c.clientHeight, R = Math.max(480, W * 1.35); o.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(200, 90 + W * 0.09), b: 0, h: 1 }, true); } }
+  const open = $('.acc .ac button');
+  if (open && fresh) toggleAcc(open, true);
+  if (fresh && (rep.level || rep.min >= 5)) cheers(t);
   prepPack(nextLesson());
+}
+function toggleAcc(b, now) {
+  const it = b.closest('.ac'), on = !it.classList.contains('open');
+  for (const x of it.parentElement.children) {
+    const me = x === it && on;
+    if (x !== it && !x.classList.contains('open')) continue;
+    if (now) { x.classList.add('still'); setTimeout(() => x.classList.remove('still'), 60); }
+    x.classList.toggle('open', me);
+    x.querySelector('button').setAttribute('aria-expanded', String(me));
+    x.querySelector('.ac-p').inert = !me;
+  }
+}
+// the lesson is over: confetti from both lower corners in the colours of the teacher, with the sign of the school among
+// the pieces (canvas-confetti, ISC, as in "Confetti" of Magic UI). The file is loaded only here.
+let confLib = null;
+const loadConfetti = () => confLib || (confLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'confetti.js?v=' + VERSION; s.onload = () => ok(window.confetti); s.onerror = () => { confLib = null; no(new Error('confetti')); }; document.head.append(s); }));
+async function cheers(t) {
+  if (calmMotion()) return;
+  let lib = null;
+  try { lib = await loadConfetti(); } catch { return; }
+  if (S.screen !== 'report') return;
+  const c = document.createElement('canvas');
+  c.className = 'conf';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.append(c);
+  const fire = lib.create(c, { resize: true, useWorker: false, disableForReducedMotion: true }), wide = window.innerWidth >= 760, dark = Theme.now === 'dark';
+  let sign = null;
+  try { sign = lib.shapeFromPath({ path: MARK }); } catch {}
+  const o = { colors: [...t.o, dark ? '#ffffff' : '#0b0b0d'], ticks: 260, gravity: 0.92, decay: 0.925, spread: 58, startVelocity: wide ? 78 : 58, scalar: wide ? 1.08 : 0.92 };
+  const both = (n, x = {}) => { fire({ ...o, ...x, particleCount: n, angle: 62, origin: { x: -0.02, y: 0.98 } }); return fire({ ...o, ...x, particleCount: n, angle: 118, origin: { x: 1.02, y: 0.98 } }); };
+  both(wide ? 56 : 34);
+  if (sign) both(wide ? 9 : 6, { shapes: [sign], scalar: wide ? 2.6 : 2.1, ticks: 300 });
+  for (let i = 1; i < 6; i++) { await new Promise(r => setTimeout(r, 170)); if (S.screen !== 'report') break; both(wide ? 13 : 8, { startVelocity: o.startVelocity * (1 - i * 0.05) }); }
+  await both(4);
+  c.remove();
 }
 
 // my words and the notes from all lessons
@@ -108,11 +150,11 @@ function renderWords(tab = 'dict') {
       if (!g) groups.push(g = { lesson: n.lesson, lt: n.lt, at: n.at, items: [] });
       g.items.push(n);
     }
-    body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card glass nt k-${n.k}" data-tr><p class="kick">${KIND[n.k] || ''}</p>${noteHTML(n)}</div>`).join('')}`).join('')
-      : `<div class="card glass blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые учитель показывает на доске, сохраняются сюда сами.</small></div>`;
+    body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt k-${n.k}" data-tr><p class="kick">${KIND[n.k] || ''}</p>${noteHTML(n)}</div>`).join('')}`).join('')
+      : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые учитель показывает на доске, сохраняются сюда сами.</small></div>`;
   } else {
-    body = S.dict.length ? `<div class="group glass">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
-      : `<div class="card glass blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Учитель повторит эти слова на следующих уроках.</small></div>`;
+    body = S.dict.length ? `<div class="group wl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
+      : `<div class="blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Учитель повторит эти слова на следующих уроках.</small></div>`;
   }
   const seg = `<div class="seg" data-i="${tab === 'notes' ? 1 : 0}" role="tablist" aria-label="Мои записи"><button role="tab" aria-selected="${tab !== 'notes'}" data-act="wtab" data-v="dict">Словарь · ${S.dict.length}</button><button role="tab" aria-selected="${tab === 'notes'}" data-act="wtab" data-v="notes">Конспект · ${S.notes.length}</button></div>`;
   // the thumb of the switch slides, only the list below changes
@@ -132,6 +174,9 @@ const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
 const ACT = {
   theme(b) { Theme.flip(b); },
+  // light, dark, or as the device has it
+  look(b, v) { S.theme = v; save(); Theme.put(); b.closest('.seg').dataset.i = String([...b.parentElement.children].indexOf(b)); for (const x of b.parentElement.children) x.setAttribute('aria-checked', String(x === b)); },
+  acc(b) { toggleAcc(b); },
   home() { renderHome(); toTop(); },
   // the first lesson has a page of its own before it
   start() { if (nextLesson() === TRIAL) Gate.open(); else startLesson(); },
