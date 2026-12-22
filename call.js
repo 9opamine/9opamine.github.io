@@ -13,8 +13,8 @@ function renderCall() {
   app.innerHTML = `<div class="call${L.hold ? ' hold' : ''}" style="${tv(t)}" data-type="false" data-card="false" data-pins="false">
     <canvas class="c-light" id="c-light" aria-hidden="true"></canvas>
     <header class="c-top">
-      <ol class="c-steps" id="c-steps" aria-label="Шаги урока">${stageList(L).map(([, x]) => `<li><span class="vh">${x}</span></li>`).join('')}</ol>
-      ${LOGO}<p class="c-step" id="c-step"></p>
+      ${progHTML('c-prog', 'Ход урока')}
+      ${LOGO}
       <div class="c-acts">
         <button class="ib" id="c-notes" data-act="drawer" data-v="notes" aria-label="Конспект, задания и весь разговор" hidden>${IC.notes}</button>
         ${themeBtn()}
@@ -33,6 +33,7 @@ function renderCall() {
       </div>
       <div class="caps" id="caps" aria-label="${t.ru}"><div class="caps-v" id="caps-v"><div class="caps-l" id="caps-l"></div></div></div>
       <p class="c-hint" id="c-hint" role="status"></p>
+      <button class="ib sm" id="c-write" data-act="type" aria-label="Написать ответ" title="Написать ответ">${IC.kb}</button>
     </main>
     <footer class="c-foot">
       <div class="btns" id="btns">
@@ -49,7 +50,7 @@ function renderCall() {
     <div class="veil" id="veil" hidden></div>
   </div>`;
   Caps.start();
-  L.orb = window.Orb ? new Orb($('#c-light'), t.o, { mode: 'wait' }) : null;
+  L.orb = window.Orb ? new Orb($('#c-light'), t.o, PREVIEW ? { mode: 'wait', max: PREVIEW === 'mac' ? 6e5 : 4.2e5, half: window.parent.innerWidth < 900 } : { mode: 'wait' }) : null;
   placeLight(true);
   Theme.put();
   paintBoard();
@@ -58,13 +59,18 @@ function renderCall() {
   paintNotes();
 }
 
-// where the light stands: a ball in the middle while you only talk, or below the edge of the screen under a card
+// where the light stands: a ball in the middle while you only talk. Under a card the ball is so large that only its upper
+// edge is seen, an arc right above the words: the card is over it, the talk is under it
 function placeLight(now) {
   const L = S.L, call = $('.call'), mid = $('.c-mid');
   if (!L || !L.orb || !L.orb.ok || !mid) return;
   const W = call.clientWidth, H = call.clientHeight;
-  if (call.dataset.card === 'true') { const R = Math.max(480, W * 1.35); return L.orb.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(210, 96 + W * 0.09), b: 0, h: 1 }, now); }
-  const c = call.getBoundingClientRect(), m = mid.getBoundingClientRect(), r = Math.round(Math.max(48, Math.min(m.width * 0.29, m.height * 0.35, 150)));
+  const c = call.getBoundingClientRect(), m = mid.getBoundingClientRect();
+  if (call.dataset.card === 'true') {
+    const b = $('#caps').getBoundingClientRect(), side = b.left > m.right - 1, r = W * 3, top = side ? H - 2 : Math.round(b.top - c.top) - (W < 760 ? 18 : 24);
+    return L.orb.place({ x: W / 2, y: top + r, r, g: Math.min(130, 74 + W * 0.03), b: 0, h: 1 }, now);
+  }
+  const r = Math.round(Math.max(48, Math.min(m.width * 0.29, m.height * 0.35, 150)));
   L.orb.place({ x: m.left - c.left + m.width / 2, y: m.top - c.top + m.height * 0.5, r, g: r * 1.05, b: 1, h: 0 }, now);
 }
 
@@ -73,11 +79,11 @@ function placeLight(now) {
 // jumps. What is being said now is bright, what has been said is grey. The newest line stays at the bottom; what was
 // said before slides up. With the mouse over them the captions open upwards and show the whole talk.
 const Caps = {
-  v: null, l: null, box: null, open: false, away: false, over: false, t: 0, y: -1, key: '', pad: 0,
+  v: null, l: null, box: null, open: false, away: false, over: false, t: 0, y: -1, key: '', pad: 0, tail: 0,
   start() {
     const box = this.box = $('#caps'), v = this.v = $('#caps-v');
     this.l = $('#caps-l');
-    Object.assign(this, { open: false, away: false, over: false, y: -1, key: '', pad: 0, snap: 0 });
+    Object.assign(this, { open: false, away: false, over: false, y: -1, key: '', pad: 0, tail: 0, snap: 0 });
     clearTimeout(this.t);
     this.size();
     const wait = (ms, run) => { clearTimeout(this.t); this.t = setTimeout(run, ms); };
@@ -90,23 +96,29 @@ const Caps = {
     box.addEventListener('touchstart', e => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
     box.addEventListener('touchmove', e => { if (y0 != null && e.touches[0].clientY - y0 > 26) { y0 = null; openDrawer('talk'); } }, { passive: true });
   },
-  // room above the first line, so that even one line stands at the bottom
+  // under a card the words begin at the top of their place, right below the arc; without a card they stand at its bottom
+  get high() { return !this.open && $('.call').dataset.card === 'true'; },
+  // room above the first line and below the last one, so that even one line can stand where it should
   size() {
-    const { v, l } = this;
+    const { v, l, box } = this;
     if (!v || !v.isConnected) return;
-    const inner = l.scrollHeight - this.pad;
+    const inner = l.scrollHeight - this.pad - this.tail;
     this.pad = this.open ? Math.max(0, v.clientHeight - inner) : v.clientHeight;
+    this.tail = this.high ? box.clientHeight : 0;
     l.style.paddingTop = this.pad + 'px';
+    l.style.paddingBottom = this.tail + 'px';
     if (!this.away) v.scrollTop = this.end();
   },
   // the bottom of the last word that has been heard
   bottom() {
-    const L = S.L, t = L && L.turn, l = this.l;
-    if (t && !t.done && t.el && t.el.isConnected) { const s = t.el._w[t.el._on - 1]; return s ? s.offsetTop + s.offsetHeight : t.el.offsetTop; }
-    return l.scrollHeight;
+    const L = S.L, t = L && L.turn, l = this.l, el = t && !t.done && t.el && t.el.isConnected ? t.el : null;
+    let b = l.scrollHeight - this.tail;
+    if (el) { const s = el._w[el._on - 1]; b = s ? s.offsetTop + s.offsetHeight : el.offsetTop; }
+    const last = el || l.lastElementChild;
+    return this.tail && last ? Math.max(b, last.offsetTop + this.box.clientHeight - 3) : b;
   },
   end() { return Math.max(0, this.bottom() - this.v.clientHeight); },
-  below() { return this.l.scrollHeight - this.bottom(); },
+  below() { return Math.max(0, this.l.scrollHeight - this.tail - this.bottom()); },
   // changes the lines and slides them smoothly to where they belong
   glide(change) {
     const { v, l } = this, ref = l.lastElementChild, a = ref ? ref.offsetTop - v.scrollTop : 0;
@@ -200,7 +212,7 @@ function drawSay(el, x, last, id) {
   const b = el.firstChild;
   if (el._x !== x) { const was = el._x; el._x = x; b.textContent = x; if (was) move(b, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); }
   b.disabled = !last;
-  if (id) b.setAttribute('aria-label', `${x}. Исправить, если учитель услышал не так`);
+  if (id) b.setAttribute('aria-label', `${x}. Исправить, если преподаватель услышал не так`);
 }
 const capsKey = L => { const t = L.turn, u = L.utt; return `${L.seq}.${L.log.length}.${t && !t.gone ? `${t.born}${t.done ? 'd' : ''}${t.words.length}` : ''}.${u ? `${u.at}${u.over ? 'o' : ''}${u.done ? 'd' : ''}${u.text.length}${u.junk ? 'j' : ''}` : ''}`; };
 function paintCaps() {
@@ -402,17 +414,23 @@ function cheer(ok) {
   $('#c-say').textContent = ok ? 'Верно' : 'Неверно';
 }
 
-// ---------- the top: the step in the middle, the time behind the clock ----------
+// ---------- the top: one line that fills as the lesson goes on, the time behind the clock ----------
+// Each step counts by its minutes. Inside a step the line follows the clock, in the test the questions, and it never
+// goes back.
+const TRIAL_PART = { hello: 2, test: 4, level: 0.8, demo: 2.4, questions: 1 };
+const stageName = L => (stageList(L).find(x => x[0] === L.stage) || ['', ''])[1];
+function lessonPart(L) {
+  if (L.finishing) return 1;
+  const list = stageList(L), cur = Math.max(0, list.findIndex(x => x[0] === L.stage)), min = id => (L.trial ? TRIAL_PART[id] : stepMin(L, id)) || 1;
+  const all = list.reduce((n, x) => n + min(x[0]), 0), done = list.slice(0, cur).reduce((n, x) => n + min(x[0]), 0), id = list[cur][0];
+  const part = id === 'test' ? L.tested.length / TEST_LEN : (L.elapsed - L.stageAt) / 60000 / min(id);
+  return (done + min(id) * Math.max(0, Math.min(0.94, part))) / all;
+}
 function paintStages() {
-  const L = S.L, el = $('#c-steps'), now = $('#c-step');
+  const L = S.L, el = $('#c-prog');
   if (!L || !el) return;
-  const list = stageList(L), cur = Math.max(0, list.findIndex(x => x[0] === L.stage)), f = frontOf(L);
-  const x = L.stage === 'test' && L.q ? `Тест · ${Math.min(L.q, TEST_LEN)} из ${TEST_LEN}` : f && f.k === 'task' && f.n ? `Задание · ${f.n} из ${f.of}` : list[cur][1];
-  [...el.children].forEach((li, i) => {
-    const st = i < cur ? 'on' : i === cur ? 'cur' : '';
-    if (li.className !== st) { li.className = st; if (i === cur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }
-  });
-  if (now.textContent !== x) { now.textContent = x; move(now, [{ opacity: 0 }, { opacity: 1 }], { duration: 420 }); }
+  L.part = Math.max(L.part || 0, lessonPart(L));
+  setProg(el, L.part, stageName(L));
 }
 function paintTimer(left) {
   const el = $('#c-time'), L = S.L;
@@ -420,6 +438,7 @@ function paintTimer(left) {
   const s = mmss(left), k = Math.max(0, Math.min(100, Math.round(left / (L.len * 600)))), c = $('#ck1');
   if (el.textContent !== s) el.textContent = s;
   if (c._k !== k) { c._k = k; c.style.strokeDashoffset = String(100 - k); }
+  paintStages();
 }
 function openClock(on) {
   const m = $('#menu'), b = $('#c-clock');

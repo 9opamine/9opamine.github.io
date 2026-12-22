@@ -1197,7 +1197,7 @@ const lastS = L => { for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].r 
 async function translateEntry(e) {
   const L = S.L;
   if (!L) return;
-  if (!e || !e.x) return toast('Учитель ещё ничего не сказал');
+  if (!e || !e.x) return toast('Преподаватель ещё ничего не сказал');
   if (!S.trSeen) { S.trSeen = true; save(); }
   if (e.tr) { e.trHide = !e.trHide; return paintCaps(); }
   if (e.trBusy) return;
@@ -1210,7 +1210,7 @@ async function translateEntry(e) {
   try { out = await trText(e.x.slice(0, 1500)); } catch {}
   e.trBusy = false;
   if (out) e.tr = out;
-  else if (S.L === L && !L.ended && !L.paused && Live.ready) { say(L, MSG.translate(e.x.slice(0, 400))); toast('Учитель переведёт голосом'); }
+  else if (S.L === L && !L.ended && !L.paused && Live.ready) { say(L, MSG.translate(e.x.slice(0, 400))); toast('Преподаватель переведёт голосом'); }
   else toast('Не перевелось. Попробуй ещё раз');
   if (S.L === L) paintCaps();
 }
@@ -1404,7 +1404,7 @@ function watch(L, now) {
     const text = owed ? MSG.reply(owed.slice(0, 300)) : MSG.goOn;
     if (L.kicks === 1) say(L, text);
     else if (L.kicks === 2) { Live.after = text; Live.planned = true; Live.connect(); paintStatus(); }
-    else fatal('Учитель перестал отвечать. Нажми «Попробовать снова», и он продолжит с того же места.');
+    else fatal('Преподаватель перестал отвечать. Нажми «Попробовать снова», и он продолжит с того же места.');
     return;
   }
   // nothing is owed: the teacher finished and waits for the student
@@ -1532,7 +1532,7 @@ function retryLesson(L) {
 function askEnd() {
   const L = S.L;
   if (!L.live || !Live.everReady) return endLesson('quit');
-  openVeil(sheet('alertdialog', 'Завершить урок?', L.elapsed < 60000 ? 'Урок только начался, поэтому итогов не будет.' : 'Учитель коротко подведёт итоги и попрощается.', `<button class="btn red wide" data-act="end-yes">Завершить</button><button class="btn glass wide" data-act="end-no">${L.paused ? 'Назад' : 'Продолжить урок'}</button>`));
+  openVeil(sheet('alertdialog', 'Завершить урок?', L.elapsed < 60000 ? 'Урок только начался, поэтому итогов не будет.' : 'Преподаватель коротко подведёт итоги и попрощается.', `<button class="btn red wide" data-act="end-yes">Завершить</button><button class="btn glass wide" data-act="end-no">${L.paused ? 'Назад' : 'Продолжить урок'}</button>`));
 }
 let lock = null;
 async function wake(on) {

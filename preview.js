@@ -92,31 +92,27 @@
   const note = it => pinNote(S.L, it);
 
   // ---------- a finger on the phone, a pointer on the computer ----------
+  // on the phone only the button itself answers to the finger: a mark on the screen would be one more thing to look at
   let hand = null;
+  const press = el => { if (el.animate) el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.86)', opacity: 0.55, offset: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'ease-out' }); };
   async function tap(sel, hold = 0.12) {
     const el = $(sel);
     if (!el) return;
-    if (!hand || !hand.isConnected) { hand = document.createElement('i'); hand.className = MAC ? 'pv-cursor' : 'pv-touch'; hand.innerHTML = MAC ? '<svg viewBox="0 0 24 24"><path d="M5.2 3.1 19 13.3l-6.3.7 3.5 6.6-2.7 1.4-3.4-6.6-4.5 4.4z"/></svg>' : ''; document.body.append(hand); }
-    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, put = (a, b, k = 1) => `translate(${a}px,${b}px) scale(${k})`;
     if (MAC) {
-      const a = hand._at || { x: window.innerWidth * 0.62, y: window.innerHeight * 0.86 };
+      if (!hand || !hand.isConnected) { hand = document.createElement('i'); hand.className = 'pv-cursor'; hand.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5.2 3.1 19 13.3l-6.3.7 3.5 6.6-2.7 1.4-3.4-6.6-4.5 4.4z"/></svg>'; document.body.append(hand); }
+      const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, put = (a, b, k = 1) => `translate(${a}px,${b}px) scale(${k})`, a = hand._at || { x: window.innerWidth * 0.62, y: window.innerHeight * 0.86 };
       hand._at = { x, y };
       move(hand, [{ transform: put(a.x, a.y), opacity: hand._on ? 1 : 0 }, { opacity: 1, offset: 0.25 }, { transform: put(x, y), opacity: 1 }], { duration: 900, fill: 'forwards', easing: 'cubic-bezier(.5,0,.15,1)' });
       hand._on = true;
       await wait(0.98);
       move(hand, [{ transform: put(x, y) }, { transform: put(x, y, 0.84) }, { transform: put(x, y) }], { duration: 260, fill: 'forwards' });
       await wait(hold);
-    } else {
-      move(hand, [{ transform: put(x, y, 1.7), opacity: 0 }, { transform: put(x, y), opacity: 1 }], { duration: 340, fill: 'forwards' });
-      await wait(0.42);
-      move(hand, [{ transform: put(x, y) }, { transform: put(x, y, 0.78) }], { duration: 120, fill: 'forwards' });
-      await wait(hold);
-      move(hand, [{ transform: put(x, y, 0.78), opacity: 1 }, { transform: put(x, y, 1.35), opacity: 0 }], { duration: 420, fill: 'forwards' });
-    }
+    } else { await wait(0.3); const b = $(sel); if (b) press(b); await wait(hold + 0.08); }
     const b = $(sel);
     if (b) b.click();
   }
-  const away = () => { if (hand && hand._on) { hand._on = false; move(hand, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }); } };
+  // nothing of it stays when another part of the lesson begins
+  const away = () => { if (hand && hand._on) { hand._on = false; const h = hand, o = getComputedStyle(h).opacity, a = move(h, [{ opacity: o }, { opacity: 0 }], { duration: 220, fill: 'forwards' }); hand = null; if (a) a.onfinish = () => h.remove(); else h.remove(); } };
 
   // ---------- the parts of the lesson ----------
   const L0 = () => S.L;
@@ -286,6 +282,8 @@
       if (on) { last = performance.now(); requestAnimationFrame(frame); if (S.L.orb) S.L.orb.start(); } else if (S.L.orb) S.L.orb.stop();
     },
     theme() { Theme.put(); },
+    // the page around it cannot keep up: a smaller light, every second frame
+    lean() { const o = S.L.orb; if (o) { o.max = Math.min(o.max, 2e5); o.skip = true; } },
     who(id) { S.teacher = id; const L = S.L; L.t = teacher(); $('.call').style.cssText = tv(L.t); if (L.orb) L.orb.colors(L.t.o); }
   };
 

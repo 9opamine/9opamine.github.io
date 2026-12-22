@@ -1,31 +1,34 @@
 'use strict';
 // The main page. The lesson is explained by the lesson itself: inside the phone and the computer runs the real page of the
 // call (preview.js), only without a sound. A student who has had the first lesson sees the next one here.
-const SECS = [['how', 'Как это работает'], ['course', 'Курс'], ['price', 'Цена'], ['faq', 'Вопросы']];
-// what the phone shows while the page is scrolled: a part of the lesson, a line about it, and what it means
+const SECS = [['how', 'Как это работает'], ['course', 'Программа'], ['price', 'Стоимость'], ['faq', 'Вопросы']];
+// what the phone shows while the page is scrolled: a part of the lesson, a line about it, what it means, and the same in a
+// few words for a phone. A part without them is only for wide screens
 const TOUR = [
-  ['talk', 'Говоришь, как\u00a0по\u00a0телефону.', 'Скажи фразу, и учитель ответит. Задумаешься — подождёт.'],
-  ['rule', 'Видишь, о\u00a0чём речь.', 'Правило, таблица или задание появляются в ту секунду, когда учитель о них говорит.'],
-  ['task', 'Отвечаешь вслух.', 'Скажи ответ, и слово само встанет в\u00a0пропуск.'],
-  ['fix', 'Услышал не\u00a0так? Исправь.', 'Нажми «Исправить» и повтори. Ошибка не\u00a0засчитается.'],
-  ['notes', 'Всё остаётся в\u00a0конспекте.', 'Правила и слова записываются сами. Открой их, когда захочешь.']
+  ['talk', 'Живой диалог.', 'Преподаватель отвечает мгновенно, поддерживает тему и даёт время подумать.', 'Преподаватель отвечает мгновенно'],
+  ['rule', 'Теория в\u00a0нужный момент.', 'Правило появляется на экране ровно тогда, когда о\u00a0нём идёт речь.', 'Правило всегда перед глазами'],
+  ['task', 'Практика в\u00a0полный голос.', 'Произнеси ответ, и слово само встанет на\u00a0своё место.', 'Твой ответ сразу на\u00a0экране'],
+  ['fix', 'Последнее слово за\u00a0тобой.', 'Фраза распознана неверно? Исправь её одним касанием, ошибка не\u00a0засчитается.', ''],
+  ['notes', 'Конспект пишется сам.', 'Правила, слова и разбор ошибок сохраняются по\u00a0ходу урока.', 'Правила, слова и разбор ошибок']
 ];
+const walk = wide => wide ? TOUR : TOUR.filter(x => x[3]);
 const FIRST = [
-  ['Знакомство', 'Учитель спросит, как тебя зовут и зачем тебе английский.'],
-  ['Тест', 'Несколько вопросов голосом. Каждый следующий зависит от твоего ответа.'],
-  ['Урок', 'Одна тема твоего уровня: правило, таблица и пара заданий.'],
-  ['Итог', 'Твой уровень, разбор ошибок и курс, который начнётся с нужного места.']
+  ['Знакомство', 'Преподаватель узнает, зачем тебе английский и какие темы интересны.'],
+  ['Диагностика', 'Адаптивный тест голосом: каждый вопрос подстраивается под предыдущий ответ.'],
+  ['Мини-урок', 'Одна тема твоего уровня: правило, таблица и практика вслух.'],
+  ['Результат', 'Уровень, разбор ошибок и программа, которая начинается с нужного места.']
 ];
+// a phone shows the first five
 const FAQ = [
-  ['Нужно регистрироваться?', 'Нет. Уроки, словарь и память учителя хранятся в этом браузере. Если очистить данные браузера или открыть сайт на другом устройстве, всё начнётся заново.'],
-  ['Что нужно для урока?', 'Микрофон и интернет. Лучше в наушниках: так учитель не слышит сам себя. Подойдёт Safari на iPhone или Chrome на компьютере и Android.'],
-  ['Это живой человек?', 'Нет, это <span class="nb">ИИ-учитель</span>. Он слышит тебя и сразу отвечает голосом, но иногда может ошибиться. Тогда переспроси, нажми «Непонятно» или исправь то, что он услышал.'],
-  ['Чем это отличается от приложений?', 'В приложениях чаще выбираешь ответы на карточках. Здесь ты весь урок говоришь, а учитель поправляет, объясняет по-русски и меняет программу под тебя.'],
-  ['А от репетитора?', `Живой репетитор — хороший выбор, если есть время и бюджет. ${BRAND} нужна, чтобы говорить каждый день, когда удобно, и платить за урок $4.`],
-  ['С какого уровня можно начать?', 'С любого: от нуля до C1. Первый урок определит уровень, а поменять его можно в настройках.'],
-  ['Подходит детям?', 'Курс рассчитан на взрослых, но сценки с семьёй Браун добрые и понятные. С ребёнком лучше заниматься вместе.'],
-  ['Что учитель запоминает?', 'Короткие заметки: как тебя зовут, твой уровень, частые ошибки и интересы. Их видно в настройках, лишнее можно удалить.'],
-  ['Сколько стоит?', 'Первый урок бесплатный. Дальше пакет из 5 уроков по 50 минут за $20, потом можно докупать уроки. Оплата появится позже.']
+  ['Нужна ли регистрация?', 'Нет, урок начинается сразу. Прогресс, словарь и память преподавателя хранятся в этом браузере: на другом устройстве или после очистки данных обучение начнётся заново.'],
+  ['Что понадобится для урока?', 'Микрофон и стабильный интернет. Лучше в наушниках: так преподаватель слышит только тебя. Подойдёт Safari на iPhone или Chrome на компьютере и Android.'],
+  ['Кто ведёт урок?', '<span class="nb">ИИ-преподаватель</span>. Он понимает речь и сразу отвечает голосом. Иногда ИИ ошибается: тогда переспроси, нажми «Непонятно» или исправь распознанную фразу.'],
+  ['С какого уровня можно начать?', 'С любого: от нуля до C1. Первый урок определит уровень, изменить его можно в настройках.'],
+  [`Чем ${BRAND} отличается от приложений?`, 'Приложения тренируют выбор ответа на карточках. Здесь весь урок — разговор: преподаватель поправляет, объясняет по-русски и перестраивает программу под тебя.'],
+  ['А от занятий с репетитором?', `Репетитор — отличный выбор, когда позволяют время и бюджет. ${BRAND} даёт разговорную практику каждый день, в удобный момент и по $4 за урок.`],
+  ['Подойдёт ли курс детям?', 'Программа рассчитана на взрослых, хотя сценки с семьёй Браун добрые и понятные. С ребёнком лучше заниматься вместе.'],
+  ['Что запоминает преподаватель?', 'Короткие заметки: имя, уровень, частые ошибки и интересы. Они видны в настройках, любую можно удалить.'],
+  ['Сколько это стоит?', 'Первый урок бесплатный. Дальше пакет из 5 уроков по 50 минут за $20, затем уроки можно докупать. Оплата появится позже.']
 ];
 
 // where the screen is in each picture: its corners from the upper left one round, in parts of the picture
@@ -140,25 +143,28 @@ const Glass = {
 };
 
 // ---------- the devices ----------
-// the living lesson inside a device: the real page of the call that plays itself, see preview.js
+// the living lesson inside a device: the real page of the call that plays itself, see preview.js. Until it is there (and on
+// a phone also while the device turns) its place is taken by a picture of the lesson, so the screen is never empty
 class Screen {
-  constructor(el, o) { Object.assign(this, { el, f: el.querySelector('iframe'), at: -1, ready: false, part: '', on: false, dead: false }, o); }
+  constructor(el, o) { Object.assign(this, { el, f: el.querySelector('iframe'), shot: el.querySelector('.dv-i'), at: -1, ready: false, part: '', on: false, dead: false }, o); this.look(); }
+  look() { this.shot.src = `img/look-${this.kind}-${Theme.now}.webp?v=${VERSION}`; }
   api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
-  open() { if (!this.f.src) this.f.src = `${location.pathname}?preview=${this.kind}`; }
-  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.part) a.go(this.part); a.run(this.on); } }
-  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (a && a.part !== part) a.go(part); }
+  open() { if (this.f.isConnected && !this.f.src) this.f.src = `${location.pathname}?preview=${this.kind}`; }
+  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.lean) a.lean(); if (this.part) a.go(this.part); a.run(this.on); } }
+  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (on && a && a.part !== part) a.go(part); }
+  theme() { this.look(); const a = this.api(); if (a) a.theme(); }
   end() { this.dead = true; this.play(this.part, false); }
 }
 // the phone in a hand: pictures of it at every angle with a hole where the screen is, and the page lies under the hole.
 // w, h: the size of the page inside; quads: the corners of the screen in each picture, in parts of its size
 class Device extends Screen {
   constructor(el, o) {
-    super(el, { ...o, c: el.querySelector('canvas'), img: [], sharp: {}, near: 0 });
+    super(el, { ...o, c: el.querySelector('canvas'), img: [], big: [...el.querySelectorAll('.dv-h')], near: -1 });
     this.x = this.c.getContext('2d');
     this.size();
   }
   size() {
-    const w = this.el.clientWidth, h = this.el.clientHeight, k = Math.min(2, window.devicePixelRatio || 1, 2400 / Math.max(1, h)), cw = Math.round(w * k), ch = Math.round(h * k);
+    const w = this.el.clientWidth, h = this.el.clientHeight, k = Math.min(2, window.devicePixelRatio || 1, 1200 / Math.max(1, h)), cw = Math.round(w * k), ch = Math.round(h * k);
     // the bar of a phone browser hides and comes back while the page moves: the picture is not touched then
     if (this.W === w && this.H === h && this.c.width === cw) return;
     this.W = w; this.H = h;
@@ -172,54 +178,56 @@ class Device extends Screen {
   }
   // the picture that is seen first comes first, then every eighth, every fourth and so on
   async load(first) {
-    const n = this.quads.length, small = this.small && window.innerWidth < 760, step = small ? 2 : 1, order = [first];
+    const n = this.quads.length, step = this.lite ? 2 : 1, order = [first];
     for (let s = 8; s >= step; s = s / 2) for (let i = 0; i < n; i += s) order.push(i);
     order.push(n - 1);
-    const list = [...new Set(order)].filter(i => i === first || i === n - 1 || i % step === 0), still = async i => { if (this.stills[i]) try { this.sharp[i] = await this.get(this.stills[i]); this.at = -1; if (!this.dead) this.wake(); } catch {} };
-    const one = async i => { if (this.dead || this.img[i]) return; try { this.img[i] = await this.get(this.src(i)); this.at = -1; if (!this.dead) this.wake(); } catch {} };
+    const list = [...new Set(order)].filter(i => i === first || i === n - 1 || i % step === 0), again = () => { this.at = -1; if (!this.dead) this.wake(); };
+    // the two ends of the turn, where the device stands still, are large pictures
+    const large = b => { b.onload = again; b.src = b.dataset.src; };
+    const one = async i => { if (this.dead || this.img[i]) return; try { this.img[i] = await this.get(this.src(i)); again(); } catch {} };
     await one(list[0]);
     this.el.classList.add('has');
-    await still(first);
+    if (!this.lite || !this.turns) large(this.big[0]);
+    if (!this.turns) return;
     const rest = list.slice(1), run = async () => { while (rest.length && !this.dead) await one(rest.shift()); };
     await Promise.all([run(), run(), run()]);
-    for (const i of Object.keys(this.stills)) if (Number(i) !== first && !this.dead) await still(Number(i));
+    if (!this.dead) large(this.big[1]);
   }
   // the nearest picture that has come
   pick(i) { for (let d = 0; d < this.quads.length; d++) { if (this.img[i - d]) return i - d; if (this.img[i + d]) return i + d; } return -1; }
-  // t: the place between the pictures. True while there is something left to draw
-  draw(t, dt = 0) {
+  // t: the place between the pictures
+  draw(t) {
     const n = this.quads.length - 1;
     t = Math.max(0, Math.min(n, t));
-    // a still device is drawn from a large picture
-    const r = Math.round(t), rest = Math.abs(t - r) < 0.02 && this.sharp[r], was = this.near;
-    this.near = rest ? Math.min(1, was + (calmMotion() ? 1 : dt * 4)) : 0;
-    if (Math.abs(t - this.at) < 0.0005 && was === this.near) return false;
+    if (Math.abs(t - this.at) < 0.0005) return;
     this.at = t;
+    const still = t < 0.02 ? 0 : t > n - 0.02 ? 1 : -1, up = still >= 0 && this.big[still].complete && this.big[still].naturalWidth > 0 ? still : -1;
+    if (up !== this.near) { this.near = up; this.big.forEach((b, i) => b.classList.toggle('on', i === up)); this.el.classList.toggle('rest', up >= 0); }
     const x = this.x, W = this.c.width, H = this.c.height;
     let a = Math.floor(t), b = Math.min(n, a + 1), k = t - a;
     // between two pictures: a share of each, so the turn is even
     const has = i => !!this.img[i];
-    if (!has(a) || !has(b)) { let lo = a, hi = b; while (lo > 0 && !has(lo)) lo--; while (hi < n && !has(hi)) hi++; if (has(lo) && has(hi) && hi > lo) { a = lo; b = hi; k = (t - lo) / (hi - lo); if (hi - lo > 2) { k = Math.round(k); } } else { a = b = this.pick(r); k = 0; } }
+    if (!has(a) || !has(b)) { let lo = a, hi = b; while (lo > 0 && !has(lo)) lo--; while (hi < n && !has(hi)) hi++; if (has(lo) && has(hi) && hi > lo) { a = lo; b = hi; k = (t - lo) / (hi - lo); if (hi - lo > 2) k = Math.round(k); } else { a = b = this.pick(Math.round(t)); k = 0; } }
     x.globalCompositeOperation = 'copy';
     if (a >= 0) {
       const put = (im, v) => { x.globalAlpha = v; x.drawImage(im, 0, 0, W, H); x.globalCompositeOperation = 'lighter'; };
-      const s = this.near * this.near * (3 - 2 * this.near), base = 1 - s;
-      if (k < 1 && base) put(this.img[a], base * (1 - k)); else x.clearRect(0, 0, W, H);
-      x.globalCompositeOperation = 'lighter';
-      if (k > 0 && base) put(this.img[b], base * k);
-      if (s) put(this.sharp[r], s);
+      if (k < 1) put(this.img[a], 1 - k);
+      if (k > 0) put(this.img[b], k);
       x.globalAlpha = 1;
     } else x.clearRect(0, 0, W, H);
     this.pin(t);
-    return this.near > 0 && this.near < 1;
   }
-  // the page inside is laid on the screen of the picture
+  // the page inside is laid on the screen of the picture. A phone turns only the picture of the lesson: to turn the page
+  // itself Safari would draw all of it anew in every frame
   pin(t) {
     const i = Math.floor(t), k = t - i, A = this.quads[i], B = this.quads[Math.min(this.quads.length - 1, i + 1)], q = A.map((v, j) => (v + (B[j] - v) * k) * (j % 2 ? this.H : this.W)), [x0, y0, x1, y1, x2, y2, x3, y3] = q;
-    const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, D = ax * by - bx * ay, g = (cx * by - bx * cy) / D, h = (ax * cy - cx * ay) / D, w = this.w, l = this.h;
-    this.f.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + h * x3) / l, (y3 - y0 + h * y3) / l, 0, h / l, 0, 0, 1, 0, x0, y0, 0, 1].map(v => +v.toFixed(8)).join()})`;
+    const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, D = ax * by - bx * ay, g = (cx * by - bx * cy) / D, h = (ax * cy - cx * ay) / D, w = this.w, l = this.h, f = v => +v.toFixed(8);
+    const m = Math.abs(g) + Math.abs(h) < 1e-4 ? `matrix(${[(x1 - x0) / w, (y1 - y0) / w, (x3 - x0) / l, (y3 - y0) / l, x0, y0].map(f).join()})` : `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + h * x3) / l, (y3 - y0 + h * y3) / l, 0, h / l, 0, 0, 1, 0, x0, y0, 0, 1].map(f).join()})`, flat = !this.lite || !this.turns || t > this.quads.length - 1.02;
+    this.shot.style.transform = m;
+    if (flat) this.f.style.transform = m;
+    if (flat !== this.flat) { this.flat = flat; this.el.classList.toggle('flat', flat); }
   }
-  end() { super.end(); for (const b of [...this.img, ...Object.values(this.sharp)]) if (b && b.close) b.close(); this.img = []; this.sharp = {}; }
+  end() { super.end(); for (const b of this.img) if (b && b.close) b.close(); this.img = []; }
 }
 // the computer: its lower half is a few pictures in the light of the lid at different angles, and the lid is real: flat
 // sheets in the same space, seen by the same camera as in the pictures. So it opens without steps, and its screen is sharp
@@ -234,6 +242,7 @@ const LID = {
 class Laptop extends Screen {
   constructor(el, o) {
     super(el, { ...o, pics: [...el.querySelectorAll('.mb img')], sheets: [...el.querySelectorAll('.ml')], shine: el.querySelector('.mr') });
+    if (this.lite) this.f.remove();
     this.size();
   }
   size() { const t = Math.max(0, this.at); this.W = this.el.clientWidth; this.H = this.W / LID.asp; this.at = -1; this.draw(t); }
@@ -263,36 +272,44 @@ class Laptop extends Screen {
 }
 
 // ---------- the parts of the page ----------
-const homeNow = () => { const L = nextLesson(), trial = L === TRIAL; return { L, trial, lv: trial ? null : L.level || courseLevel() || 'A1' }; };
-function navHTML({ trial }) {
+// words beside the device and not over it: a computer, a tablet or a phone on its side. The same line is in land.css
+const roomy = () => window.innerWidth >= 900 || (window.innerWidth >= 560 && window.innerHeight <= 500);
+const homeNow = () => { const L = nextLesson(), trial = L === TRIAL; return { L, trial, lv: trial ? null : L.level || courseLevel() || 'A1', wide: roomy() }; };
+function navHTML({ trial, wide }) {
   const links = SECS.filter(([id]) => trial || id === 'course' || id === 'faq'), words = S.dict.length || S.notes.length;
   return `<header class="ln-nav"><div class="ln-w ln-bar"><i class="ln-glass" aria-hidden="true"></i>
     <button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button>
     <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
-    <div class="ln-acts">${words ? `<button class="ib ln-wide" data-act="words" aria-label="Мои записи" title="Мои записи">${IC.book}</button>` : ''}${trial ? '' : `<button class="ib ln-wide" data-act="settings" aria-label="Настройки" title="Настройки">${IC.tune}</button>`}${themeBtn()}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button><button class="btn ln-go" data-act="start">Начать</button></div>
-    <div class="menu glass" id="ln-menu" hidden>${links.map(([id, x]) => `<button data-act="go" data-v="${id}">${x}</button>`).join('')}${words ? `<button data-act="words">Мои записи${IC.book}</button>` : ''}<button data-act="settings">Настройки${IC.tune}</button></div>
+    <div class="ln-acts">${words ? `<button class="ib ln-wide" data-act="words" aria-label="Мои записи" title="Мои записи">${IC.book}</button>` : ''}${trial ? '' : `<button class="ib ln-wide" data-act="settings" aria-label="Настройки" title="Настройки">${IC.tune}</button>`}${wide && window.innerHeight > 500 ? themeBtn() : ''}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button><button class="btn ln-go" data-act="start">Начать</button></div>
+    <div class="menu glass" id="ln-menu" hidden>${links.map(([id, x]) => `<button data-act="go" data-v="${id}">${x}</button>`).join('')}${words ? `<button data-act="words">Мои записи${IC.book}</button>` : ''}<button data-act="settings">Настройки${IC.tune}</button>${wide && window.innerHeight > 500 ? '' : `<button data-act="theme"><span class="on-l">Тёмная тема</span><span class="on-d">Светлая тема</span><span class="thb">${IC.sun}${IC.moon}</span></button>`}</div>
   </div></header>`;
 }
-const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas></div>`;
-function heroHTML({ L, trial, lv }) {
+// the size of the lesson in the phone: narrower than a real one, so that everything on it is large enough to be seen
+const PH = [330, 717];
+const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><img class="dv-i" alt="" style="width:${w}px;height:${h}px"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas>${['a', 'b'].map(x => `<img class="dv-h" alt="" data-src="img/hand-${x}.webp?v=${VERSION}">`).join('')}</div>`;
+function heroHTML({ L, trial, lv, wide }) {
+  if (trial && !wide) return `<div class="tx hero on" data-i="0">
+      ${edges('h1', [['Заговори по-английски.']], 'kin')}
+      <p class="rv">Живые уроки <span class="nb">с ИИ-преподавателем</span></p>
+      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать бесплатно</span></button></div></div>`;
   if (trial) return `<div class="tx hero on" data-i="0">
-      ${edges('h1', [['Говори по-английски.'], ['Учитель на\u00a0связи.', true]], 'kin')}
-      <p class="rv">Урок идёт как звонок: ты говоришь, <span class="nb">ИИ-учитель</span> слышит, отвечает голосом и показывает правила на экране.</p>
-      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button><small>10 минут, бесплатно, без регистрации</small></div></div>`;
+      ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
+      <p class="rv">Персональные уроки с <span class="nb">ИИ-преподавателем</span>: живой диалог голосом, правила на экране и разбор ошибок в ту же секунду.</p>
+      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать бесплатно</span>${IC.arrow}</button><small>Первый урок: 10 минут, без регистрации и карты</small></div></div>`;
   const list = planFor(lv), done = list.filter(x => S.done[x.key]).length, t = teacher();
   return `<div class="tx hero own on" data-i="0">
       <p class="ovr rv">${lv}, урок ${L.n} из ${list.length}</p>
       ${edges('h1', [[L.t]], L.t.length > 22 ? 'long' : '')}
       <p class="rv">${esc(L.added && L.why ? L.why : L.g)}</p>
       <div class="cta rv"><button class="btn big" data-act="start"><span>Начать урок</span>${IC.arrow}</button><small>50 минут голосом</small></div>
-      <div class="own-l rv"><button class="row" data-act="lessons" aria-haspopup="dialog"><span class="rl"><b>Все уроки ${lv}</b><small>Пройдено ${done} из ${list.length}</small></span>${IC.chevR}</button><button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl"><b>Учитель</b><small id="own-t">${t.ru}</small></span>${IC.chevR}</button></div></div>`;
+      <div class="own-l rv"><button class="row" data-act="lessons" aria-haspopup="dialog"><span class="rl"><b>Все уроки ${lv}</b><small>Пройдено ${done} из ${list.length}</small></span>${IC.chevR}</button><button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl"><b>Преподаватель</b><small id="own-t">${t.ru}</small></span>${IC.chevR}</button></div></div>`;
 }
-const tourHTML = h => `<section class="ln-tour${h.trial ? '' : ' one'}" id="how" style="--n:${h.trial ? TOUR.length : 0}"><div class="ln-stage">
-    <div class="ln-w ln-tx">${heroHTML(h)}${h.trial ? TOUR.map(([, a, b], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${b}</p></div>`).join('') : ''}
-      ${h.trial ? `<ol class="ln-bars" aria-hidden="true">${TOUR.map((x, i) => `<li data-act="tour" data-v="${i + 1}"><i></i></li>`).join('')}</ol>` : ''}</div>
-    ${deviceHTML('phone', 402, 874)}<i class="ln-fade"></i></div></section>`;
+const tourHTML = h => `<section class="ln-tour${h.trial ? '' : ' one'}" id="how" style="--n:${h.trial ? walk(h.wide).length : 0}"><div class="ln-stage">
+    <div class="ln-w ln-tx">${heroHTML(h)}${h.trial ? walk(h.wide).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('') : ''}
+      ${h.trial ? `<div class="ln-prog" data-act="tour">${progHTML('ln-p', 'Знакомство с уроком')}</div>` : ''}</div>
+    ${deviceHTML('phone', ...PH)}<i class="ln-fade"></i></div></section>`;
 // the first lesson in four layers ("Step Layers" of smoothui, MIT)
-function firstHTML() {
+function firstHTML({ wide }) {
   const t = teacher(), d = DEMO.A2;
   const inside = [
     `<b>Hi! I’m ${t.name}.</b><span>And what’s your name?</span>`,
@@ -301,53 +318,60 @@ function firstHTML() {
     `<b class="xl">A2</b><span>Твой уровень</span>`
   ];
   return `<section class="ln-sec ln-first"><div class="ln-w">
-    <header class="sh">${edges('h2', [['Первый урок.'], ['Десять минут, бесплатно.', true]])}</header>
+    <header class="sh">${edges('h2', wide ? [['Уровень и\u00a0личный план.'], ['За\u00a0первые десять минут.', true]] : [['Твой уровень'], ['за\u00a0десять минут.', true]])}</header>
     <figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
     <ol class="ly-l rv">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
 }
-const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header class="sh mid">${edges('h2', [['На компьютере правило можно закрепить.'], ['И отвечать, глядя на него.', true]])}</header></div>
-    <div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="(min-width:1240px) 1240px, 100vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><iframe title="" tabindex="-1" inert scrolling="no"></iframe><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div></section>`;
+const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header class="sh mid">${edges('h2', [['На\u00a0большом экране'], ['правило рядом с\u00a0заданием.', true]])}</header></div>
+    <div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="(min-width:1240px) 1240px, 100vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><img class="dv-i" alt=""><iframe title="" tabindex="-1" inert scrolling="no"></iframe><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div></section>`;
 // teachers: a row opens under the pointer ("Hover Expand" of Unlumen UI, MIT), and the light of the teacher rises in it
-const whoHTML = () => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', [['Четыре учителя.'], ['Четыре характера.', true]])}<p class="rv">Учитель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p></header>
-    <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b><span>${t.tag}</span></button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${esc(t.about)}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button>${VOICE[t.id] ? `<button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button>` : ''}</div></div></li>`).join('')}</ul></div></section>`;
+const whoHTML = ({ wide }) => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Четыре преподавателя.'], ['Четыре характера.', true]] : [['Выбери'], ['преподавателя.']])}${wide ? '<p class="rv">Преподаватель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p>' : ''}</header>
+    <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b>${wide ? `<span>${t.tag}</span>` : ''}</button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${wide ? esc(t.about) : t.tag}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button>${VOICE[t.id] ? `<button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button>` : ''}</div></div></li>`).join('')}</ul></div></section>`;
 function topicsHTML(lv) {
   const list = planFor(lv), next = homeNow();
   return list.map((x, i) => `<li style="--d:${i}" class="${S.done[x.key] ? 'done' : !next.trial && next.L.key === x.key ? 'cur' : ''}"><i>${S.done[x.key] ? IC.check : x.n}</i><b>${esc(x.t)}</b><span>${esc(x.g)}</span></li>`).join('');
 }
-function courseHTML({ lv }) {
+function courseHTML({ lv, wide }) {
   const at = Math.max(0, LV.indexOf(lv || 'A1')), total = LV.reduce((n, l) => n + planFor(l).length, 0);
-  return `<section class="ln-sec ln-course" id="course"><div class="ln-w"><header class="sh">${edges('h2', [[`${total} ${nUrok(total)}`], ['от\u00a0A1 до\u00a0C1.', true]])}<p class="rv">Каждый урок — 50 минут разговора на одну тему. Если <span class="nb">что-то</span> не получается, учитель добавит урок, чтобы повторить.</p></header>
+  return `<section class="ln-sec ln-course" id="course"><div class="ln-w"><header class="sh">${edges('h2', [[`${total} ${nUrok(total)}`], ['от\u00a0A1 до\u00a0C1.', true]])}${wide ? '<p class="rv">Каждый урок — 50 минут практики на одну тему. Программа подстраивается: если тема требует повторения, преподаватель добавит отдельное занятие.</p>' : ''}</header>
     <div class="lvs rv" role="tablist" aria-label="Уровень" style="--i:${at}"><i class="lvs-t" aria-hidden="true"></i>${LV.map((l, i) => `<button role="tab" id="lv-${l}" aria-controls="tp" aria-selected="${i === at}" data-act="lv" data-v="${l}"><b>${l}</b><span>${LV_NAME[l]}</span></button>`).join('')}</div>
-    <ol class="tps rv" id="tp" role="tabpanel" aria-labelledby="lv-${LV[at]}">${topicsHTML(LV[at])}</ol></div></section>`;
+    <ol class="tps rv" id="tp" role="tabpanel" aria-labelledby="lv-${LV[at]}">${topicsHTML(LV[at])}</ol>${wide ? '' : `<button class="tps-m" data-act="all"><span>Показать все</span>${IC.chevD}</button>`}</div></section>`;
 }
-const priceHTML = () => `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Сначала бесплатно.'], ['Дальше $4 за\u00a0урок.', true]])}</header>
-    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, тест голосом и урок твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$4</b><p>50 минут. Продаётся пакетом из пяти уроков за $20, потом можно докупать. Оплата появится позже.</p></dd></div></dl></div></section>`;
-const faqHTML = () => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', [['Вопросы'], ['и ответы.', true]])}</header><div class="rv">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}</div></div></section>`;
-const lastHTML = ({ L, trial }) => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', trial ? [['Поговорим?']] : [['Продолжим?']], 'xl')}<div class="cta rv"><button class="btn big" data-act="start"><span>${trial ? 'Начать первый урок' : 'Начать урок'}</span>${IC.arrow}</button><small>${trial ? '10 минут, и ты знаешь свой уровень' : esc(L.t)}</small></div></div></section>`;
+const priceHTML = ({ wide }) => wide ? `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок бесплатно.'], ['Дальше $4 за\u00a0урок.', true]])}</header>
+    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, диагностика голосом и <span class="nb">мини-урок</span> твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$4</b><p>50 минут с преподавателем. Пакет из пяти уроков за $20, затем уроки можно докупать. Оплата появится позже.</p></dd></div></dl></div></section>` : `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок'], ['бесплатно.']])}</header>
+    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут</p></dd></div><div><dt>Дальше</dt><dd><b>$4</b><p>50 минут</p></dd></div></dl><p class="pr-n rv">Пакет из пяти уроков за $20. Оплата появится позже.</p></div></section>`;
+const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv">${accHTML(FAQ.slice(0, wide ? 99 : 5).map(([q, a]) => [q, `<p>${a}</p>`]))}</div></div></section>`;
+const lastHTML = ({ L, trial, wide }) => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv"><button class="btn big" data-act="start"><span>${trial ? 'Начать первый урок' : 'Начать урок'}</span>${IC.arrow}</button><small>${!trial ? esc(L.t) : wide ? '10 минут, чтобы узнать свой уровень' : '10 минут, без регистрации и\u00a0карты'}</small></div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
 function socHTML(i) {
   const s = SOCIAL[i];
   return s.url ? `Новости в <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.name)}</b></a><br><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.at || s.name)}</a>` : `Новости в <b>${esc(s.name)}</b><br><span>Скоро</span>`;
 }
-const footHTML = () => `<footer class="ln-foot" id="foot"><canvas aria-hidden="true"></canvas><div class="gel" role="img" aria-label="${BRAND}"></div>
-    <div class="soc" style="--i:0"><div><i class="soc-r" aria-hidden="true"></i>${SOCIAL.map((s, i) => `<button data-act="soc" data-v="${i}" aria-label="${esc(s.name)}" aria-pressed="${!i}"><svg viewBox="0 0 24 24"><path d="${s.d}"/></svg></button>`).join('')}</div><p id="soc-t" aria-live="polite"><span>${socHTML(0)}</span></p></div></footer>`;
+// the colour of the haze over the hills and of what lies below the page, by day and by night (--foot in the styles)
+const MIST = ['#a9c3ee', '#0b1536'];
+const footHTML = () => `<footer class="ln-foot" id="foot"><canvas aria-hidden="true"></canvas><div class="ln-land"><div class="gel" role="img" aria-label="${BRAND}"></div>
+    <div class="soc" style="--i:0"><div><i class="soc-r" aria-hidden="true"></i>${SOCIAL.map((s, i) => `<button data-act="soc" data-v="${i}" aria-label="${esc(s.name)}" aria-pressed="${!i}"><svg viewBox="0 0 24 24"><path d="${s.d}"/></svg></button>`).join('')}</div><p id="soc-t" aria-live="polite"><span>${socHTML(0)}</span></p></div></div></footer>`;
 
 // ---------- the page lives ----------
 const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { trial: h.trial, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, off: [] });
+    Object.assign(this, { trial: h.trial, wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: walk(h.wide), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, low: null, q: -1, slow: 0, lean: false, off: [] });
+    // a phone and a narrow window: the devices show pictures where a living page would be too heavy
+    const lite = this.lite = window.innerWidth < 900 || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600);
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
-    this.phone = new Device($('.dv-phone'), { kind: 'phone', w: 402, h: 874, quads: HAND, small: true, src: i => `img/hand-${String(i).padStart(2, '0')}.webp`, stills: { 0: 'img/hand-a.webp', [HAND.length - 1]: 'img/hand-b.webp' }, wake });
-    this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac' });
+    this.phone = new Device($('.dv-phone'), { kind: 'phone', w: PH[0], h: PH[1], quads: HAND, lite, turns: h.trial, src: i => `img/hand-${String(i).padStart(2, '0')}.webp`, wake });
+    this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac', lite });
+    this.prog = $('#ln-p'); this.hero = $('.tx.hero');
     this.phone.part = 'talk';
     this.phone.load(0);
     on(window, 'scroll', () => { this.rest(); this.wake(); }, { passive: true });
-    on(window, 'resize', () => this.size());
+    // a phone is turned, a window gets narrow: the page is made anew for the other shape and stays at the same place
+    on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
     on(document, 'visibilitychange', () => { this.rest(); this.wake(); });
-    on(document, 'theme', () => { for (const d of [this.phone, this.lap]) { const a = d && d.api(); if (a) a.theme(); } });
+    on(document, 'theme', () => { for (const d of [this.phone, this.lap]) if (d) d.theme(); this.under(this.low, true); });
     on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = e.data.preview === 'phone' ? this.phone : e.data.preview === 'mac' ? this.lap : null; if (d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
     const hx = $('.hx');
     if (hx) on(hx, 'pointerover', e => { const r = e.pointerType === 'mouse' && e.target.closest('.hx-r'); if (r && !r.classList.contains('open')) { clearTimeout(this.hxT); this.hxT = setTimeout(() => this.who(r.dataset.t), 70); } });
@@ -371,16 +395,34 @@ const Land = {
     this.len = Math.max(1, this.tour.offsetHeight - this.stage.offsetHeight);
     for (const d of [this.phone, this.lap]) if (d) d.size();
     // on a phone the device waits under the words of the first screen
-    if (window.innerWidth < 900) { const h = $('.tx.hero'), d = this.phone.el; this.stage.style.setProperty('--drop', Math.max(30, Math.round(h.offsetTop + h.offsetHeight + 30 - d.offsetTop - d.offsetHeight * 0.036)) + 'px'); }
+    if (!this.wide) { const h = $('.tx.hero'), d = this.phone.el; this.stage.style.setProperty('--drop', Math.max(30, Math.round(h.offsetTop + h.offsetHeight + 34 - d.offsetTop - d.offsetHeight * 0.036)) + 'px'); }
     if (this.lap) { const b = this.lap.el.getBoundingClientRect(); this.m0 = b.top + window.scrollY; this.mh = b.height; }
-    Glass.on($('.ln-glass'), { d: 18, s: 54, b: 8 });
-    Glass.on($('.lvs-t'), { d: 14, s: window.innerWidth < 760 ? 22 : 40, b: 0, r: 24 });
-    Glass.on($('.soc-r'), { d: 13, s: 46, b: 0 });
+    if (!this.lean) {
+      Glass.on($('.ln-glass'), { d: 18, s: 54, b: 8 });
+      Glass.on($('.lvs-t'), { d: 14, s: window.innerWidth < 760 ? 22 : 40, b: 0, r: 24 });
+      Glass.on($('.soc-r'), { d: 13, s: 46, b: 0 });
+    }
     this.nav(window.scrollY);
     this.wake();
   },
-  // the bar turns into glass when the page moves under it; its button comes when the first one is out of sight
-  nav(y) { const k = (y > 12 ? 1 : 0) + (y > this.vh * 0.6 + (this.trial ? this.y0 : 0) ? 2 : 0); if (k === this.bar) return; this.bar = k; const c = $('.ln-nav').classList; c.toggle('on', !!(k & 1)); c.toggle('past', k > 1); },
+  // below the page, where a phone lets it be pulled, there is the colour in which the hills end
+  under(low, anew) { if (low === this.low && !anew) return; this.low = low; document.body.style.background = low ? 'var(--foot)' : ''; const m = $('meta[name=theme-color]'), k = Theme.now === 'dark' ? 1 : 0; if (m) m.content = low ? MIST[k] : ['#fbfbfd', '#000000'][k]; },
+  // the bar turns into glass when the page moves under it; its button comes when the first one is out of sight. On a phone
+  // the bar goes away while the page moves down, and through the whole walk: nothing is over the lesson then
+  nav(y) {
+    const k = (y > 12 ? 1 : 0) + (y > this.vh * 0.6 + (this.trial ? this.y0 : 0) ? 2 : 0), c = $('.ln-nav').classList;
+    if (this.slim) {
+      const end = document.documentElement.scrollHeight - this.vh - 4, d = y - this.ny;
+      if (Math.abs(d) > 7 && y < end) { this.ny = y; this.hid = d > 0; }
+      const hide = y > 12 && (this.hid || (this.trial && y < this.y0 + this.len + this.vh * 0.5));
+      if (hide !== c.contains('away')) { c.toggle('away', hide); if (hide) LAND.menu(null, null, null, false); }
+    }
+    if (k === this.bar) return;
+    this.bar = k;
+    c.toggle('on', !!(k & 1)); c.toggle('past', k > 1);
+  },
+  // the page goes in jerks: it gives up what is not needed to understand it
+  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.lvs-t,.soc-r')) el.style.backdropFilter = ''; for (const d of [this.phone, this.lap]) if (d) { d.lean = true; const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
   // ---------- heavy parts: the computer, the light of a teacher, the hills ----------
   rest() { clearTimeout(this.restT); if (this.up && this.todo.size) this.restT = setTimeout(() => { if (!this.up || document.hidden) return; const [el] = this.todo; if (el) { this.make(el); this.rest(); } }, 280); },
   make(el) {
@@ -392,9 +434,11 @@ const Land = {
   tick(now) {
     this.id = 0;
     if (!this.up) return;
-    const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60, y = window.scrollY, calm = calmMotion(), N = TOUR.length;
+    const real = this.last ? (now - this.last) / 1000 : 0, dt = real ? Math.min(0.05, real) : 1 / 60, y = window.scrollY, calm = calmMotion(), N = this.steps.length;
+    if (real && real < 0.4) this.weigh(real > 0.034);
     this.last = now;
     this.nav(y);
+    this.under(y + this.vh * 1.12 > document.documentElement.scrollHeight);
     // the phone turns to the student, then the parts of the lesson follow each other
     const p = this.trial ? Math.max(0, Math.min(N, (y - this.y0) / this.len * N)) : 0;
     let busy = false;
@@ -403,13 +447,14 @@ const Land = {
     this.cur = this.cur.map((v, i) => { const d = goal[i] - v; if (Math.abs(d) < 0.0006) return goal[i]; busy = true; return v + d * (1 - Math.exp(-dt * 9)); });
     const seen = !document.hidden && y < this.y0 + this.len + this.vh, ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     if (seen) {
-      const turn = this.trial ? ease((this.cur[0] - 0.06) / 0.86) : 0, n = HAND.length - 1;
-      if (turn !== this.turn) this.phone.el.style.setProperty('--turn', (this.turn = turn).toFixed(4));
-      if (this.phone.draw(calm && this.trial ? n : turn * n, dt)) busy = true;
+      const turn = this.trial ? ease((this.cur[0] - 0.06) / 0.86) : 0, n = HAND.length - 1, q = this.cur[0] / N;
+      if (turn !== this.turn) { this.turn = turn; for (const x of [this.phone.el, this.hero]) x.style.setProperty('--turn', turn.toFixed(4)); }
+      this.phone.draw(calm && this.trial ? n : turn * n);
+      if (this.prog && Math.abs(q - this.q) > 0.0008) this.prog.style.setProperty('--p', (this.q = q).toFixed(4));
       const s = Math.round(p);
       if (s !== this.step) this.show(s);
     }
-    this.phone.play(this.step ? TOUR[this.step - 1][0] : 'talk', seen);
+    this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen && this.phone.flat !== false);
     if (this.lap) {
       const b = !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh;
       if (b) this.lap.draw(ease(this.cur[1]));
@@ -423,7 +468,7 @@ const Land = {
     const was = this.step;
     this.step = s;
     for (const x of document.querySelectorAll('.tx')) { const i = Number(x.dataset.i); x.classList.toggle('on', i === s); x.classList.toggle('up', i < s); x.inert = i !== s; }
-    document.querySelectorAll('.ln-bars li').forEach((x, i) => x.classList.toggle('on', i < s));
+    if (this.prog) { this.prog.setAttribute('aria-valuenow', Math.round(s / this.steps.length * 100)); if (s) this.prog.setAttribute('aria-valuetext', hang(this.steps[s - 1][1])); }
     this.stage.classList.toggle('go', s > 0);
     if (!was && s && this.phone.f.src === '') this.phone.open();
   },
@@ -456,11 +501,11 @@ const Land = {
     if (!this.near || !this.hx || !window.Orb) return;
     const id = this.hx, o = this.orbs[id];
     if (o) { if (o.ok) { o.start(); this.light(o); } return; }
-    const b = this.orbs[id] = new Orb($(`.hx-r[data-t=${id}] canvas`), TEACHERS.find(x => x.id === id).o, { mode: 'idle' });
+    const b = this.orbs[id] = new Orb($(`.hx-r[data-t=${id}] canvas`), TEACHERS.find(x => x.id === id).o, { mode: 'idle', max: this.lite ? 2.2e5 : 4.5e5 });
     if (b.ok) this.light(b, true);
   },
-  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, wide = window.innerWidth >= 900, r = wide ? 190 : 142; o.place({ x: w / 2, y: h + r * 0.32, r, g: r * 0.62, b: 1, h: 0 }, now); },
-  mine() { for (const b of document.querySelectorAll('.hx-c')) { const me = b.dataset.v === S.teacher; b.disabled = me; b.textContent = me ? 'Твой учитель' : 'Выбрать'; } },
+  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, r = (roomy() ? 190 : 142) * h / 330; o.place({ x: w / 2, y: h + r * 0.32, r, g: r * 0.62, b: 1, h: 0 }, now); },
+  mine() { for (const b of document.querySelectorAll('.hx-c')) { const me = b.dataset.v === S.teacher; b.disabled = me; b.textContent = me ? 'Твой преподаватель' : 'Выбрать'; } },
   // the student has chosen: the lesson on the screens goes on with this teacher
   choose(id) {
     this.mine();
@@ -485,11 +530,12 @@ const Land = {
   async bottom(el) {
     try { await loadScript('hills.js'); } catch { return; }
     if (!this.up) return;
-    this.hills = new Hills.Scene(el, el.querySelector('canvas'), el.querySelector('.gel'), ['#2f5bff', '#6d9cff', '#2450f0', '#9bbcff'], ['#2f5bff', '#8db4ff', '#3f74ff', '#dfe9ff']);
+    this.hills = new Hills.Scene(el, el.querySelector('canvas'), el.querySelector('.gel'), ['#2f5bff', '#6d9cff', '#2450f0', '#9bbcff'], ['#2f5bff', '#8db4ff', '#3f74ff', '#dfe9ff'], MIST);
   },
   close() {
     if (!this.up) return;
     this.up = false;
+    this.under(false);
     cancelAnimationFrame(this.id);
     clearTimeout(this.layT); clearTimeout(this.hxT); clearTimeout(this.restT);
     this.quiet();
@@ -506,9 +552,9 @@ const landStop = () => Land.close();
 function renderHome() {
   Land.close();
   screenIn('home');
-  document.title = `${BRAND} — английский голосом`;
+  document.title = `${BRAND} — персональные уроки английского голосом`;
   const h = homeNow();
-  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${h.trial ? firstHTML() + macHTML() : ''}${whoHTML()}${courseHTML(h)}${h.trial ? priceHTML() : ''}${faqHTML()}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${h.trial ? firstHTML(h) + (h.wide ? macHTML() : '') : ''}${whoHTML(h)}${courseHTML(h)}${h.trial ? priceHTML(h) : ''}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
   tidy(app);
   Theme.put();
   Land.open(h);
@@ -522,12 +568,12 @@ const LAND = {
   go(b, v) {
     const el = document.getElementById(v), m = $('#ln-menu');
     if (m) LAND.menu(null, null, null, false);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (v === 'how' ? Land.len / TOUR.length : -6), behavior: calmMotion() ? 'auto' : 'smooth' });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (v === 'how' ? Land.len / Land.steps.length : -6), behavior: calmMotion() ? 'auto' : 'smooth' });
   },
-  tour(b, v) { window.scrollTo({ top: Land.y0 + Land.len * v / TOUR.length, behavior: calmMotion() ? 'auto' : 'smooth' }); },
+  tour(b, v, e) { const r = b.getBoundingClientRect(), n = Land.steps.length, k = Math.max(1, Math.min(n, Math.ceil((e.clientX - r.left) / r.width * n))); window.scrollTo({ top: Land.y0 + Land.len * k / n, behavior: calmMotion() ? 'auto' : 'smooth' }); },
   menu(b, v, e, on = $('#ln-menu').hidden) {
     const m = $('#ln-menu'), x = $('.ln-more');
-    if (m.hidden === !on) return;
+    if (!m || m.hidden === !on) return;
     x.setAttribute('aria-expanded', String(on));
     if (on) { m.hidden = false; move(m, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING }); return; }
     const a = move(m, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.95)' }], { duration: 160 });
@@ -537,6 +583,7 @@ const LAND = {
   hx(b, v) { Land.who(v); },
   mine(b, v) { S.teacher = v; save(); Land.choose(v); },
   hear(b, v) { Land.hear(v); },
+  all(b) { const p = $('#tp'), on = p.classList.toggle('all'); b.firstElementChild.textContent = on ? 'Свернуть' : 'Показать все'; b.classList.toggle('on', on); if (on) [...p.children].slice(5).forEach((x, k) => move(x, [{ opacity: 0, transform: 'translate3d(0,-10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: k * 24, fill: 'backwards' })); Land.size(); },
   lv(b, v) {
     const s = b.parentElement, i = LV.indexOf(v), p = $('#tp');
     if (s.style.getPropertyValue('--i') === String(i)) return;

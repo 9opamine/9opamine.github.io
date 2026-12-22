@@ -123,10 +123,21 @@ const Theme = {
 };
 if (deviceDark.addEventListener) deviceDark.addEventListener('change', () => Theme.put());
 const themeBtn = (cls = 'ib') => `<button class="${cls} thb" type="button" data-act="theme">${IC.sun}${IC.moon}</button>`;
+// a thin line that fills with a lit end: how far the lesson has gone, how much of a page has been read.
+// After "Scroll Progress" of SmoothUI (MIT, see LICENSES.md)
+const progHTML = (id, label) => `<div class="prog" id="${id}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>`;
+function setProg(el, k, name = '') {
+  if (!el) return;
+  const v = Math.round(Math.max(0, Math.min(1, k)) * 1000) / 1000, pct = Math.round(v * 100), x = name ? `${name}, ${pct} %` : pct + ' %';
+  if (el._v !== v) { el._v = v; el.style.setProperty('--p', String(v)); el.setAttribute('aria-valuenow', String(pct)); }
+  if (el._x !== x) { el._x = x; el.setAttribute('aria-valuetext', x); }
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // a short word never stays alone at the end of a line, a dash never begins one, an arrow stays between its words: txt is
 // esc for sentences
-const hang = x => { const f = y => y.replace(/(^|[ \u00a0(«])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0'); return f(f(String(x ?? ''))).replace(/ (?=[—–] )/g, '\u00a0').replace(/[ \u00a0]→ /g, '\u00a0→\u00a0'); };
+const hang = x => { const f = y => y.replace(/(^|[ \u00a0(«])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0'); return f(f(String(x ?? ''))).replace(/ (?=[—–] )/g, '\u00a0').replace(/[ \u00a0]→ /g, '\u00a0→\u00a0').replace(/\S+(?:\u00a0\S+)+/g, loosen); };
+// but not a whole phrase in one piece: it would not fit into a narrow column
+const loosen = c => c.length < 15 ? c : c.split('\u00a0').reduceRight((out, w) => { const n = out[0].split('\u00a0'); if (/^[—–]$/.test(n[0]) || out[0].length + w.length < 14) out[0] = w + '\u00a0' + out[0]; else out.unshift(w); return out; }, ['']).join(' ').replace(/\u00a0$/, '');
 const txt = x => esc(hang(x));
 // the same for everything written on a page
 function tidy(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, x = hang(n.data); if (x !== n.data) n.data = x; } }
@@ -160,7 +171,7 @@ function explain(msg, status) {
   if (/api[ _-]?key|API_KEY/i.test(m)) return 'У сервера урока проблема с ключом Google. Попробуй чуть позже.';
   if (/location|region|country/i.test(m)) return 'Google не пускает к живому голосу из этого региона, поэтому урок здесь пока не работает.';
   if (status === 429 || /quota|exhausted|rate.?limit/i.test(m)) return 'Сейчас идёт слишком много уроков сразу. Подожди минуту и попробуй снова.';
-  if (/model/i.test(m) && /not (be )?found|not supported|unsupported/i.test(m)) return 'Голос учителя сейчас недоступен. Попробуй чуть позже.';
+  if (/model/i.test(m) && /not (be )?found|not supported|unsupported/i.test(m)) return 'Голос преподавателя сейчас недоступен. Попробуй чуть позже.';
   return 'Сервер урока ответил ошибкой' + (m ? ': ' + m.slice(0, 160) : '.');
 }
 // the lesson server counts minutes of talk for each person and for everyone, a day at a time
@@ -169,7 +180,7 @@ function limitText(code, why) {
   const d = new Date();
   d.setUTCHours(24, 0, 0, 0);
   const at = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-  if (code === 4430) return left > 0 && L ? `Сегодня осталось ${left} мин. разговора с учителем, а этот урок идёт ${L.len} мин. Новые минуты появятся в ${at}.` : `Минуты разговора с учителем на сегодня закончились. Новые появятся в ${at}.`;
+  if (code === 4430) return left > 0 && L ? `Сегодня осталось ${left} мин. разговора с преподавателем, а этот урок идёт ${L.len} мин. Новые минуты появятся в ${at}.` : `Минуты разговора с преподавателем на сегодня закончились. Новые появятся в ${at}.`;
   if (code === 4431) return `Сегодня у сервера урока закончились минуты для всех учеников. Попробуй после ${at}.`;
   if (code === 4432) return 'Урок уже идёт в другой вкладке или на другом устройстве. Закрой его и начни заново.';
   if (code === 4429) return 'Слишком много подключений подряд. Подожди минуту и попробуй снова.';
@@ -198,7 +209,7 @@ async function loadModels() {
 async function serverDown() {
   let h = null;
   try { const r = await fetch(`${SERVER}/health`, { cache: 'no-store', referrerPolicy: 'no-referrer' }); h = await r.json(); } catch {}
-  fatal(h && h.key === false ? explain('NO_KEY') : h ? 'Учитель не ответил. Попробуй ещё раз через минуту.' : 'Нет связи с сервером урока. Проверь интернет и попробуй ещё раз.');
+  fatal(h && h.key === false ? explain('NO_KEY') : h ? 'Преподаватель не ответил. Попробуй ещё раз через минуту.' : 'Нет связи с сервером урока. Проверь интернет и попробуй ещё раз.');
 }
 function pickModel(list) {
   if (!list.length) return S.model || DEFAULT_MODEL;

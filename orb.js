@@ -1,7 +1,8 @@
 'use strict';
 // The teacher is a light. While you only talk, it is a ball in the middle: full while the teacher speaks, a thin ring
-// while it listens, and the ring moves with the student's voice. When a card needs the place, the same light sinks
-// below the edge of the screen and shines from there. One picture on the whole screen, so nothing is cut or jumps.
+// while it listens, and the ring moves with the student's voice. When a card needs the place, the same ball grows and sinks
+// until only its upper edge is seen: a soft arc between the card and the words. One picture on the whole screen, so nothing
+// is cut or jumps.
 // Without WebGL the plain ball underneath (CSS) stays, so nothing here is needed for the lesson itself.
 (() => {
   const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -12,10 +13,14 @@ float gn(vec3 p){vec3 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);
 return mix(mix(mix(dot(h3(i),f),dot(h3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(h3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
 mix(mix(dot(h3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(h3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h3(i+vec3(1)),f-vec3(1)),u.x),u.y),u.z);}
 void main(){
- // K: the middle, the radius and how much of the ball itself is seen; G: how far the light reaches, and 1 when it shines from below
+ // K: the middle, the radius and how much of the ball itself is seen; G: how far the light reaches, and 1 when it is a horizon
  vec2 f=gl_FragCoord.xy,p=f-K.xy;
- float r=length(p),rad=K.z,d=r/rad,aa=1.3/rad,up=p.y/max(r,1.)*.5+.5,o=max(0.,r-rad)/G.x;
- float ang=mix(atan(p.x,p.y),(f.x-K.x)/R.x*4.4,G.y),run=mix(1.,.14+1.25*pow(.5+.5*cos(ang-T*2.5),2.2),TH);
+ float r=length(p),rad=K.z,d=r/rad,aa=1.3/rad,up=p.y/max(r,1.)*.5+.5,hx=(f.x-K.x)/R.x;
+ // the ball shines only outwards. The horizon also a little inwards, it moves with the voice and goes out at the sides
+ float y=(r-rad)/G.x;
+ if(G.y>.001)y+=G.y*(.05+.20*HR+.14*LV)*gn(vec3(hx*3.4,T*.7,3.));
+ float o=max(0.,y)+G.y*max(0.,-y)*3.4,sd=mix(1.,1.-.72*smoothstep(.12,.56,abs(hx)),G.y);
+ float ang=mix(atan(p.x,p.y),hx*4.4,G.y),run=mix(1.,.14+1.25*pow(.5+.5*cos(ang-T*2.5),2.2),TH);
  vec3 a_=mix(A,vec3(.86,1.,.91),FL),b_=mix(B,vec3(.27,.93,.57),FL),c_=mix(C,vec3(.05,.62,.34),FL),e_=mix(D,vec3(.30,.85,.75),FL);
  vec3 col=vec3(0.);float al=0.;
  if(o<6.){
@@ -24,12 +29,16 @@ void main(){
   // the border of the light is not a circle: it breathes
   float w=o*(1.+(.9+.5*G.y)*n*smoothstep(0.,.9,o)),e1=exp(-w*7.),e2=exp(-w*2.1),e3=exp(-w*.80);
   float br=mix(.62+.62*LV,.30+.75*HR,RG)*mix(.55+.45*up,1.,G.y)+.40*FL;
-  float g=mix(e1*.36+e2*.30+e3*.16,e1*.10+e2*.34+e3*.52,G.y)*br*mix(1.,run,.35+.65*RG);
+  float g=mix(e1*.36+e2*.30+e3*.16,e1*.44+e2*.30+e3*.13,G.y)*br*mix(1.,run,.35+.65*RG)*sd;
+  // the line itself: as thin as a hair, so the eye sees where the card ends
+  if(G.y>.001){float ln=y*G.x/(U*.0062);g+=G.y*exp(-ln*ln)*(.34+.30*LV+.34*HR+.3*FL)*sd*mix(1.,run,.6*RG);}
   // from the edge outwards: the light of the teacher, then its depth, and the second colour drifts through it
   vec3 h=mix(c_,b_,clamp(e2*1.25,0.,1.));
   h=mix(h,e_,clamp(smoothstep(-.16,.30,m+.16*sin(ang+W*.12))*smoothstep(.05,1.2,w)*.9,0.,1.));
   h=mix(h,a_,e1*.36);
-  col=h*g*(DK>.5?1.:.6);al=max(col.r,max(col.g,col.b));
+  // on a light page the horizon has deeper colours: it is thin, and white swallows it
+  if(G.y>.001&&DK<.5)h=mix(h,h*h*1.05,.55*G.y);
+  col=h*g*(DK>.5?1.:mix(.6,.92,G.y));al=max(col.r,max(col.g,col.b));
  }
  float in_=(1.-smoothstep(1.-aa,1.+aa,d))*K.w;
  if(in_>.001){
@@ -74,7 +83,10 @@ void main(){
       this.glad = 0;
       this.t = Math.random() * 40;
       this.w = Math.random() * 40;
-      this.scale = Math.min(2, window.devicePixelRatio || 1);
+      // the light is soft, so it needs fewer pixels than the text over it: max is their number, half is every second frame
+      this.scale = Math.min(o.max || window.innerWidth >= 900 ? 2 : 1.6, window.devicePixelRatio || 1);
+      this.max = o.max || 1.9e6;
+      this.skip = !!o.half;
       this.slow = 0;
       this.n = 0;
       this.col = colors.slice(0, 4).map(rgb);
@@ -126,7 +138,7 @@ void main(){
     // another teacher: the colours flow over
     colors(list) { this.want = list.slice(0, 4).map(rgb); this.start(); }
     // where the light is, in CSS pixels of the canvas: the middle, the radius, how far it reaches, how much of the ball
-    // is seen, and 1 when it shines from below the edge. The first place is taken at once, the next ones smoothly.
+    // is seen, and 1 when it is a horizon. The first place is taken at once, the next ones smoothly.
     place(o, now) {
       const to = { x: o.x, y: o.y, r: o.r, g: o.g || o.r * 0.55, b: o.b == null ? 1 : o.b, h: o.h || 0 };
       const same = this.to && Object.keys(to).every(k => Math.abs(to[k] - this.to[k]) < 0.5 && to.b === this.to.b && to.h === this.to.h);
@@ -153,7 +165,7 @@ void main(){
       // a weak graphics card: fewer pixels first, then every second frame
       if (this.last && dt < 0.09) {
         this.slow += ((now - this.last > 24 ? 1 : 0) - this.slow) * 0.05;
-        if (this.slow > 0.6 && ++this.n > 40) { this.n = 0; this.slow = 0; if (this.scale > 0.6) this.scale *= 0.72; else this.skip = true; }
+        if (this.slow > 0.6 && ++this.n > 40) { this.n = 0; this.slow = 0; if (this.max > 2e5) this.max *= 0.55; else this.skip = true; }
       }
       this.last = now;
       if (this.skip && (this.odd = !this.odd)) return void (this.late = (this.late || 0) + dt);
@@ -167,13 +179,15 @@ void main(){
       v.fl += (Math.min(1, this.glad * 1.7) - v.fl) * (1 - Math.exp(-d * 9));
       v.lv += ((this.mode === 'talk' ? Math.min(1, this.level) : 0) - v.lv) * kl;
       if (this.from) {
-        const a = this.from, b = this.to, q = Math.min(1, this.go += d / this.dur), e = 1 - Math.pow(1 - q, 3.4), at = this.at;
-        // the edge of the ball goes straight to its new place while the ball grows around it; the ball itself fades first
+        const a = this.from, b = this.to, q = Math.min(1, this.go += d / this.dur), e = 1 - Math.pow(1 - Math.pow(q, b.h > a.h ? 1.4 : 1), 3.3), at = this.at;
+        // the edge of the ball goes straight to its new place while the ball grows around it
         const ed = (a.y - a.r) + ((b.y - b.r) - (a.y - a.r)) * e;
         at.r = a.r * Math.pow(b.r / a.r, e);
         at.y = ed + at.r;
-        for (const n of ['x', 'g', 'h']) at[n] = a[n] + (b[n] - a[n]) * e;
-        at.b = a.b + (b.b - a.b) * (b.b < a.b ? Math.min(1, q * 3.2) : Math.max(0, Math.min(1, (q - 0.35) * 2)));
+        for (const n of ['x', 'g']) at[n] = a[n] + (b[n] - a[n]) * e;
+        // the ball empties to its edge first, and this edge opens into the horizon; on the way back it fills last
+        at.h = a.h + (b.h - a.h) * (b.h > a.h ? Math.min(1, q * 5) : e);
+        at.b = a.b + (b.b - a.b) * (b.b < a.b ? Math.min(1, q * 6.5) : Math.max(0, Math.min(1, (q - 0.35) * 2)));
         if (q === 1) { this.from = null; this.at = { ...b }; }
       }
       this.col = this.col.map((c, i) => c.map((x, j) => x + (this.want[i][j] - x) * k));
@@ -183,7 +197,7 @@ void main(){
       this.draw();
     }
     draw() {
-      const { gl, u, v, c } = this, cw = c.clientWidth, ch = c.clientHeight, k = Math.min(this.scale, Math.sqrt(2.4e6 / Math.max(1, cw * ch))), w = Math.max(2, Math.round(cw * k)), h = Math.max(2, Math.round(ch * k));
+      const { gl, u, v, c } = this, cw = c.clientWidth, ch = c.clientHeight, k = Math.min(this.scale, Math.sqrt(this.max / Math.max(1, cw * ch))), w = Math.max(2, Math.round(cw * k)), h = Math.max(2, Math.round(ch * k));
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
       const m = Math.min(cw, ch) / 2, at = this.at || { x: cw / 2, y: ch / 2, r: m * 0.7, g: m * 0.3, b: 1, h: 0 }, q = w / Math.max(1, cw);
       gl.uniform2f(u.R, w, h);

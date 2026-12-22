@@ -180,7 +180,7 @@ const Gate = {
     if (!mid) return;
     this.step = step;
     const [k, h, p] = this.text(step, note);
-    const who = step === 'ask' ? `<div class="g-who" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button role="radio" data-act="gate-who" data-v="${x.id}" aria-checked="${x.id === t.id}" aria-label="${x.ru}: ${x.tag.toLowerCase()}">${orbHTML(x)}<span>${x.ru}</span></button>`).join('')}</div>` : '';
+    const who = step === 'ask' ? `<div class="g-who" role="radiogroup" aria-label="Преподаватель">${TEACHERS.map(x => `<button role="radio" data-act="gate-who" data-v="${x.id}" aria-checked="${x.id === t.id}" aria-label="${x.ru}: ${x.tag.toLowerCase()}">${orbHTML(x)}<span>${x.ru}</span></button>`).join('')}</div>` : '';
     const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button>${note ? '' : '<p class="g-note">Браузер спросит разрешение</p>'}</div>`
       : step === 'hear' ? '<button class="link" data-act="gate-go">Начать без проверки</button>' : '';
     mid.innerHTML = `<p class="g-kick">${k}</p><h1>${h}</h1>${p ? `<p class="g-sub${note ? ' bad' : ''}">${esc(p)}</p>` : ''}${who}${foot}`;

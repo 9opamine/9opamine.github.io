@@ -1,7 +1,7 @@
 'use strict';
 // The screens around the lesson and everything the student does with a finger, a mouse or the keyboard.
 const lvText = () => S.level === '?' ? 'Не знаю' : S.level === 'A0' ? 'С нуля' : `${S.level} · ${(LV_NAME[S.level] || '').toLowerCase()}`;
-const ansAbout = () => S.answer === 'hold' ? 'Держи кнопку, пока говоришь: учитель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если учитель перебивает, пока ты думаешь, выбери «Держу кнопку».';
+const ansAbout = () => S.answer === 'hold' ? 'Держи кнопку, пока говоришь: преподаватель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если преподаватель перебивает, пока ты думаешь, выбери «Держу кнопку».';
 const nWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 const nUrok = n => nWord(n, 'урок', 'урока', 'уроков');
 // the line on top of a page stands exactly where the line of the lesson stands
@@ -15,7 +15,7 @@ const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a
 // ---------- lists that open over the page ----------
 function openTeachers() {
   const t = teacher();
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Учитель</h3><div class="group" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button class="row" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="rl"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
+  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Преподаватель</h3><div class="group" role="radiogroup" aria-label="Преподаватель">${TEACHERS.map(x => `<button class="row" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="rl"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
 }
 function openLessons() {
   const L = nextLesson();
@@ -35,23 +35,23 @@ function renderSettings() {
   screenIn('settings');
   document.title = 'Настройки · ' + BRAND;
   const t = teacher();
-  const mem = S.mem.facts.length ? `<h2 class="gh">Что помнит учитель</h2><div class="group">${S.mem.facts.map((f, i) => `<div class="row"><span class="rl">${esc(f.x)}</span><button class="tb sm" data-act="forget" data-v="${i}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></div>`).reverse().join('')}</div><p class="gnote">Учитель запоминает важное о тебе, чтобы уроки были про тебя. Лишнее можно удалить.</p>` : '';
+  const mem = S.mem.facts.length ? `<h2 class="gh">Что помнит преподаватель</h2><div class="group">${S.mem.facts.map((f, i) => `<div class="row"><span class="rl">${esc(f.x)}</span><button class="tb sm" data-act="forget" data-v="${i}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></div>`).reverse().join('')}</div><p class="gnote">Преподаватель запоминает важное о тебе, чтобы уроки были про тебя. Лишнее можно удалить.</p>` : '';
   const hist = S.history.length ? `<h2 class="gh">Прошлые уроки</h2><div class="group">${S.history.slice(0, 10).map((h, i) => `<button class="row" data-act="open" data-v="${i}"><span class="rl"><b>${esc(h.title)}${h.trial && h.level ? ' · ' + esc(h.level) : ''}</b><small>${fmtDate(h.at)} · ${h.min} мин</small></span>${IC.chevR}</button>`).join('')}</div>` : '';
   app.innerHTML = page('settings', `${back('Настройки')}
     <div class="group first">
       <label class="row" for="nm"><span class="rl">Имя</span><input class="rin" id="nm" data-input="name" value="${esc(S.name)}" placeholder="Необязательно" autocomplete="given-name" maxlength="40"></label>
       <button class="row" data-act="levels" aria-haspopup="dialog"><span class="rl">Уровень</span><span class="rval" id="set-lv">${lvText()}</span>${IC.chevR}</button>
-      <button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl">Учитель</span><span class="rval">${orbHTML(t, 'xs')}${t.ru}</span>${IC.chevR}</button>
+      <button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl">Преподаватель</span><span class="rval">${orbHTML(t, 'xs')}${t.ru}</span>${IC.chevR}</button>
     </div>
     <p class="gnote">${S.trial ? 'Поменяй уровень, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
-    <h2 class="gh" id="ans-h">Как отвечать учителю</h2>
+    <h2 class="gh" id="ans-h">Как отвечать преподавателю</h2>
     <div class="seg" data-i="${S.answer === 'hold' ? 1 : 0}" role="radiogroup" aria-labelledby="ans-h"><button role="radio" aria-checked="${S.answer !== 'hold'}" data-act="answer" data-v="auto">Просто говорю</button><button role="radio" aria-checked="${S.answer === 'hold'}" data-act="answer" data-v="hold">Держу кнопку</button></div>
     <p class="gnote" id="ans-about">${ansAbout()}</p>
     <h2 class="gh" id="thm-h">Оформление</h2>
     <div class="seg" id="thm" data-i="${S.theme === 'dark' ? 2 : S.theme === 'light' ? 1 : 0}" style="--n:3" role="radiogroup" aria-labelledby="thm-h">${[['', 'Системное'], ['light', 'Светлое'], ['dark', 'Тёмное']].map(([v, x]) => `<button role="radio" aria-checked="${(S.theme || '') === v}" data-act="look" data-v="${v}">${x}</button>`).join('')}</div>
     ${mem}${hist}
     ${S.trial ? `<h2 class="gh">Проверка уровня</h2><div class="group"><button class="row" data-act="retrial"><span class="rl">Пройти пробный урок ещё раз</span>${IC.chevR}</button></div>` : ''}
-    <p class="gnote">В наушниках учитель слышит тебя лучше: без них он может услышать сам себя.</p>`);
+    <p class="gnote">В наушниках преподаватель слышит тебя лучше: без них он может услышать сам себя.</p>`);
   tidy(app);
 }
 
@@ -83,7 +83,7 @@ function renderReport(rep, fresh = false) {
     body = (rep.homework ? `<section class="next"><p class="lead">Домашнее задание</p><p class="hw">${esc(rep.homework)}</p>${rep.next ? `<p>В следующий раз: ${esc(lowFirst(rep.next))}</p>` : ''}</section>` : '')
       + accHTML([[count('Ошибки', rep.mistakes.length), mistakes], [count('Новые слова', rep.words.length), words], ['Конспект', notes],
         [`${esc(t.ru)} ${t.f ? 'добавила' : 'добавил'} в твой курс`, added], [`Что ${esc(t.ru)} ${t.f ? 'запомнила' : 'запомнил'} о тебе`, facts && `<ul class="ls">${facts}</ul>`],
-        ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Учитель повторит это в начале следующего урока.</p>` : ''], ['Весь разговор', talk]]);
+        ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Преподаватель повторит это в начале следующего урока.</p>` : ''], ['Весь разговор', talk]]);
   }
   app.innerHTML = page('rep', `<canvas class="r-light" aria-hidden="true"></canvas>${topBar(LOGO)}${head}${body}<div class="pfoot"><button class="${fresh && rep.trial && rep.level ? 'link' : 'btn big'}" data-act="home">${fresh && rep.trial && rep.level ? 'На главную' : 'Готово'}</button></div>`, t);
   tidy(app);
@@ -145,10 +145,10 @@ function renderWords(tab = 'dict') {
       g.items.push(n);
     }
     body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt k-${n.k}" data-tr><p class="kick">${KIND[n.k] || ''}</p>${noteHTML(n)}</div>`).join('')}`).join('')
-      : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые учитель показывает на доске, сохраняются сюда сами.</small></div>`;
+      : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые преподаватель показывает на доске, сохраняются сюда сами.</small></div>`;
   } else {
     body = S.dict.length ? `<div class="group wl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
-      : `<div class="blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Учитель повторит эти слова на следующих уроках.</small></div>`;
+      : `<div class="blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Преподаватель повторит эти слова на следующих уроках.</small></div>`;
   }
   const seg = `<div class="seg" data-i="${tab === 'notes' ? 1 : 0}" role="tablist" aria-label="Мои записи"><button role="tab" aria-selected="${tab !== 'notes'}" data-act="wtab" data-v="dict">Словарь · ${S.dict.length}</button><button role="tab" aria-selected="${tab === 'notes'}" data-act="wtab" data-v="notes">Конспект · ${S.notes.length}</button></div>`;
   // the thumb of the switch slides, only the list below changes

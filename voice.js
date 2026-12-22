@@ -302,7 +302,7 @@ const Live = {
       return why ? fatal(explain(why)) : serverDown();
     }
     if (/api[ _-]?key|location|quota|exhausted|credits|billing/i.test(why)) return fatal(explain(why));
-    if (this.tries >= 5) return fatal('Связь с учителем прервалась. Проверь интернет и продолжи урок.');
+    if (this.tries >= 5) return fatal('Связь с преподавателем прервалась. Проверь интернет и продолжи урок.');
     // the saved session may have expired: after a refusal, start a new one with a short reminder
     if (!was && this.usedHandle && (this.tries >= 2 || ev.code === 1007 || ev.code === 1008 || /handle|session|resum/i.test(why))) this.handle = null;
     this.tries++;
