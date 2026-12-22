@@ -101,6 +101,20 @@ function renderWords(tab = 'dict') {
   tidy(app);
 }
 
+// ---------- after a lesson ----------
+// the results and the homework are in files of their own (loadStudy). They are asked for ahead; if they are not here yet, the
+// teacher's light waits for them on an empty screen
+async function openStudy(put, name, label) {
+  if (!study.on) {
+    const t = setTimeout(() => { screenIn(name); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML(label)}</div>`; }, S.screen === 'call' || !S.screen ? 0 : 160);
+    try { await loadStudy(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть страницу. Проверь интернет и попробуй ещё раз: всё сохранено.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
+    clearTimeout(t);
+  }
+  put();
+}
+const openReport = (rep, fresh = false, at = '') => openStudy(() => renderReport(rep, fresh, at), 'report', 'Готовлю итоги урока');
+const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
+
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
@@ -132,7 +146,10 @@ const ACT = {
   level(b, v) { S.level = v; S.trial = v !== '?'; S.pick = null; save(); renderSettings(); },
   retrial() { S.trial = false; S.pick = null; save(); renderHome(); toTop(); },
   pick(b, v) { S.pick = v; save(); renderHome(); toTop(); },
-  open(b, v) { const h = S.history[Number(v)]; if (h) { renderReport(h, false); toTop(); } },
+  open(b, v) { const h = S.history[Number(v)]; if (h) { openReport(h); toTop(); } },
+  // homework: from the results of its lesson, or of the last one from the main page
+  hw() { openHomework(); },
+  work(b, v) { openHomework(S.history.find(h => String(h.at) === v)); },
   answer(b, v) {
     S.answer = ANSWERS.some(x => x[0] === v) ? v : 'auto';
     save();

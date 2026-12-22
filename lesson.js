@@ -1497,7 +1497,7 @@ function endLesson(how) {
   save();
   S.L = null;
   document.body.classList.remove('in-call');
-  if (real) { S.report = rep; renderReport(rep, true); } else renderHome();
+  if (real) { S.report = rep; openReport(rep, true); } else renderHome();
   window.scrollTo(0, 0);
 }
 const sheet = (role, title, body, buttons) => `<div class="sheet" role="${role}" aria-modal="true" aria-labelledby="shh"><h3 id="shh">${title}</h3><p>${body}</p>${buttons}</div>`;

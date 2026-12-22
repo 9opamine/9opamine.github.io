@@ -2,12 +2,13 @@
    A world of its own beside the lesson: the light of the teacher flows over the whole screen (flow.js), and on it stand
    large lines like the words of a song. The answer is typed into the line itself; glass lies only under the hands. */
 body.doing{overflow:hidden}
-.hs-w{position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;overflow:hidden;color:var(--ink);
+.hs-w{position:fixed;inset:0;height:100vh;height:100lvh;min-height:0;overflow:hidden}
+.hs-w,.rdr{color:var(--ink);
 --ink2:rgba(11,11,13,.68);--ink3:rgba(11,11,13,.54);--line:rgba(11,11,13,.17);--gh:rgba(11,11,13,.38);--ok:var(--ink);--okb:rgba(255,255,255,.7);--bad:#b9142c;
 --fill:rgba(255,255,255,.3);--fill2:rgba(255,255,255,.38);--fill3:rgba(255,255,255,.62);--hole:rgba(255,255,255,.17);
 --gl:rgba(255,255,255,.36);--gr:inset 0 0 0 .75px rgba(255,255,255,.6),inset 0 1px 0 rgba(255,255,255,.8),0 12px 28px -18px rgba(60,20,40,.5);
 background:radial-gradient(90% 60% at 100% 100%,rgb(var(--c3)/.34),transparent),radial-gradient(90% 60% at 0 80%,rgb(var(--c2)/.4),transparent),radial-gradient(90% 60% at 100% 0,rgb(var(--c4)/.5),transparent),linear-gradient(rgb(var(--c1)/.4),rgb(var(--c1)/.4)),#fff}
-[data-theme=dark] .hs-w{--ink2:rgba(255,255,255,.76);--ink3:rgba(255,255,255,.6);--line:rgba(255,255,255,.22);--gh:rgba(255,255,255,.44);--okb:rgba(255,255,255,.26);--bad:#ffb9ae;
+[data-theme=dark] :is(.hs-w,.rdr){--ink2:rgba(255,255,255,.76);--ink3:rgba(255,255,255,.6);--line:rgba(255,255,255,.22);--gh:rgba(255,255,255,.44);--okb:rgba(255,255,255,.26);--bad:#ffb9ae;
 --fill:rgba(255,255,255,.1);--fill2:rgba(255,255,255,.14);--fill3:rgba(255,255,255,.24);--hole:rgba(255,255,255,.055);
 --gl:rgba(255,255,255,.13);--gr:inset 0 0 0 .75px rgba(255,255,255,.17),inset 0 1px 0 rgba(255,255,255,.26);
 background:radial-gradient(90% 60% at 100% 100%,rgb(var(--c3)/.34),transparent),radial-gradient(90% 60% at 0 90%,rgb(var(--c2)/.22),transparent),radial-gradient(80% 50% at 100% 0,rgb(var(--c4)/.2),transparent),#070508}
@@ -23,7 +24,7 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 .hs-n{font-size:17px;line-height:22px;font-weight:480;letter-spacing:-.024em;white-space:nowrap}
 .hk-c{font-size:16px;color:var(--ink2);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 .hs-b{position:relative;min-height:0;outline:0}
-.hs-w .thk-g i{background:var(--ink)}
+:is(.hs-w,.rdr) .thk-g i{background:var(--ink)}
 
 /* ---------- the parts: the one in focus is large, a line bends round it ---------- */
 .hl{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
@@ -105,8 +106,8 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 .tn-e .spk{width:34px;height:34px}
 .tn-e .spk svg{width:17px;height:17px}
 @media (hover:hover){.spk:hover{background:var(--fill3)}}
-.hs .pens .p-hl{stroke:rgba(255,255,255,.62)}
-[data-theme=dark] .hs .pens .p-hl{stroke:rgba(255,255,255,.2)}
+:is(.hs,.rd) .pens .p-hl{stroke:rgba(255,255,255,.62)}
+[data-theme=dark] :is(.hs,.rd) .pens .p-hl{stroke:rgba(255,255,255,.2)}
 
 /* ---------- under the hands: the glass of the help and the button ---------- */
 .gb{background:var(--gl);box-shadow:var(--gr)}
@@ -226,8 +227,8 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 /* ---------- a card with what stands behind a marked place ---------- */
 .dk{position:fixed;z-index:70;width:min(380px,100vw - 24px);border-radius:28px;background:var(--dkb);box-shadow:var(--float);overflow:hidden;--dkb:#fff}
 [data-theme=dark] .dk{--dkb:#26262b;box-shadow:var(--float),0 0 0 .5px rgba(255,255,255,.12)}
-.hs-w .dk{--dkb:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
-[data-theme=dark] .hs-w .dk{--dkb:rgba(30,18,26,.86)}
+:is(.hs-w,.rdr) .dk{--dkb:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+[data-theme=dark] :is(.hs-w,.rdr) .dk{--dkb:rgba(30,18,26,.86)}
 .dk-c{padding:20px 22px 8px}
 .dk-k{font-size:14.5px;color:var(--ink3)}
 .dk-x{margin-top:6px;font-size:20px;line-height:1.36;letter-spacing:-.026em;font-weight:460}
@@ -378,3 +379,186 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 }
 @media (min-width:1700px) and (min-height:900px){.hs{--col:1040px}.tn-k,.tn-c,.tn-w{font-size:21px}.hk-l .ds{font-size:21px}.tn-e{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.foc .crt b,.fresh{animation:none}}
+
+/* ---------- the results of a lesson (report.js): one thought on the screen, large, on the same light ---------- */
+.rdr{position:relative;min-height:100vh;min-height:100lvh;--m:24px;--acc:var(--ink);--H:100vh;--gs:rgba(255,255,255,.4)}
+@supports (height:1svh){.rdr{--H:100svh}}
+[data-theme=dark] .rdr{--gs:rgba(12,7,11,.46)}
+.rdr>.hs-l{position:fixed;height:100vh;height:100lvh}
+.rd{position:relative;z-index:1}
+/* the head: the logo at first, then the name of what is read. The line under it shows how far one has got */
+.rd-h{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:calc(9px + var(--sat)) 22px 0}
+.rd-h::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gs);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);opacity:0;transition:opacity .4s}
+.rd-h:is(.up,.bg)::before{opacity:1}
+.rd-t{display:grid;align-items:center;height:48px}
+.rd-t>*{grid-area:1/1;transition:opacity .3s,transform .6s var(--ease)}
+.rd-n{display:grid;gap:1px;opacity:0;transform:translate3d(0,14px,0)}
+.rd-n b,.rd-n small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rd-n b{font-size:15.5px;line-height:1.25;font-weight:520;letter-spacing:-.02em}
+.rd-n small{font-size:13px;line-height:1.3;color:var(--ink2)}
+.rd-h.up .rd-n{opacity:1;transform:none}
+.rd-h.up .logo{opacity:0;transform:translate3d(0,-14px,0)}
+.rd-h .rd-t{grid-area:1/1}.rd-h .c-acts{grid-area:1/2}
+.rd-h .prog{grid-area:2/1/3/3;margin:8px -22px 0;border-radius:0;background:var(--line);opacity:0;transition:opacity .4s}
+.rd-h:is(.up,.bg) .prog{opacity:1}
+.rd-h .prog i{border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--ink) calc(100% - 90px),var(--o3) calc(100% - 20px),var(--o2));transition:transform .3s var(--ease)}
+.rd-b{outline:0;container:rd/inline-size}
+.rd-a{max-width:calc(640px + 2*var(--m));margin:0 auto;padding:0 var(--m) calc(36px + var(--sab))}
+/* the thought that is read is bright, the others step back */
+.rd-s{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;min-height:calc(var(--H)*.74);padding:44px 0;scroll-margin-top:80px}
+.rd-s>*{transition:opacity .6s ease-out,transform .9s var(--ease)}
+.rd-s:not(.seen)>:not(.pens){opacity:0;transform:translate3d(0,26px,0)}
+.rd-s>:nth-child(3){transition-delay:.05s}.rd-s>:nth-child(4){transition-delay:.09s}.rd-s>:nth-child(n+5){transition-delay:.13s}
+.rd-s.far>*{opacity:.22;transition-delay:0s}
+.rd-s.far:is(:focus-within,.just)>*{opacity:1}
+@media (hover:hover){.rd-s.far:hover>*{opacity:1}}
+@media (prefers-contrast:more){.rd-s.far>*{opacity:1}}
+.rd-k{margin-bottom:14px;font-size:17px;line-height:24px;font-weight:400;letter-spacing:-.016em;color:var(--ink2)}
+.rd-q{margin-top:16px;max-width:30em;font-size:18px;line-height:1.44;letter-spacing:-.018em;color:var(--ink2);text-wrap:pretty}
+/* --lw: the widest word of the text in ems. A word is never broken, the type becomes smaller instead */
+.rd :is(h1,h2:not(.rd-k)){font-size:min(clamp(38px,12cqw,68px),(100cqw - 2*var(--m))/var(--lw,1));line-height:1.05;font-weight:560;letter-spacing:-.052em;text-wrap:balance}
+.rd-top{min-height:calc(var(--H)*.86 - 60px)}
+.rd-top .big{margin:.02em 0 0 -.05em;font-size:clamp(150px,min(54cqw,calc(var(--H)*.36)),320px);line-height:.86;font-weight:560;letter-spacing:-.045em}
+.say{font-size:min(clamp(26px,7.7cqw,44px),(100cqw - 2*var(--m))/var(--lw,1));line-height:1.26;font-weight:520;letter-spacing:-.038em;text-wrap:pretty}
+.say .soft{color:var(--ink2)}
+.score{display:flex;align-items:baseline;gap:22px;margin:34px 0 0 14px;font-size:18px;letter-spacing:-.018em;color:var(--ink2)}
+.score b{font-size:27px;font-weight:540;letter-spacing:-.036em;color:var(--ink)}
+.rd .p-ring{stroke:var(--ink)}
+.rd .p-ul{stroke:var(--ink)}
+/* the levels as marks of a ruler, the found one is longer */
+.scale{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;margin-top:44px;font-size:16px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.scale li{position:relative;padding-top:12px;border-top:1.5px solid var(--line)}
+.scale li.on{color:var(--ink);font-weight:520}
+.scale li.on::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2.5px;border-radius:2px;background:var(--ink);transform-origin:0 0;animation:grow 1.1s .75s var(--ease) backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+/* a marked word that has something behind it */
+.cite{cursor:pointer;-webkit-user-select:none;user-select:none;border-radius:6px;text-decoration:underline;text-decoration-color:var(--ink3);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.cite.on{text-decoration-color:var(--ink)}
+/* the one strong step */
+.rd :is(.rd-go,.sl-go){order:0}
+.rd-go{min-height:58px;margin:34px 0 0 -4px}
+.hwc-k{min-height:24px}
+@media (max-width:519px){.rd-go.tn-go[data-w]{width:calc(100% + 8px)}}
+/* was it useful */
+.pls-b{display:flex;gap:10px;margin:26px 0 0 -4px}
+.pls-b button{position:relative;display:inline-flex;align-items:center;gap:11px;height:58px;padding:0 26px 0 20px;border-radius:29px;font-size:18px;font-weight:480;letter-spacing:-.02em;transition:background-color .25s,color .25s,transform .45s var(--spring)}
+.pls-b svg{width:23px;height:23px}
+.pls-b button:active{transform:scale(.95)}
+.pls-b button[aria-pressed=true]{color:var(--on);background:var(--solid);box-shadow:none}
+@media (hover:hover){.pls-b button:not([aria-pressed=true]):hover,.wall:not(:disabled):hover{background:var(--fill3)}}
+.pls-p{display:grid;width:calc(100% + 8px);max-width:480px;min-height:58px;margin:12px 0 0 -4px}
+.pls-p>*{grid-area:1/1;opacity:0;visibility:hidden;transform:translate3d(0,-10px,0);transition:opacity .35s,transform .55s var(--ease),visibility 0s .35s}
+.pls[data-st=say] .pls-f,.pls[data-st=done] .pls-t{opacity:1;visibility:visible;transform:none;transition-delay:.08s,.08s,0s}
+.pls-f{display:flex;align-items:center;gap:8px;height:58px;padding:0 6px 0 22px;border-radius:29px}
+.pls-f input{flex:1;min-width:0;height:46px;border:0;background:none;outline:0;font-size:17px;letter-spacing:-.016em;color:var(--ink)}
+.pls-f input::placeholder{color:var(--ink3);opacity:1}
+.pls-f .ib{width:46px;height:46px;color:var(--on);background:var(--solid)}
+.pls-t{align-self:center;padding-left:4px;font-size:17px;color:var(--ink2)}
+/* the felt pen */
+.pens{position:absolute;z-index:-1;top:0;left:0;width:1px;height:1px;overflow:visible;pointer-events:none;fill:none;stroke-linejoin:round}
+.pens path{stroke:var(--acc);stroke-linecap:round}
+.pens .p-hl{stroke-linecap:butt}
+.pens .p-wave{stroke:var(--bad)}
+.pens.play path{stroke-dasharray:1 3;animation:pen var(--d) var(--t) cubic-bezier(.45,.1,.3,1) backwards}
+@keyframes pen{0%{stroke-dashoffset:1.03;opacity:0}4%{opacity:1}}
+/* a mistake and the rubber: the sentence stands on the light, the rubber lies on a shelf of glass, the letters fall on it */
+.mst{min-height:calc(var(--H)*.82)}
+.mst .rd-k{display:flex;justify-content:space-between;gap:16px;width:100%}
+.sl-n{font-variant-numeric:tabular-nums}
+.silt{position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;width:calc(100% + 12px);min-height:calc(var(--H)*.44);margin:0 -6px}
+.silt canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+.sl-m{display:grid;padding:0 6px 86px}
+.sl-m>*{grid-area:1/1;min-width:0}
+.sl-g{visibility:hidden}
+.sl-x{font-size:clamp(29px,8.8cqw,54px);line-height:1.22;letter-spacing:-.046em;font-weight:540;text-wrap:pretty}
+.sl-x .wd{display:inline-block;white-space:nowrap}
+.sl-x .bad{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.sl-x .lt.off{visibility:hidden}
+.sl-why{margin-top:16px;max-width:30em;font-size:18px;line-height:1.44;letter-spacing:-.018em;color:var(--ink2);text-wrap:pretty}
+.sl-d{position:relative;display:flex;align-items:center;height:70px;padding:0 6px;border-radius:35px}
+.sl-h{padding-left:104px;white-space:nowrap;font-size:17px;letter-spacing:-.018em;color:var(--ink2);transition:opacity .3s,transform .5s var(--ease)}
+.silt:not([data-st=on]) .sl-h{opacity:0;transform:translate3d(-14px,0,0)}
+.sl-b{position:absolute;left:10px;top:10px;width:50px;height:50px;color:var(--ink);transition:opacity .3s,transform .5s var(--spring)}
+.sl-b[inert]{opacity:0;transform:scale(.5) rotate(60deg)}
+.sl-r{position:absolute;z-index:4;left:14px;bottom:4px;width:84px;height:62px;touch-action:none;cursor:grab;transition:translate .7s var(--spring),opacity .3s,visibility 0s}
+.sl-r svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 7px rgba(20,16,30,.22));transform:rotate(var(--tilt,0deg));transition:transform .25s var(--ease)}
+.sl-r:focus-visible{outline-offset:-2px;border-radius:18px}
+.silt.rub .sl-r{transition:none;cursor:grabbing}
+.silt.rub .sl-r svg{filter:drop-shadow(0 16px 14px rgba(20,16,30,.24))}
+.seen .silt[data-st=on]:not(.rub) .sl-r svg{animation:rubh 1.5s 1.7s ease-in-out 1}
+.silt:not([data-st=on]) .sl-r{opacity:0;visibility:hidden;transition:translate .7s var(--spring),opacity .3s,visibility 0s .3s}
+@keyframes rubh{20%{transform:translate(9px,-7px) rotate(-6deg)}36%{transform:translate(-3px,-5px) rotate(4deg)}52%{transform:translate(9px,-7px) rotate(-6deg)}68%{transform:translate(-2px,-4px) rotate(3deg)}}
+.sl-go.tn-go[data-w]{position:absolute;right:6px;top:6px;padding:0 28px;transition:transform .5s var(--spring),opacity .3s}
+.sl-go[inert]{opacity:0;transform:translate3d(16px,0,0) scale(.9)}
+/* new words: each in its sentence, under a marker */
+.wls{display:grid;gap:.62em;width:100%;font-size:clamp(25px,7cqw,40px);line-height:1.24;letter-spacing:-.04em;font-weight:480}
+.wl-x{color:var(--ink2);text-wrap:pretty}
+.mkw{position:relative;isolation:isolate;display:inline-block;font:inherit;font-weight:540;letter-spacing:inherit;color:var(--ink);border-radius:4px}
+.mkw::before{content:"";position:absolute;z-index:-1;inset:.06em -.14em .02em;background:rgba(255,255,255,.62);transform:rotate(-1deg);transform-origin:0 60%;transition:transform .5s var(--spring);border-radius:3px}
+[data-theme=dark] .mkw::before{background:rgba(255,255,255,.2)}
+.seen .mkw::before{animation:swipe .7s calc(.3s + var(--n,0)*.1s) var(--ease) backwards}
+.wl:nth-child(2){--n:1}.wl:nth-child(3){--n:2}.wl:nth-child(4){--n:3}.wl:nth-child(5){--n:4}.wl:nth-child(n+6){--n:5}
+@keyframes swipe{from{transform:rotate(-1deg) scaleX(0)}}
+@media (hover:hover){.mkw:hover::before{transform:rotate(-1deg) scaleY(1.12)}}
+.mkw:active::before,.mkw:focus-visible::before{transform:rotate(-1deg) scaleY(1.12)}
+.wall{display:inline-flex;align-items:center;gap:10px;height:52px;margin:34px 0 0 -4px;padding:0 24px 0 18px;border-radius:26px;font-size:17px;font-weight:460;letter-spacing:-.02em;color:var(--ink);transition:background-color .25s,transform .45s var(--spring),opacity .6s}
+.wall svg{width:20px;height:20px}
+.wall:active:not(:disabled){transform:scale(.96)}
+.wall:disabled{background:none;box-shadow:none;padding-left:4px;color:var(--ink2);cursor:default}
+/* drawings of the lesson */
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;width:100%}
+.pics img{display:block;width:100%;border-radius:28px;background:#fff;box-shadow:var(--gr)}
+.pics figcaption{margin-top:12px;font-size:17px;line-height:1.4;color:var(--ink2)}
+/* everything else: quiet rows */
+.rd-s.rd-acc{min-height:0;padding-top:72px;align-content:start}
+.rd-acc>.acc{gap:0;width:100%}
+.rd-acc :is(.ac,.ac.open){border-radius:0;background:none;transform:none}
+.rd-acc .ac{border-top:1px solid var(--line)}
+.rd-acc .ac:last-child{border-bottom:1px solid var(--line)}
+.rd-acc .ac>h3>button{min-height:70px;padding:14px 2px 14px 0;font-size:clamp(20px,5.4cqw,24px);font-weight:500;letter-spacing:-.034em}
+.rd-acc .ac>h3>button:focus-visible{border-radius:14px}
+.rd-acc .ac-b{padding:2px 0 30px;font-size:17px}
+.rd-acc .d-talk .bub{background:var(--fill2)}
+.rd-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-top:40px}
+.rd-f .rd-go{margin-top:0}
+.rd-f .link{min-height:58px;font-size:17px;color:var(--ink2)}
+@media (max-width:519px){.rd-f{display:grid;justify-items:center}}
+/* a phone on its side */
+@media (min-width:560px) and (max-height:500px){
+.rd-s{min-height:calc(var(--H)*.8);padding:28px 0}
+.rd-top{min-height:calc(var(--H) - 62px)}
+.rd :is(h1,h2:not(.rd-k)){font-size:min(46px,(100cqw - 2*var(--m))/var(--lw,1))}
+.rd-top .big{font-size:min(190px,calc(var(--H)*.48))}
+.scale{margin-top:22px}
+.say{font-size:30px}
+.sl-x{font-size:36px}
+.silt{min-height:calc(var(--H)*.66)}
+.sl-m{padding-bottom:56px}
+.wls{font-size:28px}
+.score{margin-top:24px}
+.rd-go,.pls-b,.wall{margin-top:24px}
+}
+/* a tablet: longer lines, more air */
+@media (min-width:600px) and (min-height:760px){
+.rdr{--m:48px}
+.rd-k{font-size:18px}
+.rd-q,.sl-why{font-size:20px}
+}
+/* on a computer it is a window of clear glass over the light */
+@media (min-width:900px) and (min-height:560px){
+.rdr{display:grid;place-items:center;height:100vh;height:100dvh;min-height:0;overflow:hidden;--m:64px;--W:min(clamp(780px,54vw,1120px),100vw - 80px);--g:clamp(28px,5.4vh,72px);--H:calc(100vh - 2*var(--g) - 72px);--wn:rgba(255,255,255,.26);--wr:inset 0 0 0 1px rgba(255,255,255,.56),inset 0 1.5px 0 rgba(255,255,255,.8),0 40px 90px -50px rgba(60,20,40,.5)}
+[data-theme=dark] .rdr{--wn:rgba(255,255,255,.055);--wr:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1.5px 0 rgba(255,255,255,.2),0 40px 90px -50px #000}
+.rd{display:grid;grid-template-rows:auto minmax(0,1fr);width:var(--W);height:calc(100% - 2*var(--g));border-radius:40px;overflow:hidden;background:var(--wn);box-shadow:var(--wr)}
+#app.in .rd{animation:rdin .9s var(--ease) backwards}
+@keyframes rdin{from{opacity:0;transform:translate3d(0,46px,0) scale(.965)}}
+.rd-h{position:relative;padding:12px 24px 0 34px}
+.rd-h::before{display:none}
+.rd-h .prog{margin:12px -24px 0 -34px;opacity:1}
+.rd-b{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 70px),transparent)}
+.rd-b::-webkit-scrollbar{display:none}
+.rd-a{max-width:none;padding:0 var(--m) 40px}
+.rd-s{padding:56px 0;scroll-margin-top:32px}
+.rd-top{min-height:calc(var(--H)*.9)}
+.rd-acc .ac>h3>button{min-height:76px}
+}
+@media (min-width:1700px) and (min-height:900px){.rdr{--m:84px}.rd :is(h1,h2:not(.rd-k)){font-size:min(84px,(100cqw - 2*var(--m))/var(--lw,1))}.say{font-size:52px}.sl-x{font-size:62px}.wls{font-size:44px}.rd-k{font-size:20px}.rd-q,.sl-why{font-size:22px}.rd-acc .ac>h3>button{font-size:27px;min-height:86px}}
