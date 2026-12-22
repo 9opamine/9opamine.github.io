@@ -438,7 +438,7 @@ window.addEventListener('resize', () => {
 // the lesson waits while the app is in the background, so no minutes are lost
 document.addEventListener('visibilitychange', () => {
   const L = S.L;
-  if (!L || L.ended) return;
+  if (!L || L.ended || PREVIEW) return;
   if (document.visibilityState === 'hidden') pauseLesson('hidden'); else wake(true);
 });
 window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) Live.close(); });

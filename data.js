@@ -161,8 +161,7 @@ const DEMO = {
     { title: 'Анна наводит порядок', lines: ['Anna: **Never have I seen** such a mess in this kitchen!', "Tom: It wasn't me. **Not only did Max** open the fridge, but he also ate the cheese.", 'Mia: **Rarely does Max** look so happy.', 'Anna: **Under no circumstances will** that dog sleep on our bed tonight!', '(Max is already asleep on the bed)'] })
 };
 const demoFor = lv => DEMO[lv === 'A0' || !DEMO[lv] ? 'A1' : lv];
-// the cards a trial shows by itself: how the lesson works, and how the course will go
-const ABOUT = { k: 'rule', title: 'Как проходит урок', lines: ['Говори голосом: я слышу и отвечаю', 'Правила и задания появятся здесь', 'Нажми на любое слово — увидишь перевод'], example: '', own: true };
+// the card a trial shows by itself: how the course will go
 const planCard = lv => ({ k: 'rule', title: 'Как пройдёт курс', lines: ['Уроки по 50 минут голосом, с телефона или компьютера', `От ${lv === 'A0' ? 'A1' : lv || 'A1'} до C1, около 12 уроков на уровень`, 'После урока — конспект, ошибки, слова и домашнее задание', 'Пакет из 5 уроков — 20 $'], example: '', own: true });
 
 // ---------- the material of a course lesson: written by Google's text model before the lesson ----------

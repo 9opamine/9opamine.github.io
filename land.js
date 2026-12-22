@@ -19,7 +19,7 @@ const FIRST = [
 const FAQ = [
   ['Нужно регистрироваться?', 'Нет. Уроки, словарь и память учителя хранятся в этом браузере. Если очистить данные браузера или открыть сайт на другом устройстве, всё начнётся заново.'],
   ['Что нужно для урока?', 'Микрофон и интернет. Лучше в наушниках: так учитель не слышит сам себя. Подойдёт Safari на iPhone или Chrome на компьютере и Android.'],
-  ['Это живой человек?', 'Нет, это ИИ-учитель. Он слышит тебя и сразу отвечает голосом, но иногда может ошибиться. Тогда переспроси, нажми «Непонятно» или исправь то, что он услышал.'],
+  ['Это живой человек?', 'Нет, это <span class="nb">ИИ-учитель</span>. Он слышит тебя и сразу отвечает голосом, но иногда может ошибиться. Тогда переспроси, нажми «Непонятно» или исправь то, что он услышал.'],
   ['Чем это отличается от приложений?', 'В приложениях чаще выбираешь ответы на карточках. Здесь ты весь урок говоришь, а учитель поправляет, объясняет по-русски и меняет программу под тебя.'],
   ['А от репетитора?', `Живой репетитор — хороший выбор, если есть время и бюджет. ${BRAND} нужна, чтобы говорить каждый день, когда удобно, и платить за урок $4.`],
   ['С какого уровня можно начать?', 'С любого: от нуля до C1. Первый урок определит уровень, а поменять его можно в настройках.'],
@@ -64,7 +64,10 @@ const VOICE = {};
 // ---------- letters ----------
 // a heading whose letters come from both ends to the middle ("Stagger From Edges" of smoothui, MIT, see LICENSES.md).
 // parts: [text, is it the quiet part of the line]
+// a short word never stays alone at the end of a line
+const hang = x => x.replace(/(^|[ (])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0');
 function edges(tag, parts, cls = '', attrs = '') {
+  parts = parts.map(([x, soft]) => [hang(x), soft]);
   const all = parts.map(p => p[0]).join(' '), n = [...all].length;
   let i = 0;
   const word = w => `<span class="sw">${[...w].map(c => { const k = Math.min(i, n - 1 - i); i++; return `<i style="--k:${k}">${esc(c)}</i>`; }).join('')}</span>`;
@@ -157,9 +160,11 @@ class Device extends Screen {
     this.size();
   }
   size() {
-    const w = this.el.clientWidth, h = this.el.clientHeight, k = Math.min(2, window.devicePixelRatio || 1, 2400 / Math.max(1, h));
+    const w = this.el.clientWidth, h = this.el.clientHeight, k = Math.min(2, window.devicePixelRatio || 1, 2400 / Math.max(1, h)), cw = Math.round(w * k), ch = Math.round(h * k);
+    // the bar of a phone browser hides and comes back while the page moves: the picture is not touched then
+    if (this.W === w && this.H === h && this.c.width === cw) return;
     this.W = w; this.H = h;
-    this.c.width = Math.round(w * k); this.c.height = Math.round(h * k);
+    this.c.width = cw; this.c.height = ch;
     this.at = -1;
   }
   async get(src) {
@@ -274,7 +279,7 @@ const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true
 function heroHTML({ L, trial, lv }) {
   if (trial) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Говори по-английски.'], ['Учитель на\u00a0связи.', true]], 'kin')}
-      <p class="rv">Урок идёт как звонок: ты говоришь, ИИ-учитель слышит, отвечает голосом и показывает правила на экране.</p>
+      <p class="rv">Урок идёт как звонок: ты говоришь, <span class="nb">ИИ-учитель</span> слышит, отвечает голосом и показывает правила на экране.</p>
       <div class="cta rv"><button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button><small>10 минут, бесплатно, без регистрации</small></div></div>`;
   const list = planFor(lv), done = list.filter(x => S.done[x.key]).length, t = teacher();
   return `<div class="tx hero own on" data-i="0">

@@ -1,0 +1,45 @@
+# Чужие работы внутри Studella
+
+Все компоненты переписаны под сайт без React и подогнаны по цветам, но придуманы не здесь. Их лицензии разрешают такое использование, если сохранить имена авторов.
+
+| Что | Где на сайте | Файл | Автор и лицензия |
+| --- | --- | --- | --- |
+| [Step Layers](https://smoothui.dev/docs/components/step-layers) | слои первого урока | `land.js`, `land.css` | smoothui, MIT |
+| [Stagger From Edges](https://smoothui.dev/docs/components/stagger-from-edges) | заголовки главной | `land.js`, `land.css` | smoothui, MIT |
+| [Spectrum Link](https://smoothui.dev/docs/components/spectrum-link) | ссылки в шапке | `land.js` | smoothui, MIT |
+| [Gel Type](https://smoothui.dev/docs/components/gel-type) | надпись Studella внизу | `hills.js` | smoothui, MIT |
+| [Porcelain Hills](https://smoothui.dev/docs/components/porcelain-hills) | горы внизу | `hills.js` | smoothui, MIT |
+| [Social Selector](https://smoothui.dev/docs/components/social-selector) | соцсети внизу | `land.js`, `land.css` | smoothui, MIT |
+| [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
+| [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
+| [Kinetic Text](https://magicui.design/docs/components/kinetic-text) | первый заголовок | `land.css` | Magic UI, MIT |
+| [Dither](https://magicui.design/docs/components/dither) | вход в первый урок | `gate.js` | Magic UI, MIT |
+| [Animated Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler) | смена темы | `core.js`, `app.css` | Magic UI, MIT |
+| [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `app.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
+| [Silero VAD](https://github.com/snakers4/silero-vad) | понимает, что человек говорит | `ear.js`, `vad.bin` | Silero Team, MIT |
+| [Simple Icons](https://simpleicons.org) | значки соцсетей | `data.js` | CC0 1.0 |
+| [MakeHuman](http://www.makehumancommunity.org) | основа модели руки на картинках | `img/hand-*.webp` | базовая модель, CC0 1.0 |
+| Lexend, Geologica | шрифт сайта | `fonts/` | SIL OFL 1.1, см. `fonts/OFL.txt` |
+
+Телефон, ноутбук, поза руки, рукав и свет на картинках сделаны для этого сайта в Blender. Названия и знаки соцсетей принадлежат их владельцам.
+
+## MIT License
+
+- smoothui: Copyright (c) 2024 Eduardo Calvo
+- Unlumen UI: Copyright (c) 2026 Léo Wicki
+- Magic UI: Copyright (c) Magic UI
+- Silero VAD: Copyright (c) 2020-present Silero Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## ISC License
+
+canvas-confetti: Copyright (c) 2020, Kiril Vatev
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

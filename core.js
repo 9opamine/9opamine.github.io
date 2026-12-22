@@ -24,7 +24,8 @@ const LOGO = `<span class="logo" role="img" aria-label="${BRAND}"><svg viewBox="
 
 const $ = (s, r = document) => r.querySelector(s);
 // a part of the site that only some screens need
-const loadScript = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => no(new Error(f)); document.head.append(s); });
+const loaded = {};
+const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
 const calmMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);

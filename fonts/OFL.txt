@@ -1,8 +1,7 @@
-madefor-lat.woff2, madefor-cyr.woff2: Wix Madefor Display
-Copyright 2021 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor/)
+studella-lat.woff2 and studella-sign.woff2 are made of Lexend, studella-cyr.woff2 is made of Geologica: subsets, renamed.
 
-serif-lat.woff2: Source Serif 4
-Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
+Copyright 2020 The Geologica Project Authors (https://github.com/googlefonts/geologica)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
