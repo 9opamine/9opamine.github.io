@@ -65,6 +65,8 @@ const Pen = {
     // a broad stroke there and back
     hl: (b, r) => { const h = b.h * 0.6, y = b.y + b.h * 0.54; return [[Pen.line(r, b.x - 3 + r(), b.x + b.w + 4 + r() * 2, y, h * 0.08), h], [Pen.line(r, b.x + b.w + 2 + r() * 2, b.x - 2 + r() * 2, y + h * 0.04, h * 0.09), h * 0.96]]; },
     ul: (b, r) => [[Pen.line(r, b.x - 1, b.x + b.w + 2, b.y + b.h * 0.93, 1.3), 2.4]],
+    // a word that is crossed out
+    cut: (b, r) => [[Pen.line(r, b.x - 4 + r(), b.x + b.w + 5 + r() * 2, b.y + b.h * 0.57, b.h * 0.07), Math.max(2.4, b.h * 0.075)]],
     // teeth of a red pencil under a wrong word
     wave: (b, r) => { const n = Math.max(2, Math.round(b.w / 9)), y = b.y + b.h * 0.95; let d = `M${b.x.toFixed(1)} ${y.toFixed(1)}`; for (let i = 0; i < n; i++) { const x = b.x + b.w * (i + 0.5) / n, e = b.x + b.w * (i + 1) / n; d += `Q${x.toFixed(1)} ${(y + (i % 2 ? 4.4 : -4.4) + r() * 0.6).toFixed(1)} ${e.toFixed(1)} ${(y + r() * 0.4).toFixed(1)}`; } return [[d, 2]]; },
     // a ring, a little more than one turn

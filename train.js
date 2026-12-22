@@ -1,7 +1,7 @@
 'use strict';
 // Exercises that are answered by writing. The homework and the repetition of words are made of them. One question stands on
-// the screen at a time, on the same scene as the lesson. After the first mistake only its place is marked with the teacher's
-// felt pen; after the second the right answer is shown and has to be written; what was not right at once comes back.
+// the screen at a time, on a card. After the first mistake only its place is marked with the teacher's felt pen; after the
+// second the right answer is shown and has to be written; what was not right at once comes back.
 
 // ---------- the voice for words and sentences: the best one this device has ----------
 const Say = {
@@ -150,14 +150,18 @@ function withWord(x, en, gap) {
   const m = wordPlace(x, en), a = m && m.index + m[1].length;
   return m ? `${esc(x.slice(0, a))}${gap ? '<i class="tn-gap"></i>' : `<span class="mrk" data-m="hl">${esc(m[2])}</span>`}${esc(x.slice(m.index + m[0].length))}` : gap ? '' : esc(x);
 }
-// a player (after "Music Toggle" of SmoothUI): the ball of light is the button, the ring shows how far the sound is
-const playerHTML = (act, label) => `<div class="mt" data-on="false"><button class="mt-b" type="button" data-ball data-act="${act}" aria-label="${esc(label)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mt-k" cx="50" cy="50" r="49" pathLength="1"/></svg><span class="mt-i">${IC.play}${IC.pause}</span></button></div>`;
+// a player (after "Music Toggle" of SmoothUI): the button and the wave of the phrase. The wave is made of the letters, so the
+// same phrase always looks the same, and it fills while the phrase sounds
+const waveOf = (x, n = 34) => Array.from({ length: n }, (_, i) => { const c = String(x).charCodeAt(Math.floor(i / n * String(x).length)) || 97, k = Math.abs(Math.sin(c * 12.9898 + i * 4.137)), e = Math.sin((i + 0.5) / n * Math.PI); return (0.16 + 0.84 * k * (0.35 + 0.65 * e)) * (/\s/.test(String.fromCharCode(c)) ? 0.3 : 1); });
+const playerHTML = (act, label, x, more = '') => `<div class="mt" data-on="false"><button class="mt-b" type="button" data-act="${act}" aria-label="${esc(label)}"><span class="mt-i">${IC.play}${IC.pause}</span></button><span class="mt-w" aria-hidden="true">${waveOf(x).map(h => `<i style="--h:${h.toFixed(2)}"></i>`).join('')}</span>${more}</div>`;
 function playerSet(el, on, at) {
   if (!el) return;
   el.dataset.on = String(on);
   $('.mt-b', el).setAttribute('aria-pressed', String(on));
   cancelAnimationFrame(el._raf);
-  const ring = $('.mt-k', el), put = k => { ring.style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, k))); };
+  const L = [...el.querySelectorAll('.mt-w i')];
+  let was = -1;
+  const put = k => { const n = Math.round(Math.max(0, Math.min(1, k)) * L.length); if (n === was) return; was = n; L.forEach((b, i) => { b.classList.toggle('on', i < n); b.classList.toggle('now', on && i >= n - 2 && i < n + 1); }); };
   if (!on) return put(at || 0);
   const step = () => { if (!el.isConnected) return; put(at()); el._raf = requestAnimationFrame(step); };
   step();
@@ -256,52 +260,100 @@ function hintsOf(q, g) {
 }
 
 // ---------- the scene ----------
-// A world of its own beside the lesson. The light of the teacher flows over the whole screen (flow.js), and on it stand large
-// lines like the words of a song: the one in work is bright, the one before it and the one after it wait in the haze.
+// The lesson is black and white with one arc of light. Here the page is calm, and one bright thing stands on it: a card. Every
+// kind of task has a colour and a picture of glass of its own (img/hw). What is asked stands on the picture, the answer is
+// written on the white sheet of the same card; a right answer dissolves the sheet, and the picture is seen whole.
 const topIn = (x, root) => { let y = 0; for (let e = x; e && e !== root; e = e.offsetParent) y += e.offsetTop - (e === x ? 0 : e.scrollTop); return y; };
+// where the question and the sheet stand side by side. The wide picture is the high one with more of its calm wall on the right
+const SIDE = '(min-width:900px) and (min-height:520px),(min-width:560px) and (max-height:500px)', sideNow = () => matchMedia(SIDE).matches;
+const picOf = (id, wide) => `img/hw/${id}${wide ? '-w' : ''}.webp`;
+const artHTML = (id, wide = true) => `<picture class="art">${wide ? `<source media="${SIDE}" srcset="${picOf(id, true)}">` : ''}<img src="${picOf(id)}" alt="" draggable="false" decoding="async" onload="this.classList.add('on')"></picture>`;
+// id: whose colour and picture; ask: what stands on the picture; body and low: the sheet and the buttons on it; no body: no sheet
+const cardHTML = (id, ask, body, low, cls = '') => `<div class="tn ${cls}" data-p="${id}" data-st="ask"><i class="tn-s" aria-hidden="true"></i><i class="tn-s" aria-hidden="true"></i><div class="tn-x">${artHTML(id)}<div class="tn-p"><div class="tn-v"><div class="tn-t">${ask}</div></div></div><div class="tn-y"><i class="tn-fl" aria-hidden="true">${artHTML(id)}</i><div class="tn-m"><div class="tn-o">${body}</div></div><div class="tn-d">${low}</div></div></div></div>`;
 class Stage {
   constructor(cls, t) {
-    app.innerHTML = `<div class="screen hs-w" style="${tv(t)}"><canvas class="hs-l" aria-hidden="true"></canvas><div class="hs ${cls}"><header class="hs-h"><div class="hs-t"></div><div class="hs-r"></div></header><main class="hs-b" tabindex="-1"></main></div><div class="veil fix" id="veil" hidden></div></div>`;
+    app.innerHTML = `<div class="screen hs-w" style="${tv(t)}"><div class="hs ${cls}"><header class="hs-h"><div class="hs-t"></div><div class="hs-g" aria-hidden="true"></div><div class="hs-r"></div></header><main class="hs-b" tabindex="-1"></main></div><div class="veil fix" id="veil" hidden></div></div>`;
+    this.wrap = $('.hs-w');
     this.el = $('.hs');
     this.box = $('.hs-b');
     this.t = t;
-    this.H = 0;
-    this.flow = new Flow($('.hs-l'), t.o);
-    // the bars of the browser take the colour of the light at the edge of the screen
-    Theme.tone = this.flow.edge;
+    this.H = this.W = this.h0 = 0;
+    Theme.tone = ['#f1f1f5', '#0a0a0d'];
     Theme.put();
     this.ro = new ResizeObserver(() => { if (this.el.isConnected) this.settle(); else this.ro.disconnect(); });
   }
-  end() { this.ro.disconnect(); this.flow.end(); Theme.tone = null; Theme.put(); }
-  head(left, right) { $('.hs-t', this.el).innerHTML = left; $('.hs-r', this.el).innerHTML = right; }
-  // the more is done, the more light there is
-  fill(k, now) { this.flow.fill(k, now); }
+  end() { this.ro.disconnect(); Theme.tone = null; Theme.put(); }
+  // whose colour the screen has now: words, build, story, ear, fix, trans, text, talk, cap
+  part(id) { this.pic = id || 'cap'; if (id) this.wrap.dataset.p = id; else delete this.wrap.dataset.p; }
+  head(left, right) { $('.hs-t', this.el).innerHTML = left; $('.hs-r', this.el).innerHTML = right; $('.hs-g', this.el).innerHTML = ''; }
+  // how far one is inside a part: a piece of the line for every question
+  steps(n, all) {
+    const g = $('.hs-g', this.el);
+    if (g.childElementCount !== (all > 1 ? all : 0)) g.innerHTML = all > 1 ? '<i></i>'.repeat(all) : '';
+    [...g.children].forEach((x, i) => { x.classList.toggle('on', i < n); x.classList.toggle('now', i === n); });
+  }
   // another picture on the same scene
   put(html, v) {
     this.el.dataset.v = v;
     this.box.innerHTML = html;
     this.box.scrollTop = 0;
     this.ro.disconnect();
-    this.ro.observe(this.el);
-    for (const x of this.box.querySelectorAll('[data-glide],.tn-m')) this.ro.observe(x);
+    for (const x of [this.el, ...this.box.querySelectorAll('.tn-o,.tn-d')]) this.ro.observe(x);
     this.settle();
     return this.box.firstElementChild;
   }
-  // a line more, the help, the keyboard of the phone: what stands on the screen glides to its new place
+  // a line more, the help, the keyboard of the phone: the sheet flows to its new size and place
   settle() {
-    const H = this.el.clientHeight, jump = this.H !== H;
+    const H = this.el.clientHeight, jump = this.H && this.H !== H, c = $('.tn-x', this.box), y = c && $('.tn-y', c);
     this.H = H;
-    for (const x of this.box.querySelectorAll('[data-glide]')) {
-      const y = topIn(x, this.el), was = x._y;
-      x._y = y;
-      if (was == null || Math.abs(was - y) < 1 || !x.offsetHeight) continue;
-      const on = new DOMMatrixReadOnly(getComputedStyle(x).transform).m42;
-      move(x, [{ transform: `translate3d(0,${(was - y + on).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: jump ? 280 : 520 });
-    }
+    if (!y || !c.clientWidth) return;
+    // the picture keeps its size when the keyboard opens
+    if (this.W !== c.clientWidth) { this.W = c.clientWidth; this.h0 = 0; }
+    if (c.clientHeight > this.h0) this.wrap.style.setProperty('--h0', (this.h0 = c.clientHeight) + 'px');
+    const m = $('.tn-m', y), run = y._a && y._a.playState === 'running', was = run ? y.offsetHeight : y._h, top = y._t;
+    if (y._a) { y._a.cancel(); y._a = null; }
+    const h = y._h = y.offsetHeight, t = y._t = y.offsetTop;
+    if (jump) { if (top != null && Math.abs(top - t) > 2) for (const x of [y, $('.tn-p', c)]) move(x, [{ transform: `translate3d(0,${top - t}px,0)` }, { transform: 'none' }], { duration: 300 }); return tails(m); }
+    tails(m);
+    // while things move, the sheet seems longer than it is
+    clearTimeout(this.late);
+    this.late = setTimeout(() => tails($('.tn-m', this.box)), 800);
+    if (was != null && Math.abs(was - h) > 2 && !sideNow()) y._a = move(y, [{ height: was + 'px' }, { height: h + 'px' }], { duration: 460 });
   }
-  mode(m, lv = 0) { this.flow.set(m, lv); }
-  // a right answer: light runs over the screen from the place where it stands
-  glad(x) { const r = (x || this.box).getBoundingClientRect(); this.flow.wave(r.left + Math.min(r.width, 300) / 2, r.top + r.height / 2); }
+  mode(m, lv = 0) { const x = $('.tn', this.box); if (!x) return; x.dataset.m = m; x.style.setProperty('--lv', lv.toFixed(3)); }
+  // where the sheet begins to dissolve: at the place that was pressed
+  flood(from) {
+    const y = $('.tn-y', this.box), a = y && y.getBoundingClientRect(), b = from && from.offsetWidth ? from.getBoundingClientRect() : a;
+    if (!a || !a.width) return;
+    y.style.setProperty('--fx', ((b.left + b.width / 2 - a.left) / a.width * 100).toFixed(1) + '%');
+    y.style.setProperty('--fy', ((b.top + b.height / 2 - a.top) / a.height * 100).toFixed(1) + '%');
+    void y.offsetWidth;
+  }
+  // The card of the list opens into the card of the task, or goes back into its place in the list. It is the same picture, so
+  // only its size and its edges move. card: its place in the list; open: into the task on the screen, otherwise out of `from`
+  fly(id, card, from = null) {
+    const tn = $('.tn', this.box), at = from || (tn && $('.tn-x', tn).getBoundingClientRect()), o = this.box.getBoundingClientRect(), open = !from;
+    if (!card || !at || !card.width || !at.width || calmMotion()) return;
+    // The high picture is the left part of the wide one, so the wide one can lie in both places. s: how large the picture is in
+    // the list and in the task, x: where its left edge is
+    const side = sideNow(), s0 = Math.max(card.width / 780, card.height / 1000), x0 = (card.width - 780 * s0) / 2, sw = Math.max(at.width / 1280, at.height / 720), s1 = side ? sw * 0.72 : at.width * 1.12 / 780, x1 = side ? (at.width - 1280 * sw) / 2 : at.width * -0.06;
+    // the box holds both the place in the list (from 0 to its width) and the place in the task (from l), whichever is larger
+    const k = s1 / s0, l = x0 - x1 / k, L = Math.min(0, l), W = Math.max(card.width, l + at.width / k) - L, H = Math.max(card.height, at.height / k), X = at.left - card.left + x1 - k * x0 + (k - 1) * L, Y = at.top - card.top, r = parseFloat(getComputedStyle(this.el).getPropertyValue('--rd')) || 32;
+    const el = document.createElement('div'), img = (src, w) => `<img src="${src}" alt="" style="left:${x0 - L}px;width:${w}px;height:${1000 * s0}px">`;
+    el.className = 'fly';
+    el.dataset.p = id;
+    el.innerHTML = img(picOf(id), 780 * s0) + (side ? img(picOf(id, true), 1000 * s0 * 1280 / 720) : '');
+    el.style.cssText = `left:${card.left + L - o.left}px;top:${card.top - o.top}px;width:${W}px;height:${H}px`;
+    if (open) { this.box.prepend(el); tn.classList.add('flying'); } else this.box.append(el);
+    const px = v => Math.max(0, v).toFixed(1) + 'px', clip = (x, w, h, r) => `inset(0px ${px(W - x + L - w)} ${px(H - h)} ${px(x - L)} round ${r.toFixed(1)}px)`;
+    const A = { transform: 'none', clipPath: clip(0, card.width, card.height, r) }, B = { transform: `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${k.toFixed(4)})`, clipPath: clip(l, at.width / k, at.height / k, r / k) };
+    const a = move(el, open ? [A, B] : [B, A], { duration: 560, easing: 'cubic-bezier(.32,.86,.24,1)', fill: 'forwards' }), off = () => { if (open) tn.classList.remove('flying'); requestAnimationFrame(() => el.remove()); };
+    if (a) a.finished.then(off, off); else off();
+    if (!open) return;
+    // what is asked comes with the picture, the sheet rises over it
+    move($('.tn-y', tn), sideNow() ? [{ opacity: 0, transform: 'translate3d(-60px,0,0)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'translate3d(0,70%,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 170, fill: 'backwards' });
+    [...$('.tn-t', tn).children].forEach((e, i) => move(e, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 210 + i * 60, fill: 'backwards' }));
+  }
 }
 
 // ---------- the line of the answer and the buttons ----------
@@ -348,7 +400,7 @@ const ASK = {
       let all = mixUp([...words, ...(q.extra || [])]);
       if (all.join(' ') === words.join(' ')) all = all.reverse();
       t.words = words;
-      t.u.innerHTML = `<div class="tn-bl" lang="en" aria-label="Твоё предложение">${CRT}<i class="gho"></i></div>`;
+      t.u.innerHTML = `<div class="tn-bl" lang="en" aria-label="Твоё предложение"><i class="gho"></i></div>`;
       t.a.innerHTML = `<div class="tn-bk" lang="en">${all.map(w => `<span class="tn-bs"><button class="tn-ch" type="button">${esc(w)}</button></span>`).join('')}</div>`;
       const size = () => { for (const s of t.a.querySelectorAll('.tn-bs')) { const b = s._b || (s._b = s.firstChild); b._home = s; if (b.parentElement === s) { s.style.width = ''; s.style.width = Math.ceil(b.getBoundingClientRect().width) + 'px'; } } };
       size();
@@ -361,7 +413,7 @@ const ASK = {
       const line = $('.tn-bl', t.u), all = [...t.box.querySelectorAll('.tn-ch')], at = x => { const r = x.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, f: parseFloat(getComputedStyle(x).fontSize) }; }, was = new Map(all.map(x => [x, at(x)]));
       t.clear();
       t.w.classList.add('past');
-      if (b.parentElement === line) b._home.append(b); else $('.crt', line).before(b);
+      if (b.parentElement === line) b._home.append(b); else $('.gho', line).before(b);
       for (const x of all) { const p = was.get(x), n = at(x), dx = p.x - n.x, dy = p.y - n.y; if (Math.abs(dx) + Math.abs(dy) > 1) move(x, [{ transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${(p.f / n.f).toFixed(3)})` }, { transform: 'none' }], { duration: x === b ? 480 : 340 }); }
       this.ghost(t);
       t.paint();
@@ -369,8 +421,8 @@ const ASK = {
     ready: t => t.u.querySelectorAll('.tn-ch').length > 1,
     any: t => !!$('.tn-ch', t.u),
     value: t => [...t.u.querySelectorAll('.tn-ch')].map(b => b.textContent).join(' '),
-    // the words that are still missing stand dimly behind the ones already put
-    ghost(t) { const g = $('.gho', t.u), n = t.u.querySelectorAll('.tn-ch').length; if (!g) return; const x = t.st === 'copy' ? t.words.slice(n).join(' ') : n ? '' : 'по-английски'; g.textContent = t.st === 'copy' && !n ? x[0].toUpperCase() + x.slice(1) : x; },
+    // while the right answer is copied, the words that are still missing stand dimly behind the ones already put
+    ghost(t) { const g = $('.gho', t.u), n = t.u.querySelectorAll('.tn-ch').length; if (!g) return; const x = t.st === 'copy' ? t.words.slice(n).join(' ') : ''; g.textContent = t.st === 'copy' && !n ? x[0].toUpperCase() + x.slice(1) : x; },
     mark(t, r) {
       let at = 0;
       for (const b of t.u.querySelectorAll('.tn-ch')) { const n = b.textContent.length, m = r.marks.find(x => x.a < at + n && x.b > at && x.m === 'wave') ? 'wave' : r.marks.find(x => x.m !== 'wave' && x.b >= at && x.b <= at + 1) ? 'ins' : ''; if (m) { b.classList.add('bad'); b.dataset.m = m; if (m === 'wave') move(b, [{ transform: 'none' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'translate3d(3px,0,0)' }, { transform: 'none' }], { duration: 300, easing: 'ease-in-out' }); } at += n + 1; }
@@ -378,7 +430,7 @@ const ASK = {
     clear(t) { for (const b of t.u.querySelectorAll('.bad')) { b.classList.remove('bad'); delete b.dataset.m; } },
     empty(t) { for (const b of t.u.querySelectorAll('.tn-ch')) { b.disabled = false; b._home.append(b); } this.ghost(t); }
   },
-  // words and meanings joined by a line of light: a warm-up, nothing is counted
+  // words and meanings joined by a line: a warm-up, nothing is counted
   pairs: {
     own: true,
     kick: () => 'Соедини слова и значения.',
@@ -397,7 +449,7 @@ const ASK = {
         if (!ok) { for (const x of [l, r]) move(x, [{ transform: 'none' }, { transform: 'translate3d(-5px,0,0)' }, { transform: 'translate3d(4px,0,0)' }, { transform: 'none' }], { duration: 320, easing: 'ease-in-out' }); setTimeout(() => p.remove(), 620); return; }
         l._to = r;
         for (const x of [l, r]) { x.classList.add('ok'); x.disabled = true; }
-        if (!box.querySelector('.pj:not(.ok)')) t.right(true, 'Теперь вспомни их по одному.');
+        if (!box.querySelector('.pj:not(.ok)')) setTimeout(() => { if (t.q === q) t.right(true, 'Теперь вспомни их по одному.', '', r); }, calmMotion() ? 0 : 420);
       };
       box.onpointerdown = e => { const b = e.target.closest('.pj:not(.ok)'); if (!b) return; if (e.pointerType !== 'mouse') e.preventDefault(); from = b; if (on && on !== b && isL(on) !== isL(b)) { join(on, b); from = null; } else pick(b); };
       box.onpointermove = e => { if (!from || !e.buttons) return; const o = box.getBoundingClientRect(), a = dot(from), b = [e.clientX - o.left, e.clientY - o.top]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 26 && !live) return; if (live) live.remove(); live = path(a, b, 'live'); };
@@ -460,7 +512,7 @@ const ASK = {
       const n = t.g, how = t.bad[n] || t.hlp[n] > 1 ? 2 : 1;
       this.fill(t, n, r.right);
       t.txt[n] = '';
-      t.sc.glad(t.gaps[n]);
+      move(t.gaps[n], [{ transform: 'none' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
       if (t.o.gap) t.o.gap(n, how, t);
       const left = t.gaps.map((b, i) => i).filter(i => !t.gaps[i].classList.contains('ok')), next = left.find(i => i > n) ?? left[0];
       if (next == null) { t.t.value = ''; t.t.blur(); t.f.hidden = true; t.u.querySelectorAll('.gs p').forEach(p => p.classList.add('on')); t.m.scrollTo({ top: 0, behavior: calmMotion() ? 'instant' : 'smooth' }); return t.right(t.bad.every((x, i) => !x && t.hlp[i] < 2), 'Рассказ готов.', `<button class="tn-l" type="button" data-act="say" data-v="${esc(q.lines.join(' ').replace(/\{([^{}|/]+)[^{}]*\}/g, '$1'))}">Послушать целиком</button>`); }
@@ -481,7 +533,7 @@ const ASK = {
         const ok = b.dataset.x === q.right;
         b.classList.add(ok ? 'right' : 'wrong');
         b.disabled = true;
-        if (ok) { for (const x of t.u.querySelectorAll('.opt:not(.right)')) { x.disabled = true; x.classList.add('off'); } return t.right(!t.tries && !t.helped); }
+        if (ok) { for (const x of t.u.querySelectorAll('.opt:not(.right)')) { x.disabled = true; x.classList.add('off'); } return t.right(!t.tries && !t.helped, null, '', b); }
         $('.opt-b', b).innerHTML = IC.x;
         t.tries++;
         t.say('Нет, другое. Попробуй ещё раз.', '', 'bad');
@@ -490,14 +542,13 @@ const ASK = {
     ready: () => false
   },
   // a new word: it is only looked at and listened to
-  card: { own: true, kick: () => 'Новое слово. Послушай и повтори вслух.', mount(t, q) { t.u.innerHTML = `<div class="crd" data-pen><p lang="en">${esc(q.en)}${sayBtn(q.en)}</p><p class="soft">${esc(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`; setTimeout(() => { if (t.q === q && t.u.firstChild) Pen.draw(t.u.firstChild, true); }, calmMotion() ? 0 : 420); Say.say(q.en); t.right(true, ''); }, ready: () => true }
+  card: { own: true, kick: () => 'Новое слово. Послушай и повтори вслух.', mount(t, q) { t.u.innerHTML = `<div class="crd" data-pen><p class="tp2">${esc(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`; setTimeout(() => { if (t.q === q && t.u.firstChild) Pen.draw(t.u.firstChild, true); }, calmMotion() ? 0 : 420); Say.say(q.en); t.right(true, ''); }, ready: () => true }
 };
 
 // what is still to be written while a shown answer is copied: whole words are counted, so a slip in one of them moves nothing
 const restOf = (x, v) => { const A = x.split(' '), B = v.split(' '), n = B.length - 1; return n < A.length ? A[n].slice(B[n].length) + A.slice(n + 1).map(w => ' ' + w).join('') : ''; };
-// the next line in the haze, unless it gives something away, and the line that has been done
-const lineOf = q => !q || /^(?:ear|gaps|pairs|pick|card)$/.test(q.k) ? '' : q.k === 'fix' ? q.said : q.ru || '';
-const doneOf = q => !q || /^(?:gaps|pairs|card)$/.test(q.k) ? '' : q.en;
+// what is said small above the question
+const labelOf = q => q.k === 'fix' ? q.ask || 'Так прозвучало на уроке' : q.k === 'pick' ? q.ask || 'Что это значит?' : { type: 'Напиши по-английски', build: 'Собери фразу', ear: 'Послушай и запиши', trans: 'Переведи', pairs: 'Разминка', gaps: 'Впиши слова', card: 'Новое слово' }[q.k] || '';
 const tallest = { w: 0, h: 0 };
 class Trainer {
   // sc: the scene; o.step(q, how, this): 1 right at once, 2 with help, 3 it will come back; o.gap(i, how): one place of a text;
@@ -509,8 +560,8 @@ class Trainer {
     this.all = list.filter(q => q.k !== 'pairs' && q.k !== 'card').length + (o.before || 0);
     this.n = o.before || 0;
     this.off = [];
-    this.box = sc.put(`<div class="tn"><div class="tn-m"><div class="tn-i"><p class="tn-p" aria-hidden="true"></p><div class="tn-o" data-glide><p class="tn-k"></p><div class="tn-q"></div><div class="tn-u"></div>${lineHTML}<div class="tn-w" role="status"></div></div><p class="tn-n" aria-hidden="true"></p></div></div><div class="tn-d"><div class="tn-a"></div>${barHTML}</div></div>`, 'task');
-    for (const [k, s] of [['m', '.tn-m'], ['p', '.tn-p'], ['c', '.tn-o'], ['x', '.tn-n'], ['k', '.tn-k'], ['h', '.tn-q'], ['u', '.tn-u'], ['w', '.tn-w'], ['d', '.tn-d'], ['a', '.tn-a'], ['b', '.hb'], ['f', '.tf'], ['mir', '.tf-m'], ['t', 'textarea'], ['hp', '.hp'], ['ask_', '.hp-q'], ['go_', '.tn-go'], ['help_', '.tn-h'], ['as_', '.tn-as']]) this[k] = $(s, this.box);
+    this.box = sc.put(cardHTML(sc.pic, '<p class="tn-k"></p><div class="tn-q"></div>', `<div class="tn-u"></div>${lineHTML}<div class="tn-w" role="status"></div>`, `<div class="tn-a"></div>${barHTML}`), 'task');
+    for (const [k, s] of [['card', '.tn-x'], ['pic', '.tn-p'], ['side', '.tn-t'], ['y', '.tn-y'], ['m', '.tn-m'], ['c', '.tn-o'], ['k', '.tn-k'], ['h', '.tn-q'], ['u', '.tn-u'], ['w', '.tn-w'], ['d', '.tn-d'], ['a', '.tn-a'], ['b', '.hb'], ['f', '.tf'], ['mir', '.tf-m'], ['t', 'textarea'], ['hp', '.hp'], ['ask_', '.hp-q'], ['go_', '.tn-go'], ['help_', '.tn-h'], ['as_', '.tn-as']]) this[k] = $(s, this.box);
     // the keyboard of a phone stays open: the buttons do not take the focus away from the field
     this.box.addEventListener('mousedown', e => { if (e.target.closest('button') && /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) e.preventDefault(); });
     this.go_.addEventListener('click', () => this.asking ? this.ask() : this.go());
@@ -519,7 +570,7 @@ class Trainer {
     this.ask_.addEventListener('submit', e => { e.preventDefault(); this.ask(); });
     $('input', this.ask_).addEventListener('input', () => this.paint());
     this.t.addEventListener('beforeinput', e => { if (this.st === 'ok') e.preventDefault(); });
-    this.t.addEventListener('input', () => { if (/\n/.test(this.t.value)) this.t.value = this.t.value.replace(/\s*\n\s*/g, ' '); this.clear(); this.w.classList.add('past'); this.line(); this.paint(); });
+    this.t.addEventListener('input', () => { if (/\n/.test(this.t.value)) this.t.value = this.t.value.replace(/\s*\n\s*/g, ' '); this.clear(); this.w.classList.add('past'); if (this.t.value.length > 14 || this.long) { this.long = this.t.value.length > 14; this.scale(); } this.line(); this.paint(); });
     for (const e of ['focus', 'blur']) this.t.addEventListener(e, () => { this.box.classList.toggle('foc', e === 'focus'); });
     // the caret has been moved by a tap or an arrow
     this.moved = () => { if (document.activeElement === this.t && this.st !== 'ok' && this.t.selectionEnd !== this.at) this.line(true); };
@@ -542,10 +593,10 @@ class Trainer {
   get field() { return !this.kind || !!this.kind.field; }
   forms() { const q = this.q; return this.kind && this.kind.forms ? this.kind.forms(this, q) : q.word ? [...wordForms(q.en), ...(q.also || [])] : [q.en, ...(q.also || [])]; }
   show(first) {
-    const old = this.q, was = first || !this.list[0] ? null : this.leave(), q = this.q = this.list[0];
+    const was = first || !this.list[0] ? null : this.leave(), q = this.q = this.list[0];
     if (!q) { this.stop(); return void this.o.end(); }
     this.off.splice(0).forEach(f => f());
-    Object.assign(this, { st: 'ask', tries: 0, helped: 0, said: '', g: null, gaps: null, was: '', sample: '', lost: [], mk: null, mid: false, ink: this.mir, ph: q.k === 'ear' ? 'что слышно' : q.k === 'fix' ? 'как правильно' : 'по-английски' });
+    Object.assign(this, { st: 'ask', tries: 0, helped: 0, said: '', g: null, gaps: null, was: '', sample: '', lost: [], mk: null, mid: false, ink: this.mir, ph: q.k === 'ear' ? 'что слышно' : q.k === 'fix' ? 'как правильно' : 'ответ' });
     for (const x of [this.a, this.u]) { x.onclick = x.oninput = x.onkeydown = null; x.innerHTML = ''; }
     this.t.value = '';
     this.unhelp(true);
@@ -558,14 +609,13 @@ class Trainer {
     this.c.append(this.w);
     this.box.classList.add('quick');
     this.box.dataset.k = q.k;
-    this.k.textContent = q.k === 'fix' ? q.ask || 'Так прозвучало на уроке' : q.k === 'pick' ? q.ask || 'Что это значит?' : q.k === 'gaps' ? q.title || '' : '';
+    this.k.textContent = labelOf(q);
     this.h.innerHTML = this.asks(q);
-    const done = was ? doneOf(old) : '', next = q.k === 'build' || q.k === 'pairs' ? '' : lineOf(this.list[1]);
-    this.p.innerHTML = done ? `<span lang="en">${esc(done)}</span>` : '';
-    this.x.innerHTML = next ? `<span${this.list[1].k === 'fix' ? ' lang="en"' : ''}>${esc(next)}</span>` : '';
+    // how many cards still wait under this one
+    this.box.dataset.left = String(Math.min(2, this.list.length - 1));
     this.m.scrollTop = 0;
     this.o.count(this.n, this.all, q.again || 0, q);
-    this.say('', q.k === 'ear' ? this.moreBtn('slow', 'Медленнее') : '');
+    this.say('');
     this.scale();
     if (this.kind) this.kind.mount(this, q); else { if (q.k === 'ear') this.hear('first'); if (q.tiles) this.tiles(); }
     if (this.field) this.line(true);
@@ -575,69 +625,52 @@ class Trainer {
     this.sc.settle();
     tails(this.m);
     if (this.field) this.t.focus({ preventScroll: true }); else if (document.activeElement === this.t) this.t.blur();
-    if (was) this.arrive(was);
+    if (was) this.arrive();
   }
-  // The lines go up by one, as in a song: the answer that is done rises into the haze, the next line comes out of it.
-  // Where there is no room for them (the keyboard is open), one line simply takes the place of the other
-  spot(x) { const p = x && x.parentElement, r = x && x.getClientRects().length && getComputedStyle(p).visibility !== 'hidden' ? x.getBoundingClientRect() : null; return r && r.height ? { x: r.left, y: r.top, f: parseFloat(getComputedStyle(x).fontSize) } : null; }
+  // what is asked turns over: on its other side is what the answer was about
+  turn(k, h) {
+    const q = this.q, put = () => { this.k.textContent = k; this.h.innerHTML = h; this.scale(); const p = $('[data-pen]', this.h); if (p) setTimeout(() => { if (this.q === q && p.isConnected) Pen.draw(p, true); }, calmMotion() ? 0 : 300); }, a = move(this.side, [{ transform: 'none' }, { transform: 'rotateX(-88deg)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+    if (!a) return put();
+    a.finished.then(() => { if (this.q !== q || this.st !== 'ok') return a.cancel(); put(); a.cancel(); move(this.side, [{ transform: 'rotateX(88deg)' }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)' }); }, () => {});
+  }
+  // The card that is done flies away, the next one rises from under it
   leave() {
-    if (calmMotion()) return null;
-    const o = this.m.getBoundingClientRect(), c = this.c.getBoundingClientRect(), g = this.c.cloneNode(true), t = $('textarea', g), was = { next: this.spot(this.x.firstElementChild), ans: this.spot($('.fin', this.c)), g };
+    if (calmMotion()) return false;
+    const g = this.card.cloneNode(true), t = $('textarea', g);
     if (t) t.remove();
-    g.removeAttribute('data-glide');
     g.classList.add('gone');
-    g.style.cssText = `left:${c.left - o.left}px;top:${c.top - o.top + this.m.scrollTop}px;width:${c.width}px`;
-    this.m.append(g);
-    const a = move(g, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(0,${-Math.round(Math.min(110, c.height * 0.5 + 24))}px,0)` }], { duration: 360, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' }), off = () => g.remove();
+    g.inert = true;
+    this.box.append(g);
+    const a = move(g, [{ transform: 'none' }, { transform: 'translate3d(-118%,-2%,0) rotate(-8deg)' }], { duration: 460, easing: 'cubic-bezier(.45,0,.8,.5)', fill: 'forwards' }), off = () => g.remove();
     if (a) a.finished.then(off, off); else off();
-    return was;
+    return true;
   }
-  arrive({ next, ans, g }) {
-    const fly = (x, w, box, a, b) => {
-      const n = this.spot(x);
-      if (!n || !w) return false;
-      x.style.transformOrigin = '0 0';
-      move(x, [{ transform: `translate3d(${(w.x - n.x).toFixed(1)}px,${(w.y - n.y).toFixed(1)}px,0) scale(${(w.f / n.f).toFixed(4)})` }, { transform: 'none' }], { duration: 680 });
-      move(box, [a, b], { duration: 520, easing: 'ease-out' });
-      return true;
-    }, low = { opacity: 0.28, filter: 'blur(1.4px)' }, up = { opacity: 1, filter: 'blur(0px)' };
-    const p = this.p.firstElementChild, q = $('.tp', this.h);
-    if (fly(p, ans, this.p, up, low)) for (const x of g.querySelectorAll('.tf,.tn-bl')) x.style.visibility = 'hidden';
-    if (!fly(q, next, this.h, low, up)) move(this.h, [{ opacity: 0, transform: 'translate3d(0,64px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, fill: 'backwards' });
-    [this.k, this.u, this.f, this.w].forEach(x => move(x, [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 150, fill: 'backwards' }));
-    move(this.a, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 90, fill: 'backwards' });
-    move(this.x.firstElementChild, [{ opacity: 0, transform: 'translate3d(0,44px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, fill: 'backwards' });
+  arrive() {
+    move(this.card, [{ transform: 'translate3d(0,16px,0) scale(.93)' }, { transform: 'none' }], { duration: 560, delay: 90, fill: 'backwards' });
+    [this.k, this.h, this.u, this.f, this.w, this.a].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 190 + i * 34, fill: 'backwards' }));
   }
   // the question itself: one large line
   asks(q) {
-    if (q.k === 'ear') return playerHTML('ear', 'Прослушать фразу');
-    if (q.k === 'gaps' || q.k === 'card') return '';
+    if (q.k === 'ear') return playerHTML('ear', 'Прослушать фразу', q.en, `<button class="mt-s" type="button" data-act="ear" data-v="slow" aria-label="Медленнее">0,6×</button>`);
     if (q.k === 'pairs') return '<p class="tp">Соедини слова и значения</p>';
-    const en = q.k === 'fix' || (q.show && !q.en2), x = q.show || (q.k === 'fix' ? q.said : q.ru) || (q.k === 'build' ? 'Собери предложение' : '');
-    return x ? `<p class="tp"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}>${en ? esc(x) : txt(x)}${q.show && en ? sayBtn(q.show) : ''}</p>` : '';
+    const card = q.k === 'card', en = card || q.k === 'fix' || (q.show && !q.en2), x = card ? q.en : q.k === 'gaps' ? q.title || 'История' : q.show || (q.k === 'fix' ? q.said : q.ru) || (q.k === 'build' ? 'Собери предложение' : '');
+    return x ? `<p class="tp"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}><span>${en ? esc(x) : txt(x)}</span>${card || (q.show && en) ? sayBtn(card ? q.en : q.show) : ''}</p>` : '';
   }
-  // The letters are as large as the question together with its answer allow. A phone counts with its keyboard from the
-  // beginning, so nothing changes its size when the keyboard opens
+  // The letters are as large as their half of the card allows. A phone counts with its keyboard from the beginning, so
+  // nothing changes its size when the keyboard opens
   scale() {
-    const q = this.q, W = this.c.clientWidth, H = this.m.clientHeight;
-    if (!q || !W || !H) return;
+    const q = this.q, W = this.c.clientWidth, w = this.h.clientWidth;
+    if (!q || !W || !w) return;
     // the height of the screen without its keyboard: some browsers make the whole page lower when it opens
     if (tallest.w !== innerWidth) { tallest.w = innerWidth; tallest.h = 0; }
-    const L = tallest.h = Math.max(tallest.h, document.documentElement.clientHeight);
-    const build = q.k === 'build', room = (this.field && !mouse() ? Math.min(H, Math.max(118, L * 0.52 - 126)) : H * 0.86) - (q.k === 'fix' ? 58 : 34), wide = W > 560;
-    const A = q.k === 'ear' ? '' : ($('.tp', this.h) || {}).textContent || '', B = this.kind && this.kind.own ? '' : q.k === 'gaps' ? '' : this.forms()[0], a = textWide(A), b = textWide(B), rows = (w, f) => w ? Math.ceil(w * f / (W * 0.95)) : 0;
-    const need = f => (build ? rows(a, f * 0.64) * f * 0.8 : rows(a, f) * f * 1.18 + (q.k === 'ear' ? Math.min(150, room * 0.44) + 16 : 0)) + rows(b, f) * f * (build ? 1.3 : 1.18);
-    let f = Math.min(wide ? 66 : 46, W / (wide ? 12.5 : 8.7));
-    if (q.k === 'pairs') f = Math.min(f, wide ? 44 : 32, W / 12.6, H / 9);
-    if (q.k === 'gaps' && q.lines.length > 1) f = wide ? Math.min(40, W / 19) : Math.min(28, W / 12.8);
-    while (f > 21 && need(f) > room) f -= 0.5;
-    this.box.style.setProperty('--f', f.toFixed(1) + 'px');
-    this.haze();
-  }
-  // the neighbours are shown only when both of them fit whole: half a line is noise
-  haze() {
-    const f = parseFloat(this.box.style.getPropertyValue('--f')), rows = x => x.textContent ? Math.min(2, Math.ceil(textWide(x.textContent) * f / (this.c.clientWidth * 0.95))) : 0;
-    this.box.classList.toggle('solo', (this.m.clientHeight - this.c.offsetHeight) / 2 < f * (0.94 + 1.16 * Math.max(rows(this.p), rows(this.x))) + 16 || !!this.hon);
+    const L = tallest.h = Math.max(tallest.h, document.documentElement.clientHeight), side = sideNow(), kb = this.field && !mouse() && !side;
+    const fit = (x, W, H, hi, lo) => { const a = textWide(x), b = Math.max(1, ...String(x).split(/[ \n]+/).map(textWide)); let f = hi; while (f > lo && (Math.ceil(a * f / (W * 0.95)) * f * 1.16 > H || b * f > W)) f -= 0.5; return f; };
+    const A = ($('.tp', this.h) || {}).textContent || '', room = side ? this.card.clientHeight * 0.5 : kb ? Math.max(64, Math.min(250, L * 0.145)) : 110;
+    if (A) this.box.style.setProperty('--fq', fit(A, w - (q.k === 'trans' ? 36 : 0), room, Math.min(side ? 58 : 40, w / 7), side ? 24 : 21) + 'px');
+    const own = this.kind && this.kind.own, B = own || q.k === 'gaps' || q.k === 'build' ? '' : this.forms()[0];
+    // a long answer of one's own gets smaller letters too
+    const C = B && this.t.value.length > B.length ? this.t.value : B;
+    this.box.style.setProperty('--f', (q.k === 'gaps' ? Math.min(side ? 30 : 24, W / 13) : q.k === 'build' ? Math.min(side ? 26 : 22, W / 13) : B ? fit(C, W - (q.k === 'trans' ? 36 : 0), side ? this.y.clientHeight * 0.45 : 92, Math.min(side ? 44 : 34, W / 8.6), 20) : 24).toFixed(1) + 'px');
   }
   // listening. A browser without voices shows the sentence for a moment instead: it is written from memory
   hear(how = '') {
@@ -646,20 +679,20 @@ class Trainer {
     const len = q.en.length / 13.5 / rate + 0.35;
     Say.say(q.en, rate, quiet).then(ok => {
       if (this.q !== q || !this.box.isConnected) return;
-      // the light breathes with the voice: the browser does not let its sound be measured, so the rhythm is made up
+      // the wave moves with the voice: the browser does not let its sound be measured, so the rhythm is made up
       if (ok) { const from = performance.now(); return playerSet($('.mt', this.h), !!Say.u, () => { const s = (performance.now() - from) / 1000; this.sc.mode('talk', 0.12 + 0.5 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); return Math.min(0.97, s / len); }); }
       const e = $('.mt', this.h);
       if (!e) return;
       this.say('Запомни фразу и напиши её по памяти.', this.moreBtn('look', 'Показать ещё раз'));
       e.outerHTML = `<p class="tp mem" lang="en">${esc(q.en)}</p>`;
-      this.sc.settle();
+      this.scale();
       this.look();
     });
   }
   moreBtn(v, x) { return `<button class="tn-l" type="button" data-act="ear" data-v="${v}">${x}</button>`; }
   look() { const m = $('.mem', this.h); if (!m) return; m.classList.remove('gone'); clearTimeout(this.memT); this.memT = setTimeout(() => m.classList.add('gone'), 1200 + this.q.en.length * 75); }
-  // The typed text as the page draws it. New letters light up, the caret glides to its place and stands still while one writes,
-  // light lies under it. fresh: everything is drawn anew
+  // The typed text as the page draws it. New letters light up, the caret glides to its place and stands still while one writes.
+  // fresh: everything is drawn anew
   line(fresh) {
     const v = this.t.value, box = this.ink, was = this.was, at = this.at = document.activeElement === this.t ? this.t.selectionEnd : v.length, c = $('.crt', box), from = c ? c.getBoundingClientRect() : null;
     if (!fresh && c && !this.mk && !this.mid && at === v.length && v.length > was.length && v.startsWith(was)) { const s = document.createElement('i'); s.className = 'fresh'; s.textContent = v.slice(was.length); c.before(s); }
@@ -676,7 +709,6 @@ class Trainer {
     const n = $('.crt', box), r = n.getBoundingClientRect(), dx = from ? from.left - r.left : 0;
     for (const a of n.firstChild.getAnimations ? n.firstChild.getAnimations() : []) if (a.animationName) a.currentTime = 0;
     if (from && Math.abs(from.top - r.top) < 4 && Math.abs(dx) > 0.5) move(n.firstChild, [{ transform: `translate3d(${dx.toFixed(1)}px,0,0)` }, { transform: 'none' }], { duration: 110, easing: 'ease-out' });
-    if (v !== was && !fresh) this.sc.flow.touch(r.left, r.top + r.height / 2);
   }
   marks(list) { this.mk = list; this.line(true); Pen.draw(this.f, true); }
   clear() { this.mk = null; if (this.f._pen) this.f._pen.innerHTML = ''; this.f._drawn = false; if (this.kind && this.kind.clear) this.kind.clear(this); }
@@ -691,8 +723,6 @@ class Trainer {
   paint() {
     const q = this.q, fin = this.st === 'ok', own = !!(this.kind && this.kind.own), val = this.field ? !!this.t.value.trim() : !!(this.kind.any && this.kind.any(this)), can = this.asking ? !!$('input', this.ask_).value.trim() && !this.busyAsk : fin || (this.field ? val : this.kind.ready(this, q));
     this.box.dataset.st = this.st;
-    // the question steps back as soon as the answer has begun
-    this.box.classList.toggle('has', q.k !== 'pairs' && (val || fin || this.st === 'copy'));
     this.go_.disabled = !can;
     // a question that is answered by a tap shows its button only when it is done
     this.go_.classList.toggle('no', own && !fin);
@@ -702,7 +732,6 @@ class Trainer {
     this.b.classList.toggle('no', off);
     $('span', this.help_).textContent = this.asking ? 'Назад' : !this.hon ? 'Подсказка' : this.hs < this.hints.length ? 'Понятнее' : 'Показать ответ';
     this.as_.hidden = !this.hon || !!this.asking;
-    this.haze();
   }
   go() {
     if (this.busy || this.go_.disabled) return;
@@ -739,28 +768,31 @@ class Trainer {
     this.paint();
     this.sc.settle();
   }
-  // clean: at once and without help; x: what to say instead of the usual words
-  right(clean, x = null, more = '') {
-    const q = this.q, back = !clean && !q.once && q.k !== 'gaps' && (this.tries > 0 || this.helped > 1) && (q.again || 0) < 2, spk = q.word && q.ex ? '' : sayBtn(q.en);
+  // clean: at once and without help; x: what to say instead of the usual words; from: what was pressed, if not the button
+  right(clean, x = null, more = '', from = null) {
+    const q = this.q, back = !clean && !q.once && q.k !== 'gaps' && (this.tries > 0 || this.helped > 1) && (q.again || 0) < 2, spk = sayBtn(q.en);
     this.st = 'ok';
     this.closeTiles();
     this.unhelp();
-    // the line is finished: a tick is drawn behind it and light goes through its letters
+    // the line is finished: a tick is drawn behind it and the sheet dissolves
     if (this.field && q.k !== 'gaps') {
       const v = q.k === 'ear' ? q.en : this.t.value.trim(), i = v.lastIndexOf(' ') + 1;
       this.mir.innerHTML = `<span class="fin">${esc(v.slice(0, i))}<span class="nb">${esc(v.slice(i))}${YES}${spk}</span></span>`;
       this.mir.removeAttribute('aria-hidden');
       this.f.classList.add('ok');
     }
-    if (q.k === 'ear') { Say.stop(); this.h.innerHTML = q.ru ? `<p class="tp">${txt(q.ru)}</p>` : ''; move(this.h, [{ opacity: 0 }, { opacity: getComputedStyle(this.h).opacity }], { duration: 520 }); }
-    if (q.k === 'build') $('.crt', this.u).insertAdjacentHTML('beforebegin', `${YES}${spk}`);
-    if (q.k !== 'card') this.sc.glad(q.k === 'pairs' || q.k === 'gaps' ? this.c : this.field ? this.mir : this.u);
+    if (q.k === 'ear') Say.stop();
+    if (q.k === 'build') $('.gho', this.u).insertAdjacentHTML('beforebegin', `${YES}${spk}`);
+    if (q.k !== 'card') this.sc.flood(from || this.go_);
     if (x != null) this.say(x, more, 'ok');
     else {
       // the example of a word, or another good way to say it
       const other = q.free && !weigh(this.t.value, q.en).ok, line = y => `<p class="tn-e" lang="en">${y}</p>`;
-      this.say(back ? 'Верно. Вернёмся к этому ещё раз.' : clean && q.again ? 'Теперь верно.' : '', q.ex && q.word ? line(withWord(q.ex, q.en) + sayBtn(q.ex)) : other ? line(`<span lang="ru">Можно и так: </span>${esc(q.en)}`) : back || q.again ? '' : '<p class="vh">Верно</p>', 'ok');
+      this.say(back ? 'Верно. Вернёмся к этому ещё раз.' : clean && q.again ? 'Теперь верно.' : '', other ? line(`<span lang="ru">Можно и так: </span>${esc(q.en)}`) : q.k === 'ear' && q.ru ? `<p>${txt(q.ru)}</p>` : back || q.again ? '' : '<p class="vh">Верно</p>', 'ok');
     }
+    // the word is seen at work; in one's own phrase the pen crosses out what was wrong
+    if (q.word && q.ex) this.turn('В разговоре', `<p class="tp" lang="en" data-pen><span>${withWord(q.ex, q.en)}</span>${sayBtn(q.ex)}</p>`);
+    if (q.k === 'fix') this.wrongAt('cut');
     this.willCome = back ? { ...q, again: (q.again || 0) + 1, tiles: false } : null;
     if (!q.again && q.k !== 'pairs' && q.k !== 'card') this.n++;
     this.o.step(q, back ? 3 : clean && !q.again ? 1 : 2, this);
@@ -814,7 +846,7 @@ class Trainer {
     this.helpPut(r ? txt(r.replace(/[*_#`]/g, '').slice(0, 320)) : 'Сейчас не получилось ответить. Открой подсказку понятнее.');
   }
   // what the second step of help does for each kind
-  wrongAt() { const p = $('.tp', this.h), r = weigh(this.q.said, this.q.en), x = this.q.said; let at = 0, h = ''; for (const m of r.marks.slice().sort((a, b) => a.a - b.a)) { if (m.a < at) continue; h += `${esc(x.slice(at, m.a))}<span class="mrk" data-m="${m.m}">${esc(x.slice(m.a, m.b)) || '&nbsp;'}</span>`; at = Math.max(at, m.b); } p.innerHTML = h + esc(x.slice(at)); Pen.draw(p, true); }
+  wrongAt(as = '') { const p = $('.tp span', this.h), r = weigh(this.q.said, this.q.en), x = this.q.said; let at = 0, h = ''; for (const m of r.marks.slice().sort((a, b) => a.a - b.a)) { if (m.a < at) continue; if (as && m.a === m.b) continue; h += `${esc(x.slice(at, m.a))}<span class="mrk" data-m="${as || m.m}">${esc(x.slice(m.a, m.b)) || '&nbsp;'}</span>`; at = Math.max(at, m.b); } p.innerHTML = h + esc(x.slice(at)); Pen.draw(p.parentElement, true); }
   begin() { this.kind.empty(this); const n = Math.min(this.words.length - 2, Math.max(1, Math.round(this.words.length / 3))); for (const w of this.words.slice(0, n)) { const b = [...this.a.querySelectorAll('.tn-ch')].find(x => x.textContent === w); if (b) { this.kind.put(this, b); b.disabled = true; } } }
   // the letters of the word in disorder
   tiles() {

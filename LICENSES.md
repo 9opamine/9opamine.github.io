@@ -18,7 +18,6 @@
 | [Marker Swipe](https://smoothui.dev/docs/components/marker-swipe) | новые слова урока под маркером | `report.js`, `app.css` | smoothui, MIT |
 | [AI Loader](https://smoothui.dev/docs/components/ai-loader) | «преподаватель думает» | `core.js`, `app.css` | smoothui, MIT |
 | [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `app.css` | smoothui, MIT |
-| [Contour Nav](https://smoothui.dev/docs/components/contour-nav) | ход домашнего задания | `homework.js`, `study.css` | smoothui, MIT |
 | [Morph Surface](https://smoothui.dev/docs/components/morph-surface) | подсказка по шагам | `train.js`, `study.css` | smoothui, MIT |
 | [Gravity Letters](https://smoothui.dev/docs/components/gravity-letters) | слово из букв | `train.js`, `study.css` | smoothui, MIT |
 | [Music Toggle](https://smoothui.dev/docs/components/music-toggle) | диктант и запись рассказа | `train.js`, `study.css` | smoothui, MIT |
