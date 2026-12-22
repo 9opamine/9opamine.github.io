@@ -88,12 +88,12 @@ window.addEventListener('popstate', () => {
 function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (name !== 'home') landStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
-// until the student chooses, the pages follow the device and the lesson is dark
+// until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
 const deviceDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
 const Theme = {
   busy: false,
   get now() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; },
-  get want() { if (PREVIEW && parent !== window) try { return parent.document.documentElement.dataset.theme; } catch {} return S.theme || (S.screen === 'call' || S.screen === 'gate' || deviceDark.matches ? 'dark' : 'light'); },
+  get want() { if (PREVIEW && parent !== window) try { return parent.document.documentElement.dataset.theme; } catch {} return S.theme || (deviceDark.matches ? 'dark' : 'light'); },
   put(v = this.want) {
     document.documentElement.dataset.theme = v;
     const m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема';
