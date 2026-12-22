@@ -22,6 +22,7 @@ const IC = {
   chevL: sv('<path d="M15 5l-7 7 7 7"/>', 'stroke-width="2.4"'),
   chevR: sv('<path d="M9 5l7 7-7 7"/>', 'stroke-width="2.4"'),
   chevD: sv('<path d="M6 9.5l6 6 6-6"/>', 'stroke-width="2.4"'),
+  upDown: sv('<path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/>', 'stroke-width="2.2"'),
   check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="2.8"'),
   eye: sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   board: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/>'),
@@ -76,14 +77,6 @@ const TEACHERS = [
 ];
 const LEVELS = [{ id: '?', chip: 'Не знаю' }, { id: 'A0', chip: 'С нуля' }, { id: 'A1', chip: 'A1' }, { id: 'A2', chip: 'A2' }, { id: 'B1', chip: 'B1' }, { id: 'B2', chip: 'B2' }, { id: 'C1', chip: 'C1' }];
 const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
-const LV_TALK = {
-  A0: 'complete beginner. Speak very slowly with very simple words, explain in Russian whenever needed, and praise every attempt.',
-  A1: 'A1 beginner. Very simple words and short sentences, speak slowly, use Russian for explanations when the student is lost.',
-  A2: 'A2 elementary. Simple everyday English, short sentences, a little Russian only when something is unclear.',
-  B1: 'B1 intermediate. Clear, natural English at a moderate pace; Russian only on request.',
-  B2: 'B2 upper-intermediate. Natural English at normal speed; no Russian unless asked.',
-  C1: 'C1 advanced. Rich, idiomatic English at full speed; focus on precision and nuance.'
-};
 const LV_NAME = { A0: 'С нуля', A1: 'Начальный', A2: 'Элементарный', B1: 'Средний', B2: 'Выше среднего', C1: 'Продвинутый' };
 const COURSE_RAW = {
   A1: ['Знакомство|to be: am, is, are|greetings, names, introducing yourself', 'Откуда ты и кем работаешь|to be: questions and negatives|countries, nationalities, jobs', 'Моя семья|have got; my, your, his, her|family members', 'Мой день|Present Simple: I work, she works|daily routine, time', 'Что ты любишь делать|Present Simple: do / does questions|hobbies, free time', 'Числа, время и цены|numbers, telling the time, How much…?|shopping basics', 'Мой дом и мой город|there is / there are, prepositions of place|rooms, places in town', 'Что я умею|can / can’t|abilities, sports', 'Что происходит сейчас|Present Continuous|actions now, clothes', 'Еда и магазины|countable and uncountable, some / any|food, ordering in a café', 'Где ты был вчера|was / were|yesterday, places', 'Мои выходные|Past Simple: regular verbs|weekend activities'],
@@ -92,20 +85,42 @@ const COURSE_RAW = {
   B2: ['Рассказываем истории|narrative tenses, Past Perfect|storytelling', 'Сожаления|third and mixed conditionals|regrets, alternatives', 'Мне это сделали|passive in all tenses, have something done|services, processes', 'Он спросил…|reported questions and commands|interviews, instructions', 'К этому времени|future continuous, future perfect|plans, deadlines', 'Если бы только|wish, if only|wishes, complaints', 'Хотя и несмотря на|although, despite, however, whereas|arguments, contrasts', 'Должно быть, он…|modals of deduction in the past|mysteries, explanations', 'Как сказать естественно|collocations, word formation|natural phrasing', 'Работа и отношения|phrasal verbs for work and relationships|career, colleagues', 'Встречи и презентации|signposting language|presenting ideas', 'Спорим с аргументами|debate structures|discussing a topic'],
   C1: ['Акцент через инверсию|inversion: Never have I…, Not only…|emphasis in speech', 'Главное — это…|cleft sentences: What I need is…, It was… that|emphasis, clarity', 'Условия без if|Should you…, provided that, otherwise|formal conditions', 'Мягко и осторожно|hedging: It would appear that…, tend to|diplomatic language', 'Сжатые конструкции|participle clauses|concise sentences', 'Тонкости модальных|needn’t have, would rather, be supposed to|nuance', 'Идиомы и устойчивые выражения|idioms, fixed expressions|natural speech', 'Формально и неформально|register|emails, meetings, small talk', 'Связная речь|discourse markers, advanced linking|long answers', 'Убеждаем и договариваемся|persuasion and negotiation language|negotiation role-play', 'Тренды и данные|describing trends and figures|charts, reports', 'Спонтанная речь|fluency strategies, paraphrasing|debate, free speaking']
 };
-const COURSE = Object.fromEntries(LV.map(l => [l, COURSE_RAW[l].map((s, i) => { const [t, g, v] = s.split('|'); return { key: l + '.' + (i + 1), level: l, n: i + 1, t, g, v }; })]));
+// the grammar as the student reads it under a topic; the line above is for the teacher and for the writer of the material
+const GRAM_RU = {
+  A1: ['Глагол to be: am, is, are', 'Вопросы и отрицания с to be', 'Have got и чей это: my, your, his, her', 'Present Simple: что бывает обычно', 'Вопросы с do и does', 'Числа, часы и How much…?', 'There is, there are и предлоги места', 'Can и can’t', 'Present Continuous: что происходит сейчас', 'Some, any и что можно посчитать', 'Was и were', 'Past Simple: правильные глаголы'],
+  A2: ['Past Simple: неправильные глаголы', 'Past Simple: вопросы и отрицания', 'Bigger, the best: степени сравнения', 'Be going to: что уже решено', 'Will и won’t', 'Present Perfect: ever и never', 'Must, have to, should', 'Past Continuous: что происходило', 'Просьбы, указания и направления', 'Прилагательные о внешности и характере', 'Фразы для звонков и сообщений', 'Все времена уровня A2 вместе'],
+  B1: ['Present Perfect или Past Simple', 'Present Perfect Continuous, for и since', 'Условия о будущем: if, when, unless', 'Условия о воображаемом: if I were…', 'Might, must, can’t: догадки', 'Страдательный залог сейчас и в прошлом', 'Косвенная речь: утверждения', 'Doing или to do после глагола', 'Who, which, that, where', 'Used to и would', 'Частые фразовые глаголы', 'Согласиться и возразить'],
+  B2: ['Времена для рассказа и Past Perfect', 'Третий и смешанный типы условий', 'Страдательный залог и have something done', 'Косвенная речь: вопросы и просьбы', 'Future Continuous и Future Perfect', 'Wish и if only', 'Although, despite, however, whereas', 'Must have, can’t have: догадки о прошлом', 'Устойчивые сочетания и словообразование', 'Фразовые глаголы о работе и людях', 'Фразы, которые ведут слушателя', 'Как строить спор'],
+  C1: ['Never have I…, Not only…', 'What I need is…, It was… that', 'Should you…, provided that, otherwise', 'It would appear that…, tend to', 'Причастные обороты', 'Needn’t have, would rather, be supposed to', 'Идиомы и готовые выражения', 'Официальный и разговорный стиль', 'Связки для длинного ответа', 'Язык убеждения и переговоров', 'Как описать рост, спад и цифры', 'Перефразировать и не терять темп']
+};
+// a phrase the student can say after the lesson, with the grammar of the topic in it
+const PHRASES = {
+  A1: ['Hi! I’m Alex. Nice to meet you.|Привет! Я Алекс. Приятно познакомиться.', 'Where are you from? Are you a designer?|Откуда ты? Ты дизайнер?', 'I’ve got two sisters and a brother.|У меня две сестры и брат.', 'I get up at seven and walk to work.|Я встаю в семь и иду на работу пешком.', 'What do you like doing at the weekend?|Что ты любишь делать в выходные?', 'How much is this? What time do you close?|Сколько это стоит? Во сколько вы закрываетесь?', 'There’s a great café near my house.|Рядом с моим домом есть отличное кафе.', 'I can swim, but I can’t dance.|Я умею плавать, но не умею танцевать.', 'I’m waiting for the bus. What are you doing?|Я жду автобус. А ты что делаешь?', 'Have you got any fresh bread?|У вас есть свежий хлеб?', 'Where were you last night? We were at a concert.|Где вы были вчера вечером? Мы были на концерте.', 'We cooked dinner and watched a film.|Мы приготовили ужин и посмотрели фильм.'],
+  A2: ['We went to Rome and ate pizza every day.|Мы ездили в Рим и каждый день ели пиццу.', 'Did you have a good time? Where did you stay?|Вы хорошо провели время? Где вы жили?', 'This one is cheaper, but that one is better.|Этот дешевле, но тот лучше.', 'I’m going to change jobs this summer.|Этим летом я собираюсь сменить работу.', 'Don’t worry, I’ll call you tomorrow.|Не волнуйся, я позвоню тебе завтра.', 'Have you ever been to London?|Тебе доводилось бывать в Лондоне?', 'You don’t have to wear a suit, but you should be on time.|Костюм не обязателен, но приходить лучше вовремя.', 'We were having dinner when you called.|Мы ужинали, когда раздался твой звонок.', 'Go straight on and turn left at the lights.|Иди прямо, а на светофоре поверни налево.', 'He’s quiet at first, but he’s really funny.|Поначалу он тихий, но на самом деле очень весёлый.', 'Could you ask her to call me back?|Попросите её перезвонить мне, пожалуйста.', 'I’ve just moved here, and I’m going to stay.|Я здесь недавно и собираюсь остаться.'],
+  B1: ['I’ve worked abroad. I spent two years in Berlin.|У меня есть опыт работы за границей: два года в Берлине.', 'I’ve been learning English for six months.|Я учу английский уже полгода.', 'If you finish early, we’ll go out for dinner.|Если закончишь пораньше, сходим поужинать.', 'If we lived closer, we’d meet every week.|Если бы мы жили ближе, мы бы виделись каждую неделю.', 'She must be at work. She might call later.|Наверняка она на работе. Может быть, позвонит позже.', 'These shoes are made in Italy.|Эти туфли сделаны в Италии.', 'He said he was busy, but he’d call me back.|Он сказал, что занят, но перезвонит.', 'I enjoy cooking, but I’d like to eat out tonight.|Я люблю готовить, но сегодня хочу поужинать не дома.', 'That’s the woman who helped me yesterday.|Вот женщина, которая помогла мне вчера.', 'We used to live by the sea.|Раньше мы жили у моря.', 'We’re running out of time. Let’s put it off.|Времени почти не осталось. Давайте отложим.', 'I see your point, but I think it’s too risky.|Понимаю твою мысль, но, по-моему, это слишком рискованно.'],
+  B2: ['By the time we got there, everyone had left.|Когда мы добрались, все уже ушли.', 'If we’d left earlier, we wouldn’t have missed the train.|Выйди мы раньше, не опоздали бы на поезд.', 'I’m having my car fixed, so I took a taxi.|Моя машина в ремонте, поэтому я на такси.', 'He asked me if I was free on Friday.|Он спросил, есть ли у меня время в пятницу.', 'By Friday we’ll have finished the project.|К пятнице мы уже закончим проект.', 'I wish I had more free time.|Жаль, что у меня так мало свободного времени.', 'Despite the rain, we had a great day.|Несмотря на дождь, день прошёл отлично.', 'He must have forgotten about the meeting.|Должно быть, он забыл о встрече.', 'Let’s take a break and make a decision later.|Давай сделаем перерыв, а решение примем позже.', 'We get on well, but he let me down last week.|Мы хорошо ладим, но на прошлой неделе он меня подвёл.', 'I’d like to start with the main results.|Начну с главных результатов.', 'That may be true, but the numbers say otherwise.|Возможно, но цифры говорят об обратном.'],
+  C1: ['Not only did we win, we broke the record.|Мы не просто победили, мы побили рекорд.', 'What I need is a good night’s sleep.|Что мне нужно, так это как следует выспаться.', 'Should you need anything, just let me know.|Если что-нибудь понадобится, просто дай знать.', 'It would appear that we’ve misunderstood each other.|Похоже, мы не так поняли друг друга.', 'Having read the report, I have a few questions.|Отчёт прочитан, и у меня есть несколько вопросов.', 'You needn’t have bought anything. I’d rather just talk.|Не стоило ничего покупать. Лучше просто поговорим.', 'It’s not rocket science. You’ll get the hang of it.|Это не высшая математика. Быстро разберёшься.', 'I’m writing to enquire about the position.|Пишу, чтобы узнать подробнее о вакансии.', 'Having said that, there’s one thing we’ve missed.|И всё же одну вещь мы упустили.', 'What if we meet in the middle?|А что, если пойти навстречу друг другу?', 'Sales rose sharply, then levelled off.|Продажи резко выросли, а потом выровнялись.', 'What I’m trying to say is, we need more time.|Я к тому, что нам нужно больше времени.']
+};
+const COURSE = Object.fromEntries(LV.map(l => [l, COURSE_RAW[l].map((s, i) => { const [t, g, v] = s.split('|'); return { key: l + '.' + (i + 1), level: l, n: i + 1, t, g, gr: GRAM_RU[l][i], v, say: PHRASES[l][i].split('|') }; })]));
 // the free trial: 10 minutes in five steps
 const TRIAL = { key: 'TRIAL', level: '?', n: 0, t: 'Пробный урок', g: 'знакомство, тест и мини-урок', v: '' };
 const STAGES = {
   trial: [['hello', 'Знакомство'], ['test', 'Тест'], ['level', 'Уровень'], ['demo', 'Урок'], ['questions', 'Вопросы']],
   lesson: [['warmup', 'Разминка'], ['review', 'Повторение'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
   // the first regular lesson: there is nothing to review yet, so it begins with getting to know each other
-  first: [['warmup', 'Знакомство'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']]
+  first: [['warmup', 'Знакомство'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
+  // only a talk: no new rule, and the mistakes are looked at after it
+  talk: [['warmup', 'Разминка'], ['speaking', 'Разговор'], ['mend', 'Разбор'], ['wrapup', 'Итоги']]
 };
-// a regular lesson: minutes for each step, 50 in all
-const LESSON_MIN = { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 };
-const FIRST_MIN = { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 };
-const stageList = L => STAGES[L.trial ? 'trial' : L.first ? 'first' : 'lesson'];
-const stepMin = (L, id) => ((L.first ? FIRST_MIN : LESSON_MIN)[id] || 0) * L.len / 50;
+// minutes for each step, by the length of the lesson the student has chosen; a short one has no time for a review
+const STEP_LEN = {
+  lesson: { 50: { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 }, 35: { warmup: 3, review: 5, new: 9, practice: 9, speaking: 6, wrapup: 3 }, 20: { warmup: 2, new: 6, practice: 6, speaking: 4, wrapup: 2 } },
+  first: { 50: { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 }, 35: { warmup: 5, new: 10, practice: 10, speaking: 7, wrapup: 3 }, 20: { warmup: 3, new: 6, practice: 6, speaking: 3, wrapup: 2 } },
+  talk: { 50: { warmup: 5, speaking: 33, mend: 7, wrapup: 5 }, 35: { warmup: 4, speaking: 22, mend: 6, wrapup: 3 }, 20: { warmup: 2, speaking: 12, mend: 4, wrapup: 2 } }
+};
+const lessonKind = L => L.trial ? 'trial' : L.lesson.talk ? 'talk' : L.first ? 'first' : 'lesson';
+const stepMin = (L, id) => ((STEP_LEN[lessonKind(L)] || {})[L.len] || {})[id] || 0;
+const stageList = L => L.trial ? STAGES.trial : STAGES[lessonKind(L)].filter(([id]) => stepMin(L, id));
 
 // ---------- lesson material ----------
 // a ready mini-lesson for the trial at each level, in the same shape as the material the app prepares for a course lesson
@@ -169,7 +184,7 @@ const DEMO = {
 };
 const demoFor = lv => DEMO[lv === 'A0' || !DEMO[lv] ? 'A1' : lv];
 // the card a trial shows by itself: how the course will go
-const planCard = lv => ({ k: 'rule', title: 'Как пройдёт курс', lines: ['Уроки по 50 минут голосом, с телефона или компьютера', `От ${lv === 'A0' ? 'A1' : lv || 'A1'} до C1, около 12 уроков на уровень`, 'После урока — конспект, ошибки, слова и домашнее задание', 'Пакет из 5 уроков — 20 $'], example: '', own: true });
+const planCard = () => ({ k: 'rule', title: 'Как пройдут занятия', lines: ['Уроки до 50 минут голосом, с телефона или компьютера', 'План под твою цель: понятное быстрее, сложное с повторением', 'После урока — конспект, разбор ошибок, слова и домашнее задание', 'Пакет из 5 уроков — $20'], example: '', own: true });
 
 // ---------- the material of a course lesson: written by Google's text model before the lesson ----------
 const PACK_SYS = `You write the material for one 50-minute English lesson for a Russian-speaking adult. The lesson is a voice call with a tutor; the app shows this material on the screen and the tutor teaches from it. Write like an experienced teacher: clear, correct, natural, never boring.
@@ -215,9 +230,13 @@ function cleanPack(j) {
   return { goal: s(j.goal, 200), rule, table: t && t.cols.length >= 2 && t.rows.length >= 2 ? t : null, words: a(j.words, 10).map(wordOf).filter(w => w.en && w.ru), tasks, role: ro && ro.scene && ro.start ? ro : null, scene: sc && sc.lines.length >= 2 ? sc : null };
 }
 const packing = {};
+// a talk has no new rule: the same cards carry phrases and questions
+const TALK_PACK = ' This is a conversation lesson without new grammar. rule: title «Фразы для разговора», 4 lines, each a useful English phrase of the level with its meaning in Russian; hook: one tip in Russian how to keep a conversation going. table: ways to agree, to disagree and to ask back. scene: the Browns talk about this topic. Instead of the list of tasks above write 10 tasks in this order: 8 "answer" (open questions on the topic, from easy and personal to deeper ones), 1 "translate", 1 "write".';
 async function makePack(ls) {
-  const facts = S.mem.facts.slice(-10).map(f => f.x).join('; '), done = planFor(ls.level).filter(x => S.done[x.key] && x.key !== ls.key).slice(-4).map(x => x.g).join('; ');
-  const text = `Level ${ls.level}${S.level === 'A0' ? ' (a real beginner: keep everything very simple)' : ''}. Lesson ${ls.n} of the course: "${ls.t}". Grammar: ${ls.g}. Vocabulary: ${ls.v || 'everyday topics that suit the grammar'}.${ls.why ? ` Why this lesson: ${ls.why}` : ''}${done ? ` The student has already done: ${done}.` : ''}${facts ? ` About the student: ${facts}.` : ''}`;
+  const facts = S.mem.facts.slice(-10).map(f => f.x).join('; '), k = ls.k || {}, aim = goalOf(S.goal), was = S.history.find(h => h.key === ls.key), hard = ((was && was.mistakes) || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
+  const done = Object.entries(S.know).filter(([key, x]) => x.n && x.v >= FIRM && key !== ls.key && topicOf(key)).sort((a, b) => b[1].at - a[1].at).slice(0, 5).map(([key]) => topicOf(key).g).join('; ');
+  const topic = ls.ask ? `The student has asked for this lesson in their own words: «${ls.ask}». Build everything around it; for the rule take the grammar of level ${ls.level} that it needs most. If it is not fit for a lesson, take the everyday topic closest to it.` : ls.talk && !ls.g ? 'A free talk about everyday life.' : `Topic: "${ls.t}". Grammar: ${ls.g}. Vocabulary: ${ls.v || 'everyday topics that suit the grammar'}.`;
+  const text = `Level ${ls.level}${S.level === 'A0' ? ' (a real beginner: keep everything very simple)' : ''}. ${topic}${ls.talk ? TALK_PACK : ''}${ls.kind === 'again' ? ` The student has had this topic already and it did not settle: explain it from another side, with a new scene and other examples.${hard ? ` Their mistakes: ${hard}.` : ''}` : ls.kind === 'new' && k.at && k.v >= FIRM ? ' The student knows part of it already: make the tasks harder than usual.' : ''}${aim ? ` The student needs English for ${aim.en}: take situations from there.` : ''}${done ? ` They know already: ${done}.` : ''}${facts ? ` About the student: ${facts}.` : ''}`.slice(0, 3900);
   // the best model first; if it is slow or busy, the next one starts too, and the first good material wins
   const models = [...new Set([...(S.pmodels || []).slice(0, 2), S.tmodel].filter(Boolean))];
   const one = m => gen(PACK_SYS, text, { json: true, schema: PACK_SCHEMA, max: 4000, model: m, only: true, think: 'low', temp: 0.5, wait: 45000 })
@@ -238,16 +257,18 @@ async function makePack(ls) {
 const PACK_V = 3;
 function prepPack(ls) {
   if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
-  const old = S.packs[ls.key];
+  const key = packKey(ls), old = S.packs[key];
   if (old && (old.v || 1) >= PACK_V) return Promise.resolve(old);
-  if (!packing[ls.key]) packing[ls.key] = makePack(ls).then(pk => {
-    S.packs[ls.key] = { ...pk, v: PACK_V, at: Date.now() };
+  if (!packing[key]) packing[key] = makePack(ls).then(pk => {
+    S.packs[key] = { ...pk, v: PACK_V, at: Date.now() };
+    // a topic of the student's own learns its grammar from the material
+    if (ls.ask && !ls.talk) for (const x of [ls, S.wish && S.wish.own, ...S.own]) if (x && x.key === ls.key) x.g = pk.rule.title;
     const keys = Object.keys(S.packs).sort((x, y) => (S.packs[y].at || 0) - (S.packs[x].at || 0));
     for (const k of keys.slice(6)) delete S.packs[k];
     save();
-    return S.packs[ls.key];
-  }).catch(() => old || null).finally(() => { delete packing[ls.key]; });
-  return packing[ls.key];
+    return S.packs[key];
+  }).catch(() => old || null).finally(() => { delete packing[key]; });
+  return packing[key];
 }
 // what was hard in the homework and the mistakes of the last lessons come back as tasks in the review step
 function reviewTasks() {

@@ -460,7 +460,7 @@ function renderReport(rep, fresh = false, at = '') {
   let top;
   if (found) {
     // after the trial: the level first, then what already works and the first lesson
-    const first = planFor(rep.level === 'A0' ? 'A1' : rep.level)[0], all = LEVELS.slice(1).map(x => x.id), focus = (rep.focus || []).map((f, i) => i ? lowFirst(f) : f).join(', ');
+    const first = route(rep.level === 'A0' ? 'A1' : rep.level)[0], all = LEVELS.slice(1).map(x => x.id), focus = (rep.focus || []).map((f, i) => i ? lowFirst(f) : f).join(', ');
     top = `<section class="rd-s rd-top lvl"><p class="rd-k">Твой уровень</p><p class="big">${esc(rep.level)}</p><ol class="scale" aria-hidden="true">${all.map(x => `<li${x === rep.level ? ' class="on"' : ''}>${x}</li>`).join('')}</ol></section>
       ${rep.strengths ? part('', 'Что уже получается', `<p class="say" style="${lw(rep.strengths)}">${twoTone(rep.strengths)}</p>`) : ''}
       <section class="rd-s hwc"><p class="rd-k">Первый урок курса</p><h2 style="${lw(first.t)}">${esc(first.t)}</h2><p class="rd-q">${txt(`${first.g}.${focus ? ` Начнём с того, что сейчас труднее всего: ${lowFirst(focus)}.` : ''}`)}</p>${fresh ? goPill('start', '', 'Начать урок') : ''}</section>`;

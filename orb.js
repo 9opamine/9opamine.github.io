@@ -20,7 +20,9 @@ void main(){
  float y=(r-rad)/G.x;
  if(G.y>.001)y+=G.y*(.05+.20*HR+.14*LV)*gn(vec3(hx*3.4,T*.7,3.));
  float o=max(0.,y)+G.y*max(0.,-y)*3.4,sd=mix(1.,1.-.72*smoothstep(.12,.56,abs(hx)),G.y);
- float ang=mix(atan(p.x,p.y),hx*4.4,G.y),run=mix(1.,.14+1.25*pow(.5+.5*cos(ang-T*2.5),2.2),TH);
+ // the way round the ball, or along the horizon: a direction and not an angle, so there is no seam while one becomes the other
+ vec2 dv=mix(p/max(r,1.),vec2(sin(hx*4.4),cos(hx*4.4)),G.y);
+ float run=mix(1.,.14+1.25*pow(max(0.,.5+.5*dot(dv,vec2(sin(T*2.5),cos(T*2.5)))),2.2),TH);
  vec3 a_=mix(A,vec3(.86,1.,.91),FL),b_=mix(B,vec3(.27,.93,.57),FL),c_=mix(C,vec3(.05,.62,.34),FL),e_=mix(D,vec3(.30,.85,.75),FL);
  vec3 col=vec3(0.);float al=0.;
  if(o<6.){
@@ -34,7 +36,7 @@ void main(){
   if(G.y>.001){float ln=y*G.x/(U*.0062);g+=G.y*exp(-ln*ln)*(.34+.30*LV+.34*HR+.3*FL)*sd*mix(1.,run,.6*RG);}
   // from the edge outwards: the light of the teacher, then its depth, and the second colour drifts through it
   vec3 h=mix(c_,b_,clamp(e2*1.25,0.,1.));
-  h=mix(h,e_,clamp(smoothstep(-.16,.30,m+.16*sin(ang+W*.12))*smoothstep(.05,1.2,w)*.9,0.,1.));
+  h=mix(h,e_,clamp(smoothstep(-.16,.30,m+.16*dot(dv,vec2(cos(W*.12),sin(W*.12))))*smoothstep(.05,1.2,w)*.9,0.,1.));
   h=mix(h,a_,e1*.36);
   // on a light page the horizon has deeper colours: it is thin, and white swallows it
   if(G.y>.001&&DK<.5)h=mix(h,h*h*1.05,.55*G.y);

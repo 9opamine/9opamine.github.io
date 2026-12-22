@@ -7,9 +7,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'mem', 'plan', 'wgeo', 'winSeen', 'theme'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'goal', 'know', 'own', 'wish', 'len', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), pick: store.get('pick', null), trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), done: store.get('done', {}), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), mem: store.get('mem', null) || { facts: [] }, plan: store.get('plan', null) || {}, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), len: Number(store.get('len', 50)) || 50, mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now
@@ -74,7 +74,7 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', settings: '#settings', words: '#words' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', words: '#words', again: '#again', me: '#profile' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash)) return;
@@ -82,10 +82,10 @@ const Nav = {
   },
   route() {
     const h = location.hash;
-    if (h === '#start' && nextLesson() === TRIAL) Gate.open();
-    else if (h === '#homework') openHomework();
-    else if (h === '#settings') renderSettings();
-    else if (h === '#words') renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes');
+    if (h === '#start' && nextLesson() === TRIAL) return Gate.open();
+    if (h === '#homework') return openHomework();
+    const m = inside() && /^#(plan|words|again|profile|settings)(?:\/(\w+))?$/.exec(h);
+    if (m) Cab.open(m[1] === 'plan' ? 'plan' : m[1] === 'words' || m[1] === 'again' ? 'words' : 'me', m[2] || '');
     else renderHome();
   }
 };
@@ -94,7 +94,9 @@ window.addEventListener('popstate', () => {
   if (S.L && !S.L.ended) { try { history.pushState({ s: 'call' }, '', location.pathname + location.search + '#lesson'); } catch {} return void askEnd(); }
   Nav.route();
 });
-function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (name !== 'home') landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+// the pages of a student have one frame; without it "home" is the main page
+const CABS = ['home', 'plan', 'words', 'me'];
+function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
@@ -164,16 +166,6 @@ const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const tv = t => `${t.o.map((c, i) => `--o${i + 1}:${c};--c${i + 1}:${hexRgb(c).join(' ')}`).join(';')};--acc-l:rgb(${hexRgb(t.o[2]).map(x => Math.round(x * 0.76)).join(' ')});--acc-d:${t.o[1]}`;
 const orbHTML = (t, cls = '', attrs = '') => `<span class="orb ${cls}" style="${tv(t)}" ${attrs} aria-hidden="true"><span class="sph"><i></i></span><span class="halo"></span></span>`;
 const courseLevel = () => S.level === '?' ? null : S.level === 'A0' ? 'A1' : S.level;
-// the course of a level: the written plan, plus the lessons the teacher added for this student
-function planFor(lv) {
-  const own = S.plan && S.plan[lv], base = Array.isArray(own) && own.length ? own : COURSE[lv];
-  return base.map((x, i) => ({ ...x, level: lv, n: i + 1 }));
-}
-function nextLesson() {
-  if (!S.trial) return TRIAL;
-  const list = planFor(courseLevel() || 'A1');
-  return list.find(l => l.key === S.pick) || list.find(l => !S.done[l.key]) || list[list.length - 1];
-}
 // the lesson for which there is homework now, if any
 const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h.min >= 5));
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -334,7 +326,9 @@ function addWord(en, ru, ex) {
   en = String(en || '').trim().slice(0, 80);
   ru = String(ru || '').trim().slice(0, 120);
   if (!en || inDict(en)) return false;
-  S.dict.unshift({ en, ru, ex: String(ex || '').trim().slice(0, 200), at: Date.now(), box: 0, seen: 0 });
+  const L = S.L;
+  // a word that is taken in a lesson lies in the dictionary under this lesson
+  S.dict.unshift({ en, ru, ex: String(ex || '').trim().slice(0, 200), at: Date.now(), box: 0, seen: 0, ...(L && !PREVIEW ? { lt: L.lesson.t, lat: day0(Date.now()) } : {}) });
   if (S.dict.length > 800) S.dict.length = 800;
   save();
   return true;

@@ -21,7 +21,7 @@ const MIN_WORDS = { A0: 30, A1: 40, A2: 60, B1: 80, B2: 100, C1: 120 };
 const hasRu = x => /[а-яё]/i.test(x), nWords = x => (String(x || '').match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) || []).length;
 
 function aboutLesson(rep) {
-  const ls = COURSE[rep.level] && planFor(rep.level).find(x => x.key === rep.key), un = x => String(x || '').replace(/==/g, '').trim();
+  const ls = topicOf(rep.key) || S.own.find(x => x.key === rep.key), un = x => String(x || '').replace(/==/g, '').trim();
   return [`Level ${rep.level || 'A1'}. Lesson: "${rep.title}".${ls ? ` Grammar: ${ls.g}. Vocabulary: ${ls.v || 'everyday topics'}.` : ''}`,
     rep.summary && `What the tutor says about the lesson: ${un(rep.summary)}`,
     rep.words.length && `New words of the lesson: ${rep.words.map(w => `${w.en} (${w.ru})`).join(', ')}.`,
@@ -351,8 +351,7 @@ function wordMet(en, ru, ex, how, rep) {
   const d = S.dict.find(x => x.en.toLowerCase() === en.toLowerCase());
   if (!d) return;
   if (!d.lt) { d.lt = rep.title; d.lat = rep.at; }
-  if (!d.seen || Date.now() - d.seen > 6 * 3600000) d.box = how === 1 ? Math.min(5, (d.box || 0) + 1) : 0;
-  d.seen = Date.now();
+  stepBox(d, how === 1);
 }
 // the student is sure that another translation is right too: the text model decides, or later the teacher
 async function mineOk() {

@@ -573,7 +573,6 @@ mark{color:var(--acc);background:none}
 .g-who button:active .orb{transform:scale(.92)}
 .g-go{display:grid;gap:10px;justify-items:center;width:100%;max-width:420px;margin-top:22px}
 .g-go .btn{width:100%}
-.g-note{font-size:14px;line-height:22px;color:var(--ink3)}
 .g-mid>.link{margin-top:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
 @media (max-height:700px){.g-mid{padding-top:8px}.g-mid h1{font-size:clamp(34px,10.6vw,44px)}.g-sub{margin-top:12px;font-size:16.5px}.g-who{margin-top:12px}.g-go{margin-top:14px;gap:6px}}
 @media (min-width:760px) and (min-height:520px){.gate{padding-top:calc(18px + var(--sat))}.g-mid{justify-items:center;text-align:center;padding-top:clamp(20px,8vh,110px)}.g-mid h1{font-size:clamp(56px,7.2vw,92px)}.g-sub{font-size:19px;text-wrap:balance}.g-who{margin-left:0;gap:10px}.g-go{max-width:320px;margin-top:28px}}
@@ -584,58 +583,11 @@ mark{color:var(--acc);background:none}
 @keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}}
 #app.in .page>*{animation:rise .8s var(--ease) backwards}
 #app.in .page>:nth-child(2){animation-delay:.05s}#app.in .page>:nth-child(3){animation-delay:.1s}#app.in .page>:nth-child(4){animation-delay:.15s}#app.in .page>:nth-child(n+5){animation-delay:.2s}
-#app.in .page>.r-light{animation:come 1.6s var(--ease) backwards}
 .bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:11px}
 .bar>.ib:first-child{margin-left:-11px}
 .bar .ib{color:var(--ink2)}
 .page h1{margin-top:clamp(22px,5vh,48px);font-size:clamp(40px,11.4vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.05em;font-feature-settings:"ss01";overflow-wrap:break-word}
-.gh{padding:34px 0 12px;font-size:16px;font-weight:460;color:var(--ink2)}
 .gnote{padding-top:12px;font-size:15px;line-height:1.45;color:var(--ink3);max-width:36em}
-.group{border-radius:28px;overflow:hidden;background:var(--fill)}
-.group.first{margin-top:28px}
-.group.scroll{overflow-y:auto;max-height:min(52vh,470px);overscroll-behavior:contain;scrollbar-width:none}
-.row{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:11px 20px;text-align:left;transition:background-color .2s}
-.row+.row::before{content:"";position:absolute;top:0;left:20px;right:20px;height:.5px;background:var(--line)}
-@media (hover:hover){button.row:hover{background:var(--fill)}}
-.rl{flex:1}
-.rl b{display:block;font-weight:460;line-height:1.3}
-.rl small{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;color:var(--ink3)}
-.rval{display:inline-flex;align-items:center;gap:9px;color:var(--ink2);white-space:nowrap}
-@media (max-width:374px){.row{padding-inline:16px;gap:10px}.row .rval,.row .rl{font-size:15px}.group .row+.row::before{left:16px;right:16px}}
-.row>svg{width:17px;height:17px;color:var(--ink3);margin-right:-4px}
-.row[role=radio]>svg{width:21px;height:21px;color:var(--ink)}
-.row .tb{margin-right:-10px}
-.rin{flex:1.4;text-align:right;border:0;outline:0;background:none;color:var(--ink2)}
-.rin:focus{color:var(--ink)}
-.rin::placeholder{color:var(--ink3)}
-.num{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--ink2);background:var(--fill)}
-.num.done{color:var(--ok);background:var(--okb)}
-.num svg{width:16px;height:16px}
-.row[aria-current=true] .num:not(.done){color:var(--on);background:var(--solid)}
-.tag{margin-left:9px;font-size:13.5px;font-weight:400;color:var(--acc)}
-.known{display:grid;place-items:center;width:26px;height:26px;color:var(--ok)}
-.known svg{width:17px;height:17px}
-.sheet.wide{display:flex;flex-direction:column;max-width:480px;padding:28px 16px 16px;gap:14px}
-.sheet.wide .group{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none}
-.sheet.wide>.btn{flex:none}
-.sheet.wide>p{padding:0 14px;margin-bottom:0}
-.page>.seg button{min-height:46px;font-size:15.5px}
-.page>.seg{padding:4px}.page>.seg::before{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n))}
-/* my words and notes */
-.words>.seg{margin-top:28px}
-#w-body{margin-top:16px}
-.dl .row{display:grid;grid-template-columns:minmax(0,1fr) 26px 36px;gap:0 8px;min-height:68px}
-.dl .rl{grid-column:1}.dl .known{grid-column:2}.dl .tb{grid-column:3;grid-row:1}
-.dl .rl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;align-items:baseline}
-.dl .rl b{font-size:19px;letter-spacing:-.02em}
-.dl .rl small{margin:0;font-size:16px;color:var(--ink2)}
-@media (max-width:519px){.dl .rl{grid-template-columns:minmax(0,1fr);gap:2px}}
-.blankc{display:grid;gap:8px;padding:34px 0;max-width:30em}
-.blankc>svg{width:32px;height:32px;color:var(--ink3);margin-bottom:10px}
-.blankc p{font-size:24px;line-height:1.2;font-weight:480;letter-spacing:-.034em}
-.blankc small{font-size:16.5px;line-height:1.5;color:var(--ink2)}
-.card{padding:22px 20px;border-radius:28px;background:var(--fill)}
-.card+.card{margin-top:12px}
 .nt{display:grid;gap:12px;justify-items:start;container-type:inline-size;--f:17px}
 .nt>*{max-width:100%}
 .nt .kick{font-size:14px;color:var(--ink3);margin:0}
@@ -701,3 +653,32 @@ mark{color:var(--acc);background:none}
 .pv-cursor{position:fixed;z-index:70;left:-7px;top:-4px;width:30px;height:30px;opacity:0;transform-origin:7px 4px}
 .pv-cursor svg{width:30px;height:30px;fill:#000;stroke:#fff;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* the next lesson as the student wants it; the same frame for a change during the lesson */
+/* the lesson as the student wants it: two rulers, and lines on hairlines */
+.sheet.chg{max-width:430px;padding:20px 24px 12px;text-align:left}
+.chg-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.chg-t h3{font-size:28px;line-height:1.1;font-weight:500;letter-spacing:-.046em}
+.chg-t .ib{margin-right:-11px;color:var(--ink2)}
+.chg section{margin-bottom:26px}
+.chg h4{margin-bottom:14px;font-size:15px;line-height:1.3;font-weight:460;color:var(--ink3)}
+.chg-l>li{border-top:.5px solid var(--line)}
+.chg-l button{width:100%;min-height:56px;text-align:left;font-size:19px;font-weight:480;letter-spacing:-.03em}
+.chg-l button:active{opacity:.5}
+.chg-f{display:flex;align-items:center;gap:8px}
+.chg-f input{flex:1;min-width:0;min-height:58px;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:19px;font-weight:480;letter-spacing:-.03em}
+.chg-f input::placeholder{color:var(--ink3)}
+.chg-l .chg-f button{flex:none;width:40px;min-height:40px;height:40px;text-align:center;border-radius:50%;color:var(--on);background:var(--solid);transition:opacity .25s,transform .4s var(--spring)}
+.chg-f input:placeholder-shown+button{opacity:0;transform:scale(.6);pointer-events:none}
+@media (max-height:640px){.sheet.chg{padding:14px 22px 8px}.chg-t{margin-bottom:12px}.chg section{margin-bottom:16px}.chg h4{margin-bottom:8px}.chg-l button,.chg-f input{min-height:48px;font-size:18px}}
+@media (min-width:640px) and (max-height:480px){.sheet.chg{max-width:660px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.chg-t{grid-column:1/-1}.chg section{grid-column:1}.chg-l{grid-column:2;grid-row:2/4}}
+/* a ruler: the marks near the hand rise */
+.rul{position:relative;outline:0;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.rul:active{cursor:grabbing}
+.rul-m{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:46px}
+.rul-m i{width:1.5px;height:40px;margin:0 -.75px;border-radius:1px;background:var(--ink);transform-origin:50% 100%}
+.rul-m b{position:absolute;inset:0;pointer-events:none}
+.rul-m b::before{content:"";position:absolute;left:-2px;bottom:0;width:4px;height:100%;border-radius:2px;background:var(--acc);transition:transform .35s var(--spring);transform-origin:50% 100%}
+.rul:active .rul-m b::before{transform:scaleY(1.12)}
+.rul:focus-visible .rul-m b::before{outline:2px solid var(--ink);outline-offset:3px}
+.rul p{display:flex;justify-content:space-between;margin-top:11px;font-size:15px;line-height:1.3;color:var(--ink2)}

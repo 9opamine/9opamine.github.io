@@ -177,10 +177,7 @@ for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, e
 function paintNotes(fresh) {
   const L = S.L, b = $('#c-notes');
   if (!L || !b) return;
-  const on = !!(L.notes.length || L.taskLog.some(answered)), first = b.hidden && on;
-  b.hidden = !on;
-  if (first) move(b, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 640, easing: SPRING });
-  else if (fresh && on) move(b, [{ transform: 'none' }, { transform: 'scale(1.16)' }, { transform: 'none' }], { duration: 560 });
+  if (fresh) move(b, [{ transform: 'none' }, { transform: 'scale(1.16)' }, { transform: 'none' }], { duration: 560 });
   if (fresh) L.nopen = undefined;
   if (drawerTab()) paintDrawer();
 }

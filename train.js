@@ -116,12 +116,6 @@ function weigh(said, right) {
   r.slip = r.n > 0 && r.n === r.slips;
   return r;
 }
-// a word of the dictionary: "to" and the article may be left out, "job / work" are two answers, notes in brackets are not said
-function wordForms(en) {
-  const out = [];
-  for (const x of String(en || '').replace(/\([^)]*\)/g, ' ').split(/\s*[\/;,|]\s*/)) { const s = x.replace(/…|\.{3}/g, ' ').replace(/\s+/g, ' ').trim(); if (!s) continue; out.push(s); const cut = s.replace(/^(?:to|an?|the)\s+/i, ''); if (cut !== s && cut) out.push(cut); else if (!/\s/.test(s)) out.push('to ' + s, 'a ' + s, 'an ' + s, 'the ' + s); }
-  return out.length ? out : [String(en || '')];
-}
 // the right answer nearest to what was written
 const nearest = (said, all) => all.map(x => weigh(said, x)).reduce((a, b) => b.n < a.n ? b : a);
 const isWord = x => !/\s/.test(String(x).trim());
@@ -145,7 +139,6 @@ const mixUp = L => { const a = L.slice(); for (let i = a.length - 1; i > 0; i--)
 // first letters of a sentence: "I w___ t_ t__ p___"
 const bones = x => String(x).replace(/[\p{L}\p{N}'’]+/gu, w => w.length < 2 ? w : w[0] + '_'.repeat(w.length - 1));
 // a sentence with its word under the marker, or with a gap in its place
-const wordPlace = (x, en) => new RegExp(`(^|[^A-Za-z'’-])(${wordForms(en)[0].replace(/^(?:to|an?|the)\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:s|es|d|ed|ing)?)(?![A-Za-z'’-])`, 'i').exec(x);
 function withWord(x, en, gap) {
   const m = wordPlace(x, en), a = m && m.index + m[1].length;
   return m ? `${esc(x.slice(0, a))}${gap ? '<i class="tn-gap"></i>' : `<span class="mrk" data-m="hl">${esc(m[2])}</span>`}${esc(x.slice(m.index + m[0].length))}` : gap ? '' : esc(x);

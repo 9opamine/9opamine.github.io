@@ -22,6 +22,8 @@
 | [Gravity Letters](https://smoothui.dev/docs/components/gravity-letters) | слово из букв | `train.js`, `study.css` | smoothui, MIT |
 | [Music Toggle](https://smoothui.dev/docs/components/music-toggle) | диктант и запись рассказа | `train.js`, `study.css` | smoothui, MIT |
 | [Cite Deck](https://smoothui.dev/docs/components/cite-deck) | объяснения к отмеченным местам | `train.js`, `study.css` | smoothui, MIT |
+| [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане | `cab.js`, `cab.css` | smoothui, MIT |
+| [Undo Row](https://smoothui.dev/docs/components/undo-row) | возврат удалённого слова | `words.js`, `cab.css` | smoothui, MIT |
 | [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `report.js`, `app.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |

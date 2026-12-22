@@ -13,48 +13,11 @@ const page = (cls, body, t = teacher()) => `<div class="screen" style="${tv(t)}"
 // the open one grows a little, its plus turns into a minus
 const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 
-// ---------- lists that open over the page ----------
-function openTeachers() {
-  const t = teacher();
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Преподаватель</h3><div class="group" role="radiogroup" aria-label="Преподаватель">${TEACHERS.map(x => `<button class="row" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="rl"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
-}
-function openLessons() {
-  const L = nextLesson();
-  if (L === TRIAL) return;
-  const lv = courseLevel() || 'A1', list = planFor(lv);
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lh" style="${tv(teacher())}"><h3 id="lh">Уроки ${lv}</h3><p>Пройдено ${list.filter(x => S.done[x.key]).length} из ${list.length}</p><div class="group scroll">${list.map(x => `<button class="row" data-act="pick" data-v="${esc(x.key)}" aria-current="${x.key === L.key}"><span class="num${S.done[x.key] ? ' done' : ''}">${S.done[x.key] ? IC.check : x.n}</span><span class="rl"><b>${esc(x.t)}${x.added ? '<em class="tag">для тебя</em>' : ''}</b><small>${esc(x.added && x.why ? x.why : x.g)}</small></span></button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
-  const cur = $('#veil .row[aria-current=true]');
-  if (cur) cur.scrollIntoView({ block: 'center' });
-}
-function openLevels() {
-  const sub = { '?': 'Определит пробный урок', A0: 'Начнём с самых первых слов' };
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lvh" style="${tv(teacher())}"><h3 id="lvh">Уровень</h3><p>Если сомневаешься, выбери «Не знаю»: уровень определит пробный урок.</p><div class="group scroll" role="radiogroup" aria-labelledby="lvh">${LEVELS.map(l => { const on = S.level === l.id; return `<button class="row" role="radio" aria-checked="${on}" data-act="level" data-v="${l.id}"><span class="rl"><b>${l.chip}</b><small>${sub[l.id] || LV_NAME[l.id]}</small></span>${on ? IC.check : ''}</button>`; }).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
-}
-
-// everything that is set once lives here, away from the lesson
-function renderSettings() {
-  screenIn('settings');
-  document.title = 'Настройки · ' + BRAND;
-  const t = teacher();
-  const mem = S.mem.facts.length ? `<h2 class="gh">Что помнит преподаватель</h2><div class="group">${S.mem.facts.map((f, i) => `<div class="row"><span class="rl">${esc(f.x)}</span><button class="tb sm" data-act="forget" data-v="${i}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></div>`).reverse().join('')}</div><p class="gnote">Преподаватель запоминает важное о тебе, чтобы уроки были про тебя. Лишнее можно удалить.</p>` : '';
-  const hist = S.history.length ? `<h2 class="gh">Прошлые уроки</h2><div class="group">${S.history.slice(0, 10).map((h, i) => `<button class="row" data-act="open" data-v="${i}"><span class="rl"><b>${esc(h.title)}${h.trial && h.level ? ' · ' + esc(h.level) : ''}</b><small>${fmtDate(h.at)} · ${h.min} мин</small></span>${IC.chevR}</button>`).join('')}</div>` : '';
-  app.innerHTML = page('settings', `${back('Настройки')}
-    <div class="group first">
-      <label class="row" for="nm"><span class="rl">Имя</span><input class="rin" id="nm" data-input="name" value="${esc(S.name)}" placeholder="Необязательно" autocomplete="given-name" maxlength="40"></label>
-      <button class="row" data-act="levels" aria-haspopup="dialog"><span class="rl">Уровень</span><span class="rval" id="set-lv">${lvText()}</span>${IC.chevR}</button>
-      <button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl">Преподаватель</span><span class="rval">${orbHTML(t, 'xs')}${t.ru}</span>${IC.chevR}</button>
-    </div>
-    <p class="gnote">${S.trial ? 'Поменяй уровень, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
-    <h2 class="gh" id="ans-h">Как отвечать преподавателю</h2>
-    <div class="seg" data-i="${Math.max(0, ANSWERS.findIndex(x => x[0] === S.answer))}" style="--n:3" role="radiogroup" aria-labelledby="ans-h">${ANSWERS.map(([v, x]) => `<button role="radio" aria-checked="${(S.answer || 'auto') === v}" data-act="answer" data-v="${v}">${x}</button>`).join('')}</div>
-    <p class="gnote" id="ans-about">${ansAbout()}</p>
-    <h2 class="gh" id="thm-h">Оформление</h2>
-    <div class="seg" id="thm" data-i="${S.theme === 'dark' ? 2 : S.theme === 'light' ? 1 : 0}" style="--n:3" role="radiogroup" aria-labelledby="thm-h">${[['', 'Системное'], ['light', 'Светлое'], ['dark', 'Тёмное']].map(([v, x]) => `<button role="radio" aria-checked="${(S.theme || '') === v}" data-act="look" data-v="${v}">${x}</button>`).join('')}</div>
-    ${mem}${hist}
-    ${S.trial ? `<h2 class="gh">Проверка уровня</h2><div class="group"><button class="row" data-act="retrial"><span class="rl">Пройти пробный урок ещё раз</span>${IC.chevR}</button></div>` : ''}
-    <p class="gnote">В наушниках преподаватель слышит тебя лучше: без них он может услышать сам себя.</p>`);
-  tidy(app);
-}
+// what the student has chosen for the next lesson
+const wishTo = o => { const w = { ...(S.wish || {}), ...o }; for (const k in w) if (!w[k]) delete w[k]; S.wish = Object.keys(w).length ? w : null; save(); prepSoon(); };
+// the material of the lesson that is chosen is written ahead, when the choice has settled
+let prepT = 0;
+const prepSoon = () => { clearTimeout(prepT); prepT = setTimeout(() => { if (!S.L) prepPack(nextLesson()); }, 5000); };
 
 function toggleAcc(b, now) {
   const it = b.closest('.ac'), on = !it.classList.contains('open');
@@ -67,40 +30,6 @@ function toggleAcc(b, now) {
     x.querySelector('.ac-p').inert = !me;
   }
 }
-// my words and the notes from all lessons
-function renderWords(tab = 'dict') {
-  const same = S.screen === 'words';
-  screenIn('words');
-  document.title = 'Словарь · ' + BRAND;
-  let body;
-  if (tab === 'notes') {
-    const groups = [];
-    for (const n of S.notes.slice().reverse()) {
-      let g = groups.find(x => x.lesson === n.lesson && Math.abs(x.at - n.at) < 6 * 3600000);
-      if (!g) groups.push(g = { lesson: n.lesson, lt: n.lt, at: n.at, items: [] });
-      g.items.push(n);
-    }
-    body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt" data-tr>${noteBox(n)}</div>`).join('')}`).join('')
-      : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые преподаватель показывает на доске, сохраняются сюда сами.</small></div>`;
-  } else {
-    body = S.dict.length ? `<div class="group dl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
-      : `<div class="blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Преподаватель повторит эти слова на следующих уроках.</small></div>`;
-  }
-  const seg = `<div class="seg" data-i="${tab === 'notes' ? 1 : 0}" role="tablist" aria-label="Мои записи"><button role="tab" aria-selected="${tab !== 'notes'}" data-act="wtab" data-v="dict">Словарь · ${S.dict.length}</button><button role="tab" aria-selected="${tab === 'notes'}" data-act="wtab" data-v="notes">Конспект · ${S.notes.length}</button></div>`;
-  // the thumb of the switch slides, only the list below changes
-  if (same && $('#w-body')) {
-    const sg = $('.page .seg');
-    sg.dataset.i = tab === 'notes' ? '1' : '0';
-    [...sg.children].forEach((b, i) => { b.setAttribute('aria-selected', String((i === 1) === (tab === 'notes'))); b.textContent = i ? `Конспект · ${S.notes.length}` : `Словарь · ${S.dict.length}`; });
-    $('#w-body').innerHTML = body;
-    tidy($('#w-body'));
-    move($('#w-body'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }]);
-    return;
-  }
-  app.innerHTML = page('words', `${back('Мои записи')}${seg}<div id="w-body">${body}</div>`);
-  tidy(app);
-}
-
 // ---------- after a lesson ----------
 // the results and the homework are in files of their own (loadStudy). They are asked for ahead; if they are not here yet, the
 // teacher's light waits for them on an empty screen
@@ -117,47 +46,32 @@ const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => open
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
+// the thumb of a switch goes to the button that was pressed
+function slide(b) { const s = b.closest('.seg'); s.dataset.i = String([...s.children].indexOf(b)); for (const x of s.children) x.setAttribute('aria-checked', String(x === b)); }
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
 const ACT = {
   ...LAND,
   theme(b) { Theme.flip(b); },
-  // light, dark, or as the device has it
-  look(b, v) { S.theme = v; save(); Theme.put(); b.closest('.seg').dataset.i = String([...b.parentElement.children].indexOf(b)); for (const x of b.parentElement.children) x.setAttribute('aria-checked', String(x === b)); },
   acc(b) { toggleAcc(b); },
-  home() { renderHome(); toTop(); },
+  // the test that was asked for once more can be left as well
+  home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
   // the first lesson has a page of its own before it
-  start() { if (nextLesson() === TRIAL) Gate.open(); else startLesson(); },
+  start() {
+    if (nextLesson() === TRIAL) return Gate.open();
+    const fly = $('#td') && (S.answer === 'type' ? canHear() : canTalk()) && Today.leave();
+    startLesson();
+    if (fly) fly();
+  },
   'gate-who'(b, v) { Gate.who(v); },
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
   'gate-text'() { Gate.leave(true); },
-  settings() { renderSettings(); toTop(); },
-  words() { renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes'); toTop(); },
-  wtab(b, v) { renderWords(v); },
-  wdel(b, v) { dropWord(v); renderWords('dict'); },
   wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, ''); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
-  forget(b, v) { S.mem.facts.splice(Number(v), 1); save(); renderSettings(); },
-  teachers() { openTeachers(); },
-  lessons() { openLessons(); },
-  levels() { openLevels(); },
   'sheet-close'() { hideVeil(); },
-  teacher(b, v) { S.teacher = v; save(); if (S.screen === 'settings') return renderSettings(); hideVeil(); Land.choose(v); Land.who(v); },
-  // a known level skips the trial; "Не знаю" brings it back
-  level(b, v) { S.level = v; S.trial = v !== '?'; S.pick = null; save(); renderSettings(); },
-  retrial() { S.trial = false; S.pick = null; save(); renderHome(); toTop(); },
-  pick(b, v) { S.pick = v; save(); renderHome(); toTop(); },
   open(b, v) { const h = S.history[Number(v)]; if (h) { openReport(h); toTop(); } },
   // homework: from the results of its lesson, or of the last one from the main page
   hw() { openHomework(); },
   work(b, v) { openHomework(S.history.find(h => String(h.at) === v)); },
-  answer(b, v) {
-    S.answer = ANSWERS.some(x => x[0] === v) ? v : 'auto';
-    save();
-    const sg = b.closest('.seg'), ab = $('#ans-about');
-    sg.dataset.i = String(ANSWERS.findIndex(x => x[0] === S.answer));
-    for (const x of sg.children) x.setAttribute('aria-checked', String(x.dataset.v === S.answer));
-    if (ab) ab.textContent = ansAbout();
-  },
   // the card of a word
   'wp-close'() { closePop(); },
   'wp-add'() { if (pop && pop.en && pop.ru) { if (inDict(pop.en)) dropWord(pop.en); else addWord(pop.en, pop.ru, pop.phrase ? '' : pop.ctx); syncWadd(); repaintPop(pop); } },
@@ -229,6 +143,8 @@ const CALL = {
   pause() { openClock(false); pauseLesson(); },
   resume() { resumeLesson(); },
   clock() { openClock($('#menu').hidden); },
+  change() { openClock(false); openChange(); },
+  chg(L, b, v) { askChange(v); },
   tab(L, b, v) { const it = L.view.find(x => String(x.uid) === v); seen(L); if (!it) return; L.peek = null; L.front = it; paintBoard(); },
   pin(L, b, v) { pinBoard(v); },
   'win-x'(L, b, v) { closeWin(Number(v)); },

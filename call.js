@@ -16,11 +16,11 @@ function renderCall() {
       ${progHTML('c-prog', 'Ход урока')}
       ${LOGO}
       <div class="c-acts">
-        <button class="ib" id="c-notes" data-act="drawer" data-v="notes" aria-label="Конспект, задания и весь разговор" hidden>${IC.notes}</button>
+        <button class="ib" id="c-notes" data-act="drawer" data-v="notes" aria-label="Конспект, задания и весь разговор">${IC.notes}</button>
         ${themeBtn()}
         <button class="ib" id="c-clock" data-act="clock" aria-haspopup="menu" aria-expanded="false" aria-label="Время и пауза"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle class="ck0" cx="12" cy="12" r="8.5"/><circle class="ck1" id="ck1" cx="12" cy="12" r="8.5" pathLength="100"/><path d="M12 7.8V12l2.8 1.8"/></svg></button>
       </div>
-      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>осталось</span></div>${item('type', IC.kb, 'Написать', 'Написать ответ')}${item('ink', IC.draw, 'Рисовать', 'Нарисовать или написать от руки')}${item('drawer', IC.chat, 'Разговор', 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Пауза', 'Поставить урок на паузу')}${item('end', IC.end, 'Завершить', 'Завершить урок').replace('<button', '<button class="mn-e"')}</div>
+      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>осталось</span></div>${item('type', IC.kb, 'Написать', 'Написать ответ')}${item('ink', IC.draw, 'Рисовать', 'Нарисовать или написать от руки')}${item('change', IC.tune, 'Изменить', 'Изменить урок: темп, тему или язык')}${item('pause', IC.pause, 'Пауза', 'Поставить урок на паузу')}${item('end', IC.end, 'Завершить', 'Завершить урок').replace('<button', '<button class="mn-e"')}</div>
     </header>
     <section class="pins" id="pins" aria-label="Закреплённые карточки"></section>
     <main class="c-talk" id="c-talk">
@@ -50,8 +50,12 @@ function renderCall() {
     <div class="veil" id="veil" hidden></div>
   </div>`;
   Caps.start();
-  L.orb = window.Orb ? new Orb($('#c-light'), t.o, PREVIEW ? { mode: 'wait', max: PREVIEW === 'mac' ? 6e5 : 4.2e5, half: window.parent.innerWidth < 900 } : { mode: 'wait' }) : null;
-  placeLight(true);
+  // from the page of the student the light comes along
+  const lit = Today.lit;
+  Today.lit = null;
+  if (lit) { lit.c.id = 'c-light'; lit.c.className = 'c-light kept'; $('#c-light').replaceWith(lit.c); $('.call').classList.add('gl', 'from'); app.classList.remove('in'); lit.orb.set('wait'); }
+  L.orb = lit ? lit.orb : window.Orb ? new Orb($('#c-light'), t.o, PREVIEW ? { mode: 'wait', max: PREVIEW === 'mac' ? 6e5 : 4.2e5, half: window.parent.innerWidth < 900 } : { mode: 'wait' }) : null;
+  placeLight(!lit);
   Theme.put();
   paintBoard();
   paintMic();
@@ -452,6 +456,33 @@ function paintTimer(left) {
   if (c._k !== k) { c._k = k; c.style.strokeDashoffset = String(100 - k); }
   paintStages();
   if (drawerTab()) drawerWhen();
+}
+// the lesson as the student wants it now. The teacher hears about it at once and goes on in the new way
+function openChange() {
+  const L = S.L;
+  if (!L || L.ended || L.failed || L.paused) return;
+  const row = (v, x) => `<li><button data-act="chg" data-v="${v}">${x}</button></li>`;
+  openVeil(`<div class="sheet chg" role="dialog" aria-modal="true" aria-labelledby="chg-h"><header class="chg-t"><h3 id="chg-h">Изменить урок</h3><button class="ib" data-act="veil-close" aria-label="Закрыть">${IC.x}</button></header>
+    ${L.trial ? '' : `<section><h4>Сложность заданий</h4>${rulerHTML('chg-e', 'Сложность заданий', 3, L.ease + 1, 'Проще', 'Сложнее')}</section>`}
+    <section><h4>Язык преподавателя</h4>${rulerHTML('chg-m', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский')}</section>
+    ${L.trial ? '' : `<ul class="chg-l">${row('repeat', 'Объяснить ещё раз')}${row('talk', 'Просто поговорить')}<li><form class="chg-f"><input name="x" placeholder="Другая тема" maxlength="160" autocomplete="off" enterkeyhint="send" aria-label="Другая тема"><button class="ib" aria-label="Сменить тему">${IC.arrow}</button></form></li></ul>`}</div>`);
+  const f = $('.chg-f'), e = $('#chg-e');
+  if (f) f.addEventListener('submit', e => { e.preventDefault(); const x = f.x.value.trim(); if (x.length > 2) askChange('topic', x); });
+  // the hand comes to rest first, then the sheet goes away
+  const moved = (up, down) => (v, was) => setTimeout(() => { if ($('.chg')) askChange(v > was ? up : down, '', Math.abs(v - was)); }, calmMotion() ? 0 : 460);
+  if (e) new Ruler(e, v => ['Проще', 'Как сейчас', 'Сложнее'][v], moved('harder', 'easier'));
+  new Ruler($('#chg-m'), mixAbout, moved('more_english', 'more_russian'));
+}
+const CHANGED = { easier: 'Дальше будет проще', harder: 'Дальше будет сложнее', more_russian: 'Больше русского', more_english: 'Больше английского', repeat: 'Разберём ещё раз', talk: 'Дальше просто разговор' };
+// n: how many steps at once
+function askChange(what, topic = '', n = 1) {
+  const L = S.L, d = /harder|english/.test(what) ? n - 1 : 1 - n;
+  hideVeil();
+  if (!L || !Live.ready || L.ended || L.failed || L.paused) return;
+  if (d && /er$/.test(what)) setEase(L, L.ease + d); else if (d) S.mix = (S.mix || 0) + d;
+  seen(L);
+  say(L, () => `[The student has changed the lesson on the screen: ${topic ? `they want to talk about «${topic}»` : what.replace('_', ' ')}. ${changePlan(L, what, topic)}]`);
+  toast(topic ? 'Меняю тему' : CHANGED[what] || '');
 }
 function openClock(on) {
   const m = $('#menu'), b = $('#c-clock');
