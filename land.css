@@ -31,7 +31,7 @@
 .ln-glass::before,.lvs-t::before,.soc-r::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:.75px;background:var(--rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .ln-nav.on .ln-glass{opacity:1}
 .ln-bar>:not(.ln-glass){position:relative}
-.ln-logo{justify-self:start;padding:10px 0}
+.ln-logo{justify-self:start;display:flex;padding:10px 0}
 .ln-links{display:none}
 .ln-links a{padding:9px 13px;border-radius:12px;font-size:15.5px;font-weight:440;text-decoration:none;color:var(--ink2);transition:color .2s}
 @media (hover:hover){.ln-links a:hover{color:var(--ink)}}
@@ -40,6 +40,8 @@
 .ln-wide{display:none}
 .ln-go{min-height:40px;padding:0;margin:0;font-size:15.5px;max-width:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-width .6s var(--ease),padding .6s var(--ease),margin .6s var(--ease),opacity .3s,transform .45s var(--spring),visibility 0s .6s}
 .past .ln-go{max-width:120px;padding:0 18px;margin:0 2px 0 8px;opacity:1;visibility:visible;transition-delay:0s}
+@media (max-width:899px){.past .ln-go{margin-right:10px}}
+@media (max-width:359px){.past .ln-go{padding:0 13px;margin-left:0}}
 .ln-nav .menu{position:absolute;top:calc(100% + 8px);right:-8px;transform-origin:calc(100% - 26px) 0;background:var(--gs)}
 .ln-nav .menu button:first-child::before{display:none}
 @media (min-width:900px){.ln-nav{top:calc(18px + var(--sat))}.ln-bar{grid-template-columns:1fr auto 1fr;height:60px}.ln-glass{inset:0 -18px;border-radius:30px}.ln-links{display:flex;gap:2px}.ln-wide{display:inline-grid}.ln-more{display:none}}
@@ -74,12 +76,14 @@
 /* a phone: words on top, the device under them. It comes up when the walk through the lesson begins */
 @media (max-width:899px){
 .tx{top:calc(84px + var(--sat))}
+.tx h2{font-size:clamp(27px,8vw,31px)}
+.tx h2+p{font-size:clamp(16px,4.6vw,17px)}
 .ln-bars{top:calc(212px + var(--sat));left:0}
 .dv-phone{--ph:min((100svh - 262px)*1.13,128vw);--H:calc(var(--ph)/.598);height:var(--H);width:calc(var(--H)*.88);left:calc(50% - var(--H)*.352);top:calc(252px + var(--sat) - var(--H)*.029);transform:translate3d(0,calc((1 - var(--turn,0))*var(--drop,250px)),0)}
 .ln-tour.one .dv-phone{--ph:min(100svh - 200px,128vw)}
 .own h1{font-size:clamp(38px,10.6vw,56px)}
 }
-@media (max-width:899px) and (min-width:600px){.dv-phone{--ph:min((100svh - 300px)*1.05,88vw)}.tx h2{font-size:44px}.tx h2+p{font-size:20px}.hero h1{font-size:72px}.hero h1+p{font-size:20px}}
+@media (max-width:899px) and (min-width:600px){.dv-phone{--ph:min((100svh - 300px)*1.05,88vw)}.ln-bars{top:calc(228px + var(--sat))}.tx h2{font-size:41px}.tx h2+p{font-size:20px}.hero h1{font-size:72px}.hero h1+p{font-size:20px}}
 @media (min-width:900px){
 .tx{right:auto;top:50%;width:calc(50% - 12px);transform:translate3d(0,calc(-50% + 34px),0)}
 .tx.up{transform:translate3d(0,calc(-50% - 34px),0)}
