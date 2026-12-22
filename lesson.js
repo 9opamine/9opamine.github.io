@@ -10,6 +10,8 @@ const SLOT = { task: 'task', q: 'task', fix: 'fix', scene: 'scene', rule: 'rule'
 let cardSeq = 0;
 const isTask = it => !!it && (it.k === 'task' || it.k === 'q');
 const answered = it => it.state === 'ok' || it.state === 'bad';
+// a task that was answered wrong and left behind counts too: the score at the end is honest
+const tried = it => answered(it) || it.tries > 0 || !!it.again;
 const taskCard = (t, n, of) => ({ k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answer: t.a || '', hint: t.h || '', open: t.k === 'answer' || !t.a, review: !!t.review, state: null, tries: 0, picked: null });
 const goalCard = L => L.trial ? { k: 'goal', goal: L.pack.goal, title: 'Мини-урок' } : { k: 'goal', goal: L.pack.goal, title: L.lesson.t, n: L.lesson.n };
 const roleCard = (pk, L) => ({ k: 'role', scene: pk.role.scene, start: roleStart(pk.role, L), phrases: pk.role.phrases.slice() });
@@ -206,7 +208,8 @@ function afterCheck(L, it) {
   return `Marked wrong; the screen shows the right answer «${it.answer}». Say it, explain why in one short sentence and ask the student to say it once. ${nextTask(L)}`;
 }
 function nextTask(L) {
-  const i = L.tasks.findIndex((t, k) => !L.taskCards[k + 1]), j = i >= 0 ? i : L.tasks.findIndex((t, k) => L.taskCards[k + 1] && L.taskCards[k + 1].state === 'bad' && !L.taskCards[k + 1].again);
+  const weak = c => !!c && !c.again && (c.state === 'bad' || (c.state === 'try' && c !== L.on));
+  const i = L.tasks.findIndex((t, k) => !L.taskCards[k + 1]), j = i >= 0 ? i : L.tasks.findIndex((t, k) => weak(L.taskCards[k + 1]));
   if (!L.tasks.length) return '';
   return j >= 0 ? `When you go on, call show_task with number ${j + 1}${i < 0 ? ' (it was answered wrong before)' : ''}: the student does not see it before that.` : 'All tasks of the material are done: go on with tasks of your own (show_task with a prompt) or with the student\'s own sentences.';
 }
@@ -1180,7 +1183,7 @@ function taskStats(L) {
   // a trial has not chosen its tasks yet: the rest of the test and as many tasks as every level has
   const test = L.trial && !L.level ? Math.max(0, TEST_LEN - L.taskLog.filter(it => it.k === 'q').length) : 0;
   const pend = test + (L.tasks.length ? L.tasks.filter((t, i) => !L.taskCards[i + 1]).length : L.trial ? DEMO.A1.tasks.length : 0);
-  return { done: L.taskLog.filter(answered).length, all: L.taskLog.length + pend, pend };
+  return { done: L.taskLog.filter(tried).length, all: L.taskLog.length + pend, pend };
 }
 
 // ---------- the conversation so far ----------
