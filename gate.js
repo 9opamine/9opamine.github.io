@@ -181,7 +181,7 @@ const Gate = {
     this.step = step;
     const [k, h, p] = this.text(step, note);
     const who = step === 'ask' ? `<div class="g-who" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button role="radio" data-act="gate-who" data-v="${x.id}" aria-checked="${x.id === t.id}" aria-label="${x.ru}: ${x.tag.toLowerCase()}">${orbHTML(x)}<span>${x.ru}</span></button>`).join('')}</div>` : '';
-    const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button><p class="g-note">Браузер спросит разрешение</p></div>`
+    const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button>${note ? '' : '<p class="g-note">Браузер спросит разрешение</p>'}</div>`
       : step === 'hear' ? '<button class="link" data-act="gate-go">Начать без проверки</button>' : '';
     mid.innerHTML = `<p class="g-kick">${k}</p><h1>${h}</h1>${p ? `<p class="g-sub${note ? ' bad' : ''}">${esc(p)}</p>` : ''}${who}${foot}`;
     if (fresh) [...mid.children].forEach((n, i) => move(n, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: 50 * i, fill: 'backwards' }));
@@ -200,7 +200,7 @@ const Gate = {
   paint() { if (this.sun && this.sun.ok) this.sun.paint(this.colours(teacher())); },
   // the microphone is opened by the tap, so the browser lets the teacher's voice sound as well
   async mic() {
-    if (!canTalk()) return;
+    if (!canTalk()) return this.show('ask', NO_VOICE);
     Snd.init(newAudio());
     // when the microphone is allowed already, there is nothing to ask
     const late = setTimeout(() => { if (S.screen === 'gate' && this.step === 'ask') this.show('wait'); }, 450);

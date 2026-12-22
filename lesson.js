@@ -1215,11 +1215,8 @@ async function translateEntry(e) {
 // ---------- the course of the lesson ----------
 let vadBin = null;
 const loadVad = () => vadBin || (vadBin = fetch('vad.bin?v=' + VERSION).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
-function canTalk() {
-  if ((window.AudioContext || window.webkitAudioContext) && window.AudioWorkletNode && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket) return true;
-  alert('Этот браузер не умеет живой голос. Открой страницу в новой версии Safari или Chrome.');
-  return false;
-}
+const canTalk = () => !!((window.AudioContext || window.webkitAudioContext) && window.AudioWorkletNode && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket);
+const NO_VOICE = 'Этот браузер не умеет живой голос. Открой сайт в Safari или Chrome.';
 // made inside a tap: only then the browser lets the page sound
 function newAudio() {
   const ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
@@ -1229,7 +1226,7 @@ function newAudio() {
 }
 // early: what the page before the first lesson has already asked the server for
 function startLesson(early) {
-  if (!canTalk()) return;
+  if (!canTalk()) return openVeil(sheet('dialog', 'Нужен другой браузер', NO_VOICE, '<button class="btn wide" data-act="sheet-close">Понятно</button>'));
   if (!Snd.warm) { Snd.stop(); Snd.init(newAudio()); }
   const lesson = nextLesson(), trial = lesson === TRIAL;
   const L = S.L = {
@@ -1285,11 +1282,19 @@ function pttUp() {
   L.pttEnd = setTimeout(() => { if (S.L === L && L.ear) L.ear.release(); paintMic(); }, 300);
   if (tap) toast('Держи кнопку, пока говоришь');
 }
+// why there is no microphone, and what to do about it in this browser. The exact reason goes to the console
 function micError(err) {
-  const n = err && err.name;
-  if (n === 'NotAllowedError' || n === 'SecurityError') return 'Нет доступа к микрофону. Разреши его для этого сайта: в Safari нажми «аА» в адресной строке → Настройки веб-сайта → Микрофон → Разрешить, и начни урок снова.';
-  if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'Микрофон не найден. Подключи наушники с микрофоном или проверь настройки телефона.';
-  return 'Не получилось включить микрофон' + (err && err.message ? ': ' + err.message : '.');
+  const n = err && err.name, x = String((err && err.message) || ''), ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  console.warn('Микрофон:', n, x);
+  if (n === 'NotAllowedError' || n === 'SecurityError') {
+    if (/dismiss/i.test(x)) return 'Без микрофона урок не начнётся. Нажми «Разрешить», когда браузер спросит.';
+    if (/system/i.test(x)) return 'Браузеру закрыт доступ к микрофону. Включи его в настройках компьютера, в разделе «Микрофон».';
+    if (ios && /CriOS|FxiOS|EdgiOS|YaBrowser|OPT\//.test(ua)) return 'Браузеру закрыт доступ к микрофону. Открой «Настройки» телефона, выбери этот браузер и включи микрофон.';
+    return 'Сайту закрыт доступ к микрофону. Нажми на значок слева от адреса сайта, разреши микрофон и попробуй ещё раз.';
+  }
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'Микрофон не найден. Подключи его или наушники с микрофоном и попробуй ещё раз.';
+  if (n === 'NotReadableError' || n === 'AbortError') return 'Микрофон занят другой программой. Закрой её и попробуй ещё раз.';
+  return 'Не получилось включить микрофон. Обнови страницу или открой сайт в другом браузере.';
 }
 function startClock() {
   const L = S.L;
