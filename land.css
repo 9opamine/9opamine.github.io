@@ -56,6 +56,7 @@
 .ln-go{min-height:40px;padding:0;margin:0;font-size:15.5px;max-width:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-width .6s var(--ease),padding .6s var(--ease),margin .6s var(--ease),opacity .3s,transform .45s var(--spring),visibility 0s .6s}
 .past .ln-go{max-width:120px;padding:0 18px;margin:0 2px 0 8px;opacity:1;visibility:visible;transition-delay:0s}
 .ln-nav .menu{position:absolute;top:calc(100% + 8px);right:-8px;transform-origin:calc(100% - 26px) 0;background:var(--gs)}
+.ln-nav .menu button{justify-content:space-between}
 .ln-nav .menu button:first-child::before{display:none}
 [data-theme=light] .on-d,[data-theme=dark] .on-l{display:none}
 .menu .thb{display:grid;pointer-events:none}

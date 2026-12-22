@@ -228,12 +228,10 @@
       for (;;) {
         if (drawerTab() !== 'notes') await tap('#c-notes');
         await wait(2.6);
-        await tap('#drawer .d-row');
-        await wait(3.4);
-        L.peek = null;
-        paintBoard();
-        await tap('#c-notes');
-        await wait(1.6);
+        await tap('#drawer .nc:nth-child(2) h3 button');
+        await wait(3);
+        await tap('#drawer .nc:nth-child(3) h3 button');
+        await wait(2.6);
         await tap('#drawer .seg button:nth-child(3)');
         await wait(3);
         await tap('#drawer .seg button:nth-child(1)');

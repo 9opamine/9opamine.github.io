@@ -110,7 +110,7 @@ const DEMO = {
     [['job', 'работа'], ['from', 'из (откуда)'], ['married', 'женат, замужем'], ['friend', 'друг, подруга'], ['city', 'город']],
     [['choose', 'I ___ a manager.', ['am', 'is', 'are'], 'am', 'I → am'],
       ['choose', 'My brother ___ a driver.', ['am', 'is', 'are'], 'is', 'brother — это he → is'],
-      ['choose', 'They ___ at home now.', ['am', 'is', 'are'], 'are', 'they → are'],
+      ['pick', 'С какими словами нужно is?', ['she', 'they', 'my brother', 'we'], 'she | my brother', 'is — это он, она или оно'],
       ['translate', 'Она врач.', [], 'She is a doctor.', 'she → is, и не забудь a перед профессией'],
       ['answer', 'Where are you from? What is your job?', [], "I'm from … . I'm a … .", 'Начни с I am / I\'m']],
     { scene: 'Вечеринка: ты знакомишься с новым человеком', start: "Hi! I'm {name}. I'm from London. And you?", phrases: ["I'm …", "I'm from …", "I'm a …", 'Nice to meet you!'] },
@@ -120,7 +120,7 @@ const DEMO = {
     { title: 'Частые неправильные глаголы', cols: ['сейчас', 'в прошлом', 'перевод'], rows: [['go', 'went', 'идти, ехать'], ['see', 'saw', 'видеть'], ['buy', 'bought', 'покупать'], ['meet', 'met', 'встречать'], ['eat', 'ate', 'есть']] },
     [['last weekend', 'в прошлые выходные'], ['yesterday', 'вчера'], ['ago', 'назад (two days ago)'], ['trip', 'поездка']],
     [['choose', 'Last Sunday I ___ to the park.', ['go', 'went', 'gone'], 'went', 'Прошлое время: go → went'],
-      ['choose', 'We ___ a great film last night.', ['see', 'saw', 'seen'], 'saw', 'see → saw'],
+      ['pick', 'Где здесь прошедшее время?', ['went', 'buy', 'saw', 'meet'], 'went | saw', 'go → went, see → saw'],
       ['choose', '___ you buy anything yesterday?', ['Do', 'Did', 'Were'], 'Did', 'Вопрос в прошлом — с did'],
       ['fix', "I didn't went to work.", [], "I didn't go to work.", "После didn't глагол в начальной форме"],
       ['translate', 'В субботу я встретил старого друга.', [], 'On Saturday I met an old friend.', 'meet → met']],
@@ -132,7 +132,7 @@ const DEMO = {
     [['ever', 'когда-нибудь'], ['never', 'никогда'], ['already', 'уже'], ['yet', 'ещё (не)'], ['achievement', 'достижение']],
     [['choose', 'I ___ to Japan twice.', ['have been', 'was', 'went'], 'have been', 'Опыт без точного времени'],
       ['choose', 'She ___ her job last year.', ['has changed', 'changed', 'changes'], 'changed', 'last year — точное время'],
-      ['choose', '___ you ever tried sushi?', ['Did', 'Have', 'Were'], 'Have', 'ever → Present Perfect'],
+      ['pick', 'Какие слова просят Present Perfect?', ['ever', 'yesterday', 'already', 'in 2019'], 'ever | already', 'Точное время — это Past Simple'],
       ['fix', 'I have seen this film yesterday.', [], 'I saw this film yesterday.', 'yesterday — это точное время'],
       ['answer', 'What is something interesting you have done? When did you do it?', [], "I've … . I did it … ago.", 'Сначала опыт, потом — когда']],
     { scene: 'Собеседование: тебя спрашивают об опыте работы', start: 'So, tell me about your experience. What have you worked on?', phrases: ["I've worked as …", "I've been … for … years", 'In 2021 I …', "I've never …, but I …"] },
@@ -143,7 +143,7 @@ const DEMO = {
     [['regret', 'сожалеть'], ['opportunity', 'возможность'], ['turn down', 'отказаться от'], ['make it', 'успеть']],
     [['choose', 'If I ___ about the party, I would have come.', ['knew', 'had known', 'would know'], 'had known', 'После if — had + V3'],
       ['choose', 'She would have passed the exam if she ___ harder.', ['studied', 'had studied', 'would study'], 'had studied', 'Прошлое, которого не было'],
-      ['choose', "If we hadn't taken a taxi, we ___ on time.", ["wouldn't arrive", "wouldn't have arrived", "didn't arrive"], "wouldn't have arrived", 'Итог: would have + V3'],
+      ['pick', 'Чем закончить: If I had known, …?', ['I would have come', 'I will come', "I'd have told you", 'I had told you'], "I would have come | I'd have told you", 'Итог: would have + V3'],
       ['fix', 'If I would have known, I would have helped you.', [], 'If I had known, I would have helped you.', 'После if would не ставим'],
       ['answer', 'Think of a decision in your life. What would have happened if you had chosen differently?', [], 'If I had …, I would have … .', 'If I had …, I would have …']],
     { scene: 'Разговор с другом о том, что могло сложиться иначе', start: "Sometimes I think about my first job. If I hadn't taken it, my life would have been so different. What about you?", phrases: ['If I had …, I would have …', "I wouldn't have … if …", 'Looking back, I …', 'I regret …'] },
@@ -154,7 +154,7 @@ const DEMO = {
     [['rarely', 'редко'], ['seldom', 'редко (книжн.)'], ['no sooner … than', 'едва … как'], ['under no circumstances', 'ни в коем случае']],
     [['choose', 'Never ___ such a beautiful view.', ['I have seen', 'have I seen', 'I saw'], 'have I seen', 'После Never — как в вопросе'],
       ['choose', 'Rarely ___ a chance like this.', ['we get', 'do we get', 'we got'], 'do we get', 'Нужен вспомогательный глагол do'],
-      ['choose', 'Hardly ___ when it started to rain.', ['had we arrived', 'we had arrived', 'did we arrive'], 'had we arrived', 'Hardly had … when'],
+      ['pick', 'После каких слов порядок как в вопросе?', ['Never', 'Usually', 'Rarely', 'Maybe'], 'Never | Rarely', 'Это слова с отрицанием'],
       ['fix', 'Not only she speaks French, but she also speaks Chinese.', [], 'Not only does she speak French, but she also speaks Chinese.', 'После Not only — does she'],
       ['answer', 'Make a sentence about your work that starts with "Not only".', [], 'Not only do I …, but I also … .', 'Not only do I …, but I also …']],
     { scene: 'Встреча: ты убеждаешь команду принять твою идею', start: 'Thanks for joining. So, why should we change our process now? Convince me.', phrases: ['Not only would it …, but it would also …', 'Never have we had …', 'Under no circumstances should we …', 'What we need is …'] },
@@ -173,18 +173,18 @@ const PACK_SYS = `You write the material for one 50-minute English lesson for a 
 - rule: title (the grammar point in English, short), 3 or 4 short lines in Russian that explain the rule simply, with English forms inside; example: one natural English sentence with today's grammar; hook: one short memory trick in Russian, at most 100 characters, best of all tied to the scene, e.g. "Решил заранее — going to, решил прямо сейчас — will: как Том с пиццей".
 - table: the forms or patterns: 3 columns, 3 to 5 rows; every row is one string with exactly 3 cells separated by " | ".
 - words: 7 useful words or phrases for today's topic, with Russian translations.
-- tasks: 10 tasks from easy to hard, in this order: 3 "choose" (an English sentence with ___ and exactly 3 options, one correct), 2 "fill" (an English sentence with ___ and the verb in brackets at the end, e.g. "She ___ to work every day. (go)"; answer: the missing words only), 2 "translate" (prompt: a Russian sentence; answer: a natural English translation), 1 "fix" (an English sentence with one typical mistake of Russian speakers; answer: the corrected sentence), 2 "answer" (an open wh-question to the student about their own life that needs today's grammar, never a yes/no question; answer: a short model answer). Each task has a short hint in Russian that helps without giving the answer away. Every sentence must be complete and make sense with the answer in place. Use what you know about the student, but vary the situations.
+- tasks: 10 tasks, in this order: 2 "choose" (an English sentence with ___ and exactly 3 options, one correct); 1 "pick" (a short question in Russian about today's grammar, 4 or 5 short options in English, two or three of them right; answer: the right options with " | " between them, e.g. "Где прошедшее время?", options went, buy, saw, meet, answer "went | saw"); 2 "fill" (an English sentence with ___ and the verb in brackets at the end, e.g. "She ___ to work every day. (go)"; answer: the missing words only); 1 "translate" (prompt: a Russian sentence; answer: a natural English translation); 1 "fix" (an English sentence with one typical mistake of Russian speakers; answer: the corrected sentence); 1 "draw" (a picture dictation: one or two short English sentences with today's grammar that describe something anyone can draw in half a minute, e.g. "A cat is sleeping under the table."; answer: what must be seen in the drawing, in English); 1 "answer" (an open wh-question to the student about their own life that needs today's grammar, never a yes/no question; answer: a short model answer); 1 "write" (prompt in Russian: a short text from real life to type, two or three sentences, that needs today's grammar: a message, a note, a post; answer: a model text in English). Each task has a short hint in Russian that helps without giving the answer away. Every sentence must be complete and make sense with the answer in place. Use what you know about the student, but vary the situations.
 - role: a role-play for the end of the lesson where the student needs today's grammar: scene (one sentence in Russian: where we are and who is who), first_line (the tutor's first line in English, a question), phrases (4 useful phrases in English with today's grammar, with … where the student adds their own words).`;
+const KINDS = ['choose', 'pick', 'fill', 'translate', 'fix', 'answer', 'write', 'draw'], FREE = ['answer', 'write', 'draw'];
 const PACK_SCHEMA = { type: 'OBJECT', properties: {
   goal: { type: 'STRING' },
   scene: { type: 'OBJECT', properties: { title: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['title', 'lines'], propertyOrdering: ['title', 'lines'] },
   rule: { type: 'OBJECT', properties: { title: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' } }, example: { type: 'STRING' }, hook: { type: 'STRING' } }, required: ['title', 'lines', 'example', 'hook'], propertyOrdering: ['title', 'lines', 'example', 'hook'] },
   table: { type: 'OBJECT', properties: { title: { type: 'STRING' }, columns: { type: 'ARRAY', items: { type: 'STRING' } }, rows: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['title', 'columns', 'rows'] },
   words: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ru: { type: 'STRING' } }, required: ['en', 'ru'] } },
-  tasks: { type: 'ARRAY', items: { type: 'OBJECT', properties: { kind: { type: 'STRING', enum: ['choose', 'fill', 'translate', 'fix', 'answer'] }, prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } }, answer: { type: 'STRING' }, hint: { type: 'STRING' } }, required: ['kind', 'prompt', 'answer', 'hint'] } },
+  tasks: { type: 'ARRAY', items: { type: 'OBJECT', properties: { kind: { type: 'STRING', enum: KINDS }, prompt: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } }, answer: { type: 'STRING' }, hint: { type: 'STRING' } }, required: ['kind', 'prompt', 'answer', 'hint'] } },
   role: { type: 'OBJECT', properties: { scene: { type: 'STRING' }, first_line: { type: 'STRING' }, phrases: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['scene', 'first_line', 'phrases'] }
 }, required: ['goal', 'scene', 'rule', 'table', 'words', 'tasks', 'role'], propertyOrdering: ['goal', 'scene', 'rule', 'table', 'words', 'tasks', 'role'] };
-const KINDS = ['choose', 'fill', 'translate', 'fix', 'answer'];
 // what the text model wrote, checked: a task that cannot work is left out; too few tasks and there is no material
 function cleanPack(j) {
   if (!j || typeof j !== 'object') return null;
@@ -196,9 +196,10 @@ function cleanPack(j) {
   const tasks = a(j.tasks, 12).map(x => {
     if (!x || typeof x !== 'object') return null;
     const k = KINDS.includes(x.kind) ? x.kind : 'answer', p = s(x.prompt, 220), ans = s(x.answer, 220);
-    const o = k === 'choose' ? a(x.options, 4).map(y => s(y, 60)).filter(Boolean) : [];
-    if (!p || (k !== 'answer' && !ans)) return null;
+    const o = k === 'choose' || k === 'pick' ? a(x.options, 6).map(y => s(y, 60)).filter(Boolean) : [];
+    if (!p || (!FREE.includes(k) && !ans)) return null;
     if (k === 'choose' && (o.length < 2 || o.filter(y => norm(y) === norm(ans)).length !== 1)) return null;
+    if (k === 'pick') { const all = manyOf(ans); if (o.length < 3 || all.length < 2 || all.length >= o.length || !all.every(y => o.some(z => norm(z) === norm(y)))) return null; }
     if ((k === 'choose' || k === 'fill') && !/_{2,}/.test(p)) return null;
     return { k, p, o, a: ans, h: s(x.hint, 160) };
   }).filter(Boolean);
@@ -227,7 +228,7 @@ async function makePack(ls) {
 }
 // the next lesson's material is written ahead, while the student is on the home screen or reads the report;
 // material written before the scenes came in is written again, and if that fails the old one still works
-const PACK_V = 2;
+const PACK_V = 3;
 function prepPack(ls) {
   if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
   const old = S.packs[ls.key];
@@ -254,7 +255,7 @@ function reviewTasks() {
   return out;
 }
 // the material as the teacher reads it
-const kindEn = { choose: 'choose', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
+const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
 const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review ? ' (a mistake from an earlier lesson)' : ''}`;
 function packText(pk, L) {
   const out = [];

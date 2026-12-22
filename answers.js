@@ -12,16 +12,17 @@ function sameAnswer(said, right) {
   for (const w of b) { const i = pool.indexOf(w); if (i >= 0) { hit++; pool.splice(i, 1); } }
   return hit / b.length >= 0.85 && hit / a.length >= 0.7;
 }
-// which of the options the student said: the longest first, so "will have" is not also "have"
-function saidOption(it, x) {
+// the options the student has named: the longest first, so "will have" is not also "have"
+function saidOptions(it, x) {
   let s = ` ${cmpNorm(x)} `;
   const hit = [];
   for (const o of it.options.slice().sort((p, q) => q.length - p.length)) {
     const w = ` ${cmpNorm(o)} `;
-    if (w.trim() && s.includes(w)) { hit.push(o); s = s.split(w).join(' # '); }
+    if (w.trim() && s.includes(w)) { hit.push(it.options.indexOf(o)); s = s.split(w).join(' # '); }
   }
-  return hit.length === 1 ? hit[0] : null;
+  return hit.sort((a, b) => a - b);
 }
+const saidOption = (it, x) => { const h = saidOptions(it, x); return h.length === 1 ? it.options[h[0]] : null; };
 
 // ---------- a short word written down one sound off, or in Russian letters: «вент» is "went" ----------
 const RU_LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'o', ж: 'j', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: '%', ш: '%', щ: '%', ы: 'i', э: 'e', ю: 'u', я: 'a' };

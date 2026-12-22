@@ -125,6 +125,8 @@ if (deviceDark.addEventListener) deviceDark.addEventListener('change', () => The
 const themeBtn = (cls = 'ib') => `<button class="${cls} thb" type="button" data-act="theme">${IC.sun}${IC.moon}</button>`;
 // a thin line that fills with a lit end: how far the lesson has gone, how much of a page has been read.
 // After "Scroll Progress" of SmoothUI (MIT, see LICENSES.md)
+// where a text will come: soft lines of its size, the last one shorter
+const skelHTML = (n = 2, cls = '') => `<span class="skel ${cls}" role="img" aria-label="Загрузка">${Array.from({ length: n }, (_, i) => `<i style="width:${n === 1 ? 62 : i === n - 1 ? 46 : 94 - i % 3 * 9}%"></i>`).join('')}</span>`;
 const progHTML = (id, label) => `<div class="prog" id="${id}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>`;
 function setProg(el, k, name = '') {
   if (!el) return;
@@ -361,10 +363,10 @@ function closePop() {
 function popHTML(p) {
   const on = !!p.en && inDict(p.en), canAdd = !!p.en && (!p.phrase || p.en.split(/\s+/).length <= 4);
   const head = p.phrase ? `<p class="src">${esc(p.word)}</p>` : `<b>${esc(p.word)}${p.en && p.en.toLowerCase() !== p.word.toLowerCase() ? ` <span class="soft">→ ${esc(p.en)}</span>` : ''}</b>`;
-  const ru = p.ru ? esc(p.ru) : p.err ? 'Не получилось перевести. Нажми ещё раз.' : 'Перевожу…';
+  const ru = p.ru ? esc(p.ru) : p.err ? 'Не получилось перевести. Нажми ещё раз.' : skelHTML(1);
   const add = canAdd ? `<button class="btn gray" data-act="wp-add" aria-pressed="${on}" ${p.ru ? '' : 'disabled'}>${on ? IC.check : IC.plus}<span>${on ? 'В словаре' : 'В словарь'}</span></button>` : '';
   const line = p.phrase || (p.entry && p.entry.tr && !p.entry.trHide) ? '' : `<button class="btn gray" data-act="wp-line">${IC.tr}<span>Вся фраза</span></button>`;
-  return `<div class="wp-h">${head}<button class="wp-x" data-act="wp-close" aria-label="Закрыть">${IC.x}</button></div><p class="wp-ru${p.ru ? '' : ' wait'}">${ru}</p>${p.line ? `<p class="wp-line">${esc(p.line)}</p>` : ''}${add || line ? `<div class="wp-acts">${add}${line}</div>` : ''}`;
+  return `<div class="wp-h">${head}<button class="wp-x" data-act="wp-close" aria-label="Закрыть">${IC.x}</button></div><p class="wp-ru${p.ru ? '' : ' wait'}">${ru}</p>${p.line === true ? `<p class="wp-line">${skelHTML(2)}</p>` : p.line ? `<p class="wp-line">${esc(p.line)}</p>` : ''}${add || line ? `<div class="wp-acts">${add}${line}</div>` : ''}`;
 }
 function placePop(el, r) {
   const w = el.offsetWidth, h = el.offsetHeight, foot = S.L && !matchMedia('(min-width:1000px)').matches ? $('.c-foot') : null;

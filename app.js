@@ -67,7 +67,7 @@ function renderReport(rep, fresh = false) {
   const words = rep.words.length ? `<div class="ws" data-tr>${rep.words.map(w => `<div class="w2"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>` : '';
   const talk = rep.log.length ? `<div class="d-talk" data-tr>${rep.log.map(x => x.r === 't' ? `<div class="m-t"><p class="t-line">${esc(x.x)}</p>${x.tr ? `<p class="tr">${esc(x.tr)}</p>` : ''}</div>` : `<div class="m-s"><span class="bub">${esc(x.x)}</span></div>`).join('')}</div>` : '';
   const added = (rep.added || []).map(a => `<div class="mk"><p class="now">${esc(a.t)}</p><small>${esc(a.why || a.g)}</small></div>`).join('');
-  const notes = (rep.notes || []).map(noteById).filter(Boolean).map(x => `<div class="nt k-${x.k}"><p class="kick">${KIND[x.k] || ''}</p>${noteHTML(x)}</div>`).join('');
+  const notes = (rep.notes || []).map(noteById).filter(Boolean).map(x => `<div class="nt">${noteBox(x)}</div>`).join('');
   const facts = (rep.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
   const n = rep.total || 0, count = (x, k) => `${x}<small>${k}</small>`;
   let head, body;
@@ -144,7 +144,7 @@ function renderWords(tab = 'dict') {
       if (!g) groups.push(g = { lesson: n.lesson, lt: n.lt, at: n.at, items: [] });
       g.items.push(n);
     }
-    body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt k-${n.k}" data-tr><p class="kick">${KIND[n.k] || ''}</p>${noteHTML(n)}</div>`).join('')}`).join('')
+    body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt" data-tr>${noteBox(n)}</div>`).join('')}`).join('')
       : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые преподаватель показывает на доске, сохраняются сюда сами.</small></div>`;
   } else {
     body = S.dict.length ? `<div class="group wl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
@@ -212,7 +212,7 @@ const ACT = {
     if (pop.entry) { const en = pop.entry; closePop(); return void translateEntry(en); }
     if (pop.line) return;
     const p = pop;
-    p.line = 'Перевожу фразу…';
+    p.line = true;
     repaintPop(p);
     trText(p.ctx).then(x => { p.line = x; }).catch(() => { p.line = 'Не получилось перевести фразу.'; }).then(() => repaintPop(p));
   },
@@ -226,12 +226,28 @@ const CALL = {
     const o = it.options[oi], ok = cmpNorm(o) === cmpNorm(it.answer);
     // a tap on a card that is not the one the teacher talks about brings it back into the talk
     if (L.on !== it) { L.on = it; L.front = it; }
+    // several answers: each tap adds one or takes it away, the button under them sends the answer
+    if (it.answers) { it.sel = it.sel.includes(oi) ? it.sel.filter(i => i !== oi) : [...it.sel, oi].sort((p, q) => p - q); seen(L); return paintBoard(); }
     it.picked = oi;
     L.saidAt = Date.now();
     L.confused = 0;
     seen(L);
+    // the app does not know the answer: the teacher judges
+    if (!it.answer) { paintBoard(); return void say(L, `[The student tapped the answer «${o}» on the screen. Judge it and call check first.]`); }
     verdict(L, it, ok, 'tap');
-    say(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
+    const go = () => say(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
+    // in the test the next question takes the place of this one: the student sees first what they have chosen
+    if (it.k === 'q') setTimeout(() => { if (S.L === L && !L.ended && !L.paused && answered(it) && L.on === it) go(); }, 520); else go();
+  },
+  'opts-ok'(L, b, v) {
+    const it = L.view.find(x => String(x.uid) === v);
+    if (!it || answered(it) || !it.sel.length || L.failed || L.paused) return;
+    const ok = allGood(it, it.sel), x = selText(it, it.sel);
+    L.saidAt = Date.now();
+    L.confused = 0;
+    seen(L);
+    verdict(L, it, ok, 'tap');
+    say(L, () => `[The student chose «${x}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
   },
   confused(L) {
     if (!Live.ready) return;
@@ -259,7 +275,29 @@ const CALL = {
   'win-float'(L, b, v) { winDock(Number(v), false); },
   drawer(L, b, v) { openDrawer(v); },
   'drawer-close'() { closeDrawer(); },
-  note(L, b, v) { const n = noteById(Number(v)); if (!n) return; L.peek = { ...noteItem(n), uid: 'n' + n.id, peek: true }; seen(L); closeDrawer(); paintBoard(); },
+  // a note in the notebook opens where it stands
+  nc(L, b, v) { toggleAcc(b); L.nopen = b.closest('.nc').classList.contains('open') ? Number(v) : 0; seen(L); $('#drawer')._h = ''; },
+  'note-pin'(L, b, v) {
+    const n = noteById(Number(v));
+    if (!n) return;
+    const fly = pinItem(L, noteItem(n), b.closest('.nc'));
+    seen(L);
+    if (!fly) return;
+    if (!pc()) closeDrawer();
+    paintBoard(); paintDrawer();
+    fly();
+  },
+  // the teacher goes over the note again, with the card on the board
+  'note-ask'(L, b, v) {
+    const n = noteById(Number(v));
+    if (!n || L.failed || L.paused) return;
+    L.peek = { ...noteItem(n), uid: 'n' + n.id, peek: true };
+    seen(L);
+    closeDrawer();
+    paintBoard();
+    say(L, MSG.again(n));
+  },
+  'tl-tr'(L, b, v) { const e = L.log.find(x => x.id === v); if (!e) return; translateEntry(e).then(() => paintDrawer()); paintDrawer(); },
   tk(L, b, v) {
     const it = L.taskLog.find(x => String(x.uid) === v);
     if (!it) return;
@@ -436,7 +474,7 @@ window.addEventListener('resize', () => {
     Caps.size();
     placeLight();
     paintBoard();
-    if ($('#b-view')._cur) tails($('#b-view')._cur);
+    if ($('#b-view')._cur) { cutOpts($('#b-view')); tails($('#b-view')._cur); }
   }, 80);
 });
 // the lesson waits while the app is in the background, so no minutes are lost

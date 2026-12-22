@@ -12,7 +12,11 @@ const isTask = it => !!it && (it.k === 'task' || it.k === 'q');
 const answered = it => it.state === 'ok' || it.state === 'bad';
 // a task that was answered wrong and left behind counts too: the score at the end is honest
 const tried = it => answered(it) || it.tries > 0 || !!it.again;
-const taskCard = (t, n, of) => ({ k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answer: t.a || '', hint: t.h || '', open: t.k === 'answer' || !t.a, review: !!t.review, state: null, tries: 0, picked: null });
+// open: only the teacher can say whether the answer is good
+function taskCard(t, n, of) {
+  const all = t.k === 'pick' ? manyOf(t.a) : null;
+  return { k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answers: all, answer: all ? all.join(', ') : t.a || '', hint: t.h || '', open: FREE.includes(t.k) || !t.a, review: !!t.review, state: null, tries: 0, picked: null, sel: [], bad: [], sent: '' };
+}
 const goalCard = L => L.trial ? { k: 'goal', goal: L.pack.goal, title: 'Мини-урок' } : { k: 'goal', goal: L.pack.goal, title: L.lesson.t, n: L.lesson.n };
 const roleCard = (pk, L) => ({ k: 'role', scene: pk.role.scene, start: roleStart(pk.role, L), phrases: pk.role.phrases.slice() });
 const sceneCard = sc => ({ k: 'scene', title: sc.title, lines: sc.lines.slice(), hook: sc.hook || '' });
@@ -152,7 +156,7 @@ function withdraw(L, it) {
   if (L.on === it) L.on = null;
 }
 const GAP = 'at the three dots stop for half a second in silence and say nothing in their place';
-const readIt = it => `${/_{2,}/.test(it.prompt) ? `Read it aloud: ${GAP}` : 'Read it aloud'}${it.options.length ? '; then name the options' : ''}. Then stop and wait for the answer.`;
+const readIt = it => it.kind === 'pick' ? 'Read the question aloud, name the options and say that more than one is right. Then stop and wait for the answer.' : `${/_{2,}/.test(it.prompt) ? `Read it aloud: ${GAP}` : 'Read it aloud'}${it.options.length ? '; then name the options' : ''}. Then stop and wait for the answer.`;
 const askLine = it => it.talk
   ? `The last question of the test is a talk, it is on the screen: «${it.prompt}» Ask it, then listen and do not interrupt. If the student says only a few words, ask one short question more. Then call check with level: the level of English you have just heard.`
   : `Question ${it.n} of the test is on the screen: «${dots(it.prompt)}»${optList(it)}. ${readIt(it)}`;
@@ -163,14 +167,14 @@ const testDone = L => { const m = missed(L); return `The test is over.${m.length
 // ---------- answers: checked by the app or by the teacher ----------
 // what the student sees stays as it was until the words about it are heard
 function hold(L, it, run) {
-  const was = { state: it.state, tries: it.tries, picked: it.picked };
+  const was = { state: it.state, tries: it.tries, picked: it.picked, sel: it.sel, bad: it.bad, sent: it.sent };
   if (!it.v) it.v = was;
   run();
   later(L, () => { it.v = null; paintBoard(); paintTasks(); });
 }
 const vis = it => it.v || it;
 function verdict(L, it, ok, by, talk) {
-  const was = { state: it.state, tries: it.tries, picked: it.picked, by: it.by }, sum = { right: L.right, wrong: L.wrong, tested: L.tested.map(x => ({ ...x })), lastCheck: L.lastCheck };
+  const was = { state: it.state, tries: it.tries, picked: it.picked, sel: it.sel, bad: it.bad, sent: it.sent, by: it.by }, sum = { right: L.right, wrong: L.wrong, tested: L.tested.map(x => ({ ...x })), lastCheck: L.lastCheck };
   if (by === 'teacher') undoable(L, () => { Object.assign(it, was, { v: null }); Object.assign(L, sum); });
   L.lastCheck = { it, by, at: Date.now(), log: by === 'tap' ? null : lastS(L), tries: was.tries, right: sum.right, wrong: sum.wrong, tested: sum.tested };
   const mark = () => {
@@ -183,6 +187,7 @@ function verdict(L, it, ok, by, talk) {
     if (ok) { it.state = 'ok'; L.right++; }
     else {
       it.tries++;
+      if (it.answers) keepGood(it);
       it.state = it.k === 'q' || it.open || it.tries >= 2 ? 'bad' : 'try';
       if (it.state === 'bad' && it.k === 'task') L.wrong++;
     }
@@ -203,6 +208,7 @@ function afterCheck(L, it) {
     return `Do not explain and do not say whether it was right: one neutral word ("Okay", "Thank you"), then the next question. ${askLine(n)}`;
   }
   if (it.state === 'ok') return `Marked right. ${nextTask(L)}`;
+  if (it.state === 'try' && it.answers) return `Marked as a first try. ${it.bad.length ? 'The screen shows which of the chosen ones do not fit. ' : `Right so far, but ${it.answers.length - it.sel.length} more fit. `}Give a hint in your own words, do not name the answer, and wait: the student corrects it.`;
   if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words, let the student try once more, and wait.`;
   if (it.open) return `Marked. ${nextTask(L)}`;
   return `Marked wrong; the screen shows the right answer «${it.answer}». Say it, explain why in one short sentence and ask the student to say it once. ${nextTask(L)}`;
@@ -217,6 +223,7 @@ function nextTask(L) {
 function autoCheck(L, x) {
   const it = L.on;
   if (!isTask(it) || !x || answered(it) || it.open || !it.answer || x.split(/\s+/).length > 16) return;
+  if (it.answers) { const set = saidOptions(it, x); if (allGood(it, set)) { it.sel = set; verdict(L, it, true, 'app'); } return; }
   const o = it.options.length ? saidOption(it, x) : null;
   if (!(it.options.length ? o && cmpNorm(o) === cmpNorm(it.answer) : sameAnswer(x, it.answer))) return;
   if (o) it.picked = it.options.indexOf(o);
@@ -248,7 +255,7 @@ function takeBack(L, said, c = lastDone(L, L.utt && L.utt.log)) {
     return said ? `The student was heard wrong. What they really said: «${said}». Believe them, forget the wrong version and answer that.` : 'The student was heard wrong. Believe them: say sorry in two or three words and ask them to say it once more.';
   }
   const it = c.it;
-  Object.assign(it, { state: null, tries: c.tries, picked: null, by: '', v: null });
+  Object.assign(it, { state: null, tries: c.tries, picked: null, sel: [], bad: [], sent: '', said: '', by: '', v: null });
   L.right = c.right;
   L.wrong = c.wrong;
   L.tested = c.tested.map(x => ({ ...x }));
@@ -263,10 +270,11 @@ function takeBack(L, said, c = lastDone(L, L.utt && L.utt.log)) {
   }
   show(L, it);
   paintStages();
-  const o = said ? optionOf(it, said) : null, ok = o ? cmpNorm(o) === cmpNorm(it.answer) : said && it.answer && !it.open && sameAnswer(said, it.answer) ? true : null;
+  const set = said && it.answers ? saidOptions(it, said) : [], o = said && !it.answers ? optionOf(it, said) : null, ok = set.length ? allGood(it, set) : o ? cmpNorm(o) === cmpNorm(it.answer) : said && it.answer && !it.open && sameAnswer(said, it.answer) ? true : null;
   const sorry = 'Say sorry in two or three words and do not argue.';
   if (ok != null) {
     if (o) it.picked = it.options.indexOf(o);
+    if (set.length) it.sel = set;
     L.saidAt = Date.now();
     verdict(L, it, ok, 'app');
     return `The student was heard wrong. Their answer is «${o || said}», and that is ${ok ? 'right' : 'wrong'}: the screen shows it already, do not call check for it. ${sorry} ${afterCheck(L, it)}`;
@@ -278,7 +286,7 @@ function takeBack(L, said, c = lastDone(L, L.utt && L.utt.log)) {
 function heardWrong(L, u) {
   const m = misheard(u.text), c = m && !u.redo ? lastDone(L, u.log) : null;
   if (!c) return false;
-  const it = c.it, o = m.rest ? optionOf(it, m.rest) : null, hit = o || (m.rest && it.answer && !it.open && sameAnswer(m.rest, it.answer) ? m.rest : '');
+  const it = c.it, o = m.rest ? (it.answers ? selText(it, saidOptions(it, m.rest)) : optionOf(it, m.rest)) : null, hit = o || (m.rest && it.answer && !it.open && sameAnswer(m.rest, it.answer) ? m.rest : '');
   if (!m.sure && !hit) return false;
   clearTimeout(L.redoT);
   // what they really said may be in the words that are still on their way
@@ -298,7 +306,7 @@ function showTask(L, n, off) {
     L.taskCards[n] = it;
     L.taskLog.push(it);
     undoable(L, () => { delete L.taskCards[n]; L.taskLog = L.taskLog.filter(x => x !== it); });
-  } else if (it.state === 'bad' && L.on !== it) Object.assign(it, { state: null, tries: 0, picked: null, again: true });
+  } else if (it.state === 'bad' && L.on !== it) Object.assign(it, { state: null, tries: 0, picked: null, sel: [], bad: [], sent: '', again: true });
   if (L.on === it && (L.front === it || L.fx.length)) return it;
   show(L, it, off);
   return it;
@@ -388,7 +396,7 @@ const addWords = (L, list) => { for (const x of list) if (!L.words.some(y => y.e
 // ---------- tools ----------
 const STR = { type: 'STRING' }, STRS = { type: 'ARRAY', items: STR };
 const BOARD_TOOLS = [
-  { name: 'show_task', description: 'Put a task on the screen. Call it before you read the task aloud: the student does not see the task until then. For a task of today\'s material give only its number. For a task of your own give prompt, answer, and options when the student picks one of ready answers.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'the number of a task of today\'s material' }, prompt: { type: 'STRING', description: 'only for a task of your own; ___ stands for a missing word' }, options: { ...STRS, description: '2 to 4 short possible answers, one of them correct; leave out for open tasks' }, answer: { type: 'STRING', description: 'the right answer to a task of your own' } } } },
+  { name: 'show_task', description: 'Put a task on the screen. Call it before you read the task aloud: the student does not see the task until then. For a task of today\'s material give only its number. For a task of your own give prompt, answer, and options when the student picks one of ready answers.', parameters: { type: 'OBJECT', properties: { number: { type: 'INTEGER', description: 'the number of a task of today\'s material' }, prompt: { type: 'STRING', description: 'only for a task of your own; ___ stands for a missing word' }, options: { ...STRS, description: '2 to 6 short possible answers; leave out for open tasks' }, answer: { type: 'STRING', description: 'the right answer to a task of your own; when several of the options are right, all of them with " | " between them' } } } },
   { name: 'check', description: 'Call it first, before you speak, every time the student has answered the task or the test question on the screen. The screen marks the answer, and the app tells you what comes next.', parameters: { type: 'OBJECT', properties: { correct: { type: 'BOOLEAN', description: 'was the answer right; false also when the student does not know' }, said: { type: 'STRING', description: 'what the student said, word for word, mistakes included' }, number: { type: 'INTEGER', description: 'the task number, only if it is not the task on the screen' } }, required: ['correct', 'said'] } },
   { name: 'take_back', description: 'Call it first, before any word, when the student says that you heard them wrong or corrects their last answer (for example «я не так сказал», «я сказал went», "that is not what I said"). The app takes the last mark back and tells you what to do.', parameters: { type: 'OBJECT', properties: { said: { type: 'STRING', description: 'what they really said, word for word, if they have told you' } } } },
   { name: 'show_card', description: 'Bring a card of today\'s material to the front of the screen. Call it before you speak about that card.', parameters: { type: 'OBJECT', properties: { card: { type: 'STRING', format: 'enum', enum: ['goal', 'scene', 'rule', 'table', 'words', 'role'] } }, required: ['card'] } },
@@ -423,6 +431,7 @@ function toolsFor(L, compat) {
 const MSG = {
   pack: x => `[The material of the lesson is ready. Go on from where you are; use it from now on, tasks by number with show_task. Do not start the lesson again.\n${x}]`,
   confused: '[The student pressed "I don\'t understand". Explain your last point another way: simpler, in Russian, with a new example. Then check with one very short question.]',
+  again: n => `[The student opened «${n.title}» in their notes and asks to go over it once more. It is on their screen now, so do not call show_card. Explain the main point in Russian in two or three short sentences, another way than before, give one new example, then ask one very short question about it. After that go on from where you were.]`,
   confusedAgain: '[The student still does not understand. Stay on this point: go through it step by step in Russian on the simplest example, then give a very easy task, then a normal one. Go on only when they get it right on their own.]',
   end: '[The student wants to finish the lesson. Call finish_lesson, then sum up in one or two sentences and say goodbye.]',
   twoLeft: '[Two minutes are left. Sum up briefly, give the homework, call finish_lesson, then say goodbye.]',
@@ -889,10 +898,10 @@ function runTool(L, name, a) {
       if (n && L.tasks[n - 1]) { const it = showTask(L, n); return `Task ${n} of ${L.tasks.length} is on the screen: «${dots(it.prompt)}»${optList(it)}. ${readIt(it)}`; }
       const p = str(a.prompt);
       if (!p) return n ? `error: there is no task ${n}; today's tasks are 1 to ${L.tasks.length}. For a task of your own give a prompt.` : 'error: give the number of a task or a prompt.';
-      const o = arr(a.options, 4).map(x => str(x, 80)).filter(Boolean), k = L.tasks.findIndex(t => sameAnswer(p, t.p));
+      const o = arr(a.options, 6).map(x => str(x, 80)).filter(Boolean), k = L.tasks.findIndex(t => sameAnswer(p, t.p));
       if (k >= 0) { const it = showTask(L, k + 1); return `Task ${k + 1} is on the screen: «${dots(it.prompt)}»${optList(it)}. ${readIt(it)}`; }
       if (isTask(L.on) && !answered(L.on) && sameAnswer(p, L.on.prompt)) return 'It is already on the screen. Wait for the answer.';
-      const it = taskCard({ k: o.length > 1 ? 'choose' : 'answer', p, o: o.length > 1 ? o : [], a: str(a.answer, 200) }, 0, 0);
+      const it = taskCard({ k: o.length > 2 && manyOf(a.answer).length > 1 ? 'pick' : o.length > 1 ? 'choose' : 'answer', p, o: o.length > 1 ? o : [], a: str(a.answer, 200) }, 0, 0);
       L.taskLog.push(it);
       undoable(L, () => { L.taskLog = L.taskLog.filter(x => x !== it); });
       show(L, it);
@@ -913,8 +922,14 @@ function runTool(L, name, a) {
       if (answered(it)) return `It is already marked${it.k === 'q' ? '' : it.state === 'ok' ? ' right' : ' wrong'}. ${it.k === 'q' ? afterCheck(L, it) : nextTask(L)}`;
       if (it.talk) { const lv = ['A0', ...LV].includes(a.level) ? a.level : ''; verdict(L, it, true, 'teacher', lv); return afterCheck(L, it); }
       // right or wrong is clear when the student picked one of the ready answers
+      if (it.answers) {
+        const a1 = saidOptions(it, text), set = a1.length ? a1 : saidOptions(it, said), ok = set.length > 1 || !TRUE(a.correct) ? allGood(it, set) : true;
+        it.sel = ok ? goodSet(it) : set;
+        verdict(L, it, ok, 'teacher');
+        return `${ok !== TRUE(a.correct) ? `The student named «${selText(it, set)}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
+      }
       const opt = it.answer ? optionOf(it, text, said) : null, ok = opt ? cmpNorm(opt) === cmpNorm(it.answer) : TRUE(a.correct);
-      if (opt) it.picked = it.options.indexOf(opt);
+      if (opt) it.picked = it.options.indexOf(opt); else it.said = text || said;
       verdict(L, it, ok, 'teacher');
       return `${opt && ok !== TRUE(a.correct) ? `The student said «${opt}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
     }
@@ -1131,7 +1146,6 @@ function recap(L) {
 const KIND = { rule: 'Правило', table: 'Таблица', words: 'Слова', scene: 'Сценка' };
 const noteById = id => S.notes.find(n => n.id === id) || null;
 const noteItem = n => ({ k: n.k, ...n.d, id: n.id, lesson: n.lesson, lt: n.lt });
-const noteHTML = n => boardHTML(noteItem(n));
 const wordsTitle = w => ('Слова: ' + w.slice(0, 3).map(x => x.en).join(', ') + (w.length > 3 ? '…' : '')).slice(0, 120);
 function pinNote(L, it) {
   if (L.trial && !L.pack) return 0;

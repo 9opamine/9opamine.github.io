@@ -9,7 +9,7 @@ function renderCall() {
   screenIn('call');
   document.title = `${L.lesson.t} · ${BRAND}`;
   const cb = (act, ic, label, cls = '', attrs = '') => `<button class="cb ${cls}" data-act="${act}" ${attrs}><i>${ic}</i><span>${label}</span></button>`;
-  const item = (act, ic, x, v = '') => `<button role="menuitem" data-act="${act}"${v ? ` data-v="${v}"` : ''}><span>${x}</span>${ic}</button>`;
+  const item = (act, ic, x, v = '') => `<button role="menuitem" data-act="${act}"${v ? ` data-v="${v}"` : ''}>${ic}<span>${x}</span></button>`;
   app.innerHTML = `<div class="call${L.hold ? ' hold' : ''}" style="${tv(t)}" data-type="false" data-card="false" data-pins="false">
     <canvas class="c-light" id="c-light" aria-hidden="true"></canvas>
     <header class="c-top">
@@ -20,7 +20,7 @@ function renderCall() {
         ${themeBtn()}
         <button class="ib" id="c-clock" data-act="clock" aria-haspopup="menu" aria-expanded="false" aria-label="Время и пауза"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle class="ck0" cx="12" cy="12" r="8.5"/><circle class="ck1" id="ck1" cx="12" cy="12" r="8.5" pathLength="100"/><path d="M12 7.8V12l2.8 1.8"/></svg></button>
       </div>
-      <div class="menu glass" id="menu" role="menu" hidden><p>Осталось <b id="c-time">${mmss(L.len * 60000)}</b></p>${item('type', IC.kb, 'Написать ответ')}${item('drawer', IC.chat, 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Пауза')}</div>
+      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>до конца<br>урока</span></div>${item('type', IC.kb, 'Написать ответ')}${item('drawer', IC.chat, 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Поставить на паузу')}</div>
     </header>
     <section class="pins" id="pins" aria-label="Закреплённые карточки"></section>
     <main class="c-talk" id="c-talk">
@@ -199,13 +199,13 @@ function drawOld(e) {
   if (el._w.length || el._x !== e.x) { el._w = []; el._on = 0; el._x = e.x; el.firstChild.innerHTML = esc(e.x).replace(/_{2,}/g, '<i class="bl">___</i>'); }
 }
 function drawTr(e, el) {
-  const h = e.trBusy ? 'Перевожу…' : e.wantTr ? 'Переведу, когда договорит…' : e.tr && !e.trHide ? e.tr : '';
+  const h = e.trBusy ? '…' : e.wantTr ? 'Переведу, когда договорит…' : e.tr && !e.trHide ? e.tr : '';
   if (el._tr === h || (!h && !el._tr)) return;
   el._tr = h;
   let p = el.children[1];
   if (!h) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'tr'; el.append(p); move(p, [{ opacity: 0 }, { opacity: 1 }]); }
-  p.textContent = h;
+  if (e.trBusy) p.innerHTML = skelHTML(1 + Math.min(2, e.x.length / 60 | 0)); else p.textContent = h;
   p.classList.toggle('wait', !e.tr);
 }
 function drawSay(el, x, last, id) {
@@ -288,7 +288,7 @@ const paintStatus = () => paintHint();
 
 // ---------- the board: the card the teacher speaks about ----------
 const CARD_KIND = { rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
-const TASK_KIND = { choose: 'Выбери', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь' };
+const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь', write: 'Напиши', draw: 'Нарисуй' };
 const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
 function titleHTML(x) {
@@ -311,7 +311,7 @@ const hookHTML = h => h ? `<p class="note">${marked(h)}</p>` : '';
 // "She ___ to work." with a line for the gap; after the answer the gap holds the right words
 const gapHTML = (p, fill, ok) => esc(p).replace(/_{2,}/g, () => fill ? `<b class="fill${ok ? ' ok' : ''}">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
 // a Russian sentence is a task to translate, so its words are not taken for English ones
-const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.kind === 'translate' || it.kind === 'fix' || it.kind === 'answer' ? TASK_KIND[it.kind] : '';
+const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.kind === 'choose' || it.kind === 'fill' ? '' : TASK_KIND[it.kind] || '';
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
@@ -320,13 +320,10 @@ function boardHTML(it, copy) {
     case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${txt(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'task': case 'q': {
       const show = it.k === 'task' && !it.open && it.answer, ok = s.state === 'ok', fill = show && fin && /_{2,}/.test(it.prompt) && it.kind !== 'translate' ? it.answer : '';
-      const opts = it.options.length ? `<div class="opts${it.options.every(o => o.length <= 14) ? ' ln' : ''}${show && fin ? ' over' : ''}">${it.options.map((o, i) => {
-        const right = fin && it.k === 'task' && it.answer && cmpNorm(o) === cmpNorm(it.answer), wrong = !right && it.k === 'task' && (fin || s.state === 'try') && s.picked === i;
-        return `<button class="opt${right ? ' right' : wrong ? ' wrong' : ''}" ${copy ? 'tabindex="-1" disabled' : `data-act="opt" data-v="${it.uid}:${i}"`} aria-pressed="${s.picked === i}"${!copy && (fin || wrong) ? ' disabled' : ''}>${esc(o)}</button>`;
-      }).join('')}</div>` : '';
+      const opts = it.options.length ? optsHTML(it, s, copy) : '';
       return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${opts}`
         + (s.state === 'try' && it.hint ? `<p class="note">${txt(it.hint)}</p>` : '')
-        + (show && fin && !fill ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
+        + (show && fin && !fill && !opts ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
     }
     case 'level': return `<p class="lv">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
     case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : txt(w.ru).replace(/\S*$/, x => `<span class="nw">${x}${waddHTML(w.en, w.ru)}</span>`)]), ' ax wd');
@@ -346,19 +343,19 @@ const flipKey = n => n.className.split(' ')[0] || n.tagName;
 // new content in the same card: what stays glides to its new place, what is new appears, and the right word flies from
 // the answer into the gap
 function swap(box, html) {
-  const was = new Map([...box.children].map(n => [flipKey(n), n.getBoundingClientRect().top])), had = !!$('.fill', box);
+  const was = new Map([...box.children].map(n => [flipKey(n), n.getBoundingClientRect().top])), had = !!$('.fill', box), opts = [...box.querySelectorAll('.opt')].map(n => n.className);
   box.innerHTML = html;
+  flowOpts(opts, box);
   for (const n of box.children) {
     const y = was.get(flipKey(n)), d = y == null ? 0 : y - n.getBoundingClientRect().top;
     if (y == null) move(n, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 460 });
     else if (Math.abs(d) > 1) move(n, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 460 });
   }
-  const f = $('.fill', box), o = $('.opt.right', box), op = $('.opts.over', box);
+  const f = $('.fill', box), o = $('.opt.right', box);
   if (f && !had) {
     const a = o && o.getBoundingClientRect(), b = f.getBoundingClientRect();
     move(f, a ? [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(.62)` }, { transform: 'none' }] : [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 760, easing: SPRING });
   }
-  if (op && !had) move(op, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
 }
 const tails = n => { if (n && n.isConnected) { n.classList.toggle('tail', n.scrollHeight - n.scrollTop - n.clientHeight > 8); n.classList.toggle('head', n.scrollTop > 8); } };
 function paintBoard() {
@@ -393,6 +390,7 @@ function paintBoard() {
       el.addEventListener('scroll', () => tails(el), { passive: true });
       box.append(el);
       box._cur = el;
+      cutOpts(el);
       tails(el);
       move(el, [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: cur ? 120 : 200, fill: 'backwards' });
     }
@@ -439,6 +437,7 @@ function paintTimer(left) {
   if (el.textContent !== s) el.textContent = s;
   if (c._k !== k) { c._k = k; c.style.strokeDashoffset = String(100 - k); }
   paintStages();
+  if (drawerTab()) drawerWhen();
 }
 function openClock(on) {
   const m = $('#menu'), b = $('#c-clock');
@@ -480,193 +479,6 @@ function closeType() {
   f.hidden = true;
   call.dataset.type = 'false';
   move($('#btns'), [{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
-}
-
-// ---------- the notes: a panel at the side, or a sheet from below on a phone ----------
-const pc = () => matchMedia('(min-width:760px)').matches, wide = () => matchMedia('(min-width:1240px)').matches;
-const drawerTab = () => { const d = $('#drawer'); return d && !d.hidden && !d._out ? d.dataset.tab : ''; };
-function openDrawer(tab) {
-  const d = $('#drawer'), was = drawerTab(), side = pc();
-  if (!d || !S.L) return;
-  openClock(false);
-  d._out = null;
-  d.dataset.tab = tab;
-  d._h = '';
-  if (!was) {
-    Caps.hide();
-    d.hidden = false;
-    $('#dim').hidden = side;
-    move(d, side ? [{ opacity: 0, transform: 'translate3d(28px,0,0) scale(.985)' }, { opacity: 1, transform: 'none' }] : [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: side ? 520 : 560 });
-    if (!side) move($('#dim'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-  }
-  paintDrawer(true);
-  seen(S.L);
-}
-function closeDrawer() {
-  const d = $('#drawer'), dim = $('#dim'), side = pc();
-  if (!drawerTab()) return;
-  const a = d._out = move(d, side ? [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(20px,0,0)' }] : [{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: side ? 220 : 280, easing: 'cubic-bezier(.4,0,.8,.4)' });
-  if (!dim.hidden) move(dim, [{ opacity: 1 }, { opacity: 0 }], { duration: 280 });
-  const end = () => { if (d._out !== a) return; d._out = null; d.hidden = true; dim.hidden = true; };
-  if (a) a.onfinish = end; else end();
-}
-function tasksHTML(L) {
-  const { pend } = taskStats(L), list = L.taskLog.filter(it => it.uid);
-  const row = it => {
-    const s = vis(it).state, st = s === 'ok' ? 'ok' : s === 'bad' ? (it.k === 'q' || it.open ? 'done' : 'bad') : 'todo';
-    return `<button class="d-row tk ${st}" data-act="tk" data-v="${it.uid}"><span class="d-t">${esc(String(it.prompt).replace(/_{2,}/g, '…'))}</span>${st === 'ok' || st === 'done' ? IC.check : ''}</button>`;
-  };
-  return (list.length ? list.map(row).join('') : '<p class="d-empty">Заданий пока не было.</p>') + (pend ? `<p class="d-empty">Впереди ещё ${pend}</p>` : '');
-}
-function notesHTML(L) {
-  const all = L.notes.map(noteById).filter(Boolean), mine = [...all.filter(n => n.k !== 'words'), ...all.filter(n => n.k === 'words')], past = S.notes.filter(n => !L.notes.includes(n.id)).slice(-30).reverse();
-  const row = n => `<button class="d-row" data-act="note" data-v="${n.id}"><span class="d-t">${esc(n.title)}<small>${KIND[n.k] || ''}${n.lesson !== L.lesson.key ? ' · ' + esc(n.lt) : ''}</small></span></button>`;
-  return (mine.length ? mine.map(row).join('') : '<p class="d-empty">Правила, таблицы и слова с урока сохраняются сюда сами.</p>') + (past.length ? `<p class="d-h">Прошлые уроки</p>${past.map(row).join('')}` : '');
-}
-function talkHTML(L) {
-  const list = L.log.filter(e => e.x);
-  if (!list.length) return '<p class="d-empty">Здесь будет весь разговор.</p>';
-  return `<div class="d-talk" data-tr>${list.map(e => e.r === 't' ? `<p class="t-line" data-id="${e.id}">${esc(e.x)}</p>${e.tr && !e.trHide ? `<p class="tr">${esc(e.tr)}</p>` : ''}` : `<p class="s-line">${esc(e.x)}</p>`).join('')}</div>`;
-}
-const D_TABS = [['notes', 'Конспект'], ['tasks', 'Задания'], ['talk', 'Разговор']];
-function paintDrawer(fresh) {
-  const L = S.L, d = $('#drawer'), tab = drawerTab();
-  if (!L || !tab) return;
-  const body = tab === 'talk' ? talkHTML(L) : tab === 'tasks' ? tasksHTML(L) : notesHTML(L), h = tab + body, i = String(D_TABS.findIndex(x => x[0] === tab));
-  if (d._h === h) return;
-  d._h = h;
-  if (!$('.d-top', d)) d.innerHTML = `<header class="d-top"><div class="seg" role="tablist" data-i="${i}" style="--n:3">${D_TABS.map(([id, x]) => `<button role="tab" data-act="drawer" data-v="${id}">${x}</button>`).join('')}</div><button class="ib" data-act="drawer-close" aria-label="Закрыть">${IC.x}</button></header><div class="d-body"></div>`;
-  const sg = $('.seg', d), nb = $('.d-body', d), y = fresh ? 0 : nb.scrollTop, end = fresh || nb.scrollHeight - y - nb.clientHeight < 40;
-  sg.dataset.i = i;
-  for (const b of sg.children) b.setAttribute('aria-selected', String(b.dataset.v === tab));
-  nb.innerHTML = body;
-  nb.scrollTop = tab === 'talk' && end ? nb.scrollHeight : y;
-  if (fresh) move(nb, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
-}
-// the button of the notes comes when there is something to look at
-function paintNotes(fresh) {
-  const L = S.L, b = $('#c-notes');
-  if (!L || !b) return;
-  const on = !!(L.notes.length || L.taskLog.some(answered)), first = b.hidden && on;
-  b.hidden = !on;
-  if (first) move(b, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 640, easing: SPRING });
-  else if (fresh && on) move(b, [{ transform: 'none' }, { transform: 'scale(1.16)' }, { transform: 'none' }], { duration: 560 });
-  if (drawerTab() === 'notes') paintDrawer();
-}
-function paintTasks() { paintNotes(); if (drawerTab() === 'tasks') paintDrawer(); }
-
-// ---------- pinned cards: at the side on a wide screen, or windows that go where the student puts them ----------
-const sameIt = (a, b) => a === b || !!(a && b && a.id != null && a.id === b.id && a.k === b.k);
-let winSeq = 0, winZ = 10, wdrag = null;
-function clampGeo(g, rh) {
-  // rh: how tall the window really is when its height follows its content
-  const call = $('.call'), W = call ? call.clientWidth : window.innerWidth, H = call ? call.clientHeight : window.innerHeight;
-  const w = Math.max(Math.min(240, W - 16), Math.min(g.w || 320, W - 16));
-  const h = g.h ? Math.max(120, Math.min(g.h, H - 16)) : 0, tall = Math.min(h || rh || 60, H - 16);
-  return { x: Math.round(Math.max(8, Math.min(g.x, W - w - 8))), y: Math.round(Math.max(8, Math.min(g.y, H - tall - 8))), w: Math.round(w), h: Math.round(h) };
-}
-const onShelf = (L, it) => wide() ? L.wins.find(w => w.docked && sameIt(w.it, it)) : null;
-function pinBoard(v) {
-  const L = S.L, it = L && (L.peek && String(L.peek.uid) === String(v) ? L.peek : L.view.find(x => String(x.uid) === String(v)));
-  if (!it) return;
-  const have = L.wins.find(w => sameIt(w.it, it));
-  if (have) return closeWin(have.id);
-  const from = $('#b-view')._cur, r0 = from && from.firstChild.getBoundingClientRect();
-  if (L.wins.length >= 3) L.wins = L.wins.slice(1);
-  const w = { id: ++winSeq, it, docked: true, min: false, z: ++winZ, ...winPlace(L) };
-  L.wins.push(w);
-  // the middle goes back to the open task, or to the teacher
-  const task = L.view.find(x => x !== it && isTask(x) && !answered(x));
-  L.peek = null;
-  L.front = task || null;
-  paintBoard();
-  // the card flies from the middle to its new place
-  const el = winEl(w.id) || $(`.chip[data-v="${w.id}"]`), r1 = el && el.getBoundingClientRect();
-  if (r0 && r1) { el.getAnimations().forEach(a => a.cancel()); move(el, [{ transform: `translate(${r0.left + r0.width / 2 - r1.left - r1.width / 2}px,${r0.top + r0.height / 2 - r1.top - r1.height / 2}px) scale(1.15)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: SPRING }); }
-}
-// the first window stands where the student left the last one, the next ones beside it: left, right, a little lower
-function winPlace(L) {
-  const W = $('.call').clientWidth, g = S.wgeo && typeof S.wgeo === 'object' ? S.wgeo : null, n = L.wins.filter(w => !(w.docked && wide())).length, w = Math.min(g && g.w || 320, W - 28);
-  if (g) return clampGeo({ x: g.x + n * 24, y: g.y + n * 24, w, h: g.h || 0 });
-  return clampGeo({ x: n % 2 ? W - w - 14 : 14, y: 84 + (n >> 1) * 48, w, h: 0 });
-}
-const winEl = id => $(`.win[data-w="${id}"]`);
-function closeWin(id) {
-  const L = S.L, el = winEl(id);
-  if (!L) return;
-  const done = () => { L.wins = L.wins.filter(w => w.id !== id); if (S.L === L) paintBoard(); }, a = move(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 180, fill: 'forwards' });
-  if (a) a.onfinish = done; else done();
-}
-// a pinned card the teacher speaks about
-const glow = id => move(winEl(id) || $(`.chip[data-v="${id}"]`), [{ transform: 'none' }, { transform: 'scale(1.035)' }, { transform: 'none' }], { duration: 900 });
-function winMin(id) { const L = S.L, w = L && L.wins.find(x => x.id === id); if (w) { w.min = !w.min; paintWins(); } }
-// from the side into a window and back: the card flies between the two places
-function winDock(id, on) {
-  const L = S.L, w = L && L.wins.find(x => x.id === id);
-  if (!w) return;
-  if (!on) { w.min = false; w.z = ++winZ; Object.assign(w, winPlace(L)); }
-  w.docked = on;
-  paintWins();
-}
-function winHTML(w, dock, tab) {
-  const it = w.it, btn = (act, label, icon, extra = '') => `<button class="wb" data-act="${act}" data-v="${w.id}" aria-label="${label}" title="${label}"${extra}>${icon}</button>`;
-  return `<header class="win-h"><p class="win-t">${esc(it.title || tabName(it))}</p>${dock ? '' : btn('win-min', w.min ? 'Развернуть' : 'Свернуть', w.min ? IC.chevD : IC.minus, ` aria-expanded="${!w.min}"`)}${tab ? btn('win-x', 'Открепить', IC.pinOff) + btn('chip', 'Закрыть', IC.x) : btn('win-x', 'Открепить', IC.x)}</header><div class="win-c"><div class="bd" data-tr>${boardHTML(it, true)}</div></div>${dock ? '' : '<span class="win-rs" aria-hidden="true"></span>'}`;
-}
-// a phone has no room for windows: pinned cards are small tabs under the top line, and a tap opens one over the lesson
-function paintChips(L, fl, dk) {
-  const open = L.wins.find(w => w.id === L.chip) || null;
-  for (const n of [...fl.children, ...dk.children]) if (n.matches('.win:not(.tab)')) n.remove();
-  const h = L.wins.map(w => `<button class="chip lens" type="button" data-act="chip" data-v="${w.id}">${esc(w.it.title || tabName(w.it))}</button>`).join('');
-  if (dk._h !== h) { dk._h = h; dk.innerHTML = h; }
-  for (const b of dk.children) b.setAttribute('aria-expanded', String(!!open && b.dataset.v === String(open.id)));
-  let n = $('.win.tab', fl);
-  if (n && !(open && n.dataset.w === String(open.id))) {
-    const old = n, a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 160, fill: 'forwards' });
-    old.classList.add('out');
-    if (a) a.onfinish = () => old.remove(); else old.remove();
-    n = null;
-  }
-  if (!open || n) return;
-  n = document.createElement('section');
-  n.className = 'win glass tab';
-  n.dataset.w = String(open.id);
-  n.setAttribute('aria-label', tabName(open.it));
-  n.innerHTML = winHTML(open, true, true);
-  fl.append(n);
-  const c = $('.win-c', n);
-  c.addEventListener('scroll', () => tails(c), { passive: true });
-  tails(c);
-  move(n, [{ opacity: 0, transform: 'translateY(-10px) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING });
-}
-function paintWins() {
-  const L = S.L, fl = $('#wins'), dk = $('#pins');
-  if (!L || !fl) return;
-  const small = !pc();
-  $('.call').dataset.pins = String(small && !!L.wins.length);
-  if (small) return paintChips(L, fl, dk);
-  if (dk._h) { dk._h = ''; dk.innerHTML = ''; for (const n of fl.querySelectorAll('.tab')) n.remove(); }
-  const big = wide(), have = new Map([...fl.children, ...dk.children].map(n => [n.dataset.w, n]));
-  for (const w of L.wins) {
-    const key = String(w.id), dock = big && w.docked, box = dock ? dk : fl, h = winHTML(w, dock);
-    let n = have.get(key);
-    have.delete(key);
-    const fresh = !n, from = n && n.parentNode !== box ? n.getBoundingClientRect() : null;
-    if (!n) { n = document.createElement('section'); n.dataset.w = key; n.dataset.k = w.it.k; n.setAttribute('aria-label', tabName(w.it)); }
-    if (n.parentNode !== box) box.append(n);
-    n.className = `win glass${dock ? ' docked' : ''}${w.min && !dock ? ' min' : ''}`;
-    if (n._h !== h) { const c = $('.win-c', n), y = c ? c.scrollTop : 0; n._h = h; n.innerHTML = h; const nc = $('.win-c', n); nc.addEventListener('scroll', () => tails(nc), { passive: true }); if (y) nc.scrollTop = y; }
-    const s = n.style;
-    if (dock) s.cssText = '';
-    else {
-      s.left = w.x + 'px'; s.top = w.y + 'px'; s.width = w.w + 'px'; s.zIndex = String(w.z);
-      s.height = w.h && !w.min ? w.h + 'px' : '';
-      s.maxHeight = w.h && !w.min ? 'none' : '';
-    }
-    tails($('.win-c', n));
-    if (fresh) move(n, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SPRING });
-    else if (from) { const r = n.getBoundingClientRect(); move(n, [{ transform: `translate(${from.left - r.left}px,${from.top - r.top}px)`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 560 }); }
-  }
-  for (const n of have.values()) n.remove();
 }
 
 // ---------- every frame ----------
