@@ -252,7 +252,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .soc{position:absolute;left:0;right:0;top:71.4%;display:grid;justify-items:center;gap:20px;color:#0c1734;text-align:center}
 [data-theme=dark] .soc{color:#fff}
 .soc>div{position:relative;display:flex}
-.soc button{display:grid;place-items:center;width:56px;height:56px;border-radius:50%}
+.soc button{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%}
 .soc svg{width:20px;height:20px;fill:currentColor;transition:transform .5s var(--spring)}
 .soc button[aria-pressed=false]{opacity:.72}
 @media (hover:hover){.soc button:hover svg{transform:scale(1.14)}}
