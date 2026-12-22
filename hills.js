@@ -102,15 +102,30 @@ void main(){
   // the word as a drawing: it is what is seen without WebGL, and the letters are measured on it
   const tintOf = (list, i) => list[i % list.length];
   const svg = tints => `<svg viewBox="0 0 ${W} ${TALL}" role="img" aria-label="${BRAND}">${PLACE.map((g, i) => `<path d="${g.d}" transform="translate(${g.x} ${g.y}) rotate(${g.a} ${g.c} 50)" fill="none" stroke="${tintOf(tints, i)}" stroke-width="${2 * R}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
-  function bodyOf(path, g) {
-    const n = path.getTotalLength(), a = g.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), seg = new Float32Array(STEPS * 4);
-    const put = p => { const x = p.x - g.c, y = p.y - 50; return [g.x + g.c + x * c - y * s, g.y + 50 + x * s + y * c]; };
-    let p0 = path.getPointAtLength(0), count = 0;
-    for (let i = 1; i <= STEPS; i++) {
-      const p1 = path.getPointAtLength(i * n / STEPS);
-      if (Math.hypot(p1.x - p0.x, p1.y - p0.y) < n / STEPS * 1.15) seg.set([...put(p0), ...put(p1)], 4 * count++);
-      p0 = p1;
+  // points at equal steps along a line. The browser has getPointAtLength for it, but that takes a hundred times longer
+  function trace(d, steps) {
+    const list = [];
+    let x = 0, y = 0, cx = 0, cy = 0, far = 0;
+    const to = (a, b) => { far += Math.hypot(a - x, b - y); x = a; y = b; list.push([a, b, far]); };
+    const curve = (x1, y1, x2, y2, x3, y3) => { const x0 = x, y0 = y; for (let i = 1; i <= 64; i++) { const t = i / 64, s = 1 - t, a = s * s * s, b = 3 * s * s * t, c = 3 * s * t * t, e = t * t * t; to(a * x0 + b * x1 + c * x2 + e * x3, a * y0 + b * y1 + c * y2 + e * y3); } cx = x2; cy = y2; };
+    for (const [, k, rest] of d.matchAll(/([A-Z])([^A-Z]*)/g)) {
+      const v = (rest.match(/-?[\d.]+/g) || []).map(Number);
+      if (k === 'M') { [x, y] = v; list.push([x, y, far]); }
+      if (k === 'H') to(v[0], y);
+      if (k === 'V') to(x, v[0]);
+      if (k === 'Q') curve(x + (v[0] - x) * 2 / 3, y + (v[1] - y) * 2 / 3, v[2] + (v[0] - v[2]) * 2 / 3, v[3] + (v[1] - v[3]) * 2 / 3, v[2], v[3]);
+      if (k === 'C') for (let i = 0; i < v.length; i += 6) curve(...v.slice(i, i + 6));
+      if (k === 'S') for (let i = 0; i < v.length; i += 4) curve(2 * x - cx, 2 * y - cy, ...v.slice(i, i + 4));
     }
+    const out = [];
+    for (let i = 0, j = 1; i <= steps; i++) { const s = far * i / steps; while (j < list.length - 1 && list[j][2] < s) j++; const a = list[j - 1], b = list[j], k = b[2] > a[2] ? Math.min(1, (s - a[2]) / (b[2] - a[2])) : 1; out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); }
+    return { n: far, out };
+  }
+  function bodyOf(g) {
+    const { n, out } = trace(g.d, STEPS), a = g.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), seg = new Float32Array(STEPS * 4);
+    const put = p => { const x = p[0] - g.c, y = p[1] - 50; return [g.x + g.c + x * c - y * s, g.y + 50 + x * s + y * c]; };
+    let count = 0;
+    for (let i = 1; i <= STEPS; i++) if (Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]) < n / STEPS * 1.15) seg.set([...put(out[i - 1]), ...put(out[i])], 4 * count++);
     // the ends of neighbouring pieces hold each other
     const links = new Int16Array(count * 4).fill(-1), same = (i, j) => seg[i] === seg[j] && seg[i + 1] === seg[j + 1];
     for (let i = 0; i < count * 4; i += 4) {
@@ -181,11 +196,22 @@ void main(){
     constructor(host, canvas, box, day, night) {
       Object.assign(this, { host, c: canvas, box, day: day.map(rgbOf), night: night.map(rgbOf), t: 0, at: { ...ZERO }, to: { ...ZERO }, lamp: LAMP, lampTo: LAMP, active: new Set(), grab: null, hover: null, seen: false, id: 0, last: 0, met: false, off: [] });
       box.innerHTML = svg(Theme.now === 'dark' ? night : day);
-      this.list = [...box.querySelectorAll('path')].map((p, i) => bodyOf(p, PLACE[i]));
+      this.list = PLACE.map(bodyOf);
       this.pairs = pairsOf(this.list);
-      if (!this.setup()) return;
+      const gl = this.gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+      if (!gl) return;
       this.ok = true;
+      const sh = new Shaders(gl, [[FULL, LAND, ['size', 'pointer', 'time', 'N', 'paper']], [FULL, SHOW, ['land', 'size']], [FIELD_V, FIELD_F, ['world']], [FULL, GEL, ['fields', 'land', 'size', 'world', 'fill', 'box', 'ink[0]', 'beads[0]', 'count', 'clear']]]);
+      canvas.style.opacity = 0;
+      const poll = () => { if (!this.ok) return; const made = sh.get(); if (made == null) this.poll = setTimeout(poll, 50); else if (made) this.begin(made); else this.end(); };
+      poll();
+    }
+    // the card is ready
+    begin(made) {
+      const { host, box, c: canvas } = this;
+      this.setup(made);
       box.classList.add('live');
+      canvas.style.opacity = '';
       const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); };
       on(host, 'pointermove', e => { if (e.pointerType === 'touch' || calmMotion()) return; const b = host.getBoundingClientRect(); this.to = { x: (e.clientX - b.left) / b.width - 0.5, y: 0.5 - (e.clientY - b.top) / b.height }; });
       on(host, 'pointerleave', () => { this.to = { ...ZERO }; });
@@ -202,21 +228,12 @@ void main(){
       this.hi = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.met) { this.met = true; this.wave(); } }, { threshold: 0.7 });
       this.size();
       this.io.observe(host); this.ro.observe(host); this.hi.observe(box);
+      this.draw();
+      softly(canvas);
     }
-    setup() {
-      const gl = this.gl = this.c.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
-      if (!gl) return false;
-      const make = (v, f, names) => {
-        const p = gl.createProgram();
-        for (const [type, x] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(type); gl.shaderSource(s, x); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } gl.attachShader(p, s); gl.deleteShader(s); }
-        gl.linkProgram(p);
-        return gl.getProgramParameter(p, gl.LINK_STATUS) ? { p, u: Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)])) } : null;
-      };
-      this.land = make(FULL, LAND, ['size', 'pointer', 'time', 'N', 'paper']);
-      this.show = make(FULL, SHOW, ['land', 'size']);
-      this.field = make(FIELD_V, FIELD_F, ['world']);
-      this.gel = make(FULL, GEL, ['fields', 'land', 'size', 'world', 'fill', 'box', 'ink[0]', 'beads[0]', 'count', 'clear']);
-      if (!this.land || !this.show || !this.field || !this.gel) return false;
+    setup(made) {
+      const gl = this.gl;
+      [this.land, this.show, this.field, this.gel] = made;
       const tex = (kind, filter) => { const t = gl.createTexture(); gl.bindTexture(kind, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(kind, k, v); return t; };
       this.tl = tex(gl.TEXTURE_2D, gl.LINEAR);
       this.tf = tex(gl.TEXTURE_2D_ARRAY, gl.LINEAR);
@@ -233,7 +250,6 @@ void main(){
       this.inks = new Float32Array(LAYERS * 3);
       this.dots = new Float32Array(LAYERS * BEADS * 3);
       this.geo = new Float32Array(STEPS * 6);
-      return true;
     }
     size() {
       const gl = this.gl, w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight), k = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1.9e6 / (w * h)));
@@ -407,6 +423,7 @@ void main(){
     }
     end() {
       this.ok = false;
+      clearTimeout(this.poll);
       cancelAnimationFrame(this.id);
       for (const f of this.off) f();
       for (const o of [this.io, this.ro, this.hi]) if (o) o.disconnect();

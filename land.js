@@ -339,16 +339,16 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { trial: h.trial, id: 0, last: 0, cur: null, step: 0, hx: '', orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, off: [] });
+    Object.assign(this, { trial: h.trial, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, off: [] });
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
     this.phone = new Device($('.dv-phone'), { kind: 'phone', w: 402, h: 874, quads: HAND, small: true, src: i => `img/hand-${String(i).padStart(2, '0')}.webp`, stills: { 0: 'img/hand-a.webp', [HAND.length - 1]: 'img/hand-b.webp' }, wake });
     this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac' });
     this.phone.part = 'talk';
     this.phone.load(0);
-    on(window, 'scroll', () => { this.nav(); this.wake(); }, { passive: true });
+    on(window, 'scroll', () => { this.rest(); this.wake(); }, { passive: true });
     on(window, 'resize', () => this.size());
-    on(document, 'visibilitychange', () => this.wake());
+    on(document, 'visibilitychange', () => { this.rest(); this.wake(); });
     on(document, 'theme', () => { for (const d of [this.phone, this.lap]) { const a = d && d.api(); if (a) a.theme(); } });
     on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = e.data.preview === 'phone' ? this.phone : e.data.preview === 'mac' ? this.lap : null; if (d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
     const hx = $('.hx');
@@ -356,9 +356,11 @@ const Land = {
     // what comes into sight appears once; what is far away is not even loaded
     this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); this.see.unobserve(e.target); if (e.target.classList.contains('lay')) this.layers(); } }, { rootMargin: '0px 0px -12% 0px' });
     for (const x of document.querySelectorAll('.land .st,.land .rv')) this.see.observe(x);
-    this.far = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.far.unobserve(e.target); if (e.target === this.mac) { this.lap.load(); this.lap.part = 'pin'; this.lap.open(); } else this.bottom(e.target); } }, { rootMargin: '900px 0px' });
-    if (this.mac) this.far.observe(this.mac);
-    this.far.observe($('#foot'));
+    // what is heavy is made while the page stands still. Only if the student scrolls without a stop, just before it is seen
+    const watch = (gap, run) => new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) run(e.target); }, { rootMargin: `${gap}px 0px` });
+    this.far = watch(3200, el => { this.far.unobserve(el); this.todo.add(el); this.rest(); });
+    this.soon = watch(500, el => this.make(el));
+    for (const el of [this.mac, $('#who'), $('#foot')]) if (el) { this.far.observe(el); this.soon.observe(el); }
     this.size();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); this.size(); } });
     // the lesson in the phone starts after the page itself is drawn
@@ -376,16 +378,25 @@ const Land = {
     Glass.on($('.ln-glass'), { d: 18, s: 54, b: 3 });
     Glass.on($('.lvs-t'), { d: 14, s: 40, b: 0, r: 24 });
     Glass.on($('.soc-r'), { d: 13, s: 46, b: 0 });
-    this.nav();
+    this.nav(window.scrollY);
     this.wake();
   },
-  nav() { $('.ln-nav').classList.toggle('on', window.scrollY > 12); const past = this.trial ? window.scrollY > this.y0 + this.vh * 0.6 : window.scrollY > this.vh * 0.6; $('.ln-nav').classList.toggle('past', past); },
+  // the bar turns into glass when the page moves under it; its button comes when the first one is out of sight
+  nav(y) { const k = (y > 12 ? 1 : 0) + (y > this.vh * 0.6 + (this.trial ? this.y0 : 0) ? 2 : 0); if (k === this.bar) return; this.bar = k; const c = $('.ln-nav').classList; c.toggle('on', !!(k & 1)); c.toggle('past', k > 1); },
+  // ---------- heavy parts: the computer, the light of a teacher, the hills ----------
+  rest() { clearTimeout(this.restT); if (this.up && this.todo.size) this.restT = setTimeout(() => { if (!this.up || document.hidden) return; const [el] = this.todo; if (el) { this.make(el); this.rest(); } }, 280); },
+  make(el) {
+    this.todo.delete(el);
+    this.far.unobserve(el); this.soon.unobserve(el);
+    if (el === this.mac) { this.lap.load(); this.lap.part = 'pin'; this.lap.open(); } else if (el.id === 'who') { this.near = true; this.glow(); } else this.bottom(el);
+  },
   wake() { if (this.up && !this.id) { this.last = 0; this.id = requestAnimationFrame(n => this.tick(n)); } },
   tick(now) {
     this.id = 0;
     if (!this.up) return;
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60, y = window.scrollY, calm = calmMotion(), N = TOUR.length;
     this.last = now;
+    this.nav(y);
     // the phone turns to the student, then the parts of the lesson follow each other
     const p = this.trial ? Math.max(0, Math.min(N, (y - this.y0) / this.len * N)) : 0;
     let busy = false;
@@ -395,7 +406,7 @@ const Land = {
     const seen = !document.hidden && y < this.y0 + this.len + this.vh, ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     if (seen) {
       const turn = this.trial ? ease((this.cur[0] - 0.06) / 0.86) : 0, n = HAND.length - 1;
-      this.stage.style.setProperty('--turn', turn.toFixed(4));
+      if (turn !== this.turn) this.phone.el.style.setProperty('--turn', (this.turn = turn).toFixed(4));
       if (this.phone.draw(calm && this.trial ? n : turn * n, dt)) busy = true;
       const s = Math.round(p);
       if (s !== this.step) this.show(s);
@@ -434,16 +445,21 @@ const Land = {
     this.hx = id;
     if (this.voice) this.quiet();
     for (const r of document.querySelectorAll('.hx-r')) {
-      const on = r.dataset.t === id, t = TEACHERS.find(x => x.id === r.dataset.t), o = this.orbs[t.id];
+      const t = r.dataset.t, on = t === id, o = this.orbs[t];
       r.classList.toggle('open', on);
       r.querySelector('.hx-h').setAttribute('aria-expanded', String(on));
       r.querySelector('.hx-p').inert = !on;
-      if (on && !o && window.Orb) {
-        const c = r.querySelector('canvas'), b = new Orb(c, t.o, { mode: 'idle' });
-        this.orbs[t.id] = b;
-        if (b.ok) this.light(b, true);
-      } else if (o && o.ok) { if (on) { o.start(); this.light(o); } else { o.set('idle', 0); setTimeout(() => { if (this.hx !== t.id && o.ok) o.stop(); }, 600); } }
+      if (!on && o && o.ok) { o.set('idle', 0); setTimeout(() => { if (this.hx !== t && o.ok) o.stop(); }, 600); }
     }
+    this.glow();
+  },
+  // the light in the open row; it is made when the student comes near
+  glow() {
+    if (!this.near || !this.hx || !window.Orb) return;
+    const id = this.hx, o = this.orbs[id];
+    if (o) { if (o.ok) { o.start(); this.light(o); } return; }
+    const b = this.orbs[id] = new Orb($(`.hx-r[data-t=${id}] canvas`), TEACHERS.find(x => x.id === id).o, { mode: 'idle' });
+    if (b.ok) this.light(b, true);
   },
   light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, wide = window.innerWidth >= 900, r = wide ? 190 : 142; o.place({ x: w / 2, y: h + r * 0.32, r, g: r * 0.62, b: 1, h: 0 }, now); },
   mine() { for (const b of document.querySelectorAll('.hx-c')) { const me = b.dataset.v === S.teacher; b.disabled = me; b.textContent = me ? 'Твой учитель' : 'Выбрать'; } },
@@ -465,7 +481,7 @@ const Land = {
     a.play().catch(() => this.quiet());
     this.wake();
   },
-  listen() { const { id, a, v } = this.voice, o = this.orbs[id], k = v.charCodeAt(Math.floor(a.currentTime * 20)); if (o && o.ok) o.set('speak', a.paused || !k ? 0 : (k - 48) / 74 * 0.24); },
+  listen() { const { id, a, v } = this.voice, o = this.orbs[id], k = v.charCodeAt(Math.floor(a.currentTime * 20)); if (o && o.ok) o.set(a.paused || !k ? 'idle' : 'talk', a.paused || !k ? 0 : (k - 48) / 74); },
   quiet() { const v = this.voice; if (!v) return; this.voice = null; v.a.pause(); v.a.onended = v.a.onerror = null; v.b.classList.remove('on'); const o = this.orbs[v.id]; if (o && o.ok) o.set('idle', 0); },
   // ---------- the bottom ----------
   async bottom(el) {
@@ -477,10 +493,10 @@ const Land = {
     if (!this.up) return;
     this.up = false;
     cancelAnimationFrame(this.id);
-    clearTimeout(this.layT); clearTimeout(this.hxT);
+    clearTimeout(this.layT); clearTimeout(this.hxT); clearTimeout(this.restT);
     this.quiet();
     for (const f of this.off) f();
-    this.see.disconnect(); this.far.disconnect();
+    this.see.disconnect(); this.far.disconnect(); this.soon.disconnect();
     for (const d of [this.phone, this.lap]) if (d) d.end();
     for (const o of Object.values(this.orbs)) o.end();
     if (this.hills && this.hills.ok) this.hills.end();

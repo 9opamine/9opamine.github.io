@@ -28,10 +28,41 @@ const loaded = {};
 const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
-const calmMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+let calmNow = calmAsk.matches;
+if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => { calmNow = calmAsk.matches; });
+const calmMotion = () => calmNow;
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const SPRING = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0,1)') ? 'linear(0,.0105,.0399 2.2%,.1501,.3021 7.6%,.6413 14.9%,.7717 18.5%,.8743 22.3%,.9477 26.3%,.9955 30.6%,1.0213 35.3%,1.0294 41.3%,1.0246 48.6%,1.0052 69.3%,1)' : EASE;
 const move = (el, frames, o) => { if (!el || !el.animate || calmMotion()) return null; try { return el.animate(frames, { easing: EASE, duration: 420, ...o }); } catch { return null; } };
+// Programs of the graphics card. The driver builds them beside the page; whoever asks for the result too early stops the
+// whole page until it is there, so it is asked for only when the driver says that it is done.
+class Shaders {
+  // list: [vertex, fragment, names of the settings]
+  constructor(gl, list) {
+    this.gl = gl;
+    this.par = gl.getExtension('KHR_parallel_shader_compile');
+    this.n = 0;
+    this.list = list.map(([v, f, names]) => {
+      const p = gl.createProgram(), parts = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([type, x]) => { const s = gl.createShader(type); gl.shaderSource(s, x); gl.compileShader(s); gl.attachShader(p, s); return s; });
+      gl.linkProgram(p);
+      return { p, parts, names };
+    });
+  }
+  // null: not ready yet; false: the card cannot do it; otherwise [{ p, u: { name: place } }]
+  get() {
+    const { gl, par, list } = this;
+    if (gl.isContextLost()) return false;
+    if (par ? list.some(x => !gl.getProgramParameter(x.p, par.COMPLETION_STATUS_KHR)) : ++this.n < 3) return null;
+    for (const x of list) {
+      if (!gl.getProgramParameter(x.p, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(x.p), x.parts.map(s => gl.getShaderInfoLog(s)).join(' ')); return false; }
+      x.parts.forEach(s => gl.deleteShader(s));
+    }
+    return list.map(({ p, names }) => ({ p, u: Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)])) }));
+  }
+}
+// what a card has drawn for the first time comes softly, unless something else moves it already
+const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: 'ease-out' }); };
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {

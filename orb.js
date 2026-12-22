@@ -60,7 +60,7 @@ void main(){
 }`;
   const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   const dark = () => document.documentElement.dataset.theme !== 'light';
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = calmMotion;
   // what each state looks like: speed of the light inside, ring instead of a full ball, light running round, lit edge
   const MOOD = { idle: [0.34, 1, 0, 0.22], wait: [0.4, 1, 1, 0.3], think: [0.5, 1, 1, 0.5], talk: [0.62, 0, 0, 0], hear: [0.42, 1, 0, 0.3], off: [0.08, 1, 0, 0], ball: [0.34, 0, 0, 0] };
 
@@ -83,11 +83,11 @@ void main(){
       this.seen = true;
       if (!this.setup()) return;
       this.ok = true;
-      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.stop(); this.ok = false; canvas.parentElement && canvas.parentElement.classList.remove('gl'); });
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
       if (window.IntersectionObserver) { this.io = new IntersectionObserver(es => { this.seen = es[es.length - 1].isIntersecting; if (this.seen) this.start(); }); this.io.observe(canvas); }
       this.vis = () => { if (!document.hidden) this.start(); };
       document.addEventListener('visibilitychange', this.vis);
-      this.lit = () => { if (this.ok && this.on) this.draw(); };
+      this.lit = () => { if (this.ready && this.ok && this.on) this.draw(); };
       document.addEventListener('theme', this.lit);
       canvas.parentElement && canvas.parentElement.classList.add('gl');
       this.start();
@@ -96,12 +96,17 @@ void main(){
       let gl;
       try { gl = this.c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       if (!gl) return false;
-      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
-      const v = sh(gl.VERTEX_SHADER, VERT), f = sh(gl.FRAGMENT_SHADER, FRAG);
-      if (!v || !f) return false;
-      const p = gl.createProgram();
-      gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false;
+      this.gl = gl;
+      this.sh = new Shaders(gl, [[VERT, FRAG, ['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'FL', 'A', 'B', 'C', 'D']]]);
+      return true;
+    }
+    // true when the card is ready to draw
+    prepare() {
+      const gl = this.gl, made = this.sh.get();
+      if (!made) { if (made === false) this.fail(); return false; }
+      const { p, u } = made[0];
+      this.u = u;
+      this.sh = null;
       gl.useProgram(p);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -109,10 +114,12 @@ void main(){
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       gl.disable(gl.BLEND);
-      this.gl = gl;
-      this.u = Object.fromEntries(['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'FL', 'A', 'B', 'C', 'D'].map(k => [k, gl.getUniformLocation(p, k)]));
+      this.ready = true;
+      softly(this.c);
       return true;
     }
+    // without the card the light is a drawing made by the styles
+    fail() { this.stop(); this.ok = false; if (this.c.parentElement) this.c.parentElement.classList.remove('gl'); }
     set(mode, level = 0) { this.mode = mode; this.level = level; if (!this.on) this.start(); }
     // a right answer: the light turns green for a moment
     flash() { this.glad = 1; this.start(); }
@@ -139,6 +146,8 @@ void main(){
     end() { this.stop(); this.ok = false; if (this.io) this.io.disconnect(); document.removeEventListener('visibilitychange', this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     frame(now) {
       if (!this.c.isConnected) return this.end();
+      // the first picture is the slow one, so it is drawn even before the light comes into sight
+      if (!this.ready) { if (!this.prepare()) return; this.draw(); }
       if (!this.seen || document.hidden) return this.stop();
       const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.016;
       // a weak graphics card: fewer pixels first, then every second frame

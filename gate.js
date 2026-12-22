@@ -55,20 +55,22 @@ void main(){
   setup() {
     const gl = this.gl = this.c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return false;
-    const make = (src, names) => {
-      const p = gl.createProgram();
-      for (const [type, x] of [[gl.VERTEX_SHADER, Dither.VERT], [gl.FRAGMENT_SHADER, src]]) { const s = gl.createShader(type); gl.shaderSource(s, x); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } gl.attachShader(p, s); }
-      gl.linkProgram(p);
-      return gl.getProgramParameter(p, gl.LINK_STATUS) ? { p, u: Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)])) } : null;
-    };
-    this.field = make(Dither.FIELD, ['V', 'S', 'C', 'Q', 'T', 'LV', 'BL', 'Y']);
-    this.dots = make(Dither.DOTS, ['F', 'V', 'P', 'I']);
-    if (!this.field || !this.dots) return false;
+    this.sh = new Shaders(gl, [[Dither.VERT, Dither.FIELD, ['V', 'S', 'C', 'Q', 'T', 'LV', 'BL', 'Y']], [Dither.VERT, Dither.DOTS, ['F', 'V', 'P', 'I']]]);
     this.tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     this.fb = gl.createFramebuffer();
     return true;
+  }
+  // true when the card is ready to draw
+  prepare() {
+    const made = this.sh.get();
+    if (made === false) { this.end(); const g = $('.gate'); if (g) g.classList.add('flat'); }
+    if (!made) return false;
+    [this.field, this.dots] = made;
+    this.sh = null;
+    softly(this.c);
+    return this.ready = true;
   }
   // four colours with their strength, from the faintest dots to the brightest
   paint(list, now) {
@@ -92,6 +94,7 @@ void main(){
     requestAnimationFrame(step);
   }
   frame(now) {
+    if (!this.ready && !this.prepare()) return;
     const { gl, c } = this, cw = c.clientWidth, ch = c.clientHeight, dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.033;
     this.last = now;
     if (!cw || !ch || !this.ok) return;
