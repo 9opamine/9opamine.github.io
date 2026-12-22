@@ -257,13 +257,13 @@ function heroHTML({ L, trial, lv, wide }) {
       ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
       <p class="rv">Персональные уроки с <span class="nb">ИИ-преподавателем</span>: живой диалог голосом, правила на экране и разбор ошибок в ту же секунду.</p>
       <div class="cta rv"><button class="btn big" data-act="start"><span>Начать бесплатно</span>${IC.arrow}</button><small>Первый урок: 10 минут, без регистрации и карты</small></div></div>`;
-  const list = planFor(lv), done = list.filter(x => S.done[x.key]).length, t = teacher();
+  const list = planFor(lv), done = list.filter(x => S.done[x.key]).length, t = teacher(), hw = S.history.find(x => x.homework);
   return `<div class="tx hero own on" data-i="0">
       <p class="ovr rv">${lv}, урок ${L.n} из ${list.length}</p>
       ${edges('h1', [[L.t]], L.t.length > 22 ? 'long' : '')}
       <p class="rv">${esc(L.added && L.why ? L.why : L.g)}</p>
       <div class="cta rv"><button class="btn big" data-act="start"><span>Начать урок</span>${IC.arrow}</button><small>50 минут голосом</small></div>
-      <div class="own-l rv"><button class="row" data-act="lessons" aria-haspopup="dialog"><span class="rl"><b>Все уроки ${lv}</b><small>Пройдено ${done} из ${list.length}</small></span>${IC.chevR}</button><button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl"><b>Преподаватель</b><small id="own-t">${t.ru}</small></span>${IC.chevR}</button></div></div>`;
+      <div class="own-l rv">${hw ? `<button class="row" data-act="hw"><span class="rl"><b>Домашнее задание</b><small>${hw.hw ? 'Выполнено' : 'Не выполнено'}</small></span>${IC.chevR}</button>` : ''}<button class="row" data-act="lessons" aria-haspopup="dialog"><span class="rl"><b>Все уроки ${lv}</b><small>Пройдено ${done} из ${list.length}</small></span>${IC.chevR}</button><button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl"><b>Преподаватель</b><small id="own-t">${t.ru}</small></span>${IC.chevR}</button></div></div>`;
 }
 const tourHTML = h => `<section class="ln-tour${h.trial ? '' : ' one'}" id="how" style="--n:${h.trial ? walk(h.wide).length : 0}"><div class="ln-stage">
     <div class="ln-w ln-tx">${heroHTML(h)}${h.trial ? walk(h.wide).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('') : ''}

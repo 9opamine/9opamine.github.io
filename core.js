@@ -86,7 +86,7 @@ window.addEventListener('popstate', () => {
   if (S.L && !S.L.ended) { try { history.pushState({ s: 'call' }, '', location.pathname + location.search + '#lesson'); } catch {} return void askEnd(); }
   Nav.route();
 });
-function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (name !== 'home') landStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (name !== 'home') landStop(); if (S.screen === 'report') readerStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page

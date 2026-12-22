@@ -139,6 +139,7 @@
 .ovr{font-size:16px;color:var(--ink2);margin-bottom:10px}
 .own-l{display:grid;margin-top:26px;max-width:calc(460*var(--s));border-top:.5px solid var(--line)}
 .own-l .row{display:flex;align-items:center;gap:12px;min-height:64px;padding:0;border-bottom:.5px solid var(--line);background:none;border-radius:0;width:100%}
+.own-l .row+.row::before{display:none}
 .own-l .rl{flex:1;display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin:0}
 .own-l .rl b{font-weight:460;font-size:17px}
 .own-l .rl small{margin:0;font-size:16px;color:var(--ink2)}

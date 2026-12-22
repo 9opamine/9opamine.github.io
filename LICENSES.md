@@ -10,16 +10,19 @@
 | [Gel Type](https://smoothui.dev/docs/components/gel-type) | надпись Studella внизу | `hills.js` | smoothui, MIT |
 | [Porcelain Hills](https://smoothui.dev/docs/components/porcelain-hills) | горы внизу | `hills.js` | smoothui, MIT |
 | [Social Selector](https://smoothui.dev/docs/components/social-selector) | соцсети внизу | `land.js`, `land.css` | smoothui, MIT |
-| [Scroll Progress](https://smoothui.dev/docs/components/scroll-progress) | шкала урока и шагов главной | `core.js`, `app.css` | smoothui, MIT |
+| [Scroll Progress](https://smoothui.dev/docs/components/scroll-progress) | шкала урока и шагов главной | `core.js`, `report.js`, `app.css` | smoothui, MIT |
 | [Voice Bloom](https://smoothui.dev/docs/components/voice-bloom) | поле, в котором отвечают письменно | `write.js`, `app.css` | smoothui, MIT |
 | [Ink Studio](https://smoothui.dev/docs/components/ink-studio) | лист для рисунка | `ink.js`, `app.css` | smoothui, MIT |
 | [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
+| [Letter Silt](https://smoothui.dev/docs/components/letter-silt) | работа над ошибками с ластиком | `report.js`, `app.css` | smoothui, MIT |
+| [Marker Swipe](https://smoothui.dev/docs/components/marker-swipe) | новые слова урока под маркером | `report.js`, `app.css` | smoothui, MIT |
+| [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `report.js`, `app.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
 | [Kinetic Text](https://magicui.design/docs/components/kinetic-text) | первый заголовок | `land.css` | Magic UI, MIT |
 | [Dither](https://magicui.design/docs/components/dither) | вход в первый урок | `gate.js` | Magic UI, MIT |
 | [Animated Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler) | смена темы | `core.js`, `app.css` | Magic UI, MIT |
-| [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `app.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
+| [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `report.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | понимает, что человек говорит | `ear.js`, `vad.bin` | Silero Team, MIT |
 | [Simple Icons](https://simpleicons.org) | значки соцсетей | `data.js` | CC0 1.0 |
 | [MakeHuman](http://www.makehumancommunity.org) | основа модели руки | `hand.js`, `img/hand-*.webp`, `img/light-*.webp` | базовая модель, CC0 1.0 |
@@ -32,6 +35,7 @@
 - smoothui: Copyright (c) 2024 Eduardo Calvo
 - Unlumen UI: Copyright (c) 2026 Léo Wicki
 - Magic UI: Copyright (c) Magic UI
+- rough-notation: Copyright (c) 2020 Preet Shihn
 - Silero VAD: Copyright (c) 2020-present Silero Team
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:

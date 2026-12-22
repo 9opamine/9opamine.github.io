@@ -412,7 +412,7 @@ const BOARD_TOOLS = [
   { name: 'show_scene', description: 'Show a new short scene with the Browns, then read it aloud: when a rule does not click.', parameters: { type: 'OBJECT', properties: { title: { type: 'STRING', description: 'a few words in Russian' }, lines: { ...STRS, description: '3 to 5 lines, each "Name: English line"; Max the dog only acts, in a line in brackets. Put each use of the rule between ** and **.' } }, required: ['title', 'lines'] } },
   { name: 'mark_mistake', description: 'Show the correction of an important mistake the student has just made in free speech (not in a task: tasks have check).', parameters: { type: 'OBJECT', properties: { said: { type: 'STRING', description: 'what the student said' }, correct: { type: 'STRING', description: 'the correct version' }, note: { type: 'STRING', description: 'a very short explanation in Russian' } }, required: ['said', 'correct'] } },
   { name: 'remember', description: 'Save one thing worth remembering about the student for future lessons: their goal, job, interests, family, a difficulty.', parameters: { type: 'OBJECT', properties: { fact: { type: 'STRING', description: 'one short fact in Russian' }, name: { type: 'STRING', description: 'the student\'s name, if they have just told it' } }, required: ['fact'] } },
-  { name: 'finish_lesson', description: 'End the lesson. Only after the app has said that the time is almost up, or when the student asked to finish: call it first, then say goodbye.', parameters: { type: 'OBJECT', properties: { summary: { type: 'STRING', description: 'two or three sentences in Russian: what we practised and how it went' }, homework: { type: 'STRING', description: 'a short homework task in Russian' }, next_time: { type: 'STRING', description: 'one short sentence in Russian: what to start with next lesson' } }, required: ['summary', 'homework'] } }
+  { name: 'finish_lesson', description: 'End the lesson. Only after the app has said that the time is almost up, or when the student asked to finish: call it first, then say goodbye.', parameters: { type: 'OBJECT', properties: { summary: { type: 'STRING', description: 'two or three sentences in Russian: what we practised and how it went. Put == on both sides of the two or three most important words, for example ==went==' }, homework: { type: 'STRING', description: 'a short homework task in Russian that can be done in writing: two to five English sentences with words or rules of this lesson' }, next_time: { type: 'STRING', description: 'one short sentence in Russian: what to start with next lesson' } }, required: ['summary', 'homework'] } }
 ];
 const TRIAL_TOOLS = [
   { name: 'start_test', description: 'Start the placement test after getting to know the student. The app puts the first question on the screen and picks each next one.', parameters: { type: 'OBJECT', properties: { level: { type: 'STRING', format: 'enum', enum: ['unknown', 'A0', ...LV], description: 'the level the student says they have; A0 for a complete beginner; unknown if they do not know' } }, required: ['level'] } },
@@ -459,6 +459,8 @@ const MSG = {
 };
 
 // ---------- what the teacher knows before the lesson ----------
+// the marks of the felt pen are only for the report
+const unmark = x => String(x || '').replace(/==/g, '');
 const ago = ts => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
 function memoryText(L) {
   const out = [], facts = S.mem.facts.slice(-20).map(f => '- ' + f.x);
@@ -468,7 +470,7 @@ function memoryText(L) {
     out.push('Your last lessons with the student, newest first:');
     for (const h of past) {
       const by = TEACHERS.find(x => x.id === h.teacher), mk = (h.mistakes || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
-      out.push(`- ${ago(h.at)}${by && by.id !== L.t.id ? `, taught by your colleague ${by.name}` : ''}: "${h.title}", ${h.min} min.${h.summary ? ' ' + h.summary : ''}${h.homework ? ` Homework: ${h.homework}` : ''}${mk ? ` Mistakes: ${mk}.` : ''}${h.next ? ` Planned for next time: ${h.next}` : ''}`);
+      out.push(`- ${ago(h.at)}${by && by.id !== L.t.id ? `, taught by your colleague ${by.name}` : ''}: "${h.title}", ${h.min} min.${h.summary ? ' ' + unmark(h.summary) : ''}${h.homework ? ` Homework: ${unmark(h.homework)}${h.hw ? ` The student has done it in writing: «${h.hw.slice(0, 900)}». Thank them, say what is right and go through the mistakes in it.` : ' It has not been written; ask how it went.'}` : ''}${mk ? ` Mistakes: ${mk}.` : ''}${h.next ? ` Planned for next time: ${h.next}` : ''}`);
     }
     if (past[0].teacher !== L.t.id) out.push('The last lesson was with another tutor of this school. You have read their notes above; say so briefly.');
   }
@@ -1472,7 +1474,7 @@ function endLesson(how) {
   wake(false);
   const full = how === 'time' || L.elapsed >= L.len * 60000 * 0.6;
   const log = L.log.filter(e => e.x).slice(-120).map(e => e.tr ? { r: e.r, x: e.x, tr: e.tr } : { r: e.r, x: e.x });
-  const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, teacher: L.t.id, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary, homework: L.homework, next: L.next, notes: L.notes, facts: L.facts, added: L.added.map(x => ({ t: x.t, g: x.g, why: x.why })), mistakes: L.mistakes, words: L.words, parked: L.parked, log, how, right: L.right, total: taskStats(L).done };
+  const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, teacher: L.t.id, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary, homework: L.homework, next: L.next, notes: L.notes, facts: L.facts, added: L.added.map(x => ({ t: x.t, g: x.g, why: x.why })), mistakes: L.mistakes, words: L.words, parked: L.parked, pics: L.log.filter(e => e.img).slice(-3).map(e => ({ img: e.img, q: e.q || '' })), log, how, right: L.right, total: taskStats(L).done };
   const real = L.live && L.elapsed > 15000;
   if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
   if (!L.trial && full) S.done[L.lesson.key] = true;
