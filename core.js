@@ -30,7 +30,7 @@ const loaded = {};
 const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 // the homework and the repetition of words
-const loadStudy = () => Promise.all([loadStyle('study.css'), loadScript('train.js').then(() => loadScript('homework.js'))]);
+const loadStudy = () => Promise.all([loadStyle('study.css'), loadScript('flow.js'), loadScript('train.js').then(() => loadScript('homework.js'))]);
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
 const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -99,12 +99,16 @@ function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gat
 const deviceDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
 const Theme = {
   busy: false,
+  // a screen with a colour of its own: [light, dark] for the page behind it and for the bars of the browser
+  tone: null,
   get now() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; },
   get want() { if (PREVIEW && parent !== window) try { return parent.document.documentElement.dataset.theme; } catch {} return S.theme || (deviceDark.matches ? 'dark' : 'light'); },
   put(v = this.want) {
     document.documentElement.dataset.theme = v;
     const m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-    if (m) m.content = v === 'dark' ? '#000000' : '#fbfbfd';
+    const tone = this.tone && this.tone[v === 'dark' ? 1 : 0];
+    if (m) m.content = tone || (v === 'dark' ? '#000000' : '#fbfbfd');
+    document.body.style.background = tone || '';
     for (const b of document.querySelectorAll('.thb')) { b.title = x; b.setAttribute('aria-label', x); }
     // what is drawn on canvases takes the new colours in the same frame
     document.dispatchEvent(new Event('theme'));

@@ -144,8 +144,6 @@ Object.assign(Pen.kinds, {
 const mixUp = L => { const a = L.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // first letters of a sentence: "I w___ t_ t__ p___"
 const bones = x => String(x).replace(/[\p{L}\p{N}'’]+/gu, w => w.length < 2 ? w : w[0] + '_'.repeat(w.length - 1));
-// how long a text is in the field where it will be written
-function textWide(x, el) { const g = textWide.g || (textWide.g = document.createElement('canvas').getContext('2d')), s = getComputedStyle(el); g.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; return g.measureText(x).width; }
 // a sentence with its word under the marker, or with a gap in its place
 const wordPlace = (x, en) => new RegExp(`(^|[^A-Za-z'’-])(${wordForms(en)[0].replace(/^(?:to|an?|the)\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:s|es|d|ed|ing)?)(?![A-Za-z'’-])`, 'i').exec(x);
 function withWord(x, en, gap) {
@@ -258,21 +256,26 @@ function hintsOf(q, g) {
 }
 
 // ---------- the scene ----------
-// The same one as in the lesson: the question is above, the light of the teacher under it, below are the words of the teacher
-// and the answer. The light is an arc between the two parts, or a ball when there is something to listen to.
+// A world of its own beside the lesson. The light of the teacher flows over the whole screen (flow.js), and on it stand large
+// lines like the words of a song: the one in work is bright, the one before it and the one after it wait in the haze.
 const topIn = (x, root) => { let y = 0; for (let e = x; e && e !== root; e = e.offsetParent) y += e.offsetTop - (e === x ? 0 : e.scrollTop); return y; };
 class Stage {
-  constructor(cls, t, label) {
-    app.innerHTML = `<div class="screen hs ${cls}" style="${tv(t)}"><canvas class="hs-l" aria-hidden="true"></canvas><header class="c-top hs-h">${progHTML('hs-p', label)}<div class="hs-t"></div><div class="c-acts"></div></header><main class="hs-b" tabindex="-1"></main><div class="veil fix" id="veil" hidden></div></div>`;
+  constructor(cls, t) {
+    app.innerHTML = `<div class="screen hs-w" style="${tv(t)}"><canvas class="hs-l" aria-hidden="true"></canvas><div class="hs ${cls}"><header class="hs-h"><div class="hs-t"></div><div class="hs-r"></div></header><main class="hs-b" tabindex="-1"></main></div><div class="veil fix" id="veil" hidden></div></div>`;
     this.el = $('.hs');
     this.box = $('.hs-b');
     this.t = t;
     this.H = 0;
-    this.orb = window.Orb ? new Orb($('.hs-l'), t.o, { mode: 'wait' }) : null;
+    this.flow = new Flow($('.hs-l'), t.o);
+    // the bars of the browser take the colour of the light at the edge of the screen
+    Theme.tone = this.flow.edge;
+    Theme.put();
     this.ro = new ResizeObserver(() => { if (this.el.isConnected) this.settle(); else this.ro.disconnect(); });
   }
-  head(left, right, k) { $('.hs-t', this.el).innerHTML = left; $('.c-acts', this.el).innerHTML = right; this.prog(k); }
-  prog(k) { setProg($('.prog', this.el), k); }
+  end() { this.ro.disconnect(); this.flow.end(); Theme.tone = null; Theme.put(); }
+  head(left, right) { $('.hs-t', this.el).innerHTML = left; $('.hs-r', this.el).innerHTML = right; }
+  // the more is done, the more light there is
+  fill(k, now) { this.flow.fill(k, now); }
   // another picture on the same scene
   put(html, v) {
     this.el.dataset.v = v;
@@ -280,11 +283,11 @@ class Stage {
     this.box.scrollTop = 0;
     this.ro.disconnect();
     this.ro.observe(this.el);
-    for (const x of this.box.querySelectorAll('[data-low],[data-ball]')) this.ro.observe(x);
+    for (const x of this.box.querySelectorAll('[data-glide],.tn-m')) this.ro.observe(x);
     this.settle();
     return this.box.firstElementChild;
   }
-  // a line more, the help, the keyboard of the phone: what stands above the change glides to its new place, and the light with it
+  // a line more, the help, the keyboard of the phone: what stands on the screen glides to its new place
   settle() {
     const H = this.el.clientHeight, jump = this.H !== H;
     this.H = H;
@@ -295,28 +298,19 @@ class Stage {
       const on = new DOMMatrixReadOnly(getComputedStyle(x).transform).m42;
       move(x, [{ transform: `translate3d(0,${(was - y + on).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: jump ? 280 : 520 });
     }
-    this.light(jump);
   }
-  light(now) {
-    const o = this.orb, W = this.el.clientWidth, b = $('[data-ball]', this.box), low = $('[data-low]', this.box);
-    if (!o || !o.ok || !W) return;
-    if (b && b.offsetWidth) { const r = b.offsetWidth / 2, x = b.getBoundingClientRect(); return o.place({ x: x.left + x.width / 2 - this.el.getBoundingClientRect().left, y: topIn(b, this.el) + r, r, g: r * 1.05, b: 1, h: 0 }, now); }
-    if (low) { const r = W * 3; o.place({ x: W / 2, y: topIn(low, this.el) + r, r, g: Math.min(130, 74 + W * 0.03), b: 0, h: 1 }, now); }
-  }
-  mode(m, lv = 0) { if (this.orb) this.orb.set(m, lv); }
-  glad() { if (this.orb && this.orb.ok) this.orb.flash(); }
-  // the light swells a little while the words come
-  speak(n) { clearTimeout(this.sp); this.mode('talk', 0.42); this.sp = setTimeout(() => this.mode('wait'), 260 + Math.min(n, 24) * 40); }
+  mode(m, lv = 0) { this.flow.set(m, lv); }
+  // a right answer: light runs over the screen from the place where it stands
+  glad(x) { const r = (x || this.box).getBoundingClientRect(); this.flow.wave(r.left + Math.min(r.width, 300) / 2, r.top + r.height / 2); }
 }
-// the words of the teacher light up one after another
-const litHTML = (x, from = 0) => txt(x).split(' ').map((w, i) => `<span class="lw" style="--i:${Math.min(from + i, 26)}">${w}</span>`).join(' ');
 
-// ---------- the field ----------
-// The field of the lesson: dots in the colours of the teacher run along its edge with every letter. The help grows out of it.
-const fieldHTML = `<div class="bx"><i class="bx-f" aria-hidden="true"></i><canvas class="bx-d" aria-hidden="true"></canvas><div class="hp" aria-live="polite" hidden></div>
-  <label class="tf" data-pen><span class="vh">Твой ответ</span><span class="tf-m" aria-hidden="true"></span><textarea rows="1" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Твой ответ"></textarea></label>
-  <form class="hp-q" hidden><input maxlength="200" placeholder="Что непонятно?" enterkeyhint="send" autocomplete="off" aria-label="Вопрос преподавателю"></form>
-  <div class="tn-b"><span class="tn-hs"><button class="tn-h" type="button">${IC.help}<span>Подсказка</span></button><button class="tn-h tn-as" type="button" hidden><span>Спросить</span></button></span><button class="tn-go" type="button" data-w="ask"><i class="go-f" aria-hidden="true"></i><span></span>${IC.send}${IC.arrow}</button></div></div>`;
+// ---------- the line of the answer and the buttons ----------
+// The answer is a line of the same size as the question. The field itself is not seen: the page draws what is typed, so new
+// letters light up, the caret glides, and a right answer that has been shown waits dimly to be written over
+const lineHTML = '<label class="tf" data-pen><span class="vh">Твой ответ</span><span class="tf-m" lang="en" aria-hidden="true"></span><textarea rows="1" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"></textarea></label>';
+const CRT = '<i class="crt"><b></b></i>', YES = '<svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.6l4.6 4.6L19.4 7.2"/></svg>';
+const goHTML = (w, x, act = '') => `<button class="tn-go" type="button" data-w="${w}"${act ? ` data-act="${act}"` : ''} aria-label="${x}"><i class="go-f" aria-hidden="true"></i><span>${x}</span>${IC.send}${IC.arrow}</button>`;
+const barHTML = `<div class="tn-b"><div class="hb"><i class="hb-f" aria-hidden="true"></i><div class="hp" aria-live="polite" hidden></div><form class="hp-q" hidden><input maxlength="200" placeholder="Что непонятно?" enterkeyhint="send" autocomplete="off" aria-label="Вопрос преподавателю"></form><div class="hb-b"><button class="tn-h" type="button">${IC.help}<span>Подсказка</span></button><button class="tn-h tn-as" type="button" hidden><span>Спросить</span></button></div></div>${goHTML('ask', 'Проверить')}</div>`;
 // the round button opens into a pill with a word, or closes again
 function goPut(b, w, x) {
   const s = $('span', b), was = b.offsetWidth;
@@ -326,16 +320,24 @@ function goPut(b, w, x) {
   s.textContent = x;
   const d = b.offsetWidth - was;
   if (!was || Math.abs(d) < 2) return;
-  move($('.go-f', b), [{ clipPath: `inset(0 0 0 ${Math.max(0, d)}px round 24px)` }, { clipPath: 'inset(0 0 0 0px round 24px)' }], { duration: 520, easing: SPRING });
+  move($('.go-f', b), [{ clipPath: `inset(0 0 0 ${Math.max(0, d)}px round 29px)` }, { clipPath: 'inset(0 0 0 0px round 29px)' }], { duration: 520, easing: SPRING });
   if (d > 0) move(s, [{ opacity: 0, transform: 'translate3d(14px,0,0)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 90, fill: 'backwards' });
 }
-// the ground of the field grows and folds over its upper edge
-const BXT = 320;
-function unfold(bx, was) { const d = bx.offsetHeight - was; if (Math.abs(d) > 2) move($('.bx-f', bx), [{ clipPath: `inset(${BXT + d}px 0 0 0 round 28px)` }, { clipPath: `inset(${BXT}px 0 0 0 round 28px)` }], { duration: 520 }); }
+// the glass of the hint grows out of its button and goes back into it (after "Morph Surface" of SmoothUI)
+const glassBox = f => { const r = f.getBoundingClientRect(); return { l: r.left, b: r.bottom, w: r.width, h: r.height, r: getComputedStyle(f).borderTopLeftRadius }; };
+function glassTo(f, was) {
+  // a move that is still going on would be taken for the new size
+  for (const a of f.getAnimations()) a.cancel();
+  const n = glassBox(f), s = getComputedStyle(f), l = parseFloat(s.left), b = parseFloat(s.bottom);
+  if (Math.abs(n.w - was.w) + Math.abs(n.h - was.h) < 3) return;
+  move(f, [{ left: `${l + was.l - n.l}px`, bottom: `${b + n.b - was.b}px`, width: `${was.w}px`, height: `${was.h}px`, borderRadius: was.r }, { left: `${l}px`, bottom: `${b}px`, width: `${n.w}px`, height: `${n.h}px`, borderRadius: n.r }], { duration: 540 });
+}
+// how wide a text is with letters of one pixel
+function textWide(x) { const g = textWide.g || (textWide.g = document.createElement('canvas').getContext('2d')); g.font = '540 100px Studella,sans-serif'; return (g.measureText(x).width - String(x).length * 4.4) / 100; }
 
 // ---------- one question after another ----------
 // the kinds of questions beside the written ones: what they look like, when they can be checked, what is wrong.
-// own: there is nothing to check, the tap is the answer; field: the answer is written in the common field
+// own: there is nothing to check, the tap is the answer; field: the answer is typed, but it is shown in the text itself
 const ASK = {
   // words that stand in a bank go to the line of the sentence
   build: {
@@ -346,34 +348,41 @@ const ASK = {
       let all = mixUp([...words, ...(q.extra || [])]);
       if (all.join(' ') === words.join(' ')) all = all.reverse();
       t.words = words;
-      t.u.innerHTML = '<div class="tn-bl" lang="en" aria-label="Твоё предложение"></div>';
+      t.u.innerHTML = `<div class="tn-bl" lang="en" aria-label="Твоё предложение">${CRT}<i class="gho"></i></div>`;
       t.a.innerHTML = `<div class="tn-bk" lang="en">${all.map(w => `<span class="tn-bs"><button class="tn-ch" type="button">${esc(w)}</button></span>`).join('')}</div>`;
       const size = () => { for (const s of t.a.querySelectorAll('.tn-bs')) { const b = s._b || (s._b = s.firstChild); b._home = s; if (b.parentElement === s) { s.style.width = ''; s.style.width = Math.ceil(b.getBoundingClientRect().width) + 'px'; } } };
       size();
       if (document.fonts) document.fonts.ready.then(size);
       t.a.onclick = t.u.onclick = e => { const b = e.target.closest('.tn-ch'); if (b && t.st !== 'ok' && !b.disabled) this.put(t, b); };
+      this.ghost(t);
     },
     // the word flies from the bank into the sentence and grows to its size, or goes back
     put(t, b) {
       const line = $('.tn-bl', t.u), all = [...t.box.querySelectorAll('.tn-ch')], at = x => { const r = x.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, f: parseFloat(getComputedStyle(x).fontSize) }; }, was = new Map(all.map(x => [x, at(x)]));
       t.clear();
-      if (b.parentElement === line) b._home.append(b); else line.append(b);
+      t.w.classList.add('past');
+      if (b.parentElement === line) b._home.append(b); else $('.crt', line).before(b);
       for (const x of all) { const p = was.get(x), n = at(x), dx = p.x - n.x, dy = p.y - n.y; if (Math.abs(dx) + Math.abs(dy) > 1) move(x, [{ transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${(p.f / n.f).toFixed(3)})` }, { transform: 'none' }], { duration: x === b ? 480 : 340 }); }
+      this.ghost(t);
       t.paint();
     },
-    ready: t => $('.tn-bl', t.u).children.length > 1,
-    value: t => [...$('.tn-bl', t.u).children].map(b => b.textContent).join(' '),
+    ready: t => t.u.querySelectorAll('.tn-ch').length > 1,
+    any: t => !!$('.tn-ch', t.u),
+    value: t => [...t.u.querySelectorAll('.tn-ch')].map(b => b.textContent).join(' '),
+    // the words that are still missing stand dimly behind the ones already put
+    ghost(t) { const g = $('.gho', t.u), n = t.u.querySelectorAll('.tn-ch').length; if (!g) return; const x = t.st === 'copy' ? t.words.slice(n).join(' ') : n ? '' : 'по-английски'; g.textContent = t.st === 'copy' && !n ? x[0].toUpperCase() + x.slice(1) : x; },
     mark(t, r) {
       let at = 0;
-      for (const b of $('.tn-bl', t.u).children) { const n = b.textContent.length, m = r.marks.find(x => x.a < at + n && x.b > at && x.m === 'wave') ? 'wave' : r.marks.find(x => x.m !== 'wave' && x.b >= at && x.b <= at + 1) ? 'ins' : ''; if (m) { b.classList.add('bad'); b.dataset.m = m; if (m === 'wave') move(b, [{ transform: 'none' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'translate3d(3px,0,0)' }, { transform: 'none' }], { duration: 300, easing: 'ease-in-out' }); } at += n + 1; }
+      for (const b of t.u.querySelectorAll('.tn-ch')) { const n = b.textContent.length, m = r.marks.find(x => x.a < at + n && x.b > at && x.m === 'wave') ? 'wave' : r.marks.find(x => x.m !== 'wave' && x.b >= at && x.b <= at + 1) ? 'ins' : ''; if (m) { b.classList.add('bad'); b.dataset.m = m; if (m === 'wave') move(b, [{ transform: 'none' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'translate3d(3px,0,0)' }, { transform: 'none' }], { duration: 300, easing: 'ease-in-out' }); } at += n + 1; }
     },
     clear(t) { for (const b of t.u.querySelectorAll('.bad')) { b.classList.remove('bad'); delete b.dataset.m; } },
-    empty(t) { for (const b of t.u.querySelectorAll('.tn-ch')) { b.disabled = false; b._home.append(b); } }
+    empty(t) { for (const b of t.u.querySelectorAll('.tn-ch')) { b.disabled = false; b._home.append(b); } this.ghost(t); }
   },
   // words and meanings joined by a line of light: a warm-up, nothing is counted
   pairs: {
     own: true,
-    kick: () => 'Для разминки соедини слова со значениями.',
+    kick: () => 'Соедини слова и значения.',
+    ask: () => 'Соедини слова и значения',
     mount(t, q) {
       const L = q.list, R = mixUp(L.map((x, i) => i)), one = (x, i, k) => `<button class="pj" type="button" data-${k}="${i}"${k === 'l' ? ' lang="en"' : ''}><span>${k === 'l' ? esc(x) : txt(x)}</span><i></i></button>`;
       t.u.innerHTML = `<div class="pjs"><svg class="pj-s" aria-hidden="true"></svg><div>${L.map((x, i) => one(x.en, i, 'l')).join('')}</div><div>${R.map(i => one(L[i].ru, i, 'r')).join('')}</div></div>`;
@@ -388,7 +397,7 @@ const ASK = {
         if (!ok) { for (const x of [l, r]) move(x, [{ transform: 'none' }, { transform: 'translate3d(-5px,0,0)' }, { transform: 'translate3d(4px,0,0)' }, { transform: 'none' }], { duration: 320, easing: 'ease-in-out' }); setTimeout(() => p.remove(), 620); return; }
         l._to = r;
         for (const x of [l, r]) { x.classList.add('ok'); x.disabled = true; }
-        if (!box.querySelector('.pj:not(.ok)')) t.right(true, 'Отлично. Теперь вспомни их по одному.');
+        if (!box.querySelector('.pj:not(.ok)')) t.right(true, 'Теперь вспомни их по одному.');
       };
       box.onpointerdown = e => { const b = e.target.closest('.pj:not(.ok)'); if (!b) return; if (e.pointerType !== 'mouse') e.preventDefault(); from = b; if (on && on !== b && isL(on) !== isL(b)) { join(on, b); from = null; } else pick(b); };
       box.onpointermove = e => { if (!from || !e.buttons) return; const o = box.getBoundingClientRect(), a = dot(from), b = [e.clientX - o.left, e.clientY - o.top]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 26 && !live) return; if (live) live.remove(); live = path(a, b, 'live'); };
@@ -411,6 +420,7 @@ const ASK = {
       q._c = [];
       const line = x => x.replace(/"([^"]*)"/g, '“$1”').split(/(\{[^{}]*\})/).map((y, i) => { if (!(i % 2)) return esc(y); const [a, c = ''] = y.slice(1, -1).split('|'), n = q._g.push(a.trim()) - 1; q._c.push(c.trim()); return `<button class="gp" type="button" data-g="${n}" aria-label="Пропуск ${n + 1}"><span></span></button>`; }).join('');
       t.u.innerHTML = `<div class="gs${q.lines.length === 1 ? ' one' : ''}" lang="en">${q.lines.map(x => `<p>${line(x)}</p>`).join('')}</div>`;
+      t.d.prepend(t.w);
       t.gaps = [...t.u.querySelectorAll('.gp')];
       t.bad = q._g.map(() => 0);
       t.hlp = q._g.map(() => 0);
@@ -420,40 +430,42 @@ const ASK = {
       const first = t.gaps.findIndex(b => !b.classList.contains('ok'));
       if (first >= 0) this.open(t, q, first, true);
     },
-    fill(t, i, x) { const b = t.gaps[i]; b.classList.remove('now', 'bad', 'shown'); b.classList.add('ok'); b.firstChild.textContent = x; b.disabled = true; },
+    fill(t, i, x) { const b = t.gaps[i]; b.classList.remove('now', 'bad'); b.classList.add('ok'); b.firstChild.textContent = x; b.disabled = true; },
     open(t, q, n, first) {
       const was = t.g;
-      if (was != null && t.gaps[was] && !t.gaps[was].classList.contains('ok')) t.txt[was] = t.t.value;
+      if (was != null && t.gaps[was] && !t.gaps[was].classList.contains('ok')) { t.txt[was] = t.t.value; t.gaps[was].firstChild.textContent = t.t.value; }
       t.g = n;
       t.gaps.forEach((b, i) => b.classList.toggle('now', i === n));
-      t.u.querySelectorAll('.gs p').forEach(p => p.classList.toggle('on', p.contains(t.gaps[n])));
-      Object.assign(t, { st: 'ask', tries: t.bad[n], helped: t.hlp[n] });
+      t.u.querySelectorAll('.gs p').forEach(p => { p.classList.toggle('on', p.contains(t.gaps[n])); p.classList.toggle('done', !$('.gp:not(.ok)', p) && (!!$('.gp', p) || !!(p.compareDocumentPosition(t.gaps[n]) & 4))); });
+      const c = q._c[n], b = t.gaps[n];
+      Object.assign(t, { st: 'ask', tries: t.bad[n], helped: t.hlp[n], ink: b.firstChild, was: '', mid: false, sample: '', lost: [], ph: c });
       t.unhelp(true);
       t.clear();
       t.t.value = t.txt[n] || '';
-      const c = q._c[n];
+      t.line(true);
       t.say(c ? `Поставь «${c}» в нужную форму.` : this.kick(q));
-      t.o.count(t.gaps.filter(b => b.classList.contains('ok')).length, t.gaps.length, 0, q);
-      this.live(t);
-      t.fit();
+      t.o.count(t.gaps.filter(x => x.classList.contains('ok')).length, t.gaps.length, 0, q);
       t.paint();
-      const m = t.m, y = topIn(t.gaps[n], m) - m.clientHeight * 0.42;
-      m.scrollTo({ top: Math.max(0, y), behavior: first || calmMotion() ? 'instant' : 'smooth' });
+      const m = t.m, y = topIn(b, m);
+      // the field itself is not seen, but it stands at the place: the browser of a phone keeps what it writes in sight
+      t.f.classList.add('ov');
+      t.f.style.top = topIn(b, t.c) + 'px';
+      m.scrollTo({ top: Math.max(0, y - m.clientHeight * 0.42), behavior: first || calmMotion() ? 'instant' : 'smooth' });
     },
-    live(t) { const b = t.gaps && t.gaps[t.g]; if (!b || b.classList.contains('ok')) return; const x = t.t.value.trim(); if (x) b.classList.remove('shown'); if (!b.classList.contains('shown')) b.firstChild.textContent = x; b.classList.toggle('has', !!x || b.classList.contains('shown')); b.classList.remove('bad'); },
+    mark(t) { t.gaps[t.g].classList.add('bad'); },
+    clear(t) { if (t.gaps && t.gaps[t.g]) t.gaps[t.g].classList.remove('bad'); },
     forms: (t, q) => q._g[t.g].split('/').map(x => x.trim()),
     // the place is filled: on to the next one, or the text is ready
     done(t, q, r) {
       const n = t.g, how = t.bad[n] || t.hlp[n] > 1 ? 2 : 1;
       this.fill(t, n, r.right);
       t.txt[n] = '';
-      t.sc.glad();
+      t.sc.glad(t.gaps[n]);
       if (t.o.gap) t.o.gap(n, how, t);
       const left = t.gaps.map((b, i) => i).filter(i => !t.gaps[i].classList.contains('ok')), next = left.find(i => i > n) ?? left[0];
-      if (next == null) { t.t.value = ''; t.u.querySelectorAll('.gs p').forEach(p => p.classList.add('on')); t.m.scrollTo({ top: 0, behavior: calmMotion() ? 'instant' : 'smooth' }); t.f.hidden = true; t.b.dataset.f = 'off'; return t.right(t.bad.every((x, i) => !x && t.hlp[i] < 2), 'Рассказ готов.', `<button class="tn-l" type="button" data-act="say" data-v="${esc(q.lines.join(' ').replace(/\{([^{}|/]+)[^{}]*\}/g, '$1'))}">Послушать целиком</button>`); }
+      if (next == null) { t.t.value = ''; t.t.blur(); t.f.hidden = true; t.u.querySelectorAll('.gs p').forEach(p => p.classList.add('on')); t.m.scrollTo({ top: 0, behavior: calmMotion() ? 'instant' : 'smooth' }); return t.right(t.bad.every((x, i) => !x && t.hlp[i] < 2), 'Рассказ готов.', `<button class="tn-l" type="button" data-act="say" data-v="${esc(q.lines.join(' ').replace(/\{([^{}|/]+)[^{}]*\}/g, '$1'))}">Послушать целиком</button>`); }
       this.open(t, q, next);
-    },
-    show(t, q) { const b = t.gaps[t.g]; b.classList.add('shown', 'has'); b.firstChild.textContent = q._g[t.g].split('/')[0].trim(); }
+    }
   },
   // one of several
   pick: {
@@ -481,6 +493,12 @@ const ASK = {
   card: { own: true, kick: () => 'Новое слово. Послушай и повтори вслух.', mount(t, q) { t.u.innerHTML = `<div class="crd" data-pen><p lang="en">${esc(q.en)}${sayBtn(q.en)}</p><p class="soft">${esc(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`; setTimeout(() => { if (t.q === q && t.u.firstChild) Pen.draw(t.u.firstChild, true); }, calmMotion() ? 0 : 420); Say.say(q.en); t.right(true, ''); }, ready: () => true }
 };
 
+// what is still to be written while a shown answer is copied: whole words are counted, so a slip in one of them moves nothing
+const restOf = (x, v) => { const A = x.split(' '), B = v.split(' '), n = B.length - 1; return n < A.length ? A[n].slice(B[n].length) + A.slice(n + 1).map(w => ' ' + w).join('') : ''; };
+// the next line in the haze, unless it gives something away, and the line that has been done
+const lineOf = q => !q || /^(?:ear|gaps|pairs|pick|card)$/.test(q.k) ? '' : q.k === 'fix' ? q.said : q.ru || '';
+const doneOf = q => !q || /^(?:gaps|pairs|card)$/.test(q.k) ? '' : q.en;
+const tallest = { w: 0, h: 0 };
 class Trainer {
   // sc: the scene; o.step(q, how, this): 1 right at once, 2 with help, 3 it will come back; o.gap(i, how): one place of a text;
   // o.count(done, all, again, q); o.end()
@@ -491,79 +509,135 @@ class Trainer {
     this.all = list.filter(q => q.k !== 'pairs' && q.k !== 'card').length + (o.before || 0);
     this.n = o.before || 0;
     this.off = [];
-    this.box = sc.put(`<div class="tn"><div class="tn-m"><div class="tn-i" data-glide><div class="tn-q"></div><div class="tn-u"></div><div class="tn-r" data-pen lang="en" hidden></div></div></div><div class="tn-d" data-low><div class="tn-s" data-glide><div class="tn-w" role="status"></div></div><div class="tn-a"></div>${fieldHTML}</div></div>`, 'task');
-    for (const [k, s] of [['m', '.tn-m'], ['i', '.tn-i'], ['h', '.tn-q'], ['u', '.tn-u'], ['r', '.tn-r'], ['d', '.tn-d'], ['s', '.tn-s'], ['w', '.tn-w'], ['a', '.tn-a'], ['b', '.bx'], ['f', '.tf'], ['t', 'textarea'], ['hp', '.hp'], ['ask_', '.hp-q'], ['go_', '.tn-go'], ['help_', '.tn-h'], ['as_', '.tn-as']]) this[k] = $(s, this.box);
-    this.mir = $('.tf-m', this.f);
-    this.bloom = new Bloom($('.bx-d', this.b), sc.t.o);
+    this.box = sc.put(`<div class="tn"><div class="tn-m"><div class="tn-i"><p class="tn-p" aria-hidden="true"></p><div class="tn-o" data-glide><p class="tn-k"></p><div class="tn-q"></div><div class="tn-u"></div>${lineHTML}<div class="tn-w" role="status"></div></div><p class="tn-n" aria-hidden="true"></p></div></div><div class="tn-d"><div class="tn-a"></div>${barHTML}</div></div>`, 'task');
+    for (const [k, s] of [['m', '.tn-m'], ['p', '.tn-p'], ['c', '.tn-o'], ['x', '.tn-n'], ['k', '.tn-k'], ['h', '.tn-q'], ['u', '.tn-u'], ['w', '.tn-w'], ['d', '.tn-d'], ['a', '.tn-a'], ['b', '.hb'], ['f', '.tf'], ['mir', '.tf-m'], ['t', 'textarea'], ['hp', '.hp'], ['ask_', '.hp-q'], ['go_', '.tn-go'], ['help_', '.tn-h'], ['as_', '.tn-as']]) this[k] = $(s, this.box);
     // the keyboard of a phone stays open: the buttons do not take the focus away from the field
-    const hold = e => { if (this.box.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) e.preventDefault(); };
-    for (const b of [this.go_, this.help_, this.as_]) { b.addEventListener('pointerdown', hold); b.addEventListener('mousedown', e => e.preventDefault()); }
+    this.box.addEventListener('mousedown', e => { if (e.target.closest('button') && /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) e.preventDefault(); });
     this.go_.addEventListener('click', () => this.asking ? this.ask() : this.go());
     this.help_.addEventListener('click', () => this.asking ? this.askOff() : this.help());
     this.as_.addEventListener('click', () => this.askOn());
     this.ask_.addEventListener('submit', e => { e.preventDefault(); this.ask(); });
-    $('input', this.ask_).addEventListener('input', () => { this.wave($('input', this.ask_)); this.paint(); });
+    $('input', this.ask_).addEventListener('input', () => this.paint());
     this.t.addEventListener('beforeinput', e => { if (this.st === 'ok') e.preventDefault(); });
-    this.t.addEventListener('input', () => { if (/\n/.test(this.t.value)) this.t.value = this.t.value.replace(/\s*\n\s*/g, ' '); this.clear(); this.w.classList.add('past'); if (this.kind && this.kind.live) this.kind.live(this); this.fit(); this.paint(); this.wave(this.t); });
-    // a tap anywhere on the field is a tap into it
-    this.b.addEventListener('click', e => { if (!e.target.closest('button,textarea,input') && this.field && this.st !== 'ok' && !this.asking) this.t.focus({ preventScroll: true }); });
+    this.t.addEventListener('input', () => { if (/\n/.test(this.t.value)) this.t.value = this.t.value.replace(/\s*\n\s*/g, ' '); this.clear(); this.w.classList.add('past'); this.line(); this.paint(); });
+    for (const e of ['focus', 'blur']) this.t.addEventListener(e, () => { this.box.classList.toggle('foc', e === 'focus'); });
+    // the caret has been moved by a tap or an arrow
+    this.moved = () => { if (document.activeElement === this.t && this.st !== 'ok' && this.t.selectionEnd !== this.at) this.line(true); };
+    document.addEventListener('selectionchange', this.moved);
+    this.t.addEventListener('keyup', this.moved);
+    // a tap anywhere on the lines is a tap into the answer
+    this.m.addEventListener('click', e => { if (!e.target.closest('button,textarea,[role=button]') && this.field && this.st !== 'ok' && !this.asking) this.t.focus({ preventScroll: true }); });
     this.key = e => { if (e.key !== 'Enter' || e.isComposing || e.shiftKey || !this.box.isConnected || ($('#veil') && !$('#veil').hidden) || e.target.closest('.hp-q') || (e.target.closest('button') && !e.target.closest('.tn-go'))) return; e.preventDefault(); if (!e.repeat) this.go(); };
     document.addEventListener('keydown', this.key);
-    this.size = () => { this.fit(); for (const x of this.box.querySelectorAll('[data-pen]')) if (x._drawn) Pen.draw(x); cutOpts($('.opts', this.u)); this.dots(); tails(this.m); };
+    this.size = () => { this.scale(); for (const x of this.box.querySelectorAll('[data-pen]')) if (x._drawn) Pen.draw(x); cutOpts($('.opts', this.u)); tails(this.m); };
     window.addEventListener('resize', this.size);
     this.m.addEventListener('scroll', () => tails(this.m), { passive: true });
-    if (document.fonts) document.fonts.ready.then(() => this.size());
+    if (document.fonts) document.fonts.ready.then(() => { if (this.box.isConnected) this.size(); });
     trainerNow = this;
     this.show(true);
-    this.dots();
   }
-  stop() { document.removeEventListener('keydown', this.key); window.removeEventListener('resize', this.size); clearTimeout(this.blT); this.bloom.stop(); this.off.splice(0).forEach(f => f()); closeDeck(); Say.stop(); this.sc.mode('wait'); }
+  stop() { document.removeEventListener('keydown', this.key); document.removeEventListener('selectionchange', this.moved); window.removeEventListener('resize', this.size); this.off.splice(0).forEach(f => f()); closeDeck(); Say.stop(); this.sc.mode('wait'); }
   get kind() { return ASK[this.q.k]; }
-  // the answer is written in the field
+  // the answer is typed
   get field() { return !this.kind || !!this.kind.field; }
   forms() { const q = this.q; return this.kind && this.kind.forms ? this.kind.forms(this, q) : q.word ? [...wordForms(q.en), ...(q.also || [])] : [q.en, ...(q.also || [])]; }
-  // the dots along the edge of the field: one still picture, and life while letters come
-  dots() { if (this.bloom.on || !this.bloom.cv.isConnected) return; this.bloom.size(); this.bloom.draw(0.02, performance.now()); }
-  wave(i) { this.bloom.hit(caretAt(i)); this.bloom.start(); clearTimeout(this.blT); this.blT = setTimeout(() => this.bloom.stop(), 1500); }
   show(first) {
-    const q = this.q = this.list[0];
+    const old = this.q, was = first || !this.list[0] ? null : this.leave(), q = this.q = this.list[0];
     if (!q) { this.stop(); return void this.o.end(); }
     this.off.splice(0).forEach(f => f());
-    const put = () => {
-      Object.assign(this, { st: 'ask', tries: 0, helped: 0, open: false, said: '', g: null, gaps: null });
-      for (const x of [this.a, this.u]) { x.onclick = x.oninput = x.onkeydown = null; x.innerHTML = ''; }
-      this.t.value = '';
-      this.r.hidden = true;
-      this.unhelp(true);
-      this.clear();
-      this.box.dataset.k = q.k;
-      this.box.dataset.st = 'ask';
-      this.b.dataset.f = this.field ? 'on' : 'off';
-      this.f.hidden = !this.field;
-      this.h.innerHTML = this.asks(q);
-      this.m.scrollTop = 0;
-      this.o.count(this.n, this.all, q.again || 0, q);
-      this.say(this.kind ? this.kind.kick(q) : q.ask || (q.k === 'ear' ? 'Послушай и запиши.' : q.k === 'fix' ? 'Так прозвучало на уроке. Напиши верно.' : q.word ? 'Напиши по-английски.' : 'Переведи на английский.'), q.k === 'ear' ? this.moreBtn('slow', 'Медленнее') : '');
-      if (this.kind) this.kind.mount(this, q); else { this.fit(); if (q.k === 'ear') this.hear('first'); if (q.tiles) this.tiles(); }
-      this.paint();
-      this.sc.settle();
-      tails(this.m);
-      if (this.field) this.t.focus({ preventScroll: true }); else if (document.activeElement === this.t) this.t.blur();
-    };
-    if (first) return put();
-    // the old question goes up, the new one comes from below; the field stays where it is, so the keyboard stays open
-    const parts = [this.h, this.u, this.r, this.a, this.w], a = parts.map(x => move(x, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-14px,0)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' }))[0];
-    this.busy = true;
-    const go = () => { for (const x of parts) x.getAnimations().forEach(y => y.cancel()); this.busy = false; put(); parts.slice(0, 4).forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 40, fill: 'backwards' })); };
-    if (a) a.finished.then(go, () => {}); else go();
+    Object.assign(this, { st: 'ask', tries: 0, helped: 0, said: '', g: null, gaps: null, was: '', sample: '', lost: [], mk: null, mid: false, ink: this.mir, ph: q.k === 'ear' ? 'что слышно' : q.k === 'fix' ? 'как правильно' : 'по-английски' });
+    for (const x of [this.a, this.u]) { x.onclick = x.oninput = x.onkeydown = null; x.innerHTML = ''; }
+    this.t.value = '';
+    this.unhelp(true);
+    this.f.className = 'tf';
+    this.mir.setAttribute('aria-hidden', 'true');
+    this.f.removeAttribute('style');
+    if (this.f._pen) this.f._pen.innerHTML = '';
+    this.f.hidden = !this.field;
+    // what is said about the answer stands under it; beside a long text it stands by the buttons (gaps)
+    this.c.append(this.w);
+    this.box.classList.add('quick');
+    this.box.dataset.k = q.k;
+    this.k.textContent = q.k === 'fix' ? q.ask || 'Так прозвучало на уроке' : q.k === 'pick' ? q.ask || 'Что это значит?' : q.k === 'gaps' ? q.title || '' : '';
+    this.h.innerHTML = this.asks(q);
+    const done = was ? doneOf(old) : '', next = q.k === 'build' || q.k === 'pairs' ? '' : lineOf(this.list[1]);
+    this.p.innerHTML = done ? `<span lang="en">${esc(done)}</span>` : '';
+    this.x.innerHTML = next ? `<span${this.list[1].k === 'fix' ? ' lang="en"' : ''}>${esc(next)}</span>` : '';
+    this.m.scrollTop = 0;
+    this.o.count(this.n, this.all, q.again || 0, q);
+    this.say('', q.k === 'ear' ? this.moreBtn('slow', 'Медленнее') : '');
+    this.scale();
+    if (this.kind) this.kind.mount(this, q); else { if (q.k === 'ear') this.hear('first'); if (q.tiles) this.tiles(); }
+    if (this.field) this.line(true);
+    this.paint();
+    void this.h.offsetWidth;
+    this.box.classList.remove('quick');
+    this.sc.settle();
+    tails(this.m);
+    if (this.field) this.t.focus({ preventScroll: true }); else if (document.activeElement === this.t) this.t.blur();
+    if (was) this.arrive(was);
+  }
+  // The lines go up by one, as in a song: the answer that is done rises into the haze, the next line comes out of it.
+  // Where there is no room for them (the keyboard is open), one line simply takes the place of the other
+  spot(x) { const p = x && x.parentElement, r = x && x.getClientRects().length && getComputedStyle(p).visibility !== 'hidden' ? x.getBoundingClientRect() : null; return r && r.height ? { x: r.left, y: r.top, f: parseFloat(getComputedStyle(x).fontSize) } : null; }
+  leave() {
+    if (calmMotion()) return null;
+    const o = this.m.getBoundingClientRect(), c = this.c.getBoundingClientRect(), g = this.c.cloneNode(true), t = $('textarea', g), was = { next: this.spot(this.x.firstElementChild), ans: this.spot($('.fin', this.c)), g };
+    if (t) t.remove();
+    g.removeAttribute('data-glide');
+    g.classList.add('gone');
+    g.style.cssText = `left:${c.left - o.left}px;top:${c.top - o.top + this.m.scrollTop}px;width:${c.width}px`;
+    this.m.append(g);
+    const a = move(g, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(0,${-Math.round(Math.min(110, c.height * 0.5 + 24))}px,0)` }], { duration: 360, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' }), off = () => g.remove();
+    if (a) a.finished.then(off, off); else off();
+    return was;
+  }
+  arrive({ next, ans, g }) {
+    const fly = (x, w, box, a, b) => {
+      const n = this.spot(x);
+      if (!n || !w) return false;
+      x.style.transformOrigin = '0 0';
+      move(x, [{ transform: `translate3d(${(w.x - n.x).toFixed(1)}px,${(w.y - n.y).toFixed(1)}px,0) scale(${(w.f / n.f).toFixed(4)})` }, { transform: 'none' }], { duration: 680 });
+      move(box, [a, b], { duration: 520, easing: 'ease-out' });
+      return true;
+    }, low = { opacity: 0.28, filter: 'blur(1.4px)' }, up = { opacity: 1, filter: 'blur(0px)' };
+    const p = this.p.firstElementChild, q = $('.tp', this.h);
+    if (fly(p, ans, this.p, up, low)) for (const x of g.querySelectorAll('.tf,.tn-bl')) x.style.visibility = 'hidden';
+    if (!fly(q, next, this.h, low, up)) move(this.h, [{ opacity: 0, transform: 'translate3d(0,64px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, fill: 'backwards' });
+    [this.k, this.u, this.f, this.w].forEach(x => move(x, [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 150, fill: 'backwards' }));
+    move(this.a, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 90, fill: 'backwards' });
+    move(this.x.firstElementChild, [{ opacity: 0, transform: 'translate3d(0,44px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 120, fill: 'backwards' });
   }
   // the question itself: one large line
   asks(q) {
     if (q.k === 'ear') return playerHTML('ear', 'Прослушать фразу');
-    const title = q.title ? `<h2 class="tn-t">${txt(q.title)}</h2>` : '';
-    if (q.k === 'gaps' || q.k === 'pairs' || q.k === 'card') return title;
-    const en = q.k === 'fix' || (q.show && !q.en2), x = q.show || (q.k === 'fix' ? q.said : q.ru) || '';
-    return x ? `${title}<p class="tp${String(x).length > 34 || q.k === 'build' ? ' long' : ''}"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}>${en ? esc(x) : txt(x)}${q.show && en ? sayBtn(q.show) : ''}</p>${q.clue ? `<p class="tn-c">${txt(q.clue)}</p>` : ''}` : title;
+    if (q.k === 'gaps' || q.k === 'card') return '';
+    if (q.k === 'pairs') return '<p class="tp">Соедини слова и значения</p>';
+    const en = q.k === 'fix' || (q.show && !q.en2), x = q.show || (q.k === 'fix' ? q.said : q.ru) || (q.k === 'build' ? 'Собери предложение' : '');
+    return x ? `<p class="tp"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}>${en ? esc(x) : txt(x)}${q.show && en ? sayBtn(q.show) : ''}</p>` : '';
+  }
+  // The letters are as large as the question together with its answer allow. A phone counts with its keyboard from the
+  // beginning, so nothing changes its size when the keyboard opens
+  scale() {
+    const q = this.q, W = this.c.clientWidth, H = this.m.clientHeight;
+    if (!q || !W || !H) return;
+    // the height of the screen without its keyboard: some browsers make the whole page lower when it opens
+    if (tallest.w !== innerWidth) { tallest.w = innerWidth; tallest.h = 0; }
+    const L = tallest.h = Math.max(tallest.h, document.documentElement.clientHeight);
+    const build = q.k === 'build', room = (this.field && !mouse() ? Math.min(H, Math.max(118, L * 0.52 - 126)) : H * 0.86) - (q.k === 'fix' ? 58 : 34), wide = W > 560;
+    const A = q.k === 'ear' ? '' : ($('.tp', this.h) || {}).textContent || '', B = this.kind && this.kind.own ? '' : q.k === 'gaps' ? '' : this.forms()[0], a = textWide(A), b = textWide(B), rows = (w, f) => w ? Math.ceil(w * f / (W * 0.95)) : 0;
+    const need = f => (build ? rows(a, f * 0.64) * f * 0.8 : rows(a, f) * f * 1.18 + (q.k === 'ear' ? Math.min(150, room * 0.44) + 16 : 0)) + rows(b, f) * f * (build ? 1.3 : 1.18);
+    let f = Math.min(wide ? 66 : 46, W / (wide ? 12.5 : 8.7));
+    if (q.k === 'pairs') f = Math.min(f, wide ? 44 : 32, W / 12.6, H / 9);
+    if (q.k === 'gaps' && q.lines.length > 1) f = wide ? Math.min(40, W / 19) : Math.min(28, W / 12.8);
+    while (f > 21 && need(f) > room) f -= 0.5;
+    this.box.style.setProperty('--f', f.toFixed(1) + 'px');
+    this.haze();
+  }
+  // the neighbours are shown only when both of them fit whole: half a line is noise
+  haze() {
+    const f = parseFloat(this.box.style.getPropertyValue('--f')), rows = x => x.textContent ? Math.min(2, Math.ceil(textWide(x.textContent) * f / (this.c.clientWidth * 0.95))) : 0;
+    this.box.classList.toggle('solo', (this.m.clientHeight - this.c.offsetHeight) / 2 < f * (0.94 + 1.16 * Math.max(rows(this.p), rows(this.x))) + 16 || !!this.hon);
   }
   // listening. A browser without voices shows the sentence for a moment instead: it is written from memory
   hear(how = '') {
@@ -572,67 +646,84 @@ class Trainer {
     const len = q.en.length / 13.5 / rate + 0.35;
     Say.say(q.en, rate, quiet).then(ok => {
       if (this.q !== q || !this.box.isConnected) return;
-      // the ball breathes with the voice: the browser does not let its sound be measured, so the rhythm is made up
-      if (ok) { const from = performance.now(); return playerSet($('.mt', this.h), !!Say.u, () => { const s = (performance.now() - from) / 1000; this.sc.mode('talk', 0.16 + 0.6 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); return Math.min(0.97, s / len); }); }
+      // the light breathes with the voice: the browser does not let its sound be measured, so the rhythm is made up
+      if (ok) { const from = performance.now(); return playerSet($('.mt', this.h), !!Say.u, () => { const s = (performance.now() - from) / 1000; this.sc.mode('talk', 0.12 + 0.5 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); return Math.min(0.97, s / len); }); }
       const e = $('.mt', this.h);
       if (!e) return;
       this.say('Запомни фразу и напиши её по памяти.', this.moreBtn('look', 'Показать ещё раз'));
-      e.outerHTML = `<p class="tp long mem" lang="en">${esc(q.en)}</p>`;
+      e.outerHTML = `<p class="tp mem" lang="en">${esc(q.en)}</p>`;
       this.sc.settle();
       this.look();
     });
   }
   moreBtn(v, x) { return `<button class="tn-l" type="button" data-act="ear" data-v="${v}">${x}</button>`; }
   look() { const m = $('.mem', this.h); if (!m) return; m.classList.remove('gone'); clearTimeout(this.memT); this.memT = setTimeout(() => m.classList.add('gone'), 1200 + this.q.en.length * 75); }
-  // the field is as high as its text; the mirror behind it has the same lines and carries the marks of the pen
-  fit() { if (this.f.hidden) return; this.t.style.height = 'auto'; this.t.style.height = this.t.scrollHeight + 'px'; }
-  marks(list) {
-    const x = this.t.value;
-    let at = 0, h = '';
-    for (const m of list.slice().sort((a, b) => a.a - b.a)) { if (m.a < at) continue; const e = Math.min(x.length, m.b); h += `${esc(x.slice(at, m.a))}<span class="mrk" data-m="${m.m}">${esc(x.slice(m.a, e)) || '&nbsp;'}</span>`; at = Math.max(at, e); }
-    this.mir.innerHTML = h + esc(x.slice(at));
-    Pen.draw(this.f, true);
+  // The typed text as the page draws it. New letters light up, the caret glides to its place and stands still while one writes,
+  // light lies under it. fresh: everything is drawn anew
+  line(fresh) {
+    const v = this.t.value, box = this.ink, was = this.was, at = this.at = document.activeElement === this.t ? this.t.selectionEnd : v.length, c = $('.crt', box), from = c ? c.getBoundingClientRect() : null;
+    if (!fresh && c && !this.mk && !this.mid && at === v.length && v.length > was.length && v.startsWith(was)) { const s = document.createElement('i'); s.className = 'fresh'; s.textContent = v.slice(was.length); c.before(s); }
+    else {
+      const cut = (a, b) => at > a && at <= b ? `${esc(v.slice(a, at))}${CRT}${esc(v.slice(at, b))}` : esc(v.slice(a, b));
+      let h = at ? '' : CRT, i = 0;
+      for (const m of (this.mk || []).slice().sort((x, y) => x.a - y.a)) { if (m.a < i) continue; const e = Math.min(v.length, m.b); h += `${cut(i, m.a)}<span class="mrk" data-m="${m.m}">${cut(m.a, e) || '&nbsp;'}</span>`; i = Math.max(i, e); }
+      box.innerHTML = `${h}${cut(i, v.length)}<i class="gho"></i>`;
+    }
+    this.was = v;
+    this.mid = at < v.length;
+    const gh = $('.gho', box), rest = this.sample ? restOf(this.sample, v) : v ? '' : this.ph;
+    if (this.sample && rest) { const o = this.sample.length - rest.length; let h = '', i = 0; for (const x of this.lost) { const a = Math.max(i, x.a - o), b = x.b - o; if (b <= a) continue; h += `${esc(rest.slice(i, a))}<b>${esc(rest.slice(a, b))}</b>`; i = b; } gh.innerHTML = h + esc(rest.slice(i)); } else gh.textContent = rest;
+    const n = $('.crt', box), r = n.getBoundingClientRect(), dx = from ? from.left - r.left : 0;
+    for (const a of n.firstChild.getAnimations ? n.firstChild.getAnimations() : []) if (a.animationName) a.currentTime = 0;
+    if (from && Math.abs(from.top - r.top) < 4 && Math.abs(dx) > 0.5) move(n.firstChild, [{ transform: `translate3d(${dx.toFixed(1)}px,0,0)` }, { transform: 'none' }], { duration: 110, easing: 'ease-out' });
+    if (v !== was && !fresh) this.sc.flow.touch(r.left, r.top + r.height / 2);
   }
-  clear() { this.mir.innerHTML = ''; if (this.f._pen) this.f._pen.innerHTML = ''; this.f._drawn = false; if (this.kind && this.kind.clear) this.kind.clear(this); }
-  // what the teacher says: the task, then a word about the answer. It always stands in the same place, under the light
+  marks(list) { this.mk = list; this.line(true); Pen.draw(this.f, true); }
+  clear() { this.mk = null; if (this.f._pen) this.f._pen.innerHTML = ''; this.f._drawn = false; if (this.kind && this.kind.clear) this.kind.clear(this); }
+  // a word about the answer, small, under it
   say(x, more = '', k = '') {
+    const had = this.w.childElementCount;
     this.w.dataset.k = k;
     this.w.classList.remove('past');
-    this.w.innerHTML = `${x ? `<p>${litHTML(x)}</p>` : ''}${more}`;
-    const n = String(x || '').split(' ').length, m = this.w.children[x ? 1 : 0];
-    if (m && more) move(m, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: x ? Math.min(420, n * 38) : 0, fill: 'backwards' });
-    if (x && this.q.k !== 'ear') this.sc.speak(n);
+    this.w.innerHTML = `${x ? `<p>${txt(x)}</p>` : ''}${more}`;
+    if (x || more || had) [...this.w.children].forEach((e, i) => move(e, [{ opacity: 0, transform: 'translate3d(0,10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: i * 90, fill: 'backwards' }));
   }
   paint() {
-    const q = this.q, fin = this.st === 'ok', own = !!(this.kind && this.kind.own), can = this.asking ? !!$('input', this.ask_).value.trim() && !this.busyAsk : fin || (this.field ? !!this.t.value.trim() : this.kind.ready(this, q));
+    const q = this.q, fin = this.st === 'ok', own = !!(this.kind && this.kind.own), val = this.field ? !!this.t.value.trim() : !!(this.kind.any && this.kind.any(this)), can = this.asking ? !!$('input', this.ask_).value.trim() && !this.busyAsk : fin || (this.field ? val : this.kind.ready(this, q));
     this.box.dataset.st = this.st;
+    // the question steps back as soon as the answer has begun
+    this.box.classList.toggle('has', q.k !== 'pairs' && (val || fin || this.st === 'copy'));
     this.go_.disabled = !can;
     // a question that is answered by a tap shows its button only when it is done
     this.go_.classList.toggle('no', own && !fin);
     goPut(this.go_, fin ? 'next' : 'ask', this.asking ? 'Спросить' : q.k === 'card' ? 'Понятно' : fin ? (this.list.length > 1 || this.willCome ? 'Дальше' : this.o.last || 'Дальше') : 'Проверить');
-    const hs = this.help_.parentElement, off = own || fin || this.st === 'copy';
-    hs.inert = off;
-    hs.classList.toggle('no', off);
+    const off = own || fin || this.st === 'copy';
+    this.b.inert = off;
+    this.b.classList.toggle('no', off);
     $('span', this.help_).textContent = this.asking ? 'Назад' : !this.hon ? 'Подсказка' : this.hs < this.hints.length ? 'Понятнее' : 'Показать ответ';
-    this.help_.dataset.on = String(!!this.hon || !!this.asking);
     this.as_.hidden = !this.hon || !!this.asking;
-    this.b.classList.toggle('ok', fin && !this.f.hidden);
+    this.haze();
   }
   go() {
     if (this.busy || this.go_.disabled) return;
     if (this.st === 'ok') { this.list.shift(); if (this.willCome) this.list.push(this.willCome); this.willCome = null; return this.show(); }
-    const q = this.q, r = nearest(this.field ? this.t.value : this.kind.value(this), this.forms());
+    const q = this.q, copy = this.st === 'copy', r = nearest(this.field ? this.t.value : this.kind.value(this), this.forms()), mark = () => { if (this.kind && this.kind.mark) this.kind.mark(this, r); else this.marks(r.marks); };
     this.clear();
     if (r.ok) return this.kind && this.kind.done ? this.kind.done(this, q, r) : this.right(!this.tries && !this.helped);
+    // the shown answer has been copied with a slip: the place is marked, nothing begins anew
+    if (copy) { mark(); this.nudge(); return void this.say('Почти. Сверь отмеченное место.', '', 'bad'); }
     if (!r.slip) { this.tries++; if (this.bad && this.g != null) this.bad[this.g]++; }
     this.unhelp();
     // the place of the mistake first, then the right answer: it is written by the student in any case
     if (this.tries > 1) return this.reveal(r);
     this.st = 'try';
-    if (this.field) this.marks(r.marks); else this.kind.mark(this, r);
+    mark();
+    this.nudge();
     this.say(faultText(r, (q.word || q.k === 'gaps') && isWord(this.forms()[0]) && isWord(this.field ? this.t.value : '')), q.free ? '<button class="tn-l" type="button" data-act="mine-ok">Мой вариант тоже верный</button>' : '', 'bad');
     this.paint();
   }
+  nudge() { move(this.q.k === 'gaps' ? this.ink : this.field ? this.f : this.u, [{ transform: 'none' }, { transform: 'translate3d(-7px,0,0)' }, { transform: 'translate3d(5px,0,0)' }, { transform: 'translate3d(-2px,0,0)' }, { transform: 'none' }], { duration: 380, easing: 'ease-in-out' }); }
+  // the right answer comes dimly into the line, and the student writes it over: what was wrong in it is brighter
   reveal(r) {
     const q = this.q, val = this.field ? this.t.value : this.kind.value ? this.kind.value(this) : '';
     if (!r) r = nearest(val, this.forms());
@@ -641,52 +732,44 @@ class Trainer {
     this.clear();
     this.unhelp();
     this.closeTiles();
-    if (q.k === 'gaps') { this.t.value = ''; this.kind.show(this, q); this.say('Вот верное слово. Напиши его: так оно запомнится.'); }
-    else {
-      const B = q.word ? q.en : r.right, lost = val.trim() ? r.lost.filter(x => B.slice(x.a, x.b) === x.w) : [];
-      let at = 0, h = '';
-      for (const x of lost) { if (x.a < at) continue; h += `${esc(B.slice(at, x.a))}<span class="mrk" data-m="hl">${esc(B.slice(x.a, x.b))}</span>`; at = x.b; }
-      this.r.innerHTML = `<p>${h + esc(B.slice(at))}${sayBtn(B)}</p>`;
-      this.r._drawn = false;
-      this.r.hidden = false;
-      move(this.r, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560 });
-      this.say(q.note && q.k !== 'fix' ? q.note : this.field ? 'Напиши этот вариант: так он запомнится.' : 'Собери так же.');
-      if (this.field) this.t.value = ''; else this.kind.empty(this);
-      if (q.k === 'ear') this.ballOff();
-      setTimeout(() => { if (!this.r.hidden) Pen.draw(this.r, true); }, calmMotion() ? 0 : 320);
-    }
-    this.fit();
+    this.sample = q.word || q.k === 'gaps' ? this.forms()[0] : r.right;
+    this.lost = val.trim() && !q.word && q.k !== 'gaps' ? r.lost.filter(x => this.sample.slice(x.a, x.b) === x.w) : [];
+    this.say(q.note && q.k !== 'fix' ? q.note : this.field ? `Напиши ${q.word || q.k === 'gaps' ? 'слово поверх: так оно' : 'фразу поверх: так она'} лучше запомнится.` : 'Собери так же.');
+    if (this.field) { this.t.value = ''; this.line(true); move($('.gho', this.ink), [{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 620 }); this.t.focus({ preventScroll: true }); } else this.kind.empty(this);
     this.paint();
     this.sc.settle();
-    if (this.field) this.t.focus({ preventScroll: true });
   }
-  // the phrase has been heard and written: the ball opens into the arc, the phrase itself takes its place
-  ballOff() { const e = $('.mt', this.h); if (!e) return; e.remove(); Say.stop(); this.sc.mode('wait'); }
   // clean: at once and without help; x: what to say instead of the usual words
   right(clean, x = null, more = '') {
-    const q = this.q, back = !clean && !q.once && q.k !== 'gaps' && (this.tries > 0 || this.helped > 1) && (q.again || 0) < 2;
+    const q = this.q, back = !clean && !q.once && q.k !== 'gaps' && (this.tries > 0 || this.helped > 1) && (q.again || 0) < 2, spk = q.word && q.ex ? '' : sayBtn(q.en);
     this.st = 'ok';
     this.closeTiles();
     this.unhelp();
-    if (q.k !== 'card') this.sc.glad();
+    // the line is finished: a tick is drawn behind it and light goes through its letters
+    if (this.field && q.k !== 'gaps') {
+      const v = q.k === 'ear' ? q.en : this.t.value.trim(), i = v.lastIndexOf(' ') + 1;
+      this.mir.innerHTML = `<span class="fin">${esc(v.slice(0, i))}<span class="nb">${esc(v.slice(i))}${YES}${spk}</span></span>`;
+      this.mir.removeAttribute('aria-hidden');
+      this.f.classList.add('ok');
+    }
+    if (q.k === 'ear') { Say.stop(); this.h.innerHTML = q.ru ? `<p class="tp">${txt(q.ru)}</p>` : ''; move(this.h, [{ opacity: 0 }, { opacity: getComputedStyle(this.h).opacity }], { duration: 520 }); }
+    if (q.k === 'build') $('.crt', this.u).insertAdjacentHTML('beforebegin', `${YES}${spk}`);
+    if (q.k !== 'card') this.sc.glad(q.k === 'pairs' || q.k === 'gaps' ? this.c : this.field ? this.mir : this.u);
     if (x != null) this.say(x, more, 'ok');
     else {
       // the example of a word, or another good way to say it
       const other = q.free && !weigh(this.t.value, q.en).ok, line = y => `<p class="tn-e" lang="en">${y}</p>`;
-      this.say(back ? 'Верно. Вернёмся к этому ещё раз.' : clean && q.again ? 'Теперь верно.' : 'Верно.', q.ex && q.word ? line(withWord(q.ex, q.en) + sayBtn(q.ex)) : q.k === 'ear' || q.k === 'pick' || q.k === 'build' ? '' : other ? line(`<span class="soft" lang="ru">Можно и так: </span>${esc(q.en)}${sayBtn(q.en)}`) : line(esc(q.en) + sayBtn(q.en)), 'ok');
+      this.say(back ? 'Верно. Вернёмся к этому ещё раз.' : clean && q.again ? 'Теперь верно.' : '', q.ex && q.word ? line(withWord(q.ex, q.en) + sayBtn(q.ex)) : other ? line(`<span lang="ru">Можно и так: </span>${esc(q.en)}`) : back || q.again ? '' : '<p class="vh">Верно</p>', 'ok');
     }
-    if (q.k === 'build') { this.r.hidden = true; $('.tn-bl', this.u).insertAdjacentHTML('beforeend', sayBtn(q.en)); }
-    if (q.k === 'ear') { this.ballOff(); $('.mem', this.h) && $('.mem', this.h).remove(); this.r.hidden = true; this.h.innerHTML = `<p class="tp long" lang="en">${esc(q.en)}${sayBtn(q.en)}</p>${q.ru ? `<p class="tn-c">${txt(q.ru)}</p>` : ''}`; move(this.h, [{ opacity: 0, transform: 'translate3d(0,22px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: 160, fill: 'backwards' }); }
     this.willCome = back ? { ...q, again: (q.again || 0) + 1, tiles: false } : null;
     if (!q.again && q.k !== 'pairs' && q.k !== 'card') this.n++;
     this.o.step(q, back ? 3 : clean && !q.again ? 1 : 2, this);
     this.paint();
     this.sc.settle();
-    setTimeout(() => { const e = $('.tn-e .mrk', this.w); if (e) { e.parentElement.dataset.pen = ''; Pen.draw(e.parentElement, true); } }, calmMotion() ? 0 : 520);
     if (!this.field && mouse()) this.go_.focus({ preventScroll: true });
   }
-  // The help grows out of the field (after "Morph Surface" of SmoothUI). It goes in steps: a hint, a plainer one, and only
-  // then the answer, which still has to be written. A question of one's own can be asked at any step.
+  // The help grows out of its button. It goes in steps: a hint, a plainer one, and only then the answer, which still has to be
+  // written. A question of one's own can be asked at any step.
   help() {
     if (this.st === 'ok' || this.st === 'copy') return;
     if (!this.hon) { this.hints = this.hints || hintsOf(this.q, this.g); this.hs = Math.max(this.hs || 0, 1); return this.helpPut(); }
@@ -696,43 +779,33 @@ class Trainer {
     if (this.g != null && this.hlp) { this.hlp[this.g] = 3; this.bad[this.g] = Math.max(1, this.bad[this.g]); }
     this.reveal();
   }
+  // everything that changes the size of the glass goes through here: it flows to its new size
+  glass(f) { const g = $('.hb-f', this.b), was = glassBox(g); f(); glassTo(g, was); }
   helpPut(html) {
-    const h = this.hints[this.hs - 1], was = this.b.offsetHeight, n = html ? 8 : String(h.x).replace(/<[^>]+>/g, '').split(' ').length;
+    const h = this.hints[this.hs - 1];
     this.helped = Math.max(this.helped, this.hs);
     if (this.g != null && this.hlp) this.hlp[this.g] = Math.max(this.hlp[this.g], this.hs);
-    this.hon = true;
-    this.box.dataset.help = 'on';
-    this.hp.hidden = false;
-    this.hp.innerHTML = `<p>${html || h.x}</p>`;
-    this.paint();
-    unfold(this.b, was);
-    move(this.hp.firstChild, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 80, fill: 'backwards' });
-    this.sc.speak(n);
+    this.glass(() => { this.hon = true; this.box.dataset.help = 'on'; this.hp.hidden = false; this.hp.innerHTML = `<p>${html || h.x}</p>`; this.paint(); });
+    move(this.hp.firstChild, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 90, fill: 'backwards' });
     if (!html && h.run && !h.ran) { h.ran = true; h.run(this); }
   }
   unhelp(now) {
     if (now) { this.hs = 0; this.hints = null; }
-    this.askOff(true);
-    if (!this.hon) return;
-    const was = this.b.offsetHeight;
-    this.hon = false;
-    delete this.box.dataset.help;
-    this.hp.hidden = true;
-    this.hp.innerHTML = '';
-    if (!now) unfold(this.b, was);
+    if (!this.hon && !this.asking) return;
+    const off = () => { this.askOff(true); this.hon = false; delete this.box.dataset.help; this.hp.hidden = true; this.hp.innerHTML = ''; if (!now) this.paint(); };
+    if (now) off(); else this.glass(off);
   }
-  // a question of one's own: the field takes the question for a moment, the answer that was begun waits
-  askOn() { this.asking = true; this.f.hidden = true; this.b.dataset.f = 'on'; this.ask_.hidden = false; this.paint(); const i = $('input', this.ask_); i.value = ''; i.focus({ preventScroll: true }); this.paint(); }
-  askOff(quiet) { if (!this.asking) return; this.asking = false; this.ask_.hidden = true; this.f.hidden = !this.field; this.b.dataset.f = this.field ? 'on' : 'off'; if (!quiet) this.paint(); if (this.field && !quiet) this.t.focus({ preventScroll: true }); }
+  // a question of one's own is written in the glass, the answer that was begun waits
+  askOn() { this.glass(() => { this.asking = true; this.box.classList.add('asks'); this.ask_.hidden = false; $('input', this.ask_).value = ''; this.paint(); }); $('input', this.ask_).focus({ preventScroll: true }); }
+  askOff(quiet) { if (!this.asking) return; const f = () => { this.asking = false; this.box.classList.remove('asks'); this.ask_.hidden = true; if (!quiet) this.paint(); }; if (quiet) return f(); this.glass(f); if (this.field) this.t.focus({ preventScroll: true }); }
   // it is explained, the answer itself is not given away
   async ask() {
     const q = this.q, g = this.g, n = $('input', this.ask_), x = n.value.trim();
     if (!x || this.busyAsk) return;
     this.busyAsk = true;
     n.blur();
-    this.hp.innerHTML = `<p>${thinkHTML('Думаю')}</p>`;
+    this.glass(() => { this.askOff(true); this.hp.innerHTML = `<p>${thinkHTML('Думаю')}</p>`; this.paint(); });
     this.sc.mode('think');
-    this.askOff();
     let r = '';
     try { r = (await gen(HELP_SYS(S.level), `Exercise: ${this.kind ? this.kind.kick(q) : q.k}\n${q.ru ? `Russian: ${q.ru}\n` : ''}${q.said ? `The student's phrase with a mistake: ${q.said}\n` : ''}Right answer, secret: ${q.k === 'gaps' ? `${q._g[g]} in the text: ${q.lines.join(' / ')}` : q.en}\nThe student has written: ${this.field ? this.t.value || 'nothing' : '-'}\nQuestion of the student: ${x}`, { max: 200, wait: 14000, temp: 0.3, think: 'minimal' })).trim(); } catch {}
     this.busyAsk = false;
@@ -746,12 +819,10 @@ class Trainer {
   // the letters of the word in disorder
   tiles() {
     const en = wordForms(this.q.en)[0].replace(/^(?:to|an?|the)\s+/i, ''), L = mixUp([...en].filter(c => c !== ' '));
-    this.open = true;
     let d = $('.ltr', this.a);
     if (!d) { d = document.createElement('div'); d.className = 'ltr'; d.setAttribute('aria-label', 'Буквы слова'); this.a.append(d); }
     d.innerHTML = L.map(c => `<button class="ltr-b" type="button" lang="en">${esc(c)}</button>`).join('') + `<button class="ltr-b ltr-x" type="button" aria-label="Стереть букву">${IC.undo}</button>`;
-    d.onpointerdown = d.onmousedown = e => e.preventDefault();
-    // a letter goes into the field, a space comes by itself
+    // a letter goes into the line, a space comes by itself
     d.onclick = e => {
       const b = e.target.closest('.ltr-b'), v = this.t.value;
       if (!b || this.st === 'ok') return;
@@ -761,10 +832,14 @@ class Trainer {
     const seen = () => { const left = [...this.t.value.toLowerCase()]; for (const b of d.querySelectorAll('.ltr-b:not(.ltr-x)')) { const i = left.indexOf(b.textContent.toLowerCase()); b.disabled = i >= 0; if (i >= 0) left.splice(i, 1); } };
     this.t.addEventListener('input', seen);
     this.off.push(() => { this.t.removeEventListener('input', seen); d.remove(); });
+    // the letters are tapped, so the keyboard of a phone gives them its place
+    if (!mouse()) this.t.blur();
     this.t.value = '';
     this.clear();
+    this.say('');
+    this.line(true);
     seen();
-    this.fit();
+    this.paint();
     letterFall([...d.querySelectorAll('.ltr-b:not(.ltr-x)')], 150);
   }
   closeTiles() { const d = $('.ltr', this.a); if (d) d.remove(); }
