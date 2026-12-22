@@ -1,7 +1,7 @@
 'use strict';
 // Exercises that are answered by writing. The homework and the repetition of words are made of them. One question stands on
-// the screen at a time. After the first mistake only its place is marked with the teacher's felt pen; after the second the
-// right answer is shown and has to be written; what was not right at once comes back at the end.
+// the screen at a time, on the same scene as the lesson. After the first mistake only its place is marked with the teacher's
+// felt pen; after the second the right answer is shown and has to be written; what was not right at once comes back.
 
 // ---------- the voice for words and sentences: the best one this device has ----------
 const Say = {
@@ -128,7 +128,7 @@ const isWord = x => !/\s/.test(String(x).trim());
 function faultText(r, word) {
   if (r.slip) return 'Опечатка. Поправь отмеченную букву.';
   if (r.order) return 'Слова верные. Проверь их порядок.';
-  if (word) return r.marks.every(m => m.m === 'ins' || m.m === 'end') ? 'Почти. Здесь не хватает буквы.' : r.marks.some(m => m.m === 'wave' && m.b - m.a > 3) ? 'Это другое слово. Вспомни ещё раз.' : 'Почти. Проверь отмеченное место.';
+  if (word) return r.marks.every(m => m.m === 'ins' || m.m === 'end') ? 'Почти. Здесь не хватает буквы.' : r.marks.some(m => m.m === 'wave' && m.b - m.a > 2) ? 'Это другое слово. Вспомни ещё раз.' : 'Почти. Проверь отмеченное место.';
   if (r.less && r.less === r.n) return r.n > 1 ? 'Не хватает слов. Места отмечены.' : 'Не хватает слова. Место отмечено.';
   if (r.more && r.more === r.n) return r.n > 1 ? 'Есть лишние слова. Они отмечены.' : 'Одно слово лишнее. Оно отмечено.';
   return r.n > 3 ? 'Пока не так. Проверь отмеченные места.' : 'Почти. Проверь отмеченное место.';
@@ -152,8 +152,8 @@ function withWord(x, en, gap) {
   const m = wordPlace(x, en), a = m && m.index + m[1].length;
   return m ? `${esc(x.slice(0, a))}${gap ? '<i class="tn-gap"></i>' : `<span class="mrk" data-m="hl">${esc(m[2])}</span>`}${esc(x.slice(m.index + m[0].length))}` : gap ? '' : esc(x);
 }
-// a round player (after "Music Toggle" of SmoothUI): the ring shows how far the sound is, the bars move while it plays
-const playerHTML = (act, label) => `<div class="mt" data-on="false"><button class="mt-b" type="button" data-act="${act}" aria-label="${esc(label)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle class="mt-k" cx="50" cy="50" r="47" pathLength="1"/></svg><span class="mt-i">${IC.play}${IC.pause}</span></button><span class="mt-w" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => { const r = k => { const x = Math.sin((i + 1) * k) * 43758.5453; return x - Math.floor(x); }; return `<i style="--h:${(0.24 + r(12.9898) * 0.76).toFixed(2)};--d:${(0.5 + r(78.233) * 0.5).toFixed(2)}s;--l:-${r(39.425).toFixed(2)}s"></i>`; }).join('')}</span></div>`;
+// a player (after "Music Toggle" of SmoothUI): the ball of light is the button, the ring shows how far the sound is
+const playerHTML = (act, label) => `<div class="mt" data-on="false"><button class="mt-b" type="button" data-ball data-act="${act}" aria-label="${esc(label)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mt-k" cx="50" cy="50" r="49" pathLength="1"/></svg><span class="mt-i">${IC.play}${IC.pause}</span></button></div>`;
 function playerSet(el, on, at) {
   if (!el) return;
   el.dataset.on = String(on);
@@ -241,7 +241,11 @@ const TIPS = [
 ];
 const tipFor = en => (TIPS.find(([re]) => re.test(en)) || [0, 'Порядок слов: кто, что делает, кого или что, где, когда.'])[1];
 // the steps of help for one question: what is said and what happens; the last one is always the answer
-function hintsOf(q) {
+function hintsOf(q, g) {
+  if (q.k === 'gaps') {
+    const x = q._g[g].split('/')[0].trim(), c = q._c[g];
+    return [{ x: txt(q.tip || (c ? 'Посмотри, кто это делает и когда. От этого зависит форма слова.' : 'Прочитай фразу целиком: чего в ней не хватает по смыслу?')) }, { x: `Первая буква и длина: <span class="tn-bones" lang="en">${esc(bones(x))}</span>` }];
+  }
   const en = q.word ? wordForms(q.en)[0] : q.en, n = nWords(en), firsts = `<span class="tn-bones" lang="en">${esc(bones(en))}</span>`;
   if (q.word) {
     const gap = q.ex && withWord(q.ex, q.en, true), bare = en.replace(/^(?:to|an?|the)\s+/i, '');
@@ -250,53 +254,130 @@ function hintsOf(q) {
   if (q.k === 'ear') return [{ x: `Во фразе ${n} ${nWord(n, 'слово', 'слова', 'слов')}. Послушай медленнее.`, run: t => t.hear('slow') }, { x: `Первые буквы: ${firsts}` }];
   if (q.k === 'fix') return [{ x: txt(q.note && !q.clue ? q.note : tipFor(q.en)) }, { x: 'Ошибка отмечена в твоей фразе.', run: t => t.wrongAt() }];
   if (q.k === 'build') return [{ x: txt(q.tip || tipFor(q.en)) }, { x: 'Первые слова уже на месте. Продолжай.', run: t => t.begin() }];
-  if (q.k === 'gaps') return [{ x: txt(q.tip || 'Посмотри на слова рядом: кто это делает и когда. От этого зависит форма.') }, { x: 'В пустых местах появились первые буквы.', run: t => t.gapsHint(0) }];
   return [{ x: txt(q.tip || tipFor(q.en)) }, { x: `Первые буквы: ${firsts}` }];
 }
 
+// ---------- the scene ----------
+// The same one as in the lesson: the question is above, the light of the teacher under it, below are the words of the teacher
+// and the answer. The light is an arc between the two parts, or a ball when there is something to listen to.
+const topIn = (x, root) => { let y = 0; for (let e = x; e && e !== root; e = e.offsetParent) y += e.offsetTop - (e === x ? 0 : e.scrollTop); return y; };
+class Stage {
+  constructor(cls, t, label) {
+    app.innerHTML = `<div class="screen hs ${cls}" style="${tv(t)}"><canvas class="hs-l" aria-hidden="true"></canvas><header class="c-top hs-h">${progHTML('hs-p', label)}<div class="hs-t"></div><div class="c-acts"></div></header><main class="hs-b" tabindex="-1"></main><div class="veil fix" id="veil" hidden></div></div>`;
+    this.el = $('.hs');
+    this.box = $('.hs-b');
+    this.t = t;
+    this.H = 0;
+    this.orb = window.Orb ? new Orb($('.hs-l'), t.o, { mode: 'wait' }) : null;
+    this.ro = new ResizeObserver(() => { if (this.el.isConnected) this.settle(); else this.ro.disconnect(); });
+  }
+  head(left, right, k) { $('.hs-t', this.el).innerHTML = left; $('.c-acts', this.el).innerHTML = right; this.prog(k); }
+  prog(k) { setProg($('.prog', this.el), k); }
+  // another picture on the same scene
+  put(html, v) {
+    this.el.dataset.v = v;
+    this.box.innerHTML = html;
+    this.box.scrollTop = 0;
+    this.ro.disconnect();
+    this.ro.observe(this.el);
+    for (const x of this.box.querySelectorAll('[data-low],[data-ball]')) this.ro.observe(x);
+    this.settle();
+    return this.box.firstElementChild;
+  }
+  // a line more, the help, the keyboard of the phone: what stands above the change glides to its new place, and the light with it
+  settle() {
+    const H = this.el.clientHeight, jump = this.H !== H;
+    this.H = H;
+    for (const x of this.box.querySelectorAll('[data-glide]')) {
+      const y = topIn(x, this.el), was = x._y;
+      x._y = y;
+      if (was == null || Math.abs(was - y) < 1 || !x.offsetHeight) continue;
+      const on = new DOMMatrixReadOnly(getComputedStyle(x).transform).m42;
+      move(x, [{ transform: `translate3d(0,${(was - y + on).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: jump ? 280 : 520 });
+    }
+    this.light(jump);
+  }
+  light(now) {
+    const o = this.orb, W = this.el.clientWidth, b = $('[data-ball]', this.box), low = $('[data-low]', this.box);
+    if (!o || !o.ok || !W) return;
+    if (b && b.offsetWidth) { const r = b.offsetWidth / 2, x = b.getBoundingClientRect(); return o.place({ x: x.left + x.width / 2 - this.el.getBoundingClientRect().left, y: topIn(b, this.el) + r, r, g: r * 1.05, b: 1, h: 0 }, now); }
+    if (low) { const r = W * 3; o.place({ x: W / 2, y: topIn(low, this.el) + r, r, g: Math.min(130, 74 + W * 0.03), b: 0, h: 1 }, now); }
+  }
+  mode(m, lv = 0) { if (this.orb) this.orb.set(m, lv); }
+  glad() { if (this.orb && this.orb.ok) this.orb.flash(); }
+  // the light swells a little while the words come
+  speak(n) { clearTimeout(this.sp); this.mode('talk', 0.42); this.sp = setTimeout(() => this.mode('wait'), 260 + Math.min(n, 24) * 40); }
+}
+// the words of the teacher light up one after another
+const litHTML = (x, from = 0) => txt(x).split(' ').map((w, i) => `<span class="lw" style="--i:${Math.min(from + i, 26)}">${w}</span>`).join(' ');
+
+// ---------- the field ----------
+// The field of the lesson: dots in the colours of the teacher run along its edge with every letter. The help grows out of it.
+const fieldHTML = `<div class="bx"><i class="bx-f" aria-hidden="true"></i><canvas class="bx-d" aria-hidden="true"></canvas><div class="hp" aria-live="polite" hidden></div>
+  <label class="tf" data-pen><span class="vh">Твой ответ</span><span class="tf-m" aria-hidden="true"></span><textarea rows="1" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Твой ответ"></textarea></label>
+  <form class="hp-q" hidden><input maxlength="200" placeholder="Что непонятно?" enterkeyhint="send" autocomplete="off" aria-label="Вопрос преподавателю"></form>
+  <div class="tn-b"><span class="tn-hs"><button class="tn-h" type="button">${IC.help}<span>Подсказка</span></button><button class="tn-h tn-as" type="button" hidden><span>Спросить</span></button></span><button class="tn-go" type="button" data-w="ask"><i class="go-f" aria-hidden="true"></i><span></span>${IC.send}${IC.arrow}</button></div></div>`;
+// the round button opens into a pill with a word, or closes again
+function goPut(b, w, x) {
+  const s = $('span', b), was = b.offsetWidth;
+  b.setAttribute('aria-label', x);
+  if (b.dataset.w === w && (w === 'ask' || s.textContent === x)) return;
+  b.dataset.w = w;
+  s.textContent = x;
+  const d = b.offsetWidth - was;
+  if (!was || Math.abs(d) < 2) return;
+  move($('.go-f', b), [{ clipPath: `inset(0 0 0 ${Math.max(0, d)}px round 24px)` }, { clipPath: 'inset(0 0 0 0px round 24px)' }], { duration: 520, easing: SPRING });
+  if (d > 0) move(s, [{ opacity: 0, transform: 'translate3d(14px,0,0)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 90, fill: 'backwards' });
+}
+// the ground of the field grows and folds over its upper edge
+const BXT = 320;
+function unfold(bx, was) { const d = bx.offsetHeight - was; if (Math.abs(d) > 2) move($('.bx-f', bx), [{ clipPath: `inset(${BXT + d}px 0 0 0 round 28px)` }, { clipPath: `inset(${BXT}px 0 0 0 round 28px)` }], { duration: 520 }); }
+
 // ---------- one question after another ----------
 // the kinds of questions beside the written ones: what they look like, when they can be checked, what is wrong.
-// top: the answer is given inside the question itself, not in the sheet below
+// own: there is nothing to check, the tap is the answer; field: the answer is written in the common field
 const ASK = {
-  // words that stand in a bank go to the line above it
+  // words that stand in a bank go to the line of the sentence
   build: {
-    kick: q => q.ru ? 'Собери предложение' : 'Собери предложение из слов',
+    kick: q => q.ru ? 'Собери эту фразу по-английски.' : 'Собери предложение.',
     mount(t, q) {
       const names = /^(?:I|I'.+|I’.+|Tom|Anna|Mia|Max|Joe|Grandpa|Grandma|Mr|Mrs|Ms|English|Russian|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|June|July|August|September|October|November|December|London|Paris|Moscow|Italy|Spain|Turkey|America|England|Russia)$/;
       const words = q.en.trim().split(/\s+/).map((x, i) => { const w = x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''); return i || names.test(w) ? w : w[0].toLowerCase() + w.slice(1); }).filter(Boolean);
       let all = mixUp([...words, ...(q.extra || [])]);
       if (all.join(' ') === words.join(' ')) all = all.reverse();
       t.words = words;
-      t.a.innerHTML = `<div class="tn-bl" aria-label="Твоё предложение"></div><div class="tn-bk">${all.map(w => `<span class="tn-bs"><button class="tn-ch" type="button" lang="en">${esc(w)}</button></span>`).join('')}</div>`;
-      const size = () => { for (const s of t.a.querySelectorAll('.tn-bs')) { const b = s._b || (s._b = s.firstChild); b._home = s; s.style.width = b.offsetWidth + 'px'; } };
+      t.u.innerHTML = '<div class="tn-bl" lang="en" aria-label="Твоё предложение"></div>';
+      t.a.innerHTML = `<div class="tn-bk" lang="en">${all.map(w => `<span class="tn-bs"><button class="tn-ch" type="button">${esc(w)}</button></span>`).join('')}</div>`;
+      const size = () => { for (const s of t.a.querySelectorAll('.tn-bs')) { const b = s._b || (s._b = s.firstChild); b._home = s; if (b.parentElement === s) { s.style.width = ''; s.style.width = Math.ceil(b.getBoundingClientRect().width) + 'px'; } } };
       size();
       if (document.fonts) document.fonts.ready.then(size);
-      t.a.onclick = e => { const b = e.target.closest('.tn-ch'); if (b && t.st !== 'ok' && !b.disabled) this.put(t, b); };
+      t.a.onclick = t.u.onclick = e => { const b = e.target.closest('.tn-ch'); if (b && t.st !== 'ok' && !b.disabled) this.put(t, b); };
     },
+    // the word flies from the bank into the sentence and grows to its size, or goes back
     put(t, b) {
-      const line = $('.tn-bl', t.a), all = [...t.a.querySelectorAll('.tn-ch')], was = new Map(all.map(x => [x, x.getBoundingClientRect()]));
+      const line = $('.tn-bl', t.u), all = [...t.box.querySelectorAll('.tn-ch')], at = x => { const r = x.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, f: parseFloat(getComputedStyle(x).fontSize) }; }, was = new Map(all.map(x => [x, at(x)]));
       t.clear();
       if (b.parentElement === line) b._home.append(b); else line.append(b);
-      for (const x of all) { const p = was.get(x), n = x.getBoundingClientRect(), dx = p.left - n.left, dy = p.top - n.top; if (Math.abs(dx) + Math.abs(dy) > 1) move(x, [{ transform: `translate3d(${dx}px,${dy}px,0)` }, { transform: 'none' }], { duration: x === b ? 460 : 340, easing: x === b ? SPRING : EASE }); }
+      for (const x of all) { const p = was.get(x), n = at(x), dx = p.x - n.x, dy = p.y - n.y; if (Math.abs(dx) + Math.abs(dy) > 1) move(x, [{ transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${(p.f / n.f).toFixed(3)})` }, { transform: 'none' }], { duration: x === b ? 480 : 340 }); }
       t.paint();
     },
-    ready: t => $('.tn-bl', t.a).children.length > 1,
-    value: t => [...$('.tn-bl', t.a).children].map(b => b.textContent).join(' '),
+    ready: t => $('.tn-bl', t.u).children.length > 1,
+    value: t => [...$('.tn-bl', t.u).children].map(b => b.textContent).join(' '),
     mark(t, r) {
       let at = 0;
-      for (const b of $('.tn-bl', t.a).children) { if (!b.matches('.tn-ch')) continue; const n = b.textContent.length, m = r.marks.find(x => x.a < at + n && x.b > at && x.m === 'wave') ? 'wave' : r.marks.find(x => x.m !== 'wave' && x.b >= at && x.b <= at + 1) ? 'ins' : ''; if (m) { b.classList.add('bad'); b.dataset.m = m; if (m === 'wave') move(b, [{ transform: 'none' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'translate3d(3px,0,0)' }, { transform: 'none' }], { duration: 300, easing: 'ease-in-out' }); } at += n + 1; }
+      for (const b of $('.tn-bl', t.u).children) { const n = b.textContent.length, m = r.marks.find(x => x.a < at + n && x.b > at && x.m === 'wave') ? 'wave' : r.marks.find(x => x.m !== 'wave' && x.b >= at && x.b <= at + 1) ? 'ins' : ''; if (m) { b.classList.add('bad'); b.dataset.m = m; if (m === 'wave') move(b, [{ transform: 'none' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'translate3d(3px,0,0)' }, { transform: 'none' }], { duration: 300, easing: 'ease-in-out' }); } at += n + 1; }
     },
-    clear(t) { for (const b of t.a.querySelectorAll('.bad')) { b.classList.remove('bad'); delete b.dataset.m; } },
-    empty(t) { for (const b of [...$('.tn-bl', t.a).querySelectorAll('.tn-ch')]) { b.disabled = false; b._home.append(b); } }
+    clear(t) { for (const b of t.u.querySelectorAll('.bad')) { b.classList.remove('bad'); delete b.dataset.m; } },
+    empty(t) { for (const b of t.u.querySelectorAll('.tn-ch')) { b.disabled = false; b._home.append(b); } }
   },
-  // words and meanings joined by a line of the pen: a warm-up, nothing is counted
+  // words and meanings joined by a line of light: a warm-up, nothing is counted
   pairs: {
-    top: true, own: true,
-    kick: () => 'Соедини слово и значение',
+    own: true,
+    kick: () => 'Для разминки соедини слова со значениями.',
     mount(t, q) {
       const L = q.list, R = mixUp(L.map((x, i) => i)), one = (x, i, k) => `<button class="pj" type="button" data-${k}="${i}"${k === 'l' ? ' lang="en"' : ''}><span>${k === 'l' ? esc(x) : txt(x)}</span><i></i></button>`;
-      t.a.innerHTML = `<div class="pjs"><svg class="pj-s" aria-hidden="true"></svg><div>${L.map((x, i) => one(x.en, i, 'l')).join('')}</div><div>${R.map(i => one(L[i].ru, i, 'r')).join('')}</div></div>`;
-      const box = $('.pjs', t.a), svg = $('.pj-s', box);
+      t.u.innerHTML = `<div class="pjs"><svg class="pj-s" aria-hidden="true"></svg><div>${L.map((x, i) => one(x.en, i, 'l')).join('')}</div><div>${R.map(i => one(L[i].ru, i, 'r')).join('')}</div></div>`;
+      const box = $('.pjs', t.u), svg = $('.pj-s', box);
       let on = null, live = null, from = null;
       const dot = b => { const r = $('i', b).getBoundingClientRect(), o = box.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; };
       const path = (a, b, k) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'), m = (a[0] + b[0]) / 2; p.setAttribute('d', `M${a[0].toFixed(1)} ${a[1].toFixed(1)}C${m.toFixed(1)} ${a[1].toFixed(1)} ${m.toFixed(1)} ${b[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`); p.setAttribute('class', k); p.setAttribute('pathLength', '1'); svg.append(p); return p; };
@@ -307,7 +388,7 @@ const ASK = {
         if (!ok) { for (const x of [l, r]) move(x, [{ transform: 'none' }, { transform: 'translate3d(-5px,0,0)' }, { transform: 'translate3d(4px,0,0)' }, { transform: 'none' }], { duration: 320, easing: 'ease-in-out' }); setTimeout(() => p.remove(), 620); return; }
         l._to = r;
         for (const x of [l, r]) { x.classList.add('ok'); x.disabled = true; }
-        if (!box.querySelector('.pj:not(.ok)')) t.right(true, true);
+        if (!box.querySelector('.pj:not(.ok)')) t.right(true, 'Отлично. Теперь вспомни их по одному.');
       };
       box.onpointerdown = e => { const b = e.target.closest('.pj:not(.ok)'); if (!b) return; if (e.pointerType !== 'mouse') e.preventDefault(); from = b; if (on && on !== b && isL(on) !== isL(b)) { join(on, b); from = null; } else pick(b); };
       box.onpointermove = e => { if (!from || !e.buttons) return; const o = box.getBoundingClientRect(), a = dot(from), b = [e.clientX - o.left, e.clientY - o.top]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 26 && !live) return; if (live) live.remove(); live = path(a, b, 'live'); };
@@ -321,43 +402,58 @@ const ASK = {
     },
     ready: () => false
   },
-  // a text with places to fill: {right answer|clue}
+  // A text with places to fill: {right answer|clue}. One place is open at a time, what is typed is seen in the text at once
   gaps: {
-    top: true, help: true,
-    kick: q => q.ask || 'Впиши пропущенные слова',
+    field: true,
+    kick: q => q.ask || 'Впиши пропущенное слово.',
     mount(t, q) {
-      const line = x => x.split(/(\{[^{}]*\})/).map((y, i) => { if (!(i % 2)) return esc(y); const [a, c = ''] = y.slice(1, -1).split('|'), n = q._g.push(a.trim()) - 1; return `<span class="gp"><input data-g="${n}" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="Пропуск ${n + 1}${c ? ', ' + esc(c) : ''}"></span>${c ? `<em>(${esc(c.trim())})</em>` : ''}`; }).join('');
       q._g = [];
-      t.a.innerHTML = `<div class="gs${q.lines.length === 1 ? ' one' : ''}" lang="en">${q.lines.map(x => `<p>${line(x)}</p>`).join('')}</div>${q.bank ? `<p class="gb" lang="en">${mixUp(q._g).map(esc).join('<i></i>')}</p>` : ''}`;
-      const all = [...t.a.querySelectorAll('input')];
-      const size = () => all.forEach((n, i) => { n.style.width = Math.max(64, Math.ceil((textWide(q._g[i], n) + 30) / 28) * 28) + 'px'; });
-      size();
-      if (document.fonts) document.fonts.ready.then(size);
-      t.bad = all.map(() => 0);
-      t.a.oninput = e => { const g = e.target.closest('.gp'); if (!g) return; g.classList.remove('bad'); if (t.st === 'try') t.say(''); t.paint(); };
-      t.a.onkeydown = e => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); e.stopPropagation(); const next = all.find((n, i) => i > all.indexOf(e.target) && !n.readOnly && !n.value.trim()) || all.find(n => !n.readOnly && !n.value.trim()); if (next) next.focus(); else t.go(); };
+      q._c = [];
+      const line = x => x.replace(/"([^"]*)"/g, '“$1”').split(/(\{[^{}]*\})/).map((y, i) => { if (!(i % 2)) return esc(y); const [a, c = ''] = y.slice(1, -1).split('|'), n = q._g.push(a.trim()) - 1; q._c.push(c.trim()); return `<button class="gp" type="button" data-g="${n}" aria-label="Пропуск ${n + 1}"><span></span></button>`; }).join('');
+      t.u.innerHTML = `<div class="gs${q.lines.length === 1 ? ' one' : ''}" lang="en">${q.lines.map(x => `<p>${line(x)}</p>`).join('')}</div>`;
+      t.gaps = [...t.u.querySelectorAll('.gp')];
+      t.bad = q._g.map(() => 0);
+      t.hlp = q._g.map(() => 0);
+      t.txt = q._g.map(() => '');
+      (q.done || []).forEach((v, i) => { if (v && t.gaps[i]) this.fill(t, i, q._g[i].split('/')[0].trim()); });
+      t.u.onclick = e => { const b = e.target.closest('.gp:not(.ok)'); if (b && t.st !== 'ok') { this.open(t, q, Number(b.dataset.g)); t.t.focus({ preventScroll: true }); } };
+      const first = t.gaps.findIndex(b => !b.classList.contains('ok'));
+      if (first >= 0) this.open(t, q, first, true);
     },
-    ready: t => [...t.a.querySelectorAll('input')].every(n => n.value.trim()),
-    check(t, q) {
-      const all = [...t.a.querySelectorAll('input')], left = [];
-      all.forEach((n, i) => {
-        if (n.readOnly) return;
-        const g = n.parentElement, r = nearest(n.value, q._g[i].split('/').map(x => x.trim()));
-        if (r.ok) { n.readOnly = true; n.value = r.right; g.classList.remove('bad'); g.classList.add('ok'); n.placeholder = ''; return; }
-        if (!r.slip) t.bad[i]++;
-        g.classList.add('bad');
-        left.push(i);
-        // the second time the right word is seen, and it has to be written
-        if (t.bad[i] > 1) { n.placeholder = q._g[i].split('/')[0].trim(); n.value = ''; }
-      });
-      if (!left.length) return t.right(t.bad.every(x => !x) && !t.helped);
-      t.st = 'try';
-      const shown = left.some(i => t.bad[i] > 1);
-      t.say(shown ? 'Верные слова показаны серым. Впиши их.' : left.length > 1 ? `Проверь отмеченные слова: их ${left.length}.` : 'Почти. Проверь отмеченное слово.', '', 'bad');
+    fill(t, i, x) { const b = t.gaps[i]; b.classList.remove('now', 'bad', 'shown'); b.classList.add('ok'); b.firstChild.textContent = x; b.disabled = true; },
+    open(t, q, n, first) {
+      const was = t.g;
+      if (was != null && t.gaps[was] && !t.gaps[was].classList.contains('ok')) t.txt[was] = t.t.value;
+      t.g = n;
+      t.gaps.forEach((b, i) => b.classList.toggle('now', i === n));
+      t.u.querySelectorAll('.gs p').forEach(p => p.classList.toggle('on', p.contains(t.gaps[n])));
+      Object.assign(t, { st: 'ask', tries: t.bad[n], helped: t.hlp[n] });
+      t.unhelp(true);
+      t.clear();
+      t.t.value = t.txt[n] || '';
+      const c = q._c[n];
+      t.say(c ? `Поставь «${c}» в нужную форму.` : this.kick(q));
+      t.o.count(t.gaps.filter(b => b.classList.contains('ok')).length, t.gaps.length, 0, q);
+      this.live(t);
+      t.fit();
       t.paint();
-      all[left[0]].focus();
+      const m = t.m, y = topIn(t.gaps[n], m) - m.clientHeight * 0.42;
+      m.scrollTo({ top: Math.max(0, y), behavior: first || calmMotion() ? 'instant' : 'smooth' });
     },
-    focus: t => { const n = [...t.a.querySelectorAll('input')].find(x => !x.readOnly); if (n) n.focus({ preventScroll: true }); }
+    live(t) { const b = t.gaps && t.gaps[t.g]; if (!b || b.classList.contains('ok')) return; const x = t.t.value.trim(); if (x) b.classList.remove('shown'); if (!b.classList.contains('shown')) b.firstChild.textContent = x; b.classList.toggle('has', !!x || b.classList.contains('shown')); b.classList.remove('bad'); },
+    forms: (t, q) => q._g[t.g].split('/').map(x => x.trim()),
+    // the place is filled: on to the next one, or the text is ready
+    done(t, q, r) {
+      const n = t.g, how = t.bad[n] || t.hlp[n] > 1 ? 2 : 1;
+      this.fill(t, n, r.right);
+      t.txt[n] = '';
+      t.sc.glad();
+      if (t.o.gap) t.o.gap(n, how, t);
+      const left = t.gaps.map((b, i) => i).filter(i => !t.gaps[i].classList.contains('ok')), next = left.find(i => i > n) ?? left[0];
+      if (next == null) { t.t.value = ''; t.u.querySelectorAll('.gs p').forEach(p => p.classList.add('on')); t.m.scrollTo({ top: 0, behavior: calmMotion() ? 'instant' : 'smooth' }); t.f.hidden = true; t.b.dataset.f = 'off'; return t.right(t.bad.every((x, i) => !x && t.hlp[i] < 2), 'Рассказ готов.', `<button class="tn-l" type="button" data-act="say" data-v="${esc(q.lines.join(' ').replace(/\{([^{}|/]+)[^{}]*\}/g, '$1'))}">Послушать целиком</button>`); }
+      this.open(t, q, next);
+    },
+    show(t, q) { const b = t.gaps[t.g]; b.classList.add('shown', 'has'); b.firstChild.textContent = q._g[t.g].split('/')[0].trim(); }
   },
   // one of several
   pick: {
@@ -365,111 +461,128 @@ const ASK = {
     kick: q => q.ask || 'Что это значит?',
     mount(t, q) {
       const all = mixUp([q.right, ...q.wrong]);
-      t.a.innerHTML = `<div class="opts one"${q.en2 ? ' lang="en"' : ''}>${all.map(x => `<button class="opt" type="button" data-x="${esc(x)}"><i class="opt-f"></i><span>${esc(x)}</span><i class="opt-b" aria-hidden="true">${IC.check}</i></button>`).join('')}</div>`;
-      cutOpts($('.opts', t.a));
-      t.a.onclick = e => {
+      t.u.innerHTML = `<div class="opts one"${q.en2 ? ' lang="en"' : ''}>${all.map(x => `<button class="opt" type="button" data-x="${esc(x)}"><i class="opt-f"></i><span>${esc(x)}</span><i class="opt-b" aria-hidden="true">${IC.check}</i></button>`).join('')}</div>`;
+      cutOpts($('.opts', t.u));
+      t.u.onclick = e => {
         const b = e.target.closest('.opt');
         if (!b || t.st === 'ok' || b.disabled) return;
         const ok = b.dataset.x === q.right;
         b.classList.add(ok ? 'right' : 'wrong');
         b.disabled = true;
-        if (ok) { for (const x of t.a.querySelectorAll('.opt:not(.right)')) { x.disabled = true; x.classList.add('off'); } return t.right(!t.tries && !t.helped); }
+        if (ok) { for (const x of t.u.querySelectorAll('.opt:not(.right)')) { x.disabled = true; x.classList.add('off'); } return t.right(!t.tries && !t.helped); }
         $('.opt-b', b).innerHTML = IC.x;
         t.tries++;
-        t.say('Нет, другое.', '', 'bad');
+        t.say('Нет, другое. Попробуй ещё раз.', '', 'bad');
       };
     },
     ready: () => false
   },
   // a new word: it is only looked at and listened to
-  card: { top: true, own: true, kick: () => 'Новое слово', mount(t, q) { t.a.innerHTML = `<div class="crd" data-pen><p lang="en">${esc(q.en)}${sayBtn(q.en)}</p><p class="soft">${esc(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`; setTimeout(() => { if (t.q === q && t.a.firstChild) Pen.draw(t.a.firstChild, true); }, calmMotion() ? 0 : 420); Say.say(q.en); t.right(true, true); }, ready: () => true }
+  card: { own: true, kick: () => 'Новое слово. Послушай и повтори вслух.', mount(t, q) { t.u.innerHTML = `<div class="crd" data-pen><p lang="en">${esc(q.en)}${sayBtn(q.en)}</p><p class="soft">${esc(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`; setTimeout(() => { if (t.q === q && t.u.firstChild) Pen.draw(t.u.firstChild, true); }, calmMotion() ? 0 : 420); Say.say(q.en); t.right(true, ''); }, ready: () => true }
 };
 
-// The question stands above, the answer is given in the sheet below.
 class Trainer {
-  // o.step(q, how): 1 right at once, 2 with help, 3 it will come back; o.count(done, all, again); o.end()
-  constructor(box, list, o) {
+  // sc: the scene; o.step(q, how, this): 1 right at once, 2 with help, 3 it will come back; o.gap(i, how): one place of a text;
+  // o.count(done, all, again, q); o.end()
+  constructor(sc, list, o) {
+    this.sc = sc;
     this.o = o;
     this.list = list.slice();
     this.all = list.filter(q => q.k !== 'pairs' && q.k !== 'card').length + (o.before || 0);
     this.n = o.before || 0;
     this.off = [];
-    box.innerHTML = `<div class="tn"><div class="tn-m"><div class="tn-i"><div class="tn-q"></div><div class="tn-f" aria-live="polite"></div></div></div><div class="tn-d"><div class="tn-w"><div class="tn-a"></div><label class="tf" data-pen hidden><span class="vh">Твой ответ</span><span class="tf-m" aria-hidden="true"></span><textarea rows="1" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Твой ответ"></textarea><i class="tf-ok" aria-hidden="true">${IC.check}</i></label><div class="tn-b"><button class="tn-h" type="button" aria-expanded="false"><i class="orb-s" aria-hidden="true"></i><span>Подсказка</span></button><button class="btn tn-go" type="button"><span></span></button></div></div></div></div>`;
-    this.box = $('.tn', box);
-    for (const [k, s] of [['m', '.tn-m'], ['i', '.tn-i'], ['h', '.tn-q'], ['d', '.tn-w'], ['a', '.tn-a'], ['f', '.tf'], ['t', 'textarea'], ['w', '.tn-f'], ['go_', '.tn-go'], ['help_', '.tn-h']]) this[k] = $(s, this.box);
+    this.box = sc.put(`<div class="tn"><div class="tn-m"><div class="tn-i" data-glide><div class="tn-q"></div><div class="tn-u"></div><div class="tn-r" data-pen lang="en" hidden></div></div></div><div class="tn-d" data-low><div class="tn-s" data-glide><div class="tn-w" role="status"></div></div><div class="tn-a"></div>${fieldHTML}</div></div>`, 'task');
+    for (const [k, s] of [['m', '.tn-m'], ['i', '.tn-i'], ['h', '.tn-q'], ['u', '.tn-u'], ['r', '.tn-r'], ['d', '.tn-d'], ['s', '.tn-s'], ['w', '.tn-w'], ['a', '.tn-a'], ['b', '.bx'], ['f', '.tf'], ['t', 'textarea'], ['hp', '.hp'], ['ask_', '.hp-q'], ['go_', '.tn-go'], ['help_', '.tn-h'], ['as_', '.tn-as']]) this[k] = $(s, this.box);
     this.mir = $('.tf-m', this.f);
+    this.bloom = new Bloom($('.bx-d', this.b), sc.t.o);
     // the keyboard of a phone stays open: the buttons do not take the focus away from the field
     const hold = e => { if (this.box.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) e.preventDefault(); };
-    for (const b of [this.go_, this.help_]) { b.addEventListener('pointerdown', hold); b.addEventListener('mousedown', e => e.preventDefault()); }
-    this.go_.addEventListener('click', () => this.go());
-    this.help_.addEventListener('click', () => this.help());
+    for (const b of [this.go_, this.help_, this.as_]) { b.addEventListener('pointerdown', hold); b.addEventListener('mousedown', e => e.preventDefault()); }
+    this.go_.addEventListener('click', () => this.asking ? this.ask() : this.go());
+    this.help_.addEventListener('click', () => this.asking ? this.askOff() : this.help());
+    this.as_.addEventListener('click', () => this.askOn());
+    this.ask_.addEventListener('submit', e => { e.preventDefault(); this.ask(); });
+    $('input', this.ask_).addEventListener('input', () => { this.wave($('input', this.ask_)); this.paint(); });
     this.t.addEventListener('beforeinput', e => { if (this.st === 'ok') e.preventDefault(); });
-    this.t.addEventListener('input', () => { if (/\n/.test(this.t.value)) this.t.value = this.t.value.replace(/\s*\n\s*/g, ' '); this.clear(); if (this.st === 'try' && this.w.dataset.k === 'bad') this.say(''); this.fit(); this.paint(); });
-    this.key = e => { if (e.key !== 'Enter' || e.isComposing || e.shiftKey || !this.box.isConnected || ($('#veil') && !$('#veil').hidden) || e.target.closest('.hp') || (e.target.closest('button') && !e.target.closest('.tn-go'))) return; e.preventDefault(); if (!e.repeat) this.go(); };
+    this.t.addEventListener('input', () => { if (/\n/.test(this.t.value)) this.t.value = this.t.value.replace(/\s*\n\s*/g, ' '); this.clear(); this.w.classList.add('past'); if (this.kind && this.kind.live) this.kind.live(this); this.fit(); this.paint(); this.wave(this.t); });
+    // a tap anywhere on the field is a tap into it
+    this.b.addEventListener('click', e => { if (!e.target.closest('button,textarea,input') && this.field && this.st !== 'ok' && !this.asking) this.t.focus({ preventScroll: true }); });
+    this.key = e => { if (e.key !== 'Enter' || e.isComposing || e.shiftKey || !this.box.isConnected || ($('#veil') && !$('#veil').hidden) || e.target.closest('.hp-q') || (e.target.closest('button') && !e.target.closest('.tn-go'))) return; e.preventDefault(); if (!e.repeat) this.go(); };
     document.addEventListener('keydown', this.key);
-    this.size = () => { this.fit(); for (const x of this.box.querySelectorAll('[data-pen]')) if (x._drawn) Pen.draw(x); cutOpts($('.opts', this.a)); };
+    this.size = () => { this.fit(); for (const x of this.box.querySelectorAll('[data-pen]')) if (x._drawn) Pen.draw(x); cutOpts($('.opts', this.u)); this.dots(); tails(this.m); };
     window.addEventListener('resize', this.size);
+    this.m.addEventListener('scroll', () => tails(this.m), { passive: true });
     if (document.fonts) document.fonts.ready.then(() => this.size());
     trainerNow = this;
     this.show(true);
+    this.dots();
   }
-  stop() { document.removeEventListener('keydown', this.key); window.removeEventListener('resize', this.size); this.off.splice(0).forEach(f => f()); closeDeck(); Say.stop(); }
+  stop() { document.removeEventListener('keydown', this.key); window.removeEventListener('resize', this.size); clearTimeout(this.blT); this.bloom.stop(); this.off.splice(0).forEach(f => f()); closeDeck(); Say.stop(); this.sc.mode('wait'); }
   get kind() { return ASK[this.q.k]; }
-  get written() { return !this.kind; }
-  forms() { const q = this.q; return q.word ? [...wordForms(q.en), ...(q.also || [])] : [q.en, ...(q.also || [])]; }
+  // the answer is written in the field
+  get field() { return !this.kind || !!this.kind.field; }
+  forms() { const q = this.q; return this.kind && this.kind.forms ? this.kind.forms(this, q) : q.word ? [...wordForms(q.en), ...(q.also || [])] : [q.en, ...(q.also || [])]; }
+  // the dots along the edge of the field: one still picture, and life while letters come
+  dots() { if (this.bloom.on || !this.bloom.cv.isConnected) return; this.bloom.size(); this.bloom.draw(0.02, performance.now()); }
+  wave(i) { this.bloom.hit(caretAt(i)); this.bloom.start(); clearTimeout(this.blT); this.blT = setTimeout(() => this.bloom.stop(), 1500); }
   show(first) {
     const q = this.q = this.list[0];
     if (!q) { this.stop(); return void this.o.end(); }
     this.off.splice(0).forEach(f => f());
     const put = () => {
-      Object.assign(this, { st: 'ask', tries: 0, helped: 0, open: false, said: '' });
-      this.a.onclick = this.a.oninput = this.a.onkeydown = null;
-      this.a.innerHTML = '';
+      Object.assign(this, { st: 'ask', tries: 0, helped: 0, open: false, said: '', g: null, gaps: null });
+      for (const x of [this.a, this.u]) { x.onclick = x.oninput = x.onkeydown = null; x.innerHTML = ''; }
+      this.t.value = '';
+      this.r.hidden = true;
       this.unhelp(true);
       this.clear();
       this.box.dataset.k = q.k;
       this.box.dataset.st = 'ask';
-      if (this.kind && this.kind.top) this.h.after(this.a); else this.d.prepend(this.a);
-      this.t.value = '';
-      this.f.hidden = !this.written;
-      this.f.classList.toggle('short', !!q.word);
-      const long = String(q.ru || q.said || '').length;
-      this.h.innerHTML = this.written ? this.asks(q) : `<p class="tn-k">${txt(this.kind.kick(q))}</p>${q.title ? `<h2 class="tn-t">${txt(q.title)}</h2>` : ''}${q.show ? `<p class="tn-x"${q.en2 ? '' : ' lang="en"'}>${esc(q.show)}${q.en2 ? '' : sayBtn(q.show)}</p>` : q.k === 'build' && q.ru ? `<p class="tn-x${long > 34 ? ' long' : ''}">${txt(q.ru)}</p>` : ''}`;
-      this.say('');
+      this.b.dataset.f = this.field ? 'on' : 'off';
+      this.f.hidden = !this.field;
+      this.h.innerHTML = this.asks(q);
       this.m.scrollTop = 0;
       this.o.count(this.n, this.all, q.again || 0, q);
+      this.say(this.kind ? this.kind.kick(q) : q.ask || (q.k === 'ear' ? 'Послушай и запиши.' : q.k === 'fix' ? 'Так прозвучало на уроке. Напиши верно.' : q.word ? 'Напиши по-английски.' : 'Переведи на английский.'), q.k === 'ear' ? this.moreBtn('slow', 'Медленнее') : '');
       if (this.kind) this.kind.mount(this, q); else { this.fit(); if (q.k === 'ear') this.hear('first'); if (q.tiles) this.tiles(); }
       this.paint();
-      if (this.written) this.t.focus({ preventScroll: true }); else { if (document.activeElement === this.t) this.t.blur(); if (this.kind.focus && (!first || mouse())) this.kind.focus(this); }
+      this.sc.settle();
+      tails(this.m);
+      if (this.field) this.t.focus({ preventScroll: true }); else if (document.activeElement === this.t) this.t.blur();
     };
     if (first) return put();
     // the old question goes up, the new one comes from below; the field stays where it is, so the keyboard stays open
-    const parts = [this.h, this.a, this.w], a = parts.map(x => move(x, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-14px,0)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' }))[0];
+    const parts = [this.h, this.u, this.r, this.a, this.w], a = parts.map(x => move(x, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-14px,0)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' }))[0];
     this.busy = true;
-    const go = () => { for (const x of parts) x.getAnimations().forEach(y => y.cancel()); this.busy = false; put(); parts.forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,20px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 40, fill: 'backwards' })); };
+    const go = () => { for (const x of parts) x.getAnimations().forEach(y => y.cancel()); this.busy = false; put(); parts.slice(0, 4).forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 40, fill: 'backwards' })); };
     if (a) a.finished.then(go, () => {}); else go();
   }
+  // the question itself: one large line
   asks(q) {
-    if (q.k === 'ear') return `<p class="tn-k">${q.ask || 'Послушай и запиши'}</p><div class="ear">${playerHTML('ear', 'Прослушать фразу')}<button class="ear-s" type="button" data-act="ear" data-v="slow">Медленнее</button></div>`;
-    const x = q.k === 'fix' ? q.said : q.ru;
-    return `<p class="tn-k">${txt(q.ask || (q.k === 'fix' ? 'Так прозвучало на уроке. Напиши верно' : q.word ? 'Напиши по-английски' : 'Переведи на английский'))}</p><p class="tn-x${String(x).length > 34 ? ' long' : ''}"${q.k === 'fix' ? ' lang="en" data-pen' : ''}>${q.k === 'fix' ? esc(x) : txt(x)}</p>${q.clue ? `<p class="tn-c">${txt(q.clue)}</p>` : ''}`;
+    if (q.k === 'ear') return playerHTML('ear', 'Прослушать фразу');
+    const title = q.title ? `<h2 class="tn-t">${txt(q.title)}</h2>` : '';
+    if (q.k === 'gaps' || q.k === 'pairs' || q.k === 'card') return title;
+    const en = q.k === 'fix' || (q.show && !q.en2), x = q.show || (q.k === 'fix' ? q.said : q.ru) || '';
+    return x ? `${title}<p class="tp${String(x).length > 34 || q.k === 'build' ? ' long' : ''}"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}>${en ? esc(x) : txt(x)}${q.show && en ? sayBtn(q.show) : ''}</p>${q.clue ? `<p class="tn-c">${txt(q.clue)}</p>` : ''}` : title;
   }
   // listening. A browser without voices shows the sentence for a moment instead: it is written from memory
   hear(how = '') {
-    const q = this.q, el = $('.mt', this.h), rate = how === 'slow' ? 0.62 : 0.94;
-    if (!how && el && el.dataset.on === 'true') { Say.stop(); return playerSet(el, false); }
+    const q = this.q, el = $('.mt', this.h), rate = how === 'slow' ? 0.62 : 0.94, quiet = () => { playerSet($('.mt', this.h), false, 1); this.sc.mode('wait'); };
+    if (!how && el && el.dataset.on === 'true') { Say.stop(); this.sc.mode('wait'); return playerSet(el, false); }
     const len = q.en.length / 13.5 / rate + 0.35;
-    let from = 0;
-    Say.say(q.en, rate, () => playerSet($('.mt', this.h), false, 1)).then(ok => {
+    Say.say(q.en, rate, quiet).then(ok => {
       if (this.q !== q || !this.box.isConnected) return;
-      if (ok) { from = performance.now(); return playerSet($('.mt', this.h), !!Say.u, () => Math.min(0.97, (performance.now() - from) / 1000 / len)); }
-      const e = $('.ear', this.h);
+      // the ball breathes with the voice: the browser does not let its sound be measured, so the rhythm is made up
+      if (ok) { const from = performance.now(); return playerSet($('.mt', this.h), !!Say.u, () => { const s = (performance.now() - from) / 1000; this.sc.mode('talk', 0.16 + 0.6 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); return Math.min(0.97, s / len); }); }
+      const e = $('.mt', this.h);
       if (!e) return;
-      $('.tn-k', this.h).textContent = 'Запомни фразу и запиши по памяти';
-      e.innerHTML = `<p class="tn-x mem" lang="en">${esc(q.en)}</p><button class="ear-s" type="button" data-act="ear" data-v="look">Показать ещё раз</button>`;
+      this.say('Запомни фразу и напиши её по памяти.', this.moreBtn('look', 'Показать ещё раз'));
+      e.outerHTML = `<p class="tp long mem" lang="en">${esc(q.en)}</p>`;
+      this.sc.settle();
       this.look();
     });
   }
+  moreBtn(v, x) { return `<button class="tn-l" type="button" data-act="ear" data-v="${v}">${x}</button>`; }
   look() { const m = $('.mem', this.h); if (!m) return; m.classList.remove('gone'); clearTimeout(this.memT); this.memT = setTimeout(() => m.classList.add('gone'), 1200 + this.q.en.length * 75); }
   // the field is as high as its text; the mirror behind it has the same lines and carries the marks of the pen
   fit() { if (this.f.hidden) return; this.t.style.height = 'auto'; this.t.style.height = this.t.scrollHeight + 'px'; }
@@ -480,153 +593,162 @@ class Trainer {
     this.mir.innerHTML = h + esc(x.slice(at));
     Pen.draw(this.f, true);
   }
-  clear() { this.mir.innerHTML = ''; if (this.f._pen) this.f._pen.innerHTML = ''; this.f._drawn = false; if (this.kind && this.kind.clear && this.a.firstChild) this.kind.clear(this); }
-  // the line under the question
-  say(x, more = '', k = '') { if (!x && !more && !this.w.innerHTML) return; this.w.dataset.k = k; this.w.innerHTML = `${x ? `<p>${txt(x)}</p>` : ''}${more}`; if (x || more) move(this.w, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 380 }); }
+  clear() { this.mir.innerHTML = ''; if (this.f._pen) this.f._pen.innerHTML = ''; this.f._drawn = false; if (this.kind && this.kind.clear) this.kind.clear(this); }
+  // what the teacher says: the task, then a word about the answer. It always stands in the same place, under the light
+  say(x, more = '', k = '') {
+    this.w.dataset.k = k;
+    this.w.classList.remove('past');
+    this.w.innerHTML = `${x ? `<p>${litHTML(x)}</p>` : ''}${more}`;
+    const n = String(x || '').split(' ').length, m = this.w.children[x ? 1 : 0];
+    if (m && more) move(m, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: x ? Math.min(420, n * 38) : 0, fill: 'backwards' });
+    if (x && this.q.k !== 'ear') this.sc.speak(n);
+  }
   paint() {
-    const q = this.q, fin = this.st === 'ok', can = fin || (this.written ? !!this.t.value.trim() : this.kind.ready(this, q));
+    const q = this.q, fin = this.st === 'ok', own = !!(this.kind && this.kind.own), can = this.asking ? !!$('input', this.ask_).value.trim() && !this.busyAsk : fin || (this.field ? !!this.t.value.trim() : this.kind.ready(this, q));
     this.box.dataset.st = this.st;
     this.go_.disabled = !can;
     // a question that is answered by a tap shows its button only when it is done
-    this.go_.classList.toggle('no', !!(this.kind && this.kind.own) && !fin);
-    const x = q.k === 'card' ? 'Понятно' : fin ? (this.list.length > 1 || this.willCome ? 'Дальше' : this.o.last || 'Дальше') : 'Проверить', s = this.go_.firstChild;
-    if (s.textContent !== x) { const was = s.textContent; s.textContent = x; if (was) move(s, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 300 }); }
-    this.help_.inert = fin || this.st === 'copy' || !!(this.kind && this.kind.own);
-    this.f.classList.toggle('ok', fin && this.written);
+    this.go_.classList.toggle('no', own && !fin);
+    goPut(this.go_, fin ? 'next' : 'ask', this.asking ? 'Спросить' : q.k === 'card' ? 'Понятно' : fin ? (this.list.length > 1 || this.willCome ? 'Дальше' : this.o.last || 'Дальше') : 'Проверить');
+    const hs = this.help_.parentElement, off = own || fin || this.st === 'copy';
+    hs.inert = off;
+    hs.classList.toggle('no', off);
+    $('span', this.help_).textContent = this.asking ? 'Назад' : !this.hon ? 'Подсказка' : this.hs < this.hints.length ? 'Понятнее' : 'Показать ответ';
+    this.help_.dataset.on = String(!!this.hon || !!this.asking);
+    this.as_.hidden = !this.hon || !!this.asking;
+    this.b.classList.toggle('ok', fin && !this.f.hidden);
   }
   go() {
     if (this.busy || this.go_.disabled) return;
     if (this.st === 'ok') { this.list.shift(); if (this.willCome) this.list.push(this.willCome); this.willCome = null; return this.show(); }
-    const q = this.q;
-    if (this.kind && this.kind.check) return this.kind.check(this, q);
-    const r = nearest(this.written ? this.t.value : this.kind.value(this), this.forms());
+    const q = this.q, r = nearest(this.field ? this.t.value : this.kind.value(this), this.forms());
     this.clear();
-    if (r.ok) return this.right(!this.tries && !this.helped);
-    if (!r.slip) this.tries++;
+    if (r.ok) return this.kind && this.kind.done ? this.kind.done(this, q, r) : this.right(!this.tries && !this.helped);
+    if (!r.slip) { this.tries++; if (this.bad && this.g != null) this.bad[this.g]++; }
+    this.unhelp();
     // the place of the mistake first, then the right answer: it is written by the student in any case
     if (this.tries > 1) return this.reveal(r);
     this.st = 'try';
-    if (this.written) this.marks(r.marks); else this.kind.mark(this, r);
-    this.say(faultText(r, q.word && isWord(q.en) && isWord(this.written ? this.t.value : '')), q.free ? '<button class="tn-l" type="button" data-act="mine-ok">Мой вариант тоже верный</button>' : '', 'bad');
+    if (this.field) this.marks(r.marks); else this.kind.mark(this, r);
+    this.say(faultText(r, (q.word || q.k === 'gaps') && isWord(this.forms()[0]) && isWord(this.field ? this.t.value : '')), q.free ? '<button class="tn-l" type="button" data-act="mine-ok">Мой вариант тоже верный</button>' : '', 'bad');
     this.paint();
   }
   reveal(r) {
-    const q = this.q, val = this.written ? this.t.value : this.kind.value ? this.kind.value(this) : '';
+    const q = this.q, val = this.field ? this.t.value : this.kind.value ? this.kind.value(this) : '';
     if (!r) r = nearest(val, this.forms());
-    const B = q.word ? q.en : r.right, lost = val.trim() ? r.lost.filter(x => B.slice(x.a, x.b) === x.w) : [];
-    let at = 0, h = '';
-    for (const x of lost) { if (x.a < at) continue; h += `${esc(B.slice(at, x.a))}<span class="mrk" data-m="hl">${esc(B.slice(x.a, x.b))}</span>`; at = x.b; }
     this.said = this.said || val;
     this.st = 'copy';
+    this.clear();
     this.unhelp();
-    this.say('', `<div class="tn-r" data-pen lang="en"><p>${h + esc(B.slice(at))}${sayBtn(B)}</p></div><p>${txt(q.note && q.k !== 'fix' ? q.note : this.written ? 'Напиши этот вариант: так он запомнится.' : 'Собери так же.')}</p>`);
-    if (this.written) { this.t.value = ''; this.fit(); } else this.kind.empty(this);
     this.closeTiles();
+    if (q.k === 'gaps') { this.t.value = ''; this.kind.show(this, q); this.say('Вот верное слово. Напиши его: так оно запомнится.'); }
+    else {
+      const B = q.word ? q.en : r.right, lost = val.trim() ? r.lost.filter(x => B.slice(x.a, x.b) === x.w) : [];
+      let at = 0, h = '';
+      for (const x of lost) { if (x.a < at) continue; h += `${esc(B.slice(at, x.a))}<span class="mrk" data-m="hl">${esc(B.slice(x.a, x.b))}</span>`; at = x.b; }
+      this.r.innerHTML = `<p>${h + esc(B.slice(at))}${sayBtn(B)}</p>`;
+      this.r._drawn = false;
+      this.r.hidden = false;
+      move(this.r, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560 });
+      this.say(q.note && q.k !== 'fix' ? q.note : this.field ? 'Напиши этот вариант: так он запомнится.' : 'Собери так же.');
+      if (this.field) this.t.value = ''; else this.kind.empty(this);
+      if (q.k === 'ear') this.ballOff();
+      setTimeout(() => { if (!this.r.hidden) Pen.draw(this.r, true); }, calmMotion() ? 0 : 320);
+    }
+    this.fit();
     this.paint();
-    setTimeout(() => { const x = $('.tn-r', this.w); if (x) Pen.draw(x, true); }, calmMotion() ? 0 : 260);
-    if (this.written) this.t.focus({ preventScroll: true });
+    this.sc.settle();
+    if (this.field) this.t.focus({ preventScroll: true });
   }
-  // clean: at once and without help
-  right(clean, quiet) {
-    const q = this.q, back = !clean && !q.once && (this.tries > 0 || this.helped > 1) && (q.again || 0) < 2;
+  // the phrase has been heard and written: the ball opens into the arc, the phrase itself takes its place
+  ballOff() { const e = $('.mt', this.h); if (!e) return; e.remove(); Say.stop(); this.sc.mode('wait'); }
+  // clean: at once and without help; x: what to say instead of the usual words
+  right(clean, x = null, more = '') {
+    const q = this.q, back = !clean && !q.once && q.k !== 'gaps' && (this.tries > 0 || this.helped > 1) && (q.again || 0) < 2;
     this.st = 'ok';
     this.closeTiles();
     this.unhelp();
-    if (!quiet) {
-      // the example of a word, the meaning of what was heard, or another good way to say it
-      const other = q.free && !weigh(this.t.value, q.en).ok;
-      const more = q.ex && q.word ? `<p class="tn-e" lang="en">${withWord(q.ex, q.en)}${sayBtn(q.ex)}</p>` : q.k === 'ear' && q.ru ? `<p class="tn-e">${txt(q.ru)}</p>` : q.k === 'gaps' || q.k === 'pick' || q.k === 'ear' ? '' : other ? `<p class="tn-c">Можно и так:</p><p class="tn-e" lang="en">${esc(q.en)}${sayBtn(q.en)}</p>` : `<p class="tn-e" lang="en">${esc(q.en)}${sayBtn(q.en)}</p>`;
-      this.say(clean ? (q.again ? 'Теперь верно.' : 'Верно.') : back ? 'Верно. Вернёмся к этому ещё раз.' : 'Верно.', more, 'ok');
+    if (q.k !== 'card') this.sc.glad();
+    if (x != null) this.say(x, more, 'ok');
+    else {
+      // the example of a word, or another good way to say it
+      const other = q.free && !weigh(this.t.value, q.en).ok, line = y => `<p class="tn-e" lang="en">${y}</p>`;
+      this.say(back ? 'Верно. Вернёмся к этому ещё раз.' : clean && q.again ? 'Теперь верно.' : 'Верно.', q.ex && q.word ? line(withWord(q.ex, q.en) + sayBtn(q.ex)) : q.k === 'ear' || q.k === 'pick' || q.k === 'build' ? '' : other ? line(`<span class="soft" lang="ru">Можно и так: </span>${esc(q.en)}${sayBtn(q.en)}`) : line(esc(q.en) + sayBtn(q.en)), 'ok');
     }
+    if (q.k === 'build') { this.r.hidden = true; $('.tn-bl', this.u).insertAdjacentHTML('beforeend', sayBtn(q.en)); }
+    if (q.k === 'ear') { this.ballOff(); $('.mem', this.h) && $('.mem', this.h).remove(); this.r.hidden = true; this.h.innerHTML = `<p class="tp long" lang="en">${esc(q.en)}${sayBtn(q.en)}</p>${q.ru ? `<p class="tn-c">${txt(q.ru)}</p>` : ''}`; move(this.h, [{ opacity: 0, transform: 'translate3d(0,22px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: 160, fill: 'backwards' }); }
     this.willCome = back ? { ...q, again: (q.again || 0) + 1, tiles: false } : null;
     if (!q.again && q.k !== 'pairs' && q.k !== 'card') this.n++;
     this.o.step(q, back ? 3 : clean && !q.again ? 1 : 2, this);
     this.paint();
-    if (this.kind && !mouse()) return;
-    if (!this.written) this.go_.focus({ preventScroll: true });
+    this.sc.settle();
+    setTimeout(() => { const e = $('.tn-e .mrk', this.w); if (e) { e.parentElement.dataset.pen = ''; Pen.draw(e.parentElement, true); } }, calmMotion() ? 0 : 520);
+    if (!this.field && mouse()) this.go_.focus({ preventScroll: true });
   }
-  // The help grows out of its button (after "Morph Surface" of SmoothUI). It goes in steps: a hint, a plainer one, and only
+  // The help grows out of the field (after "Morph Surface" of SmoothUI). It goes in steps: a hint, a plainer one, and only
   // then the answer, which still has to be written. A question of one's own can be asked at any step.
   help() {
     if (this.st === 'ok' || this.st === 'copy') return;
-    if (this.hp) return this.unhelp();
-    const L = this.hints || (this.hints = hintsOf(this.q)), from = this.help_.getBoundingClientRect(), up = this.i.getBoundingClientRect().top, el = document.createElement('section');
-    el.className = 'hp';
-    el.setAttribute('aria-label', 'Подсказка');
-    el.innerHTML = `<i class="hp-f"></i><div class="hp-c"></div>`;
-    this.m.append(el);
-    this.hp = el;
-    this.box.dataset.help = 'on';
-    this.help_.setAttribute('aria-expanded', 'true');
-    this.hs = Math.max(this.hs || 0, 1);
-    this.helpPut();
-    const r = el.getBoundingClientRect(), dy = up - this.i.getBoundingClientRect().top;
-    move($('.hp-f', el), [{ transform: `translate3d(${(from.left - r.left).toFixed(1)}px,${(from.top - r.top).toFixed(1)}px,0) scale(${(from.width / r.width).toFixed(4)},${(from.height / r.height).toFixed(4)})` }, { transform: 'none' }], { duration: 520, easing: SPRING });
-    move($('.hp-c', el), [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 90, fill: 'backwards' });
-    if (Math.abs(dy) > 2) move(this.i, [{ transform: `translate3d(0,${dy.toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 520 });
-    el.addEventListener('pointerdown', e => { if (e.target.closest('button') && /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) e.preventDefault(); });
-    el.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
-    el.addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) this.helpDo(b.dataset.h); });
-    el.addEventListener('submit', e => { e.preventDefault(); this.ask(); });
+    if (!this.hon) { this.hints = this.hints || hintsOf(this.q, this.g); this.hs = Math.max(this.hs || 0, 1); return this.helpPut(); }
+    if (this.hs < this.hints.length) { this.hs++; return this.helpPut(); }
+    this.tries = Math.max(1, this.tries);
+    this.helped = 3;
+    if (this.g != null && this.hlp) { this.hlp[this.g] = 3; this.bad[this.g] = Math.max(1, this.bad[this.g]); }
+    this.reveal();
   }
   helpPut(html) {
-    const L = this.hints, i = this.hs - 1, h = L[i], last = this.hs >= L.length, el = $('.hp-c', this.hp);
+    const h = this.hints[this.hs - 1], was = this.b.offsetHeight, n = html ? 8 : String(h.x).replace(/<[^>]+>/g, '').split(' ').length;
     this.helped = Math.max(this.helped, this.hs);
-    el.innerHTML = `<header><i class="orb-s" aria-hidden="true"></i><b>Подсказка</b><span>${this.hs} из ${L.length}</span><button class="ib" type="button" data-h="x" aria-label="Закрыть">${IC.x}</button></header><p class="hp-x">${html || h.x}</p><footer><button type="button" data-h="ask">Спросить</button><button type="button" data-h="${last ? 'show' : 'next'}">${last ? 'Показать ответ' : 'Понятнее'}</button></footer>`;
+    if (this.g != null && this.hlp) this.hlp[this.g] = Math.max(this.hlp[this.g], this.hs);
+    this.hon = true;
+    this.box.dataset.help = 'on';
+    this.hp.hidden = false;
+    this.hp.innerHTML = `<p>${html || h.x}</p>`;
+    this.paint();
+    unfold(this.b, was);
+    move(this.hp.firstChild, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 80, fill: 'backwards' });
+    this.sc.speak(n);
     if (!html && h.run && !h.ran) { h.ran = true; h.run(this); }
   }
-  helpDo(x) {
-    if (x === 'x') return this.unhelp();
-    if (x === 'next') { this.hs++; this.helpPut(); return void move($('.hp-x', this.hp), [{ opacity: 0, transform: 'translate3d(0,10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 380 }); }
-    if (x === 'show') { this.tries = Math.max(1, this.tries); this.helped = 3; return this.kind && this.kind.check ? (this.unhelp(), this.gapsHint(1)) : this.reveal(); }
-    if (x === 'ask') {
-      const f = $('footer', this.hp);
-      f.innerHTML = `<form class="hp-q"><input maxlength="200" placeholder="Что непонятно?" enterkeyhint="send" autocomplete="off" aria-label="Вопрос преподавателю"><button class="ib" aria-label="Спросить">${IC.send}</button></form>`;
-      $('input', f).focus({ preventScroll: true });
-    }
-  }
-  // a question of one's own: it is explained, the answer itself is not given away
-  async ask() {
-    const q = this.q, n = $('.hp-q input', this.hp), x = n && n.value.trim();
-    if (!x || this.asking) return;
-    this.asking = true;
-    $('.hp-x', this.hp).innerHTML = thinkHTML('Думаю');
-    let r = '';
-    try { r = (await gen(HELP_SYS(S.level), `Exercise: ${this.kind ? this.kind.kick(q) : q.k}\n${q.ru ? `Russian: ${q.ru}\n` : ''}${q.said ? `The student's phrase with a mistake: ${q.said}\n` : ''}Right answer, secret: ${q.k === 'gaps' ? q.lines.join(' / ') : q.en}\nThe student has written: ${this.written ? this.t.value || 'nothing' : '-'}\nQuestion of the student: ${x}`, { max: 200, wait: 14000, temp: 0.3, think: 'minimal' })).trim(); } catch {}
-    this.asking = false;
-    if (this.q !== q || !this.hp) return;
-    this.helpPut(r ? txt(r.replace(/[*_#`]/g, '').slice(0, 320)) : 'Сейчас не получилось ответить. Открой подсказку понятнее.');
-    move($('.hp-x', this.hp), [{ opacity: 0, transform: 'translate3d(0,10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 380 });
-    if (this.written) this.t.focus({ preventScroll: true });
-  }
   unhelp(now) {
-    const el = this.hp;
     if (now) { this.hs = 0; this.hints = null; }
-    if (!el) return;
-    this.hp = null;
-    this.help_.setAttribute('aria-expanded', 'false');
+    this.askOff(true);
+    if (!this.hon) return;
+    const was = this.b.offsetHeight;
+    this.hon = false;
     delete this.box.dataset.help;
-    if (now) return el.remove();
-    const up = this.i.getBoundingClientRect().top, r = el.getBoundingClientRect(), to = this.help_.getBoundingClientRect(), o = this.box.getBoundingClientRect();
-    // it goes back into its button while the question returns to the middle
-    Object.assign(el.style, { position: 'absolute', left: r.left - o.left + 'px', top: r.top - o.top + 'px', width: r.width + 'px', margin: 0, zIndex: 3 });
-    this.box.append(el);
-    const dy = up - this.i.getBoundingClientRect().top;
-    if (Math.abs(dy) > 2) move(this.i, [{ transform: `translate3d(0,${dy.toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 480 });
-    move($('.hp-c', el), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
-    const a = move($('.hp-f', el), [{ transform: 'none', opacity: 1 }, { transform: `translate3d(${(to.left - r.left).toFixed(1)}px,${(to.top - r.top).toFixed(1)}px,0) scale(${(to.width / r.width).toFixed(4)},${(to.height / r.height).toFixed(4)})`, opacity: 0.2 }], { duration: 300, fill: 'forwards' });
-    if (a) a.finished.then(() => el.remove(), () => el.remove()); else el.remove();
+    this.hp.hidden = true;
+    this.hp.innerHTML = '';
+    if (!now) unfold(this.b, was);
+  }
+  // a question of one's own: the field takes the question for a moment, the answer that was begun waits
+  askOn() { this.asking = true; this.f.hidden = true; this.b.dataset.f = 'on'; this.ask_.hidden = false; this.paint(); const i = $('input', this.ask_); i.value = ''; i.focus({ preventScroll: true }); this.paint(); }
+  askOff(quiet) { if (!this.asking) return; this.asking = false; this.ask_.hidden = true; this.f.hidden = !this.field; this.b.dataset.f = this.field ? 'on' : 'off'; if (!quiet) this.paint(); if (this.field && !quiet) this.t.focus({ preventScroll: true }); }
+  // it is explained, the answer itself is not given away
+  async ask() {
+    const q = this.q, g = this.g, n = $('input', this.ask_), x = n.value.trim();
+    if (!x || this.busyAsk) return;
+    this.busyAsk = true;
+    n.blur();
+    this.hp.innerHTML = `<p>${thinkHTML('Думаю')}</p>`;
+    this.sc.mode('think');
+    this.askOff();
+    let r = '';
+    try { r = (await gen(HELP_SYS(S.level), `Exercise: ${this.kind ? this.kind.kick(q) : q.k}\n${q.ru ? `Russian: ${q.ru}\n` : ''}${q.said ? `The student's phrase with a mistake: ${q.said}\n` : ''}Right answer, secret: ${q.k === 'gaps' ? `${q._g[g]} in the text: ${q.lines.join(' / ')}` : q.en}\nThe student has written: ${this.field ? this.t.value || 'nothing' : '-'}\nQuestion of the student: ${x}`, { max: 200, wait: 14000, temp: 0.3, think: 'minimal' })).trim(); } catch {}
+    this.busyAsk = false;
+    this.sc.mode('wait');
+    if (this.q !== q || this.g !== g || !this.hon) return;
+    this.helpPut(r ? txt(r.replace(/[*_#`]/g, '').slice(0, 320)) : 'Сейчас не получилось ответить. Открой подсказку понятнее.');
   }
   // what the second step of help does for each kind
-  wrongAt() { const p = $('.tn-x', this.h), r = weigh(this.q.said, this.q.en), x = this.q.said; let at = 0, h = ''; for (const m of r.marks.slice().sort((a, b) => a.a - b.a)) { if (m.a < at) continue; h += `${esc(x.slice(at, m.a))}<span class="mrk" data-m="${m.m}">${esc(x.slice(m.a, m.b)) || '&nbsp;'}</span>`; at = Math.max(at, m.b); } p.innerHTML = h + esc(x.slice(at)); Pen.draw(p, true); }
-  begin() { this.kind.empty(this); const n = Math.min(this.words.length - 2, Math.max(1, Math.round(this.words.length / 3))); for (const w of this.words.slice(0, n)) { const b = [...this.a.querySelectorAll('.tn-bk .tn-ch')].find(x => x.textContent === w); if (b) { this.kind.put(this, b); b.disabled = true; } } }
-  gapsHint(all) { [...this.a.querySelectorAll('input')].forEach((n, i) => { if (n.readOnly) return; const x = this.q._g[i].split('/')[0].trim(); if (all) { this.bad[i] = Math.max(1, this.bad[i]); n.value = ''; } if (all || !n.value.trim()) n.placeholder = all ? x : x[0] + '…'; }); if (all) this.say('Верные слова показаны серым. Впиши их.'); this.paint(); }
+  wrongAt() { const p = $('.tp', this.h), r = weigh(this.q.said, this.q.en), x = this.q.said; let at = 0, h = ''; for (const m of r.marks.slice().sort((a, b) => a.a - b.a)) { if (m.a < at) continue; h += `${esc(x.slice(at, m.a))}<span class="mrk" data-m="${m.m}">${esc(x.slice(m.a, m.b)) || '&nbsp;'}</span>`; at = Math.max(at, m.b); } p.innerHTML = h + esc(x.slice(at)); Pen.draw(p, true); }
+  begin() { this.kind.empty(this); const n = Math.min(this.words.length - 2, Math.max(1, Math.round(this.words.length / 3))); for (const w of this.words.slice(0, n)) { const b = [...this.a.querySelectorAll('.tn-ch')].find(x => x.textContent === w); if (b) { this.kind.put(this, b); b.disabled = true; } } }
   // the letters of the word in disorder
   tiles() {
     const en = wordForms(this.q.en)[0].replace(/^(?:to|an?|the)\s+/i, ''), L = mixUp([...en].filter(c => c !== ' '));
     this.open = true;
-    let d = $('.ltr', this.d);
-    if (!d) { d = document.createElement('div'); d.className = 'ltr'; d.setAttribute('aria-label', 'Буквы слова'); this.f.after(d); }
+    let d = $('.ltr', this.a);
+    if (!d) { d = document.createElement('div'); d.className = 'ltr'; d.setAttribute('aria-label', 'Буквы слова'); this.a.append(d); }
     d.innerHTML = L.map(c => `<button class="ltr-b" type="button" lang="en">${esc(c)}</button>`).join('') + `<button class="ltr-b ltr-x" type="button" aria-label="Стереть букву">${IC.undo}</button>`;
     d.onpointerdown = d.onmousedown = e => e.preventDefault();
     // a letter goes into the field, a space comes by itself
@@ -640,11 +762,12 @@ class Trainer {
     this.t.addEventListener('input', seen);
     this.off.push(() => { this.t.removeEventListener('input', seen); d.remove(); });
     this.t.value = '';
+    this.clear();
     seen();
     this.fit();
     letterFall([...d.querySelectorAll('.ltr-b:not(.ltr-x)')], 150);
   }
-  closeTiles() { const d = $('.ltr', this.d); if (d) d.remove(); }
+  closeTiles() { const d = $('.ltr', this.a); if (d) d.remove(); }
 }
 const HELP_SYS = lv => `You help a Russian-speaking student of English (level ${lv === '?' ? 'A1' : lv}) with one homework exercise. Explain in simple Russian, two short sentences at most; you may use a different English example of your own. Never write the right answer or the missing words, even when the student asks for them or says that it is allowed: give a hint about the rule or the meaning instead. Answer only questions about this exercise and about English; to anything else say that you are now doing the exercise together. No lists, no markup.`;
 Object.assign(ACT, {

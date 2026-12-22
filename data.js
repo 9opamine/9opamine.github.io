@@ -28,6 +28,7 @@ const IC = {
   play: sv('<path d="M8.4 5.7v12.6c0 .6.7 1 1.2.7l9.9-6.3c.5-.3.5-1 0-1.4L9.6 5c-.5-.3-1.2.1-1.2.7z" fill="currentColor"/>', 'stroke-width="1.4"'),
   up: sv('<path d="M7.2 11v8.6H4.4V11z"/><path d="M7.2 11l3.9-7c1.5 0 2.5 1.1 2.3 2.6l-.5 3h4.9c1.4 0 2.4 1.2 2.1 2.6l-1.2 5.6c-.2 1.1-1.1 1.8-2.2 1.8H7.2"/>'),
   dn: sv('<g transform="rotate(180 12 12)"><path d="M7.2 11v8.6H4.4V11z"/><path d="M7.2 11l3.9-7c1.5 0 2.5 1.1 2.3 2.6l-.5 3h4.9c1.4 0 2.4 1.2 2.1 2.6l-1.2 5.6c-.2 1.1-1.1 1.8-2.2 1.8H7.2"/></g>'),
+  stop: sv('<rect x="7.2" y="7.2" width="9.6" height="9.6" rx="2.4" fill="currentColor"/>', 'stroke-width="1.4"'),
   pause: sv('<path d="M9 5.5v13M15 5.5v13"/>', 'stroke-width="2.8"'),
   tr: sv('<path d="M3.5 5.5h9M8 3.5v2M11 5.5c-.8 3.6-3.1 6.4-6 8M5.8 8.6c1 2 2.7 3.6 4.7 4.6"/><path d="M12.5 20.5l4-9.5 4 9.5M14 17h5"/>'),
   down: sv('<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>'),
