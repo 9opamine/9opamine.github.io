@@ -114,6 +114,9 @@ const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric',
 // ---------- the lesson server ----------
 function explain(msg, status) {
   const m = String(msg || '').trim();
+  // the student gets a plain line, the owner of the site finds the exact reason in the console
+  if (m) console.warn('Сервер урока:', m);
+  if (status === 402 || /credits|prepay|billing/i.test(m)) return 'Уроки сейчас приостановлены. Попробуй чуть позже.';
   if (/NO_KEY/.test(m)) return 'Урок пока недоступен: сервер урока ещё не настроен. Попробуй чуть позже.';
   if (/FORBIDDEN_ORIGIN/.test(m)) return 'Урок работает только на сайте 9opamine.github.io.';
   if (/api[ _-]?key|API_KEY/i.test(m)) return 'У сервера урока проблема с ключом Google. Попробуй чуть позже.';

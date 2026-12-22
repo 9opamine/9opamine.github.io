@@ -57,11 +57,9 @@ const HAND = [
   [0.24714, 0.03653, 0.55108, 0.03654, 0.55284, 0.61762, 0.24863, 0.61844],
   [0.24757, 0.03644, 0.55158, 0.03644, 0.55158, 0.6181, 0.24757, 0.6181]
 ];
-const MACQ = [
-  [0.14, 0.06, 0.86, 0.06, 0.86, 0.735, 0.14, 0.735]
-];
-// how loud the voice of each teacher is, twenty times a second
-const VOICE = { emma: '0', jake: '0', mia: '0', sam: '0' };
+// recorded voices of the teachers, voice/<id>.mp3. The string is how loud the voice is, twenty times a second: a character
+// from '0' (silence) to 'z' (loudest). A teacher without a line here has no button to listen
+const VOICE = {};
 
 // ---------- letters ----------
 // a heading whose letters come from both ends to the middle ("Stagger From Edges" of smoothui, MIT, see LICENSES.md).
@@ -70,7 +68,9 @@ function edges(tag, parts, cls = '', attrs = '') {
   const all = parts.map(p => p[0]).join(' '), n = [...all].length;
   let i = 0;
   const word = w => `<span class="sw">${[...w].map(c => { const k = Math.min(i, n - 1 - i); i++; return `<i style="--k:${k}">${esc(c)}</i>`; }).join('')}</span>`;
-  const html = parts.map(([x, soft]) => { const h = x.split(/( |\u00a0)/).map(w => w === ' ' || w === '\u00a0' ? (i++, w) : word(w)).join(''); i++; return `<span class="${soft ? 'soft' : 'lit'}">${h}</span>`; }).join(' ');
+  // words with a hard space between them stay on one line
+  const some = w => /\u00a0/.test(w) ? `<span class="nb">${w.split('\u00a0').map((y, j) => (j ? (i++, '\u00a0') : '') + word(y)).join('')}</span>` : word(w);
+  const html = parts.map(([x, soft]) => { const h = x.split(' ').map((w, j) => (j ? (i++, ' ') : '') + some(w)).join(''); i++; return `<span class="${soft ? 'soft' : 'lit'}">${h}</span>`; }).join(' ');
   return `<${tag} class="st ${cls}" ${attrs} aria-label="${esc(all.replace(/\u00a0/g, ' '))}"><span aria-hidden="true">${html}</span></${tag}>`;
 }
 // letters that stand apart lose their kerning: it is measured on the whole word and given back
@@ -138,11 +138,21 @@ const Glass = {
   }
 };
 
-// ---------- a device: pictures of it at every angle, and the living lesson in the hole of its screen ----------
+// ---------- the devices ----------
+// the living lesson inside a device: the real page of the call that plays itself, see preview.js
+class Screen {
+  constructor(el, o) { Object.assign(this, { el, f: el.querySelector('iframe'), at: -1, ready: false, part: '', on: false, dead: false }, o); }
+  api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
+  open() { if (!this.f.src) this.f.src = `${location.pathname}?preview=${this.kind}`; }
+  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.part) a.go(this.part); a.run(this.on); } }
+  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (a && a.part !== part) a.go(part); }
+  end() { this.dead = true; this.play(this.part, false); }
+}
+// the phone in a hand: pictures of it at every angle with a hole where the screen is, and the page lies under the hole.
 // w, h: the size of the page inside; quads: the corners of the screen in each picture, in parts of its size
-class Device {
+class Device extends Screen {
   constructor(el, o) {
-    Object.assign(this, o, { el, c: el.querySelector('canvas'), f: el.querySelector('iframe'), img: [], sharp: {}, near: 0, at: -1, ready: false, part: '', on: false, dead: false });
+    super(el, { ...o, c: el.querySelector('canvas'), img: [], sharp: {}, near: 0 });
     this.x = this.c.getContext('2d');
     this.size();
   }
@@ -206,11 +216,47 @@ class Device {
     const ax = x1 - x2, bx = x3 - x2, cx = x0 - x1 + x2 - x3, ay = y1 - y2, by = y3 - y2, cy = y0 - y1 + y2 - y3, D = ax * by - bx * ay, g = (cx * by - bx * cy) / D, h = (ax * cy - cx * ay) / D, w = this.w, l = this.h;
     this.f.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + h * x3) / l, (y3 - y0 + h * y3) / l, 0, h / l, 0, 0, 1, 0, x0, y0, 0, 1].map(v => +v.toFixed(8)).join()})`;
   }
-  api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
-  open() { if (!this.f.src) this.f.src = `${location.pathname}?preview=${this.kind}`; }
-  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.part) a.go(this.part); a.run(this.on); } }
-  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (a && a.part !== part) a.go(part); }
-  end() { this.dead = true; this.play(this.part, false); for (const b of [...this.img, ...Object.values(this.sharp)]) if (b && b.close) b.close(); this.img = []; this.sharp = {}; }
+  end() { super.end(); for (const b of [...this.img, ...Object.values(this.sharp)]) if (b && b.close) b.close(); this.img = []; this.sharp = {}; }
+}
+// the computer: its lower half is a few pictures in the light of the lid at different angles, and the lid is real: flat
+// sheets in the same space, seen by the same camera as in the pictures. So it opens without steps, and its screen is sharp
+const LID = {
+  // the camera (height in degrees, distance, how wide the picture is, its shape, where it looks), the hinge and the lid, in metres
+  el: 8.5, far: 1.35, wide: 0.392, asp: 1.44, aim: [0.02, 0.0865], hinge: [0.1, 0.0122], w: 0.3126, h: 0.2116, top: 0.2106, px: 1360 / 0.3,
+  // the lid at rest and open, and the angles of the pictures
+  from: 12, to: 107, pics: [12, 35, 60, 85, 107],
+  // what is laid on what: how far from the hinge plane, and how much smaller than the lid
+  sheets: [[-0.0035, 0.0015], [-0.0031, 0.0006], [-0.0022, 0], [-0.0011, 0], [0.0008, 0]]
+};
+class Laptop extends Screen {
+  constructor(el, o) {
+    super(el, { ...o, pics: [...el.querySelectorAll('.mb img')], sheets: [...el.querySelectorAll('.ml')], shine: el.querySelector('.mr') });
+    this.size();
+  }
+  size() { const t = Math.max(0, this.at); this.W = this.el.clientWidth; this.H = this.W / LID.asp; this.at = -1; this.draw(t); }
+  load() { for (const x of this.pics) { x.srcset = x.dataset.set; x.src = x.dataset.set.split(' ')[0]; } this.pics[0].decode().catch(() => {}).then(() => this.el.classList.add('has')); }
+  // the place of a sheet on the picture: a plane that turns around the hinge, seen by the camera
+  plane(a, z, inset) {
+    const C = LID, e = C.el * Math.PI / 180, ce = Math.cos(e), se = Math.sin(e), c = Math.cos(a), s = Math.sin(a), F = C.far / C.wide * this.W, m = C.px;
+    // from the camera to the hinge line, then along the lid; [away from the camera, up]
+    const y = C.hinge[0] - z * s - C.aim[0], h = C.hinge[1] - z * c - C.aim[1], far = C.far + y * ce - h * se, up = y * se + h * ce, df = -c * ce - s * se, du = -c * se + s * ce, t = C.top - inset;
+    const Z = far + df * t, Y = up + du * t, x = this.W / 2, v = this.H / 2, k = 1 / Z;
+    return `matrix3d(${[F / m * k, 0, 0, 0, -x * df / m * k, (-v * df + F * du) / m * k, 0, -df / m * k, 0, 0, 1, 0, (x * Z - F * (C.w / 2 - inset)) * k, (v * Z - F * Y) * k, 0, 1].map(q => +q.toFixed(9)).join()})`;
+  }
+  // t: how far the lid is open
+  draw(t) {
+    if (Math.abs(t - this.at) < 0.0002) return false;
+    this.at = t;
+    const C = LID, deg = C.from + (C.to - C.from) * t, a = deg * Math.PI / 180;
+    this.sheets.forEach((x, i) => { x.style.transform = this.plane(a, ...C.sheets[i]); });
+    C.pics.forEach((p, i) => { if (i) this.pics[i].style.opacity = Math.max(0, Math.min(1, (deg - C.pics[i - 1]) / (p - C.pics[i - 1]))).toFixed(3); });
+    // the screen wakes up while the lid rises, and its light falls on the keys
+    const on = Math.max(0, Math.min(1, (deg - 34) / 30));
+    this.el.style.setProperty('--on', on.toFixed(3));
+    this.shine.style.backgroundPosition = `${(120 - 150 * t).toFixed(1)}% 0`;
+    this.shine.style.opacity = (Math.sin(Math.PI * Math.min(1, t * 1.02)) * 0.9).toFixed(3);
+    return false;
+  }
 }
 
 // ---------- the parts of the page ----------
@@ -256,10 +302,11 @@ function firstHTML() {
     <figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
     <ol class="ly-l rv">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
 }
-const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header class="sh mid">${edges('h2', [['На компьютере правило можно закрепить.'], ['И отвечать, глядя на него.', true]])}</header></div>${deviceHTML('mac', 1360, 850)}</section>`;
+const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header class="sh mid">${edges('h2', [['На компьютере правило можно закрепить.'], ['И отвечать, глядя на него.', true]])}</header></div>
+    <div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="(min-width:1240px) 1240px, 100vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><iframe title="" tabindex="-1" inert scrolling="no"></iframe><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div></section>`;
 // teachers: a row opens under the pointer ("Hover Expand" of Unlumen UI, MIT), and the light of the teacher rises in it
 const whoHTML = () => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', [['Четыре учителя.'], ['Четыре характера.', true]])}<p class="rv">Учитель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p></header>
-    <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b><span>${t.tag}</span></button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${esc(t.about)}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button><button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button></div></div></li>`).join('')}</ul></div></section>`;
+    <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b><span>${t.tag}</span></button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${esc(t.about)}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button>${VOICE[t.id] ? `<button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button>` : ''}</div></div></li>`).join('')}</ul></div></section>`;
 function topicsHTML(lv) {
   const list = planFor(lv), next = homeNow();
   return list.map((x, i) => `<li style="--d:${i}" class="${S.done[x.key] ? 'done' : !next.trial && next.L.key === x.key ? 'cur' : ''}"><i>${S.done[x.key] ? IC.check : x.n}</i><b>${esc(x.t)}</b><span>${esc(x.g)}</span></li>`).join('');
@@ -291,7 +338,7 @@ const Land = {
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
     this.phone = new Device($('.dv-phone'), { kind: 'phone', w: 402, h: 874, quads: HAND, small: true, src: i => `img/hand-${String(i).padStart(2, '0')}.webp`, stills: { 0: 'img/hand-a.webp', [HAND.length - 1]: 'img/hand-b.webp' }, wake });
-    this.lap = this.mac && new Device($('.dv-mac'), { kind: 'mac', w: 1360, h: 850, quads: MACQ, src: i => `img/mac-${String(i).padStart(2, '0')}.webp`, stills: { [MACQ.length - 1]: 'img/mac-b.webp' }, wake });
+    this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac' });
     this.phone.part = 'talk';
     this.phone.load(0);
     on(window, 'scroll', () => { this.nav(); this.wake(); }, { passive: true });
@@ -304,11 +351,11 @@ const Land = {
     // what comes into sight appears once; what is far away is not even loaded
     this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); this.see.unobserve(e.target); if (e.target.classList.contains('lay')) this.layers(); } }, { rootMargin: '0px 0px -12% 0px' });
     for (const x of document.querySelectorAll('.land .st,.land .rv')) this.see.observe(x);
-    this.far = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.far.unobserve(e.target); if (e.target === this.mac) { this.lap.load(0); this.lap.part = 'pin'; this.lap.open(); } else this.bottom(e.target); } }, { rootMargin: '900px 0px' });
+    this.far = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.far.unobserve(e.target); if (e.target === this.mac) { this.lap.load(); this.lap.part = 'pin'; this.lap.open(); } else this.bottom(e.target); } }, { rootMargin: '900px 0px' });
     if (this.mac) this.far.observe(this.mac);
     this.far.observe($('#foot'));
     this.size();
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); app.classList.add('lettered'); } });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); this.size(); } });
     // the lesson in the phone starts after the page itself is drawn
     setTimeout(() => { if (this.up) this.phone.open(); }, 350);
   },
@@ -318,6 +365,8 @@ const Land = {
     this.y0 = top(this.tour);
     this.len = Math.max(1, this.tour.offsetHeight - this.stage.offsetHeight);
     for (const d of [this.phone, this.lap]) if (d) d.size();
+    // on a phone the device waits under the words of the first screen
+    if (window.innerWidth < 900) { const h = $('.tx.hero'), d = this.phone.el; this.stage.style.setProperty('--drop', Math.max(30, Math.round(h.offsetTop + h.offsetHeight + 30 - d.offsetTop - d.offsetHeight * 0.036)) + 'px'); }
     if (this.lap) { const b = this.lap.el.getBoundingClientRect(); this.m0 = b.top + window.scrollY; this.mh = b.height; }
     Glass.on($('.ln-glass'), { d: 18, s: 54, b: 3 });
     Glass.on($('.lvs-t'), { d: 14, s: 40, b: 0, r: 24 });
@@ -349,7 +398,7 @@ const Land = {
     this.phone.play(this.step ? TOUR[this.step - 1][0] : 'talk', seen);
     if (this.lap) {
       const b = !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh;
-      if (b && this.lap.draw(ease(this.cur[1]) * (MACQ.length - 1), dt)) busy = true;
+      if (b) this.lap.draw(ease(this.cur[1]));
       this.lap.play('pin', b);
     }
     if (this.voice) { busy = true; this.listen(); }
@@ -391,7 +440,7 @@ const Land = {
       } else if (o && o.ok) { if (on) { o.start(); this.light(o); } else { o.set('idle', 0); setTimeout(() => { if (this.hx !== t.id && o.ok) o.stop(); }, 600); } }
     }
   },
-  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, wide = window.innerWidth >= 900, r = wide ? 190 : 150; o.place({ x: wide ? w * 0.52 : w - r * 0.8, y: wide ? h + r * 0.32 : h * 0.5, r, g: r * 0.62, b: 1, h: 0 }, now); },
+  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, wide = window.innerWidth >= 900, r = wide ? 190 : 142; o.place({ x: w / 2, y: h + r * 0.32, r, g: r * 0.62, b: 1, h: 0 }, now); },
   mine() { for (const b of document.querySelectorAll('.hx-c')) { const me = b.dataset.v === S.teacher; b.disabled = me; b.textContent = me ? 'Твой учитель' : 'Выбрать'; } },
   // the student has chosen: the lesson on the screens goes on with this teacher
   choose(id) {
@@ -432,7 +481,6 @@ const Land = {
     if (this.hills && this.hills.ok) this.hills.end();
     const s = document.getElementById('lenses');
     if (s) s.remove();
-    app.classList.remove('lettered');
   }
 };
 const landStop = () => Land.close();

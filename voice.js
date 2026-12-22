@@ -293,7 +293,7 @@ const Live = {
     if (ev.code === 4408) this.tries = 0;
     if (!was && !this.everReady) {
       // a setup field this model does not know: try again with a simpler setup
-      const hard = /api[ _-]?key|location|region|country|quota|exhausted|rate.?limit|not found/i.test(why);
+      const hard = /api[ _-]?key|location|region|country|quota|exhausted|rate.?limit|not found|credits|billing/i.test(why);
       if (!hard && this.compat < 3 && (ev.code === 1007 || /invalid|unknown|voice|speech|unsupported|not supported/i.test(why))) {
         this.compat = /transcription|language|vocabulary/i.test(why) ? Math.max(2, this.compat + 1) : this.compat + 1;
         return this.connect();
@@ -301,7 +301,7 @@ const Live = {
       if (!why && this.tries < 2) { this.tries++; return void setTimeout(() => { if (this.ws === ws) this.connect(); }, 900 * this.tries); }
       return why ? fatal(explain(why)) : serverDown();
     }
-    if (/api[ _-]?key|location|quota|exhausted/i.test(why)) return fatal(explain(why));
+    if (/api[ _-]?key|location|quota|exhausted|credits|billing/i.test(why)) return fatal(explain(why));
     if (this.tries >= 5) return fatal('Связь с учителем прервалась. Проверь интернет и продолжи урок.');
     // the saved session may have expired: after a refusal, start a new one with a short reminder
     if (!was && this.usedHandle && (this.tries >= 2 || ev.code === 1007 || ev.code === 1008 || /handle|session|resum/i.test(why))) this.handle = null;
