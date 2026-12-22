@@ -1,9 +1,11 @@
 'use strict';
 // What every screen uses: storage, the lesson server, translations and the student's dictionary.
+// the page opened in a frame on the main page, inside the pictures of a phone and a computer: the lesson plays by itself
+const PREVIEW = (/[?&]preview=(phone|mac)\b/.exec(location.search) || [])[1] || '';
 // ---------- storage ----------
 const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
+  set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
 const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'pick', 'answer', 'name', 'done', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'mem', 'plan', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
@@ -21,6 +23,8 @@ const MARK = 'M96.16 29.13C93.11 29.13 90.27 30.08 87.6 31.46L38.27 58.17C30.78 
 const LOGO = `<span class="logo" role="img" aria-label="${BRAND}"><svg viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg><svg class="wm" viewBox="187 28 287 114" aria-hidden="true"><path d="M209.77 115.77Q204.63 115.77 200.54 114.55Q196.46 113.34 193.29 111.03Q190.12 108.72 187.62 105.48L195.24 96.88Q198.9 101.79 202.62 103.51Q206.34 105.22 210.32 105.22Q212.32 105.22 213.93 104.7Q215.54 104.17 216.44 103.17Q217.35 102.18 217.35 100.73Q217.35 99.62 216.8 98.73Q216.25 97.85 215.27 97.17Q214.28 96.48 212.97 95.95Q211.66 95.41 210.18 95.02Q208.71 94.62 207.14 94.31Q202.9 93.37 199.74 91.96Q196.57 90.54 194.45 88.51Q192.34 86.48 191.31 83.87Q190.29 81.26 190.29 78Q190.29 74.52 191.87 71.61Q193.44 68.7 196.14 66.6Q198.83 64.5 202.35 63.36Q205.87 62.23 209.76 62.23Q214.8 62.23 218.46 63.28Q222.12 64.34 224.75 66.35Q227.37 68.35 229.19 71.13L221.47 78.62Q219.91 76.69 218.11 75.41Q216.31 74.13 214.28 73.5Q212.26 72.86 210.13 72.86Q207.93 72.86 206.35 73.38Q204.76 73.91 203.86 74.9Q202.96 75.9 202.96 77.36Q202.96 78.57 203.7 79.48Q204.44 80.39 205.69 81.07Q206.95 81.74 208.57 82.22Q210.2 82.7 211.93 83.04Q215.99 83.84 219.29 85.16Q222.58 86.48 224.99 88.39Q227.39 90.3 228.66 92.94Q229.93 95.59 229.93 99.01Q229.93 104.37 227.33 108.12Q224.72 111.86 220.18 113.81Q215.64 115.77 209.77 115.77ZM239.14 115.03V65.95H250.98V115.03ZM232.2 86.22V75.88H258.53V86.22ZM276.39 115.81Q272.05 115.81 268.97 113.93Q265.88 112.06 264.25 108.53Q262.61 105 262.61 100.03V75.88H274.44V98.43Q274.44 100.81 275.21 102.5Q275.99 104.18 277.44 105.09Q278.9 105.99 280.97 105.99Q282.52 105.99 283.8 105.5Q285.08 105.02 286.02 104.1Q286.95 103.19 287.47 101.94Q288 100.7 288 99.27V75.88H299.83V115.03H288.72L288.21 107L290.39 106.11Q289.54 108.89 287.48 111.08Q285.42 113.27 282.55 114.54Q279.67 115.81 276.39 115.81ZM323.04 115.81Q317.99 115.81 314.03 113.19Q310.08 110.57 307.79 105.99Q305.5 101.41 305.5 95.46Q305.5 89.55 307.79 84.95Q310.09 80.35 314.07 77.71Q318.05 75.07 323.16 75.07Q325.83 75.07 328.29 75.86Q330.75 76.66 332.72 78.07Q334.69 79.49 335.95 81.29Q337.21 83.08 337.46 85.04L334.61 85.7V60.44H346.49V115.03H335.5L334.82 106.1L337.19 106.49Q336.98 108.34 335.75 110.01Q334.53 111.68 332.62 112.99Q330.71 114.29 328.22 115.05Q325.74 115.81 323.04 115.81ZM326.07 106.02Q328.77 106.02 330.77 104.7Q332.77 103.37 333.86 101.01Q334.95 98.65 334.95 95.46Q334.95 92.27 333.86 89.89Q332.77 87.5 330.77 86.2Q328.77 84.89 326.07 84.89Q323.36 84.89 321.39 86.2Q319.41 87.5 318.32 89.89Q317.23 92.27 317.23 95.46Q317.23 98.65 318.32 101.01Q319.41 103.37 321.39 104.7Q323.36 106.02 326.07 106.02ZM372.9 115.77Q366.42 115.77 361.62 113.16Q356.81 110.55 354.17 106.02Q351.53 101.49 351.53 95.61Q351.53 91.12 353.01 87.35Q354.49 83.59 357.15 80.83Q359.81 78.06 363.46 76.55Q367.11 75.04 371.43 75.04Q375.53 75.04 378.97 76.52Q382.4 78 384.91 80.65Q387.41 83.31 388.74 86.93Q390.08 90.55 389.96 94.82L389.89 97.98H358.67L356.97 91.38H380.27L379 92.76V91.25Q378.9 89.4 377.9 87.97Q376.9 86.54 375.27 85.73Q373.64 84.92 371.6 84.92Q368.68 84.92 366.67 86.08Q364.66 87.23 363.62 89.4Q362.57 91.57 362.57 94.71Q362.57 97.96 363.95 100.38Q365.33 102.79 367.94 104.12Q370.55 105.44 374.19 105.44Q376.68 105.44 378.65 104.72Q380.61 103.99 382.85 102.2L388.42 110.05Q386.1 112.03 383.52 113.27Q380.93 114.51 378.26 115.14Q375.59 115.77 372.9 115.77ZM395.35 115.03V60.44H407.18V115.03ZM415.56 115.03V60.44H427.39V115.03ZM449.44 115.72Q444.56 115.72 440.68 113.09Q436.79 110.46 434.52 105.86Q432.24 101.27 432.24 95.39Q432.24 89.43 434.51 84.85Q436.78 80.27 440.75 77.67Q444.72 75.07 449.81 75.07Q452.62 75.07 454.96 75.87Q457.3 76.67 459.07 78.11Q460.85 79.54 462.09 81.42Q463.32 83.29 463.96 85.44L461.5 85.15V75.88H473.19V115.03H461.29V105.55L463.95 105.5Q463.34 107.58 462.01 109.44Q460.69 111.3 458.78 112.69Q456.87 114.08 454.51 114.9Q452.16 115.72 449.44 115.72ZM452.74 105.75Q455.45 105.75 457.45 104.48Q459.45 103.21 460.54 100.87Q461.62 98.54 461.62 95.39Q461.62 92.26 460.54 89.92Q459.45 87.59 457.45 86.31Q455.45 85.04 452.74 85.04Q450.07 85.04 448.11 86.31Q446.15 87.59 445.06 89.92Q443.97 92.26 443.97 95.39Q443.97 98.54 445.06 100.87Q446.15 103.21 448.11 104.48Q450.07 105.75 452.74 105.75Z"/></svg></span>`;
 
 const $ = (s, r = document) => r.querySelector(s);
+// a part of the site that only some screens need
+const loadScript = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => no(new Error(f)); document.head.append(s); });
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
 const calmMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -33,7 +37,7 @@ const Nav = {
   paths: { home: '', gate: '#start', call: '#lesson', report: '#report', settings: '#settings', words: '#words' },
   at(name) {
     const h = this.paths[name], from = S.screen;
-    if (h == null || !from || location.hash === h || (h === '' && !location.hash)) return;
+    if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash)) return;
     try { history[/^(?:gate|call|report)$/.test(from) ? 'replaceState' : 'pushState']({ s: name }, '', location.pathname + location.search + h); } catch {}
   },
   route() {
@@ -57,7 +61,7 @@ const deviceDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)'
 const Theme = {
   busy: false,
   get now() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; },
-  get want() { return S.theme || (S.screen === 'call' || S.screen === 'gate' || deviceDark.matches ? 'dark' : 'light'); },
+  get want() { if (PREVIEW && parent !== window) try { return parent.document.documentElement.dataset.theme; } catch {} return S.theme || (S.screen === 'call' || S.screen === 'gate' || deviceDark.matches ? 'dark' : 'light'); },
   put(v = this.want) {
     document.documentElement.dataset.theme = v;
     const m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема';

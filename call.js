@@ -652,7 +652,7 @@ function paintWins() {
 function loop() {
   const L = S.L;
   if (!L || L.ended) return;
-  requestAnimationFrame(loop);
+  if (!PREVIEW) requestAnimationFrame(loop);
   const now = Date.now(), t = L.turn, u = L.utt, ear = L.ear;
   if (t && !t.done && t.state !== 'cut') {
     // the student has really finished the phrase: the answer that waited is heard now

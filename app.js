@@ -115,7 +115,7 @@ function toggleAcc(b, now) {
 // the lesson is over: confetti from both lower corners in the colours of the teacher, with the sign of the school among
 // the pieces (canvas-confetti, ISC, as in "Confetti" of Magic UI). The file is loaded only here.
 let confLib = null;
-const loadConfetti = () => confLib || (confLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'confetti.js?v=' + VERSION; s.onload = () => ok(window.confetti); s.onerror = () => { confLib = null; no(new Error('confetti')); }; document.head.append(s); }));
+const loadConfetti = () => confLib || (confLib = loadScript('confetti.js').then(() => window.confetti, e => { confLib = null; throw e; }));
 async function cheers(t) {
   if (calmMotion()) return;
   let lib = null;
@@ -459,4 +459,4 @@ function fitViewport() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 fitViewport();
-Nav.route();
+if (PREVIEW) loadScript('preview.js'); else Nav.route();
