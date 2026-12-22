@@ -291,7 +291,7 @@ function paintHint() {
 const paintStatus = () => paintHint();
 
 // ---------- the board: the card the teacher speaks about ----------
-const CARD_KIND = { ink: 'Рисунок', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
+const CARD_KIND = { ink: 'Рисунок', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', fixes: 'Разбор ошибок', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
 const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
 const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
@@ -335,6 +335,7 @@ function boardHTML(it, copy) {
     case 'level': return `<p class="lv">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
     case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : txt(w.ru).replace(/\S*$/, x => `<span class="nw">${x}${waddHTML(w.en, w.ru)}</span>`)]), ' ax wd');
     case 'fix': return `<p class="was">${esc(it.said)}</p><p class="tp">${esc(it.correct)}</p>${it.note ? `<p class="note">${txt(it.note)}</p>` : ''}`;
+    case 'fixes': return rowsHTML(it.list.slice(-4).map(m => [`<s>${esc(m.said)}</s>`, esc(m.correct)]), ' ax');
     case 'goal': return `<p class="can big">${txt(it.goal)}</p>`;
     case 'role': return `<p class="can big">${txt(it.scene)}</p>${it.start ? `<p class="ex">«${txt(it.start)}»</p>` : ''}${it.phrases.length ? `<ul class="ls">${it.phrases.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
     case 'sum': {

@@ -452,7 +452,7 @@ function renderReport(rep, fresh = false, at = '') {
   const mistakes = rep.mistakes.length ? `<div class="mks" data-tr>${rep.mistakes.map(m => `<div class="mk"><p class="was">${esc(m.said)}</p><p class="now">${esc(m.correct)}</p>${m.note ? `<small>${esc(m.note)}</small>` : ''}</div>`).join('')}</div>` : '';
   const talk = rep.log.length ? `<div class="d-talk" data-tr>${rep.log.map(x => x.r === 't' ? `<div class="m-t"><p class="t-line">${esc(x.x)}</p>${x.tr ? `<p class="tr">${esc(x.tr)}</p>` : ''}</div>` : `<div class="m-s"><span class="bub">${esc(x.x)}</span></div>`).join('')}</div>` : '';
   const added = (rep.added || []).map(a => `<div class="mk"><p class="now">${esc(a.t)}</p><small>${esc(a.why || a.g)}</small></div>`).join('');
-  const notes = (rep.notes || []).map(noteById).filter(Boolean).map(x => `<div class="nt">${noteBox(x)}</div>`).join('');
+  const notes = (rep.notes || []).map(noteById).filter(n => n && n.k !== 'fixes').map(x => `<div class="nt">${noteBox(x)}</div>`).join('');
   const facts = (rep.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
   const fix = fixable(rep), n = rep.total || 0;
   const words = rep.words.map(w => { const h = heardIn(rep, w.en), b = x => `<button class="mkw" data-act="mark" data-en="${esc(w.en)}" data-ru="${esc(w.ru)}">${esc(x)}</button>`; return `<li class="wl"><p class="wl-x" lang="en">${h ? `${esc(h.a)}${b(h.w)}${esc(h.b)}` : b(w.en)}</p></li>`; }).join('');

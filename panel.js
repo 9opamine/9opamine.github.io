@@ -18,18 +18,20 @@ function miniHTML(it, o = {}) {
     case 'words': return rowsMini(it.words.map(w => [esc(w.en), `${txt(w.ru)}${o.add ? waddHTML(w.en, w.ru) : ''}`, long2(w.en, w.ru)]), ' wd');
     case 'scene': return rowsMini((it.lines || []).map(x => { const [a, b] = sceneRow(x); return [a, b, a ? 'st' : '']; })) + (o.more ? partMini('Обрати внимание', it.hook ? marked(it.hook) : '') : '');
     case 'fix': return `<p class="was">${esc(it.said)}</p><p class="mc-t">${esc(it.correct)}</p>${partMini('Почему так', it.note ? txt(it.note) : '')}`;
+    case 'fixes': return rowsMini(it.list.slice().reverse().map(m => [`<s>${esc(m.said)}</s>`, `${esc(m.correct)}${m.note ? `<small>${txt(m.note)}</small>` : ''}`, 'st']), ' fx');
     case 'role': return `<p class="mc-t">${txt(it.scene)}</p>${rowsMini(it.phrases.map(x => ['', esc(x)]))}`;
     default: return boardHTML(it, true);
   }
 }
 // what the card is and what it is called
 const miniName = it => it.k === 'words' ? 'Новые слова' : it.title || tabName(it);
-const miniKind = it => it.k === 'words' || !it.title ? '' : tabName(it);
+const miniKind = it => it.k === 'words' || it.k === 'fixes' || !it.title ? '' : tabName(it);
 // a note on a page of its own: the results of a lesson, all my notes
 const noteBox = n => { const it = noteItem(n), k = miniKind(it); return `${k ? `<p class="kick">${k}</p>` : ''}<h3>${titleHTML(miniName(it))}</h3><div class="mc">${miniHTML(it, { more: true, add: true })}</div>`; };
 // one line about what is inside, for a card that is closed
 function gist(it) {
   if (it.k === 'words') return it.words.map(w => w.en).join(', ');
+  if (it.k === 'fixes') return it.list.slice().reverse().map(m => m.correct).join(' · ');
   if (it.k === 'table') return it.rows.map(r => r[0]).join(', ');
   if (it.k === 'rule') { const p = it.lines.map(x => wordy(x).match(/^([^→:—()]{1,24}?)\s*(?:→|—|:)\s+(.+)$/)); return p.every(Boolean) ? p.map(m => `${m[1]} ${m[2]}`).join(' · ') : wordy(it.lines[0]); }
   return wordy((it.lines || [])[0]);
@@ -74,7 +76,7 @@ const isPinned = (L, it) => L.wins.some(w => sameIt(w.it, it));
 // a note: closed it shows what is inside in one line, open it is the whole card with what can be done with it
 function noteCard(L, n, open) {
   const it = noteItem(n), on = isPinned(L, it), kind = miniKind(it);
-  return `<section class="ac nc${open ? ' open' : ''}"><h3><button data-act="nc" data-v="${n.id}" aria-expanded="${open}"><span class="nc-t">${kind ? `<small>${kind}</small>` : ''}<b>${txt(miniName(it))}</b><span class="nc-s"><span>${txt(gist(it))}</span></span></span><i class="ac-i"></i></button></h3>`
+  return `<section class="ac nc${open ? ' open' : ''}" data-n="${n.id}"><h3><button data-act="nc" data-v="${n.id}" aria-expanded="${open}"><span class="nc-t">${kind ? `<small>${kind}</small>` : ''}<b>${txt(miniName(it))}</b><span class="nc-s"><span>${txt(gist(it))}</span></span></span><i class="ac-i"></i></button></h3>`
     + `<div class="ac-p"${open ? '' : ' inert'}><div><div class="ac-b"><div class="mc" data-tr>${miniHTML(it, { more: true, add: true })}</div><div class="nc-a"><button class="btn gray" data-act="note-pin" data-v="${n.id}" aria-pressed="${on}">${on ? IC.pinOff : IC.pin}<span>${on ? 'Открепить' : 'Закрепить'}</span></button><button class="btn gray" data-act="note-ask" data-v="${n.id}">${IC.replay}<span>Объяснить</span></button></div></div></div></div></section>`;
 }
 const blankHTML = (ic, name, x) => `<div class="d-none">${ic}<b>${name}</b><p>${x}</p></div>`;
@@ -119,12 +121,26 @@ function paintDrawer(fresh) {
   for (const b of sg.children) { const c = sum[b.dataset.v]; b.setAttribute('aria-selected', String(b.dataset.v === tab)); b.lastElementChild.textContent = c ? String(c) : ''; }
   if (d._h === h) return;
   d._h = h;
-  const y = fresh ? 0 : nb.scrollTop, end = fresh || nb.scrollHeight - y - nb.clientHeight < 40;
+  const y = fresh ? 0 : nb.scrollTop, end = fresh || nb.scrollHeight - y - nb.clientHeight < 40, was = !fresh && tab === 'notes' && nb.dataset.tab === tab ? new Map([...nb.querySelectorAll('.nc')].map(n => [n.dataset.n, n.offsetHeight])) : null;
+  nb.dataset.tab = tab;
   sg.dataset.i = i;
   nb.innerHTML = body;
   nb.scrollTop = tab === 'talk' && end ? nb.scrollHeight : y;
+  if (was) growNotes(nb, was);
   tails(nb);
   if (fresh) [...nb.querySelectorAll('.ncs>*,.tks>*,.d-none,.d-sum,.d-talk')].slice(0, 8).forEach((n, k) => move(n, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 40 * k, fill: 'backwards' }));
+}
+// what has come or has changed its size does it smoothly
+function growNotes(nb, was) {
+  if (calmMotion()) return;
+  const o = { duration: 620, easing: EASE };
+  for (const n of nb.querySelectorAll('.nc')) {
+    const h0 = was.get(n.dataset.n), h = n.offsetHeight;
+    if (h0 === h) continue;
+    n.style.overflow = 'hidden';
+    const a = move(n, h0 == null ? [{ height: '0px', opacity: 0, transform: 'scale(.94)', marginBottom: '-10px' }, { opacity: 0, offset: 0.2 }, { height: h + 'px', opacity: 1, transform: 'none', marginBottom: '0px' }] : [{ height: h0 + 'px' }, { height: h + 'px' }], o), end = () => { n.style.overflow = ''; tails(nb); };
+    if (a) a.onfinish = a.oncancel = end; else end();
+  }
 }
 function drawerWhen() {
   const L = S.L, p = $('#d-when');

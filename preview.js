@@ -87,7 +87,8 @@
     await wait(0.62);
   }
   const card = (it, off) => { show(S.L, it, off); later(S.L, () => pinNote(S.L, it), off); };
-  const task = (i, off) => { const L = S.L, t = PACK.tasks[i], it = taskCard(t, i + 1, 3); L.taskLog = L.taskLog.filter(x => x.prompt !== it.prompt).concat(it); show(L, it, off); return it; };
+  const TASKS = [PACK.tasks[0], { k: 'choose', p: 'We ___ a great film last night.', o: ['see', 'saw', 'seen'], a: 'saw', h: 'see → saw' }];
+  const task = (i, off) => { const L = S.L, t = TASKS[i], it = taskCard(t, i + 1, 3); L.taskLog = L.taskLog.filter(x => x.prompt !== it.prompt).concat(it); show(L, it, off); return it; };
   // a note as the lesson keeps it
   const note = it => pinNote(S.L, it);
 
@@ -131,7 +132,8 @@
     away();
     paintBoard(); paintCaps(); paintTasks();
   }
-  const table = { ...tableCard(PACK.table), cols: PACK.table.cols, rows: PACK.table.rows };
+  // a rule short enough for the phone in the hand
+  const table = tableCard(PACK.table), rule = MAC ? ruleCard(PACK.rule) : ruleCard({ title: 'Past Simple: о прошлом', lines: ['Обычные глаголы: work → worked', 'Неправильные: go → went, see → saw'], example: 'Last weekend I went to the cinema and saw a new film.', hook: '' });
   const newLesson = () => { const L = S.L; L.taskLog = []; L.right = L.wrong = 0; L.lastCheck = null; };
   const PARTS = {
     // only a talk: the light of the teacher and the captions
@@ -154,50 +156,47 @@
         await says('Lovely! So, how was your weekend? Tell me one more thing.');
       }
     },
-    // the table comes with the words about it
+    // the rule and the table come with the words about them
     async rule() {
       clean();
       setStage(L0(), 'demo');
       paintStages();
-      await wait(0.2);
       for (;;) {
-        await says('Посмотри на таблицу. Go, went. See, saw. Эти глаголы просто запоминаем.', { 'таблицу': s => card(table, s) });
-        await wait(0.3);
-        await says('Now you! Repeat after me: I went, I saw, I met.');
-        await wait(0.3); await answers('I went, I saw, I met.');
+        await says('Правило: о прошлом говорим went, saw, bought.', { 'правило': () => card(rule, 0) });
+        await wait(0.5);
+        await says('А вот таблица. Go, went. See, saw.', { 'таблица': s => card(table, s) });
+        await wait(0.35); await answers('I went, I saw.');
         await says('Perfect! And what is buy in the past?');
         await wait(0.45); await answers('Bought.');
         await says('Yes! I bought, you bought, she bought. Очень хорошо.');
-        await wait(2.4);
+        await wait(2);
       }
     },
     // an answer said aloud goes into the gap by itself
     async task() {
       clean();
       setStage(L0(), 'demo');
-      await wait(0.2);
       for (;;) {
         newLesson();
-        await says('Last Sunday I ___ to the park. Which word is right?', { last: s => task(0, s) });
-        await wait(0.5); await answers('Went.');
+        await says('Last Sunday I ___ to the park.', { last: () => task(0, 0) });
+        await wait(0.3); await answers('Went.');
         await says('Exactly! Last Sunday, so it is went.');
-        await wait(0.5);
-        await says('We ___ a great film last night. What do you think?', { we: s => task(1, s) });
-        await wait(0.5); await answers('We saw a great film.');
+        await wait(0.4);
+        await says('We ___ a great film last night.', { we: s => task(1, s) });
+        await wait(0.3); await answers('We saw a great film.');
         await says('Yes, saw! You are doing really well.');
-        await wait(2.6);
+        await wait(2.4);
       }
     },
     // heard wrong: one tap, and the answer is said again
     async fix() {
       clean();
       setStage(L0(), 'demo');
-      await wait(0.2);
       for (;;) {
         newLesson();
         const L = L0();
-        await says('One more. We ___ a great film last night.', { we: s => task(1, s) });
-        await wait(0.5); await answers('Saw.', 'See.');
+        await says('We ___ a great film last night.', { we: () => task(1, 0) });
+        await wait(0.3); await answers('Saw.', 'See.');
         const it = L.front;
         it.picked = it.options.indexOf('see');
         verdict(L, it, false, 'app');
@@ -212,30 +211,27 @@
         await wait(2.8);
       }
     },
-    // what the lesson leaves behind
+    // the notebook is open, and the lesson writes in it: a rule, the words, a mistake that was put right
     async notes() {
       clean('notes');
       const L = L0();
       setStage(L, 'demo');
       paintStages();
-      if (!L.log.length) for (const [r, x] of [['t', 'What did you do last weekend?'], ['s', 'I went to the park and met my friends.'], ['t', 'Great! And what is buy in the past?'], ['s', 'Bought.'], ['t', 'Exactly! Buy, bought. Очень хорошо.']]) addLog(r, x);
-      if (!L.notes.length) note(table);
-      if (L.notes.length < 3) { note(ruleCard(PACK.rule)); note(wordsCard(PACK.words)); }
-      if (!L.taskLog.length) { task(0); L.front = null; L.view = []; }
-      for (const it of L.taskLog) if (!answered(it)) { it.state = 'ok'; it.picked = 1; }
-      paintBoard(); paintNotes();
-      await wait(0.5);
+      const words = wordsCard(PACK.words), wrong = { k: 'fixes', title: KIND.fixes, list: [{ said: 'I goed to the park', correct: 'I went to the park.', note: 'Неправильный глагол: go → went' }, { said: 'We see a film yesterday', correct: 'We saw a film yesterday.', note: 'Вчера уже прошло: see → saw' }] };
+      const add = async (it, sec) => { note(it); await wait(sec); };
       for (;;) {
-        if (drawerTab() !== 'notes') await tap('#c-notes');
-        await wait(2.6);
-        await tap('#drawer .nc:nth-child(2) h3 button');
-        await wait(3);
+        L.notes = []; S.notes = []; L.nopen = undefined;
+        note({ ...table });
+        paintBoard(); paintNotes();
+        if (drawerTab() !== 'notes') openDrawer('notes');
+        await wait(1.1);
+        await add({ ...rule }, 2.6);
+        await add({ ...words }, 2.6);
+        await add({ ...wrong }, 3.4);
         await tap('#drawer .nc:nth-child(3) h3 button');
-        await wait(2.6);
-        await tap('#drawer .seg button:nth-child(3)');
-        await wait(3);
-        await tap('#drawer .seg button:nth-child(1)');
-        await wait(2);
+        await wait(3.2);
+        closeDrawer();
+        await wait(0.7);
       }
     },
     // the computer: a rule is pinned at the side and stays there while the student answers

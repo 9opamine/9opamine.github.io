@@ -100,6 +100,7 @@ function cardText(it) {
     case 'goal': return 'the goal of the lesson';
     case 'level': return `the level ${it.level}`;
     case 'fix': return `the correction «${it.said}» → «${it.correct}»`;
+    case 'fixes': return `the corrections of the lesson: ${it.list.slice(-6).map(m => `«${m.said}» → «${m.correct}»`).join('; ')}`;
     case 'sum': return 'a summary of the lesson';
     default: return 'a card';
   }
@@ -250,6 +251,7 @@ function takeBack(L, said, c = lastDone(L, L.utt && L.utt.log)) {
   const f = L.lastFix, fix = f && L.mistakes.includes(f.m) && (!c || f.at > c.at - 3000);
   if (fix) {
     L.mistakes = L.mistakes.filter(x => x !== f.m);
+    noteFixes(L);
     L.desk = L.desk.filter(x => x !== f.it);
     L.view = L.view.filter(x => x !== f.it);
     if (L.front === f.it) L.front = L.view[L.view.length - 1] || null;
@@ -1031,8 +1033,9 @@ function runTool(L, name, a) {
       const f = { said: str(a.said, 200), correct: str(a.correct, 200), note: str(a.note, 200) }, m = L.mistakes[L.mistakes.length - 1], card = { k: 'fix', ...f };
       if (!f.correct || (m && norm(m.correct) === norm(f.correct))) return 'It is already on the screen.';
       L.mistakes.push(f);
+      noteFixes(L);
       L.lastFix = { m: f, it: card, at: Date.now() };
-      undoable(L, () => { L.mistakes = L.mistakes.filter(x => x !== f); L.lastFix = null; });
+      undoable(L, () => { L.mistakes = L.mistakes.filter(x => x !== f); L.lastFix = null; noteFixes(L); });
       // an open task stays in front: the correction waits in its tab
       if (isTask(L.on) && !answered(L.on)) return 'Saved for the summary; the task stays on the screen.';
       show(L, card);
@@ -1169,10 +1172,20 @@ function recap(L) {
 }
 
 // ---------- the notes: rules, tables and words from the board, kept for later lessons ----------
-const KIND = { rule: 'Правило', table: 'Таблица', words: 'Слова', scene: 'Сценка' };
+const KIND = { rule: 'Правило', table: 'Таблица', words: 'Слова', scene: 'Сценка', fixes: 'Разбор ошибок' };
 const noteById = id => S.notes.find(n => n.id === id) || null;
 const noteItem = n => ({ k: n.k, ...n.d, id: n.id, lesson: n.lesson, lt: n.lt });
 const wordsTitle = w => ('Слова: ' + w.slice(0, 3).map(x => x.en).join(', ') + (w.length > 3 ? '…' : '')).slice(0, 120);
+// the mistakes of a lesson gather in one note too
+function noteFixes(L) {
+  const list = L.mistakes.map(m => ({ said: m.said, correct: m.correct, note: m.note })), n = L.notes.map(noteById).find(x => x && x.k === 'fixes');
+  if (list.length) return void pinNote(L, { k: 'fixes', title: KIND.fixes, list });
+  if (!n) return;
+  S.notes = S.notes.filter(x => x !== n);
+  L.notes = L.notes.filter(id => id !== n.id);
+  save();
+  paintNotes();
+}
 function pinNote(L, it) {
   if (L.trial && !L.pack) return 0;
   // all words of a lesson gather in one note
@@ -1188,7 +1201,7 @@ function pinNote(L, it) {
     return wn.id;
   }
   const title = String(it.k === 'words' ? wordsTitle(it.words) : it.title || KIND[it.k]).slice(0, 120);
-  const d = it.k === 'rule' ? { title: it.title, lines: it.lines, example: it.example, hook: it.hook || '' } : it.k === 'table' ? { title: it.title, cols: it.cols, rows: it.rows } : it.k === 'scene' ? { title: it.title, lines: it.lines.slice(), hook: it.hook || '' } : { words: it.words.slice() };
+  const d = it.k === 'fixes' ? { title: it.title, list: it.list } : it.k === 'rule' ? { title: it.title, lines: it.lines, example: it.example, hook: it.hook || '' } : it.k === 'table' ? { title: it.title, cols: it.cols, rows: it.rows } : it.k === 'scene' ? { title: it.title, lines: it.lines.slice(), hook: it.hook || '' } : { words: it.words.slice() };
   // the same rule shown again in this lesson updates its note
   const same = L.notes.map(noteById).find(n => n && n.k === it.k && n.title.toLowerCase() === title.toLowerCase());
   if (same) { same.d = d; it.id = same.id; save(); paintNotes(); return same.id; }
