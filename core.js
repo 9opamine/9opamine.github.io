@@ -7,16 +7,16 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'goal', 'know', 'own', 'wish', 'len', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'wgeo', 'winSeen', 'theme'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'len', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), len: Number(store.get('len', 50)) || 50, mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), len: Number(store.get('len', 50)) || 50, mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now
 try { ['key', 'xp', 'days', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
 // marks that live only while a page is open are not taken from the last time
 for (const h of S.history) delete h._make;
-const save = () => { for (const k of KEEP) store.set(k, S[k]); };
+const save = () => { for (const k of KEEP) store.set(k, S[k]); if (typeof Acc !== 'undefined') Acc.touch(); };
 
 // ---------- the name and the logo ----------
 // the logo lives here for every page of the site; the files logo.svg, favicon.svg and the icons hold the same curves
@@ -74,16 +74,21 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', words: '#words', again: '#again', me: '#profile' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', words: '#words', again: '#again', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
-    if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash)) return;
+    if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
     try { history[/^(?:gate|call|report)$/.test(from) ? 'replaceState' : 'pushState']({ s: name }, '', location.pathname + location.search + h); } catch {}
   },
   route() {
     const h = location.hash;
     if (h === '#start' && nextLesson() === TRIAL) return Gate.open();
     if (h === '#homework') return openHomework();
+    // back from Google or Apple: what they have sent stays neither in the address nor in the history
+    if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
+    if (h === '#login' && !inside()) return void openEnter();
+    if (h === '#guard' && inside()) return Cab.open('me', 'safe');
+    if (h === '#about' && inside()) return renderHome(true);
     const m = inside() && /^#(plan|words|again|profile|settings)(?:\/(\w+))?$/.exec(h);
     if (m) Cab.open(m[1] === 'plan' ? 'plan' : m[1] === 'words' || m[1] === 'again' ? 'words' : 'me', m[2] || '');
     else renderHome();
@@ -96,7 +101,7 @@ window.addEventListener('popstate', () => {
 });
 // the pages of a student have one frame; without it "home" is the main page
 const CABS = ['home', 'plan', 'words', 'me'];
-function screenIn(name) { Nav.at(name); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+function screenIn(name) { Nav.at(name); if (typeof Enter !== 'undefined' && (S.screen === 'enter' || S.screen === 'guard') && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
@@ -168,6 +173,9 @@ const orbHTML = (t, cls = '', attrs = '') => `<span class="orb ${cls}" style="${
 const courseLevel = () => S.level === '?' ? null : S.level === 'A0' ? 'A1' : S.level;
 // the lesson for which there is homework now, if any
 const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h.min >= 5));
+// there is room for two columns: the same words as in the styles
+const broad = () => window.matchMedia('(min-width:900px) and (min-height:520px)').matches;
+const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 

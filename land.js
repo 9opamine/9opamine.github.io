@@ -236,14 +236,15 @@ class Laptop extends Screen {
 // ---------- the parts of the page ----------
 // words beside the device and not over it: a computer, a tablet or a phone on its side. The same line is in land.css
 const roomy = () => window.innerWidth >= 900 || (window.innerWidth >= 560 && window.innerHeight <= 500);
-const homeNow = () => { const L = nextLesson(), trial = L === TRIAL; return { L, trial, lv: trial ? null : courseLevel() || 'A1', wide: roomy() }; };
-function navHTML({ trial, wide }) {
-  const links = SECS;
+const homeNow = () => { const L = nextLesson(), trial = L === TRIAL; return { L, trial, lv: trial ? null : courseLevel() || 'A1', wide: roomy(), acc: inside(), go: inside() ? ['cab', 'today', 'Открыть программу', 'Программа'] : trial ? ['start', '', 'Начать бесплатно', 'Начать'] : ['enter', '', 'Продолжить обучение', 'Продолжить'] }; };
+const goBtn = ({ go }, cls, x, arrow) => `<button class="btn ${cls}" data-act="${go[0]}"${go[1] ? ` data-v="${go[1]}"` : ''}><span>${x || go[2]}</span>${arrow ? IC.arrow : ''}</button>`;
+function navHTML(h) {
+  const links = SECS, { wide } = h, door = h.acc || !h.trial ? '' : 'Войти';
   return `<header class="ln-nav"><div class="ln-w ln-bar"><i class="ln-glass" aria-hidden="true"></i>
     <button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button>
     <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
-    <div class="ln-acts">${wide && window.innerHeight > 500 ? themeBtn() : ''}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button><button class="btn ln-go" data-act="start">Начать</button></div>
-    <div class="menu glass" id="ln-menu" hidden>${links.map(([id, x]) => `<button data-act="go" data-v="${id}">${x}</button>`).join('')}${wide && window.innerHeight > 500 ? '' : `<button data-act="theme"><span class="on-l">Тёмная тема</span><span class="on-d">Светлая тема</span><span class="thb">${IC.sun}${IC.moon}</span></button>`}</div>
+    <div class="ln-acts">${wide && window.innerHeight > 500 ? themeBtn() : ''}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button>${door && wide && window.innerHeight > 500 ? `<button class="ln-in" data-act="enter" data-v="in">${door}</button>` : ''}${goBtn(h, 'ln-go', h.go[3])}</div>
+    <div class="menu glass" id="ln-menu" hidden>${links.map(([id, x]) => `<button data-act="go" data-v="${id}">${x}</button>`).join('')}${door ? `<button data-act="enter" data-v="in">${door}</button>` : ''}${wide && window.innerHeight > 500 ? '' : `<button data-act="theme"><span class="on-l">Тёмная тема</span><span class="on-d">Светлая тема</span><span class="thb">${IC.sun}${IC.moon}</span></button>`}</div>
   </div></header>`;
 }
 // the size of the lesson in the phone: narrower than a real one, so that everything on it is large enough to be seen
@@ -251,15 +252,16 @@ const PH = [330, 717];
 // a phone and a narrow window: lighter pictures, and no living page where it would be too heavy
 const small = () => window.innerWidth < 900 || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600);
 const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><img class="dv-i" alt="" style="width:${w}px;height:${h}px"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas><img class="dv-h" alt="" src="img/hand-${small() ? 's' : 'a'}.webp?v=${VERSION}"></div>`;
-function heroHTML({ wide }) {
+function heroHTML(h) {
+  const { wide } = h;
   if (!wide) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.']], 'kin')}
       <p class="rv">Живые уроки <span class="nb">с ИИ-преподавателем</span></p>
-      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать бесплатно</span></button></div></div>`;
+      <div class="cta rv">${goBtn(h, 'big')}</div></div>`;
   return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
       <p class="rv">Персональные уроки с <span class="nb">ИИ-преподавателем</span>. Живой диалог, понятные объяснения и программа, которая подстраивается под тебя.</p>
-      <div class="cta rv"><button class="btn big" data-act="start"><span>Начать бесплатно</span>${IC.arrow}</button><small>Первый урок: 10 минут, без регистрации и карты</small></div></div>`;
+      <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : `<small>${h.trial ? 'Первый урок: 10 минут, без регистрации и карты' : S.level === '?' ? 'Твой план сохранён на этом устройстве' : `Твой уровень ${S.level} сохранён на этом устройстве`}</small>`}</div></div>`;
 }
 const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${walk(h.wide).length}"><div class="ln-stage">
     <div class="ln-w ln-tx">${heroHTML(h)}${walk(h.wide).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
@@ -288,7 +290,7 @@ const priceHTML = ({ wide }) => wide ? `<section class="ln-sec ln-price" id="pri
     <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, диагностика голосом и <span class="nb">мини-урок</span> твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$4</b><p>50 минут с преподавателем. Пакет из пяти уроков за $20, затем уроки можно докупать. Оплата появится позже.</p></dd></div></dl></div></section>` : `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок'], ['бесплатно.']])}</header>
     <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут</p></dd></div><div><dt>Дальше</dt><dd><b>$4</b><p>50 минут</p></dd></div></dl><p class="pr-n rv">Пакет из пяти уроков за $20. Оплата появится позже.</p></div></section>`;
 const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}</div>${wide ? '' : `<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button>`}</div></section>`;
-const lastHTML = ({ wide }) => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv"><button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button><small>${wide ? '10 минут, чтобы узнать свой уровень' : '10 минут, без регистрации и\u00a0карты'}</small></div></div></section>`;
+const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.trial && !h.acc ? 'Начать первый урок' : '', true)}${h.trial && !h.acc ? `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10 минут, без регистрации и\u00a0карты'}</small>` : ''}</div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
 function socHTML(i) {
   const s = SOCIAL[i];
@@ -319,7 +321,7 @@ const Land = {
     if (this.phone && !lite && mouse()) on(window, 'pointermove', e => { this.aim = [(e.clientX / window.innerWidth - 0.5) * 7, (e.clientY / window.innerHeight - 0.5) * 4]; if (window.scrollY < this.y0 + this.len + this.vh) wake(); }, { passive: true });
     on(window, 'scroll', () => { this.rest(); this.wake(); }, { passive: true });
     // a phone is turned, a window gets narrow: the page is made anew for the other shape and stays at the same place
-    on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
+    on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(true); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
     on(document, 'visibilitychange', () => { this.rest(); this.wake(); });
     on(document, 'theme', () => { for (const d of [this.phone, this.lap]) if (d) d.theme(); this.under(this.low, true); });
     on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = e.data.preview === 'phone' ? this.phone : e.data.preview === 'mac' ? this.lap : null; if (d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
@@ -500,10 +502,11 @@ const Land = {
   }
 };
 const landStop = () => { Land.close(); Cab.close(); };
-function renderHome() {
-  if (S.trial) return Cab.open();
-  Land.close();
-  screenIn('home');
+// about: a student who is in looks at the page of the school
+function renderHome(about = false) {
+  if (inside() && about !== true) return Cab.open();
+  landStop();
+  screenIn(inside() ? 'about' : 'home');
   document.title = `${BRAND} — персональные уроки английского голосом`;
   const h = homeNow();
   app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${firstHTML(h)}${h.wide ? macHTML() : ''}${whoHTML(h)}${Plan.html(h)}${priceHTML(h)}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;

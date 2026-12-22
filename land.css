@@ -54,6 +54,8 @@
 .ln-acts .ib{color:var(--ink2)}
 @media (max-width:559px),(max-width:899px) and (min-height:501px){.ln-acts .ln-go{order:-1}.past .ln-go{margin:0 4px 0 0}}
 .ln-wide{display:none}
+.ln-in{padding:0 14px;min-height:44px;font-size:max(14.5px,calc(15.5*var(--s)));font-weight:460;color:var(--ink2);transition:color .2s}
+@media (hover:hover){.ln-in:hover{color:var(--ink)}}
 .ln-go{min-height:40px;padding:0;margin:0;font-size:15.5px;max-width:0;opacity:0;overflow:hidden;visibility:hidden;transition:max-width .6s var(--ease),padding .6s var(--ease),margin .6s var(--ease),opacity .3s,transform .45s var(--spring),visibility 0s .6s}
 .past .ln-go{max-width:120px;padding:0 18px;margin:0 2px 0 8px;opacity:1;visibility:visible;transition-delay:0s}
 .ln-nav .menu{position:absolute;top:calc(100% + 8px);right:-8px;transform-origin:calc(100% - 26px) 0;background:var(--gs)}

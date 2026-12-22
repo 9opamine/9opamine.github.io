@@ -12,6 +12,22 @@ const GOALS = [
   { id: 's', key: 'study', ru: 'Учёба', why: 'Пригодится в учёбе', en: 'studies and exams: clear answers, longer texts, arguments' }
 ];
 const goalOf = id => GOALS.find(g => g.id === id || g.key === id) || null;
+// what to work on first. sum: in the sentence about the programme; how: what the teacher does with it; pack: what the writer of
+// the material does; part: which part of the homework comes first
+const AIMS = [
+  { id: 'talk', one: 'Речь', ru: 'Говорить свободнее', sum: 'упор на\u00a0речь', part: 'talk', en: 'speaking more freely', how: 'Give speaking the most room: explain briefly, turn tasks into a talk, let the student speak at length and correct after they have finished.', pack: 'Make the open tasks and the role-play about things worth talking over at length.' },
+  { id: 'hear', one: 'Слух', ru: 'Понимать на\u00a0слух', sum: 'упор на\u00a0слух', part: 'ear', en: 'understanding spoken English', how: 'Train listening: three or four times in the lesson tell three to five sentences on the topic at a natural pace for the level without showing their text, then ask two questions about them; once say a sentence and let the student repeat it or type it.', pack: 'Write the scene and the sentences as people really speak, with short forms.' },
+  { id: 'gram', one: 'Грамматика', ru: 'Разобраться в\u00a0грамматике', sum: 'упор на\u00a0грамматику', part: 'fix', en: 'understanding the grammar', how: 'They want to understand the grammar: ask why the form is what it is, compare it with a form they know, give two or three tasks more than usual.', pack: 'Make the lines of the rule exact: when the form is used, how it is built, what it is mixed up with.' },
+  { id: 'word', one: 'Слова', ru: 'Расширить словарный запас', sum: 'упор на\u00a0новые слова', part: 'words', en: 'a larger vocabulary', how: 'They want more words: use every new word in two different situations, add one or two natural phrases of your own with show_words, and come back to all of them at the end.', pack: 'Give 10 words or phrases in place of 7, and use most of them in the scene and the tasks.' },
+  { id: 'write', one: 'Письмо', ru: 'Писать без\u00a0ошибок', sum: 'упор на\u00a0письмо', part: 'text', en: 'writing without mistakes', how: 'They want to write well: twice in the lesson give a task of the kind write (a message, three to five sentences) and go over the text with them sentence by sentence.', pack: 'Make two of the tasks of the kind "write" in place of one "choose" and "draw".' }
+];
+const aimOf = id => AIMS.find(a => a.id === id) || null;
+const LIKES = { film: ['Кино и\u00a0сериалы', 'films and series'], music: ['Музыка', 'music'], sport: ['Спорт', 'sport'], tech: ['Технологии', 'technology'], games: ['Игры', 'games'], books: ['Книги', 'books'], food: ['Еда', 'food and cooking'], trip: ['Путешествия', 'travelling'], biz: ['Бизнес', 'business'], science: ['Наука', 'science'], art: ['Искусство', 'art and design'], mind: ['Психология', 'psychology'], nature: ['Природа', 'nature'], auto: ['Авто', 'cars'], style: ['Стиль', 'fashion and style'], history: ['История', 'history'] };
+const likesOf = list => arrOf(list).filter(k => LIKES[k]);
+// what the material is written for: other answers, other material
+const tasteOf = () => [S.goal, S.aim, likesOf(S.likes).join('+')].filter(Boolean).join(' ');
+// who the student is, as the teacher and the writer of the material read it
+const whoText = () => [S.age ? `They are ${S.age} years old.` : '', likesOf(S.likes).length ? `They like ${likesOf(S.likes).map(k => LIKES[k][1]).join(', ')}: take some of the examples from there.` : ''].filter(Boolean).join(' ');
 // for which of them a topic is of special use, in the order of COURSE_RAW
 const USE = {
   A1: ['cwtms', 'cwt', 'cm', 'wc', 'c', 'tm', 'mt', 'ws', 'cs', 'tm', 'c', 'cs'],

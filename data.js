@@ -233,10 +233,10 @@ const packing = {};
 // a talk has no new rule: the same cards carry phrases and questions
 const TALK_PACK = ' This is a conversation lesson without new grammar. rule: title «Фразы для разговора», 4 lines, each a useful English phrase of the level with its meaning in Russian; hook: one tip in Russian how to keep a conversation going. table: ways to agree, to disagree and to ask back. scene: the Browns talk about this topic. Instead of the list of tasks above write 10 tasks in this order: 8 "answer" (open questions on the topic, from easy and personal to deeper ones), 1 "translate", 1 "write".';
 async function makePack(ls) {
-  const facts = S.mem.facts.slice(-10).map(f => f.x).join('; '), k = ls.k || {}, aim = goalOf(S.goal), was = S.history.find(h => h.key === ls.key), hard = ((was && was.mistakes) || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
+  const facts = S.mem.facts.slice(-10).map(f => f.x).join('; '), k = ls.k || {}, aim = goalOf(S.goal), first = aimOf(S.aim), who = whoText(), was = S.history.find(h => h.key === ls.key), hard = ((was && was.mistakes) || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
   const done = Object.entries(S.know).filter(([key, x]) => x.n && x.v >= FIRM && key !== ls.key && topicOf(key)).sort((a, b) => b[1].at - a[1].at).slice(0, 5).map(([key]) => topicOf(key).g).join('; ');
   const topic = ls.ask ? `The student has asked for this lesson in their own words: «${ls.ask}». Build everything around it; for the rule take the grammar of level ${ls.level} that it needs most. If it is not fit for a lesson, take the everyday topic closest to it.` : ls.talk && !ls.g ? 'A free talk about everyday life.' : `Topic: "${ls.t}". Grammar: ${ls.g}. Vocabulary: ${ls.v || 'everyday topics that suit the grammar'}.`;
-  const text = `Level ${ls.level}${S.level === 'A0' ? ' (a real beginner: keep everything very simple)' : ''}. ${topic}${ls.talk ? TALK_PACK : ''}${ls.kind === 'again' ? ` The student has had this topic already and it did not settle: explain it from another side, with a new scene and other examples.${hard ? ` Their mistakes: ${hard}.` : ''}` : ls.kind === 'new' && k.at && k.v >= FIRM ? ' The student knows part of it already: make the tasks harder than usual.' : ''}${aim ? ` The student needs English for ${aim.en}: take situations from there.` : ''}${done ? ` They know already: ${done}.` : ''}${facts ? ` About the student: ${facts}.` : ''}`.slice(0, 3900);
+  const text = `Level ${ls.level}${S.level === 'A0' ? ' (a real beginner: keep everything very simple)' : ''}. ${topic}${ls.talk ? TALK_PACK : ''}${ls.kind === 'again' ? ` The student has had this topic already and it did not settle: explain it from another side, with a new scene and other examples.${hard ? ` Their mistakes: ${hard}.` : ''}` : ls.kind === 'new' && k.at && k.v >= FIRM ? ' The student knows part of it already: make the tasks harder than usual.' : ''}${aim ? ` The student needs English for ${aim.en}: take situations from there.` : ''}${first ? ` First of all they work on ${first.en}.${ls.talk ? '' : ' ' + first.pack}` : ''}${who ? ' ' + who : ''}${done ? ` They know already: ${done}.` : ''}${facts ? ` About the student: ${facts}.` : ''}`.slice(0, 3900);
   // the best model first; if it is slow or busy, the next one starts too, and the first good material wins
   const models = [...new Set([...(S.pmodels || []).slice(0, 2), S.tmodel].filter(Boolean))];
   const one = m => gen(PACK_SYS, text, { json: true, schema: PACK_SCHEMA, max: 4000, model: m, only: true, think: 'low', temp: 0.5, wait: 45000 })
@@ -257,10 +257,10 @@ async function makePack(ls) {
 const PACK_V = 3;
 function prepPack(ls) {
   if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
-  const key = packKey(ls), old = S.packs[key];
-  if (old && (old.v || 1) >= PACK_V) return Promise.resolve(old);
+  const key = packKey(ls), old = S.packs[key], taste = tasteOf();
+  if (old && (old.v || 1) >= PACK_V && (old.for || '') === taste) return Promise.resolve(old);
   if (!packing[key]) packing[key] = makePack(ls).then(pk => {
-    S.packs[key] = { ...pk, v: PACK_V, at: Date.now() };
+    S.packs[key] = { ...pk, v: PACK_V, at: Date.now(), ...(taste ? { for: taste } : {}) };
     // a topic of the student's own learns its grammar from the material
     if (ls.ask && !ls.talk) for (const x of [ls, S.wish && S.wish.own, ...S.own]) if (x && x.key === ls.key) x.g = pk.rule.title;
     const keys = Object.keys(S.packs).sort((x, y) => (S.packs[y].at || 0) - (S.packs[x].at || 0));

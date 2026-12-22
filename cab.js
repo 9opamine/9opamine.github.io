@@ -36,10 +36,13 @@ const Today = {
   open() {
     this.hw = !!this.work();
     this.text(true);
-    const c = $('#cb-light');
-    this.orb = window.Orb ? new Orb(c, teacher().o, { mode: 'talk' }) : null;
-    this.size(true);
-    this.ro = new ResizeObserver(() => this.size(true));
+    const c = $('#cb-light'), k = this.given;
+    this.given = null;
+    // the light of the way in goes on here
+    if (k) { k.c.className = 'cb-light'; k.c.id = 'cb-light'; c.replaceWith(k.c); this.orb = k.orb; this.orb.colors(teacher().o); } else this.orb = window.Orb ? new Orb(c, teacher().o, { mode: 'talk' }) : null;
+    this.size(!k);
+    let seen = !k;
+    this.ro = new ResizeObserver(() => { if (seen) this.size(true); seen = true; });
     this.ro.observe($('#td'));
     this.speak(420);
   },
@@ -61,16 +64,17 @@ const Today = {
     setTimeout(() => { if (!this.orb) return; this.beat = setInterval(() => { if (!this.orb || ++k > n * 2) { clearInterval(this.beat); if (this.orb) this.orb.set('talk', 0.16); return; } this.orb.set('talk', k % 2 ? 0.45 + Math.random() * 0.5 : 0.24); }, 95); }, wait);
   },
   text(now) {
-    const w = this.hw && this.work(), x = nextLesson(), h = $('#td-h'), say = x.say || null;
-    const t = w ? 'Домашнее задание' : x.t;
+    const w = this.hw && this.work(), x = nextLesson(), h = $('#td-h'), one = x === TRIAL, say = one ? ['Nice to meet you.', 'Приятно познакомиться.'] : x.say || null;
+    const t = w ? 'Домашнее задание' : one ? 'Знакомство и\u00a0уровень' : x.t;
     h.classList.toggle('long', t.length > 24 || t.split(/[ \u00a0]/).some(w => w.length > 13));
-    swapText($('#td-o'), w ? 'Перед следующим уроком' : x.ask ? 'Своя тема' : S.history.some(h => !h.trial) ? 'Следующий урок' : 'Первый урок программы', now);
+    swapText($('#td-o'), w ? 'Перед следующим уроком' : one ? S.trial ? 'Проверка уровня' : 'Первый урок' : x.ask ? 'Своя тема' : S.history.some(h => !h.trial) ? 'Следующий урок' : 'Первый урок программы', now);
     swapText(h, t, now);
     swapText($('#td-e'), w ? `К\u00a0уроку «${w.r.title}»` : say ? say[0] : x.ask ? 'Правило, слова и задания подберём под неё.' : 'Беседа о чём угодно, без нового правила.', now);
     swapText($('#td-r'), w ? w.s ? w.s.begun ? `Готово ${w.s.done} из ${w.s.parts}` : `Около ${w.s.min} ${nWord(w.s.min, 'минуты', 'минут', 'минут')}` : 'Собрано по твоим словам и ошибкам' : say ? say[1] : '', now);
     swapText($('#td-go span'), w ? w.s && w.s.begun ? 'Продолжить' : 'Начать' : 'Начать урок', now);
     $('#td-go').dataset.act = w ? 'hw' : 'start';
-    swapText($('#td-len span'), w ? 'Сразу к\u00a0уроку' : minOf(lessonLen()), now);
+    swapText($('#td-len span'), w ? 'Сразу к\u00a0уроку' : minOf(one ? 10 : lessonLen()), now);
+    $('#td-len').disabled = one && !w;
     $('#td-len').dataset.act = w ? 'td-skip' : 'td-len';
     $('#td-b').dataset.hw = !!w;
     swapText($('#td-who span'), teacher().ru, now);
@@ -296,7 +300,7 @@ const PlanPage = {
   },
   html() {
     Plan.start(true);
-    const wide = window.innerWidth >= 900, done = S.history.filter(h => !h.trial);
+    const wide = broad(), done = S.history.filter(h => !h.trial);
     return `<div class="cb-page pl"><header class="sh pl-h">${Plan.heads(wide, 'h1')}</header>${Plan.tabs(wide)}
       ${this.offer()}<ol class="prs" id="prs">${Plan.list.map(x => Plan.row(x)).join('')}</ol>
       <form class="pl-own" id="pl-own"><textarea id="pl-x" rows="1" maxlength="160" placeholder="Своя тема" autocomplete="off" enterkeyhint="go" aria-label="Своя тема"></textarea><button class="btn" disabled>Начать урок</button></form>
@@ -318,50 +322,62 @@ const PlanPage = {
 // On the left who it is and the sections, on the right the section that is open. On a phone a section comes over the list
 const kept = (n, one, few, many) => `<b>${n}</b><span>${nWord(n, one, few, many)}</span>`;
 const ME = [
+  ['you', 'О тебе', () => [S.age ? `${S.age} ${nWord(S.age, 'год', 'года', 'лет')}` : '', ...likesOf(S.likes).slice(0, 2).map(k => lowFirst(LIKES[k][0]))].filter(Boolean).join(', ') || 'Имя, возраст, интересы'],
   ['study', 'Обучение', () => `${lvText()}${S.goal ? ', ' + FOR[S.goal].slice(0, -1) : ''}`],
   ['who', 'Преподаватель', () => teacher().ru],
-  ['mind', 'Память преподавателя', () => S.mem.facts.length ? `${S.mem.facts.length} ${nWord(S.mem.facts.length, 'запись', 'записи', 'записей')}` : 'Пока пусто'],
-  ['look', 'Оформление', () => S.theme === 'dark' ? 'Тёмное' : S.theme === 'light' ? 'Светлое' : 'Как на устройстве']
+  ['look', 'Оформление', () => S.theme === 'dark' ? 'Тёмное' : S.theme === 'light' ? 'Светлое' : 'Как на устройстве'],
+  ['safe', 'Вход и защита', () => Acc.me && Acc.me.mail ? Acc.me.mail : 'Почта, пароль, устройства']
 ];
 const Me = {
   s: '',
   html(sub = '') {
-    const min = S.history.reduce((n, h) => n + (h.min || 0), 0), wide = window.innerWidth >= 900;
-    this.s = ME.some(x => x[0] === sub) ? sub : wide ? 'study' : '';
+    const min = S.history.reduce((n, h) => n + (h.min || 0), 0), wide = broad();
+    this.s = ME.some(x => x[0] === sub) ? sub : wide ? 'you' : '';
     return `<div class="cb-page me" data-in="${!!this.s && !wide}"><section class="me-l"><h1 class="st me-n" id="me-n">${esc(S.name || 'Профиль')}</h1>
       <div class="me-f"><p>${kept(S.history.length, 'урок', 'урока', 'уроков')}</p><p>${kept(min, 'минута', 'минуты', 'минут')}</p><p>${kept(S.dict.length, 'слово', 'слова', 'слов')}</p></div>
-      <nav class="me-g" aria-label="Разделы профиля">${ME.map(([id, x, v]) => `<button data-act="me" data-v="${id}"${this.s === id ? ' aria-current="true"' : ''}><b>${x}</b><span>${esc(v())}</span></button>`).join('')}</nav></section>
+      <nav class="me-g" aria-label="Разделы профиля">${ME.map(([id, x, v]) => `<button data-act="me" data-v="${id}"${this.s === id ? ' aria-current="true"' : ''}><b>${x}</b><span>${esc(v())}</span></button>`).join('')}</nav>
+      <div class="me-z"><button class="me-a" data-act="about">О ${BRAND}</button><button class="me-a" data-act="leave"><span></span></button></div></section>
       <section class="me-r" id="me-r">${this.s ? this.part(this.s) : ''}</section></div>`;
   },
-  open() { markWords(true); this.rule(); this.ro = new ResizeObserver(() => markWords(true)); this.ro.observe($('.me')); },
+  open() {
+    swapText($('.me-z [data-act=leave] span'), 'Выйти', true);
+    // the protection is a file of its own: it is asked for ahead
+    if (!PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {});
+    markWords(true); this.rule(); this.ro = new ResizeObserver(() => markWords(true)); this.ro.observe($('.me')); },
   rule() { const r = $('#me-mix'); if (r) new Ruler(r, mixAbout, v => { S.mix = v - 2; save(); this.mix(); }); },
   mix() { const r = $('#me-mix'); if (r) r.parentElement.lastElementChild.textContent = hang(`${mixAbout()}. Правила всегда объясняем по-русски.`); },
+  safe() { const r = $('#me-safe'); if (!r || typeof Safe === 'undefined') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
   close() { undoAll(); if (this.ro) this.ro.disconnect(); },
   // a line of a section: its name, the words to choose from, and a few words about it
   line: (name, ctl, about = '') => `<div class="me-i"><h3>${name}</h3>${ctl}${about ? `<p>${about}</p>` : ''}</div>`,
   part(id) {
-    const head = `<header class="me-t"><button class="ib me-b" data-act="me" data-v="" aria-label="Назад">${IC.chevL}</button><h2>${id === 'mind' ? 'Память' : ME.find(x => x[0] === id)[1]}</h2></header>`, L = this.line;
-    if (id === 'study') return head + L('Имя', `<input class="me-x" data-input="name" value="${esc(S.name)}" placeholder="Как к тебе обращаться" autocomplete="given-name" maxlength="40" aria-label="Имя">`)
-      + L('Уровень', wordsHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.map(l => [l, l])], S.level))
+    const head = `<header class="me-t"><button class="ib me-b" data-act="me" data-v="" aria-label="Назад">${IC.chevL}</button><h2>${ME.find(x => x[0] === id)[1]}</h2></header>`, L = this.line;
+    if (id === 'you') return head + L('Имя', `<input class="me-x" data-input="name" value="${esc(S.name)}" placeholder="Как к тебе обращаться" autocomplete="given-name" maxlength="40" aria-label="Имя">`)
+      + L('Возраст', `<input class="me-x" data-input="age" value="${S.age || ''}" placeholder="Не указан" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Возраст">`)
+      + L('Интересы', `<div class="qa-w" role="group" aria-label="Интересы">${Object.entries(LIKES).map(([k, x]) => `<button type="button" data-act="me-like" data-v="${k}" aria-pressed="${likesOf(S.likes).includes(k)}"><span>${x[0]}</span></button>`).join('')}</div>`, 'Отсюда берём темы для\u00a0примеров и\u00a0разговоров.')
+      + (S.mem.facts.length ? `<div class="me-i"><h3>Преподаватель помнит</h3><ul class="me-m">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="ib" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul></div>` : '');
+    if (id === 'study') return head + L('Уровень', wordsHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.map(l => [l, l])], S.level))
       + L('Цель', wordsHTML('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal, '', 'many'))
+      + L('Упор', wordsHTML('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim, '', 'many'))
       + L('Время урока', wordsHTML('me-len', 'Время урока', LENS.map(n => [n, minOf(n)]), lessonLen()))
       + L('Язык преподавателя', rulerHTML('me-mix', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский'), `${mixAbout()}. Правила всегда объясняем по-русски.`)
       + L('Ответы', wordsHTML('me-ans', 'Ответы', ANSWERS, S.answer || 'auto'), ansAbout())
       + `<div class="me-i"><button class="me-a" data-act="retrial">Определить уровень заново</button></div>`;
     if (id === 'who') return head + `<div class="me-w" role="radiogroup" aria-label="Преподаватель">${TEACHERS.map(t => `<button role="radio" aria-checked="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t)}<b>${t.ru}</b><span>${esc(t.tag)}</span></button>`).join('')}</div>`;
-    if (id === 'mind') return head + (S.mem.facts.length ? `<p class="me-p">Преподаватель помнит это о тебе и опирается на это в уроках. Лишнее можно убрать.</p><ul class="me-m">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="ib" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul>` : '<p class="me-p">Здесь появится то, что преподаватель запомнит о тебе на уроках: работа, увлечения, планы.</p>');
+    if (id === 'safe') return head + `<div id="me-safe">${skelHTML(4)}</div>`;
     return head + L('Тема', wordsHTML('me-look', 'Тема', [['', 'Как на\u00a0устройстве'], ['light', 'Светлая'], ['dark', 'Тёмная']], S.theme || ''));
   },
   // past: the way has been changed by the browser's own buttons
   go(id, past) {
-    const wide = window.innerWidth >= 900, r = $('#me-r'), was = this.s;
-    if (!ME.some(x => x[0] === id)) id = wide ? 'study' : '';
+    const wide = broad(), r = $('#me-r'), was = this.s;
+    if (!ME.some(x => x[0] === id)) id = wide ? 'you' : '';
     if (id === was) return;
-    if (!wide && !past) { if (!id && (history.state || {}).sub) return void history.back(); try { history[id ? 'pushState' : 'replaceState']({ s: 'me', sub: id }, '', location.pathname + location.search + '#profile' + (id ? '/' + id : '')); } catch {} }
+    // on a phone a section is a step forward, on a computer only the address remembers it
+    if (!past && !PREVIEW) { if (!wide && !id && (history.state || {}).sub) return void history.back(); try { history[id && !wide ? 'pushState' : 'replaceState']({ s: 'me', sub: wide ? '' : id }, '', location.pathname + location.search + '#profile' + (id ? '/' + id : '')); } catch {} }
     this.s = id;
     for (const b of document.querySelectorAll('.me-g button')) if (b.dataset.v === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     $('.me').dataset.in = String(!!id && !wide);
-    if (id) { r.innerHTML = this.part(id); tidy(r); markWords(true, r); this.rule(); }
+    if (id) { r.innerHTML = this.part(id); tidy(r); markWords(true, r); this.rule(); if (id === 'safe') this.safe(); }
     move(id ? r : $('.me-l'), [{ opacity: 0, transform: `translate3d(${wide ? 0 : id ? 30 : -30}px,${wide ? 10 : 0}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 440 });
     if (!wide) toTop();
     this.names();
@@ -377,9 +393,23 @@ function openRow(li, box = li.parentElement) {
   // the opened row is seen whole
   if (on) setTimeout(() => { if (li.isConnected && li.classList.contains('open')) li.scrollIntoView({ block: 'nearest', behavior: calmMotion() ? 'instant' : 'smooth' }); }, calmMotion() ? 0 : 420);
 }
-// whose pages these are: without an account there is only the main page
-const inside = () => !!S.trial;
 const pageOf = s => ({ today: Today, plan: PlanPage, words: WordsPage, me: Me })[s];
+// what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
+function renewPage() {
+  clearTimeout(Cab.late);
+  if (!Cab.s || !$('.cab') || S.L) return;
+  const x = document.activeElement;
+  if ((x && /^(?:INPUT|TEXTAREA)$/.test(x.tagName)) || $('.un') || !$('#veil').hidden || $('#cb-main .open')) return void (Cab.late = setTimeout(renewPage, 3000));
+  $('.cab').style.cssText = tv(teacher());
+  if (Cab.s === 'today') { Today.hw = !!Today.work(); if (Today.orb) Today.orb.colors(teacher().o); return Today.text(); }
+  const y = window.scrollY, p = pageOf(Cab.s), m = $('#cb-main');
+  p.close();
+  m.innerHTML = p.html(Cab.s === 'me' ? Me.s : '');
+  tidy(m);
+  p.open();
+  window.scrollTo(0, y);
+}
+document.addEventListener('news', renewPage);
 Object.assign(LAND, {
   cab(b, v) { Cab.open(v); },
   'td-len'() { S.len = LENS[(LENS.indexOf(lessonLen()) + 1) % LENS.length]; save(); prepSoon(); Today.text(); },
@@ -407,6 +437,8 @@ Object.assign(LAND, {
   retrial() { S.wish = { trial: true }; save(); Gate.open(); },
   'me-lv'(b, v) { S.level = v; S.wish = null; save(); pickWord(b.parentElement, v); Me.names(); Me.mix(); },
   'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickWord(b.parentElement, S.goal); Me.names(); },
+  'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); prepSoon(); pickWord(b.parentElement, S.aim); },
+  'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return; b.setAttribute('aria-pressed', String(on)); S.likes = on ? [...l, v] : l; save(); prepSoon(); Me.names(); },
   'me-len'(b, v) { S.len = Number(v); save(); pickWord(b.parentElement, v); },
   'me-ans'(b, v) { S.answer = v; save(); pickWord(b.parentElement, v); const p = b.closest('.me-i').querySelector('p'); p.textContent = hang(ansAbout()); },
   'me-who'(b, v) { S.teacher = v; save(); $('.cab').style.cssText = tv(teacher()); for (const x of b.parentElement.children) x.setAttribute('aria-checked', String(x === b)); Me.names(); },

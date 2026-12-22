@@ -1,0 +1,191 @@
+'use strict';
+// The account on this device. What is known here is a copy: the server decides who this is and what is theirs.
+// The page holds a key that cannot be taken out of the browser. With it the page asks for a pass that lives ten minutes and
+// is never written down, so a copy of the storage of this browser opens nothing.
+const API = location.hostname === '9opamine.github.io' ? SERVER : location.origin;
+
+// a small safe of the browser for the key; without one (some private windows) the key lives as long as the page
+const Vault = {
+  mem: {},
+  db() {
+    return this.p || (this.p = new Promise((ok, no) => {
+      const r = indexedDB.open('studella', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('k');
+      r.onsuccess = () => ok(r.result);
+      r.onerror = r.onblocked = () => no(r.error);
+    }));
+  },
+  async run(mode, f) { const db = await this.db(); return new Promise((ok, no) => { const t = db.transaction('k', mode), r = f(t.objectStore('k')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); },
+  async get(k) { if (this.mem[k]) return this.mem[k]; try { return await this.run('readonly', s => s.get(k)); } catch { return undefined; } },
+  async put(k, v) { this.mem[k] = v; try { await this.run('readwrite', s => s.put(v, k)); } catch {} },
+  async drop(k) { delete this.mem[k]; try { await this.run('readwrite', s => s.delete(k)); } catch {} }
+};
+const b64url = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64url = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const EC = { name: 'ECDSA', namedCurve: 'P-256' };
+
+const Acc = {
+  me: PREVIEW ? null : store.get('acc', null), s: store.get('sess', ''), a: '', until: 0, off: 0, rev: store.get('rev', 0), sums: store.get('sums', null) || {}, last: 0,
+  // the public half of this device's key; the other half never leaves the browser
+  async key() {
+    let k = await Vault.get('key');
+    if (!k) { k = await crypto.subtle.generateKey(EC, false, ['sign', 'verify']); await Vault.put('key', k); }
+    const j = await crypto.subtle.exportKey('jwk', k.publicKey);
+    return { kty: j.kty, crv: j.crv, x: j.x, y: j.y };
+  },
+  async send(name, body, pass, last) {
+    const r = await fetch(`${API}/api/${name}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(pass ? { authorization: 'Bearer ' + pass } : {}) }, body: JSON.stringify(body), referrerPolicy: 'no-referrer', cache: 'no-store', credentials: 'omit', keepalive: !!last });
+    let j = {};
+    try { j = await r.json(); } catch { j = { err: 'server' }; }
+    return j;
+  },
+  // a request of anybody
+  async ask(name, body = {}) { try { return await this.send(name, body); } catch { return { err: 'net' }; } },
+  // a request of this student
+  async call(name, body = {}, last = false) {
+    if (!this.s) return { err: 'out' };
+    try {
+      let p = await this.pass();
+      if (p.err) return p;
+      let r = await this.send(name, body, p.a, last);
+      if (r.err === 'pass') { this.a = ''; p = await this.pass(); r = p.err ? p : await this.send(name, body, p.a, last); }
+      if (r.err === 'out') this.gone();
+      if (r.acc) this.card(r.acc);
+      return r;
+    } catch { return { err: 'net' }; }
+  },
+  pass() {
+    if (this.a && Date.now() < this.until - 20000) return Promise.resolve({ a: this.a });
+    return this.wait || (this.wait = this.renew().finally(() => { this.wait = null; }));
+  },
+  async renew() {
+    const k = await Vault.get('key');
+    if (!k) { this.gone(); return { err: 'out' }; }
+    for (let i = 0; i < 3; i++) {
+      const at = Date.now() + this.off, g = b64url(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k.privateKey, new TextEncoder().encode(`renew.${this.s}.${at}`))), r = await this.send('renew', { t: this.s, at, g });
+      if (r.a) { this.a = r.a; this.until = Date.now() + 600000; return r; }
+      // the clock of this device is wrong, or another window has asked at the same moment
+      if (r.err === 'clock') { this.off = r.now - Date.now() + i; continue; }
+      if (r.err === 'out') this.gone();
+      return r;
+    }
+    return { err: 'net' };
+  },
+  card(acc) { const was = JSON.stringify(this.me); this.me = acc; store.set('acc', acc); if (acc.trial) S.trial = true; if (was !== JSON.stringify(acc)) document.dispatchEvent(new Event('acc')); },
+
+  // ---------- in and out ----------
+  async took(r) {
+    this.s = r.s; this.a = r.a; this.until = Date.now() + 600000; this.rev = 0; this.sums = {};
+    store.set('sess', r.s);
+    this.card(r.acc);
+    if (r.name && !S.name) S.name = r.name;
+    store.set('join', r.fresh ? 1 : 2);
+    await this.join();
+    return r;
+  },
+  // the first lesson, the words and the level of a guest become part of the account. Until the server has taken them nothing else is sent, so they never write over an older account
+  async join() {
+    const how = store.get('join', 0), j = how ? await this.call('adopt', { list: this.things(true) }) : null;
+    if (!how) return true;
+    if (!j.items) return false;
+    if (how === 2) this.empty();
+    this.apply(j.items);
+    this.rev = j.rev;
+    if (j.trial) S.trial = true;
+    store.set('join', 0);
+    this.mark();
+    return true;
+  },
+  // the account is closed or taken back from another device: nothing of the student stays here. The key of the device does stay
+  // when the student has only gone out: by it the server knows this device again and asks for no letter
+  gone(quiet, all) {
+    if (!this.me && !this.s) return;
+    this.me = null; this.s = this.a = '';
+    clearTimeout(this.t);
+    try { for (const k of Object.keys(localStorage)) if (k.startsWith('live.') && !['live.theme', 'live.model', 'live.models', 'live.tmodel', 'live.tmodels', 'live.pmodels'].includes(k)) localStorage.removeItem(k); } catch {}
+    (all ? Vault.drop('key') : Promise.resolve()).then(() => {
+      if (!quiet) try { sessionStorage.setItem('note', 'Сеанс завершён. Войди снова, чтобы продолжить.'); } catch {}
+      location.replace(location.pathname);
+    });
+  },
+  async leave() { await Promise.race([this.sync(), new Promise(r => setTimeout(r, 2500))]); try { if (this.s) await Promise.race([this.call('leave', {}), new Promise(r => setTimeout(r, 2500))]); } catch {} this.gone(true); },
+
+  // ---------- the same things on every device ----------
+  // each thing by its name: [kind, name, value]; whole: with the reports and marks of a guest
+  things(whole) {
+    const out = [], at = new Set();
+    for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'len', 'mix', 'wish', 'parked']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
+    if (S.level !== '?') out.push(['pref', 'level', S.level]);
+    for (const d of S.dict) out.push(['dict', d.en.toLowerCase(), d]);
+    for (const [a, v] of Object.entries(S.verbs)) out.push(['verb', a, v]);
+    for (const n of S.notes) out.push(['note', String(n.id), n]);
+    for (const o of S.own) out.push(['own', o.key, o]);
+    for (const f of S.mem.facts) { while (at.has(f.at)) f.at++; at.add(f.at); out.push(['fact', String(f.at), f]); }
+    for (const h of S.history) out.push(['less', String(h.at), whole ? h : { hwk: h.hwk, hw: h.hw, pulse: h.pulse }]);
+    if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
+    return out;
+  },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, len: 50, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, packs: {}, answer: 'auto', teacher: 'emma' }); },
+  sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
+  mark() { this.sums = Object.fromEntries(this.things().map(([k, id, v]) => [k + '|' + id, this.sum(v)])); this.keep(); },
+  keep() { store.set('sums', this.sums); store.set('rev', this.rev); for (const k of KEEP) store.set(k, S[k]); },
+  // what the server says goes into the state of the page
+  apply(items) {
+    const into = (list, same, v, front) => { const i = list.findIndex(same); if (v === null) { if (i >= 0) list.splice(i, 1); } else if (i >= 0) Object.assign(list[i], v); else if (front) list.unshift(v); else list.push(v); };
+    for (const [kind, id, v] of items) {
+      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else S[id] = v === null ? { wish: null, parked: [], likes: [], age: 0, met: false }[id] ?? '' : v; }
+      else if (kind === 'know') { if (v === null) delete S.know[id]; else S.know[id] = v; }
+      else if (kind === 'verb') { if (v === null) delete S.verbs[id]; else S.verbs[id] = v; }
+      else if (kind === 'dict') into(S.dict, d => d.en.toLowerCase() === id, v, true);
+      else if (kind === 'note') into(S.notes, n => String(n.id) === id, v);
+      else if (kind === 'own') into(S.own, o => o.key === id, v);
+      else if (kind === 'fact') into(S.mem.facts, f => String(f.at) === id, v);
+      else if (kind === 'less') into(S.history, h => String(h.at) === id, v, true);
+    }
+    S.dict.sort((a, b) => b.at - a.at);
+    S.notes.sort((a, b) => a.id - b.id);
+    S.mem.facts.sort((a, b) => a.at - b.at);
+    S.history.sort((a, b) => b.at - a.at);
+    S.history = S.history.slice(0, 20);
+    S.nid = Math.max(S.nid || 0, 0, ...S.notes.map(n => n.id));
+    if (S.history.length || S.level !== '?') S.trial = true;
+  },
+  // what is kept in the browser always comes from one tab as a whole: the things and what the server knows of them
+  touch() { if (!this.s || PREVIEW) return; store.set('sums', this.sums); store.set('rev', this.rev); clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 1200); },
+  sync(last = false) {
+    if (!this.s || PREVIEW) return Promise.resolve();
+    clearTimeout(this.t);
+    if (this.busy) { this.more = true; return this.busy; }
+    return this.busy = this.turn(last).catch(() => {}).finally(() => { this.busy = null; if (this.more) { this.more = false; this.touch(); } });
+  },
+  async turn(last) {
+    if (!(await this.join())) { if (this.s) { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
+    const now = this.things(), sums = {}, put = [];
+    for (const [k, id, v] of now) { const n = k + '|' + id, h = sums[n] = this.sum(v); if (this.sums[n] !== h) put.push([k, id, v === undefined ? null : v]); }
+    for (const n of Object.keys(this.sums)) if (!(n in sums) && !n.startsWith('less|')) { const i = n.indexOf('|'); put.push([n.slice(0, i), n.slice(i + 1), null]); }
+    const part = put.slice(0, 300), r = await this.call('sync', { since: this.rev, put: part }, last && JSON.stringify(part).length < 50000);
+    if (r.err) { if (r.err !== 'out') { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
+    this.last = Date.now();
+    for (const [k, id, v] of part) { const n = k + '|' + id; if (v === null && !(n in sums)) delete this.sums[n]; else this.sums[n] = sums[n]; }
+    const news = (r.items || []).filter(([k, id, v]) => this.sums[k + '|' + id] !== this.sum(v));
+    if (r.all) this.sums = {};
+    if (news.length) {
+      this.apply(news);
+      const at = new Map(this.things().map(([k, id, v]) => [k + '|' + id, v]));
+      for (const [k, id] of news) { const n = k + '|' + id; if (at.has(n)) this.sums[n] = this.sum(at.get(n)); else delete this.sums[n]; }
+    }
+    this.rev = r.rev;
+    this.keep();
+    if (put.length > part.length) this.more = true;
+    if (news.some(([k]) => k !== 'pref') || news.some(([k, id]) => k === 'pref' && !part.some(p => p[1] === id))) document.dispatchEvent(new Event('news'));
+  }
+};
+// another tab of this browser has come in or gone out: this one follows
+if (!PREVIEW) window.addEventListener('storage', e => { if (e.key === 'live.sess' && (e.newValue ? !Acc.s && /^(?:home|enter)$/.test(S.screen) : !!Acc.s && !S.L)) location.replace(location.pathname); });
+if (!PREVIEW) {
+  if (Acc.s) setTimeout(() => Acc.sync(), 300);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Acc.sync(true); else if (Date.now() - Acc.last > 45000) Acc.sync(); });
+  window.addEventListener('online', () => Acc.sync());
+}
+// whose pages these are: without an account there is only the main page and the first lesson
+const inside = () => !!Acc.me && !PREVIEW;

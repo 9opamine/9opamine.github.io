@@ -156,8 +156,8 @@ function topicText(ls) {
   return `Today's lesson${ls.talk ? ', a conversation without a new rule' : ''}: ${what}.${why ? ' ' + why : ''}`;
 }
 function systemText(L) {
-  const t = L.t, ls = L.lesson, mem = memoryText(L), today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), aim = goalOf(S.goal);
-  const who = `You are ${t.name}, an English tutor on a live voice call with a Russian-speaking adult.${S.name ? ` The student's name is ${S.name}.` : ''} Today is ${today}.\nYour manner: ${t.style}`;
+  const t = L.t, ls = L.lesson, mem = memoryText(L), today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), aim = goalOf(S.goal), first = aimOf(S.aim), told = whoText();
+  const who = `You are ${t.name}, an English tutor on a live voice call with a Russian-speaking adult.${S.name ? ` The student's name is ${S.name}.` : ''} Today is ${today}.${told ? ' ' + told : ''}${told || aim || first ? ' What is written about them here they have told the app already: do not ask it again, ask further about it.' : ''}\nYour manner: ${t.style}`;
   if (L.trial) return [
     who,
     'You will be this student\'s own tutor in every lesson, so start a real relationship: be warm, show interest, and call remember for their name, their aim and anything worth keeping.',
@@ -166,7 +166,7 @@ function systemText(L) {
     ...SCREEN_RULES, '',
     '# The plan: a free 10-minute trial lesson',
     'The app keeps the time and moves the steps; it tells you when to go on. Never ask for final questions and never say goodbye before the app tells you to.',
-    `1. Getting to know each other, about 1.5 minutes. Greet the student in two or three words of easy English and go on in Russian. Say in two short sentences who you are: ${t.name}, an AI tutor who hears the student, answers by voice, corrects mistakes and shows rules and tasks on the screen. Then one question at a time: ${S.name ? '' : 'their name; '}why they need English; what level they think they have, or how long they have studied. Then call start_test.`,
+    `1. Getting to know each other, about 1.5 minutes. Greet the student in two or three words of easy English and go on in Russian. Say in two short sentences who you are: ${t.name}, an AI tutor who hears the student, answers by voice, corrects mistakes and shows rules and tasks on the screen. Then one question at a time: ${S.name ? '' : 'their name; '}${aim ? `what exactly they need English for (they have chosen: ${aim.en}); ` : 'why they need English; '}what level they think they have, or how long they have studied. Then call start_test.`,
     `2. The test, about 3 minutes, up to ${TEST_LEN} short questions. The app picks every question by the answers and puts it on the screen; you read it aloud exactly as the app gives it, wait, and call check. Never use questions of your own. Do not help, do not explain, do not correct, do not say whether an answer was right. If the student does not know, call check with correct false and go on.`,
     '3. The level. The app works it out from all the answers; you never name a level yourself. When the app says that the test is over, call set_level, then tell the student exactly the level the app gives you, in Russian, in one or two kind sentences: what already works and what you will work on.',
     '4. A mini-lesson with the material you get from set_level. show_card scene: read the scene aloud and ask one simple question about it. show_card rule: explain the rule in two or three sentences of your own, with the memory trick and one example. Then the tasks one by one: show_task, read, wait, check. Then two sentences of the student\'s own, then show_card role and play the role-play until the app tells you to stop.',
@@ -184,7 +184,7 @@ function systemText(L) {
     '# The language of the lesson', talkLang(S.level === 'A0' ? 'A0' : courseLevel() || ls.level), '',
     ...SCREEN_RULES, '',
     '# The lesson',
-    `${topicText(ls)}${aim ? ` The student needs English for ${aim.en}: take examples and situations from there.` : ''}`,
+    `${topicText(ls)}${aim ? ` The student needs English for ${aim.en}: take examples and situations from there.` : ''}${first ? ` First of all they want to work on ${first.en}. ${first.how}` : ''}`,
     (L.packIn = !!L.pack) ? `Today's material:\n${packText(L.pack, L)}` : 'The material is still being prepared; the app will send it. Until then use cards of your own.',
     L.review.length ? `Topics the student did not understand before; in the review step work on them until they are clear: ${L.review.join('; ')}.` : null, '',
     `Plan: ${L.len} minutes in ${stageList(L).length} steps. When a step is done, call next_step before you say anything about the next one.`,

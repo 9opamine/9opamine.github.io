@@ -27,6 +27,7 @@ function aboutLesson(rep) {
     rep.words.length && `New words of the lesson: ${rep.words.map(w => `${w.en} (${w.ru})`).join(', ')}.`,
     rep.mistakes.length && `Mistakes of the student: ${rep.mistakes.slice(0, 8).map(m => `${m.said} → ${m.correct}`).join('; ')}.`,
     rep.homework && `The tutor's homework: ${un(rep.homework)}`,
+    [goalOf(S.goal) && `The student needs English for ${goalOf(S.goal).en}.`, aimOf(S.aim) && `First of all they work on ${aimOf(S.aim).en}.`, whoText()].filter(Boolean).join(' '),
     S.mem.facts.length && `About the student: ${S.mem.facts.slice(-8).map(f => f.x).join('; ')}.`].filter(Boolean).join('\n').slice(0, 3900);
 }
 
@@ -78,7 +79,7 @@ function prepWork(rep) {
     const ask = async () => { const m = [...new Set([...(S.pmodels || []).slice(0, 1), S.tmodel].filter(Boolean))], text = aboutLesson(rep); let err; for (const x of m.length ? m : ['']) try { return cleanWork(JSON.parse(await gen(WORK_SYS, text, { json: true, schema: WORK_SCHEMA, max: 4000, model: x, only: !!x, think: 'low', temp: 0.6, wait: 32000 })), own); } catch (e) { err = e; } throw err; };
     let w;
     try { w = await Promise.race([ask(), done]); } catch { w = own; }
-    rep.hwk = { v: 1, at: Date.now(), ...w, st: {}, hard: [], doubt: [] };
+    rep.hwk = { v: 1, at: Date.now(), aim: S.aim || '', ...w, st: {}, hard: [], doubt: [] };
     sumWork(rep);
     save();
     return rep.hwk;
@@ -98,7 +99,8 @@ const PARTS = [
   { id: 'text', name: 'Свой текст', min: 5, n: w => w.text ? 1 : 0, what: (n, w) => `Напиши о себе, от ${w.text.min} слов` },
   { id: 'talk', name: 'Рассказ вслух', min: 2, n: w => w.talk ? 1 : 0, what: () => 'Говори одну минуту по плану' }
 ];
-const partsOf = w => PARTS.filter(p => p.n(w) > 0);
+// what the student wants to work on first of all comes first
+const partsOf = w => { const L = PARTS.filter(p => p.n(w) > 0), a = aimOf(w.aim); return a ? [...L.filter(p => p.id === a.part), ...L.filter(p => p.id !== a.part)] : L; };
 // how far a part is: done answers and the ones that were right at once
 function partState(w, p) {
   const all = p.n(w), st = w.st[p.id];

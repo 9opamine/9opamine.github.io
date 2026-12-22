@@ -44,6 +44,15 @@ async function openStudy(put, name, label) {
 const openReport = (rep, fresh = false, at = '') => openStudy(() => renderReport(rep, fresh, at), 'report', 'Готовлю итоги урока');
 const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
 
+// the way in is a file of its own as well, and so is everything about the protection of the account
+const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
+async function openEnter(o = {}) {
+  const t = setTimeout(() => { screenIn('enter'); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML('Открываю вход')}</div>`; }, S.screen ? 260 : 0);
+  try { await loadEnter(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть вход. Проверь интернет и попробуй ещё раз.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
+  clearTimeout(t);
+  Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note));
+}
+
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
 // the thumb of a switch goes to the button that was pressed
@@ -51,13 +60,24 @@ function slide(b) { const s = b.closest('.seg'); s.dataset.i = String([...s.chil
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
 const ACT = {
   ...LAND,
+  enter(b, v) { openEnter({ mode: v }); },
+  // the main page of the school, for a student who is in
+  about() { renderHome(true); toTop(); },
+  // one more tap, so that nobody goes out by mistake
+  leave(b) {
+    const s = b.firstElementChild;
+    if (b._on) { clearTimeout(b._on); b.disabled = true; swapText(s, 'Выходим'); return void Acc.leave(); }
+    swapText(s, 'Точно выйти?');
+    b._on = setTimeout(() => { b._on = 0; swapText(s, 'Выйти'); }, 3600);
+  },
   theme(b) { Theme.flip(b); },
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
-  // the first lesson has a page of its own before it
+  // the first lesson has a page of its own before it and needs no account; every next one belongs to a student
   start() {
     if (nextLesson() === TRIAL) return Gate.open();
+    if (!inside()) return void openEnter();
     const fly = $('#td') && (S.answer === 'type' ? canHear() : canTalk()) && Today.leave();
     startLesson();
     if (fly) fly();
@@ -213,7 +233,13 @@ document.addEventListener('click', e => {
   if (ACT[act]) ACT[act](b, v, e);
   else if (S.L && CALL[act]) CALL[act](S.L, b, v);
 });
-document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.input === 'name') { S.name = e.target.value.trim().slice(0, 40); save(); } });
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.input;
+  if (k === 'name') S.name = e.target.value.trim().slice(0, 40);
+  else if (k === 'age') { const x = e.target.value = e.target.value.replace(/\D/g, ''), n = Number(x); S.age = n >= 18 ? n : 0; } else return;
+  save();
+  if ($('.me')) Me.names();
+});
 // selected text gets a "Перевести" button; Escape, scrolling or turning the phone closes the word card
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(paintSelBar, 250); });
 document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('#selbar')) e.preventDefault(); });
@@ -292,4 +318,13 @@ function fitViewport() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 fitViewport();
-if (PREVIEW) loadScript('preview.js'); else Nav.route();
+if (PREVIEW) loadScript('preview.js');
+else {
+  // why the student is outside, when it was not their own wish
+  let note = '';
+  try { note = sessionStorage.getItem('note') || ''; sessionStorage.removeItem('note'); } catch {}
+  if (note && !inside() && !location.hash.startsWith('#in=')) openEnter({ mode: 'in', note });
+  // the talk after the registration was broken off: it goes on from the same question
+  else if (inside() && !S.met && !S.history.some(h => !h.trial) && !location.hash) loadEnter().then(() => Enter.open(() => Enter.meet()), () => Nav.route());
+  else Nav.route();
+}

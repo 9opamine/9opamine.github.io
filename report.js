@@ -6,7 +6,6 @@
 // ---------- words ----------
 // a line of thought: what matters first is bright, the rest is grey, as in the captions
 const twoTone = x => { const m = /^(.+?[.!?…])\s+([\s\S]+)$/.exec(String(x || '').trim()); return m ? `${penned(m[1])} <span class="soft">${penned(m[2])}</span>` : penned(x); };
-const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
 const minText = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`;
 // what the pen goes over: words the teacher put between two == signs, or else the English words of a Russian text
 function penned(x, kind = 'hl') {
@@ -463,7 +462,7 @@ function renderReport(rep, fresh = false, at = '') {
     const first = route(rep.level === 'A0' ? 'A1' : rep.level)[0], all = LEVELS.slice(1).map(x => x.id), focus = (rep.focus || []).map((f, i) => i ? lowFirst(f) : f).join(', ');
     top = `<section class="rd-s rd-top lvl"><p class="rd-k">Твой уровень</p><p class="big">${esc(rep.level)}</p><ol class="scale" aria-hidden="true">${all.map(x => `<li${x === rep.level ? ' class="on"' : ''}>${x}</li>`).join('')}</ol></section>
       ${rep.strengths ? part('', 'Что уже получается', `<p class="say" style="${lw(rep.strengths)}">${twoTone(rep.strengths)}</p>`) : ''}
-      <section class="rd-s hwc"><p class="rd-k">Первый урок курса</p><h2 style="${lw(first.t)}">${esc(first.t)}</h2><p class="rd-q">${txt(`${first.g}.${focus ? ` Начнём с того, что сейчас труднее всего: ${lowFirst(focus)}.` : ''}`)}</p>${fresh ? goPill('start', '', 'Начать урок') : ''}</section>`;
+      <section class="rd-s hwc"><p class="rd-k">Первый урок курса</p><h2 style="${lw(first.t)}">${esc(first.t)}</h2><p class="rd-q">${txt(`${first.g}.${focus ? ` Начнём с того, что сейчас труднее всего: ${lowFirst(focus)}.` : ''}`)}</p>${!fresh ? '' : inside() ? goPill('start', '', 'Начать урок') : goPill('enter', 'new', 'Сохранить и\u00a0продолжить')}</section>`;
   } else {
     top = `<section class="rd-s rd-top" data-pen><p class="rd-k">${rep.trial ? 'Пробный урок' : 'Итоги урока'}, ${minText(rep.min)}</p><h1 style="${lw(rep.title)}">${esc(rep.trial ? 'Уровень пока не определён' : rep.title)}</h1>${rep.trial ? `<p class="rd-q">${txt('Урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.')}</p>` : n ? `<p class="score"><b class="mrk" data-m="ring">${rep.right || 0} из ${n}</b><span>${nWord(n, 'задания', 'заданий', 'заданий')} верно</span></p>` : ''}</section>
       ${!rep.trial && rep.summary ? part('', 'Главное', `<p class="say" data-tr style="${lw(rep.summary)}">${cited(rep, twoTone(rep.summary))}</p>`) : ''}`;
@@ -477,7 +476,7 @@ function renderReport(rep, fresh = false, at = '') {
     + (pics ? part('', 'Рисунки урока', `<div class="pics">${pics}</div>`) : '')
     + (work ? workCard(rep) : '') + (rep.log.length ? pulseHTML(rep, t) : '') + (/class="ac/.test(more) ? part('rd-acc', 'Материалы урока', more) : '');
   // the page ends with the next step
-  const s = work && workReady(rep), next = found ? fresh ? goPill('start', '', 'Начать первый урок') : '' : work && !(s && s.done === s.parts) ? goPill('work', rep.at, 'Домашнее задание') : '';
+  const s = work && workReady(rep), next = found ? !fresh ? '' : inside() ? goPill('start', '', 'Начать первый урок') : goPill('enter', 'new', 'Сохранить и\u00a0продолжить') : work && !(s && s.done === s.parts) ? goPill('work', rep.at, 'Домашнее задание') : '';
   app.innerHTML = `<div class="screen rdr" style="${tv(t)}"><canvas class="hs-l" aria-hidden="true"></canvas><main class="rd"><header class="rd-h"><div class="rd-t">${LOGO}<p class="rd-n"><b>${found ? `Уровень ${esc(rep.level)}` : esc(rep.title)}</b><small>${rep.trial ? 'Пробный урок' : 'Итоги урока'}, ${minText(rep.min)}</small></p></div><div class="c-acts">${themeBtn()}<button class="ib" data-act="home" aria-label="Закрыть">${IC.x}</button></div>${progHTML('rd-p', 'Прочитано')}</header><div class="rd-b" tabindex="-1"><article class="rd-a">${top}${body}<footer class="rd-f">${next}<button class="link" data-act="home">На главную</button></footer></article></div></main><div class="veil fix" id="veil" hidden></div></div>`;
   tidy(app);
   openReader(rep, t);
