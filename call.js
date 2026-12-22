@@ -9,7 +9,7 @@ function renderCall() {
   screenIn('call');
   document.title = `${L.lesson.t} · ${BRAND}`;
   const cb = (act, ic, label, cls = '', attrs = '') => `<button class="cb ${cls}" data-act="${act}" ${attrs}><i>${ic}</i><span>${label}</span></button>`;
-  const item = (act, ic, x, v = '') => `<button role="menuitem" data-act="${act}"${v ? ` data-v="${v}"` : ''}>${ic}<span>${x}</span></button>`;
+  const item = (act, ic, x, full, v = '') => `<button role="menuitem" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-label="${full}" title="${full}">${ic}<span>${x}</span></button>`;
   app.innerHTML = `<div class="call${L.hold ? ' hold' : ''}" style="${tv(t)}" data-type="false" data-card="false" data-pins="false">
     <canvas class="c-light" id="c-light" aria-hidden="true"></canvas>
     <header class="c-top">
@@ -20,7 +20,7 @@ function renderCall() {
         ${themeBtn()}
         <button class="ib" id="c-clock" data-act="clock" aria-haspopup="menu" aria-expanded="false" aria-label="Время и пауза"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle class="ck0" cx="12" cy="12" r="8.5"/><circle class="ck1" id="ck1" cx="12" cy="12" r="8.5" pathLength="100"/><path d="M12 7.8V12l2.8 1.8"/></svg></button>
       </div>
-      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>до конца<br>урока</span></div>${item('type', IC.kb, 'Написать ответ')}${item('ink', IC.draw, 'Нарисовать')}${item('drawer', IC.chat, 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Поставить на паузу')}${item('end', IC.end, 'Завершить урок').replace('<button', '<button class="mn-e"')}</div>
+      <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>осталось</span></div>${item('type', IC.kb, 'Написать', 'Написать ответ')}${item('ink', IC.draw, 'Рисовать', 'Нарисовать или написать от руки')}${item('drawer', IC.chat, 'Разговор', 'Весь разговор', 'talk')}${item('pause', IC.pause, 'Пауза', 'Поставить урок на паузу')}${item('end', IC.end, 'Завершить', 'Завершить урок').replace('<button', '<button class="mn-e"')}</div>
     </header>
     <section class="pins" id="pins" aria-label="Закреплённые карточки"></section>
     <main class="c-talk" id="c-talk">
@@ -68,7 +68,7 @@ function placeLight(now) {
   const c = call.getBoundingClientRect(), m = mid.getBoundingClientRect();
   if (call.dataset.card === 'true') {
     const b = $('#caps').getBoundingClientRect(), side = b.left > m.right - 1, r = W * 3, top = side ? H - 2 : Math.round(b.top - c.top) - (W < 760 ? 18 : 24);
-    return L.orb.place({ x: W / 2, y: top + r, r, g: Math.min(130, 74 + W * 0.03), b: 0, h: 1 }, now);
+    return L.orb.place({ x: m.left - c.left + m.width / 2, y: top + r, r, g: Math.min(130, 74 + W * 0.03), b: 0, h: 1 }, now);
   }
   const r = Math.round(Math.max(48, Math.min(m.width * 0.29, m.height * 0.35, 150)));
   L.orb.place({ x: m.left - c.left + m.width / 2, y: m.top - c.top + m.height * 0.5, r, g: r * 1.05, b: 1, h: 0 }, now);

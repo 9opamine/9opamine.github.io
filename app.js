@@ -233,9 +233,6 @@ const CALL = {
   pin(L, b, v) { pinBoard(v); },
   'win-x'(L, b, v) { closeWin(Number(v)); },
   chip(L, b, v) { L.chip = L.chip === Number(v) ? 0 : Number(v); paintWins(); },
-  'win-min'(L, b, v) { winMin(Number(v)); },
-  'win-dock'(L, b, v) { winDock(Number(v), true); },
-  'win-float'(L, b, v) { winDock(Number(v), false); },
   drawer(L, b, v) { openDrawer(v); },
   'drawer-close'() { closeDrawer(); },
   // a note in the notebook opens where it stands
@@ -347,59 +344,6 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('keyup', e => { if (e.code === 'Space' && S.L && S.L.ptt) { e.preventDefault(); pttUp(); } });
-// a window: dragged by its top, resized by its corner; pulled out of the shelf, or dropped back on it
-document.addEventListener('pointerdown', e => {
-  const L = S.L, win = L && e.target.closest && e.target.closest('.win');
-  if (!win) return;
-  const w = L.wins.find(x => String(x.id) === win.dataset.w), dock = win.classList.contains('docked');
-  if (!w) return;
-  if (!dock && w.z !== winZ) { w.z = ++winZ; win.style.zIndex = String(w.z); }
-  const rs = e.target.closest('.win-rs'), hd = e.target.closest('.win-h');
-  if ((!rs && !hd) || e.target.closest('.wb') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  e.preventDefault();
-  const cr = $('.call').getBoundingClientRect(), r = win.getBoundingClientRect();
-  wdrag = { w, pid: e.pointerId, size: !!rs, x0: e.clientX, y0: e.clientY, g: { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height }, el: win, moved: false, dock };
-});
-document.addEventListener('pointermove', e => {
-  const d = wdrag, call = $('.call');
-  if (!d || e.pointerId !== d.pid || !call) return;
-  const dx = e.clientX - d.x0, dy = e.clientY - d.y0, W = call.clientWidth, H = call.clientHeight, w = d.w;
-  if (!d.moved) {
-    if (Math.abs(dx) + Math.abs(dy) < 8) return;
-    d.moved = true;
-    document.body.classList.add('wdrag');
-    // out of the shelf: it becomes a window under the finger, of the same width
-    if (d.dock) { Object.assign(w, { docked: false, min: false, z: ++winZ, w: Math.round(Math.min(d.g.w, 420)), h: 0, x: Math.round(d.g.x + Math.max(0, (d.g.w - Math.min(d.g.w, 420)) * (d.x0 - d.g.x) / d.g.w)), y: Math.round(d.g.y) }); d.g = { ...d.g, x: w.x, y: w.y, w: w.w }; paintWins(); d.el = winEl(w.id); d.el.getAnimations().forEach(a => a.cancel()); }
-  }
-  const s = d.el.style;
-  if (d.size) {
-    w.w = Math.round(Math.max(Math.min(240, W - 16), Math.min(d.g.w + dx, W - d.g.x - 8)));
-    w.h = Math.round(Math.max(120, Math.min(d.g.h + dy, H - d.g.y - 8)));
-    s.width = w.w + 'px'; s.height = w.h + 'px'; s.maxHeight = 'none';
-    tails($('.win-c', d.el));
-    return;
-  }
-  // while it moves, only the transform changes; the place is set when it is let go
-  const g = d.to = clampGeo({ x: d.g.x + dx, y: d.g.y + dy, w: w.w, h: w.h }, d.el.offsetHeight);
-  s.transform = `translate3d(${g.x - w.x}px,${g.y - w.y}px,0)`;
-  if (wide()) { d.over = e.clientX > call.getBoundingClientRect().right - 150; $('#pins').classList.toggle('drop', d.over); }
-});
-const wdragEnd = e => {
-  const d = wdrag;
-  if (!d || e.pointerId !== d.pid) return;
-  wdrag = null;
-  document.body.classList.remove('wdrag');
-  if ($('#pins')) $('#pins').classList.remove('drop');
-  if (!d.moved || !S.L) return;
-  if (d.over) return winDock(d.w.id, true);
-  if (d.to) { d.w.x = d.to.x; d.w.y = d.to.y; }
-  d.el.style.transform = '';
-  S.wgeo = { x: d.w.x, y: d.w.y, w: d.w.w, h: d.w.h };
-  save();
-  paintWins();
-};
-document.addEventListener('pointerup', wdragEnd);
-document.addEventListener('pointercancel', wdragEnd);
 let sizeT = 0;
 window.addEventListener('resize', () => {
   if (pop) closePop();
@@ -407,7 +351,7 @@ window.addEventListener('resize', () => {
   sizeT = setTimeout(() => {
     const L = S.L;
     if (!L || S.screen !== 'call') return;
-    for (const w of L.wins) { const el = $(`.win[data-w="${w.id}"]`); Object.assign(w, clampGeo(w, el ? el.offsetHeight : 0)); }
+    winsFit(L);
     if (typeOn()) sizeType();
     Caps.size();
     placeLight();

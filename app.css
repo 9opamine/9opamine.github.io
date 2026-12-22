@@ -114,7 +114,7 @@ i,em{font-style:normal}
 /* the words: large while you only talk, smaller beside a card */
 --cf:26px;--cl:33px;--cn:4;--capH:calc(var(--cl)*var(--cn) + 7px);
 grid-template:"top" auto "talk" minmax(0,1fr) "foot" auto/minmax(0,var(--col));justify-content:center;
-padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) calc(20px + var(--sab)) max(var(--m),env(safe-area-inset-left,0px))}
+padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,0px))) calc(20px + var(--sab)) var(--pl,max(var(--m),env(safe-area-inset-left,0px)))}
 .call[data-card=true]{--cf:20px;--cl:27px;--cn:2}
 .c-light{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .5s}
 .call[data-talk] .c-light{opacity:.16}
@@ -132,13 +132,13 @@ padding:calc(12px + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) cal
 .ck{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ck0{opacity:.3}
 .ck1{stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
-.menu{position:absolute;z-index:8;top:calc(100% + 4px);right:-6px;width:252px;padding:6px;border-radius:26px;transform-origin:calc(100% - 26px) 0}
-.mn-h{display:flex;align-items:center;gap:12px;padding:14px 14px 15px}
-.mn-h b{font-size:34px;line-height:30px;font-weight:440;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.mn-h span{font-size:12.5px;line-height:15px;color:var(--ink3);letter-spacing:0}
-.menu button{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:48px;padding:0 14px;border-radius:20px;font-size:16px;font-weight:430;transition:background-color .2s}
-.menu button::before{content:"";position:absolute;top:0;left:14px;right:14px;height:.5px;background:var(--line)}
-.menu button svg{width:20px;height:20px;color:var(--ink2)}
+.menu{position:absolute;z-index:8;top:calc(100% + 2px);right:-6px;display:flex;align-items:center;width:min(376px,100% + 12px);padding:5px 5px 5px 18px;border-radius:26px;transform-origin:calc(100% - 26px) 0}
+.mn-h{flex:none;display:grid;margin-right:auto;padding-right:10px}
+.mn-h b{font-size:22px;line-height:26px;font-weight:480;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.mn-h span{font-size:11.5px;line-height:15px;color:var(--ink3);letter-spacing:0}
+.menu button{display:grid;justify-items:center;align-content:center;gap:5px;width:66px;height:62px;flex:0 1 auto;border-radius:21px;font-size:11.5px;line-height:14px;font-weight:430;letter-spacing:0;color:var(--ink2);transition:background-color .2s,color .2s,transform .4s var(--spring)}
+.menu button svg{width:22px;height:22px;color:var(--ink)}
+.menu button:active{transform:scale(.93)}
 @media (hover:hover){.menu button:hover{background:var(--fill)}}
 
 .c-talk{grid-area:talk;position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) var(--capH) var(--hint)}
@@ -341,51 +341,47 @@ mark{color:var(--acc);background:none}
 .chip[aria-expanded=true]{color:var(--on);background:var(--solid)}
 .chip:active{transform:scale(.95)}
 .wins{position:absolute;inset:0;pointer-events:none;z-index:15}
-.win{display:flex;flex-direction:column;border-radius:24px;overflow:hidden}
-.wins .win{position:absolute;max-height:min(70%,540px);pointer-events:auto}
-.wins .win.tab{left:var(--m);right:var(--m);top:calc(114px + var(--sat));transform-origin:20% 0}
-.win-h{display:flex;align-items:flex-start;gap:6px;padding:13px 8px 11px 18px;-webkit-user-select:none;user-select:none}
-.win-t{flex:1;display:grid;gap:1px}
-.win-t small{font-size:12.5px;line-height:17px;color:var(--ink3);letter-spacing:0}
-.win-t b{font-size:17px;line-height:1.26;font-weight:530;letter-spacing:-.024em;text-wrap:pretty}
+/* everything in a window is measured in its letters, so it can be of any size */
+.wins .win{position:absolute;display:flex;flex-direction:column;border-radius:24px;font-size:15.5px;pointer-events:auto}
+.wins .win.tab{overflow:hidden;left:var(--m);right:var(--m);top:calc(114px + var(--sat));max-height:min(70%,540px);transform-origin:20% 0}
+.win-h{display:flex;align-items:flex-start;gap:6px;padding:.84em 8px .7em 1.16em}
+.win-t{flex:1;min-width:0;display:grid;gap:.06em}
+.win-t small{font-size:.8em;line-height:1.36;color:var(--ink3);letter-spacing:0}
+.win-t b{font-size:1.1em;line-height:1.26;font-weight:530;letter-spacing:-.024em;text-wrap:balance}
 .win-t .soft{margin-left:.32em}
 .win-b{display:flex;margin-top:-3px}
 .wb{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;color:var(--ink3);transition:color .2s,opacity .2s}
 .wb svg{width:15px;height:15px}
-.win-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:1px 18px 18px}
+.win-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:.07em 1.16em 1.16em}
 .win-c.tail{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
-/* the buttons of a window wait for the pointer */
-@media (hover:hover){.wb:hover{color:var(--ink)}.win:not(.tab):not(:hover):not(:focus-within) .wb{opacity:0}}
-.win.min .win-c,.win.min .win-rs{display:none}
-.win-rs{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;touch-action:none}
-.win-rs::after{content:"";position:absolute;right:8px;bottom:8px;width:8px;height:8px;border:solid var(--ink3);border-width:0 1.5px 1.5px 0;border-bottom-right-radius:5px;transition:opacity .2s}
-@media (hover:hover){.win:not(:hover) .win-rs::after{opacity:0}}
+.win .mc{font-size:1em}
+.win .rw dd{overflow-wrap:normal}
 
 /* ---------- a card for a narrow place: one column from the left edge, thin lines between the rows ---------- */
-.mc{display:grid;gap:15px;font-size:15.5px;line-height:1.38;letter-spacing:-.014em;text-align:left}
-.rw{display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);column-gap:18px}
-.rw>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;padding:9px 0}
+.mc{display:grid;gap:.97em;font-size:15.5px;line-height:1.38;letter-spacing:-.014em;text-align:left}
+.rw{display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);column-gap:1.16em}
+.rw>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;padding:.58em 0}
 .rw>div+div{border-top:.5px solid var(--line)}
 .rw>div:first-child{padding-top:0}
 .rw>div:last-child{padding-bottom:0}
 .rw dt{color:var(--ink2)}
 .rw dd{font-weight:500;overflow-wrap:break-word;text-wrap:pretty}
 .rw .st{grid-template-columns:minmax(0,1fr);row-gap:1px}
-.rw .st dt{font-size:13.5px;color:var(--ink3)}
+.rw .st dt{font-size:.87em;color:var(--ink3)}
 .rw .st dd,.rw .one dd{font-weight:440}
 .rw .one dd{grid-column:1/-1}
 .rw.wd dt{font-size:inherit;color:var(--ink);font-weight:500}
 .rw.wd dd{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink2);font-weight:390}
 .rw.wd .wadd{margin:-7px -8px -7px 0}
-.mc-p small{display:block;margin-bottom:2px;font-size:12.5px;line-height:17px;color:var(--ink3);letter-spacing:0}
+.mc-p small{display:block;margin-bottom:2px;font-size:.806em;line-height:1.36;color:var(--ink3);letter-spacing:0}
 .mc-p p{color:var(--ink2);text-wrap:pretty}
 .mc-t{font-size:1.16em;line-height:1.3;font-weight:500;letter-spacing:-.026em}
 .mc .was{font-size:1em}
 .mc .tw table{width:100%;font-size:inherit;line-height:1.34}
 .mc .tw :is(.n4,.n5,.n6){font-size:.9em}
-.mc .tw :is(th,td){padding:8px 0 8px 14px;vertical-align:baseline}
+.mc .tw :is(th,td){padding:.52em 0 .52em .9em;vertical-align:baseline}
 .mc .tw td{border-top:.5px solid var(--line);font-weight:500}
-.mc .tw th{padding-top:0;font-size:12.5px;line-height:17px}
+.mc .tw th{padding-top:0;font-size:.806em;line-height:1.36}
 .mc .tw tr:last-child td{padding-bottom:0}
 .mc .tw :is(th,td):first-child{padding-left:0}
 .mc .tw td:first-child{font-weight:390}
@@ -518,21 +514,34 @@ mark{color:var(--acc);background:none}
 .can{font-size:clamp(18px,min(3.4cqi,6.4cqh),26px);text-wrap:balance}
 .can.big{font-size:clamp(25px,min(5.4cqi,9cqh),44px)}
 .lv{font-size:clamp(120px,min(36cqi,52cqh),270px);margin-left:-.02em}
-.pins{display:none}
-.call[data-pins=true] .b-view{top:10px}
-.win-h{cursor:grab;touch-action:none}
-.wdrag,.wdrag .win-h{cursor:grabbing}
 .btns{column-gap:34px}
 .veil{place-items:center}
 }
 @media (min-width:760px){.d-grab{display:none}.d-top{padding-top:22px;touch-action:auto}.drawer{left:auto;right:16px;top:16px;bottom:16px;height:auto;width:min(390px,calc(100% - 32px));border-radius:32px}}
 @media (min-width:1240px){.drawer{width:clamp(312px,calc((100vw - var(--col))/2 - 34px),420px)}}
-@media (min-width:1240px) and (min-height:520px){
-.pins{display:flex;flex-direction:column;gap:12px;z-index:4;left:auto;top:calc(20px + var(--sat));right:20px;bottom:20px;width:min(270px,calc((100vw - var(--col))/2 - 36px));border-radius:26px}
-.pins:empty{display:flex}
-.pins .win{min-height:0;flex:0 1 auto}
-.pins::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--fill);opacity:0;transition:opacity .25s;z-index:-1}
-.pins.drop::after{opacity:1}
+/* a computer: a pinned card is a window beside the lesson */
+@media (min-width:900px) and (min-height:520px){
+.call{--col:clamp(760px,44vw,1120px)}
+.pins{display:none}
+.wins .win{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;transition:box-shadow .35s,opacity .3s}
+.wins .win.hold{cursor:grabbing;box-shadow:var(--float),0 24px 70px -18px rgb(0 0 0/.34)}
+.win:focus-visible{outline:2px solid var(--ink3);outline-offset:3px}
+/* the edges are easier to catch from outside, so they reach a little over the window */
+.rz{position:absolute;z-index:2;touch-action:none}
+.rz:is([data-r=n],[data-r=s]){left:22px;right:22px;height:14px;cursor:ns-resize}
+.rz:is([data-r=e],[data-r=w]){top:22px;bottom:22px;width:14px;cursor:ew-resize}
+.rz:is([data-r=ne],[data-r=nw],[data-r=sw],[data-r=se]){width:32px;height:32px;cursor:nwse-resize}
+.rz:is([data-r=ne],[data-r=sw]){cursor:nesw-resize}
+.rz[data-r^=n]{top:-7px}.rz[data-r^=s]{bottom:-7px}.rz[data-r$=e]{right:-7px}.rz[data-r$=w]{left:-7px}
+.rz[data-r=ne]{width:20px;height:20px}
+.win.hold[data-r]{cursor:inherit}
+/* the corner shows that it can be pulled */
+.rz[data-r=se]::after{content:"";position:absolute;right:14px;bottom:14px;width:11px;height:11px;border:solid var(--ink);border-width:0 1.75px 1.75px 0;border-bottom-right-radius:13px;opacity:.2;transition:opacity .25s,transform .4s var(--spring)}
+.win:is(.hold,:focus-visible) .rz[data-r=se]::after{opacity:.6}
+/* the button waits for the pointer */
+@media (hover:hover){.wb:hover{color:var(--ink)}.win:not(.tab):not(:hover):not(:focus-within) .wb{opacity:0}.win:hover .rz[data-r=se]::after{opacity:.55}.rz[data-r=se]:hover::after{opacity:.9;transform:translate(1.5px,1.5px)}}
+/* the notebook opens on the right: what is pinned there waits under it */
+.call[data-dw=true] .win[data-s=r]{opacity:0;pointer-events:none}
 }
 
 /* ---------- the way into the first lesson: a sun of dots, the words, one button ---------- */

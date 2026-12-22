@@ -36,7 +36,7 @@ function gist(it) {
 }
 
 // ---------- the notebook: a panel at the side, or a sheet from below on a phone ----------
-const pc = () => matchMedia('(min-width:760px)').matches, wide = () => matchMedia('(min-width:1240px)').matches;
+const pc = () => matchMedia('(min-width:760px)').matches;
 const drawerTab = () => { const d = $('#drawer'); return d && !d.hidden && !d._out ? d.dataset.tab : ''; };
 const D_TABS = [['notes', 'Конспект'], ['tasks', 'Задания'], ['talk', 'Разговор']];
 function openDrawer(tab) {
@@ -55,6 +55,8 @@ function openDrawer(tab) {
     if (!side) move($('#dim'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
   }
   paintDrawer(true);
+  $('.call').dataset.dw = 'true';
+  layRoom(L);
   seen(L);
 }
 // from: how far down the finger has already pulled the sheet
@@ -65,6 +67,8 @@ function closeDrawer(from = 0) {
   if (!dim.hidden) move(dim, [{ opacity: 1 }, { opacity: 0 }], { duration: 280 });
   const end = () => { if (d._out !== a) return; d._out = null; d.hidden = true; dim.hidden = true; if (a) a.cancel(); };
   if (a) a.onfinish = end; else end();
+  $('.call').dataset.dw = 'false';
+  if (S.L) layRoom(S.L);
 }
 const isPinned = (L, it) => L.wins.some(w => sameIt(w.it, it));
 // a note: closed it shows what is inside in one line, open it is the whole card with what can be done with it
@@ -165,126 +169,3 @@ function paintNotes(fresh) {
   if (drawerTab()) paintDrawer();
 }
 function paintTasks() { paintNotes(); }
-
-// ---------- pinned cards: at the side on a wide screen, or windows that go where the student puts them ----------
-const sameIt = (a, b) => a === b || !!(a && b && a.id != null && a.id === b.id && a.k === b.k);
-let winSeq = 0, winZ = 10, wdrag = null;
-function clampGeo(g, rh) {
-  // rh: how tall the window really is when its height follows its content
-  const call = $('.call'), W = call ? call.clientWidth : window.innerWidth, H = call ? call.clientHeight : window.innerHeight;
-  const w = Math.max(Math.min(240, W - 16), Math.min(g.w || 300, W - 16));
-  const h = g.h ? Math.max(120, Math.min(g.h, H - 16)) : 0, tall = Math.min(h || rh || 60, H - 16);
-  return { x: Math.round(Math.max(8, Math.min(g.x, W - w - 8))), y: Math.round(Math.max(8, Math.min(g.y, H - tall - 8))), w: Math.round(w), h: Math.round(h) };
-}
-const onShelf = (L, it) => wide() ? L.wins.find(w => w.docked && sameIt(w.it, it)) : null;
-// from: the element the card flies out of
-function pinItem(L, it, from) {
-  const have = L.wins.find(w => sameIt(w.it, it));
-  if (have) { closeWin(have.id); return null; }
-  const r0 = from && from.getBoundingClientRect();
-  if (L.wins.length >= 3) L.wins = L.wins.slice(1);
-  const w = { id: ++winSeq, it, docked: true, min: false, z: ++winZ, ...winPlace(L) };
-  L.wins.push(w);
-  return () => {
-    const el = winEl(w.id) || $(`.chip[data-v="${w.id}"]`), r1 = el && el.getBoundingClientRect();
-    if (!r0 || !r1) return;
-    el.getAnimations().forEach(a => a.cancel());
-    move(el, [{ transform: `translate(${r0.left + r0.width / 2 - r1.left - r1.width / 2}px,${r0.top + r0.height / 2 - r1.top - r1.height / 2}px) scale(1.15)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: SPRING });
-  };
-}
-function pinBoard(v) {
-  const L = S.L, it = L && (L.peek && String(L.peek.uid) === String(v) ? L.peek : L.view.find(x => String(x.uid) === String(v)));
-  if (!it) return;
-  const cur = $('#b-view')._cur, fly = pinItem(L, it, cur && cur.firstChild);
-  if (!fly) return;
-  // the middle goes back to the open task, or to the teacher
-  const task = L.view.find(x => x !== it && isTask(x) && !answered(x));
-  L.peek = null;
-  L.front = task || null;
-  paintBoard();
-  fly();
-}
-// the first window stands where the student left the last one, the next ones beside it: left, right, a little lower
-function winPlace(L) {
-  const W = $('.call').clientWidth, g = S.wgeo && typeof S.wgeo === 'object' ? S.wgeo : null, n = L.wins.filter(w => !(w.docked && wide())).length, w = Math.min(g && g.w || 300, W - 28);
-  if (g) return clampGeo({ x: g.x + n * 24, y: g.y + n * 24, w, h: g.h || 0 });
-  return clampGeo({ x: n % 2 ? W - w - 14 : 14, y: 84 + (n >> 1) * 48, w, h: 0 });
-}
-const winEl = id => $(`.win[data-w="${id}"]`);
-function closeWin(id) {
-  const L = S.L, el = winEl(id);
-  if (!L) return;
-  const done = () => { L.wins = L.wins.filter(w => w.id !== id); if (S.L === L) { paintBoard(); if (drawerTab() === 'notes') paintDrawer(); } }, a = move(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 180, fill: 'forwards' });
-  if (a) a.onfinish = done; else done();
-}
-// a pinned card the teacher speaks about
-const glow = id => move(winEl(id) || $(`.chip[data-v="${id}"]`), [{ transform: 'none' }, { transform: 'scale(1.035)' }, { transform: 'none' }], { duration: 900 });
-function winMin(id) { const L = S.L, w = L && L.wins.find(x => x.id === id); if (w) { w.min = !w.min; paintWins(); } }
-// from the side into a window and back: the card flies between the two places
-function winDock(id, on) {
-  const L = S.L, w = L && L.wins.find(x => x.id === id);
-  if (!w) return;
-  if (!on) { w.min = false; w.z = ++winZ; Object.assign(w, winPlace(L)); }
-  w.docked = on;
-  paintWins();
-}
-function winHTML(w, dock, tab) {
-  const it = w.it, kind = miniKind(it), btn = (act, label, icon, extra = '') => `<button class="wb" data-act="${act}" data-v="${w.id}" aria-label="${label}" title="${label}"${extra}>${icon}</button>`;
-  return `<header class="win-h"><div class="win-t">${kind ? `<small>${kind}</small>` : ''}<b>${titleHTML(miniName(it))}</b></div><span class="win-b">${tab ? '' : btn('win-min', w.min ? 'Развернуть' : 'Свернуть', w.min ? IC.chevD : IC.minus, ` aria-expanded="${!w.min}"`)}${tab ? btn('win-x', 'Открепить', IC.pinOff) + btn('chip', 'Закрыть', IC.x) : btn('win-x', 'Открепить', IC.x)}</span></header><div class="win-c"><div class="mc" data-tr>${miniHTML(it)}</div></div>${dock || tab ? '' : '<span class="win-rs" aria-hidden="true"></span>'}`;
-}
-// a phone has no room for windows: pinned cards are small tabs under the top line, and a tap opens one over the lesson
-function paintChips(L, fl, dk) {
-  const open = L.wins.find(w => w.id === L.chip) || null;
-  for (const n of [...fl.children, ...dk.children]) if (n.matches('.win:not(.tab)')) n.remove();
-  const h = L.wins.map(w => `<button class="chip lens" type="button" data-act="chip" data-v="${w.id}">${esc(miniName(w.it))}</button>`).join('');
-  if (dk._h !== h) { dk._h = h; dk.innerHTML = h; }
-  for (const b of dk.children) b.setAttribute('aria-expanded', String(!!open && b.dataset.v === String(open.id)));
-  let n = $('.win.tab', fl);
-  if (n && !(open && n.dataset.w === String(open.id))) {
-    const old = n, a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 160, fill: 'forwards' });
-    old.classList.add('out');
-    if (a) a.onfinish = () => old.remove(); else old.remove();
-    n = null;
-  }
-  if (!open || n) return;
-  n = document.createElement('section');
-  n.className = 'win glass tab';
-  n.dataset.w = String(open.id);
-  n.setAttribute('aria-label', tabName(open.it));
-  n.innerHTML = winHTML(open, true, true);
-  fl.append(n);
-  const c = $('.win-c', n);
-  c.addEventListener('scroll', () => tails(c), { passive: true });
-  tails(c);
-  move(n, [{ opacity: 0, transform: 'translateY(-10px) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: SPRING });
-}
-function paintWins() {
-  const L = S.L, fl = $('#wins'), dk = $('#pins');
-  if (!L || !fl) return;
-  const small = !pc();
-  $('.call').dataset.pins = String(small && !!L.wins.length);
-  if (small) return paintChips(L, fl, dk);
-  if (dk._h) { dk._h = ''; dk.innerHTML = ''; for (const n of fl.querySelectorAll('.tab')) n.remove(); }
-  const big = wide(), have = new Map([...fl.children, ...dk.children].map(n => [n.dataset.w, n]));
-  for (const w of L.wins) {
-    const key = String(w.id), dock = big && w.docked, box = dock ? dk : fl, h = winHTML(w, dock);
-    let n = have.get(key);
-    have.delete(key);
-    const fresh = !n, from = n && n.parentNode !== box ? n.getBoundingClientRect() : null;
-    if (!n) { n = document.createElement('section'); n.dataset.w = key; n.dataset.k = w.it.k; n.setAttribute('aria-label', tabName(w.it)); }
-    if (n.parentNode !== box) box.append(n);
-    n.className = `win glass${dock ? ' docked' : ''}${w.min ? ' min' : ''}`;
-    if (n._h !== h) { const c = $('.win-c', n), y = c ? c.scrollTop : 0; n._h = h; n.innerHTML = h; const nc = $('.win-c', n); nc.addEventListener('scroll', () => tails(nc), { passive: true }); if (y) nc.scrollTop = y; }
-    const s = n.style;
-    if (dock) s.cssText = '';
-    else {
-      s.left = w.x + 'px'; s.top = w.y + 'px'; s.width = w.w + 'px'; s.zIndex = String(w.z);
-      s.height = w.h && !w.min ? w.h + 'px' : '';
-      s.maxHeight = w.h && !w.min ? 'none' : '';
-    }
-    tails($('.win-c', n));
-    if (fresh) move(n, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: SPRING });
-    else if (from) { const r = n.getBoundingClientRect(); move(n, [{ transform: `translate(${from.left - r.left}px,${from.top - r.top}px)`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 560 }); }
-  }
-  for (const n of have.values()) n.remove();
-}
