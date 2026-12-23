@@ -33,6 +33,8 @@ const whoText = () => [S.age ? `They are ${S.age} years old.` : '', likesOf(S.li
 // a lesson of the programme by its key, A2.past; a module by its own, A2#3
 const topicOf = key => { const l = String(key).split('.')[0]; return COURSE[l] ? COURSE[l].find(x => x.key === key) || null : null; };
 const modOf = key => { const [l, n] = String(key).split('#'); return MODS[l] ? MODS[l][n - 1] || null : null; };
+// The name of a lesson as the student reads it: of its rule, or of its topic. x: a lesson or a report on one
+const nameOf = x => { const l = topicOf(x.key) || x; return l.rule || l.t || l.title; };
 // what the questions of the level test tell about the lessons
 const TESTS = {
   'A1-1': 'A1.be', 'A1-2': 'A1.be', 'A1-3': 'A1.ps-q', 'A1-4': 'A1.there', 'A1-5': 'A1.my', 'A1-6': 'A1.be', 'A1-7': 'A1.have',
@@ -153,7 +155,7 @@ function upNext() {
   if (!S.trial || w.trial || w.own || openTopic(w.key) || lessonLeft(lv)) return { lesson: nextLesson() };
   return s.now ? { check: s.now } : s.exam.ok ? { lesson: nextLesson() } : { exam: lv };
 }
-const stepName = x => x.check ? `Проверка: ${x.check.t}` : x.exam ? `Экзамен\u00a0${x.exam}` : x.lesson.t;
+const stepName = x => x.check ? `Проверка: ${x.check.t}` : x.exam ? `Экзамен\u00a0${x.exam}` : nameOf(x.lesson);
 // the highest level the student has had: by the test or by passing the ones before it. A higher one is not simply chosen
 const topLevel = () => LV[Math.max(0, LV.indexOf(courseLevel()), ...S.past.map(p => LV.indexOf(p.lv)))];
 // the material of a talk is not the material of a lesson on the same topic

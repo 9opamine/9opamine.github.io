@@ -196,7 +196,7 @@ const Score = {
   train() { const w = this.res.weak; return w.length ? { x: 'Тренировка', act: 'test', v: '=' + w.slice(0, 12).join() } : null; },
   // the lessons of the module, the modules of the level or what the practice was about
   html() {
-    const { list, res } = this, group = res.exam ? MODS[res.lv].map(m => [m.key, m.t, x => m.list.some(l => l.key === x.key)]) : [...new Set(list.map(x => x.key))].sort((a, b) => { const A = topicOf(a), B = topicOf(b); return LV.indexOf(A.level) - LV.indexOf(B.level) || COURSE[A.level].indexOf(A) - COURSE[B.level].indexOf(B); }).map(k => { const l = topicOf(k); return [k, l.rule || l.t, x => x.key === k]; });
+    const { list, res } = this, group = res.exam ? MODS[res.lv].map(m => [m.key, m.t, x => m.list.some(l => l.key === x.key)]) : [...new Set(list.map(x => x.key))].sort((a, b) => { const A = topicOf(a), B = topicOf(b); return LV.indexOf(A.level) - LV.indexOf(B.level) || COURSE[A.level].indexOf(A) - COURSE[B.level].indexOf(B); }).map(k => { const l = topicOf(k); return [k, nameOf(l), x => x.key === k]; });
     return `<ol class="ro ro-p rc qz" id="ro">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${group.map(([k, t, of]) => this.row(k, t, list.filter(of))).join('')}</ol>`;
   },
   row(k, t, part) {

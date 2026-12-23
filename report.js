@@ -42,7 +42,7 @@ const Recap = {
     const go = lessonWork(rep) ? [{ x: s && s.done === s.parts ? 'Разбор задания' : s && s.begun ? 'Продолжить задание' : 'Домашнее задание', act: 'rc-hw' }] : fresh ? [{ x: 'Начать заново', act: 'start' }] : [];
     if (rep.up) return num(rep.up, `Уровень ${LV[LV.indexOf(rep.up) - 1] || 'A0'}|пройден`, `Дальше темы ${rep.up}`, go);
     const score = n ? `${k} из ${n} верно` : '';
-    return { h: `|${rep.title}`, a: !full && fresh ? `Урок прерван на\u00a0${rep.min}-й минуте` : fresh ? score ? `${score}, ${by}` : `${by} с\u00a0${this.t.ins}` : `${whenOf(rep.at)}, ${score || by}`, mood: full ? 'done' : '', b: go, ...(n ? { show: 'none', hero: 'score', html: `<div class="rc-o" style="--g:${Math.round(Math.min(90, 1100 / n))}ms">${partsHTML(n, 0)}<b class="rc-n"></b></div>`, set: el => this.score(el.firstElementChild, k) } : { show: 'ball' }) };
+    return { h: `|${rep.trial ? rep.title : nameOf(rep)}`, a: !full && fresh ? `Урок прерван на\u00a0${rep.min}-й минуте` : fresh ? score ? `${score}, ${by}` : `${by} с\u00a0${this.t.ins}` : `${whenOf(rep.at)}, ${score || by}`, mood: full ? 'done' : '', b: go, ...(n ? { show: 'none', hero: 'score', html: `<div class="rc-o" style="--g:${Math.round(Math.min(90, 1100 / n))}ms">${partsHTML(n, 0)}<b class="rc-n"></b></div>`, set: el => this.score(el.firstElementChild, k) } : { show: 'ball' }) };
   },
   // the right answers go round the ring one after another, the number goes with them
   score(o, k) {
