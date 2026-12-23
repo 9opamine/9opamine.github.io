@@ -408,19 +408,21 @@ const Cab = {
   },
   // the large button is the same one on every page; beside it there may be a second one of glass
   btns(list, now) {
-    const box = $('#cb-b'), [a, b] = list, up = { duration: 560, delay: 90, fill: 'backwards' }, from = [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }];
-    let g = $('#cb-go'), h = $('#cb-two');
-    if (!a && g) { g.remove(); g = null; }
-    if (!b && h) { h.remove(); h = null; }
-    if (a && !g) { box.insertAdjacentHTML('afterbegin', `<button class="en-go" id="cb-go" type="button"><span></span><i>${IC.arrow}</i></button>`); g = $('#cb-go'); if (!now) move(g, from, up); }
-    if (b && !h) { box.insertAdjacentHTML('beforeend', '<button class="en-v" id="cb-two" type="button"><span></span></button>'); h = $('#cb-two'); if (!now) move(h, from, { ...up, delay: 150 + this.far }); }
-    for (const [x, o] of [[g, a], [h, b]]) {
-      if (!x || !o) continue;
+    const box = $('#cb-b'), up = { duration: 560, delay: 90, fill: 'backwards' }, from = [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }];
+    ['cb-go', 'cb-two', 'cb-tri'].forEach((id, i) => {
+      const o = list[i];
+      let x = $('#' + id);
+      if (!o) { if (x) x.remove(); return; }
+      if (!x) {
+        box.insertAdjacentHTML(i ? 'beforeend' : 'afterbegin', i ? `<button class="en-v" id="${id}" type="button"><span></span></button>` : `<button class="en-go" id="${id}" type="button"><span></span><i>${IC.arrow}</i></button>`);
+        x = $('#' + id);
+        if (!now) move(x, from, i ? { ...up, delay: 90 + i * 60 + this.far } : up);
+      }
       swapText(x.firstElementChild, o.x, now || x.firstElementChild._x == null);
       x.dataset.act = o.act; x.dataset.v = o.v || ''; x.dataset.sub = o.sub || '';
       x.classList.toggle('soft', !!o.soft);
       x.disabled = !!o.off;
-    }
+    });
   },
   // the words that leave go a little way with the light
   along(r) {
@@ -599,14 +601,17 @@ const Cab = {
 // A level is a short list of modules, one of them is open: its rules, its topics, its check. One row is chosen: the light shows what can be said
 // after the lesson and begins it. What is closed can be looked at, and it says when it opens. The same with the lessons that are over
 const PlanPage = {
-  lv: '', mod: '', key: '', own: '', st: null,
+  lv: '', mod: '', key: '', own: '', st: null, want: '',
   subs: () => [...LV.map(l => [l, l]), ...(S.history.some(h => !h.trial) ? [['done', 'Итоги']] : [])],
   get at() { return this.lv; },
   start(sub) {
-    this.lv = this.subs().some(x => x[0] === sub) ? sub : courseLevel() || 'A1';
+    // back from the theory of a lesson: to its row
+    const back = topicOf(this.want);
+    this.want = '';
+    this.lv = this.subs().some(x => x[0] === sub) ? sub : back ? back.level : courseLevel() || 'A1';
     this.own = '';
     this.stand();
-    const x = this.st && this.lv === (courseLevel() || 'A1') ? upNext() : {}, k = x.lesson ? x.lesson.key : x.check ? x.check.key : x.exam ? x.exam + '!' : '';
+    const x = this.st && this.lv === (courseLevel() || 'A1') ? upNext() : {}, k = back && back.level === this.lv ? back.key : x.lesson ? x.lesson.key : x.check ? x.check.key : x.exam ? x.exam + '!' : '';
     this.show((this.groups.find(m => m.key === k || m.list.some(x => x.key === k)) || this.groups.find(m => !m.ok) || this.groups[0] || {}).key || '', k);
   },
   // the level as it stands, by its modules; what is missing from earlier levels stands before them
@@ -673,7 +678,7 @@ const PlanPage = {
     if (x.exam) { const up = LV[LV.indexOf(x.exam) + 1], half = halfTest(x.key); return { h: Cab.wide ? `Экзамен|уровня ${x.exam}` : `|${EXAM_LEN}\u00a0заданий по\u00a0всему уровню`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? `Сдано на\u00a0${percent(this.st.exam.k.v, 1)}` : `${capital(Cab.wide ? `${EXAM_LEN}\u00a0заданий, ${testTime(x.key)}` : testTime(x.key))}. ${up ? `Дальше откроется ${up}` : 'Последний в\u00a0программе'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить экзамен' : x.ok ? 'Сдать ещё раз' : 'Начать экзамен', act: 'test', v: x.key, soft: x.ok && !half }] }; }
     if (x.lock) return { h: x.say ? `|${x.say[0]}` : `${Cab.wide ? 'Урок' : ''}|${Cab.wide ? 'на' : 'Урок на'}\u00a0твою тему`, en: !!x.say, a: this.when(x), show: ball, b: [next] };
     if (x.key === '+') return { h: this.own ? `|${capital(this.own)}` : 'О\u00a0чём|поговорим?', a: 'Правило, слова и\u00a0задания подберём под\u00a0твою тему', show: ball, b: [{ ...go, off: this.own.length < 3 }] };
-    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [go, ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Потренироваться', act: 'test', v: '=' + x.key }] : [])] };
+    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [go, ...(hasTheory(x) ? [{ x: 'Теория', act: 'theory', v: x.key }] : []), ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Практика', act: 'test', v: '=' + x.key }] : [])] };
   },
   // a check that has been left
   left(h) { const n = h.qs.length - h.list.length; return `Осталось ${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')} из\u00a0${h.qs.length}`; },

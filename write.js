@@ -239,7 +239,7 @@ function textOn() {
   L.ear = null;
   paintMic();
   openType('', 'say', { quiet: true });
-  if (Live.everReady) { L.notesTo.push(TEXT_RULE); if (L.live) startClock(); }
+  if (Live.everReady && L.live) startClock();
   Live.closing = false;
   Live.tries = 0;
   Live.connect();

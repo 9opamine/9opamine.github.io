@@ -97,10 +97,13 @@ const LESSON = 50;
 const STEP_LEN = {
   lesson: { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 },
   first: { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 },
+  // a rule is taught part by part, each with its drawing, a sentence of the student's own and its tasks: that takes longer
+  lessonRule: { warmup: 4, review: 6, new: 19, practice: 10, speaking: 7, wrapup: 4 },
+  firstRule: { warmup: 7, new: 20, practice: 11, speaking: 8, wrapup: 4 },
   talk: { warmup: 5, speaking: 33, mend: 7, wrapup: 5 }
 };
 const lessonKind = L => L.trial ? 'trial' : L.lesson.talk ? 'talk' : L.first ? 'first' : 'lesson';
-const stepMin = (L, id) => (STEP_LEN[lessonKind(L)] || {})[id] || 0;
+const stepMin = (L, id) => { const k = lessonKind(L); return (STEP_LEN[L.th && L.th.parts.length > 3 && STEP_LEN[k + 'Rule'] ? k + 'Rule' : k] || {})[id] || 0; };
 const stageList = L => STAGES[lessonKind(L)];
 
 // ---------- lesson material ----------
@@ -214,7 +217,7 @@ function prepPack(ls) {
   if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
   const key = packKey(ls), old = S.packs[key], taste = tasteOf();
   if (old && (old.v || 1) >= PACK_V && (old.for || '') === taste) return Promise.resolve(old);
-  if (!packing[key]) packing[key] = makePack(ls).then(pk => {
+  if (!packing[key]) packing[key] = theoryFor(ls).then(() => makePack(ls)).then(pk => {
     S.packs[key] = { ...pk, v: PACK_V, at: Date.now(), ...(taste ? { for: taste } : {}) };
     // a topic of the student's own learns its grammar from the material
     if (ls.ask && !ls.talk) for (const x of [ls, S.wish && S.wish.own, ...S.own]) if (x && x.key === ls.key) x.g = pk.rule.title;
@@ -248,13 +251,14 @@ function reviewTasks() {
   return out;
 }
 // the material as the teacher reads it
-const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
-const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review === 'home' ? ' (was hard in the homework)' : t.review ? ' (a mistake from an earlier lesson)' : ''}`;
+const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', turn: 'change the sentence', answer: 'answer' };
+const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}${t.kick ? `: ${t.kick}` : ''}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review === 'home' ? ' (was hard in the homework)' : t.review ? ' (a mistake from an earlier lesson)' : t.th ? ` (goes with part ${t.th} of the theory)` : ''}`;
 function packText(pk, L) {
   const out = [];
+  if (!pk) return ['Tasks:', ...L.tasks.map((t, i) => taskLine(t, i + 1))].join('\n');
   if (pk.goal) out.push(`Goal: ${pk.goal}`);
   if (pk.scene) out.push(`Scene with the Browns, «${pk.scene.title}»: ${pk.scene.lines.map(x => x.replace(/\*\*/g, '')).join(' / ')}`);
-  out.push(`Rule: ${pk.rule.title}. ${pk.rule.lines.join(' ')}${pk.rule.example ? ` Example: ${pk.rule.example}` : ''}${pk.rule.hook ? ` Memory trick: ${pk.rule.hook}` : ''}`);
+  out.push(`Rule: ${pk.rule.title}. ${L.th ? `You teach it part by part with show_theory: ${L.th.parts.map((p, i) => `${i + 1}) ${bare(p.t)}`).join('; ')}.` : pk.rule.lines.join(' ')}${pk.rule.example ? ` Example: ${pk.rule.example}` : ''}${pk.rule.hook ? ` Memory trick: ${pk.rule.hook}` : ''}`);
   if (pk.table) out.push(`Table "${pk.table.title}": ${[pk.table.cols, ...pk.table.rows].map(r => r.join(' | ')).join('; ')}`);
   if (pk.words.length) out.push(`Words: ${pk.words.map(w => `${w.en} (${w.ru})`).join(', ')}`);
   out.push('Tasks:', ...L.tasks.map((t, i) => taskLine(t, i + 1)));

@@ -56,8 +56,17 @@ class Turn {
   }
   // the task on the screen has a gap: the teacher may be about to read it
   expect(p) { if (p && !this.tasks.some(x => x.p === p)) this.tasks.push({ p, from: this.raw.length }); }
+  // a new piece of speech from Google: after a tool call, or when it goes on after it had ended
+  piece() {
+    this.rep = null;
+    if (this.raw && !/\s$/.test(this.raw)) this.raw += ' ';
+    this.gen = this.raw.length;
+    this.genAt = this.len;
+  }
   say(text) {
     if (!text) return;
+    // Google drops the space between two pieces now and then: «Today,you», «from.Tell me»
+    if (/[\p{L}\p{N}][,.!?;:…»")]+$/u.test(this.raw) && /^\p{L}/u.test(text)) this.raw += ' ';
     this.marks.push({ i: this.raw.length, t: this.len });
     this.raw += text;
     this.read();
@@ -255,33 +264,69 @@ function b64(list) {
 // ---------- the connection to Gemini Live ----------
 // The page itself tells Google where the student's phrase begins and ends (activityStart, activityEnd). A phrase that
 // was said while the connection was down is kept and sent when it is back.
+// A line is short: with every answer Google charges again for all the sound on it, and a long line answers later. So the next
+// one is opened ahead (prepare) and takes over while nobody speaks (swap). What has been said so far it gets in writing.
 const Live = {
-  ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '', wait: [],
-  reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; this.wait = []; },
+  ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0,
+  reset() { Object.assign(this, { ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0 }); },
+  // what the line knows, in short (lineTag in lesson.js)
+  get tag() { return this.ws && this.ws.tag || ''; },
+  open(q) {
+    let ws;
+    try { ws = new WebSocket(WS_URL + q); } catch { return null; }
+    ws.binaryType = 'arraybuffer';
+    const waits = () => !!this.spare && this.spare.ws === ws;
+    ws.onopen = () => {
+      const L = S.L;
+      if (!L || L.ended || (ws !== this.ws && !waits())) return;
+      ws.tag = lineTag(L);
+      ws.send(JSON.stringify({ setup: buildSetup(this.compat, this.everReady) }));
+    };
+    const take = x => { if (ws === this.ws) onMessage(x); else if (waits() && /"setupComplete"/.test(x)) this.spare.ok = true; };
+    ws.onmessage = ev => {
+      const d = ev.data;
+      if (typeof d === 'string') take(d);
+      else if (d instanceof ArrayBuffer) take(new TextDecoder().decode(d));
+      else if (d instanceof Blob) d.text().then(take);
+    };
+    // a line that could not be opened ahead: the old one goes on, a new try comes later
+    ws.onclose = ev => { if (waits()) { this.spare = null; this.spareAt = Date.now(); } else this.onClose(ev, ws); };
+    ws.onerror = () => {};
+    this.lines++;
+    return ws;
+  },
   connect() {
     const L = S.L;
     if (!L || L.ended) return;
     this.ready = false;
     this.closing = false;
     this.wait = [];
+    this.drop();
     const prev = this.ws;
     if (prev && prev.readyState < 2) { try { prev.close(1000); } catch {} }
-    let ws;
-    try { ws = new WebSocket(WS_URL + (this.everReady ? '' : `?need=${L.len || 0}`)); }
-    catch { return fatal('Не получилось подключиться к серверу урока. Проверь интернет.'); }
-    ws.binaryType = 'arraybuffer';
-    this.ws = ws;
-    this.usedHandle = !!this.handle;
-    ws.onopen = () => { if (ws === this.ws) ws.send(JSON.stringify({ setup: buildSetup(this.handle, this.compat) })); };
-    ws.onmessage = ev => {
-      if (ws !== this.ws) return;
-      const d = ev.data;
-      if (typeof d === 'string') onMessage(d);
-      else if (d instanceof ArrayBuffer) onMessage(new TextDecoder().decode(d));
-      else if (d instanceof Blob) d.text().then(x => { if (ws === this.ws) onMessage(x); });
-    };
-    ws.onclose = ev => this.onClose(ev, ws);
-    ws.onerror = () => {};
+    this.ws = this.open(this.everReady ? '' : `?need=${L.len || 0}`);
+    if (!this.ws) fatal('Не получилось подключиться к серверу урока. Проверь интернет.');
+  },
+  prepare() {
+    if (this.spare || !this.ready || Date.now() - this.spareAt < 15000) return;
+    const ws = this.open('');
+    if (ws) this.spare = { ws, ok: false, at: Date.now() };
+  },
+  drop() {
+    const s = this.spare;
+    this.spare = null;
+    if (s) { try { s.ws.close(1000); } catch {} }
+  },
+  // the next line takes over; turns: the lesson so far
+  swap(turns) {
+    const s = this.spare, old = this.ws;
+    if (!s || !s.ok || s.ws.readyState !== 1) return false;
+    this.spare = null;
+    this.ws = s.ws;
+    Object.assign(this, { ready: true, rotate: false, tries: 0, sec: 0, wait: [] });
+    this.tell(turns);
+    try { old && old.close(1000); } catch {}
+    return true;
   },
   onClose(ev, ws) {
     if (ws !== this.ws) return;
@@ -303,8 +348,6 @@ const Live = {
     }
     if (/api[ _-]?key|location|quota|exhausted|credits|billing/i.test(why)) return fatal(explain(why));
     if (this.tries >= 5) return fatal('Связь с преподавателем прервалась. Проверь интернет и продолжи урок.');
-    // the saved session may have expired: after a refusal, start a new one with a short reminder
-    if (!was && this.usedHandle && (this.tries >= 2 || ev.code === 1007 || ev.code === 1008 || /handle|session|resum/i.test(why))) this.handle = null;
     this.tries++;
     paintStatus();
     setTimeout(() => { if (this.ws === ws && S.L === L && !L.ended && !this.closing) this.connect(); }, Math.min(4000, 350 * this.tries));
@@ -316,12 +359,14 @@ const Live = {
     if (queue && this.q.length < 6) this.q.push(text);
     return false;
   },
-  // a note the teacher reads without a word
-  note(text) { return !!text && this.ready && this.send({ clientContent: { turns: [{ role: 'user', parts: [{ text }] }], turnComplete: false } }); },
+  // what the teacher reads without a word: a note, or the lesson so far
+  tell(turns) { return this.send({ clientContent: { turns, turnComplete: false } }); },
+  note(text) { return !!text && this.ready && this.tell([{ role: 'user', parts: [{ text }] }]); },
   begin(note) { if (!this.ready) return; this.wait = []; this.send({ realtimeInput: { activityStart: {} } }); if (note) this.note(note); },
   // two frames in one message: half the traffic for a thirtieth of a second
   audio(pcm) {
     if (!this.ready) return;
+    this.sec += pcm.length / 16000;
     this.wait.push(pcm);
     if (this.wait.length > 1) this.flush();
   },
@@ -338,5 +383,5 @@ const Live = {
     this.send({ realtimeInput: { text } });
     return this.send({ realtimeInput: { activityEnd: {} } });
   },
-  close() { this.closing = true; this.ready = false; this.wait = []; try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
+  close() { this.closing = true; this.ready = false; this.wait = []; this.drop(); try { this.ws && this.ws.close(1000); } catch {} this.ws = null; }
 };

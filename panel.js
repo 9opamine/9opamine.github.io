@@ -14,6 +14,7 @@ const partMini = (name, x) => x ? `<div class="mc-p"><small>${name}</small><p>${
 function miniHTML(it, o = {}) {
   switch (it.k) {
     case 'rule': return rowsMini(it.lines.map(lineMini)) + partMini('Пример', it.example ? txt(it.example) : '') + (o.more ? partMini('Почему так', it.hook ? marked(it.hook) : '') : '');
+    case 'theory': return theoryHTML(it);
     case 'table': return `<div class="tw"><table class="n${it.cols.length}"><thead><tr>${it.cols.map(x => `<th>${txt(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'words': return rowsMini(it.words.map(w => [esc(w.en), `${txt(w.ru)}${o.add ? waddHTML(w.en, w.ru) : ''}`, long2(w.en, w.ru)]), ' wd');
     case 'scene': return rowsMini((it.lines || []).map(x => { const [a, b] = sceneRow(x); return [a, b, a ? 'st' : '']; })) + (o.more ? partMini('Обрати внимание', it.hook ? marked(it.hook) : '') : '');

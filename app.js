@@ -17,7 +17,7 @@ const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a
 const wishTo = o => { const w = { ...(S.wish || {}), ...o }; for (const k in w) if (!w[k]) delete w[k]; S.wish = Object.keys(w).length ? w : null; save(); prepSoon(); };
 // the material of the lesson that is chosen is written ahead, when the choice has settled
 let prepT = 0;
-const prepSoon = () => { clearTimeout(prepT); prepT = setTimeout(() => { if (!S.L) prepPack(nextLesson()); }, 5000); };
+const prepSoon = () => { clearTimeout(prepT); prepT = setTimeout(() => { if (!S.L) { theoryFor(nextLesson()); prepPack(nextLesson()); } }, 5000); };
 
 function toggleAcc(b, now) {
   const it = b.closest('.ac'), on = !it.classList.contains('open');
@@ -44,6 +44,8 @@ const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => open
 // the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
+// the theory of a level and its drawings
+const loadTheory = lv => Promise.all([loadStyle('figure.css'), loadScript('figure.js'), loadScript(`theory/${lv.toLowerCase()}.js`)]);
 const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadSets).catch(() => {}); }, 1600);
 // tests and practice: the scene of the homework, and the sentences of the levels they are about
 // a test needs the cards of the homework, its result the page of a lesson's results
@@ -53,6 +55,12 @@ function openQuiz(v) {
   if (!inside()) return void openEnter();
   const keys = v[0] === '=' ? trainKeys(v) : [], lvs = keys.length ? [...new Set(keys.map(k => k.slice(0, 2)))] : [v.slice(0, 2)], put = () => Quiz.open(v, keys);
   if (typeof Quiz !== 'undefined' && lvs.every(l => BANK[l])) put(); else openPart(() => loadQuiz(lvs), put, 'test', 'Готовлю задания');
+}
+// the theory of a lesson by its parts, without a teacher
+function openTheory(key) {
+  if (!inside()) return void openEnter();
+  const lv = key.slice(0, 2), put = () => { if (theoryOf(key)) Primer.open(key); else Cab.open('plan', lv); };
+  if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadQuiz([lv]), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
 const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
@@ -77,6 +85,7 @@ const ACT = {
   theme(b) { Theme.flip(b); },
   // a check, an exam or a practice
   test(b, v) { openQuiz(v); },
+  theory(b, v) { openTheory(v); },
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
@@ -173,6 +182,8 @@ const CALL = {
   chg(L, b, v) { askChange(v); },
   tab(L, b, v) { const it = L.view.find(x => String(x.uid) === v); seen(L); if (!it) return; L.peek = null; L.front = it; paintBoard(); },
   pin(L, b, v) { pinBoard(v); },
+  // the drawing of the theory once more
+  replay() { const c = $('#b-view')._cur; if (c) Fig.play(c); },
   'win-x'(L, b, v) { closeWin(Number(v)); },
   chip(L, b, v) { L.chip = L.chip === Number(v) ? 0 : Number(v); paintWins(); },
   drawer(L, b, v) { openDrawer(v); },

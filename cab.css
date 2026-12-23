@@ -28,6 +28,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab .en-a:empty{display:none}
 .cb-b{position:relative;display:grid;gap:var(--gp);padding:0 12px 12px}
 .cb-b:empty{display:none}
+.cb-b:has(#cb-tri){grid-template-columns:1fr 1fr}
+.cb-b:has(#cb-tri)>.en-go{grid-column:1/-1}
 .cb-b .en-v{height:var(--h);border-radius:calc(var(--h)/2);background:var(--eb);box-shadow:var(--es);font-size:17.5px}
 .cb-b .en-go:disabled{background:var(--eb);box-shadow:var(--es)}
 .td-o{position:relative;width:min(96cqh,66cqw);height:auto;aspect-ratio:1;overflow:visible}
