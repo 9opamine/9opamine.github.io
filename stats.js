@@ -109,11 +109,7 @@ const Stats = (() => {
       of() {
         const w = Cab.wide ? 18 : 16, mon = back((new Date().getDay() + 6) % 7), list = [];
         for (let i = 0; i < w * 7; i++) { const t = back((w - 1) * 7 - i, mon); list.push({ t, s: t > Date.now() ? -1 : busy(dayIn(t)) }); }
-        // days in a row: today does not break the row while it is still going on
-        const on = t => busy(dayIn(t)) >= 60, keys = Object.keys(S.days).filter(k => on(dayAt(k))).sort();
-        let row = 0, best = 0, run = 0, was = 0;
-        for (let i = on(Date.now()) ? 0 : 1; on(back(i)); i++) row++;
-        for (const k of keys) { const t = dayAt(k); run = was && back(1, t) === was ? run + 1 : 1; best = Math.max(best, run); was = t; }
+        const { n: row, best, keys } = Diary.row();
         return { w, list, row, best, all: keys.length, m: keys.filter(k => dayAt(k) > back(30)).length };
       },
       say: d => d.row > 1 ? [big([d.row, `${nWord(d.row, 'день', 'дня', 'дней')} подряд`]), d.row < d.best ? `лучший результат ${d.best}` : 'лучший результат'] : [big([d.m, nWord(d.m, 'день', 'дня', 'дней')]), `с\u00a0занятиями за\u00a0месяц${d.best > 1 ? `, подряд до\u00a0${d.best}` : ''}`],

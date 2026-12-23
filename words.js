@@ -80,6 +80,9 @@ function setsNow(n = 4, m = dictBy()) {
   for (const [id] of [...last].sort((a, b) => b[1] - a[1]).slice(0, 2)) put(setBy(id), 'начато');
   const lv = courseLevel() || 'A1', next = nextLesson(), ahead = [next, ...route(lv), ...MODS[lv].flatMap(x => x.list)].filter(x => x && x !== TRIAL && !(S.know[x.key] && S.know[x.key].n && x !== next));
   for (const x of ahead) { if (out.length >= n) break; for (const s of setsOf(x)) put(s, x.no ? `урок\u00a0${x.no}` : ''); }
+  // every lesson of the level is behind: what is left on the shelves, the nearest level first
+  const far = s => Math.abs(LV.indexOf(s.lv) - LV.indexOf(lv));
+  if (out.length < n) for (const s of [...SETS.values()].sort((a, b) => far(a) - far(b))) { if (out.length >= n) break; put(s, ''); }
   return out;
 }
 // what a set is counted in, and are its entries too long for two columns of a phone

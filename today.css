@@ -1,0 +1,168 @@
+/* The first page of a student: tiles round the light, all in the unit --z. A tile: its name and the way in on top, one figure or one word, and at the bottom
+   a drawing of its own */
+.cab[data-s=today]{--hot:#e8641f;--ca:.17;--ph:min(54svh,430px)}
+[data-theme=dark] .cab[data-s=today]{--hot:#ff8a4a;--ca:.27}
+.ds{display:grid;gap:var(--gp);grid-template-columns:repeat(2,minmax(0,1fr));--g1:"rep new";--g2:"weak weak" "stat stat";grid-template-areas:"row row" var(--g1) "work mod" "day day" var(--g2);padding-top:var(--gp)}
+.ds[data-few]{--g1:"new new"}
+.ds[data-two]{--g2:"stat weak"}
+.ds-t{--c:#1f6fe0;--c0:rgb(from var(--c) r g b/var(--ca));position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);align-content:start;min-width:0;min-height:calc(196*var(--z));padding:calc(18*var(--z)) calc(19*var(--z)) calc(20*var(--z));border-radius:calc(32*var(--z));background:var(--zb);container-type:inline-size;transition:background-color .3s,transform .5s var(--spring)}
+.ds-t[data-c=row]{--c:var(--hot);grid-area:row}.ds-t[data-c=rep]{grid-area:rep}.ds-t[data-c=new]{grid-area:new}.ds-t[data-c=work]{--c:#6d3be0;grid-area:work}.ds-t[data-c=weak]{--c:#cf2f68;grid-area:weak}.ds-t[data-c=stat]{grid-area:stat}.ds-t[data-c=day]{grid-area:day}.ds-t[data-c=mod]{grid-area:mod}
+[data-theme=dark] .ds-t{--c:#4d9bff}
+[data-theme=dark] .ds-t[data-c=row]{--c:var(--hot)}[data-theme=dark] .ds-t[data-c=work]{--c:#9a78ff}[data-theme=dark] .ds-t[data-c=weak]{--c:#ff6f9f}
+.ds-t.ok{--c:#0b8f55}[data-theme=dark] .ds-t.ok{--c:#40d98a}
+.ds-t h2{grid-area:1/1;min-height:calc(34*var(--z));padding-right:calc(44*var(--z));font-size:calc(17*var(--z));line-height:calc(34*var(--z));font-weight:540;letter-spacing:-.034em;white-space:nowrap}
+/* the whole tile is the button, its arrow shows it */
+.ds-b{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.ds-b i{position:absolute;right:calc(14*var(--z));top:calc(14*var(--z));display:grid;place-items:center;width:calc(40*var(--z));height:calc(40*var(--z));border-radius:50%;background:var(--k2);color:var(--ink);transition:background-color .3s,color .3s,transform .5s var(--spring)}
+.ds-b svg{width:calc(17*var(--z));height:calc(17*var(--z))}
+.ds-t:has(>.ds-b:active){transform:scale(.982)}
+.ds-b:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* a figure with its words */
+.ds-n{display:flex;align-items:flex-end;gap:calc(10*var(--z));min-width:0;padding-top:calc(12*var(--z))}
+.ds-n b{font-size:min(calc(74*var(--z)),38cqw);line-height:.84;font-weight:330;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.ds-n b i{margin-left:.06em;font-size:.5em;font-weight:380;letter-spacing:-.04em;vertical-align:.02em}
+.ds-n b.t{font-size:min(calc(33*var(--z)),17cqw);line-height:1.06;font-weight:400;letter-spacing:-.05em}
+.ds-n span{padding-bottom:.02em;font-size:calc(15*var(--z));line-height:1.18;letter-spacing:-.022em;color:rgb(from var(--ink) r g b/.62)}
+.ds-s{font-size:calc(14.5*var(--z));line-height:1.32;letter-spacing:-.02em;color:rgb(from var(--ink) r g b/.6);text-wrap:pretty}
+.ds-y{font-size:calc(17*var(--z));line-height:1.25;letter-spacing:-.028em;text-wrap:balance}
+/* a row of parts: the done ones are filled */
+.ds-f{align-self:end;display:grid;gap:calc(11*var(--z))}
+.ds-k{display:block;height:calc(6*var(--z));margin-right:-4px;background:linear-gradient(90deg,var(--c) calc(100%*var(--k)/var(--n)),var(--c0) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 4px),transparent 0 calc(100%/var(--n)))}
+/* the week */
+.ds-w{position:relative;z-index:2;align-self:end;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;margin:0 calc(-4*var(--z))}
+.ds-w span{position:relative;display:grid;grid-template-rows:auto auto;justify-items:center;width:100%;color:rgb(from var(--ink) r g b/.62)}
+.ds-w u{padding-bottom:calc(7*var(--z));font-size:calc(12*var(--z));line-height:1;letter-spacing:-.01em;text-decoration:none;color:rgb(from var(--ink) r g b/.46)}
+.ds-w svg{width:min(calc(37*var(--z)),12cqw);height:auto;aspect-ratio:1;transform:rotate(-90deg)}
+.ds-w em{position:absolute;left:0;right:0;bottom:0;display:grid;place-items:center;height:min(calc(37*var(--z)),12cqw);font-size:min(calc(13.5*var(--z)),4.6cqw);line-height:1;font-style:normal;font-weight:460;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ds-w circle{fill:none;stroke:var(--c0);stroke-width:2.6}
+.ds-w circle.on{stroke:var(--c);stroke-linecap:round;stroke-dasharray:var(--p) 1}
+.ds-w .far{opacity:.42}
+.ds-w .now{color:var(--ink)}.ds-w .now u{color:var(--ink)}.ds-w .now em{font-weight:640}
+.cab:not([data-w]) .ds-w{margin-top:calc(20*var(--z))}
+.cab:not([data-w]) .ds-c{height:2.6em}
+.cab:not([data-w]) .ds-u{padding-top:calc(16*var(--z))}
+.cab:not([data-w]) .ds-t[data-c=stat] .ds-n:not(:has(+.ds-f)){flex-direction:column;align-items:flex-start;justify-content:end;gap:calc(9*var(--z))}
+.cab:not([data-w]) .ds-t[data-c=day],.cab:not([data-w]) .ds:not([data-two]) .ds-t:is([data-c=stat],[data-c=weak]){min-height:calc(188*var(--z))}
+/* a ring */
+.ds-o{position:absolute;right:calc(20*var(--z));bottom:calc(20*var(--z));display:grid;place-items:center;width:min(calc(104*var(--z)),42cqw);aspect-ratio:1;color:var(--c)}
+.ds-o>*{grid-area:1/1}
+.ds-o .td-o{width:100%}
+.ds-o .td-o :is(path,circle){fill:none;stroke:var(--c0);stroke-width:13;stroke-linecap:round;opacity:1;transition:none}
+.ds-o .td-o .on{stroke:var(--c)}
+.ds-o circle{transform:rotate(-90deg)}
+.ds-o circle.on{stroke-dasharray:var(--p) 1}
+.ds-o>svg:last-child:not(.td-o){width:36%;height:36%}
+/* a line */
+.ds-l{position:absolute;left:48%;right:calc(25*var(--z));bottom:calc(26*var(--z));height:calc(92*var(--z))}
+.ds-l svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ds-l path{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ds-l .a{stroke:none;fill:var(--c0);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.ds-l i{position:absolute;right:-5px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--zb)}
+/* the words that are due */
+.ds-c{align-self:end;height:3.9em;overflow:hidden;font-size:calc(19*var(--z));line-height:1.3;letter-spacing:-.035em;color:rgb(from var(--ink) r g b/.3);-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.ds-c span{display:inline-block;margin-right:.6em}
+/* one word */
+.ds-e{padding-top:calc(14*var(--z));font-size:min(calc(50*var(--z)),calc(100cqw/(var(--l)*.56)));line-height:1.06;font-weight:360;letter-spacing:-.055em;color:var(--c)}
+.ds-t [data-hue]{--c0:rgb(from var(--c) r g b/var(--ca))}
+.ds-t [data-hue="1"]{--c:#cf2f68}.ds-t [data-hue="2"]{--c:#cc5210}.ds-t [data-hue="3"]{--c:#0b8274}.ds-t [data-hue="4"]{--c:#6a43d6}.ds-t [data-hue="5"]{--c:#3f7f16}
+[data-theme=dark] .ds-t [data-hue]{--c:#62a6ff}
+[data-theme=dark] .ds-t [data-hue="1"]{--c:#ff7da8}[data-theme=dark] .ds-t [data-hue="2"]{--c:#ff9a5e}[data-theme=dark] .ds-t [data-hue="3"]{--c:#3ecfba}[data-theme=dark] .ds-t [data-hue="4"]{--c:#ae93ff}[data-theme=dark] .ds-t [data-hue="5"]{--c:#93d158}
+/* topics with their share */
+.ds-u{grid-row:3;align-self:end;display:grid;gap:calc(17*var(--z));margin:0;padding:0;list-style:none}
+.ds-u li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(7*var(--z)) calc(10*var(--z));font-size:calc(15*var(--z));line-height:1.2;letter-spacing:-.024em}
+.ds-u b{overflow:hidden;font-weight:460;white-space:nowrap;text-overflow:ellipsis}
+.ds-u span{color:rgb(from var(--ink) r g b/.6);font-variant-numeric:tabular-nums}
+.ds-u i{grid-column:1/-1;height:calc(4*var(--z));border-radius:4px;background:linear-gradient(90deg,var(--c) calc(100%*var(--k)),var(--c0) 0)}
+/* the thing for the day lies on the dark, with a glow of its own colour */
+.ds-t[data-c=day]{--c:#6f8cff;--ink:#fff;--eb:rgba(255,255,255,.14);--es:inset 0 1px .5px rgba(255,255,255,.34),inset 0 -1px .5px rgba(255,255,255,.14);color:#fff;background:radial-gradient(110% 120% at 50% 142%,rgb(from var(--c) r g b/.95),rgb(from var(--c) r g b/.32) 46%,transparent 74%),#0b0b10}
+.ds-t[data-c=day][data-k=i]{--c:#ff8a3d}.ds-t[data-c=day][data-k=x]{--c:#ff4f8b}.ds-t[data-c=day][data-k=t]{--c:#16c2a3}.ds-t[data-c=day][data-k=f]{--c:#9a6bff}
+.ds-t[data-c=day] .ds-e{color:#fff}
+.ds-t[data-c=day] .ds-s{color:rgb(255 255 255/.72)}
+.ds-v{position:absolute;right:calc(14*var(--z));top:calc(14*var(--z));z-index:2;display:flex;gap:calc(6*var(--z))}
+.ds-v .en-b{width:calc(40*var(--z));height:calc(40*var(--z));margin:0;color:var(--ink)}
+.ds-v .en-b svg{width:calc(18*var(--z));height:calc(18*var(--z))}
+.ds-t:not([data-c=day]) .ds-v .en-b{background:var(--k2);box-shadow:none}
+.ds-v .wadd[aria-pressed=true]{color:var(--ok)}
+.ds-t[data-c=day] .wadd[aria-pressed=true]{background:#fff;color:#0b0b0d}
+.ds-q{align-self:end;display:grid;gap:calc(5*var(--z))}
+.ds-g{align-self:end}
+/* the wide one says it at the bottom, its words are together */
+.ds-t[data-c=day]{grid-template-rows:auto minmax(0,1fr) auto}
+.ds-t[data-c=day] .ds-e{align-self:end;padding:0 0 calc(9*var(--z))}
+.ds-q .ds-s b{font-weight:560;color:var(--ink)}
+.ds-t.wait{animation:roWait 1.4s ease-in-out infinite alternate}
+/* the module over the ball */
+.ds-m{position:absolute;left:0;right:0;top:calc(-52*var(--u));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:calc(16*var(--u));height:calc(52*var(--u));padding:0 calc(26*var(--u));font-size:calc(16.5*var(--u));letter-spacing:-.026em;font-variant-numeric:tabular-nums}
+.ds-m b{font-weight:560}
+.ds-m .ds-k{--c:var(--ink);--c0:rgb(from var(--ink) r g b/.2);height:calc(6*var(--u))}
+/* the light as a tile */
+.cab[data-w][data-s=today] :is(.cb-w,#cb-main){width:100%}
+.cab[data-w][data-s=today] #cb-main{padding:0}
+.cab[data-w] .ds{--gp:calc(9*var(--u));grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(calc(222*var(--u)),1fr));grid-template-areas:"row light light rep" "work light light new" "stat day day weak";min-height:100vh;min-height:100dvh;padding:var(--m) 0}
+.cab[data-w] .ds>.cb-p{position:relative;inset:auto;grid-area:light;z-index:2;width:auto;height:auto;margin:0}
+.cab[data-w][data-s=today] .cb-m>.cb-i{z-index:1}
+.cab[data-w] .ds>.cb-p>.en-p{border-radius:calc(32*var(--u))}
+.cab[data-w] .ds>.cb-p .cb-o{margin-top:calc(26*var(--u))}
+.cab[data-w] .ds>.cb-p:has(.ds-m) .cb-o{margin-top:calc(59*var(--u))}
+.cab[data-w] .ds>.cb-p .en-h{font-size:calc(56*var(--u))}
+.cab[data-w] .ds>.cb-p .en-h[data-z="2"]{font-size:calc(47*var(--u))}
+.cab[data-w] .ds>.cb-p .en-h[data-z="3"]{font-size:calc(38*var(--u))}
+.cab[data-w] .ds>.cb-p .en-h[data-z="4"]{font-size:calc(31*var(--u))}
+.cab[data-w] .ds>.cb-p .en-a{margin-top:calc(11*var(--u));font-size:calc(17.5*var(--u))}
+.cab[data-w] .ds>.cb-p .cb-q{padding-bottom:calc(26*var(--u))}
+.cab[data-w] .ds>.cb-p .cb-b{padding-bottom:calc(30*var(--u))}
+.cab[data-w] .ds-t{container-type:size;padding:calc(16*var(--u)) calc(22*var(--u)) calc(24*var(--u))}
+.cab[data-w] .ds-t h2{font-size:calc(17.5*var(--u))}
+.cab[data-w] .ds-e{font-size:min(calc(84*var(--u)),calc(100cqw/(var(--l)*.56)));line-height:1}
+.cab[data-w] .ds-l{left:calc(22*var(--u));right:calc(27*var(--u));bottom:calc(28*var(--u));height:min(calc(84*var(--u)),calc(100cqh - 132*var(--u)))}
+.cab[data-w] .ds-u{grid-row:2/-1;align-self:stretch;align-content:space-between;gap:0;padding-top:calc(24*var(--u))}
+.cab[data-w] .ds-u li{gap:calc(9*var(--u)) calc(10*var(--u));font-size:min(calc(16*var(--u)),7.2cqw)}
+.cab[data-w] .ds-s{font-size:calc(15*var(--u))}
+.cab[data-w] .ds-t[data-c=day]{padding:calc(16*var(--u)) calc(28*var(--u)) calc(27*var(--u))}
+.cab[data-w] .ds-t[data-c=day] .ds-e{font-size:min(calc(66*var(--u)),calc(100cqw/(var(--l)*.54)))}
+.cab[data-w] .ds-t[data-c=day] .ds-y{font-size:calc(20*var(--u))}
+.cab[data-w] .ds-t[data-c=day] .ds-s{font-size:calc(16*var(--u))}
+.cab[data-w] .ds-n b:not(.t){font-size:min(calc(88*var(--u)),34cqw)}
+.cab[data-w] .ds-n b.t{font-size:min(calc(38*var(--u)),15cqw)}
+.cab[data-w] .ds-n span{font-size:calc(16*var(--u))}
+/* a tablet that stands: four tiles in a line, the wide ones take two places */
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab[data-s=today]{--z:1.06px}.ds{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"row row rep new" "day day work mod" "weak weak stat stat"}.ds[data-few]{grid-template-areas:"row row new new" "day day work mod" "weak weak stat stat"}}
+/* a phone on its side: the lesson is as high as the screen, a tile is half of it: its figure, and the drawing small beside it */
+@media (min-width:560px) and (max-height:519px){
+.cab[data-w] .ds{--gp:7px;grid-template-rows:repeat(3,max(126px,calc((100dvh - 2*var(--m) - 7px)/2)))}
+.cab[data-w] .ds-t{--z:.86px;--u:.86px;min-height:0;padding:9px 14px 13px;border-radius:24px}
+.cab[data-w] .ds>.cb-p>.en-p{border-radius:28px}
+.cab[data-w] .ds-t h2{font-size:14px}
+.cab[data-w] .ds-b i{right:8px;top:8px;width:32px;height:32px}
+.cab[data-w] .ds-n{padding-top:4px;gap:8px}
+.cab[data-w] .ds-n b:not(.t){font-size:min(54px,34cqw)}
+.cab[data-w] .ds-n b.t{font-size:22px}
+.cab[data-w] .ds-n span{font-size:12.5px}
+.cab[data-w] .ds-e{padding-top:8px;font-size:min(44px,calc(100cqw/(var(--l)*.58)))}
+.cab[data-w] :is(.ds-c,.ds-g,.ds-w u,.ds-w em,.ds-f .ds-s){display:none}
+.cab[data-w] .ds-w svg{width:13px}
+.cab[data-w] .ds-w circle{stroke-width:7}
+.cab[data-w] .ds-o{right:12px;bottom:12px;width:36px}
+.cab[data-w] .ds-l{left:56%;right:18px;bottom:16px;height:34px}
+.cab[data-w] .ds-u{padding-top:6px}
+.cab[data-w] .ds-u li{font-size:12.5px}
+.cab[data-w] .ds-u i{display:none}
+.cab[data-w] .ds-t[data-c=day]{padding:9px 18px 14px}
+.cab[data-w] .ds-t[data-c=day] .ds-e{padding-bottom:5px;font-size:min(34px,calc(100cqw/(var(--l)*.56)))}
+.cab[data-w] .ds-t[data-c=day] .ds-y{font-size:14.5px}
+.cab[data-w] .ds-t[data-c=day] .ds-s{font-size:12.5px}
+.cab[data-w] .ds-q{gap:2px}
+.cab[data-w] .ds-v{right:8px;top:8px}
+.cab[data-w] .ds-v .en-b{width:32px;height:32px}
+.cab[data-w] .ds>.cb-p .cb-o{margin-top:12px}
+.cab[data-w] .ds>.cb-p .en-h{font-size:27px}.cab[data-w] .ds>.cb-p .en-h[data-z="2"]{font-size:23px}.cab[data-w] .ds>.cb-p .en-h:is([data-z="3"],[data-z="4"]){font-size:19px}
+.cab[data-w] .ds>.cb-p .en-a{margin-top:4px;font-size:13.5px}
+.cab[data-w] .ds>.cb-p .cb-q{padding-bottom:12px}
+.cab[data-w] .ds>.cb-p .cb-b{padding:0 12px 12px}
+}
+/* the tiles come up one after another from the lesson outwards */
+.rise .ds-t{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+.rise .ds-t:is([data-c=work],[data-c=new]){--t:50ms}.rise .ds-t[data-c=day]{--t:80ms}.rise .ds-t:is([data-c=stat],[data-c=weak],[data-c=mod]){--t:110ms}
+.rise>.ds-t.wait{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards,roWait 1.4s .9s ease-in-out infinite alternate}
+@media (hover:hover){.ds-t:has(>.ds-b:hover){background:color-mix(in oklab,var(--ink) 3.5%,var(--zb))}.ds-t:has(>.ds-b:hover) .ds-b i{background:var(--solid);color:var(--on)}}
+@media (prefers-reduced-motion:reduce){.rise .ds-t{animation:none}}
