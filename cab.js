@@ -3,6 +3,9 @@
 // living light says one thing and has one button, and beside it, or under it on a phone, stands one plain list of rows. From page
 // to page the light goes to its new place, the words change one after another, the rows come from behind their lines.
 
+// how long a title is, so how large it can be: 1 is the largest
+const longOf = x => { const n = x.replace(/[|\u00ad]/g, ' ').trim().length; return n < 15 ? 1 : n < 27 ? 2 : n < 45 ? 3 : 4; };
+
 // words go and come one after another ("Per Word Crossfade" of SmoothUI, MIT, see LICENSES.md)
 function swapText(el, x, still = false) {
   x = String(x);
@@ -116,7 +119,7 @@ const Today = {
 // phone; in the plan of a phone it lies in the list itself. From place to place it goes, never blinks
 const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
 const Cab = {
-  s: '', wide: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0,
+  s: '', wide: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
   // each page is a screen of its own for the history of the browser
   as: { today: 'home', plan: 'plan', words: 'words', me: 'me' },
   html() {
@@ -132,21 +135,30 @@ const Cab = {
     const first = !$('.cab'), lit = this.lit;
     if (S.wish && S.wish.trial) S.wish = null;
     if (first) { this.close(); Land.close(); screenIn(this.as[s]); this.put(); }
-    this.soft = !!lit;
+    this.soft = !!lit; this.late = !!(lit && lit.at);
+    if (this.late) lit.orb.soft(1900);
     this.go(s, first, sub);
     this.soft = false;
-    if (lit) this.arrive();
+    if (lit) this.arrive(lit.at);
     Theme.put();
   },
-  // out of the sign-in: the light is here already, everything else comes to it
-  arrive() {
-    const up = (x, d, y, z = 0) => x && move(x, [{ opacity: 0, transform: `translate3d(${z}px,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, fill: 'backwards' });
+  // Out of the sign-in: the light is here already, everything else comes to it. at: where the title, the line under it and the button
+  // stood, and what they said: then these are the same ones, the title comes down to its place and the button stays under the hand
+  arrive(at) {
+    const T = at ? 760 : 220, up = (x, d, y, z = 0) => x && move(x, [{ opacity: 0, transform: `translate3d(${z}px,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, fill: 'backwards' });
     app.classList.remove('in');
-    up($('.cb-z'), 320, -20);
-    up($('#cb-q'), 220, 46);
-    up($('#cb-b'), 320, 40);
-    up($('#cb-nav'), 420, 40);
-    up($('#dk'), 420, 0, -60);
+    move($('.cb-z'), [{ opacity: 0, transform: 'translate3d(-50%,-20px,0)' }, { opacity: 1, transform: 'translate3d(-50%,0,0)' }], { duration: 760, delay: T + 100, fill: 'backwards' });
+    up($('#cb-nav'), T + 200, 40);
+    up($('#dk'), T + 200, 0, -60);
+    if (!at) { up($('#cb-q'), T, 46); up($('#cb-b'), T + 100, 40); return; }
+    const h = $('#cb-h').getBoundingClientRect(), g = $('#cb-go'), b = g.getBoundingClientRect(), soft = { duration: 1300, delay: 260, easing: 'cubic-bezier(.55,0,.1,1)', fill: 'backwards' }, mid = r => r.left + r.width / 2;
+    move($('.cab'), [{ backgroundColor: at.gd }, { backgroundColor: getComputedStyle($('.cab')).backgroundColor }], soft);
+    move($('#cb-q'), [{ transform: `translate3d(${mid(at.h) - mid(h)}px,${at.h.top - h.top}px,0)` }, { transform: 'none' }], soft);
+    move(g, [{ width: at.go.width + 'px', transform: `translate3d(${mid(at.go) - mid(b)}px,${at.go.top - b.top}px,0)` }, { width: b.width + 'px', transform: 'none' }], soft);
+    for (const [e, was, ms] of [[$('#cb-a'), at.a, 760], [g.firstElementChild, at.x, 980]]) { const x = e._x; e.replaceChildren(); e._x = null; swapText(e, was, true); setTimeout(() => { if (e.isConnected && e._x === was) swapText(e, x); }, ms); }
+    // the ball grows where the panel has fallen to dust
+    this.late = true;
+    setTimeout(() => { this.late = false; this.size(); }, 940);
   },
   // the frame is laid. The light is a file of its own, or it has come along from the page before
   put() {
@@ -293,8 +305,8 @@ const Cab = {
   lay(l, li, now) { if (now) l.style.transition = 'none'; l.style.transform = `translate3d(0,${li.offsetTop}px,0)`; l.style.height = li.firstElementChild.offsetHeight + 'px'; if (now) { l.getBoundingClientRect(); l.style.transition = ''; } },
   // what the page says about itself: the words in the light, what stands over them, the buttons
   paint(now, l = pageOf(this.s).light()) {
-    const h = $('#cb-h'), n = l.h.replace(/[|\u00ad]/g, ' ').trim().length;
-    h.dataset.z = n < 15 ? 1 : n < 27 ? 2 : n < 45 ? 3 : 4;
+    const h = $('#cb-h');
+    h.dataset.z = longOf(l.h);
     if (l.en) h.lang = 'en'; else h.removeAttribute('lang');
     swapText(h, l.h, now);
     swapText($('#cb-a'), l.a || '', now);
@@ -361,7 +373,7 @@ const Cab = {
     const r = c.getBoundingClientRect(), free = o.offsetHeight;
     // half the height of the ball and of the glass in their own units
     const k = Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
-    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 44, lx: 0, ly: free ? p.height / 2 - o.offsetTop - free / 2 : 0, k: this.show === 'none' || k < 0.3 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0 }, still);
+    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 44, lx: 0, ly: free ? p.height / 2 - o.offsetTop - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.3 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0 }, still);
     box.style.setProperty('--ball', `${(k * 1.12 * 104).toFixed(1)}px`);
   },
   // the lens of the bar stands under the page that is open
@@ -635,7 +647,7 @@ Object.assign(LAND, {
   'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); pickSet(b.parentElement, S.aim); prepSoon(); Me.names(); },
   'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return; S.likes = on ? [...l, v] : l; save(); pickSet(b.parentElement, S.likes); prepSoon(); Me.names(); },
   'me-ans'(b, v) { S.answer = v; save(); pickSet(b.parentElement, v); swapText($('#me-an'), ansAbout()); Me.names(); },
-  'me-who'(b, v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Me.names(); },
+  'me-who'(b, v) { const o = b.querySelector('.orb'); if (S.teacher !== v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Me.names(); } if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, x => { o.style.scale = 1 + x * 0.2; }, () => { o.style.scale = ''; }); },
   'me-look'(b, v) { S.theme = v; save(); Theme.put(); pickSet(b.parentElement, v); Me.names(); }
 });
 

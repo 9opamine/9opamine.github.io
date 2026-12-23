@@ -191,6 +191,81 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 }
 @media (hover:hover){.en-e:hover{color:var(--ink)}}
 
+/* ---------- the whole window is the light: the question stands in it, the answers lie on one panel of glass, at the foot or in the
+   very middle ---------- */
+.ent{--kg:rgba(255,255,255,.5);--tg:rgba(255,255,255,.58)}
+[data-theme=dark] .ent{--kg:rgba(13,12,24,.5);--tg:rgba(255,255,255,.1)}
+.en-k{transition:background-color .7s,box-shadow .7s}
+.ent[data-full]{--pi:8px;--lo:10px;--pw:calc(100% - 2*(var(--pi) + var(--lo)));--fc:var(--tg);--pr:calc(var(--rad) - var(--lo));column-gap:0;
+grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b ." auto ". . ." calc(var(--pi) + var(--lo))/minmax(0,1fr) minmax(0,var(--pw)) minmax(0,1fr);padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--m) + var(--sab))}
+.ent[data-full=mid]{grid-template:"t t t" minmax(0,1fr) ". q ." auto ". g ." auto ". b ." auto ". . ." minmax(0,1fr)/minmax(0,1fr) minmax(0,var(--pw)) minmax(0,1fr)}
+.ent[data-full=end]{grid-template:"q q q" minmax(0,1fr) ". g ." auto ". b ." minmax(0,1fr)/minmax(0,1fr) minmax(0,var(--pw)) minmax(0,1fr)}
+.ent[data-full] .en-p{grid-area:1/1/-1/-1}
+.ent[data-full] .en-k{display:block;grid-area:4/2/6/3;margin:calc(-1*var(--pi));border-radius:var(--pr);background:var(--kg);box-shadow:var(--es)}
+.ent[data-full=mid] .en-k{grid-area:2/2/5/3}
+.ent[data-full=end] .en-k{grid-area:2/2/3/3}
+.ent[data-full] .en-f{display:contents;position:static}
+.ent[data-full] .en-g{grid-area:g;width:auto;min-height:0}
+.ent[data-full] .en-d{grid-area:b;width:auto;margin-top:var(--gp);padding:0}
+.ent[data-full=end] .en-d{grid-column:1/-1;align-self:end;padding:0 12px 12px}
+.ent[data-full] .en-t{grid-area:1/1/2/-1;align-self:start;width:auto;justify-self:stretch;margin:10px 10px 0;grid-template-columns:48px minmax(0,1fr) 48px}
+.ent[data-full] .en-c{grid-column:2;justify-items:center}
+.ent[data-full] .en-t .thb{grid-column:3}
+.ent[data-full] :is(.en-t .en-b,.en-r){background:var(--eb);box-shadow:var(--es)}
+.ent[data-full] .en-x{grid-area:1/1;align-self:start;justify-self:start;margin:10px 0 0 10px}
+.ent[data-full].en-bk .en-x{visibility:hidden}
+.ent[data-full] .en-q{width:auto;justify-self:stretch;padding:16px 16px 0}
+.ent[data-full=mid] .en-q{padding:12px 10px 16px}
+.ent[data-full=end] .en-q{align-self:center;margin-top:0;padding:0 18px}
+.ent[data-full=mid] .en-o{grid-area:1/1/2/-1;margin-top:66px}
+.ent[data-full=end] .en-o{grid-area:1/1/-1/-1}
+.ent[data-full] .en-y,.ent[data-full] .en-n{display:none}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){
+.ent[data-full]{--pi:12px;--lo:16px;--pr:42px;--pw:min(100% - 56px,700px)}
+.ent[data-full] .en-t{margin:16px 16px 0}.ent[data-full] .en-x{margin:16px 0 0 16px}
+.ent[data-full] .en-r{width:320px}
+.ent[data-full=end] .en-d{justify-self:center;width:300px;padding:0 0 16px}
+.ent[data-full] .en-q{padding-top:26px}
+}
+@media (min-width:900px) and (min-height:520px){
+.ent[data-full]{--pi:calc(12*var(--u));--lo:calc(26*var(--u));--pr:calc(40*var(--u));--pw:calc(872*var(--u))}
+.ent[data-full] .en-t{grid-template-columns:calc(50*var(--u)) minmax(0,1fr) calc(50*var(--u));margin:calc(26*var(--u)) calc(26*var(--u)) 0}
+.ent[data-full] .en-r{width:calc(320*var(--u))}
+.ent[data-full] .en-x{margin:calc(26*var(--u)) 0 0 calc(26*var(--u))}
+.ent[data-full] .en-q{padding-top:calc(30*var(--u))}
+.ent[data-full=mid] .en-q{padding:calc(18*var(--u)) calc(20*var(--u)) calc(24*var(--u))}
+.ent[data-full=end] .en-q{padding:0 calc(34*var(--u))}
+.ent[data-full=end] .en-d{justify-self:center;width:calc(330*var(--u));padding:0 0 calc(58*var(--u))}
+}
+@media (min-width:560px) and (max-height:519px){
+.ent[data-full]{--pi:7px;--lo:8px;--pr:26px;--pw:min(100% - 30px,760px)}
+.ent[data-full] .en-t{margin:8px 8px 0;grid-template-columns:44px minmax(0,1fr) 44px}
+.ent[data-full] .en-r{width:240px}
+.ent[data-full] .en-x{margin:8px 0 0 8px}
+.ent[data-full] .en-q{padding-top:8px}
+.ent[data-full=mid] .en-q{padding:6px 10px 10px}
+.ent[data-full=end] .en-q{padding:0 24px}
+.ent[data-full=end] .en-d{--h:44.8px;justify-self:center;width:231px;padding:0 0 12px}
+.ent[data-full=end] .en-go{font-size:14.5px}
+}
+
+/* the last of them has the title of the first page, as large as there */
+.ent[data-full=end] .en-h{max-width:100%;font-size:var(--t1);overflow-wrap:anywhere}
+.ent[data-full=end] .en-h[data-z="2"]{font-size:var(--t2)}
+.ent[data-full=end] .en-h[data-z="3"]{font-size:var(--t3)}
+.ent[data-full=end] .en-h[data-z="4"]{font-size:var(--t4);line-height:1.1}
+.ent[data-full=end] .en-a{margin-top:9px}
+.ent[data-full=end] :is(.en-t,.en-x){visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+@media (min-width:900px) and (min-height:520px),(min-width:560px) and (max-height:519px){
+.ent[data-full=end] .en-h{max-width:min(100%,14em);line-height:1}
+.ent[data-full=end] .en-h[data-z="4"]{line-height:1.07}
+}
+@media (min-width:900px) and (min-height:520px){.ent[data-full=end] .en-a{margin-top:calc(20*var(--u));font-size:calc(20*var(--u))}}
+
+/* the frame that keeps what goes away */
+.ent.en-old{position:fixed;inset:0;z-index:1;display:block;height:auto;padding:0;background:none;overflow:visible;pointer-events:none}
+.en-old :is(.en-u,.sx i){animation:none}
+
 /* on the way into the profile only the light is left */
 .en-off{z-index:80}
 .en-off>:not(.en-l),.en-off :is(.en-g,.en-d){opacity:0;transition:opacity .26s}

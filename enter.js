@@ -157,7 +157,7 @@ function wrongText(r) {
 const Enter = {
   mail: '', pw: '',
   html() {
-    return `<div class="screen ent" style="${tv(teacher())}"><i class="en-p" id="ent-pn"></i><i class="en-k"></i><canvas class="en-l" id="ent-l" aria-hidden="true"></canvas>
+    return `<div class="screen ent" style="${tv(teacher())}"><i class="en-p" id="ent-pn"></i><canvas class="en-l" id="ent-l" aria-hidden="true"></canvas><i class="en-k" id="ent-k"></i>
       <button class="en-b en-x" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
       <header class="en-t"><button class="en-b en-w" id="ent-w" type="button" data-act="ent-go" aria-label="Назад" hidden>${IC.chevL}</button><div class="en-c" id="ent-c"></div>${themeBtn('en-b')}</header>
       <div class="en-o" id="ent-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="en-y" id="ent-y" aria-hidden="true">${LOGO}</div>
@@ -209,31 +209,56 @@ const Enter = {
     const box = $('.ent'), H = box ? box.clientHeight : 0, g = this.orb;
     if (!H) return;
     box.dataset.low = box.clientWidth > 559 ? 0 : H < 340 ? 2 : H < 480 ? 1 : 0;
+    $('#ent-o').dataset.m = this.show;
     if (!g || !g.ok) return;
-    const a = box.getBoundingClientRect(), p = $('#ent-pn').getBoundingClientRect(), o = $('#ent-o').getBoundingClientRect(), wide = p.height > a.height * 0.9, k = Math.min((o.height - (wide ? 0 : 30)) / (wide ? 290 : 116), p.width * (wide ? 0.42 : 0.46) / 126, wide ? 4.4 : 1.75);
-    g.place({ x: p.left - a.left + p.width / 2, y: p.top - a.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle($('#ent-pn')).borderTopLeftRadius) || 44, lx: 0, ly: p.top + p.height / 2 - o.top - o.height / 2, k: this.show === 'none' || k < 0.42 ? 0 : k * (this.show === 'ball' ? 1.12 : 1), mo: this.show === 'ball' ? 1 : 0 }, !this.sized);
+    const a = box.getBoundingClientRect(), p = $('#ent-pn').getBoundingClientRect(), o = $('#ent-o').getBoundingClientRect(), full = !!box.dataset.full, wide = !full && p.height > a.height * 0.9;
+    const m = box.dataset.full === 'low' ? this.room() : null, k = m ? Math.min(m.h * 0.7 / 116, p.width * 0.4 / 126, 3.6) : Math.min((o.height - (wide ? 0 : 30)) / (wide ? 290 : 116), p.width * (wide ? 0.42 : 0.46) / 126, wide ? 4.4 : 1.75);
+    g.place({ x: p.left - a.left + p.width / 2, y: p.top - a.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle($('#ent-pn')).borderTopLeftRadius) || 44, lx: 0, ly: m ? -m.y : p.top + p.height / 2 - o.top - o.height / 2, k: this.show === 'none' || this.late || k < 0.36 ? 0 : k * (this.show === 'ball' ? 1.12 : 1), mo: this.show === 'ball' ? 1 : 0 }, !this.sized);
+    if (this.step && this.step.o.laid) this.step.o.laid();
     this.sized = true;
   },
   // a computer: the light stands beside the card and has a lot of room
   get wide() { return window.matchMedia('(min-width:900px) and (min-height:520px)').matches; },
+  // the unit of its sizes (--u in kit.css)
+  get u() { return this.wide ? Math.max(0.9, Math.min(window.innerWidth / 1440, window.innerHeight / 860, 1.9)) : 1; },
+  // the panel of the answers as it will stand when everything has come to its place, from the middle of the light
+  card() {
+    const pi = parseFloat(getComputedStyle($('#ent-k')).marginTop) * -1 || 0, g = $('#ent-f'), b = $('#ent-b'), q = $('#ent-q'), p = $('#ent-pn'), a = $('.ent').dataset.full === 'mid' ? q : g, z = $('.ent').dataset.full === 'end' ? g : b;
+    const top = a.offsetTop - pi, low = z.offsetTop + z.offsetHeight + pi;
+    return { w: g.offsetWidth + pi * 2, h: low - top, y: (top + low) / 2 - p.offsetTop - p.offsetHeight / 2 };
+  },
+  // the free place between the words and that panel, in the same measure
+  room() { const q = $('#ent-q'), p = $('#ent-pn'), k = this.card(), top = q.offsetTop + q.offsetHeight - p.offsetTop - p.offsetHeight / 2, low = k.y - k.h / 2; return { y: (top + low) / 2, h: Math.max(0, low - top) }; },
   hit(more = true) { if (this.orb) this.orb.hit(more ? 1 : 0.4); },
 
   // ---------- one question ----------
   // o: { h, sub, f (the field), b (the word on the button), note (small, at the foot of the card),
   //   tabs ('in' or 'new'), at ([which, of how many]), back (the name of the way back), low: [[text, name]] other ways,
-  //   show ('ball', 'none' or the glass), hero (what stands in the light instead of it), check(v) → { err } or the answer }
+  //   show ('ball', 'none' or the glass), hero (what stands in the light instead of it), check(v) → { err } or the answer,
+  //   full: the light takes the whole window and the answers lie on one panel, 'low' at its foot, 'mid' in the very middle,
+  //   'end' in the middle with the button at the foot; laid(): called when the sizes are known }
   // gives { v, r } when the check has let it through, or { go: name } when another way was chosen
   ask(o) {
     const run = this.run;
     return new Promise(ok => {
-      const back = !!this.step, box = $('.ent'), parts = back ? ['#ent-q', '#ent-b'].map(x => ({ el: $(x), at: $(x).getBoundingClientRect() })) : [];
+      const back = !!this.step, box = $('.ent'), was = back ? this.places() : null, full = o.full || '';
+      this.old = was && { ...was, f: box.dataset.f, full: box.dataset.full || '', ask: box.classList.contains('en-ask'), low: box.dataset.low };
+      const far = this.far = !!was && this.old.full !== full, q0 = (far || (was && this.old.f === 'hi')) && $('#ent-q').cloneNode(true);
       this.step = { o, ok: x => { if (this.run === run && run) ok(x); }, n: (this.step ? this.step.n : 0) + 1 };
       this.busy = false;
       const l = $('.ent-n');
       if (l) ACT['ent-n'](l);
+      // a word that stands in the light goes first, then the glass comes to its place
+      const word = !!was && !!this.orb && !!this.orb.type && this.orb.type.on > 0;
+      if (word) this.orb.write([]);
       box.dataset.f = o.f || '';
-      box.classList.toggle('en-ask', !!o.at);
+      if (full) box.dataset.full = full; else delete box.dataset.full;
+      box.classList.toggle('en-ask', !!o.at && !full);
+      // another scene: the words begin when the title is near its new place
+      $('#ent-q').style.setProperty('--dl', far ? '330ms' : was && this.old.f === 'hi' ? '300ms' : was ? '140ms' : '70ms');
       this.top(o, !back);
+      // out of its scene the old title goes with it, the new one begins anew
+      if (q0) { q0.style.cssText = 'width:100%;height:100%;margin:0'; if (this.old.f !== 'hi') this.leave(q0, was.q, '', 150); for (const x of ['#ent-h', '#ent-s']) { const e = $(x); e.replaceChildren(); e._x = ''; } }
       swapText($('#ent-h'), o.h, !back);
       this.say(o.sub || '', false, !back);
       const nt = $('#ent-nt');
@@ -242,19 +267,84 @@ const Enter = {
       if (!y.querySelector('.logo')) y.innerHTML = LOGO;
       this.hero(o, !back);
       this.put(o, back);
-      const b = $('#ent-b'), low = (o.low || []).filter(Boolean), word = `<span>${''}</span><i>${IC.arrow}</i>`;
-      b.innerHTML = `${o.b ? o.link ? `<a class="en-go" id="ent-go" href="${esc(o.link)}">${word}</a>` : `<button class="en-go${o.red ? ' red' : ''}" id="ent-go" type="submit">${word}</button>` : ''}${o.ways ? '<div class="en-j" id="ent-j" hidden></div>' : ''}${low.length ? `<div class="en-j">${low.map(([x, v]) => `<button class="en-v" type="button" data-act="ent-go" data-v="${v}">${x}</button>`).join('')}</div>` : ''}`;
-      if (o.b) this.btn({ x: o.b, ic: o.ic, soft: o.soft, off: o.off, v: o.bv }, true);
-      // the application opens over the page; when the student is back, the next question is here
-      if (o.link) b.firstElementChild.addEventListener('click', () => { const s = this.step; setTimeout(() => { if (this.step === s) s.ok({ v: '' }); }, 900); });
-      if (o.ways) this.ways(o);
+      this.foot(o, back);
+      clearTimeout(this.wake);
+      this.late = far || word;
+      if (this.late) this.wake = setTimeout(() => { this.late = false; if (this.step) this.size(); }, 300);
       this.size();
-      for (const q of parts) {
-        if (q.el._go) q.el._go.cancel();
-        const r = q.el.getBoundingClientRect(), dx = q.at.left + q.at.width / 2 - r.left - r.width / 2, dy = q.el.id === 'ent-q' ? q.at.bottom - r.bottom : q.at.top - r.top;
-        q.el._go = Math.abs(dx) + Math.abs(dy) > 1 ? move(q.el, [{ transform: `translate3d(${dx}px,${dy}px,0)` }, { transform: 'none' }], { duration: 560 }) : null;
-      }
+      if (was) this.fly(was, far);
+      this.old = null;
     });
+  },
+  // the large button and what stands beside it. A button that goes on being one stays the same, only its words change
+  foot(o, back) {
+    const b = $('#ent-b'), low = (o.low || []).filter(Boolean), one = !!o.b && !o.link && !o.red && !o.ways && !low.length, old = one && back && b.children.length === 1 && $('#ent-go'), word = `<span></span><i>${IC.arrow}</i>`;
+    if (old && old.matches('button:not(.red)')) {
+      const gone = old.getAnimations().filter(a => a.effect && a.effect.getTiming().fill === 'forwards');
+      old.classList.remove('busy');
+      for (const a of gone) a.cancel();
+      if (gone.length) move(old, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 160, fill: 'backwards' });
+      return this.btn({ x: o.b, ic: o.ic, soft: o.soft, off: o.off, v: o.bv });
+    }
+    const was = b.querySelector('.en-go');
+    if (was && !o.b && back && this.old) this.leave(was, this.old.go, 'en-d', 140);
+    b.innerHTML = `${o.b ? o.link ? `<a class="en-go" id="ent-go" href="${esc(o.link)}">${word}</a>` : `<button class="en-go${o.red ? ' red' : ''}" id="ent-go" type="submit">${word}</button>` : ''}${o.ways ? '<div class="en-j" id="ent-j" hidden></div>' : ''}${low.length ? `<div class="en-j">${low.map(([x, v]) => `<button class="en-v" type="button" data-act="ent-go" data-v="${v}">${x}</button>`).join('')}</div>` : ''}`;
+    if (o.b) this.btn({ x: o.b, ic: o.ic, soft: o.soft, off: o.off, v: o.bv }, true);
+    // the application opens over the page; when the student is back, the next question is here
+    if (o.link) b.firstElementChild.addEventListener('click', () => { const s = this.step; setTimeout(() => { if (this.step === s) s.ok({ v: '' }); }, 900); });
+    if (o.ways) this.ways(o);
+  },
+  // where everything stands now, as it is seen
+  places() {
+    const r = x => { const e = $(x); return e ? e.getBoundingClientRect() : null; };
+    return { q: r('#ent-q'), b: r('#ent-b'), go: r('#ent-go'), k: r('#ent-k'), c: r('#ent-c'), w: r('#ent-w'), x: r('.en-x'), th: r('.en-t .thb'), g: r('#ent-f'), o: r('#ent-o'), p: r('#ent-pn'), a: r('.ent'), cw: r('#ent-c > *') };
+  },
+  // Everything goes to its new place from where it was. Within a scene that is quick; from scene to scene the card itself changes
+  // its place and its shape, the light flows under it, and all of it starts and stops softly together
+  fly(was, far) {
+    const T = far ? { duration: 860, easing: 'cubic-bezier(.45,0,.1,1)' } : { duration: 560 }, at = {}, el = { q: $('#ent-q'), b: $('#ent-b'), go: $('#ent-go'), k: $('#ent-k'), c: $('#ent-c'), w: $('#ent-w'), x: $('.en-x'), th: $('.en-t .thb') };
+    for (const a of this.going || []) a.cancel();
+    this.going = [];
+    for (const k in el) at[k] = el[k] ? el[k].getBoundingClientRect() : null;
+    // 'add' keeps what only moves on the same clock as the panel, whose size changes too: nothing runs ahead of it
+    const go = (e, frames, o = T) => { const a = move(e, frames, frames.every(f => f.transform && f.opacity == null) ? { ...o, composite: 'add' } : o); if (a) this.going.push(a); return a; }, mid = r => r.left + r.width / 2, some = r => r && r.width > 0;
+    const shift = (k, dy) => { const a = was[k], z = at[k]; if (!some(a) || !some(z)) return; const dx = mid(a) - mid(z), y = dy(a, z); if (Math.abs(dx) + Math.abs(y) > 0.6) go(el[k], [{ transform: `translate3d(${dx}px,${y}px,0)` }, { transform: 'none' }]); };
+    if (!far) shift('q', (a, z) => a.bottom - z.bottom);
+    shift('b', (a, z) => a.top - z.top);
+    for (const k of ['c', 'w', 'th', 'x']) if (some(was[k]) && some(at[k]) && Math.abs(mid(was[k]) - mid(at[k])) > 300 && k !== 'c') go(el[k], [{ opacity: 0 }, { opacity: 1 }], { duration: 480, delay: 320, fill: 'backwards' }); else shift(k, (a, z) => a.top - z.top);
+    // the button and the scale keep their middle and change their width
+    for (const [k, e] of [['go', el.go], ['c', el.c.firstElementChild]]) { const a = k === 'c' ? this.old.cw : was[k], z = k === 'c' ? e && e.getBoundingClientRect() : at[k]; if (e && some(a) && some(z) && Math.abs(a.width - z.width) > 1) go(e, [{ width: a.width + 'px', marginLeft: (z.width - a.width) / 2 + 'px' }, { width: z.width + 'px', marginLeft: '0px' }]); }
+    if (!far || calmMotion()) return;
+    // the card. On a phone the ground under the light becomes the panel, and the other way round
+    const a = was.a, ground = r => ({ left: a.left, right: a.right, width: a.width, top: r.bottom, height: a.bottom - r.bottom }), k0 = some(was.k) ? was.k : ground(was.p), shown = some(at.k), p1 = $('#ent-pn').getBoundingClientRect(), k1 = shown ? at.k : ground(p1), from = some(was.k);
+    const c = document.createElement('i'), s = r => ({ left: r.left - a.left + 'px', top: r.top - a.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    c.className = 'en-k';
+    c.style.cssText = 'display:block;position:absolute;inset:auto;margin:0;grid-area:auto;background:var(--kg)';
+    el.k.after(c);
+    el.k.style.visibility = 'hidden';
+    const m = go(c, [{ ...s(k0), opacity: from ? 1 : 0, ...(from ? {} : { borderRadius: '0px' }) }, { opacity: 1, offset: from ? 0.01 : 0.2 }, { ...s(k1), opacity: shown ? 1 : 0, ...(shown ? {} : { borderRadius: '0px' }) }]), gone = () => { c.remove(); if (!$('.ent') || !$('.ent').querySelector('.en-k[style*="absolute"]')) el.k.style.visibility = ''; };
+    if (m) { m.onfinish = gone; m.oncancel = gone; } else gone();
+    // what comes lies on the card, so it comes with it; what was on the card goes out with it
+    const by = [mid(k0) - mid(k1), k0.top + k0.height / 2 - k1.top - k1.height / 2];
+    if (shown) for (const x of [$('#ent-f'), $('.ent').dataset.full === 'mid' && $('#ent-q')]) if (x) go(x, [{ transform: `translate3d(${by[0]}px,${by[1]}px,0)` }, { transform: 'none' }]);
+    if (this.ghosts) for (const h of this.ghosts) go(h, [{ transform: 'none' }, { transform: `translate3d(${-by[0]}px,${-by[1]}px,0)` }]);
+  },
+  // What goes away stays where it stood and as it looked, whatever the new question says about it: a frame of its own keeps it
+  leave(e, r, cls, ms = 170) {
+    const o = this.old, g = document.createElement('div'), h = document.createElement('div');
+    if (!o || !r || !r.width || calmMotion()) return e.remove();
+    g.className = `ent en-old${o.ask ? ' en-ask' : ''}`;
+    g.dataset.f = o.f || ''; g.dataset.low = o.low || 0;
+    if (o.full) g.dataset.full = o.full;
+    g.inert = true;
+    h.className = cls;
+    h.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0`;
+    g.style.cssText = $('.ent').style.cssText;
+    h.append(e); g.append(h); app.append(g);
+    for (const x of g.querySelectorAll('[id]')) x.removeAttribute('id');
+    if (this.far && (cls === 'en-g' || cls === 'en-d')) (this.ghosts = this.ghosts || []).push(h);
+    const done = () => { g.remove(); this.ghosts = null; }, m = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
+    m.onfinish = done;
   },
   // over the words: the way back, and in the middle the choice between the two doors, how far the talk is, or the name
   top(o, now) {
@@ -277,13 +367,13 @@ const Enter = {
     this.show = o.show || (html ? 'none' : '');
     if ((w._h || '') === html) return;
     w._h = html;
-    if (old) { old.classList.add('go'); const a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, fill: 'forwards' }); if (a) a.onfinish = () => old.remove(); else old.remove(); }
+    if (old) { old.classList.add('go'); if (this.old) this.leave(old, this.old.o, 'en-o', 240); else { const a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, fill: 'forwards' }); if (a) a.onfinish = () => old.remove(); else old.remove(); } }
     if (!html) return;
     const d = document.createElement('div');
     d.className = 'en-u';
     d.innerHTML = html;
     w.append(d);
-    if (!now) move(d, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 120, fill: 'backwards' });
+    if (!now) move(d, [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: this.old && this.old.f === 'hi' ? 300 : 120, fill: 'backwards' });
   },
   // the large button: its word, its mark, and whether it calls (dark) or waits (quiet). v: another way instead of the answer
   btn({ x, ic = 'arrow', soft = false, off = false, v = '' }, now) {
@@ -347,12 +437,10 @@ const Enter = {
     if (x && (mouse() || back)) (p && x.value ? p : x).focus({ preventScroll: true });
     if (was) {
       was.inert = true;
-      was.classList.add('go');
-      const gone = () => was.remove(), a = move(was, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
-      if (a) a.onfinish = gone; else gone();
+      if (this.old) this.leave(was, this.old.g, 'en-g', this.far ? 140 : 170); else was.remove();
       // one after another, from below
       const items = el.children.length === 1 && el.firstElementChild.children.length > 1 && !el.querySelector('.en-i,.otp,.qa-n') ? el.firstElementChild.children : el.children;
-      [...items].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 90 + i * 28, fill: 'backwards' }));
+      [...items].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: (this.far ? this.old.k && this.old.k.width && !this.old.full && this.wide ? 560 : 380 : this.old && this.old.f === 'hi' ? 240 : 90) + i * 28, fill: 'backwards' }));
     }
   },
   // which password this is, for the student and for the browser that remembers it
@@ -598,17 +686,31 @@ const Enter = {
   },
   busyLook(h) { this.top({}, true); swapText($('#ent-h'), h, true); if (this.orb) this.orb.wait(true); this.size(); },
   // into the profile: the light floods the screen and draws together again as the light of the first page
-  home() {
-    const el = $('.ent'), g = this.orb, lit = el && g && g.ok && g.ready && !calmMotion() ? g : null, W = el ? el.clientWidth : 0, H = el ? el.clientHeight : 0;
+  // fall: out of the programme just made. Its panel falls to dust, the title comes down and this is the first page already
+  home(fall) {
+    const el = $('.ent'), g = this.orb, lit = el && g && g.ok && g.ready && !calmMotion() ? g : null, W = el ? el.clientWidth : 0, H = el ? el.clientHeight : 0, r = x => $(x).getBoundingClientRect();
+    const at = fall && lit ? { h: r('#ent-h'), go: r('#ent-go'), a: $('#ent-s')._x || '', x: $('#ent-go').firstElementChild._x || '', gd: getComputedStyle(el).backgroundColor } : null;
+    if (at && !(window.Dust && Dust.blow([$('#ent-k'), ...$('#ent-f').querySelectorAll('li')]))) this.fade([$('#ent-k'), $('#ent-f')]);
     if (lit) this.orb = null;
     this.stop();
     try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
     S.screen = '';
     if (!lit) return Cab.open('today');
+    if (at) { Cab.lit = { c: $('#ent-l'), orb: lit, at }; return Cab.open('today'); }
     el.inert = true;
     el.classList.add('en-off');
     lit.place({ x: W / 2, y: H / 2, w: W + 4, h: H + 4, r: 0, k: 0 });
     setTimeout(() => { Cab.lit = { c: $('#ent-l'), orb: lit }; Cab.open('today'); }, 430);
+  },
+  // without the graphics card the panel only goes out: a still picture of it does that over the page that comes
+  fade(els) {
+    const w = document.createElement('div'), box = $('.ent');
+    w.className = 'ent en-old'; w.inert = true;
+    w.dataset.f = box.dataset.f; w.dataset.full = box.dataset.full;
+    w.style.cssText = `${box.style.cssText};position:fixed;z-index:95`;
+    for (const x of els) { const b = x.getBoundingClientRect(), k = x.cloneNode(true); for (const y of [k, ...k.querySelectorAll('[id]')]) y.removeAttribute('id'); k.style.cssText = `position:absolute;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;margin:0`; w.append(k); }
+    document.body.append(w);
+    w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-14px,0)' }], { duration: 460, easing: 'ease-in', fill: 'forwards' }).onfinish = () => w.remove();
   },
   // the letter of a preview, where no mail is sent
   post(l) {

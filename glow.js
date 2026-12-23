@@ -32,11 +32,22 @@ void main(){
 }`;
   const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 R,V;uniform float S,Q,W,T,DK,HIT,RUN,FL;uniform vec4 P,L;uniform vec3 F,A,B,C,D;uniform highp sampler2D sd,fd;out vec4 o;
+uniform vec2 R,V;uniform float S,Q,W,T,DK,HIT,RUN,FL;uniform vec4 P,L;uniform vec3 F,A,B,C,D;uniform highp sampler2D sd,fd,wd;out vec4 o;
+// the words: of each line where it has run to, how long one word is, which one it is and how far it is written; and the word before it
+uniform vec4 U[14],O[14],Y,G;uniform vec3 Z;
 float box(vec2 p){vec2 q=abs(p)-P.zw*.5+Q;return min(max(q.x,q.y),0.)+length(max(q,0.))-Q;}
 // the light that falls in over the four sides and dies out after k: no folds on the diagonals, a little more in the corners
 float fall(vec2 p,float k){vec2 h=max(P.zw*.5-abs(p),0.);return 1.-exp(-(exp(-h.x/k)+exp(-h.y/k))*1.55);}
 vec3 mesh(vec2 p){return texture(fd,p/(P.zw*1.5)+.5).rgb;}
+// how much of a letter is at a point. Y: the top of the first line, the height of a line, how many, how strong; G: the panel in front
+float pen(vec2 p){
+ float j=(Y.x-p.y)/Y.y;int i=int(floor(j));
+ if(Y.w<.004||j<0.||i>=int(Y.z))return 0.;
+ float x=p.x/P.z+.5,e=U[i].w*1.24-.12;vec4 w=x<e?U[i]:O[i];
+ if(w.z<0.)return 0.;
+ float m=textureLod(wd,vec2(fract((p.x-w.x)/w.y)*w.y*Z.x,(w.z+fract(j))*Z.y),0.).r*Y.w*smoothstep(.0,.10,abs(x-e));
+ if(G.z>0.){vec2 q=(abs(p-G.xy)-G.zw)*vec2(1.,3.);m*=smoothstep(0.,14.,min(max(q.x,q.y),0.)+length(max(q,0.)));}
+ return m;}
 // the light of the card at a point
 vec3 lit(vec2 p,float z){
  vec2 u=p/(240.*z);
@@ -47,7 +58,8 @@ vec3 lit(vec2 p,float z){
  if(DK>.5){
   float k=(1.+.42*n+.35*HIT)*z,g=(fall(p,13.*k)*.36+fall(p,44.*k)*.56+fall(p,112.*k)*.36*(1.+.6*m))*run*(1.+.35*HIT+.25*FL);
   // where the light grows weak it gets deeper, not dirtier: orange goes to ember, not to brown
-  return pow(c,vec3(3.))*vec3(.13,.10,.15)+pow(c,vec3(1.1+1.5*exp(-g*2.4)))*g*1.06+mix(c,vec3(1.),.5)*exp(-max(0.,-box(p))/1.5)*.34*run;
+  vec3 y=pow(c,vec3(3.))*vec3(.13,.10,.15)+pow(c,vec3(1.1+1.5*exp(-g*2.4)))*g*1.06+mix(c,vec3(1.),.5)*exp(-max(0.,-box(p))/1.5)*.34*run;
+  return mix(y,c*(.62+.55*g)+.04,pen(p)*Z.z);
  }
  // on paper: the strongest behind the glass, paler at the edges
  float has=smoothstep(.10,.5,L.z);
@@ -55,6 +67,7 @@ vec3 lit(vec2 p,float z){
  float r=length(v)*(1.+.30*n)-.10*HIT,g=exp(-r*r*1.05)*mix(.70,1.,has)*(1.+.2*HIT);
  vec3 x=mix(mix(vec3(1.),c,.66),c,clamp(g,0.,1.));
  x=mix(x,c,.6*fall(p,18.*z)*RUN*run*.6);
+ float w=pen(p);if(w>0.)x=mix(x,c*c*mix(vec3(1.),c,.5),w*Z.z);
  return x+(1.-x)*exp(-max(0.,-box(p))/1.3)*.75;}
 // studio lights seen in the glass
 float env(vec3 r){return smoothstep(.80,.99,dot(r,normalize(vec3(-.42+V.x,.62+V.y,.66))))*.95+smoothstep(.86,.995,dot(r,normalize(vec3(.60+V.x,-.30+V.y,.74))))*.42+smoothstep(.2,.9,r.y)*.22;}
@@ -157,7 +170,7 @@ void main(){
 
   const SMALL = 176;
   // the card and the glass move as weights on springs: [how strong, how much it is held]
-  const HOLD = { k: [190, 19], mo: [120, 20] }, FIRM = [210, 27], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo'];
+  const HOLD = { k: [190, 19], mo: [120, 20] }, FIRM = [210, 27], LAZY = [46, 13.4], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo'];
   class Glow {
     // colors: four of a teacher, or nothing for all of them
     constructor(canvas, colors) {
@@ -178,7 +191,7 @@ void main(){
       try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       const { gl } = this;
       if (!gl) return;
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd'], ['p']]]);
+      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z'], ['p']]]);
       this.ok = true;
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
       this.vis = () => { if (!document.hidden) this.start(); };
@@ -205,7 +218,7 @@ void main(){
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, small, 0);
       gl.useProgram(this.card.p);
-      gl.uniform1i(this.card.u.sd, 0); gl.uniform1i(this.card.u.fd, 1);
+      gl.uniform1i(this.card.u.sd, 0); gl.uniform1i(this.card.u.fd, 1); gl.uniform1i(this.card.u.wd, 2);
       this.ready = true;
       softly(this.c);
       setTimeout(() => { if (this.ok && this.c.parentElement) this.c.parentElement.classList.add('gl'); }, 420);
@@ -223,10 +236,14 @@ void main(){
       else this.easy = 3;
       this.start();
     }
+    // for a while the card goes to its place slowly
+    soft(ms) { this.lazy = performance.now() + ms; }
     // the canvas has been laid elsewhere on the page: the light stays where it is seen
     shift(d) { if (d && this.at) { this.at.y += d; if (this.to) this.to.y += d; } }
     hit(v = 1) { this.hot = Math.min(1.4, this.hot + 0.55 * v); if (this.v) this.v.k = (this.v.k || 0) + 0.5 * v; this.start(); }
     wait(on) { this.wish.run = on ? 1 : 0; this.start(); }
+    // a voice is heard: the ball moves with it
+    voice(v) { this.loud = v; if (v) { this.hot = Math.max(this.hot, v * 0.55); this.start(); } }
     // ok: the way is open; bad: it is not
     flash(bad) { this.f = bad ? [1, 0.25, 0.22] : [0.16, 0.84, 0.48]; this.wish.fl = 1; this.hold = bad ? 0.45 : 1.3; this.want = (bad ? NO : YES)[Theme.now === 'dark' ? 1 : 0]; this.start(); }
     // what the light looks like while nothing happens
@@ -236,6 +253,14 @@ void main(){
     dye(list) { this.ballTo = list.map(rgb); this.start(); }
     // another moment, another light: a name of MOOD, or the colours of a teacher, or nothing for the usual blue
     mood(x = '') { if (String(x) === String(this.is)) return; this.is = x; this.want = this.now(); this.start(); }
+    // Words written in the light itself. list: what is written, one after another; at: { y, h } the place for them, from the middle of
+    // the card; lines: how many lines it is divided into; run: they go from edge to edge like a running line, else one word stands
+    // in the middle, not wider than w; gap: { x, y, w, h } the panel in front of them. An empty list takes them away
+    write(list, at) {
+      if (at) this.page = { lines: 1, ...at };
+      this.text = list.slice(0, 16);
+      this.start();
+    }
     // out of sight it rests
     rest(on) { this.off = on; if (on) this.stop(); else this.start(); }
     start() { if (!this.ok || this.on || this.off || document.hidden) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); }; this.id = requestAnimationFrame(step); }
@@ -258,10 +283,11 @@ void main(){
       this.last = now;
       const { at, to, v } = this;
       for (const k of KEYS) {
-        if (at[k] === to[k] && !v[k]) continue;
-        const [s, d] = HOLD[k] || FIRM, n = dt > 0.02 ? 4 : 2, e = k === 'k' || k === 'mo' ? 0.0008 : 0.05;
-        for (let i = 0; i < n; i++) { v[k] = (v[k] || 0) + ((to[k] - at[k]) * s - (v[k] || 0) * d) * dt / n; at[k] += v[k] * dt / n; }
-        if (Math.abs(to[k] - at[k]) < e && Math.abs(v[k]) < e * 8) { at[k] = to[k]; v[k] = 0; }
+        const goal = k === 'k' && this.loud ? to.k * (1 + this.loud * 0.17) : to[k];
+        if (at[k] === goal && !v[k]) continue;
+        const [s, d] = HOLD[k] || (this.lazy > now ? LAZY : FIRM), n = dt > 0.02 ? 4 : 2, e = k === 'k' || k === 'mo' ? 0.0008 : 0.05;
+        for (let i = 0; i < n; i++) { v[k] = (v[k] || 0) + ((goal - at[k]) * s - (v[k] || 0) * d) * dt / n; at[k] += v[k] * dt / n; }
+        if (Math.abs(goal - at[k]) < e && Math.abs(v[k]) < e * 8) { at[k] = goal; v[k] = 0; }
       }
       const q = dt, ease = r => 1 - Math.exp(-q * r);
       if (!calmMotion()) this.w += q * (1 + this.hot * 2.2 + this.run * 1.4);
@@ -273,9 +299,81 @@ void main(){
       this.sun = this.sun.map((x, i) => x + (this.sunTo[i] - x) * ease(4));
       if (this.col !== this.want) { const k = ease(this.wish.fl ? 9 : 3.6); this.col = this.col.map((c, i) => over(c, this.want[i], k)); if (this.col.every((c, i) => c.every((x, j) => Math.abs(x - this.want[i][j]) < 0.003))) this.col = this.want; }
       if (this.ball !== this.ballTo) { const k = ease(6); this.ball = this.ball.map((c, i) => c.map((x, j) => x + (this.ballTo[i][j] - x) * k)); if (this.ball.every((c, i) => c.every((x, j) => Math.abs(x - this.ballTo[i][j]) < 0.003))) this.ball = this.ballTo; }
+      const busy = this.lines(q);
       this.draw();
       // whoever asked for less movement gets a still picture
-      if (calmMotion() && !this.wish.run && !this.wish.fl && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k])) this.stop();
+      if (calmMotion() && !this.wish.run && !this.wish.fl && !busy && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k])) this.stop();
+    }
+    // the lines of words: each is written from left to right over what was there, and all the time it runs a little
+    lines(dt) {
+      const { page: g, text, gl } = this, T = this.type;
+      if (!g || !text) return false;
+      const S = this.c.width / Math.max(1, this.c.clientWidth), key = [g.lines, Math.round(g.h * S), g.run ? 1 : 0, g.run ? 0 : Math.round(g.w * S)].join();
+      // other lines, or other sizes: the old ones go out first
+      if (!T || T.key !== key) {
+        if (T && T.on > 0.004) { T.on = calmMotion() ? 0 : Math.max(0, T.on - dt * 4); return true; }
+        if (!text.length) return false;
+        if (!document.fonts.check('700 40px Studella', text.join(''))) { if (!this.font) this.font = document.fonts.load('700 40px Studella', text.join('')).then(() => { this.font = null; this.start(); }, () => { this.font = null; this.text = []; }); return false; }
+        this.compose(key, S);
+        return true;
+      }
+      // the running lines go out all at once, a single word is wiped away
+      if (!text.length && g.run) { T.on = calmMotion() ? 0 : Math.max(0, T.on - dt * 4.5); if (!T.on) this.type = null; return true; }
+      T.on = Math.min(1, T.on + dt * 6);
+      Object.assign(T, { y: g.y, gap: g.gap });
+      let busy = T.on < 1;
+      T.rows.forEach((r, i) => {
+        const word = text.length ? text[(i + (g.from || 0)) % text.length] : '', aim = r.next == null ? r.a.x : r.next;
+        if (word !== aim) r.next = word;
+        if (r.next === r.a.x) r.next = null;
+        if (r.p < 1) { r.p = calmMotion() ? 1 : Math.min(1, r.p + dt * (r.next != null || !r.a.x ? 3 : g.run ? 1.25 : 2.3)); busy = true; }
+        else if (r.next != null && (r.wait = (r.wait == null ? i * 0.07 : r.wait) - dt) <= 0) { r.b = r.a; r.a = this.word(r.next, i); r.p = 0; r.next = r.wait = null; busy = true; }
+        if (g.run && !calmMotion()) { const d = dt * T.pace * (i % 2 ? 1 : -1); r.a.o += d; r.b.o += d; }
+      });
+      return busy;
+    }
+    // a sheet for the words of these lines, each word on a strip of its own
+    compose(key, S) {
+      const { gl, page: g } = this, h = g.h / g.lines, n = g.run ? 16 : 4, row = Math.max(8, Math.ceil(h * S)), most = gl.getParameter(gl.MAX_TEXTURE_SIZE), w = Math.min(most, 4096, Math.max(512, Math.ceil(g.run ? row * 9 : g.w * S + 8)));
+      const T = this.type = { key, S, row, w, n, h, on: 0, y: g.y, gap: g.gap, pace: g.pace || h * 0.24, slot: Array(n).fill(null), use: 0, c: document.createElement('canvas'), rows: [] };
+      gl.activeTexture(gl.TEXTURE2);
+      if (this.wd) gl.deleteTexture(this.wd);
+      gl.bindTexture(gl.TEXTURE_2D, this.wd = gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, row * n, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      T.c.width = w; T.c.height = row;
+      T.g = T.c.getContext('2d', { alpha: false });
+      const none = { x: '', o: 0, p: 1, s: -1 };
+      T.rows = Array.from({ length: Math.min(14, g.lines) }, () => ({ a: none, b: none, p: 1, next: null, wait: null }));
+    }
+    // a word on its strip: { x, o where it stands, p how far to the next one, s which strip }
+    word(x, i) {
+      const { gl, page: g, type: T } = this, { S, row, w } = T, c = T.g;
+      if (!x) return { x: '', o: 0, p: 1, s: -1 };
+      let s = T.slot.findIndex(z => z && z.x === x);
+      if (s < 0) {
+        const held = new Set(T.rows.flatMap(r => [r.a.s, r.b.s]));
+        s = T.slot.indexOf(null);
+        if (s < 0) s = T.slot.map((z, k) => [held.has(k) ? 1e9 : z.n, k]).sort((a, b) => a[0] - b[0])[0][1];
+        // capitals fill the line, with the same small gap over and under them
+        let px = row / (g.run ? 0.86 : 0.98);
+        const put = () => { c.font = `700 ${px}px Studella, system-ui, sans-serif`; if ('letterSpacing' in c) c.letterSpacing = -px * 0.035 + 'px'; return c.measureText(x).width; };
+        let long = put();
+        const room = g.run ? w * 0.9 : Math.min(w - 8, g.w * S);
+        if (long > room) { px *= room / long; long = put(); }
+        c.fillStyle = '#000'; c.fillRect(0, 0, w, row);
+        c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+        c.fillText(x, 2, row / 2 + px * 0.35);
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, this.wd);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row * s, gl.RED, gl.UNSIGNED_BYTE, T.c);
+        T.slot[s] = { x, long: long / S, gap: px * 0.26 / S };
+      }
+      const z = T.slot[s];
+      z.n = ++T.use;
+      const W = this.to.w;
+      return g.run ? { x, s, p: z.long + z.gap, o: -W / 2 - (i * 0.37 % 1) * (z.long + z.gap) } : { x, s, p: W * 3, o: -z.long / 2 };
     }
     draw() {
       const { gl, c, at, flow, card } = this, u = card.u, W = c.clientWidth, H = c.clientHeight;
@@ -304,6 +402,14 @@ void main(){
       gl.uniform2f(u.V, this.sun[0] + slow * 0.16, this.sun[1] + fl * 0.10);
       gl.uniform1f(u.W, this.w); gl.uniform1f(u.T, this.t); gl.uniform1f(u.DK, Theme.now === 'dark' ? 1 : 0); gl.uniform1f(u.HIT, Math.min(1.1, this.hot)); gl.uniform1f(u.RUN, this.run); gl.uniform1f(u.FL, this.fl);
       gl.uniform3f(u.F, ...this.f);
+      const T = this.type;
+      gl.uniform4f(u.Y, T ? -T.y + T.h * T.rows.length / 2 : 0, T ? T.h : 1, T ? T.rows.length : 0, T ? T.on : 0);
+      if (T && T.on > 0) {
+        const list = k => { const x = new Float32Array(56); T.rows.forEach((r, i) => { const z = r[k]; x.set([z.o, z.p, z.s, k === 'a' ? r.p : 0], i * 4); }); return x; }, q = T.gap;
+        gl.uniform4fv(u.U, list('a')); gl.uniform4fv(u.O, list('b'));
+        gl.uniform4f(u.G, q ? q.x : 0, q ? -q.y : 0, q ? q.w / 2 : 0, q ? q.h / 2 : 0);
+        gl.uniform3f(u.Z, T.S / T.w, 1 / T.n, this.page.ink || 1);
+      }
       ['A', 'B', 'C', 'D'].forEach((n, i) => gl.uniform3f(u[n], ...this.ball[i]));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }

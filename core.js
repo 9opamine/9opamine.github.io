@@ -7,9 +7,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'len', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'wgeo', 'winSeen', 'theme'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), len: Number(store.get('len', 50)) || 50, mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now
@@ -101,7 +101,7 @@ window.addEventListener('popstate', () => {
 });
 // the pages of a student have one frame; without it "home" is the main page
 const CABS = ['home', 'plan', 'words', 'me'];
-function screenIn(name) { Nav.at(name); if (typeof Enter !== 'undefined' && (S.screen === 'enter' || S.screen === 'guard') && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && (S.screen === 'enter' || S.screen === 'guard') && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
@@ -176,6 +176,21 @@ const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h
 // there is room for two columns: the same words as in the styles
 const broad = () => window.matchMedia('(min-width:900px) and (min-height:520px)').matches;
 const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
+// a few words in the voice of a teacher, one voice at a time. see(0…1): how loud it is now; done: it is over or was stopped
+const Voices = {
+  id: '',
+  play(id, see, done) {
+    this.stop();
+    const v = VOICE[id], a = v && new Audio(`voice/${id}.mp3?v=${VERSION}`);
+    if (!v) return false;
+    const end = () => { if (this.a !== a) return; this.a = null; this.id = ''; cancelAnimationFrame(this.on); a.pause(); if (done) done(); }, step = () => { this.on = requestAnimationFrame(step); const k = v.charCodeAt(Math.floor(a.currentTime * 20)); see(a.paused || !k ? 0 : (k - 48) / 74); };
+    this.a = a; this.id = id; this.end = end;
+    a.onended = a.onerror = end;
+    a.play().then(() => { if (this.a === a) step(); }, end);
+    return true;
+  },
+  stop() { if (this.a) this.end(); }
+};
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 

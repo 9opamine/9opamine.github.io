@@ -1,8 +1,9 @@
 'use strict';
-// The first talk with a new student: a few questions, one on the screen. The answers are panels of the same size, and the
-// panel of light shows what is being chosen: the age as a number, a word in English, the ball of the teacher, the minutes on a
-// clock. Then the programme is put together from the answers before the eyes: the topics of the real plan run past in the light
-// and stop at the first lesson. All of it lives in the frame of the sign-in (enter.js).
+// The first talk with a new student: a few questions, one on the screen. From the third one on the whole window is the light, and
+// the light itself says what has been chosen: a word in English as large as the window, lines of FOOD FOOD FOOD and MUSIC MUSIC
+// MUSIC, the colours of the teacher. Then the programme is put together from the answers before the eyes, the topics of the real
+// plan run past and stop at the first lesson; the panel falls to dust, the title comes down, and this is the first page of the
+// student already. All of it lives in the frame of the sign-in (enter.js).
 
 // a tape of numbers under a hand that stands still: it is dragged, runs on when it is let go, and rests on a whole number
 class Tape {
@@ -34,7 +35,7 @@ class Tape {
     el.addEventListener('wheel', e => { e.preventDefault(); this.aim = null; this.x = Math.max(from, Math.min(to, this.x + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / 60)); this.now(); this.draw(); clearTimeout(wait); wait = setTimeout(() => this.go(this.x), 110); }, { passive: false });
     // the arrows, or simply the number on the keyboard
     document.addEventListener('keydown', e => {
-      if (!el.isConnected || el.closest('.go') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!el.isConnected || el.closest('.en-old') || e.metaKey || e.ctrlKey || e.altKey) return;
       const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
       if (d) { e.preventDefault(); return this.go((this.aim == null ? this.x : this.aim) + d); }
       if (/^\d$/.test(e.key)) { typed = (typed + e.key).slice(-2); clearTimeout(this.tt); this.tt = setTimeout(() => { typed = ''; }, 1200); const n = Number(typed); if (n >= from && n <= to) this.go(n); }
@@ -96,8 +97,8 @@ class Tape {
   }
 }
 
-// what the light says when an answer is chosen: the same in English
-const IN_EN = { c: 'conversation', w: 'work', t: 'travel', m: 'moving abroad', s: 'studies', talk: 'speaking', hear: 'listening', gram: 'grammar', word: 'vocabulary', write: 'writing', film: 'films', music: 'music', sport: 'sport', tech: 'technology', games: 'games', books: 'books', food: 'food', trip: 'travelling', biz: 'business', science: 'science', art: 'art', mind: 'psychology', nature: 'nature', auto: 'cars', style: 'style', history: 'history' };
+// what is written in the light when an answer is chosen
+const IN_EN = { c: 'TALK', w: 'WORK', t: 'TRAVEL', m: 'NEW LIFE', s: 'STUDY', talk: 'SPEAK', hear: 'LISTEN', gram: 'GRAMMAR', word: 'WORDS', write: 'WRITE', film: 'FILMS', music: 'MUSIC', sport: 'SPORT', tech: 'TECH', games: 'GAMES', books: 'BOOKS', food: 'FOOD', trip: 'TRAVEL', biz: 'BUSINESS', science: 'SCIENCE', art: 'ART', mind: 'MIND', nature: 'NATURE', auto: 'CARS', style: 'STYLE', history: 'HISTORY' };
 
 const Meet = {
   on: false, i: 0, list: [],
@@ -109,7 +110,7 @@ const Meet = {
     await loadStyle('meet.css').catch(() => {});
     if (Enter.run !== run) return this.off();
     // what is known already is not asked again
-    this.list = [!S.name && 'name', !S.age && 'age', !S.goal && 'goal', !S.aim && 'aim', !likesOf(S.likes).length && 'likes', 'who', 'len'].filter(Boolean);
+    this.list = [!S.name && 'name', !S.age && 'age', !S.goal && 'goal', !S.aim && 'aim', !likesOf(S.likes).length && 'likes', 'who'].filter(Boolean);
     if (S.name) await this.hello();
     for (this.i = 0; this.i < this.list.length;) {
       const k = this.list[this.i], a = await this[k]({ at: [this.i + 1, this.list.length], back: this.i ? 'back' : '' });
@@ -120,32 +121,45 @@ const Meet = {
     }
     this.last();
   },
-  off() { this.on = false; if (this.md) this.md.end(); this.md = null; },
+  off() { Voices.stop(); this.on = false; if (this.md) this.md.end(); this.md = null; },
   // enough of questions: what has been answered stays
   skip() { S.met = true; save(); this.off(); Enter.home(); },
   // the button: quiet while there is nothing to go on with
-  go(on, now, word = 'Пропустить') { Enter.btn(on ? { x: 'Дальше' } : { x: word, soft: true, v: 'skip' }, now); },
-  // the word of the answer in English: large in the light where there is room for it, else in the line under the question
-  word(x, now) {
-    if (!Enter.wide) return Enter.say(x || Enter.step.o.sub || '', false, now, !!x);
-    Enter.hero(x ? { hero: '<p class="qa-t" lang="en" aria-hidden="true"></p>' } : {}, now);
-    if (x) swapText($('#ent-o .en-u:not(.go) .qa-t'), x, now);
-    Enter.size();
+  next: (on, word = 'Пропустить') => on ? { b: 'Дальше' } : { b: word, soft: true, bv: 'skip' },
+  go(on, word) { const o = this.next(on, word); Enter.btn({ x: o.b, soft: o.soft, v: o.bv }); },
+
+  // ---------- what is written in the light ----------
+  // how: 'one' word as large as there is room for it, 'rows' of all the words from edge to edge, a line with the 'name', a word
+  // where the 'title' will be
+  said: null,
+  say(list, how) { this.said = { list, how }; if (!Enter.orb || !Enter.orb.ok) { if (how !== 'title') Enter.say(list.length ? list.map(x => x[0] + x.slice(1).toLowerCase()).join(', ') : Enter.step.o.sub || '', false, false, list.length > 0); } else this.lay(); },
+  lay() {
+    const s = this.said, g = Enter.orb, box = $('.ent');
+    if (!s || !g || !g.ok || !box.dataset.full) return;
+    const p = $('#ent-pn').getBoundingClientRect(), mid = p.top + p.height / 2, big = Enter.wide, u = Enter.u, o = Enter.room();
+    if (s.how === 'one') return g.write(s.list, { lines: 1, y: o.y, h: Math.min(o.h * 0.74, big ? 250 * u : 190), w: p.width * 0.88 });
+    if (s.how === 'title') { const h = $('#ent-h').getBoundingClientRect(); return g.write(s.list, { lines: 1, y: h.top + h.height / 2 - mid, h: big ? 190 * u : Math.min(120, h.height * 1.5), w: p.width * (big ? 0.7 : 0.86) }); }
+    if (s.how === 'name') return g.write(s.list, { lines: 1, run: true, y: o.y, h: Math.min(o.h * 0.68, big ? 270 * u : 200), pace: big ? 34 * u : 22 });
+    // The lines stand on the edges of the panel: whole ones over it, as many under it, the rest go on behind it. Where there is no
+    // room for a single one, the light stays as it is
+    const k = Enter.card(), air = big ? 14 * u : 9, high = k.h + 2 * air, head = $('.en-t').offsetTop + $('.en-t').offsetHeight - $('#ent-pn').offsetTop + (big ? 14 * u : 6), band = (p.height - high) / 2 - head, want = big ? 104 * u : p.width > 559 && p.height > 500 ? 84 : 50, over = band < 30 ? 0 : Math.min(4, Math.max(1, Math.round(band / want)));
+    const side = (p.width - k.w) / 2 > 90;
+    if (!over && !side) return g.write([]);
+    const row = over ? band / over : want, behind = Math.max(1, Math.min(14 - 2 * over, Math.ceil(high / row - 0.12))), n = behind + 2 * over;
+    g.write(s.list, { lines: n, run: true, y: k.y, h: high / behind * n, gap: { x: 0, y: k.y, w: side ? k.w : p.width + 60, h: high } });
   },
 
   // ---------- the questions ----------
   async name(o) {
-    const p = Enter.ask({ ...o, f: 'name', h: 'Как к\u00a0тебе|обращаться?', b: 'Дальше' }), x = $('#ent-x'), put = now => this.go(!!x.value.trim(), now);
-    put(true);
-    x.addEventListener('input', () => put());
+    const p = Enter.ask({ ...o, f: 'name', h: 'Как к\u00a0тебе|обращаться?', ...this.next(false) }), x = $('#ent-x');
+    x.addEventListener('input', () => this.go(!!x.value.trim()));
     const a = await p;
     if (!a.go) S.name = a.v.replace(/\s+/g, ' ').slice(0, 40);
   },
   async age(o) {
-    const [from, to] = this.AGE, no = 'Не\u00a0указывать', p = Enter.ask({ ...o, f: 'age', h: 'Сколько|тебе лет?', b: 'Дальше', sub: 'Проведи по\u00a0шкале', hero: `<output class="qa-age${S.age ? ' set' : ''}" aria-hidden="true">${S.age || 25}</output>`, html: `<div class="qa-n" role="slider" tabindex="0" aria-label="Возраст" aria-valuemin="${from}" aria-valuemax="${to}" aria-valuenow="${S.age || 25}"><canvas aria-hidden="true"></canvas></div>` });
+    const [from, to] = this.AGE, no = 'Не\u00a0указывать', p = Enter.ask({ ...o, f: 'age', h: 'Сколько|тебе лет?', ...this.next(!!S.age, no), sub: 'Проведи по\u00a0шкале', hero: `<output class="qa-age${S.age ? ' set' : ''}" aria-hidden="true">${S.age || 25}</output>`, html: `<div class="qa-n" role="slider" tabindex="0" aria-label="Возраст" aria-valuemin="${from}" aria-valuemax="${to}" aria-valuenow="${S.age || 25}"><canvas aria-hidden="true"></canvas></div>` });
     const el = Enter.field.querySelector('.qa-n'), out = $('#ent-o .en-u:not(.go) output'), step = Enter.step;
     let age = S.age || 0;
-    this.go(age, true, no);
     if (age) el.classList.add('set');
     this.tape = new Tape(el, { from, to, at: age || 25, out, said: n => `${n} ${nWord(n, 'год', 'года', 'лет')}`, put: n => { if (Enter.step !== step) return; if (!age) this.go(true); age = n; out.classList.add('set'); Enter.hit(false); Enter.say(n === from ? 'Studella рассчитана на\u00a0взрослых: от\u00a018\u00a0лет' : ''); } });
     if (mouse()) el.focus({ preventScroll: true });
@@ -156,49 +170,39 @@ const Meet = {
   async goal(o) { const a = await this.pick({ ...o, h: 'Для\u00a0чего тебе|английский?' }, GOALS.map(g => [g.id, `<i>${SIGNS[g.id]}</i><b>${g.ru}</b>`]), S.goal); if (a.go) return a.go; S.goal = a.v; },
   async aim(o) { const a = await this.pick({ ...o, h: 'На\u00a0что сделать|упор?' }, AIMS.map(x => [x.id, `<i>${SIGNS[x.id]}</i><b>${x.ru}</b>`]), S.aim); if (a.go) return a.go; S.aim = a.v; },
   async who(o) {
-    const a = await this.pick({ ...o, h: 'Кто будет|вести уроки?', show: 'ball', sub: 'Сменить можно в\u00a0любой день' }, TEACHERS.map(t => [t.id, `${orbHTML(t)}<b>${t.ru}</b><small>${esc(t.tag)}</small>`]), S.trial ? S.teacher : '', 'who');
-    if (a.go) return a.go;
+    const on = S.trial ? S.teacher : '', a = await this.pick({ ...o, h: 'Кто будет|вести уроки?', ...(Object.keys(VOICE).length ? { sub: 'Нажми, чтобы услышать голос' } : {}), show: on ? 'ball' : '' }, TEACHERS.map(t => [t.id, `${orbHTML(t)}<b>${t.ru}</b><small>${esc(t.tag)}</small>`]), on, 'who');
+    Voices.stop();
+    if (Enter.orb) Enter.orb.mood('');
+    if (a.go) { $('.ent').style.cssText = tv(teacher()); if (Enter.orb) Enter.orb.dye(teacher().o); return a.go; }
     S.teacher = a.v;
   },
-  async len(o) {
-    const ticks = Array.from({ length: 60 }, (_, i) => `<line x1="0" y1="-98" x2="0" y2="${i % 5 ? -88 : -82}" transform="rotate(${i * 6})" style="--n:${i}"/>`).join('');
-    const a = await this.pick({ ...o, h: 'Сколько|длится урок?', hero: `<div class="qa-o"><svg viewBox="-100 -100 200 200" aria-hidden="true">${ticks}</svg><output aria-hidden="true"></output></div>` }, LENS.map(n => [n, `<b>${n}</b><i>${nWord(n, 'минута', 'минуты', 'минут')}</i><small>${this.ABOUT[n]}</small>`]), 0, 'len');
-    if (a.go) return a.go;
-    S.len = Number(a.v);
-  },
-  ABOUT: { 20: 'Одна тема, коротко', 35: 'Тема и\u00a0разговор', 50: 'Тема, практика и\u00a0разговор' },
-  // one answer out of a few: it is chosen, seen in the light, and taken with the large button
+  // one answer out of a few: it is chosen, written in the light, and taken with the large button
   pick(o, items, on, kind = 'list') {
-    const p = Enter.ask({ ...o, f: kind, b: 'Дальше', html: `<div class="qa-l" style="--n:${items.length}" role="group" aria-labelledby="ent-h">${items.map(([v, x]) => `<button type="button" data-act="qa-pick" data-v="${v}" aria-pressed="${v === on}">${x}${kind === 'len' ? '' : `<u>${IC.check}</u>`}</button>`).join('')}</div>` });
-    this.go(!!on, true);
-    this.show(on || '', true);
+    this.said = null;
+    const p = Enter.ask({ full: 'low', ...o, f: kind, ...this.next(!!on), laid: () => this.lay(), html: `<div class="qa-l" style="--n:${items.length}" role="group" aria-labelledby="ent-h">${items.map(([v, x]) => `<button type="button" data-act="qa-pick" data-v="${v}" aria-pressed="${v === on}">${x}<u>${IC.check}</u></button>`).join('')}</div>` });
+    this.got = '';
+    if (on) this.show(on);
     if (mouse()) { const b = Enter.field.querySelector('[aria-pressed=true]') || Enter.field.querySelector('button'); b.focus({ preventScroll: true }); }
     return p.then(a => a.go ? a : { v: this.got });
   },
   // the light shows the answer
-  show(v, now) {
-    const f = Enter.step.o.f;
+  show(v) {
     this.got = v;
-    if (f === 'list') return this.word(IN_EN[v] || '', now);
-    if (f === 'who') {
-      const t = TEACHERS.find(x => x.id === v), y = $('#ent-y');
-      if (t) { $('.ent').style.cssText = tv(t); if (Enter.orb) Enter.orb.colors(t.o); }
-      if (y.querySelector('.logo') && t) y.innerHTML = '';
-      return t ? void swapText(y, t.ru, now) : undefined;
-    }
-    if (f === 'len') {
-      const w = $('#ent-o .en-u:not(.go) .qa-o');
-      if (!w) return;
-      w.querySelectorAll('line').forEach((l, i) => l.classList.toggle('on', i < Number(v)));
-      swapText(w.querySelector('output'), v ? String(v) : '', now);
-      if (v && !Enter.wide) Enter.say(this.ABOUT[v], false, now);
-    }
+    if (Enter.step.o.f === 'list') { Enter.show = 'none'; Enter.size(); return this.say([IN_EN[v]], 'one'); }
+    const t = TEACHERS.find(x => x.id === v), g = Enter.orb;
+    $('.ent').style.cssText = tv(t);
+    Enter.show = 'ball';
+    if (g) { g.dye(t.o); g.mood(t.o); }
+    Enter.size();
+    this.say([t.name.toUpperCase()], 'name');
   },
+  // a teacher who was chosen says a few words, and the ball in the light moves with them
+  voice(v) { if (Enter.step.o.f !== 'who') return; const g = Enter.orb, see = x => { if (g && g.ok) g.voice(x); }; if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, see, () => see(0)); },
   async likes(o) {
-    const p = Enter.ask({ ...o, f: 'likes', h: 'Что тебе|интересно?', b: 'Дальше', sub: 'Отметь всё, что\u00a0нравится', html: `<div class="qa-g" role="group" aria-labelledby="ent-h">${Object.entries(LIKES).map(([k, x]) => `<button type="button" data-act="qa-like" data-v="${k}" aria-pressed="${likesOf(S.likes).includes(k)}">${SIGNS[k]}<span>${k === 'film' ? 'Кино' : x[0]}</span></button>`).join('')}</div>` });
     this.kept = likesOf(S.likes);
-    this.go(this.kept.length > 0, true);
-    if (this.kept.length) this.word(IN_EN[this.kept[this.kept.length - 1]], true);
+    this.said = null;
+    const p = Enter.ask({ ...o, full: 'mid', f: 'likes', show: 'none', h: 'Что тебе|интересно?', ...this.next(this.kept.length > 0), laid: () => this.lay(), html: `<div class="qa-g" role="group" aria-labelledby="ent-h">${Object.entries(LIKES).map(([k, x]) => `<button type="button" data-act="qa-like" data-v="${k}" aria-pressed="${this.kept.includes(k)}">${SIGNS[k]}<span>${k === 'film' ? 'Кино' : k === 'trip' ? 'Поездки' : x[0]}</span></button>`).join('')}</div>` });
+    if (this.kept.length) this.say(this.kept.map(k => IN_EN[k]), 'rows');
     const a = await p;
     if (a.go) return a.go;
     S.likes = this.kept;
@@ -208,6 +212,7 @@ const Meet = {
   async hello() {
     const run = Enter.run, n = this.list.filter(k => k !== 'name').length;
     const p = Enter.ask({ f: 'hi', at: [0, this.list.length], h: 'Соберём|программу', sub: `${['Один вопрос', 'Два вопроса', 'Три вопроса', 'Четыре вопроса', 'Пять вопросов', 'Шесть вопросов'][n - 1] || n + ' вопросов'}, и\u00a0всё готово`, b: 'Начать', show: 'none' });
+    if (Enter.orb) Enter.orb.mood('hello');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     try { await loadScript('meadow.js'); } catch {}
     if (Enter.run !== run) return new Promise(() => {});
@@ -218,80 +223,58 @@ const Meet = {
     this.md = window.Meadow ? Meadow.grow(m.firstElementChild, ['Привет,', S.name], teacher().o) : null;
     m.classList.toggle('plain', !this.md);
     await p;
-    const gone = () => { m.remove(); if (this.md) this.md.end(); this.md = null; }, a = move(m, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: 520, fill: 'forwards', easing: 'cubic-bezier(.4,0,.6,1)' });
+    // it keeps its size and its place while it goes
+    const r = m.getBoundingClientRect(), b = $('.ent').getBoundingClientRect();
+    m.style.cssText = `inset:auto;grid-area:auto;left:${r.left - b.left}px;top:${r.top - b.top}px;width:${r.width}px;height:${r.height}px`;
+    if (Enter.orb) Enter.orb.mood('');
+    const gone = () => { m.remove(); if (this.md) this.md.end(); this.md = null; }, a = move(m, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: 380, fill: 'forwards', easing: 'cubic-bezier(.4,0,.6,1)' });
     if (a) a.onfinish = gone; else gone();
   },
 
   // ---------- the programme ----------
-  // what it is made of, each on a panel of its own
+  // what it is made of, each on a panel of its own: { ic, x, sub, en: what the light writes }
   parts() {
-    const lv = S.trial && S.level !== '?' ? S.level : '', aim = aimOf(S.aim), g = goalOf(S.goal), t = teacher();
-    return [[SIGNS[g ? g.id : 'c'], 'Цель', g ? g.ru : 'На\u00a0каждый день'], [SIGNS[aim ? aim.id : 'talk'], 'Упор', aim ? aim.one : 'Речь'], lv && [SIGNS.level, 'Уровень', lv], [orbHTML(t), 'Преподаватель', t.ru], [SIGNS.time, 'Урок', minOf(lessonLen()).replace(' ', '\u00a0')]].filter(Boolean);
+    const lv = S.trial && S.level !== '?' ? S.level : '', aim = aimOf(S.aim) || AIMS[0], g = goalOf(S.goal), t = teacher(), k = likesOf(S.likes), name = x => x === 'film' ? 'Кино' : LIKES[x][0];
+    return [
+      { ic: SIGNS[g ? g.id : 'c'], x: g ? g.ru : 'Общение', sub: 'Цель', en: IN_EN[g ? g.id : 'c'] },
+      { ic: SIGNS[aim.id], x: aim.one, sub: 'Упор', en: IN_EN[aim.id] },
+      k.length ? { ic: k.slice(0, 3).map(x => SIGNS[x]).join(''), x: k.slice(0, 2).map((x, i) => i ? name(x).toLowerCase() : name(x)).join(', '), sub: k.length > 2 ? `и\u00a0ещё ${k.length - 2}` : 'Интересы', en: IN_EN[k[0]] }
+        : { ic: SIGNS.level, x: lv || 'Подберём', sub: 'Уровень', en: lv || 'LEVEL' },
+      { ic: orbHTML(t), x: t.ru, sub: 'Преподаватель', en: t.name.toUpperCase() }
+    ];
   },
-  // the titles that run past: the student's own plan, and the first lesson is where they stop
-  titles() {
-    const x = nextLesson(), all = (x === TRIAL ? LV.flatMap(l => COURSE[l].slice(0, 3)) : route(courseLevel() || 'A1')).map(y => y.t).filter(t => t !== x.t), n = calmMotion() ? 0 : 15;
-    return { stop: n, list: [...Array.from({ length: n }, (_, i) => all[i % all.length]), x === TRIAL ? 'Знакомство и\u00a0уровень' : x.t, all[n % all.length], all[(n + 1) % all.length]] };
-  },
+  // The panels are filled one after another and the light writes each of them in large; then the title of the first lesson comes to
+  // that place. A tap makes it quicker
   async last() {
-    const run = Enter.run, { list, stop } = this.titles(), parts = this.parts(), GAP = 420, T0 = 520, n = this.list.length;
+    const run = Enter.run, parts = this.parts(), x = Today.light(), calm = calmMotion(), h = $('#ent-h');
+    let quick = calm, on = () => {};
+    const wait = ms => new Promise(ok => { on = ok; setTimeout(ok, quick ? 0 : ms); }), end = Enter.end.signal;
     S.met = true; save();
     prepSoon();
-    Enter.ask({ f: 'sum', at: [n, n], h: 'Собираем|программу', b: 'Собираем', off: true, soft: true, show: 'none', hero: `<div class="qa-r" aria-hidden="true">${'<div></div>'.repeat(7)}</div><p class="qa-f">Первый урок</p>`, html: `<ul class="qa-z" style="--n:${parts.length}">${parts.map(([i, x, v], k) => `<li style="--w:${k}"><i>${i}</i><span>${x}</span><b>${v}</b></li>`).join('')}</ul>` }).then(() => { this.off(); Enter.home(); });
-    const done = () => {
+    loadScript('dust.js').then(() => Dust.prepare()).catch(() => {});
+    this.said = null;
+    h.dataset.z = longOf(x.h);
+    Enter.ask({ full: 'end', f: 'sum', at: [this.list.length, this.list.length], h: x.h, sub: 'Собираем программу', show: 'none', laid: () => this.lay(), html: `<ul class="qa-z">${parts.map(p => `<li><i>${p.ic}</i><b>${p.x}</b><small>${p.sub}</small></li>`).join('')}</ul>` }).then(() => { this.off(); Enter.home(true); });
+    const rows = [...Enter.field.querySelectorAll('li')];
+    $('.ent').addEventListener('pointerdown', () => { quick = true; on(); }, { signal: end });
+    await wait(1050);
+    for (const [i, p] of parts.entries()) {
       if (Enter.run !== run) return;
-      if (Enter.orb) Enter.orb.flash();
-      swapText($('#ent-h'), 'Программа|готова');
-      const f = $('#ent-o .qa-f');
-      if (f) f.classList.add('on');
-      Enter.say('Всё это можно менять в\u00a0профиле');
-      Enter.btn({ x: 'К\u00a0первому уроку' });
-    };
-    if (calmMotion()) { this.reel(list, stop).run(0); return done(); }
-    parts.forEach((_, j) => setTimeout(() => { if (Enter.run === run) Enter.hit(); }, T0 + j * GAP));
-    const reel = this.reel(list, stop);
-    // a tap brings the end nearer
-    $('.ent').addEventListener('pointerdown', () => reel.hurry(), { once: true, signal: Enter.end.signal });
-    await reel.run(Math.max(2800, T0 + parts.length * GAP + 700));
-    done();
-  },
-  // a drum with the titles on it
-  reel(list, stop) {
-    const box = $('#ent-o .en-u:not(.go) .qa-r'), rows = [...box.children], A = 0.36, wide = {};
-    const set = (el, i) => {
-      if (el._i === i) return;
-      el._i = i;
-      el.innerHTML = list[i] ? `<span>${esc(list[i])}</span>` : '';
-      if (list[i] && !wide[i]) wide[i] = Math.min(1, box.clientWidth / Math.max(1, el.firstElementChild.scrollWidth));
-    };
-    const draw = (p, dim = 1) => {
-      const c = Math.round(p), R = box.clientHeight * 0.62;
-      for (let j = 0; j < 7; j++) {
-        const i = c + j - 3, el = rows[((i % 7) + 7) % 7], a = (i - p) * A;
-        set(el, i);
-        if (!list[i]) { el.style.opacity = 0; continue; }
-        const near = Math.exp(-((i - p) ** 2) * 2.6), z = (0.62 + near * 0.38) * wide[i];
-        el.style.opacity = (Math.max(0, Math.cos(a * 1.35)) ** 2 * (0.16 + near * 0.84) * (i === stop ? 1 : dim)).toFixed(3);
-        el.style.transform = `translate3d(0,${(Math.sin(a) * R).toFixed(1)}px,0) rotateX(${(-a * 46).toFixed(1)}deg) scale(${z.toFixed(4)})`;
-      }
-    };
-    const me = { fast: false, hurry() { me.fast = true; }, run: ms => new Promise(ok => {
-      let t0 = 0, u = 0, last = 0, seen = -1;
-      const step = t => {
-        if (!box.isConnected) return;
-        if (!t0) t0 = last = t;
-        // hurried: the rest of the way goes four times as fast
-        u = ms ? Math.min(1, u + (t - last) / ms * (me.fast ? 4 : 1)) : 1; last = t;
-        const e = 1 - (1 - u ** 1.4) ** 2.8, p = -0.6 + (stop + 0.6) * e, c = Math.round(p);
-        draw(p, 1 - Math.max(0, (u - 0.93) / 0.07));
-        if (c !== seen) { seen = c; if (u > 0.3) Enter.hit(false); }
-        if (u < 1) return void requestAnimationFrame(step);
-        ok();
-      };
-      draw(ms ? -0.6 : stop, ms ? 1 : 0);
-      if (ms) requestAnimationFrame(step); else ok();
-    }) };
-    return me;
+      rows[i].classList.add('on');
+      if (!calm) { Enter.hit(); this.say([p.en], 'title'); }
+      await wait(i < parts.length - 1 ? 780 : 1250);
+    }
+    if (Enter.run !== run) return;
+    this.say([], 'title');
+    if (Enter.orb) Enter.orb.flash();
+    $('.ent').dataset.ok = '';
+    h.replaceChildren(); h._x = calm ? null : ''; h.style.setProperty('--dl', '260ms');
+    $('#ent-q').style.removeProperty('--dl');
+    swapText(h, x.h, calm);
+    Enter.say('Твой первый урок', false, calm);
+    Enter.foot({ b: 'К\u00a0первому уроку' });
+    move($('#ent-go'), [{ opacity: 0, transform: 'translate3d(0,34px,0)' }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 420, fill: 'backwards' });
+    if (mouse()) $('#ent-go').focus({ preventScroll: true });
   }
 };
 
@@ -299,12 +282,13 @@ Object.assign(ACT, {
   'qa-pick'(b, v, e) {
     const s = Enter.step, on = b.getAttribute('aria-pressed') === 'true';
     if (!s) return;
-    // the key Enter on what is chosen already goes on
-    if (on) return e && e.detail === 0 ? Enter.send() : undefined;
+    // the key Enter on what is chosen already goes on, a press says it once more
+    if (on) return e && e.detail === 0 ? Enter.send() : Meet.voice(v);
     for (const x of b.parentElement.children) x.setAttribute('aria-pressed', String(x === b));
     Enter.hit();
     Meet.go(true);
     Meet.show(v);
+    Meet.voice(v);
   },
   'qa-like'(b, v) {
     const on = b.getAttribute('aria-pressed') !== 'true';
@@ -312,6 +296,6 @@ Object.assign(ACT, {
     Meet.kept = on ? [...Meet.kept, v] : Meet.kept.filter(k => k !== v);
     Enter.hit();
     Meet.go(Meet.kept.length > 0);
-    Meet.word(Meet.kept.length ? IN_EN[Meet.kept[Meet.kept.length - 1]] : '');
+    Meet.say(Meet.kept.map(k => IN_EN[k]), 'rows');
   }
 });

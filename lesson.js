@@ -1207,7 +1207,7 @@ function startLesson(early, text = S.answer === 'type') {
   if (!Snd.warm) { Snd.stop(); Snd.init(newAudio()); }
   const lesson = nextLesson(), trial = lesson === TRIAL;
   const L = S.L = {
-    t: teacher(), lesson, len: trial ? 10 : lessonLen(), trial, first: !trial && !S.history.some(h => h.min >= 3), review: trial ? [] : S.parked.slice(0, 4),
+    t: teacher(), lesson, len: trial ? 10 : LESSON, trial, first: !trial && !S.history.some(h => h.min >= 3), review: trial ? [] : S.parked.slice(0, 4),
     level: null, strengths: '', focus: [], summary: '', homework: '', next: '',
     // the screen: desk and on are what the teacher has put up, view and front what the student sees
     desk: [], on: null, view: [], front: null, peek: null, fx: [], told: '', boards: [], wins: [],

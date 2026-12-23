@@ -24,7 +24,7 @@ const FAQ = [
   ['С какого уровня можно начать?', 'С любого. Тем, кто начинает с нуля, преподаватель объясняет всё по-русски и вводит английский постепенно, слово за словом. С уровня B1 урок идёт в основном на английском. Правила всегда объясняются на русском, если не попросить иначе.'],
   ['Как программа подстраивается под меня?', 'Она строится от твоего уровня и цели и пересчитывается после каждого урока: понятное проходим быстрее, к сложному возвращаемся с другой стороны. Тему, темп и длительность можно поменять в любой момент, даже посреди урока.'],
   ['Можно ли заниматься без микрофона?', 'Да. Отвечай в чате, а преподаватель продолжит говорить вслух. Письмо и рисунок тоже входят в программу: в уроке есть задания, где нужно написать сообщение или нарисовать услышанное.'],
-  ['Сколько стоит обучение?', 'Первый урок бесплатный. Дальше пакет из пяти уроков за $20. Оплата появится позже.'],
+  ['Сколько стоит обучение?', 'Первый урок бесплатный. Дальше $8 за урок на 50 минут, домашнее задание входит. Оплата появится позже.'],
   ['Кто ведёт занятия?', '<span class="nb">ИИ-преподаватель</span>. Он понимает речь, отвечает голосом и помнит тебя от урока к уроку. Как и любой собеседник, он может ошибиться: переспроси, нажми «Непонятно» или исправь фразу, которую он расслышал неверно.'],
   ['Как быстро я заговорю?', 'Говорить ты начнёшь на первом же уроке. Обещать уровень к определённой дате было бы нечестно: у каждого свой темп. После каждого занятия видно, что уже получается и что осталось закрепить.'],
   ['Будут ли домашние задания?', 'Да, и они собраны из твоего урока: слова, предложения, диктант, перевод, работа над ошибками, письмо и рассказ. Преподаватель видит результат и начинает с него следующее занятие.'],
@@ -39,9 +39,6 @@ const FAQ = [
 const STILL = { a: [0.23605, 0.04064, 0.5008, 0.04309, 0.58035, 0.60396, 0.31367, 0.61977], s: [0.23955, 0.039, 0.52172, 0.04047, 0.57292, 0.60837, 0.2882, 0.6208] };
 // a narrow screen is close to the eye: the phone turns less there
 const CALM = 0.74;
-// recorded voices of the teachers, voice/<id>.mp3. The string is how loud the voice is, twenty times a second: a character
-// from '0' (silence) to 'z' (loudest). A teacher without a line here has no button to listen
-const VOICE = {};
 
 // ---------- letters ----------
 // a heading whose letters come from both ends to the middle ("Stagger From Edges" of smoothui, MIT, see LICENSES.md).
@@ -287,9 +284,9 @@ const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header 
 // teachers: a row opens under the pointer ("Hover Expand" of Unlumen UI, MIT), and the light of the teacher rises in it
 const whoHTML = ({ wide }) => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Четыре преподавателя.'], ['Четыре характера.', true]] : [['Выбери'], ['преподавателя.']])}${wide ? '<p class="rv">Преподаватель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p>' : ''}</header>
     <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b>${wide ? `<span>${t.tag}</span>` : ''}</button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${wide ? esc(t.about) : t.tag}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button>${VOICE[t.id] ? `<button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button>` : ''}</div></div></li>`).join('')}</ul></div></section>`;
-const priceHTML = ({ wide }) => wide ? `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок бесплатно.'], ['Дальше $4 за\u00a0урок.', true]])}</header>
-    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, диагностика голосом и <span class="nb">мини-урок</span> твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$4</b><p>50 минут с преподавателем. Пакет из пяти уроков за $20, затем уроки можно докупать. Оплата появится позже.</p></dd></div></dl></div></section>` : `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок'], ['бесплатно.']])}</header>
-    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут</p></dd></div><div><dt>Дальше</dt><dd><b>$4</b><p>50 минут</p></dd></div></dl><p class="pr-n rv">Пакет из пяти уроков за $20. Оплата появится позже.</p></div></section>`;
+const priceHTML = ({ wide }) => wide ? `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок бесплатно.'], ['Дальше $8 за\u00a0урок.', true]])}</header>
+    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, диагностика голосом и <span class="nb">мини-урок</span> твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$8</b><p>50 минут с преподавателем, конспект и домашнее задание. Оплата появится позже.</p></dd></div></dl></div></section>` : `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок'], ['бесплатно.']])}</header>
+    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут</p></dd></div><div><dt>Дальше</dt><dd><b>$8</b><p>50 минут</p></dd></div></dl><p class="pr-n rv">Оплата появится позже.</p></div></section>`;
 const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}</div>${wide ? '' : `<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button>`}</div></section>`;
 const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.trial && !h.acc ? 'Начать первый урок' : '', true)}${h.trial && !h.acc ? `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10 минут, без регистрации и\u00a0карты'}</small>` : ''}</div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
@@ -415,7 +412,6 @@ const Land = {
       if (b) this.lap.draw(ease(this.cur[1]));
       this.lap.play('pin', b);
     }
-    if (this.voice) { busy = true; this.listen(); }
     if (busy) this.id = requestAnimationFrame(n => this.tick(n)); else this.last = 0;
   },
   // another line about the lesson takes the place of the last one
@@ -441,7 +437,7 @@ const Land = {
   who(id) {
     if (id === this.hx) return;
     this.hx = id;
-    if (this.voice) this.quiet();
+    Voices.stop();
     for (const r of document.querySelectorAll('.hx-r')) {
       const t = r.dataset.t, on = t === id, o = this.orbs[t];
       r.classList.toggle('open', on);
@@ -468,17 +464,11 @@ const Land = {
   },
   // a few words in the voice of the teacher; the light moves with them
   hear(id) {
-    if (this.voice && this.voice.id === id) return this.quiet();
-    this.quiet();
-    const v = VOICE[id], a = new Audio(`voice/${id}.mp3?v=${VERSION}`), b = $(`.hx-b [data-act=hear][data-v=${id}]`);
-    this.voice = { id, a, v, b };
+    if (Voices.id === id) return Voices.stop();
+    const b = $(`.hx-b [data-act=hear][data-v=${id}]`), o = this.orbs[id], set = (m, v) => { if (o && o.ok) o.set(m, v); };
     b.classList.add('on');
-    a.onended = a.onerror = () => this.quiet();
-    a.play().catch(() => this.quiet());
-    this.wake();
+    Voices.play(id, v => set('talk', v), () => { b.classList.remove('on'); set('idle', 0); });
   },
-  listen() { const { id, a, v } = this.voice, o = this.orbs[id], k = v.charCodeAt(Math.floor(a.currentTime * 20)); if (o && o.ok) o.set(a.paused || !k ? 'idle' : 'talk', a.paused || !k ? 0 : (k - 48) / 74); },
-  quiet() { const v = this.voice; if (!v) return; this.voice = null; v.a.pause(); v.a.onended = v.a.onerror = null; v.b.classList.remove('on'); const o = this.orbs[v.id]; if (o && o.ok) o.set('idle', 0); },
   // ---------- the bottom ----------
   async bottom(el) {
     try { await loadScript('hills.js'); } catch { return; }
@@ -491,7 +481,7 @@ const Land = {
     this.under(false);
     cancelAnimationFrame(this.id);
     clearTimeout(this.layT); clearTimeout(this.hxT); clearTimeout(this.restT);
-    this.quiet();
+    Voices.stop();
     for (const f of this.off) f();
     this.see.disconnect(); this.far.disconnect(); this.soon.disconnect();
     for (const d of [this.phone, this.lap]) if (d) d.end();

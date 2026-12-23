@@ -114,7 +114,7 @@ const Acc = {
   // each thing by its name: [kind, name, value]; whole: with the reports and marks of a guest
   things(whole) {
     const out = [], at = new Set();
-    for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'len', 'mix', 'wish', 'parked']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
+    for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'mix', 'wish', 'parked']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
     if (S.level !== '?') out.push(['pref', 'level', S.level]);
     for (const d of S.dict) out.push(['dict', d.en.toLowerCase(), d]);
     for (const [a, v] of Object.entries(S.verbs)) out.push(['verb', a, v]);
@@ -125,7 +125,7 @@ const Acc = {
     if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
     return out;
   },
-  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, len: 50, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, packs: {}, answer: 'auto', teacher: 'emma' }); },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, packs: {}, answer: 'auto', teacher: 'emma' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
   mark() { this.sums = Object.fromEntries(this.things().map(([k, id, v]) => [k + '|' + id, this.sum(v)])); this.keep(); },
   keep() { store.set('sums', this.sums); store.set('rev', this.rev); for (const k of KEEP) store.set(k, S[k]); },
@@ -133,7 +133,7 @@ const Acc = {
   apply(items) {
     const into = (list, same, v, front) => { const i = list.findIndex(same); if (v === null) { if (i >= 0) list.splice(i, 1); } else if (i >= 0) Object.assign(list[i], v); else if (front) list.unshift(v); else list.push(v); };
     for (const [kind, id, v] of items) {
-      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else S[id] = v === null ? { wish: null, parked: [], likes: [], age: 0, met: false }[id] ?? '' : v; }
+      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else if (KEEP.includes(id)) S[id] = v === null ? { wish: null, parked: [], likes: [], age: 0, met: false }[id] ?? '' : v; }
       else if (kind === 'know') { if (v === null) delete S.know[id]; else S.know[id] = v; }
       else if (kind === 'verb') { if (v === null) delete S.verbs[id]; else S.verbs[id] = v; }
       else if (kind === 'dict') into(S.dict, d => d.en.toLowerCase() === id, v, true);

@@ -72,9 +72,12 @@ const SOCIAL = [
 const TEACHERS = [
   { id: 'emma', f: true, ins: 'Эммой', name: 'Emma', ru: 'Эмма', voice: 'Aoede', tag: 'Спокойный темп', about: 'Ясно объясняет, идёт шаг за шагом и поддерживает. Лучший выбор для старта с нуля и для тех, кто стесняется говорить.', style: 'Patient and calm. Slow, clear structure, plenty of examples and encouragement; celebrate small wins.', o: ['#ffd9b8', '#ff7d6b', '#f2497e', '#b89cff'] },
   { id: 'jake', ins: 'Джейком', name: 'Jake', ru: 'Джейк', voice: 'Puck', tag: 'Живой разговор', about: 'Минимум теории, максимум живой речи. Держит темп и разговорит даже самых сдержанных.', style: 'Energetic and friendly. Keep the conversation flowing with follow-up questions, natural everyday English and light humour; theory only when needed.', o: ['#c4f1ff', '#45a8ff', '#2a5df0', '#a58bff'] },
-  { id: 'mia', f: true, ins: 'Мией', name: 'Mia', ru: 'Мия', voice: 'Kore', tag: 'Английский для работы', about: 'Деловая лексика, созвоны и собеседования. Следит за точностью и не пропускает важных ошибок.', style: 'Precise and demanding but kind. Focus on accuracy and professional English (meetings, interviews, emails). Ask the student to repeat a corrected sentence.', o: ['#d9fbe9', '#3ccf9b', '#0e8a73', '#7cc8ff'] },
+  { id: 'mia', f: true, ins: 'Мией', name: 'Mia', ru: 'Мия', voice: 'Kore', tag: 'Деловая речь', about: 'Деловая лексика, созвоны и собеседования. Следит за точностью и не пропускает важных ошибок.', style: 'Precise and demanding but kind. Focus on accuracy and professional English (meetings, interviews, emails). Ask the student to repeat a corrected sentence.', o: ['#d9fbe9', '#3ccf9b', '#0e8a73', '#7cc8ff'] },
   { id: 'sam', ins: 'Сэмом', name: 'Sam', ru: 'Сэм', voice: 'Fenrir', tag: 'Язык из жизни', about: 'Сериалы, музыка, путешествия, сленг. Научит звучать естественно, как в жизни.', style: 'Playful and relaxed. Use pop culture, travel and daily-life topics, teach natural phrases and idioms that suit the level, keep it fun.', o: ['#fff0a3', '#ffb23c', '#f7672a', '#ff7aa8'] }
 ];
+// Recorded voices of the teachers, voice/<id>.mp3. The string is how loud the voice is, twenty times a second: a character from
+// '0' (silence) to 'z' (loudest). A teacher without a line here has nothing to listen to, and nothing on the screen says so
+const VOICE = {};
 const LEVELS = [{ id: '?', chip: 'Не знаю' }, { id: 'A0', chip: 'С нуля' }, { id: 'A1', chip: 'A1' }, { id: 'A2', chip: 'A2' }, { id: 'B1', chip: 'B1' }, { id: 'B2', chip: 'B2' }, { id: 'C1', chip: 'C1' }];
 const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const LV_NAME = { A0: 'С нуля', A1: 'Начальный', A2: 'Элементарный', B1: 'Средний', B2: 'Выше среднего', C1: 'Продвинутый' };
@@ -112,15 +115,16 @@ const STAGES = {
   // only a talk: no new rule, and the mistakes are looked at after it
   talk: [['warmup', 'Разминка'], ['speaking', 'Разговор'], ['mend', 'Разбор'], ['wrapup', 'Итоги']]
 };
-// minutes for each step, by the length of the lesson the student has chosen; a short one has no time for a review
+// a lesson lasts 50 minutes, this is how they are shared between the steps
+const LESSON = 50;
 const STEP_LEN = {
-  lesson: { 50: { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 }, 35: { warmup: 3, review: 5, new: 9, practice: 9, speaking: 6, wrapup: 3 }, 20: { warmup: 2, new: 6, practice: 6, speaking: 4, wrapup: 2 } },
-  first: { 50: { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 }, 35: { warmup: 5, new: 10, practice: 10, speaking: 7, wrapup: 3 }, 20: { warmup: 3, new: 6, practice: 6, speaking: 3, wrapup: 2 } },
-  talk: { 50: { warmup: 5, speaking: 33, mend: 7, wrapup: 5 }, 35: { warmup: 4, speaking: 22, mend: 6, wrapup: 3 }, 20: { warmup: 2, speaking: 12, mend: 4, wrapup: 2 } }
+  lesson: { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 },
+  first: { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 },
+  talk: { warmup: 5, speaking: 33, mend: 7, wrapup: 5 }
 };
 const lessonKind = L => L.trial ? 'trial' : L.lesson.talk ? 'talk' : L.first ? 'first' : 'lesson';
-const stepMin = (L, id) => ((STEP_LEN[lessonKind(L)] || {})[L.len] || {})[id] || 0;
-const stageList = L => L.trial ? STAGES.trial : STAGES[lessonKind(L)].filter(([id]) => stepMin(L, id));
+const stepMin = (L, id) => (STEP_LEN[lessonKind(L)] || {})[id] || 0;
+const stageList = L => STAGES[lessonKind(L)];
 
 // ---------- lesson material ----------
 // a ready mini-lesson for the trial at each level, in the same shape as the material the app prepares for a course lesson
@@ -184,7 +188,7 @@ const DEMO = {
 };
 const demoFor = lv => DEMO[lv === 'A0' || !DEMO[lv] ? 'A1' : lv];
 // the card a trial shows by itself: how the course will go
-const planCard = () => ({ k: 'rule', title: 'Как пройдут занятия', lines: ['Уроки до 50 минут голосом, с телефона или компьютера', 'План под твою цель: понятное быстрее, сложное с повторением', 'После урока — конспект, разбор ошибок, слова и домашнее задание', 'Пакет из 5 уроков — $20'], example: '', own: true });
+const planCard = () => ({ k: 'rule', title: 'Как пройдут занятия', lines: ['Уроки по 50 минут голосом, с телефона или компьютера', 'План под твою цель: понятное быстрее, сложное с повторением', 'После урока — конспект, разбор ошибок, слова и домашнее задание', 'Урок стоит $8'], example: '', own: true });
 
 // ---------- the material of a course lesson: written by Google's text model before the lesson ----------
 const PACK_SYS = `You write the material for one 50-minute English lesson for a Russian-speaking adult. The lesson is a voice call with a tutor; the app shows this material on the screen and the tutor teaches from it. Write like an experienced teacher: clear, correct, natural, never boring.
