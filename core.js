@@ -74,7 +74,7 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
@@ -89,6 +89,7 @@ const Nav = {
     if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
+    if (h === '#owner' && inside()) return void openOwner();
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score|theory)$/.test(h) && inside()) return Cab.open('plan');
@@ -227,6 +228,8 @@ function limitText(code, why) {
 }
 // which voice and text models the server can use: asked at the start of each lesson
 async function loadModels() {
+  // wire.js: our own server knows the models by itself
+  if (await Wire.ready()) return { ok: true };
   let r;
   try { r = await fetch(`${SERVER}/v1beta/models`, { cache: 'no-store', referrerPolicy: 'no-referrer' }); }
   catch { return { ok: false, net: true }; }
@@ -339,7 +342,7 @@ const gTranslate = text => askText('lines', text);
 // DeepL translates sentences most precisely; without its key on the server, Google's text model translates
 let deeplOff = false;
 async function dlTranslate(text, context, src) {
-  if (deeplOff) throw new Error('off');
+  if (deeplOff || wired()) throw new Error('off');
   const r = await fetch(`${SERVER}/translate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, context: context || '', src: src || '' }), referrerPolicy: 'no-referrer', cache: 'no-store' });
   let j = {};
   try { j = await r.json(); } catch {}

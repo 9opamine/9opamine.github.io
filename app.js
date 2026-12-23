@@ -54,6 +54,7 @@ const quizStop = () => { if (typeof Quiz !== 'undefined') Quiz.stop(); };
 function openQuiz(v) {
   if (!inside()) return void openEnter();
   const keys = v[0] === '=' ? trainKeys(v) : [], lvs = keys.length ? [...new Set(keys.map(k => k.slice(0, 2)))] : [v.slice(0, 2)], put = () => Quiz.open(v, keys);
+  if (wired()) return Wire.test(v, keys, lvs);
   if (typeof Quiz !== 'undefined' && lvs.every(l => BANK[l])) put(); else openPart(() => loadQuiz(lvs), put, 'test', 'Готовлю задания');
 }
 // the theory of a lesson by its parts, without a teacher
@@ -64,6 +65,12 @@ function openTheory(key) {
 }
 const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
+// the numbers of the owner. Whose page this is, the server knows: for everybody else the address is the main page, and nothing more is loaded
+function openOwner() {
+  const mine = !!store.get('num', 0), yes = r => !r.err || r.err === 'confirm'; let r;
+  if (!mine) renderHome();
+  openPart(async () => { r = await Acc.call('numbers', { days: 2 * store.get('num', 30) }); if (yes(r)) await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
+}
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };

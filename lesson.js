@@ -508,6 +508,8 @@ function lineTag(L) {
   L.near = nextOpen(L);
   return [L.stage, L.near, L.lesson.key, !!L.lesson.talk, !!L.pack, L.level, S.level, S.mix, L.text].join('|');
 }
+// the same for our own server, which writes the setup there
+const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, text: L.text, part: L.thAt, ...(L.packOut ? { pack: L.pack } : {}) });
 function buildSetup(compat, again) {
   const L = S.L, gen = { responseModalities: ['AUDIO'] };
   if (compat < 3) gen.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: L.t.voice } } };
@@ -562,7 +564,7 @@ function freshen(L, quiet) {
   if (!Live.ready || L.ended || L.paused || L.failed || L.finishing || L.ending) return;
   const tag = lineTag(L), s = Live.spare;
   // the lesson has moved on while it waited, or Google does not answer
-  if (s && (s.ws.tag && s.ws.tag !== tag || !s.ok && Date.now() - s.at > 12000)) Live.drop();
+  if (s && (s.tag && s.tag !== tag || !s.ok && Date.now() - s.at > 12000)) Live.drop();
   if (Live.tag === tag && Live.sec < LINE_SEC && !Live.rotate) return;
   digest(L);
   Live.prepare();
@@ -649,7 +651,7 @@ function onServerContent(L, sc) {
     L.waitSince = 0;
     L.kicks = 0;
     L.lastOut = Date.now();
-    if (!L.live) { L.live = true; startClock(); }
+    if (!L.live) { L.live = true; startClock(); if (L.trial) Wire.seen('trial'); }
     // the words of a message begin with its sound
     if (said) { t.shut = again(L, t, said); if (!t.shut) { t.expect(isTask(L.on) && !answered(L.on) && /_{2,}/.test(L.on.prompt) ? L.on.prompt : ''); t.say(said); } }
     // an app note the teacher started to read aloud is not heard
@@ -1580,10 +1582,12 @@ function endLesson(how) {
   const full = how === 'time' || L.elapsed >= L.len * 60000 * 0.6;
   const log = L.log.filter(e => e.x).slice(-120).map(e => e.tr ? { r: e.r, x: e.x, tr: e.tr } : { r: e.r, x: e.x });
   const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, teacher: L.t.id, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary, homework: L.homework, next: L.next, notes: L.notes, facts: L.facts, added: L.added.map(x => ({ t: x.t, g: x.g, why: x.why })), talk: !!L.lesson.talk, astray: L.astray, mistakes: L.mistakes, words: L.words, parked: L.parked, pics: L.log.filter(e => e.img).slice(-3).map(e => ({ img: e.img, q: e.q || '' })), log, how, right: L.right, total: taskStats(L).done };
+  Wire.done(L, rep);
   const real = L.live && L.elapsed > 15000;
   if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
   // after the trial the course starts at the level found; a full trial without a level starts at A1
   if (L.trial && L.level) { S.level = L.level; S.trial = true; } else if (L.trial && full) S.trial = true;
+  if (L.trial && S.trial) Wire.seen('trial-end');
   S.parked = [...new Set([...L.parked, ...(full ? S.parked.filter(p => !L.review.includes(p)) : S.parked)])].slice(0, 8);
   { const w = L.wished ? S.wish : null; if (real || full) planAfter(L, rep, full); if (w) S.wish = w; }
   if (real) Diary.lesson(L, rep);

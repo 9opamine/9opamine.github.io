@@ -154,6 +154,7 @@ const Gate = {
   },
   open() {
     screenIn('gate');
+    Wire.seen('gate');
     document.title = 'Первый урок · ' + BRAND;
     const t = teacher();
     app.innerHTML = `<div class="gate" style="${tv(t)}">
@@ -234,7 +235,10 @@ const Gate = {
     if (c) move(c, [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration: 1500, easing: 'linear' });
     sun.level = 0;
     sun.fly({ x: at.x, y: at.y, w: at.r, h: at.r, top: window.innerHeight * 2, ball: 1 }, 950);
-    const a = move(cv, [{ opacity: 1 }, { opacity: 1, offset: 0.62 }, { opacity: 0 }], { duration: 1500, easing: 'linear', fill: 'forwards' }), done = () => { sun.end(); cv.remove(); };
+    const a = move(cv, [{ opacity: 1 }, { opacity: 1, offset: 0.62 }, { opacity: 0 }], { duration: 1500, easing: 'linear', fill: 'forwards' }), done = () => { see.disconnect(); sun.end(); cv.remove(); };
+    // a message that opens meanwhile is not covered by it
+    const see = new MutationObserver(() => { const o = getComputedStyle(cv).opacity; a.cancel(); move(cv, [{ opacity: o }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).onfinish = done; });
+    if (a && $('#veil')) see.observe($('#veil'), { attributeFilter: ['hidden'] });
     if (a) a.onfinish = done; else done();
   },
   // another screen, or the page went to the background

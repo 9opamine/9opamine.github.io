@@ -267,19 +267,18 @@ function b64(list) {
 // A line is short: with every answer Google charges again for all the sound on it, and a long line answers later. So the next
 // one is opened ahead (prepare) and takes over while nobody speaks (swap). What has been said so far it gets in writing.
 const Live = {
-  ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0,
-  reset() { Object.assign(this, { ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0 }); },
-  // what the line knows, in short (lineTag in lesson.js)
-  get tag() { return this.ws && this.ws.tag || ''; },
-  open(q) {
+  ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '',
+  reset() { Object.assign(this, { ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '' }); },
+  // line: the way through our own server, already open (wire.js asks for a pass first). There the server says the beginning
+  open(q, line) {
     let ws;
-    try { ws = new WebSocket(WS_URL + q); } catch { return null; }
+    try { ws = line || new WebSocket(WS_URL + q); } catch { return null; }
     ws.binaryType = 'arraybuffer';
     const waits = () => !!this.spare && this.spare.ws === ws;
     ws.onopen = () => {
       const L = S.L;
-      if (!L || L.ended || (ws !== this.ws && !waits())) return;
-      ws.tag = lineTag(L);
+      if (line || !L || L.ended || (ws !== this.ws && !waits())) return;
+      (waits() ? this.spare : this).tag = lineTag(L);
       ws.send(JSON.stringify({ setup: buildSetup(this.compat, this.everReady) }));
     };
     const take = x => { if (ws === this.ws) onMessage(x); else if (waits() && /"setupComplete"/.test(x)) this.spare.ok = true; };
@@ -295,7 +294,7 @@ const Live = {
     this.lines++;
     return ws;
   },
-  connect() {
+  connect(line) {
     const L = S.L;
     if (!L || L.ended) return;
     this.ready = false;
@@ -304,26 +303,35 @@ const Live = {
     this.drop();
     const prev = this.ws;
     if (prev && prev.readyState < 2) { try { prev.close(1000); } catch {} }
-    this.ws = this.open(this.everReady ? '' : `?need=${L.len || 0}`);
-    if (!this.ws) fatal('Не получилось подключиться к серверу урока. Проверь интернет.');
+    if (wired() && !line) return void Wire.dial();
+    this.ws = this.open(this.everReady ? '' : `?need=${L.len || 0}`, line);
+    if (!this.ws) return fatal('Не получилось подключиться к серверу урока. Проверь интернет.');
+    if (line) this.tag = lineTag(L);
   },
+  // Over our own server the page keeps one connection: the server opens the next line to Google and changes over when it is told
   prepare() {
     if (this.spare || !this.ready || Date.now() - this.spareAt < 15000) return;
+    const at = Date.now();
+    if (wired()) { this.spare = { far: true, ok: false, at, tag: lineTag(S.L) }; this.send({ studella: { next: lineState(S.L) } }); return; }
+    this.spare = { ok: false, at, tag: '' };
     const ws = this.open('');
-    if (ws) this.spare = { ws, ok: false, at: Date.now() };
+    if (ws) this.spare.ws = ws; else this.spare = null;
   },
+  // the word of our server about the next line
+  far(ok) { const s = this.spare; if (s && s.far) { if (ok) s.ok = true; else { this.spare = null; this.spareAt = Date.now(); } } },
   drop() {
     const s = this.spare;
     this.spare = null;
-    if (s) { try { s.ws.close(1000); } catch {} }
+    if (s && s.ws) { try { s.ws.close(1000); } catch {} }
   },
   // the next line takes over; turns: the lesson so far
   swap(turns) {
     const s = this.spare, old = this.ws;
-    if (!s || !s.ok || s.ws.readyState !== 1) return false;
+    if (!s || !s.ok || (!s.far && s.ws.readyState !== 1)) return false;
     this.spare = null;
+    Object.assign(this, { ready: true, rotate: false, tries: 0, sec: 0, wait: [], tag: s.tag });
+    if (s.far) { this.lines++; this.send({ studella: { swap: turns } }); return true; }
     this.ws = s.ws;
-    Object.assign(this, { ready: true, rotate: false, tries: 0, sec: 0, wait: [] });
     this.tell(turns);
     try { old && old.close(1000); } catch {}
     return true;
@@ -333,6 +341,7 @@ const Live = {
     const was = this.ready, L = S.L, why = ev.reason || '';
     this.ready = false;
     if (this.closing || !L || L.ended) return;
+    if (wired() && Wire.shut(ev.code)) return;
     // the lesson server's limits: today's minutes, lessons open at once; its own time for one connection just reconnects
     if (ev.code >= 4400 && ev.code < 4600 && ev.code !== 4408) return fatal(limitText(ev.code, why));
     if (ev.code === 4408) this.tries = 0;
