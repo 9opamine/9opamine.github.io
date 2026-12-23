@@ -106,7 +106,7 @@ function cardText(it) {
   if (it.k === 'ink') return it.pad && it.pad.shown ? 'the student\'s own drawing' : 'a blank sheet, the student is drawing on it';
   const st = !isTask(it) ? '' : it.pad && !it.pad.shown && it.pad.lines.length ? ', the student is drawing' : it.state === 'ok' ? ', answered right' : it.state === 'bad' ? ', answered' : it.state === 'try' ? ', one wrong try, the hint is shown' : ', not answered yet';
   switch (it.k) {
-    case 'task': return `${it.n ? `task ${it.n}` : 'your own task'} «${dots(it.prompt)}»${optList(it)}${st}`;
+    case 'task': return `${it.n ? `task ${it.n}${kindEn[it.kind] ? ` (${kindEn[it.kind]})` : ''}` : 'your own task'} «${dots(it.prompt)}»${optList(it)}${st}`;
     case 'q': return `test question ${it.n} «${dots(it.prompt)}»${optList(it)}${st}`;
     case 'rule': return it.own ? `an information card «${it.title}»` : `the rule «${it.title}»`;
     case 'theory': return `part ${it.part} of ${it.of} of the theory «${bare(it.title)}»`;
@@ -190,9 +190,20 @@ function withdraw(L, it) {
   if (L.front === it) L.front = null;
   if (L.on === it) L.on = null;
 }
-const readIt = it => it.kind === 'draw' ? 'Tell the student in one short sentence to draw it on the screen and to press the arrow when it is ready; read the sentence twice, slowly. Then wait in silence: the drawing comes to you as a picture.'
-  : it.kind === 'write' ? 'Say in one or two short sentences what to write; they type it on the screen. Then wait in silence until the text comes.'
-  : `Read it aloud${/_{2,}/.test(it.prompt) ? ', silent for half a second at the dots' : ''}${it.options.length ? `; then name the options${it.kind === 'pick' ? ' and say that more than one is right' : ''}` : ''}. Then stop and wait for the answer.`;
+// The teacher sees only the words of a card: a mistake to find looks to them like any other sentence
+const quiet = it => /_{2,}/.test(it.prompt) ? ', silent for half a second at the dots' : '';
+const READ = {
+  draw: () => 'Tell the student in one short sentence to draw it on the screen and to press the arrow when it is ready; read the sentence twice, slowly. Then wait in silence: the drawing comes to you as a picture.',
+  write: () => 'Say in one or two short sentences what to write; they type it on the screen. Then wait in silence until the text comes.',
+  choose: it => `Read the sentence aloud${quiet(it)}; then name the options and ask which one fits.`,
+  fill: it => `Read the sentence aloud${quiet(it)}, and ask which word is missing.`,
+  translate: () => 'It is a translation: say the Russian sentence and ask for it in English.',
+  fix: () => 'There is a mistake in this sentence: read it out as it stands, say that something in it is wrong, and let the student say the whole sentence right.',
+  turn: it => `The student changes the sentence${it.kick ? ` (${it.kick})` : ''}: say what to do, then read the sentence.`,
+  answer: () => 'It is a question to the student: ask it and wait for a whole sentence.'
+};
+const readIt = it => it.k === 'task' && READ[it.kind] && (it.n || /draw|write/.test(it.kind)) ? `${READ[it.kind](it)}${/draw|write/.test(it.kind) ? '' : ' Then stop and wait for the answer.'}`
+  : `Read it aloud${quiet(it)}${it.options.length ? `; then name the options${it.kind === 'pick' ? ' and say that more than one is right' : ''}` : ''}. Then stop and wait for the answer.`;
 const askLine = it => it.talk
   ? `The last question of the test is a talk, it is on the screen: «${it.prompt}» Ask it, then listen and do not interrupt. If the student says only a few words, ask one short question more. Then call check with level: the level of English you have just heard.`
   : `Question ${it.n} of the test is on the screen: «${dots(it.prompt)}»${optList(it)}. ${readIt(it)}`;
@@ -284,7 +295,7 @@ function nextUp(L) {
   let j = first((t, c) => !c && fits(L, t) && (!early || t.review)), note = '';
   if (j < 0) { j = first((t, c) => weak(c)); note = ' It was answered wrong before.'; }
   if (j < 0 && !early) { j = first((t, c) => !c && L.ease > 0 && told(L, t)); note = ''; }
-  if (j < 0 && early) return { say: L.stage === 'review' ? 'The old mistakes are done: go on with the dictionary words and the homework.' : '' };
+  if (j < 0 && early) return { say: L.stage === 'review' ? `The old mistakes are done: go on with ${reviewRest(L)}.` : '' };
   return j >= 0 ? { n: j + 1, say: SHOWN(j + 1) + note } : { say: 'All tasks of the material are done: go on with tasks of your own (show_task with a prompt) or with the student\'s own sentences.' };
 }
 const nextTask = L => nextUp(L).say;
@@ -506,10 +517,11 @@ const LINE_SEC = 80, LAST = 12; // seconds of sound on one line; how many of the
 const stepAfter = L => { const ids = stageList(L).map(x => x[0]); return ids[ids.indexOf(L.stage) + 1] || ''; };
 function lineTag(L) {
   L.near = nextOpen(L);
-  return [L.stage, L.near, L.lesson.key, !!L.lesson.talk, !!L.pack, L.level, S.level, S.mix, L.text].join('|');
+  // the warm-up is only a talk: material that comes during it is told with the next step
+  return [L.stage, L.near, L.lesson.key, !!L.lesson.talk, L.stage === 'warmup' || !!L.pack, L.level, S.level, S.mix, L.text].join('|');
 }
 // the same for our own server, which writes the setup there
-const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, text: L.text, part: L.thAt, ...(L.packOut ? { pack: L.pack } : {}) });
+const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, text: L.text, part: L.thAt, he: saysHe(ownWords(L)), ...(L.packOut ? { pack: L.pack } : {}) });
 function buildSetup(compat, again) {
   const L = S.L, gen = { responseModalities: ['AUDIO'] };
   if (compat < 3) gen.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: L.t.voice } } };
@@ -1052,11 +1064,13 @@ function runTool(L, name, a) {
       // the rule is taught part by part first; as one card it comes afterwards
       if (a.card === 'rule' && L.th && !L.thAt) return runTool(L, 'show_theory', {});
       if (!L.pack) return L.trial ? 'There is no material before the test is done. Do not mention any card.' : 'The material is not ready yet. Do not mention any card.';
+      // the warm-up is only a talk: the cards of the new topic come in their step
+      if (!L.trial && L.stage === 'warmup' && a.card !== 'goal') return `Not yet: this card comes later in the lesson, do not mention it. Now only talk: ${stepIdeas(L, 'warmup')}.`;
       demoOn(L);
       const it = materialCard(L, String(a.card || ''));
       if (!it) return `There is no such card. ${cardsLeft(L)} Do not mention it.`;
       show(L, it);
-      return `${cardHow(it)} ${cardHolds(L, it)} ${it.k === 'goal' ? cardsLeft(L) : ''}`;
+      return it.k === 'goal' ? `Say it in one sentence.${L.stage === 'warmup' && !L.near ? ' Then go on talking with the student until the app tells you to go on.' : ''}` : `${cardHow(it)} ${cardHolds(L, it)}`;
     }
     case 'show_rule': {
       demoOn(L);
@@ -1161,7 +1175,7 @@ function setStage(L, st) {
 function demoOn(L) { if (L.trial && L.pack && L.stage !== 'questions') setStage(L, 'demo'); }
 const stageStart = (L, st) => { let m = 0; for (const [id] of stageList(L)) { if (id === st) return m; m += stepMin(L, id); } return 0; };
 const STEP_IDEAS = {
-  warmup: 'ask how the student is, about their day or plans, or about something you remember about them',
+  warmup: 'ask about the student\'s day, their plans, their work, or further about what they have just said',
   meet: 'get to know the student: their work or studies, why they learn English, what they enjoy; ask follow-up questions',
   review: 'go over the last lessons: their words, mistakes and homework, and ask the student to make sentences with them',
   new: 'go deeper: more examples from the student\'s own life, how the rule differs from a similar one, three sentences of the student\'s own, short questions that check understanding',

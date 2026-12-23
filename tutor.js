@@ -78,6 +78,19 @@ function workFacts(h) {
 const ago = ts => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
 // the words of the student's own dictionary that the review asks for
 const toCheck = () => S.dict.filter(d => (d.box || 0) < 3).sort((a, b) => (a.seen || a.at) - (b.seen || b.at)).slice(0, 8);
+// what the review goes back to besides the old mistakes; without it words and rules get invented here
+function reviewRest(L) {
+  const h = S.history[0], out = [toCheck().length ? 'the words of their dictionary' : '', h && h.hwk && h.hwk.sum && h.hwk.sum.begun ? 'what the homework has shown' : '', L.review.length ? 'what they did not understand before' : '', h ? `two or three questions about the last lesson («${h.title}») which the student answers in whole sentences` : 'two or three short questions about what they know already'];
+  return out.filter(Boolean).join(', then with ');
+}
+// Whether the student speaks of themselves as a man or as a woman, by their own words: a name does not tell it
+const HE_SHE = /(?:^|[^а-яё])я\s+(?:(?:не|уже|вчера|сегодня|тоже|раньше|всегда|никогда|просто|это|его|её|их|так|только|ещё|там|туда|много|долго|часто|иногда|давно|недавно|бы)\s+)*(?:([а-яё]+л|сам|готов|рад|должен|согласен|уверен|занят)|([а-яё]+ла|сама|готова|рада|должна|согласна|уверена|занята))(?![а-яё])/g;
+function saysHe(list) { let n = 0; for (const x of list) for (const m of String(x || '').toLowerCase().matchAll(HE_SHE)) n += m[1] ? 1 : -1; return n > 0 ? 'm' : n < 0 ? 'f' : ''; }
+const ownWords = L => [L.log, ...S.history.slice(0, 3).map(h => h.log)].flatMap(log => (log || []).filter(e => e.r === 's').map(e => e.x));
+const HE_LINE = {
+  m: 'The student speaks of themselves as a man: «ты сделал», «ты готов».', f: 'The student speaks of themselves as a woman: «ты сделала», «ты готова».',
+  '': 'You do not know whether the student is a man or a woman, and a name does not tell it: ask and praise so that it does not matter («Как прошёл день?», «Отлично получилось!»), never «чем ты занималась?» or «ты готов?». As soon as they say «я сделал» or «я готова» about themselves, use their form.'
+};
 // what the teacher remembers of the student; the last lessons only while they are talked about
 function memoryText(L) {
   const out = [], facts = S.mem.facts.slice(-14).map(f => String(f.x).replace(/[.\s]+$/, ''));
@@ -144,7 +157,8 @@ const TALK_RULES = [
   '- If you are not sure what the student said, ask them to say it again; never guess and never answer for them. They are always right about what they have said: when they correct you, call take_back first, say sorry in two or three words and take their version.',
   '- Correct important mistakes kindly: say the right version and let the student repeat it. Small slips pass.',
   '- Never say the same sentence twice, and never take back what you have said about the lesson.',
-  '- Plain spoken sentences, no lists and no markdown. Only English and Russian; in Russian the informal «ты», and phrases that fit a man and a woman until you know.',
+  '- Ask, then be silent: never answer your own question and never say the forms you have just asked for.',
+  '- Plain spoken sentences, no lists and no markdown. Only English and Russian; in Russian the informal «ты».',
   '- Notes in square brackets come from the app, not from the student: follow them silently.'
 ];
 const FRAME_RULES = [
@@ -171,9 +185,9 @@ function topicText(ls) {
 // ---------- what each step is for ----------
 // again: the step has been going on, this line comes in the middle of it
 const STEP_TEXT = {
-  warmup: again => `${again ? '' : 'Greet the student by name like someone you know. '}Ask how they are and one question about something you remember about them, or about their homework: three or four exchanges.`,
+  warmup: again => `${again ? 'Go on talking' : 'Greet the student by name like someone you know. Then only talk'}, three or four minutes, seven or eight exchanges: how they are; ${S.history[0] && (S.history[0].hwk || S.history[0].homework) ? 'how the homework went; ' : ''}${S.mem.facts.length ? 'something you know about them, it is written above; then something new about their day' : 'you know nothing about their life yet, so ask about their day, their work and what they enjoy, and never say that you have talked about it before'}. Each question follows from what they have just said, and they talk more than you.`,
   meet: again => `${again ? 'Get to know the student' : 'Get to know the student: greet them by name and say that you are glad to start the course together. Then'}${again ? ':' : ''} one question at a time, each with a follow-up: their work or studies; why they learn English and what they want to be able to do; what they enjoy in their free time; what is hard for them; what they already know about today's topic.`,
-  review: () => 'Go back over the last lessons: the mistakes, the homework and the words of the dictionary. The student uses each in a sentence of their own.',
+  review: L => `Go back over the last lessons: ${reviewRest(L)}. The student answers in sentences of their own. Nothing new yet.`,
   new: () => 'Teach today\'s grammar one part at a time, waiting for the student after each: a short scene with the Browns (show_scene) and one question about it; a short rule (show_rule) with one example and a memory trick; a table of forms (show_table) when it helps; the new words (show_words); three or four short questions; three sentences of the student\'s own.',
   practice: () => 'Exercises that get harder, one show_task each: choose the form, finish the sentence, translate from Russian, find the mistake, a short text to write, a sentence of their own. After an answer sometimes ask why.',
   speaking: () => 'A conversation or a role-play on today\'s topic in which the student uses the new grammar and words.',
@@ -187,11 +201,11 @@ function stepText(L, id, again = false) {
   const T = L.th, pk = L.pack, role = pk && pk.role, own = L.tasks.map((t, i) => t.review || t.th ? 0 : i + 1).filter(Boolean), old = L.tasks.filter(t => t.review).length, out = [];
   switch (id) {
     case 'warmup':
-      out.push(STEP_TEXT[L.first ? 'meet' : 'warmup'](again), leadText(T), goalLine(L) ? `At the end of the step say in one sentence what the student will be able to do after today (show_card goal): «${goalLine(L)}»` : '', 'No tasks and no rules yet.');
+      out.push(STEP_TEXT[L.first ? 'meet' : 'warmup'](again), leadText(T), goalLine(L) ? `In the last minute of the step, not earlier, say in one sentence what the student will be able to do after today (show_card goal): «${goalLine(L)}»` : '', 'No tasks and no rules yet.');
       break;
     case 'review': {
       const words = toCheck();
-      out.push(old ? `Task${old > 1 ? `s 1 to ${old} are mistakes` : ' 1 is a mistake'} from the last lessons: show_task, read, wait, check.` : STEP_TEXT.review(), words.length ? `Then the words of their dictionary, two at a time: the student translates each or uses it, then check_word. ${words.map(d => `${d.en} (${d.ru})`).join('; ')}.` : '', L.review.length ? `Topics they did not understand before; work on them until they are clear: ${L.review.join('; ')}.` : '', old ? 'Then what the homework has shown.' : '');
+      out.push(old ? `Task${old > 1 ? `s 1 to ${old} are mistakes` : ' 1 is a mistake'} from the last lessons: show_task, read, wait, check.` : words.length ? '' : STEP_TEXT.review(L), words.length ? `Then the words of their dictionary, two at a time: the student translates each or uses it, then check_word. ${words.map(d => `${d.en} (${d.ru})`).join('; ')}.` : '', L.review.length ? `Topics they did not understand before; work on them until they are clear: ${L.review.join('; ')}.` : '', old || words.length ? `In all: ${old ? 'the old mistakes, then ' : ''}${reviewRest(L)}. No other words and nothing new yet.` : '');
       break;
     }
     case 'new':
@@ -241,6 +255,6 @@ function systemText(L, again = false) {
     `The lesson lasts ${L.len} minutes and goes through the steps ${steps.join(', ')}. You are in the step "${id}", about ${Math.round(stepMin(L, id))} minutes. ${stepText(L, id, again)}`,
     id === 'wrapup' ? '' : `Stay in this step: ${L.near ? 'when all of it is done, or the app says that it is time, call next_step' : 'the app tells you when to go on'}. If its material runs out, do more of the same on today's topic. Never say goodbye before the app says that the time is almost up, unless the student asks to finish.`,
     'Go at the student\'s pace. Quick right answers mean faster and harder. When they are lost, stop and explain it another way: Russian, simpler words, a new example; then an easier task, then a normal one. Leave a point only when they have used it right two or three times on their own.');
-  out.push('', ...TALK_RULES, L.text ? `- ${TEXT_RULE}` : null, '', ...FRAME_RULES);
+  out.push('', ...TALK_RULES, `- ${HE_LINE[L.he != null ? L.he : saysHe(ownWords(L))]}`, L.text ? `- ${TEXT_RULE}` : null, '', ...FRAME_RULES);
   return out.filter((x, i) => x != null && (x || out[i - 1])).join('\n');
 }
