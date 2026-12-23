@@ -33,7 +33,7 @@ const TEST_BANK = [
   { id: 'B2-4', lv: 'B2', p: 'He suggested ___ a taxi.', o: ['to take', 'taking', 'took'], a: 'taking' },
   { id: 'B2-5', lv: 'B2', p: 'My car ___ right now, so I came by bus.', o: ['repairs', 'is repairing', 'is being repaired'], a: 'is being repaired' },
   { id: 'B2-6', lv: 'B2', p: "I'm not used to ___ so early.", o: ['get up', 'getting up', 'got up'], a: 'getting up' },
-  { id: 'B2-7', lv: 'B2', p: 'Переведи: «Если бы я знал, я бы пришёл».', a: 'If I had known, I would have come.' },
+  { id: 'B2-7', lv: 'B2', p: 'Переведи: «Если бы я знал об этом вчера, я бы пришёл».', a: 'If I had known about it yesterday, I would have come.' },
   { id: 'C1-1', lv: 'C1', p: 'Not only ___ late, but he also forgot the documents.', o: ['he was', 'was he', 'had he'], a: 'was he' },
   { id: 'C1-2', lv: 'C1', p: '___ you need any help, just let me know.', o: ['Unless', 'Should', 'Would'], a: 'Should' },
   { id: 'C1-3', lv: 'C1', p: 'Hardly ___ the door when the phone rang.', o: ['I opened', 'did I open', 'had I opened'], a: 'had I opened' },

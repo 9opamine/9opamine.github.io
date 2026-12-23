@@ -43,7 +43,8 @@ const KIT = {
 // L.near: the step may end soon; the tools of the next one are here already, so nothing is missing while the lesson moves on
 function kitOf(L) {
   const ids = stageList(L).map(x => x[0]), nx = ids[ids.indexOf(L.stage) + 1];
-  const all = new Set(`${KIT[L.stage]} ${!L.trial && L.near && nx ? `next_step ${KIT[nx]}` : ''} take_back keep_focus ${L.trial ? '' : 'change_plan'} finish_lesson`.split(/\s+/).filter(Boolean));
+  // the warm-up is a talk: its card comes with the last words of it
+  const all = new Set(`${L.stage === 'warmup' && !L.near ? '' : KIT[L.stage]} ${!L.trial && L.near && nx ? `next_step ${KIT[nx]}` : ''} take_back keep_focus ${L.trial ? '' : 'change_plan'} finish_lesson`.split(/\s+/).filter(Boolean));
   for (const x of L.th ? ['show_table', 'show_scene'] : ['show_theory']) all.delete(x);
   if (!S.notes.length) all.delete('show_note');
   if (!toCheck().length) all.delete('check_word');
@@ -201,7 +202,7 @@ function stepText(L, id, again = false) {
   const T = L.th, pk = L.pack, role = pk && pk.role, own = L.tasks.map((t, i) => t.review || t.th ? 0 : i + 1).filter(Boolean), old = L.tasks.filter(t => t.review).length, out = [];
   switch (id) {
     case 'warmup':
-      out.push(STEP_TEXT[L.first ? 'meet' : 'warmup'](again), leadText(T), goalLine(L) ? `In the last minute of the step, not earlier, say in one sentence what the student will be able to do after today (show_card goal): «${goalLine(L)}»` : '', 'No tasks and no rules yet.');
+      out.push(STEP_TEXT[L.first ? 'meet' : 'warmup'](again), leadText(T), L.near ? `${goalLine(L) ? `The step is nearly over: when the student has said what they wanted, say in one sentence what they will be able to do after today (show_card goal): «${goalLine(L)}», and` : 'The step is nearly over: when the student has said what they wanted,'} call next_step.` : 'No rules, no tasks and nothing about today\'s topic yet; the app tells you when to go on.');
       break;
     case 'review': {
       const words = toCheck();
@@ -241,7 +242,7 @@ function systemText(L, again = false) {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), scenes = L.trial ? ['level', 'demo', 'test'].includes(id) : id === 'new' && (!L.th || L.pack && L.pack.scene);
   const out = [
     `You are ${t.name}, an English tutor on a live voice call with a Russian-speaking adult${S.name ? `, ${S.name}` : ''}. Today is ${today}.${told ? ' ' + told : ''}${aim ? ` They need English for ${aim.en}: take situations from there.` : ''}${told || aim ? ' They have told the app all this already: do not ask it again, ask further about it.' : ''}`,
-    `Your manner: ${t.style}`,
+    `Your manner: ${t.style} In Russian you speak of yourself as a ${t.f ? 'woman: «я рада», «я уверена», «я поняла»' : 'man: «я рад», «я уверен», «я понял»'}.`,
     L.trial ? 'You will be this student\'s own tutor in every lesson, so start a real relationship: be warm and show interest.'
       : L.first ? 'You are their own tutor, and this is your first lesson together: you know only what is written here. Never pretend to remember earlier lessons. Be warm: react to what they tell you and come back to it later.'
       : 'You are their own tutor, the same person in every lesson: you remember them, notice their progress and are glad to see them. Never invent memories: use only what is written here or was said today.',

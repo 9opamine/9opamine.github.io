@@ -162,9 +162,9 @@ function setProg(el, k, name = '') {
   if (el._x !== x) { el._x = x; el.setAttribute('aria-valuetext', x); }
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// a short word never stays alone at the end of a line, a dash never begins one, an arrow stays between its words: txt is
-// esc for sentences
-const hang = x => { const f = y => y.replace(/(^|[ \u00a0(«])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0'); return f(f(String(x ?? ''))).replace(/ (?=[—–] )/g, '\u00a0').replace(/[ \u00a0]→ /g, '\u00a0→\u00a0').replace(/\S+(?:\u00a0\S+)+/g, loosen); };
+// a short word never stays alone at the end of a line, a dash never begins one, an arrow stays between its words, and a
+// word like «по-английски» is not cut at its hyphen: txt is esc for sentences
+const hang = x => { const f = y => y.replace(/(^|[ \u00a0(«])([а-яёa-z]{1,2}) (?=\S)/gi, '$1$2\u00a0'); return f(f(String(x ?? ''))).replace(/ (?=[—–] )/g, '\u00a0').replace(/[ \u00a0]→ /g, '\u00a0→\u00a0').replace(/\S+(?:\u00a0\S+)+/g, loosen).replace(/[а-яё]+(?:-[а-яё]+)+/gi, w => w.length < 15 ? w.replace(/-/g, '-\u2060') : w); };
 // but not a whole phrase in one piece: it would not fit into a narrow column
 const loosen = c => c.length < 15 ? c : c.split('\u00a0').reduceRight((out, w) => { const n = out[0].split('\u00a0'); if (/^[—–]$/.test(n[0]) || out[0].length + w.length < 14) out[0] = w + '\u00a0' + out[0]; else out.unshift(w); return out; }, ['']).join(' ').replace(/\u00a0$/, '');
 const txt = x => esc(hang(x));
@@ -469,7 +469,7 @@ async function openWord(w, zone) {
   const blk = el.closest('.t-line,li,p,td,th,h3,.w2,.opt,.mk') || zone;
   const line = blk.closest('.t-line');
   const entry = line && S.L ? S.L.log.find(x => x.id === line.dataset.id) || null : null;
-  const p = { word: w.word, ctx: blk.textContent.replace(/\s+/g, ' ').trim().slice(0, 400), entry, en: '', ru: '' };
+  const p = { word: w.word, ctx: blk.textContent.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim().slice(0, 400), entry, en: '', ru: '' };
   showPop(p, w.rect);
   try { if (window.CSS && CSS.highlights && window.Highlight) CSS.highlights.set('tapword', new window.Highlight(w.range)); } catch {}
   if (!S.trSeen) { S.trSeen = true; save(); if (S.L) paintCaps(); }

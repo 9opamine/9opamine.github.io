@@ -79,8 +79,10 @@ class Turn {
     let w = null;
     for (let i = 0; i < s.length; i++) {
       const c = s[i];
-      if (c === '*' || c === '`') continue;
+      if (c === '*' || c === '`' || c === '=' || c === '~') continue;
       if (c === '\u0000' || /\s/.test(c)) { w = null; continue; }
+      // the space after a comma is missing now and then: «Прекрасно,phone»
+      if (w && /[,!?;:…»]$/.test(w.x) && /\p{L}/u.test(c) && /\p{L}/u.test(w.x)) w = null;
       if (!w) out.push(w = { x: '', gap: false, i, t: 0 });
       w.x += c;
     }

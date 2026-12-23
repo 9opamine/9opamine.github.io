@@ -315,7 +315,7 @@ function sceneRow(x) {
 }
 const hookHTML = h => h ? `<p class="note">${marked(h)}</p>` : '';
 // "She ___ to work." with a line for the gap; after the answer the gap holds the right words
-const gapHTML = (p, fill, ok) => esc(p).replace(/_{2,}/g, () => fill ? `<b class="fill${ok ? ' ok' : ''}">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
+const gapHTML = (p, fill, ok) => txt(p).replace(/_{2,}/g, () => fill ? `<b class="fill${ok ? ' ok' : ''}">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
 // a Russian sentence is a task to translate, so its words are not taken for English ones
 const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.kind === 'choose' || it.kind === 'fill' ? '' : it.kick || TASK_KIND[it.kind] || '';
 function boardHTML(it, copy) {
