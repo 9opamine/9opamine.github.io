@@ -528,7 +528,7 @@ function onServerContent(L, sc) {
     L.waitSince = 0;
     L.kicks = 0;
     L.lastOut = Date.now();
-    if (!L.live) { L.live = true; startClock(); }
+    if (!L.live) { L.live = true; startClock(); if (L.trial) Wire.seen('trial'); }
     // the words of a message begin with its sound
     if (said) { t.shut = again(L, t, said); if (!t.shut) { t.expect(isTask(L.on) && !answered(L.on) && /_{2,}/.test(L.on.prompt) ? L.on.prompt : ''); t.say(said); } }
     // an app note the teacher started to read aloud is not heard
@@ -1434,6 +1434,7 @@ function endLesson(how) {
   if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
   // after the trial the course starts at the level found; a full trial without a level starts at A1
   if (L.trial && L.level) { S.level = L.level; S.trial = true; } else if (L.trial && full) S.trial = true;
+  if (L.trial && S.trial) Wire.seen('trial-end');
   S.parked = [...new Set([...L.parked, ...(full ? S.parked.filter(p => !L.review.includes(p)) : S.parked)])].slice(0, 8);
   { const w = L.wished ? S.wish : null; if (real || full) planAfter(L, rep, full); if (w) S.wish = w; }
   if (real) Diary.lesson(L, rep);

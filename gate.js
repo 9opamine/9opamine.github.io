@@ -154,6 +154,7 @@ const Gate = {
   },
   open() {
     screenIn('gate');
+    Wire.seen('gate');
     document.title = 'Первый урок · ' + BRAND;
     const t = teacher();
     app.innerHTML = `<div class="gate" style="${tv(t)}">
