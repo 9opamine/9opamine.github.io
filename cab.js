@@ -73,6 +73,7 @@ const SECT = [
   ['plan', 'План', sv('<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01" stroke-width="3"/>')],
   ['work', 'Задания', sv('<path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/>')],
   ['words', 'Словарь', IC.book],
+  ['stat', 'Статистика', sv('<path d="M4 20.5h16"/><path d="M6.5 16.5v-5M12 16.5v-13M17.5 16.5V8" stroke-width="2.6"/>')],
   ['me', 'Профиль', SIGNS.user]
 ];
 const whenOf = at => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Сегодня' : d === 1 ? 'Вчера' : fmtDate(at); };
@@ -146,7 +147,7 @@ const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)'
 const Cab = {
   s: '', wide: false, bare: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
   // each page is a screen of its own for the history of the browser
-  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', me: 'me', rep: 'report' },
+  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report' },
   html() {
     const wide = this.wide = broad() || lying();
     return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}${this.bare ? ' data-b' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
@@ -160,6 +161,8 @@ const Cab = {
   face: () => S.name ? `<b>${esc([...S.name][0].toUpperCase())}</b>` : SIGNS.user,
   // live: the page comes with movement although nothing was here before it; bare: without the menu, for a guest
   open(s = 'today', sub = '', live = false, bare = s === this.s && this.bare) {
+    // the statistics are a file of their own: it is asked for ahead, and if it is not here yet, the open page waits for it
+    if (s === 'stat' && typeof Stats === 'undefined') { const go = () => this.open(s, sub, live, bare); return void ($('.cab') ? loadStats().then(go, noNet) : openPart(loadStats, go, 'stats', 'Собираю статистику')); }
     if ($('.cab') && this.bare !== bare) { this.close(); app.replaceChildren(); }
     this.bare = bare;
     const first = !$('.cab'), lit = this.lit;
@@ -208,6 +211,7 @@ const Cab = {
     // the head of a list stays over what goes under it
     (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); }, { passive: true });
     if (this.wide && !this.bare) Dock.put();
+    if (!this.bare) soonStats();
     // a soft place goes from row to row under the hand
     if (mouse()) {
       m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro-b:not(div)')); });
@@ -693,7 +697,7 @@ function openRow(li, box = li.closest('.ro')) {
   if (on) inView(li);
 }
 // the results of a lesson are a file of their own (report.js)
-const pageOf = s => s === 'rep' ? Recap : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage, me: Me })[s];
+const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage, me: Me })[s];
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
   clearTimeout(Cab.late);

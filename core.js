@@ -7,9 +7,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'wgeo', 'winSeen', 'theme'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now
@@ -74,7 +74,7 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
@@ -90,8 +90,8 @@ const Nav = {
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#about' && inside()) return renderHome(true);
-    const m = inside() && /^#(plan|tasks|words|again|profile|settings)(?:\/(\w+))?$/.exec(h);
-    if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words' }[m[1]] || 'me', m[2] || '');
+    const m = inside() && /^#(plan|tasks|words|again|stats|profile|settings)(?:\/(\w+))?$/.exec(h);
+    if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words', stats: 'stat' }[m[1]] || 'me', m[2] || '');
     else renderHome();
   }
 };
@@ -101,7 +101,7 @@ window.addEventListener('popstate', () => {
   Nav.route();
 });
 // the pages of a student have one frame; without it "home" is the main page
-const CABS = ['home', 'plan', 'tasks', 'words', 'me', 'report'];
+const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report'];
 function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------

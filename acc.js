@@ -121,11 +121,13 @@ const Acc = {
     for (const n of S.notes) out.push(['note', String(n.id), n]);
     for (const o of S.own) out.push(['own', o.key, o]);
     for (const f of S.mem.facts) { while (at.has(f.at)) f.at++; at.add(f.at); out.push(['fact', String(f.at), f]); }
+    for (const p of S.past) out.push(['past', String(p.at), p]);
+    for (const [k, v] of Object.entries(S.days)) out.push(['day', k, v]);
     for (const h of S.history) out.push(['less', String(h.at), whole ? h : { hwk: h.hwk, hw: h.hw, pulse: h.pulse }]);
     if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
     return out;
   },
-  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, packs: {}, answer: 'auto', teacher: 'emma' }); },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, packs: {}, answer: 'auto', teacher: 'emma' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
   mark() { this.sums = Object.fromEntries(this.things().map(([k, id, v]) => [k + '|' + id, this.sum(v)])); this.keep(); },
   keep() { store.set('sums', this.sums); store.set('rev', this.rev); for (const k of KEEP) store.set(k, S[k]); },
@@ -140,12 +142,16 @@ const Acc = {
       else if (kind === 'note') into(S.notes, n => String(n.id) === id, v);
       else if (kind === 'own') into(S.own, o => o.key === id, v);
       else if (kind === 'fact') into(S.mem.facts, f => String(f.at) === id, v);
+      else if (kind === 'past') into(S.past, p => String(p.at) === id, v, true);
+      // two devices on one day: both have counted from what they knew, the larger number is the later one
+      else if (kind === 'day') { if (v === null) delete S.days[id]; else S.days[id] = v.map((x, i) => Math.max(x, (S.days[id] || [])[i] || 0)); }
       else if (kind === 'less') into(S.history, h => String(h.at) === id, v, true);
     }
     S.dict.sort((a, b) => b.at - a.at);
     S.notes.sort((a, b) => a.id - b.id);
     S.mem.facts.sort((a, b) => a.at - b.at);
     S.history.sort((a, b) => b.at - a.at);
+    S.past.sort((a, b) => b.at - a.at);
     S.history = S.history.slice(0, 20);
     S.nid = Math.max(S.nid || 0, 0, ...S.notes.map(n => n.id));
     if (S.history.length || S.level !== '?') S.trial = true;
@@ -162,7 +168,7 @@ const Acc = {
     if (!(await this.join())) { if (this.s) { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
     const now = this.things(), sums = {}, put = [];
     for (const [k, id, v] of now) { const n = k + '|' + id, h = sums[n] = this.sum(v); if (this.sums[n] !== h) put.push([k, id, v === undefined ? null : v]); }
-    for (const n of Object.keys(this.sums)) if (!(n in sums) && !n.startsWith('less|')) { const i = n.indexOf('|'); put.push([n.slice(0, i), n.slice(i + 1), null]); }
+    for (const n of Object.keys(this.sums)) if (!(n in sums) && !/^(?:less|past|day)\|/.test(n)) { const i = n.indexOf('|'); put.push([n.slice(0, i), n.slice(i + 1), null]); }
     const part = put.slice(0, 300), r = await this.call('sync', { since: this.rev, put: part }, last && JSON.stringify(part).length < 50000);
     if (r.err) { if (r.err !== 'out') { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
     this.last = Date.now();

@@ -162,7 +162,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 @keyframes und{to{transform:scaleX(0)}}
 
 /* the bar of a phone: a capsule of glass and a lens under the page that is open */
-.cb-n{position:fixed;z-index:7;left:var(--m);right:var(--m);bottom:var(--nb);display:grid;grid-template-columns:repeat(4,1fr);height:var(--h);padding:4px;border-radius:calc(var(--h)/2);background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.09),0 10px 34px -14px rgb(0 0 0/.24)}
+.cb-n{position:fixed;z-index:7;left:var(--m);right:var(--m);bottom:var(--nb);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--h);padding:4px;border-radius:calc(var(--h)/2);background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.09),0 10px 34px -14px rgb(0 0 0/.24)}
 [data-theme=dark] .cb-n{background:rgb(38 38 42/.62);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 1px 0 rgb(255 255 255/.1)}
 .cb-l{position:absolute;left:0;top:4px;bottom:4px;border-radius:999px;background:var(--k2);transition:transform .6s var(--spring),width .6s var(--spring),opacity .3s}
 .cb-n button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:999px;font-size:11.5px;line-height:14px;font-weight:500;letter-spacing:-.005em;text-align:center;color:var(--ink2);transition:color .25s,transform .45s var(--spring)}
@@ -206,7 +206,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-r .cb-q .en-a{margin-top:8px;text-wrap:pretty}
 
 /* a small phone */
-@media (max-width:374px){.cab{--pd:14px;--fs:17.5px;--rw:51px}.pk{gap:2px 16px}.cb-b .en-v{font-size:16px}}
+@media (max-width:374px){.cab{--pd:14px;--fs:17.5px;--rw:51px}.cb-n button{font-size:10.5px;letter-spacing:-.02em}.pk{gap:2px 16px}.cb-b .en-v{font-size:16px}}
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
 .cab{--pd:26px;--rw:66px;--fs:23px;--fh:34px;--ph:min(46svh,500px)}
@@ -217,7 +217,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab .en-h{font-size:58px}.cab .en-h[data-z="2"]{font-size:52px}.cab .en-h[data-z="3"]{font-size:44px}.cab .en-h[data-z="4"]{font-size:36px}
 .cab[data-f] .en-h{font-size:var(--t1)}.cab[data-f] .en-h[data-z="2"]{font-size:var(--t2)}.cab[data-f] .en-h[data-z="3"]{font-size:var(--t3)}.cab[data-f] .en-h[data-z="4"]{font-size:var(--t4)}
 .cb-w{gap:28px;padding-top:32px}
-.cb-n{left:0;right:0;margin-inline:auto;width:min(100% - 2*var(--m),500px)}
+.cb-n{left:0;right:0;margin-inline:auto;width:min(100% - 2*var(--m),560px)}
 .tc .orb{width:96px}.tc b{font-size:19px}
 .pk{gap:4px 28px}.pk button{min-height:46px}
 .ro-o{gap:20px;padding-bottom:32px}.ro-o p,.ro-e{font-size:19px}.ro-f li{min-height:58px;font-size:20px}.ro-f small{font-size:17px}

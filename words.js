@@ -154,9 +154,10 @@ async function wordEntry(x) {
 let Again = null;
 function againStop() { if (!Again) return; const a = Again; Again = null; if (a.tr) a.tr.stop(); Say.stop(); a.sc.end(); document.body.classList.remove('doing'); }
 const wordsToday = () => S.dict.filter(isDue).sort(byDue).slice(0, ONCE);
+const hardWords = () => S.dict.filter(d => d.no).sort((a, b) => b.no - a.no || byDue(a, b));
 function openAgain(kind) {
   const g = /^g(\d+)$/.exec(kind), verbs = !!g || kind === 'verbs';
-  const list = verbs ? (g ? VERBS[g[1]].list : VERBS.flatMap(x => x.list).filter(v => S.verbs[v.a] && isDue(verbState(v)))).slice().sort((a, b) => byDue(verbState(a), verbState(b))).slice(0, ONCE) : kind === 'more' ? S.dict.slice().sort(byDue).slice(0, 12) : wordsToday();
+  const list = verbs ? (g ? VERBS[g[1]].list : VERBS.flatMap(x => x.list).filter(v => S.verbs[v.a] && isDue(verbState(v)))).slice().sort((a, b) => byDue(verbState(a), verbState(b))).slice(0, ONCE) : kind === 'more' ? S.dict.slice().sort(byDue).slice(0, 12) : kind === 'hard' ? hardWords().slice(0, 12) : wordsToday();
   if (!list.length) return;
   return openStudy(() => {
     againStop();
@@ -172,7 +173,8 @@ function openAgain(kind) {
       count: (n, m, again) => { $('.hk-c').textContent = again ? 'Ещё раз' : `${Math.min(n + 1, m)} из ${m}`; sc.steps(again ? m : n, m); },
       step: (q, how) => {
         if (q.again) return;
-        if (q.v) { const s = S.verbs[q.v.a] || (S.verbs[q.v.a] = { box: 0, seen: 0 }); stepBox(s, how === 1); } else { const d = S.dict.find(x => x.en === q.en); if (d) stepBox(d, how === 1); }
+        if (q.v) { const s = S.verbs[q.v.a] || (S.verbs[q.v.a] = { box: 0, seen: 0 }); stepBox(s, how === 1); } else { const d = S.dict.find(x => x.en === q.en); if (d) { stepBox(d, how === 1); if (how !== 1) d.no = (d.no || 0) + 1; } }
+        Diary.word(how === 1);
         me.n++;
         save();
       },

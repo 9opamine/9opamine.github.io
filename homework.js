@@ -113,6 +113,7 @@ function sumWork(rep) {
   const w = rep.hwk, L = partsOf(w), st = L.map(p => partState(w, p)), one = L.map((p, i) => [p, st[i]]).filter(([p]) => p.id !== 'text' && p.id !== 'talk');
   w.sum = { list: L.map((p, i) => [p.id, st[i].done ? 1 : 0, st[i].n, st[i].all, st[i].ok, p.min]), parts: L.length, done: st.filter(x => x.done).length, min: L.reduce((n, p) => n + p.min, 0), left: L.reduce((n, p, i) => n + (st[i].done ? 0 : p.min), 0), ok: one.reduce((n, [, x]) => n + x.ok, 0), all: one.reduce((n, [, x]) => n + x.all, 0), begun: st.some(x => x.begun || x.n) };
   if (w.sum.done === w.sum.parts && !w.end) w.end = Date.now();
+  if (!PREVIEW) Diary.work(rep);
   return w.sum;
 }
 

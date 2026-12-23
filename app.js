@@ -32,9 +32,10 @@ function toggleAcc(b, now) {
 }
 // ---------- the screens that are files of their own ----------
 // They are asked for ahead; if one is not here yet, the teacher's light waits for it on an empty screen
+const noNet = () => openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть страницу. Проверь интернет и попробуй ещё раз: всё сохранено.', '<button class="btn wide" data-act="sheet-close">Понятно</button>'));
 async function openPart(load, put, name, label, ms = 160) {
   const t = setTimeout(() => { screenIn(name); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML(label)}</div>`; }, S.screen ? ms : 0);
-  try { await load(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть страницу. Проверь интернет и попробуй ещё раз: всё сохранено.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
+  try { await load(); } catch { clearTimeout(t); renderHome(); return void noNet(); }
   clearTimeout(t);
   put();
 }
@@ -43,6 +44,7 @@ const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => open
 // the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
+const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().catch(() => {}); }, 1600);
 const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
 
