@@ -114,7 +114,7 @@ const Safe = {
       ${rowHTML('dev', 'Устройства', a.dev.length, `<ul class="ro-f">${a.dev.map(d => this.thing('sf-dev', d.id, d.dev, d.me ? 'Это устройство' : [Date.now() - d.seen < 900000 ? 'Сейчас' : whenOf(d.seen), esc(d.place)].filter(Boolean).join(', '), d.me ? '' : 'Завершить сеанс')).join('')}</ul>${rest.length > 1 ? '<button class="en-v" type="button" data-act="sf-others"><span>Выйти на\u00a0остальных</span></button>' : ''}`)}
       ${rowHTML('more', 'Защита и\u00a0данные', '', `${a.keys.length ? `<ul class="ro-f">${a.keys.map(k => this.thing('sf-key', k.id, k.name, k.seen > k.at + 60000 ? `Последний вход: ${whenOf(k.seen).toLowerCase()}` : `Включено: ${whenOf(k.at).toLowerCase()}`, 'Отключить')).join('')}</ul>` : ''}
         <div class="ro-j">${canKey() ? act('key', KEY_WORD) : ''}${act('totp', 'Приложение с\u00a0кодами')}${act('all', 'Скачать данные')}${act('wipe', 'Удалить аккаунт')}</div>
-        ${a.totp ? `<p>Приложение с\u00a0кодами подключено, ${a.spare ? `осталось ${a.spare} ${nWord(a.spare, 'запасной код', 'запасных кода', 'запасных кодов')}` : 'запасных кодов не\u00a0осталось'}</p>` : ''}${log ? `<ul class="ro-f sf-l">${log}</ul>` : ''}`)}</ol>`;
+        ${a.totp ? `<p>Приложение с\u00a0кодами подключено, ${a.spare ? `осталось ${a.spare} ${nWord(a.spare, 'запасной код', 'запасных кода', 'запасных кодов')}` : 'запасных кодов не\u00a0осталось'}</p>` : ''}${log ? `<ul class="ro-f sf-l">${log}</ul>` : ''}<nav class="sf-lw" aria-label="О сервисе"><a href="#privacy">Что мы храним</a><a href="#terms">Условия</a></nav>`)}</ol>`;
   },
   // what the server knows now, and whether it will want a proof
   async news() { const m = await Acc.call('may'); this.m = m.ok ? { ok: true, till: Date.now() + m.left * 1000 } : m.err === 'confirm' ? m : null; },
@@ -132,7 +132,10 @@ const Safe = {
     for (const li of r.querySelectorAll('.ro-r')) if (open.includes(li.dataset.k)) { const p = li.querySelector('.pr-o'); p.style.transition = 'none'; li.classList.add('open'); p.inert = false; p.dataset.shut = '0'; li.firstElementChild.setAttribute('aria-expanded', 'true'); p.getBoundingClientRect(); p.style.transition = ''; }
     if (first) [...r.querySelectorAll('.ro-r')].forEach((x, i) => move(x.firstElementChild, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 34, fill: 'backwards' }));
     Me.names();
+    if (this.due) this.more();
   },
+  // the row where the data can be taken away or deleted: opened from the page about data, at once or as soon as it is drawn
+  more() { const l = $('#me-safe [data-k="more"]'); this.due = !l; if (l && !l.classList.contains('open')) openRow(l); },
 
   // ---------- a change ----------
   // f: the questions of this change; it says 'done' when something has changed

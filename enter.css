@@ -61,6 +61,15 @@
 .en-d:empty{display:none}
 .en-v[data-v=apple] svg{margin-top:-2px}
 .en-n{display:none}
+/* what a new student agrees to: one quiet line under the button */
+.en-n a{color:rgb(from var(--ink) r g b/.78);font-weight:480;text-decoration:none}
+.en-n span{display:block}
+.en-n1{margin-bottom:6px}
+@media (max-width:899px) and (min-height:480px),(max-width:559px){
+.en-n:has(.en-n2){display:block;margin:10px 0 -2px;font-size:clamp(12px,3.35vw,13.5px);line-height:1.35;letter-spacing:-.014em;text-align:center;text-wrap:balance;color:var(--ink3)}
+.en-n1{display:none}
+.ent[data-low="1"] .en-n,.ent[data-low="2"] .en-n{display:none!important}
+}
 
 /* six places for a code */
 .otp{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gp)}
@@ -83,6 +92,10 @@
 /* the mark of a face or a finger, in the light */
 .sf-g{display:grid;place-items:center;color:var(--ink)}
 .sf-g svg{width:min(72cqh,34cqw,190px);height:auto;stroke-width:1.1}
+.sf-lw{display:flex;flex-wrap:wrap;gap:0 28px;margin:-6px 0 -10px;font-size:16px;letter-spacing:-.016em}
+.sf-lw a{padding:11px 0;color:var(--ink2);text-decoration:none;transition:color .25s}
+@media (min-width:900px) and (min-height:520px){.sf-lw{font-size:calc(17*var(--u))}}
+@media (hover:hover){.sf-lw a:hover{color:var(--ink)}}
 /* a code for a camera, a key to copy, the spare codes: each on a card of its own */
 .sf-q,.sf-k,.sf-s{border-radius:32px;background:var(--fc)}
 .sf-q{display:grid;justify-items:center;padding:12px;background:#fff;color:#0b0b0d}
@@ -192,7 +205,11 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 .en-ask .en-f{align-content:stretch;grid-template-rows:minmax(0,1fr) auto}
 .en-ask .en-g{align-content:center}
 .otp i{height:60px;border-radius:18px;font-size:28px}
+.en-n:has(.en-n2){display:block;grid-area:f;align-self:end;margin:0;font-size:12.5px;line-height:1.35;letter-spacing:-.012em;text-align:center;color:var(--ink3)}
+.en-n1{display:none}
+.ent:has(.en-n2) .en-f{padding-bottom:14px}
 }
+@media (min-width:560px) and (max-height:259px){.ent .en-n{display:none!important}.ent:has(.en-n2) .en-f{padding-bottom:0}}
 @media (hover:hover){.en-e:hover{color:var(--ink)}}
 
 /* ---------- the whole window is the light: the question stands in it, the answers lie on one panel of glass, at the foot or in the

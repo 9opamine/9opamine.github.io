@@ -90,6 +90,7 @@ const Nav = {
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#owner' && inside()) return void openOwner();
+    if (h === '#privacy' || h === '#terms') return void openLegal(h.slice(1));
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score)$/.test(h) && inside()) return Cab.open('plan');
@@ -102,6 +103,8 @@ const Nav = {
 window.addEventListener('popstate', () => {
   // in a lesson "back" asks first
   if (S.L && !S.L.ended) { try { history.pushState({ s: 'call' }, '', location.pathname + location.search + '#lesson'); } catch {} return void askEnd(); }
+  // the text about data lies over a page, and that page is still there
+  if (typeof Legal !== 'undefined' && Legal.back()) return;
   Nav.route();
 });
 // the pages of a student have one frame; without it "home" is the main page

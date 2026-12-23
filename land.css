@@ -427,7 +427,14 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 /* the word begins a little to the left of the column, but not at the very edge */
 @media (min-width:900px),(min-width:560px) and (max-height:500px){.gel{--w:min(62vw,94svh);width:var(--w);left:max(var(--g) - var(--w)*.05,50% - var(--cw)/2 - var(--w)*.055 - 4.6vw);top:clamp(84px,(100svh - 700px)*.6,108px)}
 .soc p{font-size:max(15px,calc(16*var(--s)))}}
-@media (min-width:560px) and (max-height:500px){.ln-foot{--fade:140px;height:calc(var(--fade) + 100svh)}.gel{--w:min(48vw,120svh);top:4%}.soc{top:62%;gap:6px}}
+@media (min-width:560px) and (max-height:500px){.ln-foot{--fade:140px;height:calc(var(--fade) + 100svh)}.gel{--w:min(48vw,120svh);top:4%}.soc{left:46%;top:41%;gap:4px}.soc p{line-height:1.36}}
+/* what is kept, and the terms: the last quiet line of the page */
+.ln-law{position:absolute;left:0;right:0;bottom:calc(14px + var(--sab));display:flex;justify-content:center;gap:8px;font-size:14.5px;letter-spacing:-.015em}
+@media (min-width:560px) and (max-height:500px){.ln-law{left:46%;bottom:calc(4px + var(--sab))}}
+.ln-law a{padding:12px 14px;color:#0c1734;text-decoration:none;opacity:.78;transition:opacity .25s}
+[data-theme=dark] .ln-law a{color:#fff}
+@media (hover:hover){.ln-law a:hover{opacity:1}}
+.more{color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
 /* ---------- a phone: the sections, one thought in each, everything on one axis ---------- */
 @media (max-width:559px),(max-width:899px) and (min-height:501px){
 .ln-sec{padding-top:132px}
