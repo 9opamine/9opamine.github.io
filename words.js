@@ -26,7 +26,7 @@ const VERBS = [
   ['Третья на -n', 'take took taken брать|shake shook shaken трясти|give gave given давать|forgive forgave forgiven прощать|eat ate eaten есть|fall fell fallen падать|wear wore worn носить|tear tore torn рвать|see saw seen видеть|show showed shown показывать|beat beat beaten побеждать'],
   ['Первая и третья одинаковы', 'come came come приходить|become became become становиться|run ran run бегать|overcome overcame overcome преодолевать'],
   ['Особые глаголы', 'be was/were been быть|do did done делать|go went gone идти, ехать|lie lay lain лежать']
-].map(([t, s]) => ({ t, list: s.split('|').map(x => { const [a, b, c, ...ru] = x.split(' '); return { a, b, c, ru: ru.join(' ') }; }) }));
+].map(([t, s]) => ({ t: t.replace(/ -(?=[a-z])/g, ' -\u2060'), list: s.split('|').map(x => { const [a, b, c, ...ru] = x.split(' '); return { a, b, c, ru: ru.join(' ') }; }) }));
 const verbState = v => S.verbs[v.a] || { box: 0, seen: 0 };
 
 // ---------- parts ----------
@@ -85,10 +85,10 @@ function setsNow(n = 4, m = dictBy()) {
 // what a set is counted in, and are its entries too long for two columns of a phone
 const nameSet = (s, n) => { const half = f => s.words.filter(f).length * 2 > s.words.length; return s.verbs ? nWord(n, 'глагол', 'глагола', 'глаголов') : half(w => w.en.includes(' – ')) ? nWord(n, 'пара', 'пары', 'пар') : half(w => /\S \S/.test(w.en.replace(/^(?:to|an?|the) /i, ''))) ? nWord(n, 'выражение', 'выражения', 'выражений') : nWord(n, 'слово', 'слова', 'слов'); };
 const longSet = l => l.some(w => /[^\s-]{15}/.test(w.ru) || /[^\s-]{14}/.test(w.en) || w.en.length > 27 || w.ru.length > 32) || l.filter(w => w.en.length > 15).length * 2 > l.length;
-// the word that stands for a set: a short one of its first
-const faceOf = s => s.face || (s.face = s.verbs ? [s.words[0].a, s.words[0].b.split('/')[0], s.words[0].c].join(' ') : (s.words.find(w => /^[\w'’-]{4,10}$/.test(w.en)) || s.words.slice().sort((a, b) => a.en.length - b.en.length)[0]).en);
-const tileHTML = (s, m, note = '', hue = setsHere() ? SHELVES.indexOf(s.shelf) : 0) => { const k = setSum(s, m), f = faceOf(s); return `<button class="ws-t" type="button" data-act="cab" data-v="words" data-sub="${s.id}" data-c="${Math.max(0, hue) % 6}"><b>${hang(esc(s.t))}</b><span lang="en" style="--l:${s.verbs ? 18 : Math.max(7, f.length)}">${esc(f)}</span><i class="ws-k" aria-hidden="true" style="--n:${k.n};--g:${k.got};--f:${k.firm}"></i><small>${note || s.lv || ''}</small><span class="vh">${k.got} из ${k.n} выучено</span></button>`; };
-const plainOf = x => String(x || '').toLowerCase().replace(/ё/g, 'е').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
+// the word that stands for a set: a short one of its first. A pattern of verbs shows its three forms, on a phone the one that tells it
+const faceOf = s => s.verbs ? (([a, b, c]) => Cab.wide ? [a, b, c].join(' ') : /[ou], |i – a|снова|Третья на/.test(s.t) ? c : b)([s.words[0].a, s.words[0].b, s.words[0].c].map(x => x.split('/')[0])) : s.face || (s.face = (s.words.find(w => /^[\w'’-]{4,10}$/.test(w.en)) || s.words.slice().sort((a, b) => a.en.length - b.en.length)[0]).en);
+const tileHTML = (s, m, note = '', hue = setsHere() ? SHELVES.indexOf(s.shelf) : 0) => { const k = setSum(s, m), f = faceOf(s); return `<button class="ws-t" type="button" data-act="cab" data-v="words" data-sub="${s.id}" data-c="${Math.max(0, hue) % 6}"><b>${hang(esc(s.t))}</b><span lang="en" style="--l:${s.verbs && Cab.wide ? 18 : Math.max(7, f.length)}">${esc(f)}</span><i class="ws-k" aria-hidden="true" style="--n:${k.n};--g:${k.got};--f:${k.firm}"></i><small>${note || s.lv || ''}</small><span class="vh">${k.got} из ${k.n} выучено</span></button>`; };
+const plainOf = x => String(x || '').toLowerCase().replace(/\u2060/g, '').replace(/ё/g, 'е').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
 // everything that can be found: the words of all sets, the verbs, and what the student has added
 let wordIndex = null;
 function findWords(q, most = 40) {
@@ -116,12 +116,13 @@ function wordRow(w, s, m, more = '', top = false) {
 // The light says one number and has one button: the words of this day, or a new topic. Under it the topics, the words of the student,
 // the irregular verbs and the notes; one field finds a word or a topic everywhere
 const WordsPage = {
-  tab: 'topics', set: null, want: '', q: '', done: 0, did: '', y: 0, all: new Set(),
+  tab: 'topics', set: null, want: '', q: '', done: 0, did: '', y: 0, out: false, all: new Set(),
   subs() { return this.set ? [[this.set.verbs ? 'verbs' : 'topics', `${IC.chevL}${this.set.verbs ? 'Глаголы' : 'Темы'}`]] : [['topics', 'Темы'], ['words', 'Мои слова'], ['verbs', 'Глаголы'], ['notes', 'Конспект']]; },
   get at() { return this.set ? this.set.id : this.tab; },
   start(sub) {
     const s = sub && !/^(?:topics|words|verbs|notes)$/.test(sub) ? setBy(sub) : null;
     this.want = sub && !s && !setsHere() && !/^(?:topics|words|verbs|notes)$/.test(sub) ? sub : '';
+    this.out = !s && (!!this.set || this.tab === 'notes');
     this.set = s;
     this.tab = s ? s.verbs ? 'verbs' : 'topics' : /^(?:words|verbs|notes)$/.test(sub) ? sub : 'topics';
     this.q = '';
@@ -154,8 +155,8 @@ const WordsPage = {
   hold(d, y) { if (d > 0) { this.y = this.q ? 0 : y; return Cab.wide ? Math.min(y, Cab.low()) : 0; } return this.y; },
   // the field stands beside the names of the parts, on a phone under them
   tool() { return Cab.wide ? this.finder() : ''; },
-  finder: () => `<label class="wq">${SIGNS.find}<input id="wq" type="search" maxlength="60" placeholder="Слово или тема" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Найти слово или тему"><button type="button" data-act="wq-x" aria-label="Очистить" hidden>${IC.x}</button></label>`,
-  html() { return `${Cab.wide || this.set || this.tab === 'notes' ? '' : this.finder()}<div class="rise" id="wd">${this.body()}</div>`; },
+  finder: cls => `<label class="wq${cls || ''}">${SIGNS.find}<input id="wq" type="search" maxlength="60" placeholder="Слово или тема" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Найти слово или тему"><button type="button" data-act="wq-x" aria-label="Очистить" hidden>${IC.x}</button></label>`,
+  html() { return `${Cab.wide || this.set || this.tab === 'notes' ? '' : this.finder(this.out ? ' in' : '')}<div class="rise" id="wd">${this.body()}</div>`; },
   body() {
     if (this.q) return this.found();
     if (this.set) return this.setHTML(this.set);

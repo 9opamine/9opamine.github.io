@@ -170,9 +170,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-n .pn>*{animation:roIn .72s calc(var(--n,0)*34ms + 70ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
 
 /* ---------- the dictionary ---------- */
-.wd .wd-n input{text-align:left;color:var(--ink)}
-.wd .wd-n input::placeholder{color:rgb(from var(--ink) r g b/.4)}
-.wd-n .ro-b{grid-template-columns:minmax(0,1fr) auto}
 .wdr{content-visibility:auto;contain-intrinsic-size:auto var(--rw)}
 .wdr .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto;min-height:var(--rw);padding-block:9px}
 .wdr .ro-b b{white-space:normal;overflow-wrap:anywhere}
@@ -322,7 +319,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .pn-t{gap:calc(4*var(--u))}
 .cab[data-w] .pn-t i{width:calc(17*var(--u));height:calc(5*var(--u));border-radius:calc(3*var(--u))}
 .cab[data-w] .pn.in{padding-top:calc(3*var(--u))}
-.cab[data-w] .wd-n .ro-b{grid-template-columns:minmax(0,1fr) auto}
 .cab[data-w] .ro-o{gap:calc(18*var(--u));padding:calc(2*var(--u)) var(--pd) calc(28*var(--u))}
 .cab[data-w] .ro-o p{font-size:calc(17*var(--u))}
 .cab[data-w] .ro-e{padding:calc(20*var(--u)) var(--pd);font-size:calc(18*var(--u))}
@@ -557,7 +553,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* ---------- the words by topics ---------- */
 /* A topic is a tile: its name, a word of it in large thin letters and a line of ticks, one for each word; a tick is filled when the
    word has been learnt. The words of a topic are rows, on a computer in two columns. --z is one unit of size, --c the colour of a shelf */
-#wd,.wq{--z:1px}
+.cab{--z:1px}
 .wq{position:relative;display:flex;align-items:center;gap:calc(11*var(--z));height:calc(52*var(--z));margin:2px 0 4px;padding:0 calc(7*var(--z)) 0 calc(19*var(--z));border-radius:calc(26*var(--z));background:var(--zb);cursor:text;transition:box-shadow .3s,background-color .3s}
 .wq:focus-within{box-shadow:0 0 0 2px var(--ink)}
 .wq svg{flex:none;width:calc(20*var(--z));height:calc(20*var(--z));color:rgb(from var(--ink) r g b/.55)}
@@ -640,8 +636,10 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .wl.s .wl-r:has(.wl-s) :is(.wadd,.wl-k){grid-area:1/2/3/3}
 .wl-s{position:relative;z-index:1;grid-area:2/1/3/2;justify-self:start;align-self:end;display:flex;align-items:center;gap:calc(3*var(--z));margin-left:calc(var(--pd) + 33*var(--z));padding:calc(5*var(--z)) 0 calc(12*var(--z));font-size:calc(14.5*var(--z));line-height:1.2;letter-spacing:-.012em;color:rgb(from var(--ink) r g b/.5);transition:color .2s}
 .wl-s svg{width:calc(13*var(--z));height:calc(13*var(--z));opacity:.7}
-.rise :is(.ws-t,.wl-r){animation:roIn .7s calc(var(--in,0ms) + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards}
-.rise .ws:nth-child(2){--t:70ms}.rise .ws:nth-child(3){--t:140ms}.rise .ws:nth-child(4){--t:200ms}.rise .ws:nth-child(n+5){--t:240ms}
+/* a new page comes when the one before it has nearly gone */
+.rise :is(.ws-h,.ws-t,.ws-n .nt,.wl-r,.wl-n,.ws-e),.wq.in{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+@keyframes wsIn{from{opacity:0;transform:translate3d(0,26px,0)}}
+.rise .ws:nth-child(2){--t:60ms}.rise .ws:nth-child(3){--t:110ms}.rise .ws:nth-child(n+4){--t:150ms}
 /* out of a topic: the way back stands where the names of the parts were */
 .cab[data-s=words] .cb-w button{display:flex;align-items:center;gap:calc(5*var(--z,1px))}
 .cab[data-s=words] .cb-w>button:first-child:not(:has(~button)){color:var(--ink)}
@@ -653,9 +651,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .seek .wq{position:sticky;z-index:4;top:calc(10px + var(--sat))}
 .seek #cb-main{min-height:100lvh}
 @media (hover:hover){.ws-t:hover{background:color-mix(in oklab,var(--ink) 4%,var(--zb))}.ws-h button:hover{color:var(--ink)}.wl-b:hover i{color:var(--ink)}.wl .wadd:hover{background:var(--k2)}}
-@media (max-width:374px){#wd,.wq{--z:.92px}.cab[data-s=words] .cb-q .en-h{font-size:21px}}
-@media (min-width:600px) and (max-width:899px) and (min-height:520px){#wd,.wq{--z:1.14px}.ws-n{columns:2}.cab:not([data-w])[data-s=words]{--fh:32px}.cab:not([data-w])[data-s=words] .cb-w{justify-content:start;gap:28px}.ws-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-b{grid-template-columns:calc(22*var(--z)) minmax(0,1fr) minmax(0,1.2fr)}}
-.cab[data-w] :is(#wd,.wq){--z:var(--u)}
+@media (max-width:374px){.cab{--z:.92px}.cab[data-s=words] .cb-q .en-h{font-size:21px}}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab{--z:1.14px}.ws-n{columns:2}.cab:not([data-w])[data-s=words]{--fh:32px}.cab:not([data-w])[data-s=words] .cb-w{justify-content:start;gap:28px}.ws-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-b{grid-template-columns:calc(22*var(--z)) minmax(0,1fr) minmax(0,1.2fr)}}
+.cab[data-w]{--z:var(--u)}
 .cab[data-w][data-s=words]:not([data-f]) :is(.cb-w,#cb-main){width:auto;margin-inline:0}
 .cab[data-w][data-s=words]:not([data-f]) .cb-w{align-items:center;padding:calc(20*var(--u)) 0 calc(14*var(--u)) calc(20*var(--u))}
 .cab[data-w] .wq{width:calc(330*var(--u));height:calc(50*var(--u));margin:0 0 0 auto;transition:width .5s var(--ease),box-shadow .3s}

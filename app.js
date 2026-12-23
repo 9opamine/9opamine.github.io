@@ -44,7 +44,7 @@ const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => open
 // the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
-const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().catch(() => {}); }, 1600);
+const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadSets).catch(() => {}); }, 1600);
 // tests and practice: the scene of the homework, and the sentences of the levels they are about
 // a test needs the cards of the homework, its result the page of a lesson's results
 const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => loadScript('quiz.js')).then(() => Promise.all(lvs.map(l => loadScript(`bank/${l.toLowerCase()}.js`))));
