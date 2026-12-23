@@ -232,10 +232,12 @@ void main(){
       gl.uniform1i(this.card.u.sd, 0); gl.uniform1i(this.card.u.fd, 1); gl.uniform1i(this.card.u.wd, 2);
       this.ready = true;
       softly(this.c);
-      setTimeout(() => { if (this.ok && this.c.parentElement) this.c.parentElement.classList.add('gl'); }, 420);
+      setTimeout(() => { const b = this.ok && this.box(); if (b) b.classList.add('gl'); }, 420);
       return true;
     }
-    fail() { this.stop(); this.ok = false; if (this.c.parentElement) this.c.parentElement.classList.remove('gl'); }
+    // the page is told that the light is drawn, wherever in it the canvas stands now
+    box() { return this.c.closest('.cab') || this.c.parentElement; }
+    fail() { this.stop(); this.ok = false; const b = this.box(); if (b) b.classList.remove('gl'); }
     // x, y: the middle of the card, w, h, r: its size and corners; lx, ly: the middle of the glass from the middle of the card,
     // k: its size (0 hides it), mo: 1 when it is a ball; tl: how far a tongue of the card reaches out to the left, ta, tb: where it begins
     // and ends from above. All in CSS pixels

@@ -103,20 +103,8 @@ const partsHTML = (n, done, twin) => {
   }).join('')}</svg>`;
 };
 
-// ---------- today ----------
-// one scene: what comes next and the button that begins it
 // words that stand do not come once more when their place in the page changes
 const holdWords = el => { for (const x of el.querySelectorAll('.sx:not(.go)')) x.classList.add('still'); return el; };
-
-const Today = {
-  light() {
-    const next = upNext(), x = next.lesson, one = x === TRIAL, test = next.check ? next.check.key : next.exam ? next.exam + '!' : '';
-    // the lessons of the module are passed: its check comes next, a lesson on what was the hardest stands beside it
-    if (test) return { h: next.check ? `Проверка|${next.check.t}` : `Экзамен|уровня ${next.exam}`, a: halfTest(test) ? PlanPage.left(halfTest(test)) : `${testLen(test)}\u00a0${nWord(testLen(test), 'задание', 'задания', 'заданий')}, ${testTime(test)}`, show: 'ball', full: true, b: [{ x: halfTest(test) ? 'Продолжить' : 'Начать', act: 'test', v: test }, { x: 'Урок на\u00a0закрепление', act: 'start' }] };
-    return { h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${nameOf(x)}`, a: `${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`, show: 'ball', full: true, b: [{ x: 'Начать урок', act: 'start' }, Tasks.due ? { x: 'К\u00a0заданию', act: 'cab', v: 'work' } : null] };
-  },
-  html: () => ''
-};
 
 // ---------- the homework ----------
 // The light is round here, with a ring that has a part for every task of the last lesson. On a computer the tasks stand on both sides of
@@ -203,11 +191,16 @@ const Cab = {
     up($('#cb-nav'), T + 200, 40);
     up($('#dk'), T + 200, 0, -60);
     up($('.cb-t'), T + 100, -20);
+    // the tiles of the first page come up round the light
+    if ($('#ds') && !live) { $('#cb-main').style.setProperty('--in', T + 60 + 'ms'); $('#ds').classList.add('rise'); }
     if (live) return;
     if (!at) { up($('#cb-q'), T, 46); up($('#cb-b'), T + 100, 40); return; }
     const h = $('#cb-h').getBoundingClientRect(), g = $('#cb-go'), b = g.getBoundingClientRect(), soft = { duration: 1300, delay: 260, easing: 'cubic-bezier(.55,0,.1,1)', fill: 'backwards' }, mid = r => r.left + r.width / 2;
     move($('.cab'), [{ backgroundColor: at.gd }, { backgroundColor: getComputedStyle($('.cab')).backgroundColor }], soft);
-    move($('#cb-q'), [{ transform: `translate3d(${mid(at.h) - mid(h)}px,${at.h.top - h.top}px,0)` }, { transform: 'none' }], soft);
+    // the words were larger there: they come down and grow smaller on the way
+    const q = $('#cb-q'), r = q.getBoundingClientRect(), k = at.fs / parseFloat(getComputedStyle($('#cb-h')).fontSize) || 1;
+    q.style.transformOrigin = `${mid(h) - r.left}px ${h.top - r.top}px`;
+    move(q, [{ transform: `translate3d(${mid(at.h) - mid(h)}px,${at.h.top - h.top}px,0) scale(${Math.abs(k - 1) < 0.02 ? 1 : k})` }, { transform: 'none' }], soft);
     move(g, [{ width: at.go.width + 'px', transform: `translate3d(${mid(at.go) - mid(b)}px,${at.go.top - b.top}px,0)` }, { width: b.width + 'px', transform: 'none' }], soft);
     for (const [e, was, ms] of [[$('#cb-a'), at.a, 760], [g.firstElementChild, at.x, 980]]) { const x = e._x; e.replaceChildren(); e._x = null; swapText(e, was, true); setTimeout(() => { if (e.isConnected && e._x === was) swapText(e, x); }, ms); }
     // the ball grows where the panel has fallen to dust
@@ -246,7 +239,7 @@ const Cab = {
   go(s, now, sub = '') {
     const was = this.s, box = $('.cab'), p = pageOf(s);
     if (!now && s === was) { if (sub && p.subs && sub !== p.at) this.to(sub); else this.up(true); return; }
-    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), alone = !!was && this.full, lag = this.soft && this.wide ? 420 : this.wide ? 170 : alone ? 50 : 0;
+    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), alone = !!was && this.full, lag = this.soft && this.wide ? 420 : this.wide ? s === 'today' ? 300 : 170 : alone ? 50 : 0;
     if (was && pageOf(was).close) pageOf(was).close();
     if (p.start) p.start(sub);
     const l = p.light(), full = this.full = !!l.full;
@@ -466,7 +459,7 @@ const Cab = {
     }
     const r = c.getBoundingClientRect(), q = o.getBoundingClientRect(), free = o.offsetHeight, R = getComputedStyle(card).borderTopLeftRadius;
     // half the height of the ball and of the glass in their own units
-    const k = Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
+    const k = this.wide && this.s === 'today' ? Math.min(free / (lying() ? 134 : 172), p.width * 0.34 / 126, 3.4) : Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
     g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: Math.min(p.width / 2, p.height / 2, /%/.test(R) ? p.width * parseFloat(R) / 100 : parseFloat(R) || 0), lx: free ? q.left + q.width / 2 - p.left - p.width / 2 : 0, ly: free ? p.top + p.height / 2 - q.top - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0, ...this.tongue() }, still);
     box.style.setProperty('--ball', `${(k * 1.12 * 104).toFixed(1)}px`);
   },

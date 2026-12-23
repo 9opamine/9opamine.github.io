@@ -29,6 +29,7 @@
 | [Flow Hint](https://smoothui.dev/docs/components/flow-hint) | подпись, которая перетекает между пунктами | `dock.js`, `cab.css` | smoothui, MIT |
 | [OTP Slots](https://smoothui.dev/docs/components/otp-slots) | код из письма | `enter.js`, `enter.css` | smoothui, MIT |
 | [Meadow Type](https://smoothui.dev/docs/components/meadow-type) | имя из цветов после регистрации | `meadow.js`, `meet.css` | smoothui, MIT |
+| [Week Rail](https://smoothui.dev/docs/components/week-rail) | неделя в плитке «Серия» | `today.js`, `today.css` | smoothui, MIT |
 | [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `pen.js`, `report.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |

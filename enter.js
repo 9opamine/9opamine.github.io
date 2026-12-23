@@ -699,7 +699,7 @@ const Enter = {
   // fall: out of the programme just made. Its panel falls to dust, the title comes down and this is the first page already
   home(fall) {
     const el = $('.ent'), g = this.orb, lit = el && g && g.ok && g.ready && !calmMotion() ? g : null, W = el ? el.clientWidth : 0, H = el ? el.clientHeight : 0, r = x => $(x).getBoundingClientRect();
-    const at = fall && lit ? { h: r('#ent-h'), go: r('#ent-go'), a: $('#ent-s')._x || '', x: $('#ent-go').firstElementChild._x || '', gd: getComputedStyle(el).backgroundColor } : null;
+    const at = fall && lit ? { h: r('#ent-h'), go: r('#ent-go'), a: $('#ent-s')._x || '', x: $('#ent-go').firstElementChild._x || '', gd: getComputedStyle(el).backgroundColor, fs: parseFloat(getComputedStyle($('#ent-h')).fontSize) } : null;
     if (at && !(window.Dust && Dust.blow([$('#ent-k'), ...$('#ent-f').querySelectorAll('li')]))) this.fade([$('#ent-k'), $('#ent-f')]);
     if (lit) this.orb = null;
     this.stop();

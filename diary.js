@@ -5,6 +5,8 @@
 // a day by its name, 20261223, and back to its first moment
 const dayKey = (t = Date.now()) => { const d = new Date(t); return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); };
 const dayAt = k => new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8)).getTime();
+// the beginning of the day that was so many days before
+const dayBack = (n, at) => { const d = at ? new Date(at) : new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n).getTime(); };
 
 // ---------- what kind of mistake it was ----------
 // Worked out from the two sentences alone: which words are not the same, and in what way
@@ -108,6 +110,19 @@ const Diary = {
     d[on] = Math.round(d[on] + sec);
     if (p && p.h) p.h.s = Math.round(p.h.s + sec);
   },
+  // seconds of practice on a day, and how many of them make a full day
+  sec: t => (S.days[dayKey(t)] || []).slice(0, 3).reduce((a, x) => a + x, 0),
+  goal: () => (S.set.day || 20) * 60,
+  // Days in a row. A day counts from its first minute on; today does not break the row while it is still going on
+  row() {
+    const on = t => this.sec(t) >= 60, keys = Object.keys(S.days).filter(k => on(dayAt(k))).sort(), now = on(Date.now());
+    let n = 0, best = 0, run = 0, was = 0;
+    for (let i = now ? 0 : 1; on(dayBack(i)); i++) n++;
+    for (const k of keys) { const t = dayAt(k); run = was && dayBack(1, t) === was ? run + 1 : 1; best = Math.max(best, run); was = t; }
+    return { n, best, keys, now };
+  },
+  // this week from its Monday
+  week() { const a = (new Date().getDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => { const t = dayBack(a - i); return { t, s: i > a ? 0 : this.sec(t), now: i === a, far: i > a }; }); },
   // what was there before the journal, or has come from another device without it
   fill() {
     for (const h of S.history) if (!S.past.some(p => p.at === h.at)) this.put(this.from(h));
