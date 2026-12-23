@@ -82,8 +82,8 @@ const ACT = {
   wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, ''); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
   'sheet-close'() { hideVeil(); },
   open(b, v) { const h = S.history[Number(v)]; if (h) { openReport(h); toTop(); } },
-  // homework: from the results of its lesson, or of the last one from the main page
-  hw() { openHomework(); },
+  // homework: the last one or that of an earlier lesson, from the beginning or one of its tasks
+  hw(b, v) { openHomework(lastWork(), v); },
   work(b, v) { openHomework(S.history.find(h => String(h.at) === v)); },
   // the card of a word
   'wp-close'() { closePop(); },

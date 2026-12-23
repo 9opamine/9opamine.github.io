@@ -111,7 +111,7 @@ function partState(w, p) {
 // what the other screens and the teacher need to know about it
 function sumWork(rep) {
   const w = rep.hwk, L = partsOf(w), st = L.map(p => partState(w, p)), one = L.map((p, i) => [p, st[i]]).filter(([p]) => p.id !== 'text' && p.id !== 'talk');
-  w.sum = { list: L.map((p, i) => [p.id, st[i].done ? 1 : 0]), parts: L.length, done: st.filter(x => x.done).length, min: L.reduce((n, p) => n + p.min, 0), left: L.reduce((n, p, i) => n + (st[i].done ? 0 : p.min), 0), ok: one.reduce((n, [, x]) => n + x.ok, 0), all: one.reduce((n, [, x]) => n + x.all, 0), begun: st.some(x => x.begun || x.n) };
+  w.sum = { list: L.map((p, i) => [p.id, st[i].done ? 1 : 0, st[i].n, st[i].all, st[i].ok, p.min]), parts: L.length, done: st.filter(x => x.done).length, min: L.reduce((n, p) => n + p.min, 0), left: L.reduce((n, p, i) => n + (st[i].done ? 0 : p.min), 0), ok: one.reduce((n, [, x]) => n + x.ok, 0), all: one.reduce((n, [, x]) => n + x.all, 0), begun: st.some(x => x.begun || x.n) };
   if (w.sum.done === w.sum.parts && !w.end) w.end = Date.now();
   return w.sum;
 }
@@ -122,7 +122,7 @@ const teacherOf = rep => TEACHERS.find(x => x.id === rep.teacher) || teacher();
 // what one part leaves behind when another picture comes
 function partStop() { if (Work.tr) { Work.tr.stop(); Work.tr = null; } if (Work.rec) { Work.rec.stop(true); Work.rec = null; } if (Work.talk && Work.talk.a) { Work.talk.a.pause(); Work.talk.a = null; } if (Work.tick) { clearInterval(Work.tick); Work.tick = 0; } closeDeck(); Say.stop(); Work.sc.mode('wait'); }
 function workStop() { if (!Work) return; clearTimeout(Work.t); partStop(); Work.sc.end(); document.body.classList.remove('doing'); Work = null; }
-const homeHead = () => [LOGO, `${themeBtn()}<button class="ib" data-act="home" aria-label="Закрыть">${IC.x}</button>`];
+const homeHead = () => [LOGO, `${themeBtn()}<button class="ib" ${inside() ? 'data-act="cab" data-v="work"' : 'data-act="home"'} aria-label="Закрыть">${IC.x}</button>`];
 const partHead = name => [`<button class="ib" data-act="hk-list" aria-label="К списку заданий">${IC.chevL}</button><h1 class="hs-n">${name}</h1>`, '<p class="hk-c"></p>'];
 const nMin = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`, nMinOf = n => `${n} ${nWord(n, 'минуты', 'минут', 'минут')}`;
 

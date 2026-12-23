@@ -74,7 +74,7 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', words: '#words', again: '#again', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
@@ -90,8 +90,8 @@ const Nav = {
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#about' && inside()) return renderHome(true);
-    const m = inside() && /^#(plan|words|again|profile|settings)(?:\/(\w+))?$/.exec(h);
-    if (m) Cab.open(m[1] === 'plan' ? 'plan' : m[1] === 'words' || m[1] === 'again' ? 'words' : 'me', m[2] || '');
+    const m = inside() && /^#(plan|tasks|words|again|profile|settings)(?:\/(\w+))?$/.exec(h);
+    if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words' }[m[1]] || 'me', m[2] || '');
     else renderHome();
   }
 };
@@ -101,7 +101,7 @@ window.addEventListener('popstate', () => {
   Nav.route();
 });
 // the pages of a student have one frame; without it "home" is the main page
-const CABS = ['home', 'plan', 'words', 'me', 'report'];
+const CABS = ['home', 'plan', 'tasks', 'words', 'me', 'report'];
 function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------

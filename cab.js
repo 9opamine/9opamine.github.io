@@ -1,5 +1,5 @@
 'use strict';
-// The pages of a student after signing in: today, the plan, the words, the profile. One frame for all of them. On every page the
+// The pages of a student after signing in: today, the plan, the homework, the words, the profile. One frame for all of them. On every page the
 // living light says one thing and has one button, and beside it, or under it on a phone, stands one plain list of rows. From page
 // to page the light goes to its new place, the words change one after another, the rows come from behind their lines.
 
@@ -71,6 +71,7 @@ const SIGNS = Object.fromEntries(Object.entries({
 const SECT = [
   ['today', 'Сегодня', sv('<path d="M4 10.5v3M8 7v10M12 4v16M16 7.5v9M20 10.5v3"/>')],
   ['plan', 'План', sv('<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01" stroke-width="3"/>')],
+  ['work', 'Задания', sv('<path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/>')],
   ['words', 'Словарь', IC.book],
   ['me', 'Профиль', SIGNS.user]
 ];
@@ -97,21 +98,45 @@ const partsHTML = (n, k) => `<svg class="td-o" viewBox="-100 -100 200 200" aria-
 const holdWords = el => { for (const x of el.querySelectorAll('.sx:not(.go)')) x.classList.add('still'); return el; };
 
 const Today = {
-  hw: false,
-  // the homework of the last lesson comes first, while it is not done
-  work() { const r = lastWork(), s = r && r.hwk && r.hwk.sum; return r && !(s && s.done === s.parts) ? { r, s } : null; },
-  subs() { return this.work() ? [['hw', 'Задание'], ['les', 'Урок']] : []; },
-  get at() { return this.hw ? 'hw' : 'les'; },
-  start(sub) { this.hw = !!this.work() && sub !== 'les'; },
   light() {
-    const w = this.hw && this.work(), x = nextLesson(), one = x === TRIAL;
-    if (w) {
-      const { s } = w, n = s ? s.parts : 0, k = s ? s.done : 0;
-      return { h: 'Домашнее|задание', a: s ? s.begun ? `Осталось ${n - k} из ${n}` : `${n} ${nWord(n, 'задание', 'задания', 'заданий')}, ${minOf(s.min)}` : `К\u00a0уроку «${w.r.title}»`, show: 'glass', fit: n ? 0.74 : 1, mood: 'work', hero: n ? `ring${n}.${k}` : '', html: partsHTML(n, k), set() {}, b: [{ x: s && s.begun ? 'Продолжить' : 'Начать задание', act: 'hw' }, { x: 'К\u00a0уроку', act: 'cab', v: 'today', sub: 'les' }] };
-    }
-    return { h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${x.t}`, a: `${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`, show: 'ball', b: [{ x: 'Начать урок', act: 'start' }, this.work() ? { x: 'К\u00a0заданию', act: 'cab', v: 'today', sub: 'hw' } : null] };
+    const x = nextLesson(), one = x === TRIAL;
+    return { h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${x.t}`, a: `${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`, show: 'ball', full: true, b: [{ x: 'Начать урок', act: 'start' }, Tasks.due ? { x: 'К\u00a0заданию', act: 'cab', v: 'work' } : null] };
   },
   html: () => ''
+};
+
+// ---------- the homework ----------
+// The ring in the light has a part for every task of the last lesson. The list says which ones there are, a tap begins the one
+// that is touched; the homeworks of earlier lessons have a list of their own
+const workSum = r => r && r.hwk && r.hwk.sum || null;
+// of one task: [id, done, answers given, answers in all, right at once, minutes]; an older one knows only the first two
+const workRow = ([id, done, n = 0, all = 0, ok = 0, min = 0]) => ({ id, name: HWK[id] || '', done: !!done, n, all, ok, one: id === 'text' || id === 'talk', min });
+const percent = (a, b) => `${Math.round(b ? a / b * 100 : 0)}\u00a0%`;
+const Tasks = {
+  s: 'now',
+  get list() { return S.history.filter(h => !h.trial && (h.homework || h.hwk || h.min >= 5)); },
+  // is there one to be done
+  get due() { const r = lastWork(), s = workSum(r); return !!r && !(s && s.done === s.parts); },
+  subs() { return this.list.length ? [['now', 'Сейчас'], ['past', 'Прошлые']] : []; },
+  get at() { return this.s; },
+  start(sub) { this.s = sub === 'past' && this.list.length ? 'past' : 'now'; },
+  light() {
+    const r = lastWork(), s = workSum(r), n = s ? s.parts : 0, k = s ? s.done : 0, ring = { hero: n ? `ring${n}.${k}` : '', html: partsHTML(n, k), set() {}, show: 'glass', fit: n ? 0.74 : 1 };
+    if (!r) return { h: 'Задания|после урока', a: 'Преподаватель соберёт их по\u00a0твоим ошибкам и\u00a0новым словам', show: 'glass', mood: 'work', full: true, b: [{ x: 'Начать урок', act: 'start' }] };
+    if (s && k === n) return { ...ring, h: '|Всё готово', a: s.all ? `С\u00a0первого раза верно ${s.ok}\u00a0из\u00a0${s.all}` : '', mood: 'done', b: [{ x: 'Открыть разбор', act: 'hw', v: 'end' }] };
+    return { ...ring, h: 'Домашнее задание', a: !s ? `К\u00a0уроку «${r.title}»` : s.begun ? `Осталось ${n - k} из\u00a0${n}` : `${n} ${nWord(n, 'задание', 'задания', 'заданий')}, ${minOf(s.min)}`, mood: 'work', b: [{ x: s && s.begun ? 'Продолжить' : 'Начать', act: 'hw' }] };
+  },
+  html() {
+    if (!this.list.length) return '';
+    const L = this.s === 'past' ? this.list.slice(1).map(r => this.old(r)) : this.now(), ul = L.length > 0;
+    return ul ? `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, L.length)}">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${L.join('')}</ol>` : `<p class="ro-e">${txt(this.s === 'past' ? 'Здесь останутся задания прошлых уроков' : 'Преподаватель соберёт задания, когда ты их откроешь')}</p>`;
+  },
+  now() {
+    const s = workSum(lastWork());
+    return s ? s.list.map(workRow).map((x, i) => this.row(x.id, x.done ? IC.check : i + 1, x.name, x.done ? x.one || !x.all ? 'готово' : `${x.ok} из\u00a0${x.all}` : x.n ? `осталось ${x.all - x.n}` : x.min ? minOf(x.min) : '', 'hw', x.id)) : [];
+  },
+  old(r) { const s = workSum(r), end = s && s.done === s.parts; return this.row('h' + r.at, '', esc(r.title), end ? s.all ? percent(s.ok, s.all) : 'готово' : s && s.begun ? `${s.done} из\u00a0${s.parts}` : 'не\u00a0начато', 'work', r.at); },
+  row: (k, mark, name, val, act, v) => `<li class="ro-r" data-k="${k}"><button class="ro-b" type="button" data-act="${act}" data-v="${v}">${mark ? `<i>${mark}</i>` : ''}<b>${name}</b><span>${val}</span></button></li>`
 };
 
 // ---------- the frame ----------
@@ -119,18 +144,20 @@ const Today = {
 // phone; in the plan of a phone it lies in the list itself. From place to place it goes, never blinks
 const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
 const Cab = {
-  s: '', wide: false, bare: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
+  s: '', wide: false, bare: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
   // each page is a screen of its own for the history of the browser
-  as: { today: 'home', plan: 'plan', words: 'words', me: 'me', rep: 'report' },
+  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', me: 'me', rep: 'report' },
   html() {
     const wide = this.wide = broad() || lying();
     return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}${this.bare ? ' data-b' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
-      ${this.bare ? `<header class="cb-t"><button class="en-b" type="button" data-act="home" aria-label="Закрыть">${IC.x}</button>${LOGO}${themeBtn('en-b')}</header>` : wide ? '' : `<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button>`}
+      ${this.bare ? `<header class="cb-t"><button class="en-b" type="button" data-act="home" aria-label="Закрыть">${IC.x}</button>${LOGO}${themeBtn('en-b')}</header>` : wide ? '' : `<header class="cb-t">${themeBtn('en-b')}<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="en-b cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${this.face()}</button></header>`}
       <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
       <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
-      ${this.bare ? '' : wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
+      ${this.bare ? '' : wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.filter(x => x[0] !== 'me').map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
       <div class="veil fix" id="veil" hidden></div></div>`;
   },
+  // on a phone the profile is a round button on top: the first letter of the name
+  face: () => S.name ? `<b>${esc([...S.name][0].toUpperCase())}</b>` : SIGNS.user,
   // live: the page comes with movement although nothing was here before it; bare: without the menu, for a guest
   open(s = 'today', sub = '', live = false, bare = s === this.s && this.bare) {
     if ($('.cab') && this.bare !== bare) { this.close(); app.replaceChildren(); }
@@ -152,7 +179,6 @@ const Cab = {
   arrive(at, live) {
     const T = at ? 760 : 220, up = (x, d, y, z = 0) => x && move(x, [{ opacity: 0, transform: `translate3d(${z}px,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, fill: 'backwards' });
     app.classList.remove('in');
-    move($('.cb-z'), [{ opacity: 0, transform: 'translate3d(-50%,-20px,0)' }, { opacity: 1, transform: 'translate3d(-50%,0,0)' }], { duration: 760, delay: T + 100, fill: 'backwards' });
     up($('#cb-nav'), T + 200, 40);
     up($('#dk'), T + 200, 0, -60);
     up($('.cb-t'), T + 100, -20);
@@ -197,28 +223,29 @@ const Cab = {
   up(smooth) { const o = { top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'instant' }; if (this.wide) $('#cb-m').scrollTo(o); else window.scrollTo(o); },
   go(s, now, sub = '') {
     const was = this.s, box = $('.cab'), p = pageOf(s);
-    if (!now && s === was) { if (sub && sub !== p.at) this.to(sub); else this.up(true); return; }
-    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), lag = this.soft && this.wide ? 420 : was === 'today' ? this.wide ? 190 : 50 : 0;
+    if (!now && s === was) { if (sub && p.subs && sub !== p.at) this.to(sub); else this.up(true); return; }
+    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), alone = !!was && this.full, lag = this.soft && this.wide ? 420 : alone ? this.wide ? 190 : 50 : 0;
     if (was && pageOf(was).close) pageOf(was).close();
     if (p.start) p.start(sub);
-    const l = p.light();
-    // What stays behind of the old page is a still picture. On the way to today the list goes away as a whole, beside the light
+    const l = p.light(), full = this.full = !!l.full;
+    // What stays behind of the old page is a still picture. When the light fills the next one, the list goes away as a whole beside it
     if (!calm) {
-      const aside = this.wide && s === 'today', inner = $('#cb-p').parentElement !== box;
+      const aside = this.wide && full, inner = $('#cb-p').parentElement !== box;
       this.back();
-      if (was) this.still([inner ? null : $('#cb-p'), aside ? null : $('#cb-w')], aside || was === 'today' ? null : main, l.b && l.b.length > 0);
-      this.far = this.wide && s === 'today' ? 120 : this.soft ? 240 : 0;
+      if (was) this.still([inner ? null : $('#cb-p'), aside ? null : $('#cb-w')], aside || alone ? null : main, l.b && l.b.length > 0);
+      this.far = aside ? 120 : this.soft ? 240 : 0;
       this.blank();
       clearTimeout(this.tm);
-      if (aside) this.tm = setTimeout(() => { if (this.s === 'today') main.replaceChildren(); }, 700);
+      if (aside) this.tm = setTimeout(() => { if (this.full) main.replaceChildren(); }, 700);
     } else { this.far = 0; this.back(); }
     if (!now) { screenIn(this.as[s]); if (sub) this.note(sub); }
     app.classList.remove('in');
     this.s = s;
     box.dataset.s = s;
-    if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button')) if (b.dataset.v === (p.of || s)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
+    box.toggleAttribute('data-f', full);
+    if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button,#cb-me')) if (b.dataset.v === (p.of || s)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
     document.title = (s === 'today' ? '' : (p.name || SECT.find(x => x[0] === s)[1]) + ' · ') + BRAND;
-    if (s !== 'today' || calm) { main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = p.html(); this.laid(now); }
+    if (!full || calm) { main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = p.html(); this.laid(now); }
     this.up();
     this.paint(now, l);
     if (p.open) p.open();
@@ -231,7 +258,6 @@ const Cab = {
   to(sub, past) {
     const p = pageOf(this.s), main = $('#cb-main'), calm = calmMotion(), w = $('#cb-w');
     this.far = 0;
-    if (this.s === 'today') { p.start(sub); this.paint(); if (this.wide) Dock.sync('today'); return; }
     if (p.close) p.close();
     const low = !this.wide && w.getBoundingClientRect().top < 1, y = w.offsetTop, inner = !this.wide && this.panel() !== $('#cb-p'), b = inner && !calm && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = from && this.panel().getBoundingClientRect();
     this.back();
@@ -275,6 +301,7 @@ const Cab = {
     g.className = 'cab cb-old';
     g.style.cssText = box.style.cssText;
     g.dataset.s = box.dataset.s;
+    g.toggleAttribute('data-f', box.hasAttribute('data-f'));
     if (this.wide) g.dataset.w = '';
     g.inert = true;
     for (const x of [...parts, main]) {
@@ -380,13 +407,17 @@ const Cab = {
     const r = c.getBoundingClientRect(), free = o.offsetHeight;
     // half the height of the ball and of the glass in their own units
     const k = Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
-    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 44, lx: 0, ly: free ? p.height / 2 - o.offsetTop - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.3 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0 }, still);
+    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 44, lx: 0, ly: free ? p.height / 2 - o.offsetTop - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0 }, still);
     box.style.setProperty('--ball', `${(k * 1.12 * 104).toFixed(1)}px`);
   },
   // the lens of the bar stands under the page that is open
   mark(now) {
-    const b = $('#cb-nav [aria-current]'), l = $('.cb-l');
+    const b = $('#cb-nav [aria-current]'), l = $('.cb-l'), off = l && l.style.opacity === '0';
+    if (!l) return;
+    // the profile has its place on top: there is nothing to lie under
+    l.style.opacity = b ? '' : '0';
     if (!b) return;
+    now = now || off;
     if (now) l.style.transition = 'none';
     l.style.width = b.offsetWidth + 'px';
     l.style.transform = `translate3d(${b.offsetLeft}px,0,0)`;
@@ -635,6 +666,7 @@ const Me = {
   names() {
     if (Cab.s !== 'me') return;
     for (const r of document.querySelectorAll('#ro > .ro-r')) { const f = this.val[r.dataset.k], s = f && r.querySelector('.ro-b > span'); if (s) swapText(s, f()); }
+    if ($('#cb-me')) $('#cb-me').innerHTML = Cab.face();
     Cab.paint();
   }
 };
@@ -661,7 +693,7 @@ function openRow(li, box = li.closest('.ro')) {
   if (on) inView(li);
 }
 // the results of a lesson are a file of their own (report.js)
-const pageOf = s => s === 'rep' ? Recap : ({ today: Today, plan: PlanPage, words: WordsPage, me: Me })[s];
+const pageOf = s => s === 'rep' ? Recap : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage, me: Me })[s];
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
   clearTimeout(Cab.late);
@@ -674,7 +706,9 @@ function renewPage() {
   if (p.close) p.close();
   if (p.start) p.start(at);
   if (Cab.s === 'plan' && PlanPage.list.some(x => x.key === key)) PlanPage.key = key;
-  if (Cab.s !== 'today') { Cab.back(); Cab.head(true); $('#cb-main').innerHTML = p.html(); Cab.laid(true); }
+  Cab.full = !!p.light().full;
+  $('.cab').toggleAttribute('data-f', Cab.full);
+  if (!Cab.full) { Cab.back(); Cab.head(true); $('#cb-main').innerHTML = p.html(); Cab.laid(true); }
   Cab.paint();
   if (p.open) p.open();
   if (Cab.wide) { m.scrollTop = y; Dock.sync(p.of || Cab.s); } else window.scrollTo(0, y);

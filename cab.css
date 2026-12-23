@@ -4,10 +4,11 @@
 position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--nb) + var(--h) + 36px);background:var(--gd)}
 [data-theme=dark] .cab{--gd:#000}
 .cb-i{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
-/* the logo stands at one place on all pages of a phone */
-.cb-z{position:absolute;z-index:3;left:50%;top:calc(var(--m) + var(--sat) + 8px);display:grid;place-items:center;height:44px;padding:0 14px;transform:translateX(-50%)}
-.cb-z .logo{--lh:21px}
-/* a guest after the first lesson: the bar of the sign-in instead of the menu */
+/* the line on top of a phone: the theme, the logo and the profile. A guest after the first lesson has the way out and the theme there,
+   and no menu */
+.cb-z{display:grid;place-items:center;justify-self:center;height:48px;padding:0 14px}
+.cb-me b{font-size:17.5px;line-height:1;font-weight:560;letter-spacing:-.02em}
+.cb-me[aria-current]{background:var(--solid);color:var(--on);box-shadow:none}
 .cab[data-b]{padding-bottom:calc(var(--m) + var(--sab) + 22px)}
 .cab[data-b]:not([data-w])::after{display:none}
 .cb-t{position:absolute;z-index:4;left:calc(var(--m) + 10px);right:calc(var(--m) + 10px);top:calc(var(--m) + var(--sat) + 10px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
@@ -33,13 +34,13 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .td-o .on{opacity:1}
 .me-0{font-size:calc(var(--ball,120px)*.42);line-height:1;font-weight:480;letter-spacing:-.04em;color:#fff;text-shadow:0 1px 14px rgb(0 0 0/.22)}
 
-/* today: the whole page is the light */
-.cab[data-s=today]{--ph:calc(100svh - 2*var(--m) - var(--sat) - var(--sab) - var(--h) - var(--gp));padding-bottom:0}
-.cab:not([data-w])[data-s=today] .cb-m{display:none}
-.cab[data-s=today] .en-h{font-size:var(--t1)}
-.cab[data-s=today] .en-h[data-z="2"]{font-size:var(--t2)}
-.cab[data-s=today] .en-h[data-z="3"]{font-size:var(--t3)}
-.cab[data-s=today] .en-h[data-z="4"]{font-size:var(--t4)}
+/* today, and a page that has nothing to list yet: all of it is the light */
+.cab[data-f]{--ph:calc(100svh - 2*var(--m) - var(--sat) - var(--sab) - var(--h) - var(--gp));padding-bottom:0}
+.cab:not([data-w])[data-f] .cb-m{display:none}
+.cab[data-f] .en-h{font-size:var(--t1)}
+.cab[data-f] .en-h[data-z="2"]{font-size:var(--t2)}
+.cab[data-f] .en-h[data-z="3"]{font-size:var(--t3)}
+.cab[data-f] .en-h[data-z="4"]{font-size:var(--t4)}
 
 /* the parts of a page: a line of large words, the open one is dark */
 .cb-m{position:relative;z-index:1;min-width:0}
@@ -170,7 +171,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cb-n [aria-current]{color:var(--ink)}
 /* what is scrolled goes out softly under it */
 .cab::after{content:"";position:fixed;z-index:4;left:0;right:0;bottom:0;height:calc(var(--nb) + var(--h) + 30px);pointer-events:none;background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd) 78%)}
-.cab[data-s=today]::after{display:none}
+.cab[data-f]::after{display:none}
 
 /* the page that goes: a still picture */
 .cab.cb-old[data-s]{position:fixed;inset:0;z-index:5;display:block;min-height:0;height:auto;padding:0;background:none;pointer-events:none;overflow:hidden}
@@ -209,12 +210,12 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
 .cab{--pd:26px;--rw:66px;--fs:23px;--fh:34px;--ph:min(46svh,500px)}
-.cb-z{top:calc(var(--m) + var(--sat) + 14px)}.cb-z .logo{--lh:25px}
+.cb-t{top:calc(var(--m) + var(--sat) + 14px);left:calc(var(--m) + 14px);right:calc(var(--m) + 14px)}.cb-t .logo{--lh:25px}
 .cb-p{padding-top:66px}
 .cb-q{padding-bottom:34px}
 .cb-b{grid-template-columns:repeat(auto-fit,minmax(0,300px));justify-content:center;padding-bottom:22px}
 .cab .en-h{font-size:58px}.cab .en-h[data-z="2"]{font-size:52px}.cab .en-h[data-z="3"]{font-size:44px}.cab .en-h[data-z="4"]{font-size:36px}
-.cab[data-s=today] .en-h{font-size:var(--t1)}.cab[data-s=today] .en-h[data-z="2"]{font-size:var(--t2)}.cab[data-s=today] .en-h[data-z="3"]{font-size:var(--t3)}.cab[data-s=today] .en-h[data-z="4"]{font-size:var(--t4)}
+.cab[data-f] .en-h{font-size:var(--t1)}.cab[data-f] .en-h[data-z="2"]{font-size:var(--t2)}.cab[data-f] .en-h[data-z="3"]{font-size:var(--t3)}.cab[data-f] .en-h[data-z="4"]{font-size:var(--t4)}
 .cb-w{gap:28px;padding-top:32px}
 .cb-n{left:0;right:0;margin-inline:auto;width:min(100% - 2*var(--m),500px)}
 .tc .orb{width:96px}.tc b{font-size:19px}
@@ -229,7 +230,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* ---------- a computer, and a phone on its side: the menu, the light and the list stand side by side. The list scrolls under all of it ---------- */
 .cab[data-w]{--dk:calc(92*var(--u) + env(safe-area-inset-left,0px));--st:calc((100vw - var(--dk) - var(--m))*.46);--pd:calc(24*var(--u));--rw:calc(58*var(--u));--fs:calc(23.5*var(--u));--fh:calc(31*var(--u));height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden}
 .cab[data-w]::after{position:absolute;z-index:2;left:calc(var(--dk) + var(--st));height:calc(74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd));opacity:0;transition:opacity .25s}
-.cab[data-w].cb-mr:not([data-s=today])::after{display:block;opacity:1}
+.cab[data-w].cb-mr:not([data-f])::after{display:block;opacity:1}
 .cab[data-w] .cb-i{height:100%}
 .cab[data-w][data-b]{--dk:calc(var(--m) + env(safe-area-inset-left,0px))}
 .cab[data-w] .cb-t{left:calc(var(--dk) + 12*var(--u));right:auto;top:calc(var(--m) + 12*var(--u));width:calc(var(--st) - 24*var(--u))}
@@ -248,18 +249,18 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .cb-b>*{width:min(100%,calc(292*var(--u)));flex:0 1 auto}
 .cab[data-w] .cb-b .en-go:only-child{width:min(100%,calc(330*var(--u)))}
 .cab[data-w] .cb-b .en-v{font-size:calc(18*var(--u))}
-.cab[data-w][data-s=today] .cb-p{width:calc(100vw - var(--dk) - var(--m))}
-.cab[data-w][data-s=today] .cb-o{margin-top:calc(40*var(--u))}
-.cab[data-w][data-s=today] .en-h{max-width:min(100%,14em);font-size:var(--t1);line-height:1}
-.cab[data-w][data-s=today] .en-h[data-z="2"]{font-size:var(--t2)}
-.cab[data-w][data-s=today] .en-h[data-z="3"]{font-size:var(--t3)}
-.cab[data-w][data-s=today] .en-h[data-z="4"]{font-size:var(--t4)}
-.cab[data-w][data-s=today] .en-a{margin-top:calc(20*var(--u));font-size:calc(20*var(--u))}
-.cab[data-w][data-s=today] .cb-q{padding-bottom:calc(38*var(--u))}
-.cab[data-w][data-s=today] .cb-b{padding-bottom:calc(58*var(--u))}
+.cab[data-w][data-f] .cb-p{width:calc(100vw - var(--dk) - var(--m))}
+.cab[data-w][data-f] .cb-o{margin-top:calc(40*var(--u))}
+.cab[data-w][data-f] .en-h{max-width:min(100%,14em);font-size:var(--t1);line-height:1}
+.cab[data-w][data-f] .en-h[data-z="2"]{font-size:var(--t2)}
+.cab[data-w][data-f] .en-h[data-z="3"]{font-size:var(--t3)}
+.cab[data-w][data-f] .en-h[data-z="4"]{font-size:var(--t4)}
+.cab[data-w][data-f] .en-a{margin-top:calc(20*var(--u));font-size:calc(20*var(--u))}
+.cab[data-w][data-f] .cb-q{padding-bottom:calc(38*var(--u))}
+.cab[data-w][data-f] .cb-b{padding-bottom:calc(58*var(--u))}
 .cab[data-w] .cb-m{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding-left:calc(var(--dk) + var(--st));transition:opacity .22s}
 .cab[data-w] .cb-m::-webkit-scrollbar{display:none}
-.cab[data-w][data-s=today] .cb-m{opacity:0;pointer-events:none}
+.cab[data-w][data-f] .cb-m{opacity:0;pointer-events:none}
 .cab[data-w] :is(.cb-w,#cb-main){width:min(100% - 64*var(--u),780*var(--u));margin-inline:auto}
 .cab[data-w] #cb-main{padding-bottom:calc(26*var(--u))}
 .cab[data-w] .cb-w{gap:calc(26*var(--u));padding:calc(36*var(--u)) var(--pd) calc(15*var(--u))}
