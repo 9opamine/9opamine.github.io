@@ -93,8 +93,8 @@ const Nav = {
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score)$/.test(h) && inside()) return Cab.open('plan');
     if (h === '#about' && inside()) return renderHome(true);
-    const m = inside() && /^#(plan|tasks|words|again|stats|profile|settings)(?:\/(\w+))?$/.exec(h);
-    if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words', stats: 'stat' }[m[1]] || 'me', m[2] || '');
+    const m = inside() && /^#(plan|tasks|words|again|stats|profile|settings)(?:\/([\w-]+))?$/.exec(h);
+    if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words', stats: 'stat' }[m[1]] || 'me', m[2] || (m[1] === 'words' && Cab.s === 'words' ? 'topics' : ''));
     else renderHome();
   }
 };
@@ -357,19 +357,19 @@ async function trText(text, context) {
 // ---------- tap a word: its translation, and the dictionary ----------
 const inDict = en => S.dict.some(d => d.en.toLowerCase() === String(en || '').toLowerCase());
 // rep: the lesson the word is taken from, when that is over already
-function addWord(en, ru, ex, rep) {
+function addWord(en, ru, ex, rep, set) {
   en = String(en || '').trim().slice(0, 80);
   ru = String(ru || '').trim().slice(0, 120);
   if (!en || inDict(en)) return false;
   const L = S.L;
   // a word that is taken in a lesson lies in the dictionary under this lesson
-  S.dict.unshift({ en, ru, ex: String(ex || '').trim().slice(0, 200), at: Date.now(), box: 0, seen: 0, ...(rep ? { lt: rep.title, lat: day0(rep.at) } : L && !PREVIEW ? { lt: L.lesson.t, lat: day0(Date.now()) } : {}) });
-  if (S.dict.length > 800) S.dict.length = 800;
+  S.dict.unshift({ en, ru, ex: String(ex || '').trim().slice(0, 200), at: Date.now(), box: 0, seen: 0, ...(set ? { set } : {}), ...(rep ? { lt: rep.title, lat: day0(rep.at) } : L && !PREVIEW ? { lt: L.lesson.t, lat: day0(Date.now()) } : {}) });
+  if (S.dict.length > 2000) S.dict.length = 2000;
   save();
   return true;
 }
 function dropWord(en) { S.dict = S.dict.filter(d => d.en.toLowerCase() !== String(en || '').toLowerCase()); save(); }
-const waddHTML = (en, ru) => { const on = inDict(en); return `<button class="wadd" data-act="wadd" data-en="${esc(en)}" data-ru="${esc(ru)}" aria-pressed="${on}" aria-label="${on ? 'Убрать из словаря' : 'Добавить в словарь'}: ${esc(en)}">${on ? IC.check : IC.plus}</button>`; };
+const waddHTML = (en, ru, ex = '', set = '') => { const on = inDict(en); return `<button class="wadd" data-act="wadd" data-en="${esc(en)}" data-ru="${esc(ru)}"${ex ? ` data-ex="${esc(ex)}"` : ''}${set ? ` data-set="${set}"` : ''} aria-pressed="${on}" aria-label="${on ? 'Убрать из словаря' : 'Добавить в словарь'}: ${esc(en)}">${on ? IC.check : IC.plus}</button>`; };
 function syncWadd() {
   for (const b of document.querySelectorAll('.wadd')) {
     const on = inDict(b.dataset.en);

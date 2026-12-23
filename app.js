@@ -44,7 +44,7 @@ const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => open
 // the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
-const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().catch(() => {}); }, 1600);
+const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadSets).catch(() => {}); }, 1600);
 // tests and practice: the scene of the homework, and the sentences of the levels they are about
 // a test needs the cards of the homework, its result the page of a lesson's results
 const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => loadScript('quiz.js')).then(() => Promise.all(lvs.map(l => loadScript(`bank/${l.toLowerCase()}.js`))));
@@ -92,7 +92,7 @@ const ACT = {
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
   'gate-text'() { Gate.leave(true); },
-  wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, ''); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
+  wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, b.dataset.ex || '', null, b.dataset.set); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
   'sheet-close'() { hideVeil(); },
   open(b, v) { const h = S.history[Number(v)]; if (h) { openReport(h); toTop(); } },
   // homework: the last one or that of an earlier lesson, from the beginning or one of its tasks
