@@ -42,10 +42,10 @@ const Acc = {
   },
   async send(name, body, pass, last) {
     // a server that is silent is no server: the page does not wait for ever
-    const stop = new AbortController(), t = setTimeout(() => stop.abort(), /^(?:sync|adopt|all)$/.test(name) ? 60000 : 25000);
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), /^(?:sync|adopt|all|lesson\/done|text\/\w+)$/.test(name) ? 60000 : 25000);
     try {
       const r = await fetch(`${API}/api/${name}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(pass ? { authorization: 'Bearer ' + pass } : {}) }, body: JSON.stringify(body), referrerPolicy: 'no-referrer', cache: 'no-store', credentials: 'omit', keepalive: !!last, signal: stop.signal }), x = await r.text();
-      try { return JSON.parse(x); } catch { return { err: 'server' }; }
+      try { const j = JSON.parse(x); if (typeof j.live === 'boolean') Wire.heard(j.live); return j; } catch { return { err: 'server' }; }
     } finally { clearTimeout(t); }
   },
   // a request of anybody
@@ -99,6 +99,8 @@ const Acc = {
   // the first lesson, the words and the level of a guest become part of the account. Until the server has taken them nothing else is sent, so they never write over an older account
   join() { return this.how ? this.due || (this.due = this.meld().catch(() => false).finally(() => { this.due = null; })) : Promise.resolve(true); },
   async meld() {
+    // the first lesson has to be written down before the account asks for it
+    await Wire.flush();
     const all = () => { const l = this.things(true); return [l, new Map(l.map(([k, id, v]) => [k + '|' + id, this.sum(v)]))]; }, [list, was] = all(), j = await this.call('adopt', { list });
     if (!j.items) return false;
     // what a new student has said here while the answer was on its way is newer than the answer
@@ -139,7 +141,7 @@ const Acc = {
     location.replace(location.pathname);
     return true;
   },
-  async leave() { await Promise.race([this.sync(), new Promise(r => setTimeout(r, 2500))]); try { if (this.s) await Promise.race([this.call('leave', {}), new Promise(r => setTimeout(r, 2500))]); } catch {} this.gone(true); },
+  async leave() { await Promise.race([Wire.flush().then(() => this.sync()), new Promise(r => setTimeout(r, 2500))]); try { if (this.s) await Promise.race([this.call('leave', {}), new Promise(r => setTimeout(r, 2500))]); } catch {} this.gone(true); },
 
   // ---------- the same things on every device ----------
   // each thing by its name: [kind, name, value]; whole: with the reports and marks of a guest
@@ -161,6 +163,8 @@ const Acc = {
   },
   empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: 'emma' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
+  // the server knows everything of this page already
+  even() { return !this.how && this.things().every(([k, id, v]) => this.sums[k + '|' + id] === this.sum(v)); },
   mark() { this.sums = Object.fromEntries(this.things().map(([k, id, v]) => [k + '|' + id, this.sum(v)])); this.keep(); },
   keep() { store.set('sums', this.sums); store.set('rev', this.rev); for (const k of KEEP) store.set(k, S[k]); },
   // what the server says goes into the state of the page
@@ -199,6 +203,7 @@ const Acc = {
     return this.busy = this.turn(last).catch(() => {}).finally(() => { this.busy = null; if (this.more) { this.more = false; this.touch(); } });
   },
   async turn(last) {
+    await Wire.flush();
     if (!(await this.join())) { if (this.s) { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
     const now = this.things(), sums = {}, put = [];
     for (const [k, id, v] of now) { const n = k + '|' + id, h = sums[n] = this.sum(v); if (this.sums[n] !== h) put.push([k, id, v === undefined ? null : v]); }
@@ -207,6 +212,8 @@ const Acc = {
     if (r.err) { if (r.err !== 'out') { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
     this.last = Date.now();
     for (const [k, id, v] of part) { const n = k + '|' + id; if (v === null && !(n in sums)) delete this.sums[n]; else this.sums[n] = sums[n]; }
+    // a report the server does not know yet: what belongs to it is told once more later
+    for (const [k, id] of r.bad || []) if (k === 'less' && Date.now() - id < 864e5) delete this.sums[k + '|' + id];
     const news = (r.items || []).filter(([k, id, v]) => this.sums[k + '|' + id] !== this.sum(v));
     if (r.all) this.sums = {};
     if (news.length) {
@@ -228,7 +235,8 @@ if (!PREVIEW) {
   store.set = (k, v) => { if (k === 'sess' || store.get('sess', '') === Acc.s) put(k, v); };
   window.addEventListener('storage', e => { if (e.key === 'live.sess' || e.key === null) Acc.look(); });
   window.addEventListener('pageshow', e => { if (e.persisted) Acc.look(); });
-  if (Acc.s) setTimeout(() => Acc.sync(), 300);
+  // when every file of the page is here
+  if (Acc.s) document.addEventListener('DOMContentLoaded', () => setTimeout(() => Acc.sync(), 300));
   document.addEventListener('visibilitychange', () => { if (document.hidden) Acc.sync(true); else if (!Acc.look() && Date.now() - Acc.last > 45000) Acc.sync(); });
   window.addEventListener('online', () => Acc.sync());
 }

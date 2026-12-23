@@ -258,7 +258,8 @@ function b64(list) {
 const Live = {
   ws: null, ready: false, everReady: false, handle: null, usedHandle: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, planned: false, after: '', wait: [],
   reset() { this.ws = null; this.ready = false; this.everReady = false; this.handle = null; this.usedHandle = false; this.tries = 0; this.closing = false; this.compat = 0; this.q = []; this.rotate = false; this.planned = false; this.after = ''; this.wait = []; },
-  connect() {
+  // line: the way through our own server is open (wire.js asks for a pass first); there the beginning of the talk is said by the server
+  connect(line) {
     const L = S.L;
     if (!L || L.ended) return;
     this.ready = false;
@@ -266,13 +267,14 @@ const Live = {
     this.wait = [];
     const prev = this.ws;
     if (prev && prev.readyState < 2) { try { prev.close(1000); } catch {} }
+    if (wired() && !line) return void Wire.dial();
     let ws;
-    try { ws = new WebSocket(WS_URL + (this.everReady ? '' : `?need=${L.len || 0}`)); }
+    try { ws = line || new WebSocket(WS_URL + (this.everReady ? '' : `?need=${L.len || 0}`)); }
     catch { return fatal('Не получилось подключиться к серверу урока. Проверь интернет.'); }
     ws.binaryType = 'arraybuffer';
     this.ws = ws;
     this.usedHandle = !!this.handle;
-    ws.onopen = () => { if (ws === this.ws) ws.send(JSON.stringify({ setup: buildSetup(this.handle, this.compat) })); };
+    ws.onopen = () => { if (ws === this.ws && !line) ws.send(JSON.stringify({ setup: buildSetup(this.handle, this.compat) })); };
     ws.onmessage = ev => {
       if (ws !== this.ws) return;
       const d = ev.data;
@@ -288,6 +290,7 @@ const Live = {
     const was = this.ready, L = S.L, why = ev.reason || '';
     this.ready = false;
     if (this.closing || !L || L.ended) return;
+    if (wired() && Wire.shut(ev.code)) return;
     // the lesson server's limits: today's minutes, lessons open at once; its own time for one connection just reconnects
     if (ev.code >= 4400 && ev.code < 4600 && ev.code !== 4408) return fatal(limitText(ev.code, why));
     if (ev.code === 4408) this.tries = 0;

@@ -52,6 +52,7 @@ const quizStop = () => { if (typeof Quiz !== 'undefined') Quiz.stop(); };
 function openQuiz(v) {
   if (!inside()) return void openEnter();
   const keys = v[0] === '=' ? trainKeys(v) : [], lvs = keys.length ? [...new Set(keys.map(k => k.slice(0, 2)))] : [v.slice(0, 2)], put = () => Quiz.open(v, keys);
+  if (wired()) return Wire.test(v, keys, lvs);
   if (typeof Quiz !== 'undefined' && lvs.every(l => BANK[l])) put(); else openPart(() => loadQuiz(lvs), put, 'test', 'Готовлю задания');
 }
 const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);

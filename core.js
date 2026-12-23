@@ -227,6 +227,8 @@ function limitText(code, why) {
 }
 // which voice and text models the server can use: asked at the start of each lesson
 async function loadModels() {
+  // wire.js: our own server knows the models by itself
+  if (await Wire.ready()) return { ok: true };
   let r;
   try { r = await fetch(`${SERVER}/v1beta/models`, { cache: 'no-store', referrerPolicy: 'no-referrer' }); }
   catch { return { ok: false, net: true }; }
@@ -339,7 +341,7 @@ const gTranslate = text => askText('lines', text);
 // DeepL translates sentences most precisely; without its key on the server, Google's text model translates
 let deeplOff = false;
 async function dlTranslate(text, context, src) {
-  if (deeplOff) throw new Error('off');
+  if (deeplOff || wired()) throw new Error('off');
   const r = await fetch(`${SERVER}/translate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, context: context || '', src: src || '' }), referrerPolicy: 'no-referrer', cache: 'no-store' });
   let j = {};
   try { j = await r.json(); } catch {}
