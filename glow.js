@@ -1,6 +1,7 @@
 'use strict';
 // The living panel of the sign-in: a card of light on the screen, drawn by the graphics card on one canvas under the words.
-// All the colours are in it at once and flow through each other without an end; a teacher brings colours of their own. In it
+// It is blue, and other colours keep running through it; it takes other colours when something happens, and a teacher brings
+// colours of their own. In it
 // floats the sign of the school as a piece of glass, and it can melt into the ball of a teacher. The light answers: it
 // brightens with every letter, runs round the card while the server thinks, turns green when the way is open. Without WebGL2
 // the styles paint a still picture and nothing is missing.
@@ -103,17 +104,26 @@ void main(){
     const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   };
-  // the round of the school: every colour next to one it goes well with. In the dark there are no pale and yellow ones, they would
-  // turn brown there
-  const ALL = [['#ffcfa3', '#ff8468', '#fb5c9f', '#a873ff', '#4f86ff', '#4fccff', '#7fe9cc', '#d3bcff'], ['#ff7f52', '#ff4a6e', '#ea3fb4', '#8d55ff', '#3a68ff', '#1fb2ff', '#2fdcc0', '#7a6bff']].map(x => x.map(lab));
+  // the round of the school: blue in many shades, and two or three guests in it. Every colour stands next to one it goes well
+  // with. In the dark there are no pale and yellow ones, they would turn brown there
+  const two = x => x.map(l => l.map(lab));
+  const ALL = two([['#76c1ff', '#4c9bff', '#3c69ff', '#7086ff', '#cda2ff', '#7192ff', '#38a6ff', '#70dbf7'], ['#1f8cff', '#2c5cff', '#2534e6', '#4447ff', '#8d4cf2', '#3550ff', '#0d84ff', '#17aef0']]);
+  // other colours for other moments. hello: a new student is greeted, a green morning. work: the homework. done: all of it is made
+  const MOOD = {
+    hello: two([['#ffffff', '#dcf8e4', '#a9efc2', '#7fe5ae', '#f3fff6', '#bdf4e6', '#e8fff0', '#97ecbb'], ['#34e08f', '#12b56f', '#0d8f6d', '#6df0b0', '#1cc47e', '#0b7f63', '#2fe0a6', '#17a873']]),
+    work: two([['#c4b4ff', '#9a7eff', '#7b62ff', '#a57bff', '#f59fd8', '#a98bff', '#8590ff', '#93c0ff'], ['#6f4bff', '#4d36ef', '#7a3dff', '#a43ce8', '#d545ab', '#6d3af2', '#4650ff', '#2f7dff']])
+  };
   // with a teacher every colour leans to the nearest one of theirs, and the far ones stay: all of them are always there
   const roundOf = list => {
     const all = ALL[Theme.now === 'dark' ? 1 : 0], own = (list || []).map(lab), like = (a, b) => (a[1] * b[1] + a[2] * b[2]) / Math.max(1e-4, Math.hypot(a[1], a[2]) * Math.hypot(b[1], b[2]));
     return list ? all.map(c => { const n = own.reduce((x, y) => like(c, y) > like(c, x) ? y : x), k = Math.max(0, like(c, n)) ** 2 * 0.7; return c.map((x, i) => x + (n[i] - x) * k * (i ? 1 : 0.35)); }) : all;
   };
+  // the colours of a teacher alone, there and back again: the whole light is theirs. In the dark the palest one stays out
+  const ring = list => { const o = list.map(lab), d = Theme.now === 'dark', mix = (a, b) => over(a, b, 0.5), [a, b, c, e] = d ? [mix(o[1], o[2]), o[1], o[2], o[3]] : o; return [a, b, mix(b, c), c, mix(c, e), e, mix(e, b), b]; };
   // the light when the way is open, and when it is not: many shades of green, many of red
   const YES = [['#c3f7cf', '#4fe08d', '#2bcfae', '#5fd6ff', '#86efc6', '#3fd97f', '#aef3dc', '#93dcff'], ['#39d98a', '#12b981', '#18c9b0', '#1fb2ff', '#2fe0a0', '#22c55e', '#38e0c8', '#2f8cff']].map(x => x.map(lab));
   const NO = [['#ffc7b8', '#ff7a6b', '#ff5c7d', '#ff9a6e', '#ff6262', '#ffab8f', '#ff7396', '#ffd2c4'], ['#ff6a4d', '#ff3b52', '#f02a6b', '#ff5a36', '#ff3040', '#ff7a45', '#e8307c', '#ff4a4a']].map(x => x.map(lab));
+  MOOD.done = YES;
   // a colour on its way to another one: the hue turns, always round by blue and violet, so on the way it is never grey or muddy
   const CUT = 1.92, turn = c => { const h = Math.atan2(c[2], c[1]) - CUT; return h < 0 ? h + Math.PI * 2 : h; };
   const over = (a, b, k) => { const p = Math.hypot(a[1], a[2]), c = p + (Math.hypot(b[1], b[2]) - p) * k, h = turn(a) + (turn(b) - turn(a)) * k + CUT; return [a[0] + (b[0] - a[0]) * k, c * Math.cos(h), c * Math.sin(h)]; };
@@ -153,6 +163,7 @@ void main(){
     constructor(canvas, colors) {
       this.c = canvas;
       this.own = colors || null;
+      this.is = '';
       this.ball = this.ballTo = (colors || teacher().o).map(rgb);
       this.col = this.want = roundOf(colors);
       this.at = this.to = null;
@@ -171,7 +182,7 @@ void main(){
       this.ok = true;
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
       this.vis = () => { if (!document.hidden) this.start(); };
-      this.lit = () => { this.col = this.want = roundOf(this.own); if (this.ready && this.at) this.draw(); };
+      this.lit = () => { this.col = this.want = this.now(); if (this.ready && this.at) this.draw(); };
       // on a computer the lights of the studio follow the hand a little
       this.hand = e => { if (e.pointerType === 'mouse') this.sunTo = [(e.clientX / window.innerWidth - 0.5) * 0.7, (0.5 - e.clientY / window.innerHeight) * 0.6]; };
       document.addEventListener('visibilitychange', this.vis);
@@ -208,14 +219,26 @@ void main(){
       if (this.to && KEYS.every(k => Math.abs(to[k] - this.to[k]) < 0.01)) return;
       this.to = to;
       if (!this.at || now || calmMotion()) { this.at = { ...to }; this.v = {}; }
+      // the frames right after a change of the page are long ones: the light does not jump ahead in them
+      else this.easy = 3;
       this.start();
     }
+    // the canvas has been laid elsewhere on the page: the light stays where it is seen
+    shift(d) { if (d && this.at) { this.at.y += d; if (this.to) this.to.y += d; } }
     hit(v = 1) { this.hot = Math.min(1.4, this.hot + 0.55 * v); if (this.v) this.v.k = (this.v.k || 0) + 0.5 * v; this.start(); }
     wait(on) { this.wish.run = on ? 1 : 0; this.start(); }
     // ok: the way is open; bad: it is not
     flash(bad) { this.f = bad ? [1, 0.25, 0.22] : [0.16, 0.84, 0.48]; this.wish.fl = 1; this.hold = bad ? 0.45 : 1.3; this.want = (bad ? NO : YES)[Theme.now === 'dark' ? 1 : 0]; this.start(); }
-    colors(list) { this.own = list || null; this.want = roundOf(this.own); if (list) this.ballTo = list.map(rgb); this.start(); }
-    start() { if (!this.ok || this.on || document.hidden) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); }; this.id = requestAnimationFrame(step); }
+    // what the light looks like while nothing happens
+    now() { return Array.isArray(this.is) ? ring(this.is) : MOOD[this.is] ? MOOD[this.is][Theme.now === 'dark' ? 1 : 0] : roundOf(this.own); }
+    colors(list) { this.own = list || null; if (list) this.ballTo = list.map(rgb); this.want = this.now(); this.start(); }
+    // the ball alone takes the colours of a teacher, the light stays
+    dye(list) { this.ballTo = list.map(rgb); this.start(); }
+    // another moment, another light: a name of MOOD, or the colours of a teacher, or nothing for the usual blue
+    mood(x = '') { if (String(x) === String(this.is)) return; this.is = x; this.want = this.now(); this.start(); }
+    // out of sight it rests
+    rest(on) { this.off = on; if (on) this.stop(); else this.start(); }
+    start() { if (!this.ok || this.on || this.off || document.hidden) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); }; this.id = requestAnimationFrame(step); }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
     end() {
       this.stop();
@@ -229,7 +252,7 @@ void main(){
       if (!this.at) return;
       if (!this.ready) { if (!this.prepare()) return; this.last = 0; }
       if (document.hidden) return this.stop();
-      const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.016;
+      const dt = this.last ? Math.min(this.easy-- > 0 ? 0.02 : 0.1, (now - this.last) / 1000) : 0.016;
       // a weak graphics card gets fewer pixels
       if (this.last && dt < 0.09) { this.slow += ((now - this.last > 24 ? 1 : 0) - this.slow) * 0.05; if (this.slow > 0.6 && ++this.n > 40) { this.n = this.slow = 0; if (this.most > 2e5) this.most *= 0.6; } }
       this.last = now;
@@ -246,7 +269,7 @@ void main(){
       this.hot *= Math.exp(-q * 5.2);
       this.run += (this.wish.run - this.run) * ease(5);
       this.fl += (this.wish.fl - this.fl) * ease(this.wish.fl ? 9 : 3);
-      if (this.wish.fl && (this.hold -= q) < 0) { this.wish.fl = 0; this.want = roundOf(this.own); }
+      if (this.wish.fl && (this.hold -= q) < 0) { this.wish.fl = 0; this.want = this.now(); }
       this.sun = this.sun.map((x, i) => x + (this.sunTo[i] - x) * ease(4));
       if (this.col !== this.want) { const k = ease(this.wish.fl ? 9 : 3.6); this.col = this.col.map((c, i) => over(c, this.want[i], k)); if (this.col.every((c, i) => c.every((x, j) => Math.abs(x - this.want[i][j]) < 0.003))) this.col = this.want; }
       if (this.ball !== this.ballTo) { const k = ease(6); this.ball = this.ball.map((c, i) => c.map((x, j) => x + (this.ballTo[i][j] - x) * k)); if (this.ball.every((c, i) => c.every((x, j) => Math.abs(x - this.ballTo[i][j]) < 0.003))) this.ball = this.ballTo; }

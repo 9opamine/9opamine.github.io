@@ -50,12 +50,8 @@ function renderCall() {
     <div class="veil" id="veil" hidden></div>
   </div>`;
   Caps.start();
-  // from the page of the student the light comes along
-  const lit = Today.lit;
-  Today.lit = null;
-  if (lit) { lit.c.id = 'c-light'; lit.c.className = 'c-light kept'; $('#c-light').replaceWith(lit.c); $('.call').classList.add('gl', 'from'); app.classList.remove('in'); lit.orb.set('wait'); }
-  L.orb = lit ? lit.orb : window.Orb ? new Orb($('#c-light'), t.o, PREVIEW ? { mode: 'wait', max: PREVIEW === 'mac' ? 6e5 : 4.2e5, half: window.parent.innerWidth < 900 } : { mode: 'wait' }) : null;
-  placeLight(!lit);
+  L.orb = window.Orb ? new Orb($('#c-light'), t.o, PREVIEW ? { mode: 'wait', max: PREVIEW === 'mac' ? 6e5 : 4.2e5, half: window.parent.innerWidth < 900 } : { mode: 'wait' }) : null;
+  placeLight(true);
   Theme.put();
   paintBoard();
   paintMic();

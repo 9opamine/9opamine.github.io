@@ -90,14 +90,14 @@ function prepWork(rep) {
 // ---------- the parts of the work ----------
 const nThing = { words: n => `${n} ${nWord(n, 'слово', 'слова', 'слов')}`, build: n => `${n} ${nWord(n, 'предложение', 'предложения', 'предложений')}`, story: n => `${n} ${nWord(n, 'пропуск', 'пропуска', 'пропусков')}`, ear: n => `${n} ${nWord(n, 'фраза', 'фразы', 'фраз')}` };
 const PARTS = [
-  { id: 'words', name: 'Слова', min: 4, n: w => w.words.length, what: n => `${nThing.words(n)} урока: вспомни и напиши` },
-  { id: 'build', name: 'Порядок слов', min: 2, n: w => w.build.length, what: n => `Собери ${nThing.build(n)} по одному слову` },
-  { id: 'story', name: 'История', min: 3, n: w => w.story ? (w.story.lines.join(' ').match(HOLE) || []).length : 0, what: n => `Рассказ о Браунах, ${nThing.story(n)}` },
-  { id: 'ear', name: 'Диктант', min: 2, n: w => w.ear.length, what: n => `${nThing.ear(n)} на слух` },
-  { id: 'fix', name: 'Свои ошибки', min: 2, n: w => w.fix.length, what: () => 'Исправь фразы, которые прозвучали на уроке' },
-  { id: 'trans', name: 'Перевод', min: 3, n: w => w.trans.length, what: n => `${nThing.build(n)}: с русского на английский` },
-  { id: 'text', name: 'Свой текст', min: 5, n: w => w.text ? 1 : 0, what: (n, w) => `Напиши о себе, от ${w.text.min} слов` },
-  { id: 'talk', name: 'Рассказ вслух', min: 2, n: w => w.talk ? 1 : 0, what: () => 'Говори одну минуту по плану' }
+  { id: 'words', name: HWK.words, min: 4, n: w => w.words.length, what: n => `${nThing.words(n)} урока: вспомни и напиши` },
+  { id: 'build', name: HWK.build, min: 2, n: w => w.build.length, what: n => `Собери ${nThing.build(n)} по одному слову` },
+  { id: 'story', name: HWK.story, min: 3, n: w => w.story ? (w.story.lines.join(' ').match(HOLE) || []).length : 0, what: n => `Рассказ о Браунах, ${nThing.story(n)}` },
+  { id: 'ear', name: HWK.ear, min: 2, n: w => w.ear.length, what: n => `${nThing.ear(n)} на слух` },
+  { id: 'fix', name: HWK.fix, min: 2, n: w => w.fix.length, what: () => 'Исправь фразы, которые прозвучали на уроке' },
+  { id: 'trans', name: HWK.trans, min: 3, n: w => w.trans.length, what: n => `${nThing.build(n)}: с русского на английский` },
+  { id: 'text', name: HWK.text, min: 5, n: w => w.text ? 1 : 0, what: (n, w) => `Напиши о себе, от ${w.text.min} слов` },
+  { id: 'talk', name: HWK.talk, min: 2, n: w => w.talk ? 1 : 0, what: () => 'Говори одну минуту по плану' }
 ];
 // what the student wants to work on first of all comes first
 const partsOf = w => { const L = PARTS.filter(p => p.n(w) > 0), a = aimOf(w.aim); return a ? [...L.filter(p => p.id === a.part), ...L.filter(p => p.id !== a.part)] : L; };
@@ -111,7 +111,7 @@ function partState(w, p) {
 // what the other screens and the teacher need to know about it
 function sumWork(rep) {
   const w = rep.hwk, L = partsOf(w), st = L.map(p => partState(w, p)), one = L.map((p, i) => [p, st[i]]).filter(([p]) => p.id !== 'text' && p.id !== 'talk');
-  w.sum = { parts: L.length, done: st.filter(x => x.done).length, min: L.reduce((n, p) => n + p.min, 0), left: L.reduce((n, p, i) => n + (st[i].done ? 0 : p.min), 0), ok: one.reduce((n, [, x]) => n + x.ok, 0), all: one.reduce((n, [, x]) => n + x.all, 0), begun: st.some(x => x.begun || x.n) };
+  w.sum = { list: L.map((p, i) => [p.id, st[i].done ? 1 : 0]), parts: L.length, done: st.filter(x => x.done).length, min: L.reduce((n, p) => n + p.min, 0), left: L.reduce((n, p, i) => n + (st[i].done ? 0 : p.min), 0), ok: one.reduce((n, [, x]) => n + x.ok, 0), all: one.reduce((n, [, x]) => n + x.all, 0), begun: st.some(x => x.begun || x.n) };
   if (w.sum.done === w.sum.parts && !w.end) w.end = Date.now();
   return w.sum;
 }

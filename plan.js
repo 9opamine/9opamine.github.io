@@ -7,7 +7,7 @@
 const GOALS = [
   { id: 'c', key: 'everyday', ru: 'Общение', why: 'Пригодится в разговоре', en: 'easy everyday conversation: friends, new people, small talk' },
   { id: 'w', key: 'work', ru: 'Работа', why: 'Пригодится на работе', en: 'work: meetings, interviews, messages to colleagues' },
-  { id: 't', key: 'travel', ru: 'Путешествия', why: 'Пригодится в поездках', en: 'travel: airports, hotels, cafés, talking to people on the way' },
+  { id: 't', key: 'travel', ru: 'Поездки', why: 'Пригодится в поездках', en: 'travel: airports, hotels, cafés, talking to people on the way' },
   { id: 'm', key: 'abroad', ru: 'Переезд', why: 'Пригодится после переезда', en: 'living abroad: housing, doctors, documents, shops, neighbours' },
   { id: 's', key: 'study', ru: 'Учёба', why: 'Пригодится в учёбе', en: 'studies and exams: clear answers, longer texts, arguments' }
 ];
@@ -17,7 +17,7 @@ const goalOf = id => GOALS.find(g => g.id === id || g.key === id) || null;
 const AIMS = [
   { id: 'talk', one: 'Речь', ru: 'Говорить свободнее', sum: 'упор на\u00a0речь', part: 'talk', en: 'speaking more freely', how: 'Give speaking the most room: explain briefly, turn tasks into a talk, let the student speak at length and correct after they have finished.', pack: 'Make the open tasks and the role-play about things worth talking over at length.' },
   { id: 'hear', one: 'Слух', ru: 'Понимать на\u00a0слух', sum: 'упор на\u00a0слух', part: 'ear', en: 'understanding spoken English', how: 'Train listening: three or four times in the lesson tell three to five sentences on the topic at a natural pace for the level without showing their text, then ask two questions about them; once say a sentence and let the student repeat it or type it.', pack: 'Write the scene and the sentences as people really speak, with short forms.' },
-  { id: 'gram', one: 'Грамматика', ru: 'Разобраться в\u00a0грамматике', sum: 'упор на\u00a0грамматику', part: 'fix', en: 'understanding the grammar', how: 'They want to understand the grammar: ask why the form is what it is, compare it with a form they know, give two or three tasks more than usual.', pack: 'Make the lines of the rule exact: when the form is used, how it is built, what it is mixed up with.' },
+  { id: 'gram', one: 'Правила', ru: 'Разобраться в\u00a0грамматике', sum: 'упор на\u00a0грамматику', part: 'fix', en: 'understanding the grammar', how: 'They want to understand the grammar: ask why the form is what it is, compare it with a form they know, give two or three tasks more than usual.', pack: 'Make the lines of the rule exact: when the form is used, how it is built, what it is mixed up with.' },
   { id: 'word', one: 'Слова', ru: 'Расширить словарный запас', sum: 'упор на\u00a0новые слова', part: 'words', en: 'a larger vocabulary', how: 'They want more words: use every new word in two different situations, add one or two natural phrases of your own with show_words, and come back to all of them at the end.', pack: 'Give 10 words or phrases in place of 7, and use most of them in the scene and the tasks.' },
   { id: 'write', one: 'Письмо', ru: 'Писать без\u00a0ошибок', sum: 'упор на\u00a0письмо', part: 'text', en: 'writing without mistakes', how: 'They want to write well: twice in the lesson give a task of the kind write (a message, three to five sentences) and go over the text with them sentence by sentence.', pack: 'Make two of the tasks of the kind "write" in place of one "choose" and "draw".' }
 ];

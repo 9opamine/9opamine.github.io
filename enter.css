@@ -1,24 +1,15 @@
 /* The way in, the first talk and every change of the account: one frame. A panel of living light says what is asked, under it on
    a phone and beside it on a computer is the answer, and one large button is always at the same place. Everything is a panel or
    a capsule with the same gap between them. */
-.ent{--gd:#efeff3;--k1:#fff;--k2:rgba(11,11,13,.055);--k3:rgba(11,11,13,.1);--u:1px;--m:10px;--gp:8px;--h:62px;--hh:46px;--rad:44px;--fc:var(--k1);
-position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);display:grid;grid-template:"t" auto "o" minmax(0,1fr) "q" auto "f" auto/minmax(0,1fr);padding:calc(var(--m) + var(--sat)) var(--m) calc(14px + var(--sab));overflow:hidden;background:var(--gd)}
-[data-theme=dark] .ent{--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--k3:rgba(255,255,255,.15)}
+.ent{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);display:grid;grid-template:"t" auto "o" minmax(0,1fr) "q" auto "f" auto/minmax(0,1fr);padding:calc(var(--m) + var(--sat)) var(--m) calc(14px + var(--sab));overflow:hidden;background:var(--gd)}
 .ent>*{position:relative}
 /* the light is as large as the screen without its keyboard, so the keyboard does not disturb it */
 .en-l{position:absolute!important;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
-.en-p{grid-row:1/4;grid-column:1;border-radius:var(--rad);transition:opacity .4s;background:radial-gradient(70% 60% at 12% 8%,#ff8fa6 0,transparent 70%),radial-gradient(70% 60% at 92% 12%,#8f8bff 0,transparent 70%),radial-gradient(80% 60% at 84% 96%,#7fdcff 0,transparent 70%),radial-gradient(70% 60% at 10% 92%,#ffc59a 0,transparent 70%),#e4d3ff}
-[data-theme=dark] .en-p{background:radial-gradient(60% 40% at 8% 4%,#ea3fb4aa 0,transparent 75%),radial-gradient(60% 40% at 96% 8%,#3a68ffaa 0,transparent 75%),radial-gradient(70% 40% at 90% 100%,#1fb2ffaa 0,transparent 75%),radial-gradient(60% 40% at 6% 98%,#ff8f5aaa 0,transparent 75%),#08070f}
-.gl>.en-p{opacity:0}
+.en-p{grid-row:1/4;grid-column:1}
 .en-k{display:none}
 
 /* the head: a round button on each side, between them the two doors, how far the talk is, or the name */
 .en-t{grid-area:t;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:var(--gp);align-items:center;margin:10px 10px 0}
-.en-b{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink);background:var(--eb);box-shadow:var(--es);transition:transform .4s var(--spring),background-color .25s,opacity .25s}
-.ent{--eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.07),0 6px 16px -8px rgba(11,11,13,.25)}
-[data-theme=dark] .ent{--eb:rgba(16,14,24,.42);--es:inset 0 1px .5px rgba(255,255,255,.5),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(255,255,255,.09),0 0 0 .75px rgba(0,0,0,.4)}
-.en-b svg{width:20px;height:20px}
-.en-b:active{transform:scale(.9)}
 .en-t .thb{grid-column:3;grid-row:1}
 .en-w,.en-x{grid-column:1;grid-row:1}
 .en-w svg{margin-left:-2px}
@@ -26,34 +17,18 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .en-x{grid-area:t;align-self:end;margin-left:10px;z-index:2}
 .en-bk .en-x{visibility:hidden}
 .en-c{grid-column:2;grid-row:1;display:grid;justify-items:center}
-.en-s{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,250px);height:48px;padding:4px;border-radius:24px;background:var(--eb);box-shadow:var(--es)}
-.en-s b{position:absolute;inset:4px 50% 4px 4px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px -4px rgba(0,0,0,.18);transition:transform .5s var(--spring)}
-[data-theme=dark] .en-s b{background:rgba(255,255,255,.2);box-shadow:inset 0 1px .5px rgba(255,255,255,.42),inset 0 -1px .5px rgba(255,255,255,.14)}
-.en-s[data-on=new] b{transform:translate3d(100%,0,0)}
-.en-s button{position:relative;text-align:center;font-size:15px;font-weight:480;letter-spacing:-.02em;color:rgb(from var(--ink) r g b/.62);transition:color .3s}
-.en-s [aria-pressed=true]{color:var(--ink)}
 .en-r{display:grid;align-items:center;width:100%;height:48px;padding:0 20px;border-radius:24px;background:var(--eb);box-shadow:var(--es)}
 .en-r .prog{height:4px;background:rgb(from var(--ink) r g b/.16)}
 .en-r .prog i{background:var(--ink)}
-.en-z{display:flex;justify-content:center}
-.en-z .logo{--lh:21px}
 
 /* what stands in the light */
 .en-o{grid-area:o;min-height:0;display:grid;place-items:center}
-.en-u{grid-area:1/1;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0}
-.en-u>*{grid-area:1/1}
-.en-m{grid-area:1/1;width:min(38%,170px);height:auto;max-height:80%;fill:var(--ink);transition:opacity .4s}
-.gl .en-m{opacity:0}
 .en-y{display:none}
 .en-q{grid-area:q;display:grid;justify-items:center;padding:0 16px 26px;text-align:center}
-.en-h{position:relative;font-size:clamp(31px,9.7vw,42px);line-height:1.06;font-weight:380;letter-spacing:-.05em;font-feature-settings:"ss01";text-wrap:balance}
-.en-h .b{font-weight:620;letter-spacing:-.052em}
-.en-a{position:relative;margin-top:14px;font-size:16px;line-height:1.35;letter-spacing:-.018em;color:rgb(from var(--ink) r g b/.72);text-wrap:balance;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .en-a:lang(en){color:var(--ink);font-weight:520}
 /* what went wrong: the same line, on a plate of its own */
 .en-a::before{content:"";position:absolute;inset:-7px -16px;border-radius:22px;background:var(--k1);opacity:0;transform:scale(.94);transition:opacity .25s,transform .4s var(--spring)}
 .en-a.bad::before{opacity:1;transform:none}
-.en-a .sx{position:relative}
 .en-a.bad{color:var(--red)}
 
 /* the answer */
@@ -63,21 +38,11 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .en-fi:empty{display:none}
 .en-g:has(>.en-fi:only-child:empty){display:none}
 .en-fi.go{position:absolute;inset:0;pointer-events:none}
-.en-i{position:relative;display:grid;grid-template-columns:var(--hh) minmax(0,1fr) auto;align-items:center;column-gap:13px;height:var(--h);padding:0 calc((var(--h) - var(--hh))/2);border-radius:calc(var(--h)/2);background:var(--fc);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .25s,background-color .25s;cursor:text}
-.en-i:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .en-i.bad{box-shadow:inset 0 0 0 1.5px var(--red)}
-.en-i>i{display:grid;place-items:center;width:var(--hh);height:var(--hh);border-radius:50%;background:var(--k2);color:var(--ink);transition:background-color .3s,color .3s}
-.en-i>i svg{width:21px;height:21px}
-.en-i.full>i{background:var(--ink);color:var(--k1)}
-.en-i input{width:100%;height:100%;padding:0;border:0;border-radius:0;outline:0;background:none;font-family:inherit;font-size:17px;font-weight:460;letter-spacing:-.022em;color:var(--ink);caret-color:var(--acc);-webkit-appearance:none;appearance:none}
-.en-i input::placeholder{color:rgb(from var(--ink) r g b/.5);opacity:1}
-.en-i input::selection{background:rgb(from var(--acc) r g b/.26)}
 /* the browser fills in with its own colour: the text stays ours */
 .en-i input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 9999s 9999s}
 .en-i input[type=password]:not(:placeholder-shown){letter-spacing:.08em}
 .en-i input.mono{font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.en-i u{padding-right:12px;font-size:14.5px;letter-spacing:-.015em;text-decoration:none;color:rgb(from var(--ink) r g b/.5);font-variant-numeric:tabular-nums}
-.en-i u:empty{display:none}
 .en-e{display:none;place-items:center;width:var(--hh);height:var(--hh);border-radius:50%;color:var(--ink2)}
 .en-i:has(input:not(:placeholder-shown)) .en-e{display:grid}
 .en-i:has(input:not(:placeholder-shown)) u:not(:empty)~.en-e{display:none}
@@ -89,29 +54,8 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .en-aid.on{grid-template-rows:1fr;margin-top:0;opacity:1}
 .en-aid .en-v{padding:0 22px}
 
-/* the large button; the quiet ones beside it have its shape */
 .en-d{display:grid;gap:var(--gp)}
 .en-d:empty{display:none}
-.en-go{position:relative;display:grid;place-items:center;height:var(--h);padding:0 calc(var(--h) + 2px);border-radius:calc(var(--h)/2);background:var(--solid);color:var(--on);font-size:17.5px;font-weight:520;letter-spacing:-.025em;text-decoration:none;transition:background-color .35s,color .35s,transform .45s var(--spring)}
-.en-go>span{position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
-.en-go>i{position:absolute;right:calc((var(--h) - var(--hh))/2);top:calc((var(--h) - var(--hh))/2);display:grid;place-items:center;width:var(--hh);height:var(--hh);border-radius:50%;background:var(--on);color:var(--solid);transition:background-color .35s,color .35s,transform .5s var(--spring)}
-.en-go>i svg{width:21px;height:21px}
-.en-go:active:not(:disabled){transform:scale(.975)}
-.en-go.red{background:var(--red);color:#fff}
-.en-go.red>i{background:#fff;color:var(--red)}
-.en-go.soft,.en-go:disabled:not(.busy){background:var(--fc);color:var(--ink)}
-.en-go.soft>i,.en-go:disabled:not(.busy)>i{background:var(--k2);color:var(--ink)}
-.en-go:disabled{cursor:default}
-.en-go:disabled:not(.busy){color:rgb(from var(--ink) r g b/.5)}
-.en-go:disabled:not(.busy)>i{color:rgb(from var(--ink) r g b/.4)}
-.en-go.busy>i svg{opacity:0}
-.en-go.busy>i::after{content:"";position:absolute;inset:12px;border-radius:50%;border:2.2px solid rgb(from var(--solid) r g b/.22);border-top-color:var(--solid);animation:enTurn .8s linear infinite}
-@keyframes enTurn{to{transform:rotate(1turn)}}
-.en-j{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:var(--gp)}
-.en-j[hidden]{display:none}
-.en-v{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 14px;border-radius:26px;background:var(--fc);color:var(--ink);font-size:16px;font-weight:480;letter-spacing:-.022em;text-align:center;line-height:1.15;transition:background-color .25s,transform .45s var(--spring)}
-.en-v:active{transform:scale(.97)}
-.en-v svg{width:20px;height:20px;flex:none}
 .en-v[data-v=apple] svg{margin-top:-2px}
 .en-n{display:none}
 
@@ -148,8 +92,8 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 
 /* a small phone; the keyboard is open; a very low window */
 .en-o{container-type:size}
-@media (max-width:374px){.en-s button{font-size:13px}.en-i input{font-size:16px}}
-@media (max-width:374px),(max-height:620px){.ent{--h:56px;--hh:42px;--gp:7px}.otp i{height:66px;border-radius:21px;font-size:30px}.en-v{height:48px}.en-q{padding-bottom:20px}.en-a{font-size:15.5px}}
+@media (max-width:559px) and (max-height:620px){.ent{--h:56px;--hh:42px;--gp:7px}.en-v{height:48px}}
+@media (max-width:374px),(max-width:559px) and (max-height:620px){.otp i{height:66px;border-radius:21px;font-size:30px}.en-q{padding-bottom:20px}.en-a{font-size:15.5px}}
 .ent[data-low="1"]{--h:54px;--hh:42px;--gp:6px;--rad:36px;padding-top:calc(8px + var(--sat));padding-bottom:8px}
 .ent[data-low="1"] .en-t{margin-top:8px}
 .ent[data-low="1"] .en-q{padding:8px 16px 16px}
@@ -173,10 +117,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 
 /* a tablet that stands: the light goes from side to side, the answer keeps its width */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
-.ent{--m:14px;--gp:10px;--h:66px;--hh:48px;--rad:48px}
 .en-t{margin:14px 14px 0}.en-x{margin-left:14px}
-.en-h{font-size:clamp(48px,8.4vw,66px)}
-.en-a{margin-top:14px;font-size:18px}
 .en-q{padding-bottom:40px}
 .en-f{width:min(100%,560px);justify-self:center;margin-top:14px}
 .otp i{height:92px}
@@ -184,7 +125,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 
 /* a computer: the light has two thirds of the window, the card with the question and the answer has the rest */
 @media (min-width:900px) and (min-height:520px){
-.ent{--u:clamp(.9px,min(100vw/1440,100vh/860),1.9px);--m:calc(12*var(--u));--gp:calc(9*var(--u));--h:calc(64*var(--u));--hh:calc(48*var(--u));--rad:calc(44*var(--u));--pad:calc(38*var(--u));--fc:var(--k2);
+.ent{--fc:var(--k2);
 grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(0,1fr) "o n" auto/minmax(0,65fr) minmax(calc(410*var(--u)),35fr);column-gap:calc(10*var(--u));padding:var(--m)}
 .en-l{height:100%}
 .en-p{grid-area:1/1/-1/2}
@@ -192,36 +133,23 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 .en-t,.en-q,.en-f,.en-n{width:min(100% - 2*var(--pad),calc(540*var(--u)));justify-self:center}
 .en-t{grid-template-columns:minmax(0,1fr) auto;margin:calc(24*var(--u)) 0 0}
 .en-bk .en-t{grid-template-columns:auto minmax(0,1fr) auto}
-.en-b{width:calc(50*var(--u));height:calc(50*var(--u))}
-.en-b svg{width:calc(21*var(--u));height:calc(21*var(--u))}
 .en-t .en-b,.en-s,.en-r{background:var(--k2);box-shadow:none}
 .en-t .thb{grid-column:auto}
 .en-c{grid-column:auto;justify-items:stretch}
 .en-x{grid-area:o;align-self:start;justify-self:start;margin:calc(24*var(--u)) 0 0 calc(24*var(--u))}
 .en-bk .en-x{visibility:visible}
-.en-s,.en-r{width:100%;height:calc(50*var(--u));border-radius:calc(25*var(--u))}
-.en-s b{border-radius:calc(21*var(--u))}
+.en-r{width:100%;height:calc(50*var(--u));border-radius:calc(25*var(--u))}
 [data-theme=light] .en-s b{box-shadow:0 1px 2px rgba(0,0,0,.07),0 3px 10px -3px rgba(0,0,0,.14)}
-.en-s button{font-size:calc(16*var(--u))}
 .en-r{padding:0 calc(22*var(--u))}
 .en-t:has(.en-z){grid-template-columns:calc(50*var(--u)) minmax(0,1fr) calc(50*var(--u))}.en-t:has(.en-z)>.en-c{grid-column:2}.en-t:has(.en-z)>.thb{grid-column:3}
-.en-z .logo{--lh:calc(24*var(--u))}
 .en-y{grid-area:o;display:block;align-self:end;justify-self:center;margin-bottom:calc(34*var(--u))}
 .en-y .logo{--lh:calc(30*var(--u))}
 .en-y svg:not(.wm){display:none}
 .en-q{padding:0 0 calc(30*var(--u))}
-.en-h{font-size:calc(56*var(--u));line-height:1.02}
-.en-a{margin-top:calc(18*var(--u));font-size:calc(17*var(--u));color:var(--ink2)}
+.en-a{color:var(--ink2)}
 .en-a::before{background:rgb(from var(--red) r g b/.09)}
 .en-f{margin:0}
-.en-i input{font-size:calc(17.5*var(--u))}
-.en-i{column-gap:calc(14*var(--u))}
-.en-i>i svg,.en-go>i svg,.en-e svg{width:calc(22*var(--u));height:calc(22*var(--u))}
-.en-i u{font-size:calc(15*var(--u))}
-.en-go{font-size:calc(18*var(--u))}
-.en-go.busy>i::after{inset:calc(12.5*var(--u))}
-.en-v{height:calc(56*var(--u));border-radius:calc(28*var(--u));font-size:calc(16.5*var(--u))}
-.en-v svg{width:calc(21*var(--u));height:calc(21*var(--u))}
+.en-e svg{width:calc(22*var(--u));height:calc(22*var(--u))}
 .en-aid .en-v{height:calc(46*var(--u));padding:0 calc(24*var(--u))}
 .en-n{display:block;grid-area:n;padding-bottom:calc(30*var(--u));font-size:calc(14.5*var(--u));line-height:1.4;letter-spacing:-.012em;color:var(--ink3);text-align:center;text-wrap:balance}
 .en-n:empty{display:none}
@@ -243,29 +171,25 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 
 /* a phone on its side: the question stands in the light, the answer beside it */
 @media (min-width:560px) and (max-height:519px){
-.ent{--m:8px;--h:50px;--hh:38px;--gp:6px;--rad:32px;grid-template:"o t" auto "o f" minmax(0,1fr) "q f" auto/minmax(0,.82fr) minmax(0,1fr);column-gap:12px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
+.ent{grid-template:"o t" auto "o f" minmax(0,1fr) "q f" auto/minmax(0,.82fr) minmax(0,1fr);column-gap:12px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
 .en-l{height:100%}
 .en-p{grid-area:1/1/-1/2}
 .en-t{margin:0;grid-template-columns:minmax(0,1fr) auto}
 .en-bk .en-t{grid-template-columns:auto minmax(0,1fr) auto}
-.en-b{width:44px;height:44px}
 .en-t .en-b,.en-s,.en-r{background:var(--k1);box-shadow:none}
 .en-t .thb{grid-column:auto}
 .en-c{grid-column:auto;justify-items:stretch}
-.en-s,.en-r{width:100%;height:44px}
+.en-r{width:100%;height:44px}
 .en-t:has(.en-z){grid-template-columns:44px minmax(0,1fr) 44px}.en-t:has(.en-z)>.en-c{grid-column:2}.en-t:has(.en-z)>.thb{grid-column:3}
 .en-x{grid-area:o;align-self:start;justify-self:start;margin:8px 0 0 8px}
 .en-bk .en-x{visibility:visible}
 .en-q{padding:0 14px 18px}
-.en-h{font-size:27px}
-.en-a{margin-top:6px;font-size:14.5px}
 .en-f{align-content:center;margin:0}
 .en-ask .en-f{align-content:stretch;grid-template-rows:minmax(0,1fr) auto}
 .en-ask .en-g{align-content:center}
-.en-v{height:44px}
 .otp i{height:60px;border-radius:18px;font-size:28px}
 }
-@media (hover:hover){.en-b:hover{transform:scale(1.05)}.en-go:hover:not(:disabled)>i{transform:scale(1.05)}.en-v:hover{background:var(--k3)}.en-go.soft:hover:not(:disabled){background:var(--k3)}.en-e:hover{color:var(--ink)}.en-s button:hover{color:var(--ink)}}
+@media (hover:hover){.en-e:hover{color:var(--ink)}}
 
 /* on the way into the profile only the light is left */
 .en-off{z-index:80}
@@ -279,32 +203,3 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 .ent-n time{align-self:start;margin-top:1px;font-size:13px;color:var(--ink3)}
 .ent-ni{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--solid);color:var(--on)}
 .ent-ni svg{width:24px;height:auto;fill:currentColor}
-
-/* ---------- «Вход и защита» in the profile: rows, each with one word of what can be done ---------- */
-.sf{border-top:.5px solid var(--line)}
-.sf li{position:relative;border-bottom:.5px solid var(--line)}
-.sf-b,.sf-i{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:4px;align-items:center;width:100%;padding:17px 0 18px;text-align:left}
-.sf b{font-size:19px;line-height:1.25;font-weight:480;letter-spacing:-.03em;overflow-wrap:anywhere}
-.sf li span{grid-column:1;font-size:15px;line-height:1.35;color:var(--ink3);overflow-wrap:anywhere}
-.sf u{grid-column:2;grid-row:1/3;font-size:16px;font-weight:460;letter-spacing:-.018em;text-decoration-color:var(--line);text-underline-offset:5px}
-.sf .ib{grid-column:2;grid-row:1/3;margin-right:-11px;color:var(--ink3)}
-.sf .und{grid-area:auto}
-.sf-h{margin-top:42px;padding-bottom:11px;font-size:15px;line-height:1.3;font-weight:460;color:var(--ink3)}
-.sf-a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 28px;padding-top:9px}
-.sf-a .me-a{min-height:44px;font-size:16px;font-weight:460;color:var(--ink2)}
-.sf-a .me-a:disabled{opacity:.4}
-.sf-l{padding:10px 0 4px}
-.sf-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:10px 0;font-size:15px;line-height:1.4}
-.sf-l li:last-child{border:0}
-.sf-l small{grid-column:1/-1;font-size:inherit;color:var(--ink3)}
-.sf-l li b{font-size:inherit;font-weight:460;letter-spacing:-.015em}
-.sf-l li span{grid-column:2;font-size:inherit;color:var(--ink3);text-align:right}
-#me-safe>.skel{padding-top:6px}
-@media (min-width:900px) and (min-height:520px){
-.sf-b,.sf-i{padding:calc(18*var(--s)) 0 calc(19*var(--s))}
-.sf b{font-size:max(19px,calc(22*var(--s)))}
-.sf li span,.sf-h,.sf-l li{font-size:max(15px,calc(16*var(--s)))}
-.sf u,.sf-a .me-a{font-size:max(15px,calc(16.5*var(--s)))}
-.sf-h{margin-top:calc(54*var(--s))}
-}
-@media (hover:hover){.sf u{transition:text-decoration-color .25s}.sf-b:hover u{text-decoration-color:var(--ink)}}

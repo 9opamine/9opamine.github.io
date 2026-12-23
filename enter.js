@@ -597,9 +597,9 @@ const Enter = {
     if (x) this.came(x); else this.in('in');
   },
   busyLook(h) { this.top({}, true); swapText($('#ent-h'), h, true); if (this.orb) this.orb.wait(true); this.size(); },
-  // into the profile: the light floods the screen, and when it goes the page is there
+  // into the profile: the light floods the screen and draws together again as the light of the first page
   home() {
-    const el = $('.ent'), g = this.orb, lit = el && g && g.ok && !calmMotion() ? g : null, W = el ? el.clientWidth : 0, H = el ? el.clientHeight : 0;
+    const el = $('.ent'), g = this.orb, lit = el && g && g.ok && g.ready && !calmMotion() ? g : null, W = el ? el.clientWidth : 0, H = el ? el.clientHeight : 0;
     if (lit) this.orb = null;
     this.stop();
     try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
@@ -608,12 +608,7 @@ const Enter = {
     el.inert = true;
     el.classList.add('en-off');
     lit.place({ x: W / 2, y: H / 2, w: W + 4, h: H + 4, r: 0, k: 0 });
-    setTimeout(() => {
-      document.body.append(el);
-      Cab.open('today');
-      const gone = () => { lit.end(); el.remove(); }, a = move(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 620, fill: 'forwards', easing: 'cubic-bezier(.4,0,.5,1)' });
-      if (a) a.onfinish = gone; else gone();
-    }, 430);
+    setTimeout(() => { Cab.lit = { c: $('#ent-l'), orb: lit }; Cab.open('today'); }, 430);
   },
   // the letter of a preview, where no mail is sent
   post(l) {

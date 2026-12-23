@@ -1,21 +1,30 @@
 'use strict';
-// The pages of a student after signing in: today, the plan, the words, the profile. The frame stays, the page inside changes.
-// The first one is the scene of the lesson before it begins: the same light in the same place, one title, one button.
+// The pages of a student after signing in: today, the plan, the words, the profile. One frame for all of them. On every page the
+// living light says one thing and has one button, and beside it, or under it on a phone, stands one plain list of rows. From page
+// to page the light goes to its new place, the words change one after another, the rows come from behind their lines.
 
 // words go and come one after another ("Per Word Crossfade" of SmoothUI, MIT, see LICENSES.md)
 function swapText(el, x, still = false) {
   x = String(x);
   if (!el || el._x === x) return;
-  const was = el.querySelector('.sx:not(.go)'), calm = still || el._x == null || calmMotion(), s = document.createElement('span');
-  el._x = x;
-  s.className = 'sx' + (calm ? ' still' : '');
   // «|» ends a line, and what stands after it is strong
-  let n = 0;
-  s.innerHTML = hang(x).split('|').map((l, k) => l.split(' ').map(w => `<i${k ? ' class="b"' : ''} style="--w:${n++}">${esc(w)}</i>`).join(' ')).join(' <br>');
+  const words = (x, calm) => { const s = document.createElement('span'); let n = 0; s.className = 'sx' + (calm ? ' still' : ''); s.innerHTML = hang(x).split('|').map((l, k) => l && l.split(' ').map(w => `<i${k ? ' class="b"' : ''} style="--w:${n++}">${esc(w)}</i>`).join(' ')).filter(Boolean).join(' <br>'); return s; };
+  // the words that have come with the page go in the same way
+  if (el._x == null && el.firstChild && !el.querySelector('.sx')) { el._x = el.textContent; if (el._x === x) return; el.replaceChildren(words(el._x, true)); }
+  const was = el.querySelector('.sx:not(.go)'), calm = still || el._x == null || calmMotion(), s = words(x, calm);
+  el._x = x;
   for (const o of el.querySelectorAll('.sx.go')) o.remove();
   const at = was && !calm ? [...was.children].map(i => [i, i.textContent, i.getBoundingClientRect()]) : [];
-  if (was && !calm) { was.classList.add('go'); was.classList.remove('still'); was.setAttribute('aria-hidden', 'true'); setTimeout(() => was.remove(), 300); } else if (was) was.remove();
+  const wide = was && !calm ? Math.ceil(was.getBoundingClientRect().width) + 1 : 0;
+  if (wide) { was.classList.add('go'); was.classList.remove('still'); was.setAttribute('aria-hidden', 'true'); setTimeout(() => was.remove(), 300); } else if (was) was.remove();
   el.append(s);
+  // the old words keep their lines and their place, however large the new ones are
+  if (wide && at.length) {
+    was.style.cssText = `left:0;right:auto;top:0;width:${wide}px`;
+    const a = at[0][2], b = was.firstElementChild.getBoundingClientRect();
+    was.style.left = a.left - b.left + 'px';
+    was.style.top = a.top - b.top + 'px';
+  }
   // the same word at the same place does not move at all
   for (const i of at.length ? s.children : []) {
     const r = i.getBoundingClientRect(), o = at.find(([, t, b]) => t === i.textContent && Math.abs(b.left - r.left) < 1.5 && Math.abs(b.top - r.top) < 1.5);
@@ -23,130 +32,337 @@ function swapText(el, x, still = false) {
   }
 }
 
+// the marks of the first talk (Lucide, ISC, see LICENSES.md): the goals, what to work on, what the student likes
+const SIGNS = Object.fromEntries(Object.entries({
+  c: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
+  w: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  t: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/>',
+  m: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  s: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  talk: '<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
+  hear: '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+  gram: '<path d="m20 15-5.5 5.5L12 18"/><path d="m4 16 6-12 5.115 10.23"/><path d="M6 12h8"/>',
+  word: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+  write: '<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+  level: '<path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/>',
+  time: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  film: '<path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/>',
+  music: '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
+  sport: '<path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/>',
+  tech: '<path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
+  games: '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',
+  books: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+  food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
+  trip: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+  biz: '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+  science: '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
+  art: '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>',
+  mind: '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/>',
+  nature: '<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/>',
+  auto: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  style: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/>',
+  history: '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+  user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  trash: '<path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
+}).map(([k, v]) => [k, sv(v, 'stroke-width="1.7"')]));
 const SECT = [
   ['today', 'Сегодня', sv('<path d="M4 10.5v3M8 7v10M12 4v16M16 7.5v9M20 10.5v3"/>')],
   ['plan', 'План', sv('<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01" stroke-width="3"/>')],
   ['words', 'Словарь', IC.book],
-  ['me', 'Профиль', sv('<circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/>')]
+  ['me', 'Профиль', SIGNS.user]
 ];
+const whenOf = at => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Сегодня' : d === 1 ? 'Вчера' : fmtDate(at); };
 const minOf = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`;
+// the parts of a homework, as every screen calls them
+const HWK = { words: 'Слова', build: 'Порядок слов', story: 'История', ear: 'Диктант', fix: 'Свои ошибки', trans: 'Перевод', text: 'Свой текст', talk: 'Рассказ вслух' };
+
+// ---------- parts ----------
+// Every page is made of the same rows: the name on the left, how it stands on the right, both on one line down the whole page.
+// A row opens in its place, or holds a field, or leads on
+const rowHTML = (k, name, val, body, cls = '') => `<li class="ro-r ${cls}" data-k="${k}"><button class="ro-b" type="button" data-act="row" aria-expanded="false"><b>${name}</b><span>${val}</span></button><div class="pr-o" data-shut="1" inert><div><div class="ro-o">${body}</div></div></div></li>`;
+const fieldHTML = (k, name, input) => `<li class="ro-r" data-k="${k}"><label class="ro-b"><b>${name}</b>${input}</label></li>`;
+const leadHTML = (k, name, val, act, v = '') => `<li class="ro-r" data-k="${k}"><button class="ro-b" type="button" data-act="${act}"${v ? ` data-v="${v}"` : ''}><b>${name}</b><span>${val}</span></button></li>`;
+// a choice is a line of words: what is chosen is dark, the rest is pale
+const pickHTML = (act, name, items, on) => `<div class="pk" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${x}</button>`).join('')}</div>`;
+const pickSet = (el, on) => { if (el) for (const b of el.children) b.setAttribute('aria-pressed', String([].concat(on || '').includes(b.dataset.v))); };
+// a ring of as many parts as there are tasks, the done ones are dark
+const partsHTML = (n, k) => `<svg class="td-o" viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({ length: n }, (_, i) => { const a = 360 / n, g = n > 1 ? Math.min(12, a * 0.3) : 0, p = d => { const r = (d - 90) * Math.PI / 180; return `${(94 * Math.cos(r)).toFixed(2)} ${(94 * Math.sin(r)).toFixed(2)}`; }; return `<path d="M${p(i * a + g / 2)}A94 94 0 ${a - g > 180 ? 1 : 0} 1 ${p((i + 1) * a - g / 2 - (n > 1 ? 0 : 0.01))}" style="--n:${i}"${i < k ? ' class="on"' : ''}/>`; }).join('')}</svg>`;
 
 // ---------- today ----------
+// one scene: what comes next and the button that begins it
+// words that stand do not come once more when their place in the page changes
+const holdWords = el => { for (const x of el.querySelectorAll('.sx:not(.go)')) x.classList.add('still'); return el; };
+
 const Today = {
-  orb: null, lit: null, hw: false,
+  hw: false,
   // the homework of the last lesson comes first, while it is not done
   work() { const r = lastWork(), s = r && r.hwk && r.hwk.sum; return r && !(s && s.done === s.parts) ? { r, s } : null; },
-  html() {
-    return `<section class="td" id="td"><div class="td-t"><p class="td-o" id="td-o"></p><h1 class="td-h" id="td-h"></h1></div>
-      <div class="td-p" id="td-p"><p class="td-e" id="td-e"></p><p class="td-r" id="td-r"></p></div>
-      <div class="td-b" id="td-b"><button class="td-v" id="td-len" data-act="td-len"><span></span>${IC.upDown}</button><button class="btn big" id="td-go" data-act="start"><span></span></button><button class="td-v" id="td-who" data-act="td-who"><span></span>${IC.upDown}</button></div></section>`;
+  subs() { return this.work() ? [['hw', 'Задание'], ['les', 'Урок']] : []; },
+  get at() { return this.hw ? 'hw' : 'les'; },
+  start(sub) { this.hw = !!this.work() && sub !== 'les'; },
+  light() {
+    const w = this.hw && this.work(), x = nextLesson(), one = x === TRIAL;
+    if (w) {
+      const { s } = w, n = s ? s.parts : 0, k = s ? s.done : 0;
+      return { h: 'Домашнее|задание', a: s ? s.begun ? `Осталось ${n - k} из ${n}` : `${n} ${nWord(n, 'задание', 'задания', 'заданий')}, ${minOf(s.min)}` : `К\u00a0уроку «${w.r.title}»`, show: 'glass', fit: n ? 0.74 : 1, mood: 'work', hero: n ? `ring${n}.${k}` : '', html: partsHTML(n, k), set() {}, b: [{ x: s && s.begun ? 'Продолжить' : 'Начать задание', act: 'hw' }, { x: 'К\u00a0уроку', act: 'cab', v: 'today', sub: 'les' }] };
+    }
+    return { h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${x.t}`, a: `${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`, show: 'ball', b: [{ x: 'Начать урок', act: 'start' }, this.work() ? { x: 'К\u00a0заданию', act: 'cab', v: 'today', sub: 'hw' } : null] };
   },
-  open() {
-    this.hw = !!this.work();
-    this.text(true);
-    this.orb = window.Orb ? new Orb($('#cb-light'), teacher().o, { mode: 'talk' }) : null;
-    this.size(true);
-    let seen = true;
-    this.ro = new ResizeObserver(() => { if (seen) this.size(true); seen = true; });
-    this.ro.observe($('#td'));
-    this.speak(420);
-  },
-  close() { if (this.ro) this.ro.disconnect(); this.ro = null; clearInterval(this.beat); if (this.orb) this.orb.end(); this.orb = null; },
-  // the arc of light stands right over the words, as in the lesson
-  size(now) {
-    const p = $('#td-p'), s = $('#td');
-    if (!p || !this.orb || !this.orb.ok) return;
-    const W = s.clientWidth, b = p.getBoundingClientRect(), a = s.getBoundingClientRect(), side = b.left > W * 0.4, r = W * (W < 760 ? 3 : 2.2), top = side ? s.clientHeight - 2 : Math.round(b.top - a.top) - (W < 760 ? 22 : 34);
-    this.orb.place({ x: W / 2, y: top + r, r, g: Math.min(240, 90 + W * 0.09), b: 0, h: 1 }, now);
-  },
-  // the light says the line: it moves with every word
-  speak(wait = 0) {
-    clearInterval(this.beat);
-    if (!this.orb) return;
-    const n = ($('#td-e')._x || '').split(' ').length;
-    let k = 0;
-    this.orb.set('talk', 0.16);
-    setTimeout(() => { if (!this.orb) return; this.beat = setInterval(() => { if (!this.orb || ++k > n * 2) { clearInterval(this.beat); if (this.orb) this.orb.set('talk', 0.16); return; } this.orb.set('talk', k % 2 ? 0.45 + Math.random() * 0.5 : 0.24); }, 95); }, wait);
-  },
-  text(now) {
-    const w = this.hw && this.work(), x = nextLesson(), h = $('#td-h'), one = x === TRIAL, say = one ? ['Nice to meet you.', 'Приятно познакомиться.'] : x.say || null;
-    const t = w ? 'Домашнее задание' : one ? 'Знакомство и\u00a0уровень' : x.t;
-    h.classList.toggle('long', t.length > 24 || t.split(/[ \u00a0]/).some(w => w.length > 13));
-    swapText($('#td-o'), w ? 'Перед следующим уроком' : one ? S.trial ? 'Проверка уровня' : 'Первый урок' : x.ask ? 'Своя тема' : S.history.some(h => !h.trial) ? 'Следующий урок' : 'Первый урок программы', now);
-    swapText(h, t, now);
-    swapText($('#td-e'), w ? `К\u00a0уроку «${w.r.title}»` : say ? say[0] : x.ask ? 'Правило, слова и задания подберём под неё.' : 'Беседа о чём угодно, без нового правила.', now);
-    swapText($('#td-r'), w ? w.s ? w.s.begun ? `Готово ${w.s.done} из ${w.s.parts}` : `Около ${w.s.min} ${nWord(w.s.min, 'минуты', 'минут', 'минут')}` : 'Собрано по твоим словам и ошибкам' : say ? say[1] : '', now);
-    swapText($('#td-go span'), w ? w.s && w.s.begun ? 'Продолжить' : 'Начать' : 'Начать урок', now);
-    $('#td-go').dataset.act = w ? 'hw' : 'start';
-    swapText($('#td-len span'), w ? 'Сразу к\u00a0уроку' : minOf(one ? 10 : lessonLen()), now);
-    $('#td-len').disabled = one && !w;
-    $('#td-len').dataset.act = w ? 'td-skip' : 'td-len';
-    $('#td-b').dataset.hw = !!w;
-    swapText($('#td-who span'), teacher().ru, now);
-  },
-  // the lesson begins in the same place: the light goes over to it, the button becomes the microphone
-  leave() {
-    if (!this.orb || !this.orb.ok || calmMotion()) return null;
-    const s = $('.cab'), g = s.cloneNode(true), b = $('#td-go').getBoundingClientRect(), c = $('#cb-light');
-    g.querySelector('canvas').remove();
-    g.className = 'cab cb-out';
-    g.setAttribute('aria-hidden', 'true');
-    g.querySelector('#td-go').style.background = 'none';
-    for (const x of g.querySelectorAll('[id]')) x.removeAttribute('id');
-    document.body.append(g);
-    this.lit = { c, orb: this.orb };
-    this.orb = null;
-    clearInterval(this.beat);
-    if (this.ro) this.ro.disconnect();
-    return () => {
-      const out = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
-      out.onfinish = () => g.remove();
-      const m = $('#mic > i'), a = m && m.getBoundingClientRect();
-      if (!a || !a.width || $('.call').dataset.type === 'true') return;
-      const o = document.createElement('div');
-      o.className = 'cb-mic';
-      document.body.append(o);
-      m.style.opacity = '0';
-      const at = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }), go = o.animate([at(b), at(a)], { duration: 640, easing: 'cubic-bezier(.5,0,.1,1)', fill: 'forwards' });
-      go.onfinish = () => { m.style.opacity = ''; m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 }); setTimeout(() => o.remove(), 160); };
-    };
-  }
+  html: () => ''
 };
 
 // ---------- the frame ----------
+// The light is one and the same on all pages: it fills the page of today, stands beside the list on a computer and over it on a
+// phone; in the plan of a phone it lies in the list itself. From place to place it goes, never blinks
+const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
 const Cab = {
-  s: '',
-  // each section is a screen of its own for the history of the browser
+  s: '', wide: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0,
+  // each page is a screen of its own for the history of the browser
   as: { today: 'home', plan: 'plan', words: 'words', me: 'me' },
   html() {
-    return `<div class="screen cab" style="${tv(teacher())}"><canvas class="cb-light" id="cb-light" aria-hidden="true"></canvas>
-      <header class="cb-top"><button class="cb-logo" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><div class="c-acts">${themeBtn()}</div></header>
-      <nav class="cb-nav" id="cb-nav" aria-label="Разделы"><i class="cb-gl" aria-hidden="true"></i><i class="cb-l" aria-hidden="true"></i>${SECT.map(([id, x, ic]) => `<button data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>
-      <main id="cb-main"></main><div class="veil fix" id="veil" hidden></div></div>`;
+    const wide = this.wide = broad() || lying();
+    return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
+      ${wide ? '' : `<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button>`}
+      <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
+      <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
+      ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
+      <div class="veil fix" id="veil" hidden></div></div>`;
   },
   open(s = 'today', sub = '') {
-    const first = !$('.cab');
+    const first = !$('.cab'), lit = this.lit;
     if (S.wish && S.wish.trial) S.wish = null;
-    if (first) { this.close(); Land.close(); screenIn(this.as[s]); app.innerHTML = this.html(); }
+    if (first) { this.close(); Land.close(); screenIn(this.as[s]); this.put(); }
+    this.soft = !!lit;
     this.go(s, first, sub);
+    this.soft = false;
+    if (lit) this.arrive();
     Theme.put();
   },
+  // out of the sign-in: the light is here already, everything else comes to it
+  arrive() {
+    const up = (x, d, y, z = 0) => x && move(x, [{ opacity: 0, transform: `translate3d(${z}px,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, fill: 'backwards' });
+    app.classList.remove('in');
+    up($('.cb-z'), 320, -20);
+    up($('#cb-q'), 220, 46);
+    up($('#cb-b'), 320, 40);
+    up($('#cb-nav'), 420, 40);
+    up($('#dk'), 420, 0, -60);
+  },
+  // the frame is laid. The light is a file of its own, or it has come along from the page before
+  put() {
+    const lit = this.lit;
+    app.innerHTML = this.html();
+    Theme.tone = ['#ffffff', '#000000'];
+    this.lit = null;
+    this.top = 0;
+    const c = $('#cb-light'), m = $('#cb-m');
+    if (lit) { lit.c.id = 'cb-light'; lit.c.className = 'cb-i'; lit.c.style.cssText = ''; c.replaceWith(lit.c); $('.cab').classList.add('gl'); this.glow = lit.orb; }
+    else loadScript('glow.js').then(() => { if (this.glow || !window.Glow || !c.isConnected) return; this.glow = new Glow(c); this.glow.mood(this.mood); this.size(true); }, () => {});
+    this.eye = new IntersectionObserver(es => { if (this.glow) this.glow.rest(!es[es.length - 1].isIntersecting); });
+    this.eye.observe($('#cb-p'));
+    // the head of a list stays over what goes under it
+    (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); }, { passive: true });
+    if (this.wide) Dock.put();
+    // a soft place goes from row to row under the hand
+    if (mouse()) {
+      m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro-b')); });
+      m.addEventListener('pointerleave', () => this.under(null));
+    }
+    this.ro = new ResizeObserver(() => { if ((broad() || lying()) !== this.wide) this.turn(); else { this.size(); this.lens(true); } });
+    for (const x of ['.cab', '#cb-p', '#cb-o']) this.ro.observe($(x));
+  },
+  // the window has become wide or narrow: the frame is laid for it anew
+  turn() { const s = this.s, at = s && pageOf(s).at; if (!s || !$('#veil').hidden) return; this.close(); this.put(); this.go(s, true, at); Theme.put(); },
+  scrolled() { return this.wide ? $('#cb-m').scrollTop : window.scrollY; },
+  // up to the beginning of the list, or of the page
+  up(smooth) { const o = { top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'instant' }; if (this.wide) $('#cb-m').scrollTo(o); else window.scrollTo(o); },
   go(s, now, sub = '') {
-    const i = SECT.findIndex(x => x[0] === s), was = SECT.findIndex(x => x[0] === this.s), m = $('#cb-main'), nav = $('#cb-nav');
-    if (!now && s === this.s) { if (s === 'me') return Me.go(sub, true); return void toTop(true); }
-    if (this.s) pageOf(this.s).close();
-    if (!now) screenIn(this.as[s]);
+    const was = this.s, box = $('.cab'), p = pageOf(s);
+    if (!now && s === was) { if (sub && sub !== p.at) this.to(sub); else this.up(true); return; }
+    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), lag = was === 'today' ? this.wide ? 190 : 50 : 0;
+    if (was && pageOf(was).close) pageOf(was).close();
+    if (p.start) p.start(sub);
+    const l = p.light();
+    // What stays behind of the old page is a still picture. On the way to today the list goes away as a whole, beside the light
+    if (!calm) {
+      const aside = this.wide && s === 'today', inner = $('#cb-p').parentElement !== box;
+      this.back();
+      this.still([inner ? null : $('#cb-p'), aside ? null : $('#cb-w')], aside || was === 'today' ? null : main, l.b && l.b.length > 0);
+      this.far = this.wide && s === 'today' ? 120 : 0;
+      this.blank();
+      clearTimeout(this.tm);
+      if (aside) this.tm = setTimeout(() => { if (this.s === 'today') main.replaceChildren(); }, 700);
+    } else { this.far = 0; this.back(); }
+    if (!now) { screenIn(this.as[s]); if (sub) this.note(sub); }
     app.classList.remove('in');
     this.s = s;
-    $('.cab').dataset.s = s;
-    [...nav.querySelectorAll('button')].forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    this.mark(now);
-    document.title = (i ? SECT[i][1] + ' · ' : '') + BRAND;
-    m.innerHTML = pageOf(s).html(sub);
-    tidy(m);
-    toTop();
-    pageOf(s).open();
-    if (!now) move(m, [{ opacity: 0, transform: `translate3d(${i > was ? 26 : -26}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 420 });
+    box.dataset.s = s;
+    if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button')) if (b.dataset.v === s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
+    document.title = (s === 'today' ? '' : SECT.find(x => x[0] === s)[1] + ' · ') + BRAND;
+    if (s !== 'today' || calm) { main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = p.html(); this.laid(now); }
+    this.up();
+    this.paint(now, l);
+    if (p.open) p.open();
+    this.size(now);
+    if (from) this.glide(from);
+    if (r0) this.along(r0);
+    if (this.wide) Dock.sync(s, now);
+  },
+  // another part of the same page
+  to(sub, past) {
+    const p = pageOf(this.s), main = $('#cb-main'), calm = calmMotion(), w = $('#cb-w');
+    this.far = 0;
+    if (this.s === 'today') { p.start(sub); this.paint(); if (this.wide) Dock.sync('today'); return; }
+    if (p.close) p.close();
+    const low = !this.wide && w.getBoundingClientRect().top < 1, y = w.offsetTop, inner = !this.wide && this.panel() !== $('#cb-p'), b = inner && !calm && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = from && this.panel().getBoundingClientRect();
+    this.back();
+    if (!calm) { this.still([], main, !!from); if (inner) this.blank(); }
+    main.style.removeProperty('--in');
+    p.start(sub);
+    if (!past) this.note(sub);
+    this.head();
+    main.innerHTML = p.html();
+    this.laid();
+    if (this.wide) $('#cb-m').scrollTop = 0; else if (low) window.scrollTo(0, y);
+    this.paint();
+    if (p.open) p.open();
+    if (from) { this.glide(from); this.along(r0); }
+    if (this.wide) Dock.sync(this.s);
+  },
+  // the address remembers the part that is open
+  note(sub) { const h = Nav.paths[S.screen]; if (PREVIEW || !h) return; try { history.replaceState({ s: S.screen, sub }, '', location.pathname + location.search + h + '/' + sub); } catch {} },
+  // the names of the parts, over the list
+  head(now, lag = 0) {
+    const w = $('#cb-w'), p = pageOf(this.s), list = p.subs ? p.subs() : [], k = this.s + list.map(x => x[0]).join();
+    if (w._k !== k) { w._k = k; w.innerHTML = list.map(([v, x]) => `<button type="button" data-act="cab" data-v="${this.s}" data-sub="${v}">${x}</button>`).join(''); if (!now) [...w.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 90 + lag + i * 36, fill: 'backwards' })); }
+    for (const b of w.children) if (b.dataset.sub === String(p.at)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  },
+  // the light stands in the list of the plan on a phone; it goes back to its place before the list is changed, a copy stays
+  back() { const p = holdWords($('#cb-p')), box = $('.cab'); if (p.parentElement === box) return; const k = p.cloneNode(true); for (const x of [k, ...k.querySelectorAll('[id]')]) x.removeAttribute('id'); p.replaceWith(k); box.insertBefore(p, $('#cb-m')); },
+  panel() { const p = $('#cb-p'); return p.closest('.ro-r') || p; },
+  // the words of the light begin anew, the next ones come from below
+  blank() {
+    for (const x of ['#cb-h', '#cb-a']) { const e = $(x); e.replaceChildren(); e._x = ''; }
+    for (const x of $('#cb-o').querySelectorAll('.en-u')) x.remove();
+    const q = $('#cb-q');
+    q.style.setProperty('--dl', 150 + this.far + 'ms');
+    clearTimeout(this.dl);
+    this.dl = setTimeout(() => q.style.removeProperty('--dl'), 1700);
+  },
+  // What goes is a still picture: it is not laid anew with the page that comes, it fades where it stood. The list is moved into it
+  // as it is, the light is a copy; but: without the button, it goes along
+  still(parts, main, but) {
+    const box = $('.cab'), g = document.createElement('div'), low = $('#cb-w').getBoundingClientRect().bottom;
+    g.className = 'cab cb-old';
+    g.style.cssText = box.style.cssText;
+    g.dataset.s = box.dataset.s;
+    if (this.wide) g.dataset.w = '';
+    g.inert = true;
+    for (const x of [...parts, main]) {
+      const r = x && x.getBoundingClientRect();
+      if (!r || !r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
+      const k = x.cloneNode(x !== main), W = '.cb-q,.en-h,.en-a', q = [...x.querySelectorAll(W)].map(e => { const c = getComputedStyle(e); return { padding: c.padding, margin: c.margin, fontSize: c.fontSize, lineHeight: c.lineHeight, maxWidth: c.maxWidth }; }), h = document.createElement('div'), y = x === main ? Math.max(0, low) : 0;
+      if (x === main) k.append(...x.childNodes);
+      k.style.cssText += `;position:absolute;inset:auto;left:${r.left}px;top:${r.top - y}px;width:${r.width}px;height:${r.height}px;margin:0`;
+      // the words stay as large as they were, whatever the page that comes says about them
+      k.querySelectorAll(W).forEach((e, i) => Object.assign(e.style, q[i]));
+      if (but) for (const b of k.querySelectorAll('.cb-b .en-go')) b.style.visibility = 'hidden';
+      h.className = 'cb-cut';
+      h.style.top = y + 'px';
+      if (x !== main && x.closest('.ro-r')) { const w = document.createElement('div'); w.className = 'ro-r on'; w.append(k); h.append(w); } else h.append(k);
+      g.append(h);
+    }
+    for (const x of g.querySelectorAll('.go,.cb-old')) x.remove();
+    for (const x of g.querySelectorAll('[id]')) x.removeAttribute('id');
+    box.append(g);
+    g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
+  },
+  // the rows are laid: they come one after another from behind their lines
+  laid(now) {
+    const ul = $('#ro'), p = pageOf(this.s);
+    if (!ul) return;
+    tidy(ul);
+    if (!now && !calmMotion()) { [...ul.querySelectorAll('.ro-r')].slice(0, 20).forEach((r, i) => { r.style.setProperty('--n', i); if (r.matches('.on')) ul.style.setProperty('--on-n', i); }); ul.classList.add('ro-n'); setTimeout(() => ul.classList.remove('ro-n'), 1500); }
+    if (p.laid) p.laid(now);
+    this.lens(true);
+    this.sc();
+  },
+  // the dark place under the chosen row, and the soft one under the hand
+  lens(now) { const ul = $('#ro'), l = ul && ul.querySelector('.ro-l'), li = l && ul.querySelector('.ro-r.on'); if (!l) return; l.style.opacity = li ? 1 : 0; if (li) this.lay(l, li, now); },
+  under(b) { const ul = b && b.closest('.ro'), li = ul && b.closest('.ro-r'), l = $('#ro .ro-h'); if (!l) return; const on = li && ul === l.parentElement && !li.matches('.on,.open'); if (on) this.lay(l, li, l.style.opacity !== '1'); l.style.opacity = on ? 1 : 0; },
+  lay(l, li, now) { if (now) l.style.transition = 'none'; l.style.transform = `translate3d(0,${li.offsetTop}px,0)`; l.style.height = li.firstElementChild.offsetHeight + 'px'; if (now) { l.getBoundingClientRect(); l.style.transition = ''; } },
+  // what the page says about itself: the words in the light, what stands over them, the buttons
+  paint(now, l = pageOf(this.s).light()) {
+    const h = $('#cb-h'), n = l.h.replace(/[|\u00ad]/g, ' ').trim().length;
+    h.dataset.z = n < 15 ? 1 : n < 27 ? 2 : n < 45 ? 3 : 4;
+    if (l.en) h.lang = 'en'; else h.removeAttribute('lang');
+    swapText(h, l.h, now);
+    swapText($('#cb-a'), l.a || '', now);
+    this.hero(l, now);
+    this.btns(l.b || [], now);
+    this.mood = l.mood || '';
+    if (this.glow) this.glow.mood(this.mood);
+    this.size(now);
+  },
+  hero(l, now) {
+    const w = $('#cb-o'), old = w.querySelector('.en-u:not(.go)'), k = l.hero || '';
+    this.show = l.show || 'none';
+    this.fit = l.fit || 1;
+    if (old && old.dataset.k === k) return void l.set(old, now);
+    if (old) { old.classList.add('go'); const a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, fill: 'forwards' }); if (a) a.onfinish = () => old.remove(); else old.remove(); }
+    if (!k) return;
+    const d = document.createElement('div');
+    d.className = 'en-u';
+    d.dataset.k = k;
+    d.innerHTML = l.html;
+    w.append(d);
+    l.set(d, true);
+    if (!now) move(d, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 130 + this.far, fill: 'backwards' });
+  },
+  // the large button is the same one on every page; beside it there may be a second one of glass
+  btns(list, now) {
+    const box = $('#cb-b'), [a, b] = list, up = { duration: 560, delay: 90, fill: 'backwards' }, from = [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }];
+    let g = $('#cb-go'), h = $('#cb-two');
+    if (!a && g) { g.remove(); g = null; }
+    if (!b && h) { h.remove(); h = null; }
+    if (a && !g) { box.insertAdjacentHTML('afterbegin', `<button class="en-go" id="cb-go" type="button"><span></span><i>${IC.arrow}</i></button>`); g = $('#cb-go'); if (!now) move(g, from, up); }
+    if (b && !h) { box.insertAdjacentHTML('beforeend', '<button class="en-v" id="cb-two" type="button"><span></span></button>'); h = $('#cb-two'); if (!now) move(h, from, { ...up, delay: 150 + this.far }); }
+    for (const [x, o] of [[g, a], [h, b]]) {
+      if (!x || !o) continue;
+      swapText(x.firstElementChild, o.x, now || x.firstElementChild._x == null);
+      x.dataset.act = o.act; x.dataset.v = o.v || ''; x.dataset.sub = o.sub || '';
+      x.classList.toggle('soft', !!o.soft);
+      x.disabled = !!o.off;
+    }
+  },
+  // the words that leave go a little way with the light
+  along(r) {
+    const g = [...$('.cab').querySelectorAll('.cb-old')].pop(), k = g && g.querySelector('.cb-p'), p = this.panel().getBoundingClientRect(), x = p.left + p.width / 2 - r.left - r.width / 2, low = p.bottom - r.bottom, mid = (p.top + p.bottom - r.top - r.bottom) / 2;
+    for (const e of k ? k.children : []) { const y = e.matches('.cb-o') ? mid : low; if (Math.abs(x) + Math.abs(y) > 2) e.animate([{ transform: 'none' }, { transform: `translate3d(${x * 0.42}px,${y * 0.42}px,0)` }], { duration: 150, easing: 'cubic-bezier(.45,0,.8,.7)', fill: 'forwards' }); }
+  },
+  // the button goes along to its new place
+  glide(b) {
+    const g = $('#cb-go'), z = g && g.getBoundingClientRect();
+    if (!g || !b.height || calmMotion() || Math.abs(b.left - z.left) + Math.abs(b.top - z.top) + Math.abs(b.width - z.width) < 1) return;
+    if (Math.abs(b.top - z.top) > innerHeight) return;
+    for (const a of g.getAnimations()) a.cancel();
+    g.animate([{ width: b.width + 'px', transform: `translate3d(${b.left - z.left}px,${b.top - z.top}px,0)` }, { width: z.width + 'px', transform: 'none' }], { duration: 640, easing: EASE });
+  },
+  // the light fills its panel, the ball or the glass stands in the free place over the words
+  size(now) {
+    const g = this.glow, box = $('.cab'), c = $('#cb-light');
+    if (!g || !g.ok || !box || !c) return;
+    const card = this.panel(), p = card.getBoundingClientRect(), o = $('#cb-o'), ball = this.show === 'ball', big = p.height > 560 && this.wide, still = now && !this.soft;
+    // on a phone the canvas is as high as the screen: it goes along to the card
+    if (!this.wide) {
+      const H = c.offsetHeight, y = window.scrollY, top = card === $('#cb-p') ? 0 : Math.round(Math.max(0, p.bottom + y - H + 40, Math.min(y, p.top + y - 40, document.documentElement.scrollHeight - H)));
+      if (top !== this.top) { c.style.top = top + 'px'; g.shift(this.top - top); this.top = top; }
+    }
+    const r = c.getBoundingClientRect(), free = o.offsetHeight;
+    // half the height of the ball and of the glass in their own units
+    const k = Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
+    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 44, lx: 0, ly: free ? p.height / 2 - o.offsetTop - free / 2 : 0, k: this.show === 'none' || k < 0.3 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0 }, still);
+    box.style.setProperty('--ball', `${(k * 1.12 * 104).toFixed(1)}px`);
   },
   // the lens of the bar stands under the page that is open
   mark(now) {
@@ -157,8 +373,271 @@ const Cab = {
     l.style.transform = `translate3d(${b.offsetLeft}px,0,0)`;
     if (now) { l.getBoundingClientRect(); l.style.transition = ''; }
   },
-  close() { if (this.s) pageOf(this.s).close(); this.s = ''; }
+  // another teacher: the ball takes their colours for good, the light only for a moment
+  who() {
+    const t = teacher(), g = this.glow, b = $('.cab').style.getPropertyValue('--ball');
+    $('.cab').style.cssText = `${tv(t)};--ball:${b}`;
+    if (!g) return;
+    clearTimeout(this.hue);
+    g.dye(t.o); g.mood(t.o); g.hit();
+    this.hue = setTimeout(() => { if (this.glow === g) g.mood(this.mood); }, 1500);
+  },
+  // The lesson begins in the same place: the light draws together into the ball of the teacher, the button becomes the microphone
+  leave(b) {
+    const g = this.glow, box = $('.cab'), c = $('#cb-light');
+    if (!g || !g.ok || !g.ready || calmMotion()) return null;
+    const a = c.getBoundingClientRect(), from = b.getBoundingClientRect(), old = box.cloneNode(true), bg = document.createElement('div'), ms = $('#cb-m').scrollTop;
+    old.querySelector('canvas').remove();
+    holdWords(old);
+    old.classList.add('cb-out');
+    old.setAttribute('aria-hidden', 'true');
+    for (const x of old.querySelectorAll('[id]')) x.removeAttribute('id');
+    if (window.scrollY) old.style.cssText += `;top:${-window.scrollY}px;bottom:auto`;
+    bg.className = 'cb-gd';
+    c.removeAttribute('id');
+    c.className = 'cb-fly';
+    c.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+    document.body.append(bg, c, old);
+    old.querySelector('.cb-m').scrollTop = ms;
+    this.glow = null;
+    // the words of the button go out on the way, the microphone comes in their place
+    const said = b.firstElementChild && b.firstElementChild.textContent, font = getComputedStyle(b.firstElementChild || b);
+    return () => {
+      const fade = (x, ms, end) => { x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }).onfinish = end || (() => x.remove()); };
+      fade(old, 240);
+      fade(bg, 460);
+      const L = S.L, o = L && L.orb && L.orb.to, n = $('#c-light'), call = $('.call'), end = () => { g.end(); c.remove(); };
+      if (!o || !n || !(o.b > 0.5)) fade(c, 320, end);
+      else {
+        const z = call.getBoundingClientRect();
+        n.classList.add('kept');
+        n.style.opacity = '0';
+        g.mood(teacher().o);
+        g.dye(teacher().o);
+        g.place({ x: z.left + o.x - a.left, y: z.top + o.y - a.top, w: o.r * 2, h: o.r * 2, r: o.r, lx: 0, ly: 0, k: o.r / 51, mo: 1 });
+        // the ball of the lesson takes over as soon as it is drawn
+        const by = Date.now() + 4500, show = () => { const o = S.L && S.L.orb; if (o && o.ok && !o.ready && Date.now() < by) return void setTimeout(show, 50); n.style.opacity = ''; n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360 }); setTimeout(() => fade(c, 380, end), 200); };
+        setTimeout(show, 640);
+      }
+      const m = $('#mic > i'), to = m && m.getBoundingClientRect();
+      if (!to || !to.width || call.dataset.type === 'true') return;
+      const d = document.createElement('div');
+      d.className = 'cb-mic';
+      const ic = m.querySelector('svg');
+      if (ic) { const z = ic.cloneNode(true); z.style.width = z.style.height = ic.getBoundingClientRect().width + 'px'; d.append(z); z.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 150, easing: EASE, fill: 'both' }); }
+      if (said) { const w = document.createElement('span'); w.textContent = said; w.style.cssText = `font:${font.font};letter-spacing:${font.letterSpacing}`; d.append(w); w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 190, easing: 'ease-out', fill: 'forwards' }); }
+      document.body.append(d);
+      m.style.opacity = '0';
+      const at = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+      d.animate([at(from), at(to)], { duration: 640, easing: 'cubic-bezier(.5,0,.1,1)', fill: 'forwards' }).onfinish = () => { m.style.opacity = ''; setTimeout(() => d.remove(), 60); };
+    };
+  },
+  close() {
+    if (!this.s) return;
+    if (pageOf(this.s).close) pageOf(this.s).close();
+    for (const t of [this.hue, this.late, this.dl, this.tm]) clearTimeout(t);
+    if (this.ro) this.ro.disconnect();
+    if (this.eye) this.eye.disconnect();
+    window.removeEventListener('scroll', this.sc);
+    Dock.close();
+    if (this.glow) this.glow.end();
+    this.ro = this.eye = this.glow = null;
+    this.s = '';
+    Theme.tone = null;
+  }
 };
+
+// ---------- the plan ----------
+// The topics of a level in their order, and one of them is chosen: the light shows what can be said after it and begins its
+// lesson. The same with the lessons that are over, a topic of one's own and the offer of another level
+const PlanPage = {
+  lv: '', key: '', own: '',
+  subs: () => [...LV.map(l => [l, l]), ...(S.history.some(h => !h.trial) ? [['done', 'Итоги']] : [])],
+  get at() { return this.lv; },
+  start(sub) {
+    this.lv = this.subs().some(x => x[0] === sub) ? sub : courseLevel() || 'A1';
+    this.own = '';
+    this.list = this.items();
+    const n = nextLesson().key;
+    this.key = (this.list.find(x => x.key === n) || this.list.find(x => x.g != null) || this.list[0]).key;
+  },
+  items() {
+    if (this.lv === 'done') return S.history.filter(h => !h.trial).map(h => ({ key: 'h' + h.at, t: h.title, h }));
+    const lv = courseLevel(), d = this.lv === lv ? shiftOf() : 0, to = d && LV[LV.indexOf(lv) + d];
+    return [...(to ? [{ key: '^', t: `Уровень\u00a0${to}`, to, up: d > 0 }] : []), ...(this.lv === (lv || 'A1') ? route(this.lv) : routeOf(this.lv, { goal: S.goal })), { key: '+', t: 'Своя тема', ask: true }];
+  },
+  get one() { return this.list.find(x => x.key === this.key) || this.list[0]; },
+  html() {
+    let n = 0;
+    return `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, Math.min(15, this.list.length))}">${Cab.wide ? '<i class="ro-h" aria-hidden="true"></i><i class="ro-l" aria-hidden="true"></i>' : ''}${this.list.map(x => {
+      const on = x.key === this.key ? ' on' : '', mark = x.h ? '' : x.to ? IC.arrow : x.ask && !x.g ? IC.plus : x.kind === 'sure' ? (n++, IC.check) : ++n;
+      return x.key === '+' ? `<li class="ro-r ro-x${on}" data-k="+"><label class="ro-b"><i>${mark}</i><input id="pl-x" maxlength="160" placeholder="Своя тема" autocomplete="off" enterkeyhint="go" aria-label="Своя тема"></label></li>`
+        : `<li class="ro-r${on}" data-k="${esc(x.key)}"><button class="ro-b" type="button" data-act="pl-at"${on ? ' aria-current="true"' : ''}>${x.h ? '' : `<i>${mark}</i>`}<b>${esc(x.t)}</b>${x.h ? `<span>${whenOf(x.h.at)}</span>` : ''}</button></li>`;
+    }).join('')}</ol>`;
+  },
+  light() {
+    const x = this.one, go = { x: 'Начать урок', act: 'pl-go' };
+    if (x.h) { const k = arrOf(x.h.added).length; if (!Cab.wide) return { h: `|${minOf(x.h.min)}`, a: k ? `${k} ${nWord(k, 'новое слово', 'новых слова', 'новых слов')}` : '', show: 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] }; }
+    if (x.h) return { h: `|${x.h.title}`, a: `${whenOf(x.h.at)}, ${minOf(x.h.min)}`, show: Cab.wide ? 'glass' : 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] };
+    if (x.to) return { h: x.up ? 'Последние уроки|прошли легко' : 'Последние уроки|дались тяжело', show: Cab.wide ? 'ball' : 'none', b: [{ x: `Перейти на\u00a0${x.to}`, act: 'pl-shift', v: x.to }] };
+    if (x.key === '+') return { h: this.own ? `|${capital(this.own)}` : 'О\u00a0чём|поговорим?', a: 'Правило, слова и\u00a0задания подберём под\u00a0твою тему', show: Cab.wide ? 'ball' : 'none', b: [{ ...go, off: this.own.length < 3 }] };
+    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: Cab.wide ? 'ball' : 'none', b: [go] };
+  },
+  // on a phone the light lies in the chosen row
+  laid() { if (!Cab.wide) { const li = $('#ro .on'); if (li) li.append(holdWords($('#cb-p'))); } },
+  open() {
+    const x = $('#pl-x');
+    if (!x) return;
+    x.addEventListener('focus', () => this.pick('+'));
+    x.addEventListener('input', () => { this.own = x.value.replace(/\s+/g, ' ').trim(); clearTimeout(this.t); this.t = setTimeout(() => { if (x.isConnected && this.key === '+') Cab.paint(); }, 240); const g = $('#cb-go'); if (g && this.key === '+') g.disabled = this.own.length < 3; });
+    x.addEventListener('keydown', e => { if (e.key === 'Enter' && this.own.length > 2) { e.preventDefault(); x.blur(); this.go($('#cb-go')); } });
+  },
+  close() { clearTimeout(this.t); },
+  // another row: on a computer the dark place goes to it, on a phone the light itself
+  pick(key) {
+    if (key === this.key) return;
+    const li = $(`#ro .ro-r[data-k="${CSS.escape(key)}"]`), old = $('#ro .on'), set = () => {
+      this.key = key;
+      for (const [x, on] of [[old, false], [li, true]]) if (x) { x.classList.toggle('on', on); const b = x.querySelector('button.ro-b'); if (b) if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
+    };
+    if (!li) return;
+    if (Cab.wide) { set(); Cab.under(null); Cab.lens(); Cab.paint(); return; }
+    Cab.flow(li, () => { set(); li.append(holdWords($('#cb-p'))); });
+  },
+  go(b) {
+    const x = this.one, own = x.key === '+' ? ownLesson(courseLevel() || 'A1', this.own) : S.own.find(o => o.key === x.key);
+    if (x.key === '+' && this.own.length < 3) return void $('#pl-x').focus();
+    wishTo(own ? { own, key: '', talk: false } : { key: x.key, own: null, talk: false });
+    ACT.start(b);
+  }
+};
+// On a phone the light flows from row to row: the row that was touched stays under the finger, the others step aside
+Cab.flow = function (li, change) {
+  const g = this.glow, p = $('#cb-p'), but = $('#cb-go'), from = but && but.getBoundingClientRect(), rows = [...$('#ro').children], calm = calmMotion(), r0 = this.panel().getBoundingClientRect(), was = new Map(rows.map(r => [r, r.getBoundingClientRect().top])), y0 = window.scrollY, at = li.getBoundingClientRect().top;
+  if (!calm) this.still([p], null, !!but);
+  this.blank();
+  change();
+  window.scrollBy({ top: li.getBoundingClientRect().top - at, behavior: 'instant' });
+  // the page has moved under the light, the light has not
+  if (g && g.ok) g.shift(window.scrollY - y0);
+  this.paint();
+  if (calm) return;
+  for (const r of rows) { const d = was.get(r) - r.getBoundingClientRect().top; if (Math.abs(d) > 0.5 && r !== li) r.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.22,1.12,.36,1)' }); }
+  if (from) this.glide(from);
+  this.along(r0);
+  // the whole card is to be seen
+  setTimeout(() => { if (!li.isConnected || !li.classList.contains('on')) return; const r = li.getBoundingClientRect(), low = $('#cb-nav').getBoundingClientRect().top - 12, up = $('#cb-w').offsetHeight + 6, d = r.bottom > low ? r.bottom - low : r.top < up ? r.top - up : 0; if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: 'smooth' }); }, 60);
+};
+
+// ---------- the profile ----------
+const Me = {
+  s: 'you',
+  subs: () => [['you', 'О\u00a0тебе'], ['study', 'Обучение'], ['acc', 'Аккаунт']],
+  get at() { return this.s; },
+  start(sub) { this.s = { study: 'study', who: 'study', acc: 'acc', safe: 'acc', look: 'acc' }[sub] || 'you'; },
+  light() {
+    const n = S.history.length, k = S.dict.length;
+    return { h: `|${S.name || 'Профиль'}`, a: [n ? `${n} ${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k} ${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), show: 'ball', hero: 'me', html: '<b class="me-0"></b>', set: (el, now) => swapText(el.firstElementChild, S.name ? [...S.name][0].toUpperCase() : '', now) };
+  },
+  // how every row stands now
+  val: {
+    like() { const l = likesOf(S.likes).map((k, i) => i ? lowFirst(LIKES[k][0]) : LIKES[k][0]), n = l.length - 2; return l.length ? l.slice(0, 2).join(', ') + (n > 0 ? ` и\u00a0ещё\u00a0${n}` : '') : 'Не выбраны'; },
+    mem() { const n = S.mem.facts.length; return `${n} ${nWord(n, 'факт', 'факта', 'фактов')}`; },
+    level: () => S.level === '?' ? 'Не определён' : S.level === 'A0' ? 'С\u00a0нуля' : `${S.level}, ${LV_NAME[S.level].toLowerCase()}`,
+    goal() { const g = goalOf(S.goal); return g ? g.ru : 'Не выбрана'; },
+    aim() { const a = aimOf(S.aim); return a ? a.one : 'Всё поровну'; },
+    who: () => teacher().ru,
+    ans: () => (ANSWERS.find(a => a[0] === (S.answer || 'auto')) || ANSWERS[0])[1],
+    look: () => S.theme === 'dark' ? 'Тёмное' : S.theme === 'light' ? 'Светлое' : 'Как на\u00a0устройстве'
+  },
+  html() {
+    const v = k => esc(this.val[k]()), rows = {
+      you: () => fieldHTML('name', 'Имя', `<input data-input="name" value="${esc(S.name)}" placeholder="Не указано" autocomplete="given-name" maxlength="40" enterkeyhint="done">`)
+        + fieldHTML('age', 'Возраст', `<input data-input="age" value="${S.age || ''}" placeholder="Не указан" inputmode="numeric" autocomplete="off" maxlength="2" enterkeyhint="done">`)
+        + rowHTML('like', 'Интересы', v('like'), pickHTML('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, x[0]]), likesOf(S.likes)))
+        + (S.mem.facts.length ? rowHTML('mem', 'Преподаватель помнит', v('mem'), `<ul class="ro-f">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul>`) : ''),
+      study: () => rowHTML('level', 'Уровень', v('level'), `${pickHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.map(l => [l, l])], S.level)}<button class="en-v" type="button" data-act="retrial"><span>Определить заново</span></button>`)
+        + rowHTML('goal', 'Цель', v('goal'), pickHTML('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal))
+        + rowHTML('aim', 'Упор', v('aim'), pickHTML('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim))
+        + rowHTML('who', 'Преподаватель', v('who'), `<div class="tc" role="group" aria-label="Преподаватель">${TEACHERS.map(t => `<button type="button" aria-pressed="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t, 'big')}<b>${t.ru}</b></button>`).join('')}</div>`)
+        + rowHTML('ans', 'Ответы', v('ans'), `${pickHTML('me-ans', 'Ответы', ANSWERS, S.answer || 'auto')}<p id="me-an">${ansAbout()}</p>`),
+      acc: () => rowHTML('look', 'Оформление', v('look'), pickHTML('me-look', 'Оформление', [['', 'Как на\u00a0устройстве'], ['light', 'Светлое'], ['dark', 'Тёмное']], S.theme || ''))
+        + `<li id="me-safe">${PREVIEW ? '' : '<div class="ro-s" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'}</li>`
+        + leadHTML('about', `О\u00a0${BRAND}`, '', 'about') + leadHTML('out', 'Выйти', '', 'leave')
+    };
+    return `<ol class="ro me" id="ro">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${rows[this.s]()}</ol>`;
+  },
+  // the protection is a file of its own: it is asked for ahead
+  open() { if (!PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {}); },
+  safe() { const r = $('#me-safe'); if (!r || typeof Safe === 'undefined') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
+  close() { undoAll(); },
+  names() {
+    if (Cab.s !== 'me') return;
+    for (const r of document.querySelectorAll('#ro > .ro-r')) { const f = this.val[r.dataset.k], s = f && r.querySelector('.ro-b > span'); if (s) swapText(s, f()); }
+    Cab.paint();
+  }
+};
+// a row that opens is seen whole: the page goes along with it as it grows, until a hand takes the page
+function inView(li) {
+  const from = performance.now(), box = Cab.wide ? $('#cb-m') : window, stop = new AbortController(), end = () => stop.abort();
+  for (const e of ['wheel', 'touchstart', 'keydown']) window.addEventListener(e, end, { passive: true, signal: stop.signal });
+  const step = now => {
+    if (stop.signal.aborted) return;
+    if (!li.isConnected || !li.classList.contains('open') || now - from > 1100) return end();
+    const r = li.getBoundingClientRect(), low = Cab.wide ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, d = Math.min(r.bottom - low, r.top - up);
+    if (d > 0.5) box.scrollBy({ top: calmMotion() ? d : Math.max(1, d * 0.24), behavior: 'instant' });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+// a row opens in its place, the one that was open closes
+function openRow(li, box = li.closest('.ro')) {
+  const on = !li.classList.contains('open');
+  for (const x of box.querySelectorAll('.ro-r.open')) if (x !== li && !x.contains(li)) x.classList.remove('open');
+  li.classList.toggle('open', on);
+  for (const x of box.querySelectorAll('.pr-o')) { const r = x.parentElement, me = r.classList.contains('open'); x.inert = !me; x.dataset.shut = me ? '0' : '1'; r.firstElementChild.setAttribute('aria-expanded', String(me)); }
+  Cab.under(null);
+  if (on) inView(li);
+}
+const pageOf = s => ({ today: Today, plan: PlanPage, words: WordsPage, me: Me })[s];
+// what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
+function renewPage() {
+  clearTimeout(Cab.late);
+  if (!Cab.s || !$('.cab') || S.L) return;
+  const x = document.activeElement;
+  if ((x && /^(?:INPUT|TEXTAREA)$/.test(x.tagName)) || $('.un') || !$('#veil').hidden || $('#cb-main .open')) return void (Cab.late = setTimeout(renewPage, 3000));
+  const p = pageOf(Cab.s), t = teacher(), at = p.at, key = PlanPage.key, m = $('#cb-m'), y = Cab.wide ? m.scrollTop : window.scrollY;
+  $('.cab').style.cssText = `${tv(t)};--ball:${$('.cab').style.getPropertyValue('--ball')}`;
+  if (Cab.glow) Cab.glow.dye(t.o);
+  if (p.close) p.close();
+  if (p.start) p.start(at);
+  if (Cab.s === 'plan' && PlanPage.list.some(x => x.key === key)) PlanPage.key = key;
+  if (Cab.s !== 'today') { Cab.back(); Cab.head(true); $('#cb-main').innerHTML = p.html(); Cab.laid(true); }
+  Cab.paint();
+  if (p.open) p.open();
+  if (Cab.wide) { m.scrollTop = y; Dock.sync(Cab.s); } else window.scrollTo(0, y);
+}
+document.addEventListener('news', renewPage);
+Object.assign(LAND, {
+  cab(b, v) { Cab.open(v, b && b.dataset ? b.dataset.sub || '' : ''); },
+  row(b) { openRow(b.closest('.ro-r')); },
+  'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
+  'pl-go'(b) { PlanPage.go(b); },
+  'pl-shift'(b, v) { S.level = v; S.wish = null; save(); prepSoon(); Cab.to(v); },
+  goal(b, v) { Plan.quiet(); S.goal = S.goal === v ? '' : v; save(); Plan.aim(S.goal); prepSoon(); },
+  'goal-next'() { LAND.goal(null, GOALS[(GOALS.findIndex(g => g.id === Plan.goal) + 1) % GOALS.length].id); },
+  lv(b, v) { Plan.quiet(); if (v !== Plan.lv) Plan.level(v); },
+  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { S.mem.facts = S.mem.facts.filter(f => f.x !== v); save(); Me.names(); }); },
+  // the test once more: it begins like the first lesson, everything else stays
+  retrial() { S.wish = { trial: true }; save(); Gate.open(); },
+  'me-lv'(b, v) { S.level = v; S.wish = null; save(); pickSet(b.parentElement, v); Me.names(); prepSoon(); },
+  'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickSet(b.parentElement, S.goal); prepSoon(); Me.names(); },
+  'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); pickSet(b.parentElement, S.aim); prepSoon(); Me.names(); },
+  'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return; S.likes = on ? [...l, v] : l; save(); pickSet(b.parentElement, S.likes); prepSoon(); Me.names(); },
+  'me-ans'(b, v) { S.answer = v; save(); pickSet(b.parentElement, v); swapText($('#me-an'), ansAbout()); Me.names(); },
+  'me-who'(b, v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Me.names(); },
+  'me-look'(b, v) { S.theme = v; save(); Theme.put(); pickSet(b.parentElement, v); Me.names(); }
+});
 
 // ---------- a line of words: one of them is chosen, a marker runs under it ----------
 const wordsHTML = (act, name, items, at, id = '', cls = '') => `<div class="tln-g ${cls}"${id ? ` id="${id}"` : ''} role="radiogroup" aria-label="${name}">${items.map(([v, x], i) => `<button role="radio" aria-checked="${String(v) === String(at)}" tabindex="${String(v) === String(at) || (at == null && !i) ? 0 : -1}" data-act="${act}" data-v="${v}">${x}</button>`).join('')}<i aria-hidden="true"></i></div>`;
@@ -228,35 +707,27 @@ class Ruler {
 const mixAt = () => Math.max(0, Math.min(4, (S.mix || 0) + 2));
 const mixAbout = () => `Примерно ${englishShare(S.level === 'A0' ? 'A0' : courseLevel() || 'A1')}% английского`;
 
-// ---------- the programme ----------
+// ---------- the programme on the main page ----------
 // A list in one hand: the topic on the left, what can be said after it on the right. Another aim, and the lines go to their new
-// places: the programme is laid anew before the eyes. On the main page the line in the middle of the screen is the clear one;
-// in the plan of a student a line opens, and the lesson begins from it
+// places: the programme is laid anew before the eyes. The line in the middle of the screen is the clear one
 const FOR = { '': 'под\u00a0тебя.', c: 'для общения.', w: 'для работы.', t: 'для поездок.', m: 'для переезда.', s: 'для учёбы.' };
-const whenOf = at => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Сегодня' : d === 1 ? 'Вчера' : fmtDate(at); };
 const Plan = {
-  lv: 'A1', goal: '', list: [], auto: 0, hand: false, seen: false, on: null, mine: false,
-  ways() { return this.mine && this.lv === (courseLevel() || 'A1') ? route(this.lv) : routeOf(this.lv, { goal: this.goal }); },
-  heads(wide, h = 'h2') { return `<div>${h === 'h1' ? '<h1 class="st">Твой план</h1>' : edges('h2', [['Программа']])}<button class="pl-w" id="pl-w" data-act="goal-next" title="Другая цель"></button></div>`; },
+  lv: 'A1', goal: '', list: [], auto: 0, hand: false, seen: false, on: null,
+  ways() { return routeOf(this.lv, { goal: this.goal }); },
+  heads() { return `<div>${edges('h2', [['Программа']])}<button class="pl-w" id="pl-w" data-act="goal-next" title="Другая цель"></button></div>`; },
   tabs(wide) { return `<div class="tln">${wide ? wordsHTML('goal', 'Для чего нужен английский', GOALS.map(g => [g.id, g.ru]), this.goal, 'pl-g') : ''}${wordsHTML('lv', 'Уровень', LV.map(l => [l, l]), this.lv, 'pl-l')}</div>`; },
   html({ wide }) {
-    this.start(false);
+    Object.assign(this, { goal: S.goal || '', lv: courseLevel() || 'A1' });
+    this.list = this.ways();
     return `<section class="ln-sec pl" id="course"><div class="ln-w">
-      <header class="sh pl-h">${this.heads(wide)}${wide ? '<p class="rv">Уроки выстраиваются по твоему уровню и\u00a0цели. После каждого занятия порядок меняется: понятное проходим быстрее, к\u00a0сложному возвращаемся.</p>' : ''}</header>
+      <header class="sh pl-h">${this.heads()}${wide ? '<p class="rv">Уроки выстраиваются по твоему уровню и\u00a0цели. После каждого занятия порядок меняется: понятное проходим быстрее, к\u00a0сложному возвращаемся.</p>' : ''}</header>
       <div class="rv">${this.tabs(wide)}</div>
       <ol class="prs" id="prs">${this.list.map(x => this.row(x)).join('')}</ol></div></section>`;
   },
-  start(mine) { Object.assign(this, { mine, goal: S.goal || '', lv: courseLevel() || 'A1' }); this.list = this.ways(); },
-  row(x) {
-    if (!this.mine) return `<li class="prw" data-k="${x.key}"><b>${hang(esc(x.t))}</b><p><span>${esc(x.say[0])}</span><small>${hang(esc(x.say[1]))}</small></p></li>`;
-    return `<li class="prw" data-k="${esc(x.key)}"><button class="pr-b" data-act="pl-open" aria-expanded="false"><b>${hang(esc(x.t))}</b><span>${this.note(x)}</span></button><div class="pr-o" inert><div><div class="pr-i"><p>${x.say ? `<span>${esc(x.say[0])}</span><small>${hang(esc(x.say[1]))}</small>` : '<span>Правило, слова и задания подберём под эту тему.</span>'}</p><button class="btn" data-act="pl-go">Начать урок</button></div></div></div></li>`;
-  },
-  // why this topic stands here
-  note(x) { return x.key === nextLesson().key ? 'Следующий урок' : x.kind === 'sure' ? 'Уже получается' : hang(esc(x.why || x.gr || capital(x.g))); },
+  row: x => `<li class="prw" data-k="${x.key}"><b>${hang(esc(x.t))}</b><p><span>${esc(x.say[0])}</span><small>${hang(esc(x.say[1]))}</small></p></li>`,
   fill() { swapText($('#pl-w'), FOR[this.goal], true); markWords(true); },
   open() {
     markWords(true);
-    if (this.mine) return;
     // the line in the middle of the screen, or the one under the pointer
     this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) this.light(e.target); }, { rootMargin: '-46% 0px -53% 0px' });
     for (const r of $('#prs').children) this.io.observe(r);
@@ -280,7 +751,7 @@ const Plan = {
     const ul = $('#prs'), was = new Map([...ul.children].map(r => [r, r.offsetTop])), old = this.list;
     this.list = this.ways();
     if (this.list.some(x => !old.some(o => o.key === x.key)) || old.length !== this.list.length) return this.renew();
-    for (const x of this.list) { const r = ul.querySelector(`[data-k="${CSS.escape(x.key)}"]`), n = r.querySelector('.pr-b>span'); if (n) n.innerHTML = this.note(x); ul.append(r); }
+    this.list.forEach(x => { ul.append(ul.querySelector(`[data-k="${CSS.escape(x.key)}"]`)); });
     if (!calmMotion()) [...ul.children].forEach((r, i) => { const d = was.get(r) - r.offsetTop; if (d) r.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 900, delay: i * 16, easing: 'cubic-bezier(.3,1.1,.3,1)', fill: 'backwards' }); });
   },
   // other lines come one after another
@@ -293,159 +764,8 @@ const Plan = {
     });
     fresh.slice(rows.length).forEach(n => ul.append(n));
   },
-  aim(v) { this.goal = v; pickWord($('#pl-g'), v); swapText($('#pl-w'), FOR[v]); this.order(); },
-  level(v) { this.lv = v; pickWord($('#pl-l'), v); this.list = this.ways(); this.renew(); }
+  // the words over the list follow the aim and the level
+  said() { pickWord($('#pl-g'), this.goal); pickWord($('#pl-l'), this.lv); swapText($('#pl-w'), FOR[this.goal]); },
+  aim(v) { this.goal = v; this.order(); this.said(); },
+  level(v) { this.lv = v; this.list = this.ways(); this.renew(); this.said(); }
 };
-// the plan of a student: a topic of one's own, the way over the level, what has been done
-const PlanPage = {
-  // the last lessons were too easy or too hard: another level is offered, nothing changes by itself
-  offer() {
-    const d = shiftOf(), lv = courseLevel(), to = d && LV[LV.indexOf(lv) + d];
-    return to ? `<ol class="prs" id="pl-sh"><li class="prw"><button class="pr-b" data-act="pl-open" aria-expanded="false"><b>Уровень ${to}</b><span>${d > 0 ? 'Последние уроки прошли легко' : 'Последние уроки дались тяжело'}</span></button><div class="pr-o" data-shut="1" inert><div><div class="pr-i"><p><span>${d > 0 ? `Темы уровня ${lv} останутся в\u00a0плане, к\u00a0ним можно вернуться.` : `Сначала закрепим основу, потом вернёмся к\u00a0темам уровня ${lv}.`}</span></p><button class="btn" data-act="pl-shift" data-v="${to}">Перейти на\u00a0${to}</button></div></div></div></li></ol>` : '';
-  },
-  html() {
-    Plan.start(true);
-    const wide = broad(), done = S.history.filter(h => !h.trial);
-    return `<div class="cb-page pl"><header class="sh pl-h">${Plan.heads(wide, 'h1')}</header>${Plan.tabs(wide)}
-      ${this.offer()}<ol class="prs" id="prs">${Plan.list.map(x => Plan.row(x)).join('')}</ol>
-      <form class="pl-own" id="pl-own"><textarea id="pl-x" rows="1" maxlength="160" placeholder="Своя тема" autocomplete="off" enterkeyhint="go" aria-label="Своя тема"></textarea><button class="btn" disabled>Начать урок</button></form>
-      ${done.length ? `<h2 class="cb-h">Пройдено</h2><ol class="prs">${done.map(h => `<li class="prw"><button class="pr-b" data-act="open" data-v="${S.history.indexOf(h)}"><b>${hang(esc(h.title))}</b><span>${whenOf(h.at)}, ${minOf(h.min)}</span></button></li>`).join('')}</ol>` : ''}</div>`;
-  },
-  open() {
-    Plan.fill();
-    const x = $('#pl-x'), f = $('#pl-own'), b = f.lastElementChild, fit = () => { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; b.disabled = x.value.trim().length < 3; f.classList.toggle('on', !b.disabled); };
-    x.addEventListener('input', fit);
-    x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!b.disabled) f.requestSubmit(); } });
-    f.addEventListener('submit', e => { e.preventDefault(); wishTo({ own: ownLesson(courseLevel() || 'A1', x.value), key: '', talk: false }); ACT.start(); });
-    this.ro = new ResizeObserver(() => markWords(true));
-    this.ro.observe(f);
-  },
-  close() { if (this.ro) this.ro.disconnect(); Plan.close(); }
-};
-
-// ---------- the profile ----------
-// On the left who it is and the sections, on the right the section that is open. On a phone a section comes over the list
-const kept = (n, one, few, many) => `<b>${n}</b><span>${nWord(n, one, few, many)}</span>`;
-const ME = [
-  ['you', 'О тебе', () => [S.age ? `${S.age} ${nWord(S.age, 'год', 'года', 'лет')}` : '', ...likesOf(S.likes).slice(0, 2).map(k => lowFirst(LIKES[k][0]))].filter(Boolean).join(', ') || 'Имя, возраст, интересы'],
-  ['study', 'Обучение', () => `${lvText()}${S.goal ? ', ' + FOR[S.goal].slice(0, -1) : ''}`],
-  ['who', 'Преподаватель', () => teacher().ru],
-  ['look', 'Оформление', () => S.theme === 'dark' ? 'Тёмное' : S.theme === 'light' ? 'Светлое' : 'Как на устройстве'],
-  ['safe', 'Вход и защита', () => Acc.me && Acc.me.mail ? Acc.me.mail : 'Почта, пароль, устройства']
-];
-const Me = {
-  s: '',
-  html(sub = '') {
-    const min = S.history.reduce((n, h) => n + (h.min || 0), 0), wide = broad();
-    this.s = ME.some(x => x[0] === sub) ? sub : wide ? 'you' : '';
-    return `<div class="cb-page me" data-in="${!!this.s && !wide}"><section class="me-l"><h1 class="st me-n" id="me-n">${esc(S.name || 'Профиль')}</h1>
-      <div class="me-f"><p>${kept(S.history.length, 'урок', 'урока', 'уроков')}</p><p>${kept(min, 'минута', 'минуты', 'минут')}</p><p>${kept(S.dict.length, 'слово', 'слова', 'слов')}</p></div>
-      <nav class="me-g" aria-label="Разделы профиля">${ME.map(([id, x, v]) => `<button data-act="me" data-v="${id}"${this.s === id ? ' aria-current="true"' : ''}><b>${x}</b><span>${esc(v())}</span></button>`).join('')}</nav>
-      <div class="me-z"><button class="me-a" data-act="about">О ${BRAND}</button><button class="me-a" data-act="leave"><span></span></button></div></section>
-      <section class="me-r" id="me-r">${this.s ? this.part(this.s) : ''}</section></div>`;
-  },
-  open() {
-    swapText($('.me-z [data-act=leave] span'), 'Выйти', true);
-    // the protection is a file of its own: it is asked for ahead
-    if (!PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {});
-    markWords(true); this.rule(); this.ro = new ResizeObserver(() => markWords(true)); this.ro.observe($('.me')); },
-  rule() { const r = $('#me-mix'); if (r) new Ruler(r, mixAbout, v => { S.mix = v - 2; save(); this.mix(); }); },
-  mix() { const r = $('#me-mix'); if (r) r.parentElement.lastElementChild.textContent = hang(`${mixAbout()}. Правила всегда объясняем по-русски.`); },
-  safe() { const r = $('#me-safe'); if (!r || typeof Safe === 'undefined') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
-  close() { undoAll(); if (this.ro) this.ro.disconnect(); },
-  // a line of a section: its name, the words to choose from, and a few words about it
-  line: (name, ctl, about = '') => `<div class="me-i"><h3>${name}</h3>${ctl}${about ? `<p>${about}</p>` : ''}</div>`,
-  part(id) {
-    const head = `<header class="me-t"><button class="ib me-b" data-act="me" data-v="" aria-label="Назад">${IC.chevL}</button><h2>${ME.find(x => x[0] === id)[1]}</h2></header>`, L = this.line;
-    if (id === 'you') return head + L('Имя', `<input class="me-x" data-input="name" value="${esc(S.name)}" placeholder="Как к тебе обращаться" autocomplete="given-name" maxlength="40" aria-label="Имя">`)
-      + L('Возраст', `<input class="me-x" data-input="age" value="${S.age || ''}" placeholder="Не указан" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Возраст">`)
-      + L('Интересы', `<div class="qa-w" role="group" aria-label="Интересы">${Object.entries(LIKES).map(([k, x]) => `<button type="button" data-act="me-like" data-v="${k}" aria-pressed="${likesOf(S.likes).includes(k)}"><span>${x[0]}</span></button>`).join('')}</div>`, 'Отсюда берём темы для\u00a0примеров и\u00a0разговоров.')
-      + (S.mem.facts.length ? `<div class="me-i"><h3>Преподаватель помнит</h3><ul class="me-m">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="ib" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul></div>` : '');
-    if (id === 'study') return head + L('Уровень', wordsHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.map(l => [l, l])], S.level))
-      + L('Цель', wordsHTML('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal, '', 'many'))
-      + L('Упор', wordsHTML('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim, '', 'many'))
-      + L('Время урока', wordsHTML('me-len', 'Время урока', LENS.map(n => [n, minOf(n)]), lessonLen()))
-      + L('Язык преподавателя', rulerHTML('me-mix', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский'), `${mixAbout()}. Правила всегда объясняем по-русски.`)
-      + L('Ответы', wordsHTML('me-ans', 'Ответы', ANSWERS, S.answer || 'auto'), ansAbout())
-      + `<div class="me-i"><button class="me-a" data-act="retrial">Определить уровень заново</button></div>`;
-    if (id === 'who') return head + `<div class="me-w" role="radiogroup" aria-label="Преподаватель">${TEACHERS.map(t => `<button role="radio" aria-checked="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t)}<b>${t.ru}</b><span>${esc(t.tag)}</span></button>`).join('')}</div>`;
-    if (id === 'safe') return head + `<div id="me-safe">${skelHTML(4)}</div>`;
-    return head + L('Тема', wordsHTML('me-look', 'Тема', [['', 'Как на\u00a0устройстве'], ['light', 'Светлая'], ['dark', 'Тёмная']], S.theme || ''));
-  },
-  // past: the way has been changed by the browser's own buttons
-  go(id, past) {
-    const wide = broad(), r = $('#me-r'), was = this.s;
-    if (!ME.some(x => x[0] === id)) id = wide ? 'you' : '';
-    if (id === was) return;
-    // on a phone a section is a step forward, on a computer only the address remembers it
-    if (!past && !PREVIEW) { if (!wide && !id && (history.state || {}).sub) return void history.back(); try { history[id && !wide ? 'pushState' : 'replaceState']({ s: 'me', sub: wide ? '' : id }, '', location.pathname + location.search + '#profile' + (id ? '/' + id : '')); } catch {} }
-    this.s = id;
-    for (const b of document.querySelectorAll('.me-g button')) if (b.dataset.v === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-    $('.me').dataset.in = String(!!id && !wide);
-    if (id) { r.innerHTML = this.part(id); tidy(r); markWords(true, r); this.rule(); if (id === 'safe') this.safe(); }
-    move(id ? r : $('.me-l'), [{ opacity: 0, transform: `translate3d(${wide ? 0 : id ? 30 : -30}px,${wide ? 10 : 0}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 440 });
-    if (!wide) toTop();
-    this.names();
-  },
-  names() { for (const [id, , v] of ME) { const b = $(`.me-g [data-v="${id}"] span`); if (b) b.textContent = v(); } $('#me-n').textContent = S.name || 'Профиль'; }
-};
-// a row opens in its place, the one that was open closes
-function openRow(li, box = li.parentElement) {
-  const on = !li.classList.contains('open');
-  for (const x of box.querySelectorAll('.open')) if (x !== li) x.classList.remove('open');
-  li.classList.toggle('open', on);
-  for (const x of box.querySelectorAll('.pr-o')) { const r = x.parentElement, me = r.classList.contains('open'); x.inert = !me; x.dataset.shut = me ? '0' : '1'; r.firstElementChild.setAttribute('aria-expanded', String(me)); }
-  // the opened row is seen whole
-  if (on) setTimeout(() => { if (li.isConnected && li.classList.contains('open')) li.scrollIntoView({ block: 'nearest', behavior: calmMotion() ? 'instant' : 'smooth' }); }, calmMotion() ? 0 : 420);
-}
-const pageOf = s => ({ today: Today, plan: PlanPage, words: WordsPage, me: Me })[s];
-// what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
-function renewPage() {
-  clearTimeout(Cab.late);
-  if (!Cab.s || !$('.cab') || S.L) return;
-  const x = document.activeElement;
-  if ((x && /^(?:INPUT|TEXTAREA)$/.test(x.tagName)) || $('.un') || !$('#veil').hidden || $('#cb-main .open')) return void (Cab.late = setTimeout(renewPage, 3000));
-  $('.cab').style.cssText = tv(teacher());
-  if (Cab.s === 'today') { Today.hw = !!Today.work(); if (Today.orb) Today.orb.colors(teacher().o); return Today.text(); }
-  const y = window.scrollY, p = pageOf(Cab.s), m = $('#cb-main');
-  p.close();
-  m.innerHTML = p.html(Cab.s === 'me' ? Me.s : '');
-  tidy(m);
-  p.open();
-  window.scrollTo(0, y);
-}
-document.addEventListener('news', renewPage);
-Object.assign(LAND, {
-  cab(b, v) { Cab.open(v); },
-  'td-len'() { S.len = LENS[(LENS.indexOf(lessonLen()) + 1) % LENS.length]; save(); prepSoon(); Today.text(); },
-  'td-who'() { const t = TEACHERS[(TEACHERS.findIndex(x => x.id === S.teacher) + 1) % TEACHERS.length]; S.teacher = t.id; save(); $('.cab').style.cssText = tv(t); if (Today.orb) { Today.orb.colors(t.o); Today.orb.set('talk', 0.8); setTimeout(() => { if (Today.orb) Today.orb.set('talk', 0.16); }, 420); } Today.text(); },
-  'td-skip'() { Today.hw = !Today.hw; Today.text(); Today.speak(300); },
-  goal(b, v) { Plan.quiet(); S.goal = S.goal === v ? '' : v; save(); Plan.aim(S.goal); prepSoon(); },
-  'goal-next'() { LAND.goal(null, GOALS[(GOALS.findIndex(g => g.id === Plan.goal) + 1) % GOALS.length].id); },
-  lv(b, v) { Plan.quiet(); if (v !== Plan.lv) Plan.level(v); },
-  // a line of the plan opens; its lesson may begin at once
-  'pl-open'(b) {
-    openRow(b.closest('.prw'));
-  },
-  'pl-go'(b) { const k = b.closest('.prw').dataset.k, own = S.own.find(x => x.key === k); wishTo(own ? { own, key: '', talk: false } : { key: k, own: null, talk: false }); ACT.start(); },
-  'pl-shift'(b, v) {
-    const o = $('#pl-sh');
-    S.level = v; S.wish = null; save(); prepSoon();
-    const gone = () => { o.remove(); Plan.level(v); };
-    if (calmMotion()) return gone();
-    o.style.overflow = 'hidden';
-    o.animate([{ height: o.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = gone;
-  },
-  me(b, v) { Me.go(v); },
-  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { S.mem.facts = S.mem.facts.filter(f => f.x !== v); save(); if ($('.me')) Me.names(); }); },
-  // the test once more: it begins like the first lesson, everything else stays
-  retrial() { S.wish = { trial: true }; save(); Gate.open(); },
-  'me-lv'(b, v) { S.level = v; S.wish = null; save(); pickWord(b.parentElement, v); Me.names(); Me.mix(); },
-  'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickWord(b.parentElement, S.goal); Me.names(); },
-  'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); prepSoon(); pickWord(b.parentElement, S.aim); },
-  'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return; b.setAttribute('aria-pressed', String(on)); S.likes = on ? [...l, v] : l; save(); prepSoon(); Me.names(); },
-  'me-len'(b, v) { S.len = Number(v); save(); pickWord(b.parentElement, v); },
-  'me-ans'(b, v) { S.answer = v; save(); pickWord(b.parentElement, v); const p = b.closest('.me-i').querySelector('p'); p.textContent = hang(ansAbout()); },
-  'me-who'(b, v) { S.teacher = v; save(); $('.cab').style.cssText = tv(teacher()); for (const x of b.parentElement.children) x.setAttribute('aria-checked', String(x === b)); Me.names(); },
-  'me-look'(b, v) { S.theme = v; save(); Theme.put(); pickWord(b.parentElement, v); Me.names(); }
-});

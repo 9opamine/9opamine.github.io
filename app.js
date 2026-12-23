@@ -75,10 +75,10 @@ const ACT = {
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
   // the first lesson has a page of its own before it and needs no account; every next one belongs to a student
-  start() {
+  start(b) {
     if (nextLesson() === TRIAL) return Gate.open();
     if (!inside()) return void openEnter();
-    const fly = $('#td') && (S.answer === 'type' ? canHear() : canTalk()) && Today.leave();
+    const fly = b && $('.cab') && (S.answer === 'type' ? canHear() : canTalk()) && Cab.leave(b);
     startLesson();
     if (fly) fly();
   },
