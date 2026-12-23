@@ -114,10 +114,11 @@ const Acc = {
   // each thing by its name: [kind, name, value]; whole: with the reports and marks of a guest
   things(whole) {
     const out = [], at = new Set();
-    for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'mix', 'wish', 'parked']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
+    for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'mix', 'wish', 'parked', 'ava', 'set']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
     if (S.level !== '?') out.push(['pref', 'level', S.level]);
     for (const d of S.dict) out.push(['dict', d.en.toLowerCase(), d]);
     for (const [a, v] of Object.entries(S.verbs)) out.push(['verb', a, v]);
+    for (const [g, v] of Object.entries(S.play)) out.push(['play', g, v]);
     for (const n of S.notes) out.push(['note', String(n.id), n]);
     for (const o of S.own) out.push(['own', o.key, o]);
     for (const f of S.mem.facts) { while (at.has(f.at)) f.at++; at.add(f.at); out.push(['fact', String(f.at), f]); }
@@ -127,7 +128,7 @@ const Acc = {
     if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
     return out;
   },
-  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, packs: {}, answer: 'auto', teacher: 'emma' }); },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: 'emma' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
   mark() { this.sums = Object.fromEntries(this.things().map(([k, id, v]) => [k + '|' + id, this.sum(v)])); this.keep(); },
   keep() { store.set('sums', this.sums); store.set('rev', this.rev); for (const k of KEEP) store.set(k, S[k]); },
@@ -135,9 +136,10 @@ const Acc = {
   apply(items) {
     const into = (list, same, v, front) => { const i = list.findIndex(same); if (v === null) { if (i >= 0) list.splice(i, 1); } else if (i >= 0) Object.assign(list[i], v); else if (front) list.unshift(v); else list.push(v); };
     for (const [kind, id, v] of items) {
-      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else if (KEEP.includes(id)) S[id] = v === null ? { wish: null, parked: [], likes: [], age: 0, met: false }[id] ?? '' : v; }
+      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else if (KEEP.includes(id)) S[id] = v === null ? { wish: null, parked: [], likes: [], age: 0, met: false, set: {} }[id] ?? '' : v; }
       else if (kind === 'know') { if (v === null) delete S.know[id]; else S.know[id] = v; }
       else if (kind === 'verb') { if (v === null) delete S.verbs[id]; else S.verbs[id] = v; }
+      else if (kind === 'play') { if (v === null) delete S.play[id]; else S.play[id] = v; }
       else if (kind === 'dict') into(S.dict, d => d.en.toLowerCase() === id, v, true);
       else if (kind === 'note') into(S.notes, n => String(n.id) === id, v);
       else if (kind === 'own') into(S.own, o => o.key === id, v);
@@ -169,7 +171,7 @@ const Acc = {
     if (!(await this.join())) { if (this.s) { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
     const now = this.things(), sums = {}, put = [];
     for (const [k, id, v] of now) { const n = k + '|' + id, h = sums[n] = this.sum(v); if (this.sums[n] !== h) put.push([k, id, v === undefined ? null : v]); }
-    for (const n of Object.keys(this.sums)) if (!(n in sums) && !/^(?:less|past|day)\|/.test(n)) { const i = n.indexOf('|'); put.push([n.slice(0, i), n.slice(i + 1), null]); }
+    for (const n of Object.keys(this.sums)) if (!(n in sums) && !/^(?:less|past|day|play)\|/.test(n)) { const i = n.indexOf('|'); put.push([n.slice(0, i), n.slice(i + 1), null]); }
     const part = put.slice(0, 300), r = await this.call('sync', { since: this.rev, put: part }, last && JSON.stringify(part).length < 50000);
     if (r.err) { if (r.err !== 'out') { clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 20000); } return; }
     this.last = Date.now();

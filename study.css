@@ -290,7 +290,7 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .gs p.done{opacity:.66}
 .gp{position:relative;display:inline-block;margin:0 .06em;font:inherit;letter-spacing:inherit;color:inherit;vertical-align:baseline}
 .gp>span{display:inline-block;min-width:2.8em;padding:0 .4em;line-height:1.3;border-radius:.42em;text-align:left;font-weight:560;color:rgb(var(--ac));background:rgb(var(--ac)/.2);transition:background-color .3s,box-shadow .3s,color .3s}
-.gp>span:empty::before{content:"\00a0"}
+.gp>span::before{content:"\200b"}
 .gp.now>span{box-shadow:0 0 0 2px rgb(var(--ac));background:none}
 .gp.bad>span{color:var(--bad);box-shadow:0 0 0 2px var(--bad)}
 .gp.ok>span{min-width:0;color:var(--oa);background:rgb(var(--ac))}
