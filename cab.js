@@ -119,37 +119,44 @@ const Today = {
 // phone; in the plan of a phone it lies in the list itself. From place to place it goes, never blinks
 const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
 const Cab = {
-  s: '', wide: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
+  s: '', wide: false, bare: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
   // each page is a screen of its own for the history of the browser
-  as: { today: 'home', plan: 'plan', words: 'words', me: 'me' },
+  as: { today: 'home', plan: 'plan', words: 'words', me: 'me', rep: 'report' },
   html() {
     const wide = this.wide = broad() || lying();
-    return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
-      ${wide ? '' : `<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button>`}
+    return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}${this.bare ? ' data-b' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
+      ${this.bare ? `<header class="cb-t"><button class="en-b" type="button" data-act="home" aria-label="Закрыть">${IC.x}</button>${LOGO}${themeBtn('en-b')}</header>` : wide ? '' : `<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button>`}
       <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
       <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
-      ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
+      ${this.bare ? '' : wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
       <div class="veil fix" id="veil" hidden></div></div>`;
   },
-  open(s = 'today', sub = '') {
+  // live: the page comes with movement although nothing was here before it; bare: without the menu, for a guest
+  open(s = 'today', sub = '', live = false, bare = s === this.s && this.bare) {
+    if ($('.cab') && this.bare !== bare) { this.close(); app.replaceChildren(); }
+    this.bare = bare;
     const first = !$('.cab'), lit = this.lit;
     if (S.wish && S.wish.trial) S.wish = null;
     if (first) { this.close(); Land.close(); screenIn(this.as[s]); this.put(); }
     this.soft = !!lit; this.late = !!(lit && lit.at);
     if (this.late) lit.orb.soft(1900);
-    this.go(s, first, sub);
+    else if (live && lit) { lit.orb.soft(1300); if (lit.live === 'new') lit.orb.at = lit.orb.to = null; }
+    this.go(s, first && !live, sub);
     this.soft = false;
-    if (lit) this.arrive(lit.at);
+    if (lit) this.arrive(lit.at, live);
+    if (lit && lit.live === 'new') softly(lit.c);
     Theme.put();
   },
   // Out of the sign-in: the light is here already, everything else comes to it. at: where the title, the line under it and the button
   // stood, and what they said: then these are the same ones, the title comes down to its place and the button stays under the hand
-  arrive(at) {
+  arrive(at, live) {
     const T = at ? 760 : 220, up = (x, d, y, z = 0) => x && move(x, [{ opacity: 0, transform: `translate3d(${z}px,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, fill: 'backwards' });
     app.classList.remove('in');
     move($('.cb-z'), [{ opacity: 0, transform: 'translate3d(-50%,-20px,0)' }, { opacity: 1, transform: 'translate3d(-50%,0,0)' }], { duration: 760, delay: T + 100, fill: 'backwards' });
     up($('#cb-nav'), T + 200, 40);
     up($('#dk'), T + 200, 0, -60);
+    up($('.cb-t'), T + 100, -20);
+    if (live) return;
     if (!at) { up($('#cb-q'), T, 46); up($('#cb-b'), T + 100, 40); return; }
     const h = $('#cb-h').getBoundingClientRect(), g = $('#cb-go'), b = g.getBoundingClientRect(), soft = { duration: 1300, delay: 260, easing: 'cubic-bezier(.55,0,.1,1)', fill: 'backwards' }, mid = r => r.left + r.width / 2;
     move($('.cab'), [{ backgroundColor: at.gd }, { backgroundColor: getComputedStyle($('.cab')).backgroundColor }], soft);
@@ -174,10 +181,10 @@ const Cab = {
     this.eye.observe($('#cb-p'));
     // the head of a list stays over what goes under it
     (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); }, { passive: true });
-    if (this.wide) Dock.put();
+    if (this.wide && !this.bare) Dock.put();
     // a soft place goes from row to row under the hand
     if (mouse()) {
-      m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro-b')); });
+      m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro-b:not(div)')); });
       m.addEventListener('pointerleave', () => this.under(null));
     }
     this.ro = new ResizeObserver(() => { if ((broad() || lying()) !== this.wide) this.turn(); else { this.size(); this.lens(true); } });
@@ -191,7 +198,7 @@ const Cab = {
   go(s, now, sub = '') {
     const was = this.s, box = $('.cab'), p = pageOf(s);
     if (!now && s === was) { if (sub && sub !== p.at) this.to(sub); else this.up(true); return; }
-    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), lag = was === 'today' ? this.wide ? 190 : 50 : 0;
+    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), lag = this.soft && this.wide ? 420 : was === 'today' ? this.wide ? 190 : 50 : 0;
     if (was && pageOf(was).close) pageOf(was).close();
     if (p.start) p.start(sub);
     const l = p.light();
@@ -199,8 +206,8 @@ const Cab = {
     if (!calm) {
       const aside = this.wide && s === 'today', inner = $('#cb-p').parentElement !== box;
       this.back();
-      this.still([inner ? null : $('#cb-p'), aside ? null : $('#cb-w')], aside || was === 'today' ? null : main, l.b && l.b.length > 0);
-      this.far = this.wide && s === 'today' ? 120 : 0;
+      if (was) this.still([inner ? null : $('#cb-p'), aside ? null : $('#cb-w')], aside || was === 'today' ? null : main, l.b && l.b.length > 0);
+      this.far = this.wide && s === 'today' ? 120 : this.soft ? 240 : 0;
       this.blank();
       clearTimeout(this.tm);
       if (aside) this.tm = setTimeout(() => { if (this.s === 'today') main.replaceChildren(); }, 700);
@@ -209,8 +216,8 @@ const Cab = {
     app.classList.remove('in');
     this.s = s;
     box.dataset.s = s;
-    if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button')) if (b.dataset.v === s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
-    document.title = (s === 'today' ? '' : SECT.find(x => x[0] === s)[1] + ' · ') + BRAND;
+    if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button')) if (b.dataset.v === (p.of || s)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
+    document.title = (s === 'today' ? '' : (p.name || SECT.find(x => x[0] === s)[1]) + ' · ') + BRAND;
     if (s !== 'today' || calm) { main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = p.html(); this.laid(now); }
     this.up();
     this.paint(now, l);
@@ -218,7 +225,7 @@ const Cab = {
     this.size(now);
     if (from) this.glide(from);
     if (r0) this.along(r0);
-    if (this.wide) Dock.sync(s, now);
+    if (this.wide) Dock.sync(p.of || s, now);
   },
   // another part of the same page
   to(sub, past) {
@@ -239,7 +246,7 @@ const Cab = {
     this.paint();
     if (p.open) p.open();
     if (from) { this.glide(from); this.along(r0); }
-    if (this.wide) Dock.sync(this.s);
+    if (this.wide) Dock.sync(p.of || this.s);
   },
   // the address remembers the part that is open
   note(sub) { const h = Nav.paths[S.screen]; if (PREVIEW || !h) return; try { history.replaceState({ s: S.screen, sub }, '', location.pathname + location.search + h + '/' + sub); } catch {} },
@@ -318,7 +325,7 @@ const Cab = {
   },
   hero(l, now) {
     const w = $('#cb-o'), old = w.querySelector('.en-u:not(.go)'), k = l.hero || '';
-    this.show = l.show || 'none';
+    this.show = $('.cab').dataset.m = l.show || 'none';
     this.fit = l.fit || 1;
     if (old && old.dataset.k === k) return void l.set(old, now);
     if (old) { old.classList.add('go'); const a = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 220, fill: 'forwards' }); if (a) a.onfinish = () => old.remove(); else old.remove(); }
@@ -443,6 +450,48 @@ const Cab = {
       const at = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
       d.animate([at(from), at(to)], { duration: 640, easing: 'cubic-bezier(.5,0,.1,1)', fill: 'forwards' }).onfinish = () => { m.style.opacity = ''; setTimeout(() => d.remove(), 60); };
     };
+  },
+  // The lesson is over: its words go out, the ball of the teacher stays where it is until the light of the next page has taken its
+  // place. Answers when that page may be laid
+  async after(L) {
+    const box = $('.call'), q = L.orb, o = q && q.ok && q.ready && q.at;
+    if (!box || calmMotion()) return;
+    const r = box.getBoundingClientRect(), ball = o && o.b > 0.5, c = document.createElement('canvas'), by = Date.now() + 2600, out = (x, ms) => x.animate({ opacity: 0 }, { duration: ms, easing: 'ease-out', fill: 'forwards' });
+    box.classList.add('cb-out');
+    box.inert = true;
+    box.setAttribute('aria-hidden', 'true');
+    c.className = 'cb-i';
+    box.prepend(c);
+    document.body.append(box);
+    for (const x of box.children) if (x !== c && !(o && x === q.c)) out(x, 260);
+    try { await loadScript('glow.js'); } catch {}
+    const g = window.Glow ? new Glow(c) : null;
+    if (g && g.ok) {
+      g.dye(L.t.o); g.mood(L.t.o);
+      g.col = g.want; g.ball = g.ballTo;
+      g.place(ball ? { x: r.left + o.x, y: r.top + o.y, w: o.r * 2, h: o.r * 2, r: o.r, lx: 0, ly: 0, k: o.r / 51, mo: 1 } : { x: -9, y: -9, w: 2, h: 2, r: 1, lx: 0, ly: 0, k: 0, mo: 1 }, true);
+      while (g.ok && !g.ready && Date.now() < by) await new Promise(ok => setTimeout(ok, 30));
+    }
+    if (g && g.ok && g.ready && c.isConnected) { for (const a of c.getAnimations()) a.finish(); this.lit = { c, orb: g, live: ball ? 'ball' : 'new' }; } else if (g) g.end();
+    out(box, 340).onfinish = () => box.remove();
+  },
+  // from the results of the first lesson into the registration: the words go out, the light stays and goes to its place there
+  async on() {
+    const box = $('.cab'), g = this.glow, lit = g && g.ok && g.ready && !calmMotion(), { rep } = Recap;
+    if (box.inert) return;
+    box.inert = true;
+    await loadEnter().catch(() => {});
+    if (!box.isConnected) return;
+    if (typeof Enter === 'undefined') { box.inert = false; return void openEnter({ mode: 'new' }); }
+    if (lit) {
+      for (const x of ['.cb-t', '#cb-o', '#cb-q', '#cb-b', '#cb-m']) $(x).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
+      await new Promise(ok => setTimeout(ok, 190));
+      if (!box.isConnected) return;
+      this.glow = null;
+      Enter.lit = { c: $('#cb-light'), orb: g, y: window.scrollY, gd: getComputedStyle(box).backgroundColor };
+    }
+    Enter.open(() => Enter.in('new'));
+    Enter.back = () => openReport(rep);
   },
   close() {
     if (!this.s) return;
@@ -596,7 +645,7 @@ function inView(li) {
   const step = now => {
     if (stop.signal.aborted) return;
     if (!li.isConnected || !li.classList.contains('open') || now - from > 1100) return end();
-    const r = li.getBoundingClientRect(), low = Cab.wide ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, d = Math.min(r.bottom - low, r.top - up);
+    const r = li.getBoundingClientRect(), low = Cab.wide || Cab.bare ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, d = Math.min(r.bottom - low, r.top - up);
     if (d > 0.5) box.scrollBy({ top: calmMotion() ? d : Math.max(1, d * 0.24), behavior: 'instant' });
     requestAnimationFrame(step);
   };
@@ -611,7 +660,8 @@ function openRow(li, box = li.closest('.ro')) {
   Cab.under(null);
   if (on) inView(li);
 }
-const pageOf = s => ({ today: Today, plan: PlanPage, words: WordsPage, me: Me })[s];
+// the results of a lesson are a file of their own (report.js)
+const pageOf = s => s === 'rep' ? Recap : ({ today: Today, plan: PlanPage, words: WordsPage, me: Me })[s];
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
   clearTimeout(Cab.late);
@@ -627,7 +677,7 @@ function renewPage() {
   if (Cab.s !== 'today') { Cab.back(); Cab.head(true); $('#cb-main').innerHTML = p.html(); Cab.laid(true); }
   Cab.paint();
   if (p.open) p.open();
-  if (Cab.wide) { m.scrollTop = y; Dock.sync(Cab.s); } else window.scrollTo(0, y);
+  if (Cab.wide) { m.scrollTop = y; Dock.sync(p.of || Cab.s); } else window.scrollTo(0, y);
 }
 document.addEventListener('news', renewPage);
 Object.assign(LAND, {

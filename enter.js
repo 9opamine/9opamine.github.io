@@ -155,7 +155,7 @@ function wrongText(r) {
 
 // ---------- the scene ----------
 const Enter = {
-  mail: '', pw: '',
+  mail: '', pw: '', lit: null,
   html() {
     return `<div class="screen ent" style="${tv(teacher())}"><i class="en-p" id="ent-pn"></i><canvas class="en-l" id="ent-l" aria-hidden="true"></canvas><i class="en-k" id="ent-k"></i>
       <button class="en-b en-x" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
@@ -172,6 +172,10 @@ const Enter = {
     landStop();
     screenIn(back ? 'guard' : 'enter');
     app.innerHTML = this.html();
+    // the light has come along from the results of the first lesson: its place is taken before anything is drawn
+    const lit = this.lit, y = lit && lit.y;
+    this.lit = null;
+    if (lit) { const c = lit.c; c.id = 'ent-l'; c.className = 'en-l'; c.style.cssText = ''; $('#ent-l').replaceWith(c); $('.ent').classList.add('gl'); }
     toTop();
     document.title = `${back ? 'Защита' : 'Вход'} · ${BRAND}`;
     this.back = back || null;
@@ -179,7 +183,8 @@ const Enter = {
     this.miss = 0;
     this.sized = false;
     this.end = new AbortController();
-    this.orb = window.Glow ? new Glow($('#ent-l')) : null;
+    if (lit) { this.orb = lit.orb; this.orb.shift(-y); this.orb.mood(''); this.sized = true; }
+    else this.orb = window.Glow ? new Glow($('#ent-l')) : null;
     const f = $('#ent-m'), s = { signal: this.end.signal };
     f.addEventListener('submit', () => this.send());
     // a tap on a button keeps the keyboard of the phone open
@@ -191,6 +196,11 @@ const Enter = {
     Theme.tone = ['#efeff3', '#000000'];
     Theme.put();
     flow(this.run);
+    if (!lit) return;
+    const up = (x, d, y) => move($(x), [{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: d, fill: 'backwards' });
+    app.classList.remove('in');
+    move($('.ent'), [{ backgroundColor: lit.gd }, { backgroundColor: getComputedStyle($('.ent')).backgroundColor }], { duration: 520 });
+    up('.en-t', 60, -18); up('#ent-q', 110, 34); up('#ent-m', 170, 46);
   },
   stop() {
     this.run = null;

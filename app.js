@@ -30,28 +30,21 @@ function toggleAcc(b, now) {
     x.querySelector('.ac-p').inert = !me;
   }
 }
-// ---------- after a lesson ----------
-// the results and the homework are in files of their own (loadStudy). They are asked for ahead; if they are not here yet, the
-// teacher's light waits for them on an empty screen
-async function openStudy(put, name, label) {
-  if (!study.on) {
-    const t = setTimeout(() => { screenIn(name); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML(label)}</div>`; }, S.screen === 'call' || !S.screen ? 0 : 160);
-    try { await loadStudy(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть страницу. Проверь интернет и попробуй ещё раз: всё сохранено.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
-    clearTimeout(t);
-  }
+// ---------- the screens that are files of their own ----------
+// They are asked for ahead; if one is not here yet, the teacher's light waits for it on an empty screen
+async function openPart(load, put, name, label, ms = 160) {
+  const t = setTimeout(() => { screenIn(name); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML(label)}</div>`; }, S.screen ? ms : 0);
+  try { await load(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть страницу. Проверь интернет и попробуй ещё раз: всё сохранено.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
+  clearTimeout(t);
   put();
 }
-const openReport = (rep, fresh = false, at = '') => openStudy(() => renderReport(rep, fresh, at), 'report', 'Готовлю итоги урока');
+const openStudy = (put, name, label) => study.on ? put() : openPart(loadStudy, put, name, label);
 const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
-
-// the way in is a file of its own as well, and so is everything about the protection of the account
+// the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
-async function openEnter(o = {}) {
-  const t = setTimeout(() => { screenIn('enter'); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML('Открываю вход')}</div>`; }, S.screen ? 260 : 0);
-  try { await loadEnter(); } catch { clearTimeout(t); renderHome(); return void openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть вход. Проверь интернет и попробуй ещё раз.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
-  clearTimeout(t);
-  Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note));
-}
+const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
+const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
+const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
@@ -325,6 +318,6 @@ else {
   try { note = sessionStorage.getItem('note') || ''; sessionStorage.removeItem('note'); } catch {}
   if (note && !inside() && !location.hash.startsWith('#in=')) openEnter({ mode: 'in', note });
   // the talk after the registration was broken off: it goes on from the same question
-  else if (inside() && !S.met && !S.history.some(h => !h.trial) && !location.hash) loadEnter().then(() => Enter.open(() => Enter.meet()), () => Nav.route());
+  else if (inside() && !S.met && !S.history.some(h => !h.trial) && /^(#login)?$/.test(location.hash)) loadEnter().then(() => Enter.open(() => Enter.meet()), () => Nav.route());
   else Nav.route();
 }

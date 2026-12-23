@@ -295,8 +295,10 @@ const CARD_KIND = { ink: 'Рисунок', rule: 'Правило', table: 'Та�
 const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
 const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
+// a word between two stars is the one that matters: the model writes so everywhere, the board marks it in sentences only
+const unstar = x => String(x ?? '').replace(/\*+/g, '');
 function titleHTML(x) {
-  const m = String(x).match(/^(.{2,40}?)\s*:\s+(.+)$/);
+  const m = (x = unstar(x)).match(/^(.{2,40}?)\s*:\s+(.+)$/);
   return m ? `${txt(m[1])}<span class="soft"><span class="vh">: </span>${txt(m[2])}</span>` : txt(x);
 }
 const marked = x => txt(x).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/\*/g, '');
@@ -305,7 +307,7 @@ const rowsHTML = (rows, cls = '') => `<dl class="pr${cls}">${rows.map(([a, b, c]
 function linesHTML(lines) {
   // two columns only when every line has a short name of its own; otherwise the lines stay sentences
   const r = lines.map(x => String(x).match(/^([^→:—()]{1,18}?)\s*(?:→|—|:)\s+(.+)$/));
-  return r.length < 2 || r.some(m => !m) ? `<ul class="ls">${lines.map(x => `<li>${txt(x)}</li>`).join('')}</ul>` : rowsHTML(r.map(m => [txt(m[1]), txt(m[2])]), r.every(m => m[1].length <= 22 && m[2].length <= 22) ? ' ax' : '');
+  return r.length < 2 || r.some(m => !m) ? `<ul class="ls">${lines.map(x => `<li>${marked(x)}</li>`).join('')}</ul>` : rowsHTML(r.map(m => [txt(unstar(m[1])), marked(m[2])]), r.every(m => m[1].length <= 22 && m[2].length <= 22) ? ' ax' : '');
 }
 function sceneRow(x) {
   const s = String(x).trim(), m = s.match(/^([^:()]{1,24}):\s*(.+)$/);
@@ -319,9 +321,9 @@ const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
-    case 'rule': return `<h3>${titleHTML(it.title)}</h3>${linesHTML(it.lines)}${it.example ? `<p class="ex">${txt(it.example)}</p>` : ''}${hookHTML(it.hook)}`;
+    case 'rule': return `<h3>${titleHTML(it.title)}</h3>${linesHTML(it.lines)}${it.example ? `<p class="ex">${marked(it.example)}</p>` : ''}${hookHTML(it.hook)}`;
     case 'scene': return `${it.title ? `<h3>${txt(it.title)}</h3>` : ''}${rowsHTML((it.lines || []).map(sceneRow), ' sc')}`;
-    case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${txt(x)}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${txt(unstar(x))}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(unstar(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'task': case 'q': {
       const show = it.k === 'task' && !it.open && it.answer, ok = s.state === 'ok', fill = show && fin && /_{2,}/.test(it.prompt) && it.kind !== 'translate' ? it.answer : '';
       const opts = it.options.length ? optsHTML(it, s, copy) : '';

@@ -1,0 +1,94 @@
+/* The results of a lesson: a page in the frame of a student (cab.css). In the light stands the score or the level, beside it or
+   under it the list: what the teacher says, the mistakes, the new words. */
+.cab[data-s=rep]{--ph:min(56svh,440px)}
+/* the score: a ring of as many parts as there were tasks, the right ones are dark, and how many of them in the middle */
+.rc-o{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+.rc-o>*{grid-area:1/1}
+.rc-o path{transition-delay:calc(var(--n)*var(--g,60ms))}
+.rc-n{font-size:calc(min(96cqh,66cqw)*.43);line-height:1;font-weight:320;letter-spacing:-.07em;padding-right:.06em;font-variant-numeric:tabular-nums;font-feature-settings:"ss01","tnum"}
+
+/* what the teacher says: the first sentence is large, the felt pen goes over the main words */
+.rc-t{position:relative;isolation:isolate;padding:2px var(--pd) 28px}
+.rc-t p{font-size:17px;line-height:1.42;letter-spacing:-.02em;color:var(--ink2);text-wrap:pretty}
+.rc-t .rc-l{font-size:clamp(21px,6.1vw,26px);line-height:1.26;font-weight:440;letter-spacing:-.038em;color:var(--ink)}
+.rc-t p+p{margin-top:12px}
+.rc-t .pens .p-hl{stroke:rgb(from var(--blue) r g b/.19)}
+[data-theme=dark] .rc-t .pens .p-hl{stroke:rgb(from var(--blue) r g b/.42)}
+.ro-n .rc-t>p{animation:roIn .8s calc(120ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+.ro-n .rc-t>p+p{animation-delay:calc(190ms + var(--in,0ms))}
+.rc .rc-t+.ro-r::before{opacity:1}
+.rc .ro-b>span{font-size:.94em}
+/* rows whose text may need more than one line */
+.rc :is(.rc-h,.rc-e,.rc-w) .ro-b{height:auto;min-height:var(--rw);padding-block:13px}
+.rc :is(.rc-h,.rc-e,.rc-w) .ro-b :is(b,span){white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:pretty}
+.rc :is(.rc-h,.rc-e) .ro-b b{line-height:1.28}
+.rc .rc-h .ro-b{grid-template-columns:21px minmax(0,1fr);align-items:baseline}
+
+/* a mistake: the wrong word is underlined with a red wave; pressed, its letters fall down and the right one is there in green */
+.rc .rc-e .ro-b{grid-template-columns:21px minmax(0,1fr) auto;align-items:baseline}
+.rc-e .ro-b>i{transform:translateY(.02em)}
+.rc-e .ro-b>i svg{align-self:center;color:var(--ok);transform:translateY(.16em)}
+.rc-e .ro-b u,.rc-w .ro-b u{display:grid;place-items:center;align-self:center;width:24px;height:24px;color:rgb(from var(--ink) r g b/.38);transition:color .25s,transform .45s var(--spring)}
+.rc-e .ro-b u svg,.rc-w .ro-b u svg{width:22px;height:22px}
+.rc-e .ro-b:active u{transform:scale(.8)}
+.rc-x{text-decoration:underline wavy rgb(from var(--bad) r g b/.9) 1.6px;-webkit-text-decoration:underline wavy var(--bad);text-underline-offset:.24em;text-decoration-skip-ink:none}
+.rc-g{color:var(--ok)}
+.rc-e .ro-o{padding-left:calc(var(--pd) + 32px)}
+.rc-f{position:absolute;inset:0;z-index:2;pointer-events:none;font-weight:500;color:var(--ink)}
+.rc-f i{position:absolute;font-style:normal;text-align:center;white-space:pre;will-change:transform,opacity}
+
+/* a new word: in the dictionary or not */
+.rc .rc-w .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.rc .rc-w .ro-b>span{text-align:left}
+.rc-w u svg{grid-area:1/1;transition:opacity .25s,transform .5s var(--spring)}
+.rc-w u svg:last-child,.rc-w [aria-pressed=false] u svg:first-child{opacity:0;transform:scale(.3) rotate(-30deg)}
+.rc-w [aria-pressed=false] u svg:last-child{opacity:1;transform:none}
+.rc-w [aria-pressed=true] u{color:var(--ink)}
+.rc-w .ro-b :is(b,span){transition:opacity .3s}
+.rc-w [aria-pressed=false] :is(b,span){opacity:.42}
+
+/* was it useful */
+.rc .rc-u .ro-b{height:calc(var(--rw) + 14px)}
+.rc .rc-u .ro-b>span{display:flex;gap:var(--gp);overflow:visible}
+.rc-u .k-s[aria-pressed=true]{background:var(--solid);color:var(--on)}
+.rc-u .en-i{--fc:var(--k2)}
+.rc-u .en-i>i{background:var(--gd)}
+
+/* the talk, line by line */
+.rc-s{display:grid;gap:13px;max-height:min(60svh,640px);overflow:hidden auto;overscroll-behavior:contain;outline:0;padding-bottom:4px}
+.ro-o .rc-s p{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:10px;align-items:baseline;font-size:17px;line-height:1.36}
+.rc-s i{font-style:normal;font-size:.88em;color:rgb(from var(--ink) r g b/.42)}
+.rc-s .rc-b span{color:var(--ink);font-weight:520}
+.rc-s small{display:block;margin-top:2px;font-size:.88em;line-height:1.35;font-weight:400;color:rgb(from var(--ink) r g b/.5)}
+/* what was drawn */
+.rc-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--gp)}
+.rc-p figure{margin:0;overflow:hidden;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 1px rgb(from var(--ink) r g b/.09)}
+.rc-p img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.rc-p figcaption{padding:0 16px 14px;font-size:15px;letter-spacing:-.014em;color:#0b0b0db3;text-align:center}
+
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){
+.cab[data-s=rep]{--ph:min(50svh,560px)}
+.rc-t{padding-bottom:38px}.rc-t p{font-size:20px}.rc-t .rc-l{font-size:32px}
+.rc :is(.rc-e,.rc-h) .ro-b{grid-template-columns:24px minmax(0,1fr) auto}.ro-o .rc-s p{grid-template-columns:72px minmax(0,1fr);font-size:20px}
+.rc-e .ro-o{padding-left:calc(var(--pd) + 35px)}
+}
+.cab[data-w] .rc-t{padding:calc(2*var(--u)) var(--pd) calc(34*var(--u))}
+.cab[data-w] .rc-t p{font-size:calc(19*var(--u))}
+.cab[data-w] .rc-t .rc-l{font-size:calc(29*var(--u))}
+.cab[data-w] .rc-t p+p{margin-top:calc(14*var(--u))}
+.cab[data-w] .rc :is(.rc-h,.rc-e,.rc-w) .ro-b{height:auto;padding-block:calc(14*var(--u))}
+.cab[data-w] .rc .ro-b>span{text-align:right}
+.cab[data-w] .rc .rc-w .ro-b>span{text-align:left}
+.cab[data-w] .rc :is(.rc-h,.rc-e) .ro-b{grid-template-columns:calc(27*var(--u)) minmax(0,1fr) auto}
+.cab[data-w] .rc .rc-h .ro-b{grid-template-columns:calc(27*var(--u)) minmax(0,1fr)}
+.cab[data-w] .rc .rc-w .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.cab[data-w] .rc .rc-u .ro-b{height:calc(var(--rw) + 14*var(--u))}
+.cab[data-w] :is(.rc-e,.rc-w) .ro-b u{width:calc(26*var(--u));height:calc(26*var(--u))}
+.cab[data-w] :is(.rc-e,.rc-w) .ro-b u svg{width:calc(23*var(--u));height:calc(23*var(--u))}
+.cab[data-w] .rc-e .ro-o{padding-left:calc(var(--pd) + 40*var(--u))}
+.cab[data-w] .ro-o .rc-s p{grid-template-columns:calc(74*var(--u)) minmax(0,1fr);font-size:calc(18.5*var(--u))}
+.cab[data-w] .rc-s{gap:calc(14*var(--u));max-height:none}
+.cab[data-w] .rc-p{grid-template-columns:repeat(auto-fill,minmax(calc(210*var(--u)),1fr))}
+.cab[data-w] .rc-p figcaption{font-size:calc(16*var(--u))}
+@media (hover:hover){.rc-e .ro-b:hover u,.rc-w .ro-b:hover u{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.ro-n .rc-t>p{animation:none}}

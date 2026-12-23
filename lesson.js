@@ -1228,6 +1228,8 @@ function startLesson(early, text = S.answer === 'type') {
   if (!trial && L.pack) stageCards(L, L.stage);
   if (text) openType('', 'say', { quiet: true });
   wake(true);
+  // the page that comes after the lesson is asked for ahead
+  setTimeout(() => { if (S.L === L) loadReport().catch(() => {}); }, 15000);
   const { models, vad } = early || { models: loadModels(), vad: loadVad() };
   const go = async () => {
     if (!L.text) {
@@ -1431,10 +1433,12 @@ function endLesson(how) {
   S.parked = [...new Set([...L.parked, ...(full ? S.parked.filter(p => !L.review.includes(p)) : S.parked)])].slice(0, 8);
   { const w = L.wished ? S.wish : null; if (real || full) planAfter(L, rep, full); if (w) S.wish = w; }
   save();
+  const go = real ? Cab.after(L) : null;
   S.L = null;
   document.body.classList.remove('in-call');
-  if (real) { S.report = rep; openReport(rep, true); } else renderHome();
-  window.scrollTo(0, 0);
+  if (!real) { renderHome(); window.scrollTo(0, 0); return; }
+  S.report = rep;
+  go.catch(() => {}).then(() => { if (S.L || S.screen !== 'call') return; openReport(rep, true); window.scrollTo(0, 0); });
 }
 const sheet = (role, title, body, buttons) => `<div class="sheet" role="${role}" aria-modal="true" aria-labelledby="shh"><h3 id="shh">${title}</h3><p>${body}</p>${buttons}</div>`;
 function openVeil(html) { const v = $('#veil'); if (!v) return; v.innerHTML = html; tidy(v); v.hidden = false; }

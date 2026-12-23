@@ -26,7 +26,6 @@
 | [Scroll Reveal Paragraph](https://smoothui.dev/docs/components/scroll-reveal-paragraph) | рассказ о Studella на главной | `land.js`, `land.css` | smoothui, MIT |
 | [Undo Row](https://smoothui.dev/docs/components/undo-row) | возврат удалённого слова | `words.js`, `cab.css` | smoothui, MIT |
 | [Soft Dock](https://smoothui.dev/docs/components/soft-dock) | меню слева на компьютере | `dock.js`, `cab.css` | smoothui, MIT |
-| [Liquid Cluster](https://smoothui.dev/docs/components/liquid-cluster) | подпункты меню каплями | `dock.js`, `cab.css` | smoothui, MIT |
 | [Flow Hint](https://smoothui.dev/docs/components/flow-hint) | подпись, которая перетекает между пунктами | `dock.js`, `cab.css` | smoothui, MIT |
 | [OTP Slots](https://smoothui.dev/docs/components/otp-slots) | код из письма | `enter.js`, `enter.css` | smoothui, MIT |
 | [Meadow Type](https://smoothui.dev/docs/components/meadow-type) | имя из цветов после регистрации | `meadow.js`, `meet.css` | smoothui, MIT |

@@ -120,7 +120,7 @@ function sumWork(rep) {
 let Work = null;
 const teacherOf = rep => TEACHERS.find(x => x.id === rep.teacher) || teacher();
 // what one part leaves behind when another picture comes
-function partStop() { if (Work.tr) { Work.tr.stop(); Work.tr = null; } if (Work.rec) { Work.rec.stop(true); Work.rec = null; } if (Work.talk && Work.talk.a) { Work.talk.a.pause(); Work.talk.a = null; } if (Work.tick) { clearInterval(Work.tick); Work.tick = 0; } readerStop(); closeDeck(); Say.stop(); Work.sc.mode('wait'); }
+function partStop() { if (Work.tr) { Work.tr.stop(); Work.tr = null; } if (Work.rec) { Work.rec.stop(true); Work.rec = null; } if (Work.talk && Work.talk.a) { Work.talk.a.pause(); Work.talk.a = null; } if (Work.tick) { clearInterval(Work.tick); Work.tick = 0; } closeDeck(); Say.stop(); Work.sc.mode('wait'); }
 function workStop() { if (!Work) return; clearTimeout(Work.t); partStop(); Work.sc.end(); document.body.classList.remove('doing'); Work = null; }
 const homeHead = () => [LOGO, `${themeBtn()}<button class="ib" data-act="home" aria-label="Закрыть">${IC.x}</button>`];
 const partHead = name => [`<button class="ib" data-act="hk-list" aria-label="К списку заданий">${IC.chevL}</button><h1 class="hs-n">${name}</h1>`, '<p class="hk-c"></p>'];

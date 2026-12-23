@@ -29,9 +29,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const loaded = {};
 const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
-// what comes after a lesson: its results, the homework, the repetition of words. The files come together and run one after another
+// what is done between the lessons: the homework, the repetition of words. The files come together and run one after another
 const study = { on: false };
-const loadStudy = () => { const f = ['flow.js', 'report.js', 'train.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('study.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
+const loadStudy = () => { const f = ['pen.js', 'train.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('study.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
 const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
@@ -84,6 +84,7 @@ const Nav = {
     const h = location.hash;
     if (h === '#start' && nextLesson() === TRIAL) return Gate.open();
     if (h === '#homework') return openHomework();
+    if (h === '#report' && S.history.length) return void openReport(S.history[0]);
     // back from Google or Apple: what they have sent stays neither in the address nor in the history
     if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
     if (h === '#login' && !inside()) return void openEnter();
@@ -100,8 +101,8 @@ window.addEventListener('popstate', () => {
   Nav.route();
 });
 // the pages of a student have one frame; without it "home" is the main page
-const CABS = ['home', 'plan', 'words', 'me'];
-function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && (S.screen === 'enter' || S.screen === 'guard') && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'report') readerStop(); if (S.screen === 'homework' && name !== 'homework') { workStop(); readerStop(); } if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+const CABS = ['home', 'plan', 'words', 'me', 'report'];
+function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
@@ -345,13 +346,14 @@ async function trText(text, context) {
 
 // ---------- tap a word: its translation, and the dictionary ----------
 const inDict = en => S.dict.some(d => d.en.toLowerCase() === String(en || '').toLowerCase());
-function addWord(en, ru, ex) {
+// rep: the lesson the word is taken from, when that is over already
+function addWord(en, ru, ex, rep) {
   en = String(en || '').trim().slice(0, 80);
   ru = String(ru || '').trim().slice(0, 120);
   if (!en || inDict(en)) return false;
   const L = S.L;
   // a word that is taken in a lesson lies in the dictionary under this lesson
-  S.dict.unshift({ en, ru, ex: String(ex || '').trim().slice(0, 200), at: Date.now(), box: 0, seen: 0, ...(L && !PREVIEW ? { lt: L.lesson.t, lat: day0(Date.now()) } : {}) });
+  S.dict.unshift({ en, ru, ex: String(ex || '').trim().slice(0, 200), at: Date.now(), box: 0, seen: 0, ...(rep ? { lt: rep.title, lat: day0(rep.at) } : L && !PREVIEW ? { lt: L.lesson.t, lat: day0(Date.now()) } : {}) });
   if (S.dict.length > 800) S.dict.length = 800;
   save();
   return true;

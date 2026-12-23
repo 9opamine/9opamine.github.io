@@ -1,8 +1,8 @@
 'use strict';
 // The menu of a computer: a channel of liquid at the left edge with a place for every page. A drop lies on the page that is open.
-// It runs to the place under the hand, and the parts of that page flow out of it one after another; pressed, it goes along the
-// channel with the hand. After "Soft Dock", "Liquid Cluster" and "Flow Hint" of SmoothUI (MIT, see LICENSES.md), but the liquid
-// is not a blurred picture here: its outline is worked out exactly, so it is sharp on every screen and the same in every browser.
+// It runs to the place under the mouse, and the name of that page flows out of it; pressed, it goes along the channel with the
+// hand. After "Soft Dock" and "Flow Hint" of SmoothUI (MIT, see LICENSES.md), but the liquid is not a blurred picture here: its
+// outline is worked out exactly, so it is sharp on every screen and the same in every browser.
 
 // ---------- the outline of a liquid ----------
 // list: drops on one line, { l, r, h }: where the round ends have their middles and half the height. Drops that are near hold
@@ -56,11 +56,11 @@ class Sprung {
 }
 
 const Dock = {
-  // cur: the page that is open, on: the place whose parts are shown, -1 when none
+  // cur: the page that is open, on: the place whose name is shown, -1 when none
   el: null, cur: 0, on: -1,
   html() {
     return `<nav class="dock" id="dk" aria-label="Разделы"><button class="dk-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня"><svg viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></button>
-      <div class="dk-n" id="dk-n"><svg class="dk-r" aria-hidden="true"><path/></svg>${SECT.map(([id, x, ic]) => `<button class="dk-i" type="button" data-act="cab" data-v="${id}" aria-label="${x}">${ic}</button>`).join('')}<svg class="dk-g" aria-hidden="true"><path/></svg><div class="dk-l" aria-hidden="true">${SECT.map(x => `<i>${x[2]}</i>`).join('')}</div><div class="dk-o" id="dk-o"></div></div>
+      <div class="dk-n" id="dk-n"><svg class="dk-r" aria-hidden="true"><path/></svg>${SECT.map(([id, x, ic]) => `<button class="dk-i" type="button" data-act="cab" data-v="${id}" aria-label="${x}">${ic}</button>`).join('')}<svg class="dk-g" aria-hidden="true"><path/></svg><div class="dk-l" aria-hidden="true">${SECT.map(x => `<i>${x[2]}</i>`).join('')}</div><div class="dk-o" id="dk-o" aria-hidden="true">${SECT.map(x => `<b>${x[1]}</b>`).join('')}</div></div>
       ${themeBtn('dk-t')}</nav>`;
   },
   put() {
@@ -68,31 +68,26 @@ const Dock = {
     this.el = $('#dk');
     this.items = [...n.querySelectorAll('.dk-i')];
     this.marks = [...n.querySelector('.dk-l').children];
-    this.chain = $('#dk-o');
+    this.names = [...$('#dk-o').children].map(b => ({ b, o: new Sprung(0, 420, 38) }));
     this.y = new Sprung(0, 430, 33);
+    // how far the name has flowed out, and the half height of what has
+    this.r = new Sprung(0, 330, 29);
+    this.t = new Sprung(9, 330, 30);
     this.off = this.items.map(() => new Sprung(0, 380, 34));
-    this.drops = [];
-    this.lens = new Sprung(0, 420, 34);
-    this.on = -1; this.drag = null; this.eat = false; this.id = 0; this.shut = true;
+    this.on = -1; this.drag = null; this.eat = false; this.id = 0;
     this.fit(true);
     // the hand of a mouse
-    n.addEventListener('pointerover', e => {
-      if (e.pointerType !== 'mouse' || this.drag) return;
-      const i = this.items.indexOf(e.target.closest('.dk-i'));
-      if (i >= 0) this.near(i); else clearTimeout(this.tm);
-      this.over = e.target.closest('.dk-o button');
-      this.aim();
-    });
-    n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.drag) { this.over = null; this.away(240); } });
+    n.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && !this.drag) { const i = this.items.indexOf(e.target.closest('.dk-i')); if (i >= 0) this.near(i); } });
+    n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.drag) this.away(120); });
     // the drop is taken and drawn along the channel
-    n.addEventListener('pointerdown', e => { this.finger = e.pointerType !== 'mouse'; const b = e.target.closest('.dk-i'); if (!b || e.button) return; this.eat = false; this.drag = { id: e.pointerId, y: e.clientY, on: false }; try { b.setPointerCapture(e.pointerId); } catch {} });
+    n.addEventListener('pointerdown', e => { const b = e.target.closest('.dk-i'); if (!b || e.button) return; this.eat = false; this.drag = { id: e.pointerId, y: e.clientY, on: false, to: this.items.indexOf(b), pen: e.pointerType === 'mouse' }; try { b.setPointerCapture(e.pointerId); } catch {} });
     n.addEventListener('pointermove', e => {
       const d = this.drag;
-      if (!d || d.id !== e.pointerId) return;
-      if (!d.on && Math.abs(e.clientY - d.y) < 6) return;
+      if (!d || d.id !== e.pointerId || (!d.on && Math.abs(e.clientY - d.y) < 6)) return;
+      const y = e.clientY - n.getBoundingClientRect().top;
       d.on = true;
-      const y = e.clientY - n.getBoundingClientRect().top, i = this.nearest(y);
-      if (i !== this.on) this.show(i);
+      d.to = this.nearest(y);
+      if (d.pen && d.to !== this.on) this.show(d.to);
       this.y.to = Math.max(this.at[0], Math.min(this.at[this.at.length - 1], y));
       this.wake();
     });
@@ -103,23 +98,20 @@ const Dock = {
       if (!d.on) return;
       this.eat = true;
       setTimeout(() => { this.eat = false; }, 60);
-      const r = n.getBoundingClientRect(), i = this.on;
-      if (e.type === 'pointerup' && e.clientX < r.right + 60 && i >= 0) { this.y.to = this.at[i]; this.wake(); LAND.cab(this.items[i], SECT[i][0]); } else this.hide();
-      if (this.finger) this.held = true; else if (!n.matches(':hover')) this.away(500);
+      if (e.type === 'pointerup' && e.clientX < n.getBoundingClientRect().right + 60) { this.y.to = this.at[d.to]; this.wake(); LAND.cab(this.items[d.to], SECT[d.to][0]); } else this.hide();
+      if (!n.matches(':hover')) this.away(300);
     };
     n.addEventListener('pointerup', drop);
     n.addEventListener('pointercancel', drop);
-    n.addEventListener('click', e => { if (this.eat && e.target.closest('.dk-i')) { e.stopPropagation(); e.preventDefault(); return; } const i = this.items.indexOf(e.target.closest('.dk-i')); if (i >= 0 && this.finger) { this.show(i); this.held = true; } }, true);
-    // the keyboard: a place that has the focus shows its parts, they come next
-    n.addEventListener('focusin', e => { const i = this.items.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { if (e.target.nextElementSibling !== this.chain) e.target.after(this.chain); this.show(i); } });
-    n.addEventListener('focusout', e => { if (this.on >= 0 && !n.contains(e.relatedTarget) && !n.matches(':hover') && !this.finger) this.hide(); });
-    n.addEventListener('keydown', e => { if (e.key === 'Escape' && this.on >= 0) { e.stopPropagation(); const b = this.items[this.on]; if (this.chain.contains(document.activeElement)) b.focus(); this.hide(); } });
-    document.addEventListener('pointerdown', this.out = e => { if (this.held && this.box && !this.box.contains(e.target)) { this.held = false; this.hide(); } });
+    n.addEventListener('click', e => { if (this.eat && e.target.closest('.dk-i')) { e.stopPropagation(); e.preventDefault(); } }, true);
+    // the keyboard: a place that has the focus shows its name
+    n.addEventListener('focusin', e => { const i = this.items.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) this.show(i); });
+    n.addEventListener('focusout', e => { if (!n.contains(e.relatedTarget) && !n.matches(':hover')) this.hide(); });
     this.ro = new ResizeObserver(() => this.fit());
     this.ro.observe(n);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (this.el && this.el.isConnected && this.on >= 0) this.show(this.on, true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (this.el && this.el.isConnected && this.on >= 0) this.show(this.on); });
   },
-  close() { if (!this.el) return; clearTimeout(this.tm); cancelAnimationFrame(this.id); this.ro.disconnect(); document.removeEventListener('pointerdown', this.out); this.el = this.box = null; this.on = -1; this.id = 0; this.held = false; },
+  close() { if (!this.el) return; clearTimeout(this.tm); cancelAnimationFrame(this.id); this.ro.disconnect(); this.el = this.box = null; this.on = -1; this.id = 0; },
   // the sizes follow the window: a place is 62 units high
   fit(now) {
     const h = this.items[0].offsetHeight;
@@ -129,130 +121,75 @@ const Dock = {
     this.x = this.box.offsetWidth / 2 + (parseFloat(getComputedStyle(this.box).paddingLeft) || 0) / 2;
     this.at = this.items.map(b => b.offsetTop + h / 2);
     this.y.jump(this.at[this.on >= 0 ? this.on : this.cur]);
-    if (this.on >= 0) this.show(this.on, true); else this.draw();
+    this.draw();
   },
   nearest(y) { return this.at.reduce((a, v, i) => Math.abs(v - y) < Math.abs(this.at[a] - y) ? i : a, 0); },
-  // the page has changed, or a part of it
+  // the page has changed
   sync(s, now) {
     if (!this.el) return;
     this.cur = Math.max(0, SECT.findIndex(x => x[0] === s));
     this.items.forEach((b, i) => { if (i === this.cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    if (this.on >= 0) return this.show(this.on, false, true);
-    if (now) { this.y.jump(this.at[this.cur]); this.draw(); } else { this.y.to = this.at[this.cur]; this.wake(); }
+    if (this.on >= 0) return;
+    this.y.to = this.at[this.cur];
+    if (now) { this.y.jump(this.y.to); this.draw(); } else this.wake();
   },
-  near(i) { clearTimeout(this.tm); if (this.on === i) return; if (this.on < 0) this.tm = setTimeout(() => this.show(i), 50); else this.show(i); },
+  near(i) { clearTimeout(this.tm); if (this.on < 0) this.tm = setTimeout(() => this.show(i), 40); else if (this.on !== i) this.show(i); },
   away(ms) { clearTimeout(this.tm); this.tm = setTimeout(() => this.hide(), ms); },
-  // The parts of a page flow out of the drop. If others are out already, the liquid only takes another shape
-  show(i, now, same) {
+  // the name of a page flows out of the drop; from one place to the next the liquid only takes another length
+  show(i) {
     clearTimeout(this.tm);
-    const [id, name] = SECT[i], p = pageOf(id), subs = p.subs ? p.subs() : [], cur = i === this.cur ? p.at : null, c = this.chain, u = this.u, was = this.on, first = !this.drops.length;
-    const key = id + subs.map(x => x[0]).join();
-    if (!(same && c._k === key)) {
-      if (!first && !now && c.firstChild) { const g = c.cloneNode(true); g.removeAttribute('id'); g.inert = true; g.classList.add('go'); c.after(g); setTimeout(() => g.remove(), 170); }
-      c._k = key;
-      c.innerHTML = `<button type="button" tabindex="-1" data-act="cab" data-v="${id}"><b>${name}</b></button>${subs.map(([v, x]) => `<button type="button" data-act="cab" data-v="${id}" data-sub="${v}"><span>${x}</span></button>`).join('')}<i class="dk-w" aria-hidden="true"><b>${name}</b>${subs.map(x => `<span>${x[1]}</span>`).join('')}</i>`;
-      this.said = [...c.querySelectorAll('button')];
-      this.twin = [...c.querySelector('.dk-w').children];
-    }
+    const u = this.u;
     this.on = i;
-    c.inert = false;
-    // where every drop comes to rest
-    const h = 21 * u, gap = 3 * u;
-    let x = 28 * u + gap;
-    const to = this.said.map((b, n) => { const w = Math.max(2 * h, Math.ceil(b.firstElementChild.offsetWidth) + 34 * u), o = { l: x + h, r: x + w - h, h }; const a = x - (n ? gap / 2 : gap + 6 * u); b.style.left = a + 'px'; b.style.width = w + (n ? gap : gap * 1.5 + 6 * u) + 'px'; b._x = x + w / 2; b.firstElementChild.style.left = b._x - a + 'px'; x += w + gap; return o; });
-    this.wide = x + 6 * u;
-    const last = this.drops.length ? this.drops[this.drops.length - 1] : null, t = performance.now();
-    this.home = to;
-    to.forEach((o, n) => {
-      let d = this.drops[n];
-      if (!d) { d = this.drops[n] = { l: new Sprung(last ? last.l.x : 0, 330, 29), r: new Sprung(last ? last.r.x : 0, 330, 29), h: new Sprung(last ? last.h.x : 9 * u, 330, 30), from: t + (first ? n * 24 : n * 12) }; }
-      d.gone = false;
-      d.l.to = o.l; d.r.to = o.r; d.h.to = o.h;
-      if (now) { d.l.jump(o.l); d.r.jump(o.r); d.h.jump(o.h); d.from = 0; }
-    });
-    // what is not needed any more goes into the last one
-    this.drops.slice(to.length).forEach(d => { const o = to[to.length - 1]; d.gone = true; d.l.to = d.r.to = o.r; d.h.to = 12 * u; });
-    const k = subs.findIndex(x => String(x[0]) === String(cur)) + 1;
-    c.classList.toggle('mark', k > 0);
-    this.said.forEach((b, n) => { if (n === k && k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    if (k) { if (same && was === i && this.lens.set) this.lens.to = k; else this.lens.jump(k); this.lens.set = true; } else this.lens.set = false;
-    if (!same || first) { this.over = null; this.born = now ? 0 : t + (first ? 60 : 50); }
+    this.r.to = this.names[i].b.offsetWidth + 29 * u;
+    this.t.to = 21 * u;
+    this.names.forEach((n, k) => { n.o.to = k === i ? 1 : 0; });
     if (!this.drag || !this.drag.on) this.y.to = this.at[i];
-    if (now) this.y.jump(this.at[i]);
-    if (first && !now && was < 0 && Math.abs(this.y.x - this.at[i]) > this.h * 0.6) for (const d of this.drops) d.from += 70;
-    this.items.forEach((b, n) => { this.off[n].to = Math.sign(n - i) * 4 * u; });
-    this.aim();
-    if (now) this.draw(); else this.wake();
+    this.off.forEach((o, n) => { o.to = Math.sign(n - i) * 4 * u; });
+    this.wake();
   },
-  // the drop under the hand is a little larger
-  aim() { if (this.on < 0) return; const u = this.u; this.said.forEach((b, n) => { const d = this.drops[n]; if (d) { d.h.to = (b === this.over ? 23.5 : 21) * u; } }); this.wake(); },
   hide() {
     clearTimeout(this.tm);
-    if (this.on < 0) return;
+    if (this.on < 0 && this.y.to === this.at[this.cur]) return;
     this.on = -1;
-    this.chain.inert = true;
-    this.chain._k = '';
-    this.chain.classList.remove('mark');
-    this.lens.set = false;
-    this.dead = performance.now();
-    const n = this.drops.length;
-    this.drops.forEach((d, i) => { d.gone = true; d.from = performance.now() + (n - 1 - i) * 14; d.l.to = d.r.to = 0; d.h.to = 9 * this.u; for (const s of [d.l, d.r, d.h]) { s.k = 420; s.c = 37; } });
+    this.r.to = 0;
+    this.t.to = 9 * this.u;
+    this.names.forEach(n => { n.o.to = 0; });
     this.off.forEach(o => { o.to = 0; });
     if (!this.drag) this.y.to = this.at[this.cur];
     this.wake();
   },
   wake() {
-    if (calmMotion()) { this.y.jump(this.y.to); this.lens.jump(this.lens.to); this.off.forEach(o => o.jump(o.to)); this.drops = this.drops.filter(d => !d.gone); for (const d of this.drops) for (const s of [d.l, d.r, d.h]) s.jump(s.to); if (this.on < 0) this.chain.replaceChildren(); return this.draw(); }
+    const all = [this.y, this.r, this.t, ...this.off, ...this.names.map(n => n.o)];
+    if (calmMotion()) { for (const s of all) s.jump(s.to); return this.draw(); }
     if (this.id) return;
     let last = 0;
     const tick = t => {
       if (!this.el || !this.el.isConnected) { this.id = 0; return; }
       const dt = Math.min(0.034, last ? (t - last) / 1000 : 0.016) / 4;
-      last = t;
       let go = false;
-      for (let i = 0; i < 4; i++) {
-        go = this.y.step(dt) || go;
-        go = this.lens.step(dt) || go || (this.on >= 0 && t < this.born + 140);
-        for (const o of this.off) go = o.step(dt) || go;
-        for (const d of this.drops) { if (d.from > t) { go = true; continue; } for (const s of [d.l, d.r, d.h]) go = s.step(dt) || go; }
-      }
-      this.drops = this.drops.filter(d => !(d.gone && Math.abs(d.l.x - d.l.to) < 1.5 && Math.abs(d.r.x - d.r.to) < 1.5));
-      if (this.on < 0 && !this.drops.length && this.chain.firstChild) this.chain.replaceChildren();
+      last = t;
+      for (let i = 0; i < 4; i++) for (const s of all) go = s.step(dt) || go;
       this.draw();
       this.id = go ? requestAnimationFrame(tick) : 0;
     };
     this.id = requestAnimationFrame(tick);
   },
   draw() {
-    const u = this.u, y = this.y.x, X = this.x, n = this.box, at = this.at.map((v, i) => v + this.off[i].x);
+    const u = this.u, y = this.y.x, X = this.x, n = this.box, at = this.at.map((v, i) => v + this.off[i].x), out = Math.max(0, this.r.x);
     // the channel swells round every place and round the drop
     n.querySelector('.dk-r path').setAttribute('d', liquidPath(liquid([{ l: at[0], r: at[at.length - 1], h: 12 * u }, ...at.map(v => ({ l: v, r: v, h: 20 * u })), { l: y, r: y, h: 32 * u }], 13 * u, 1.4 * u), true));
     n.querySelector('.dk-r').style.transform = `translate3d(${X}px,0,0)`;
     this.items.forEach((b, i) => { const t = `translate3d(0,${this.off[i].x.toFixed(2)}px,0)`; b.firstElementChild.style.transform = t; this.marks[i].firstElementChild.style.transform = t; });
     // the drop with what has flowed out of it; in a quick run it is drawn out along its way
-    const s = Math.min(0.14, Math.abs(this.y.v) / 5200), g = n.querySelector('.dk-g'), list = [{ l: 0, r: 0, h: 28 * u }, ...this.drops.map(d => ({ l: Math.min(d.l.x, d.r.x), r: Math.max(d.l.x, d.r.x), h: d.h.x }))];
+    const s = Math.min(0.14, Math.abs(this.y.v) / 5200), g = n.querySelector('.dk-g'), list = [{ l: 0, r: 0, h: 28 * u }];
+    if (out > 2 * u) list.push({ l: Math.min(out, 34 * u), r: Math.max(out, 34 * u), h: Math.max(6 * u, this.t.x) });
     g.firstElementChild.setAttribute('d', liquidPath(liquid(list, 19 * u, 1.3 * u)));
     g.style.transform = `translate3d(${X}px,${y.toFixed(2)}px,0) scale(${(1 - s * 0.5).toFixed(4)},${(1 + s).toFixed(4)})`;
     n.querySelector('.dk-l').style.clipPath = `circle(${(27.5 * u).toFixed(1)}px at ${X}px ${y.toFixed(2)}px)`;
-    // the words ride on their drops
-    const c = this.chain;
-    c.style.transform = `translate3d(${X}px,${y.toFixed(2)}px,0)`;
-    if (!this.said || !this.chain.firstChild) return;
-    const mid = this.said.map((b, i) => { const d = this.drops[i]; return d ? (d.l.x + d.r.x) / 2 : 0; }), now = performance.now(), old = calmMotion() || !this.born ? 1 : Math.max(0, Math.min(1, (now - this.born) / 130));
-    this.said.forEach((b, i) => {
-      const x = b.firstElementChild, far = Math.min(1, Math.abs(mid[i] - b._x) / (34 * u)), o = this.on < 0 ? Math.max(0, 1 - (now - this.dead) / 90) * (b._o || 0) : (1 - far) * (1 - far) * (1 + 2 * far) * old;
-      if (this.on >= 0) b._o = o;
-      x.style.opacity = this.twin[i].style.opacity = o.toFixed(3);
-      x.style.transform = `translate3d(calc(-50% + ${(mid[i] - b._x).toFixed(2)}px),-50%,0)`;
-      this.twin[i].style.transform = `translate3d(calc(-50% + ${mid[i].toFixed(2)}px),-50%,0)`;
-    });
-    if (this.on < 0) return;
-    // the light place under the part that is open: it goes from drop to drop
-    if (!this.lens.set) return;
-    const v = Math.max(1, Math.min(this.said.length - 1, this.lens.x)), a = this.drops[Math.floor(v)], b = this.drops[Math.ceil(v)], q = v - Math.floor(v);
-    if (!a || !b) return;
-    const mix = (p, r) => p + (r - p) * q, l = mix(a.l.x - a.h.x, b.l.x - b.h.x) + 4 * u, r = mix(a.r.x + a.h.x, b.r.x + b.h.x) - 4 * u, seen = mix(this.said[Math.floor(v)]._o || 0, this.said[Math.ceil(v)]._o || 0), h = Math.max(0, mix(a.h.x, b.h.x) - 4 * u) * seen, z = (r - l) / 2 * (1 - (0.7 + 0.3 * seen)), k = c.querySelector('.dk-w'), H = this.h / 2;
-    k.style.width = this.wide + 'px';
-    k.style.clipPath = `inset(${(H - h).toFixed(2)}px ${(this.wide - r + z).toFixed(2)}px ${(H - h).toFixed(2)}px ${(l + z).toFixed(2)}px round ${h.toFixed(2)}px)`;
+    // the name rides on it
+    const o = n.querySelector('.dk-o');
+    o.style.transform = `translate3d(${X + 36 * u}px,${y.toFixed(2)}px,0)`;
+    o.style.clipPath = `inset(-40px ${(400 * u - Math.max(0, out - 22 * u)).toFixed(1)}px -40px 0)`;
+    this.names.forEach(({ b, o }, i) => { b.style.opacity = Math.max(0, Math.min(1, o.x)).toFixed(3); b.style.transform = `translate3d(${((1 - o.x) * (i === this.on ? -10 : 6) * u).toFixed(2)}px,-50%,0)`; });
   }
 };
