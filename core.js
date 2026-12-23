@@ -74,7 +74,7 @@ const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c,
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', about: '#about' },
+  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', about: '#about', owner: '#owner' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
@@ -89,6 +89,7 @@ const Nav = {
     if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
+    if (h === '#owner' && inside()) return void openOwner();
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score)$/.test(h) && inside()) return Cab.open('plan');
