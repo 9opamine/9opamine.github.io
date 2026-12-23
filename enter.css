@@ -30,6 +30,9 @@
 .en-a::before{content:"";position:absolute;inset:-7px -16px;border-radius:22px;background:var(--k1);opacity:0;transform:scale(.94);transition:opacity .25s,transform .4s var(--spring)}
 .en-a.bad::before{opacity:1;transform:none}
 .en-a.bad{color:var(--red)}
+/* two lines of it fill the place: with its plate it is as wide as the fields, and on a phone it keeps away from the edges of the light */
+.en-a.bad{max-width:calc(100% - 32px)}
+@media (max-width:559px){.en-a.bad{max-width:calc(100% - 8px)}.en-a.bad::before{inset:-7px -12px}}
 
 /* the answer */
 .en-f{grid-area:f;display:grid;gap:var(--gp);margin-top:var(--gp);min-width:0}
@@ -184,6 +187,7 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 .en-x{grid-area:o;align-self:start;justify-self:start;margin:8px 0 0 8px}
 .en-bk .en-x{visibility:visible}
 .en-q{padding:0 14px 18px}
+.en-a.bad::before{inset:-4px -16px;border-radius:18px}
 .en-f{align-content:center;margin:0}
 .en-ask .en-f{align-content:stretch;grid-template-rows:minmax(0,1fr) auto}
 .en-ask .en-g{align-content:center}

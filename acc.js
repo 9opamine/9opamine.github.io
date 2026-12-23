@@ -2,7 +2,8 @@
 // The account on this device. What is known here is a copy: the server decides who this is and what is theirs.
 // The page holds a key that cannot be taken out of the browser. With it the page asks for a pass that lives ten minutes and
 // is never written down, so a copy of the storage of this browser opens nothing.
-const API = location.hostname === '9opamine.github.io' ? SERVER : location.origin;
+// The site asks the server of the accounts, a preview brings a server of its own along.
+const API = location.hostname === '9opamine.github.io' ? 'https://studella-api.nazarpodvusochkui.workers.dev' : location.origin;
 
 // a small safe of the browser for the key; without one (some private windows) the key lives as long as the page
 const Vault = {
@@ -11,13 +12,17 @@ const Vault = {
     return this.p || (this.p = new Promise((ok, no) => {
       const r = indexedDB.open('studella', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('k');
-      r.onsuccess = () => ok(r.result);
+      r.onsuccess = () => { r.result.onclose = () => { this.p = null; }; ok(r.result); };
       r.onerror = r.onblocked = () => no(r.error);
+      // one that does not answer at all is shut, too
+      setTimeout(() => no(Object.assign(new Error('late'), { late: true })), 3000);
     }));
   },
   async run(mode, f) { const db = await this.db(); return new Promise((ok, no) => { const t = db.transaction('k', mode), r = f(t.objectStore('k')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); },
-  async get(k) { if (this.mem[k]) return this.mem[k]; try { return await this.run('readonly', s => s.get(k)); } catch { return undefined; } },
-  async put(k, v) { this.mem[k] = v; try { await this.run('readwrite', s => s.put(v, k)); } catch {} },
+  // Safari loses its safe now and then while the page sleeps: it is opened once more. A safe that stays shut is an error, not an
+  // empty safe
+  async get(k) { if (this.mem[k]) return this.mem[k]; for (let i = 0; ; i++) try { return await this.run('readonly', s => s.get(k)); } catch (e) { this.p = null; if (i || (e && e.late)) throw e; } },
+  async put(k, v) { this.mem[k] = v; for (let i = 0; i < 2; i++) try { return void await this.run('readwrite', s => s.put(v, k)); } catch (e) { this.p = null; if (e && e.late) return; } },
   async drop(k) { delete this.mem[k]; try { await this.run('readwrite', s => s.delete(k)); } catch {} }
 };
 const b64url = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -25,19 +30,23 @@ const unb64url = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/
 const EC = { name: 'ECDSA', namedCurve: 'P-256' };
 
 const Acc = {
-  me: PREVIEW ? null : store.get('acc', null), s: store.get('sess', ''), a: '', until: 0, off: 0, rev: store.get('rev', 0), sums: store.get('sums', null) || {}, last: 0,
+  // how: the things of this student are still on their way, 1 from a guest to the server, 2 from the server to here
+  me: PREVIEW ? null : store.get('acc', null), s: store.get('sess', ''), a: '', until: 0, off: 0, shut: 0, kept: false, how: store.get('join', 0), rev: store.get('rev', 0), sums: store.get('sums', null) || {}, last: 0,
   // the public half of this device's key; the other half never leaves the browser
   async key() {
-    let k = await Vault.get('key');
+    let k = null;
+    try { k = await Vault.get('key'); } catch {}
     if (!k) { k = await crypto.subtle.generateKey(EC, false, ['sign', 'verify']); await Vault.put('key', k); }
     const j = await crypto.subtle.exportKey('jwk', k.publicKey);
     return { kty: j.kty, crv: j.crv, x: j.x, y: j.y };
   },
   async send(name, body, pass, last) {
-    const r = await fetch(`${API}/api/${name}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(pass ? { authorization: 'Bearer ' + pass } : {}) }, body: JSON.stringify(body), referrerPolicy: 'no-referrer', cache: 'no-store', credentials: 'omit', keepalive: !!last });
-    let j = {};
-    try { j = await r.json(); } catch { j = { err: 'server' }; }
-    return j;
+    // a server that is silent is no server: the page does not wait for ever
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), /^(?:sync|adopt|all)$/.test(name) ? 60000 : 25000);
+    try {
+      const r = await fetch(`${API}/api/${name}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(pass ? { authorization: 'Bearer ' + pass } : {}) }, body: JSON.stringify(body), referrerPolicy: 'no-referrer', cache: 'no-store', credentials: 'omit', keepalive: !!last, signal: stop.signal }), x = await r.text();
+      try { return JSON.parse(x); } catch { return { err: 'server' }; }
+    } finally { clearTimeout(t); }
   },
   // a request of anybody
   async ask(name, body = {}) { try { return await this.send(name, body); } catch { return { err: 'net' }; } },
@@ -59,7 +68,9 @@ const Acc = {
     return this.wait || (this.wait = this.renew().finally(() => { this.wait = null; }));
   },
   async renew() {
-    const k = await Vault.get('key');
+    // a safe that cannot be opened now puts nobody out; when it stays so, there is no other way than to come in anew
+    let k;
+    try { k = await Vault.get('key'); this.shut = 0; } catch { if (++this.shut < 5) return { err: 'net' }; }
     if (!k) { this.gone(); return { err: 'out' }; }
     for (let i = 0; i < 3; i++) {
       const at = Date.now() + this.off, g = b64url(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k.privateKey, new TextEncoder().encode(`renew.${this.s}.${at}`))), r = await this.send('renew', { t: this.s, at, g });
@@ -75,38 +86,58 @@ const Acc = {
 
   // ---------- in and out ----------
   async took(r) {
+    // the first lesson has been in another tab of this browser: it goes into the account too
+    if (!this.s && !S.trial && store.get('trial', false)) for (const k of KEEP) S[k] = store.get(k, S[k]);
     this.s = r.s; this.a = r.a; this.until = Date.now() + 600000; this.rev = 0; this.sums = {};
     store.set('sess', r.s);
+    this.kept = store.get('sess', '') === r.s;
     this.card(r.acc);
     if (r.name && !S.name) S.name = r.name;
-    store.set('join', r.fresh ? 1 : 2);
-    await this.join();
+    store.set('join', this.how = r.fresh ? 1 : 2);
     return r;
   },
   // the first lesson, the words and the level of a guest become part of the account. Until the server has taken them nothing else is sent, so they never write over an older account
-  async join() {
-    const how = store.get('join', 0), j = how ? await this.call('adopt', { list: this.things(true) }) : null;
-    if (!how) return true;
+  join() { return this.how ? this.due || (this.due = this.meld().catch(() => false).finally(() => { this.due = null; })) : Promise.resolve(true); },
+  async meld() {
+    const all = () => { const l = this.things(true); return [l, new Map(l.map(([k, id, v]) => [k + '|' + id, this.sum(v)]))]; }, [list, was] = all(), j = await this.call('adopt', { list });
     if (!j.items) return false;
-    if (how === 2) this.empty();
-    this.apply(j.items);
+    // what a new student has said here while the answer was on its way is newer than the answer
+    const now = all()[1], newer = new Set(this.how === 1 ? [...now.keys()].filter(n => now.get(n) !== was.get(n)) : []);
+    if (this.how === 2) this.empty();
+    this.apply(j.items.filter(([k, id]) => !newer.has(k + '|' + id)));
     this.rev = j.rev;
     if (j.trial) S.trial = true;
-    store.set('join', 0);
+    store.set('join', this.how = 0);
     this.mark();
+    for (const n of newer) delete this.sums[n];
+    document.dispatchEvent(new Event('news'));
     return true;
   },
   // the account is closed or taken back from another device: nothing of the student stays here. The key of the device does stay
   // when the student has only gone out: by it the server knows this device again and asks for no letter
   gone(quiet, all) {
     if (!this.me && !this.s) return;
+    const own = store.get('sess', '') === this.s;
     this.me = null; this.s = this.a = '';
     clearTimeout(this.t);
-    try { for (const k of Object.keys(localStorage)) if (k.startsWith('live.') && !['live.theme', 'live.model', 'live.models', 'live.tmodel', 'live.tmodels', 'live.pmodels'].includes(k)) localStorage.removeItem(k); } catch {}
+    // somebody else is in here by now: what lies in the storage is theirs
+    if (own) try { for (const k of Object.keys(localStorage)) if (k.startsWith('live.') && !['live.theme', 'live.model', 'live.models', 'live.tmodel', 'live.tmodels', 'live.pmodels'].includes(k)) localStorage.removeItem(k); } catch {}
     (all ? Vault.drop('key') : Promise.resolve()).then(() => {
-      if (!quiet) try { sessionStorage.setItem('note', 'Сеанс завершён. Войди снова, чтобы продолжить.'); } catch {}
+      if (!quiet) try { sessionStorage.setItem('note', 'Сеанс завершён. Войди снова: твои уроки и\u00a0слова сохранены.'); } catch {}
       location.replace(location.pathname);
     });
+  },
+  // Another tab may have come in or gone out. This one follows; true: the page begins anew
+  look() {
+    const s = store.get('sess', ''), who = t => { try { return JSON.parse(atob(t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).u; } catch { return ''; } };
+    // a lesson is not broken off: it goes on to its end, only nothing of it is written down in the storage of the other one
+    if (PREVIEW || S.L || (!s && this.s && !this.kept)) return false;
+    // the same student has come in once more over there: the new session is good for this tab as well
+    if (this.s && s && s !== this.s && who(s) === who(this.s)) { this.s = s; this.a = ''; return false; }
+    // or a guest has had the first lesson in the other tab
+    if (s === this.s && (s || S.screen !== 'home' || store.get('trial', S.trial) === S.trial)) return false;
+    location.replace(location.pathname);
+    return true;
   },
   async leave() { await Promise.race([this.sync(), new Promise(r => setTimeout(r, 2500))]); try { if (this.s) await Promise.race([this.call('leave', {}), new Promise(r => setTimeout(r, 2500))]); } catch {} this.gone(true); },
 
@@ -189,11 +220,16 @@ const Acc = {
     if (news.some(([k]) => k !== 'pref') || news.some(([k, id]) => k === 'pref' && !part.some(p => p[1] === id))) document.dispatchEvent(new Event('news'));
   }
 };
-// another tab of this browser has come in or gone out: this one follows
-if (!PREVIEW) window.addEventListener('storage', e => { if (e.key === 'live.sess' && (e.newValue ? !Acc.s && /^(?:home|enter)$/.test(S.screen) : !!Acc.s && !S.L)) location.replace(location.pathname); });
 if (!PREVIEW) {
+  Acc.kept = !!Acc.s;
+  // The storage belongs to whoever is in now. A tab that was left open by a guest or by another student writes nothing into it:
+  // the next visit would take these things for theirs, and what is missing among them would be deleted from their account
+  const put = store.set;
+  store.set = (k, v) => { if (k === 'sess' || store.get('sess', '') === Acc.s) put(k, v); };
+  window.addEventListener('storage', e => { if (e.key === 'live.sess' || e.key === null) Acc.look(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) Acc.look(); });
   if (Acc.s) setTimeout(() => Acc.sync(), 300);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) Acc.sync(true); else if (Date.now() - Acc.last > 45000) Acc.sync(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Acc.sync(true); else if (!Acc.look() && Date.now() - Acc.last > 45000) Acc.sync(); });
   window.addEventListener('online', () => Acc.sync());
 }
 // whose pages these are: without an account there is only the main page and the first lesson

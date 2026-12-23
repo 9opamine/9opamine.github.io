@@ -127,17 +127,25 @@ class Otp {
 }
 
 // ---------- words for what went wrong ----------
-const waitText = n => n > 90 ? `${Math.ceil(n / 60)} ${nWord(Math.ceil(n / 60), 'минуту', 'минуты', 'минут')}` : `${Math.max(1, Math.ceil(n))} ${nWord(Math.max(1, Math.ceil(n)), 'секунду', 'секунды', 'секунд')}`;
+function waitText(n) {
+  const [k, ...w] = n > 5400 ? [n / 3600, 'час', 'часа', 'часов'] : n > 90 ? [n / 60, 'минуту', 'минуты', 'минут'] : [n, 'секунду', 'секунды', 'секунд'], x = Math.max(1, Math.ceil(k));
+  return `${x}\u00a0${nWord(x, ...w)}`;
+}
+// not about what has been typed: it stays as it is, and nothing is painted red
+const ASIDE = /^(?:net|server|often|full|post|off|out)$/;
 function wrongText(r) {
-  const tries = n => `${nWord(n, 'Осталась', 'Осталось', 'Осталось')} ${n} ${nWord(n, 'попытка', 'попытки', 'попыток')}.`;
+  const tries = n => `${nWord(n, 'Осталась', 'Осталось', 'Осталось')} ${n} ${nWord(n, 'попытка', 'попытки', 'попыток')}.`, soon = `через ${waitText(r.wait || 3600)}`;
   return {
-    net: 'Нет связи с сервером. Проверь интернет и попробуй ещё раз.',
+    net: navigator.onLine === false ? 'Нет интернета. Проверь связь и\u00a0попробуй ещё раз.' : 'Сервер не\u00a0отвечает. Проверь интернет или попробуй чуть позже.',
+    server: 'Сервер сейчас не\u00a0отвечает. Попробуй чуть позже.',
+    full: `Письма на\u00a0сегодня закончились. ${Enter.hello && (Enter.hello.ways || {}).google ? `Войди через Google или попробуй ${soon}.` : `Попробуй ${soon}, прогресс сохранён.`}`,
+    late: 'Прошло много времени. Войди ещё раз.',
     mail: 'Проверь адрес: кажется, в\u00a0нём ошибка.',
     off: 'Вход по почте сейчас недоступен.',
     post: 'Письмо не отправилось. Попробуй ещё раз.',
     often: `Слишком много попыток. Подожди ${waitText(r.wait || 60)}.`,
     slow: `Слишком много попыток. Подожди ${waitText(r.wait || 60)}.`,
-    code: `Код не подошёл.${r.left ? ' ' + tries(r.left) : ''}`,
+    code: r.left === 0 ? 'Код не подошёл, попытки закончились. Запроси новый.' : `Код не подошёл.${r.left ? ' ' + tries(r.left) : ''}`,
     old: 'Этот код больше не действует. Запроси новый.',
     pass: 'Почта или пароль не подходят.',
     wrong: 'Пароль не подходит.',
@@ -195,6 +203,7 @@ const Enter = {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#veil').hidden) ACT['ent-x'](); }, s);
     Theme.tone = ['#efeff3', '#000000'];
     Theme.put();
+    if (!back && !inside()) Wire.seen('enter');
     flow(this.run);
     if (!lit) return;
     const up = (x, d, y) => move($(x), [{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: d, fill: 'backwards' });
@@ -503,19 +512,23 @@ const Enter = {
     if (b && !code) { b.disabled = true; b.classList.add('busy'); }
     if (this.otp) this.otp.busy(true);
     // a quick answer needs no sign of waiting
-    const t = setTimeout(() => { if (this.orb) this.orb.wait(true); }, 220), r = await o.check(v) || {};
+    const t = setTimeout(() => { if (this.orb) this.orb.wait(true); }, 220), at = Date.now();
+    let r = await o.check(v) || {};
+    // the line has broken: a code is asked about once more by itself, the server gives the same answer again
+    for (let i = 0; i < 2 && r.err === 'net' && this.otp && Date.now() - at < 9000 && this.step === s; i++) { this.say('Связь прервалась. Пробуем ещё раз'); await new Promise(ok => setTimeout(ok, 1200 + i * 1800)); if (this.step === s) r = await o.check(v) || {}; }
     clearTimeout(t);
     if (this.orb) this.orb.wait(false);
     if (this.step !== s || !this.run) return;
     this.busy = false;
     if (b) b.classList.remove('busy');
+    if (r.err === 'late') return s.ok({ go: 'late' });
     if (r.err) {
-      const x = this.field.querySelector(o.f === 'both' && r.err !== 'mail' ? '#ent-p' : 'input:not(.vh)'), row = x && x.closest('.en-i');
-      if (this.otp) this.otp.bad(); else if (row) { row.classList.add('bad'); move(row, [0, -7, 6, -4, 2, 0].map(x => ({ transform: `translate3d(${x}px,0,0)` })), { duration: 400, easing: 'linear' }); }
+      const x = this.field.querySelector(o.f === 'both' && r.err !== 'mail' ? '#ent-p' : 'input:not(.vh)'), row = x && x.closest('.en-i'), aside = ASIDE.test(r.err);
+      if (this.otp && aside && o.tick) { this.otp.busy(false); this.held = this.otp.v; o.tick(); } else if (this.otp) this.otp.bad(); else if (row && !aside) { row.classList.add('bad'); move(row, [0, -7, 6, -4, 2, 0].map(x => ({ transform: `translate3d(${x}px,0,0)` })), { duration: 400, easing: 'linear' }); }
       if (this.orb) this.orb.flash(true);
       this.say(wrongText(r), true);
       if (b && !code) b.disabled = false;
-      if (x && (mouse() || this.field.contains(document.activeElement))) { x.focus({ preventScroll: true }); if (o.f === 'both') x.select(); }
+      if (x && !aside && (mouse() || this.field.contains(document.activeElement))) { x.focus({ preventScroll: true }); if (o.f === 'both') x.select(); }
       return;
     }
     s.ok({ v, r });
@@ -622,20 +635,20 @@ const Enter = {
     // the first talk comes right after the code: its files are asked for now
     loadStyle('meet.css').catch(() => {}); loadScript('meet.js').catch(() => {}); loadScript('meadow.js').catch(() => {});
     const a = await this.slots({ to: this.mail, got, back: 'mail', first: () => this.letter(this.mail, this.pw), check: async v => Acc.ask('enter', { mail: this.mail, code: v, pass: this.pw, key: await Acc.key() }) });
-    return a.go ? null : this.second(a.r);
+    return a.go || a.err ? null : this.second(a.r);
   },
   // the second step, when it is needed: a letter on a new device, or the application with codes for who has added it
   async second(r) {
     if (!r.need) return r;
-    const key = await Acc.key(), check = v => Acc.ask('second', { p: r.p, code: v, key, pass: this.pw || undefined });
+    const key = await Acc.key(), check = v => Acc.ask('second', { p: r.p, code: v, key, pass: this.pw || undefined }), late = { note: wrongText({ err: 'late' }) };
     if (r.need === 'mail') {
       const a = await this.slots({ to: this.mail, sub: 'Новое устройство. ', got: r, back: 'in', first: () => Acc.ask('second/again', { p: r.p, key }), check });
-      return a.go ? null : a.r;
+      return a.go === 'late' || a.err ? late : a.go ? null : a.r;
     }
     for (let spare = false; ;) {
       const a = await this.ask({ f: spare ? 'spare' : 'app', h: spare ? 'Запасной|код' : 'Код из|приложения', sub: spare ? 'Каждый код срабатывает один раз' : 'Открой приложение с\u00a0кодами на\u00a0телефоне', back: 'in', b: spare ? 'Войти' : '', low: [[spare ? 'Код из\u00a0приложения' : 'Запасной код', 'other']], check });
       if (a.go === 'other') { spare = !spare; continue; }
-      return a.go ? null : a.r;
+      return a.go === 'late' ? late : a.go ? null : a.r;
     }
   },
   // six digits of a letter. first() sends it, got: it is on its way already. A new one can be sent after a while
@@ -644,11 +657,13 @@ const Enter = {
     const sent = sub + (to ? `${sub ? 'Код отправили' : 'Отправили код'} на\u00a0${to}` : 'Отправили код на\u00a0почту');
     for (let n = 0; ; n++) {
       let until = 0;
+      this.held = '';
       const wait = { ic: 'again', soft: true, v: 'again' };
-      const tick = () => { const k = Math.ceil((until - Date.now()) / 1000); if (k > 0) return this.btn({ ...wait, x: `Новый код через ${mmss(k * 1000)}`, off: true }, true); clearInterval(this.tick); this.btn({ ...wait, x: 'Отправить новый код' }); };
-      const p = this.ask({ f: 'code', h: 'Проверь|почту', sub: r ? sent : 'Отправляем код', still: n > 0, low, back, check, b: 'Отправляем код', ic: 'again', soft: true, off: true, bv: 'again' });
+      // a whole code that could not be asked about waits in its places: the button asks once more
+      const tick = () => { if (this.busy) return; if (this.held && this.otp && this.otp.v === this.held) return this.btn({ x: 'Проверить код' }); const k = Math.ceil((until - Date.now()) / 1000); if (k > 0) return this.btn({ ...wait, x: `Новый код через ${mmss(k * 1000)}`, off: true }, true); clearInterval(this.tick); this.btn({ ...wait, x: 'Отправить новый код' }); };
+      const p = this.ask({ f: 'code', h: 'Проверь|почту', sub: r ? sent : 'Отправляем код', still: n > 0, low, back, check, tick, b: 'Отправляем код', ic: 'again', soft: true, off: true, bv: 'again' });
       if (!r) r = await first();
-      if (r.err && !n && r.err !== 'often') return r;
+      if (r.err === 'late' || (r.err && !n && r.err !== 'often')) return r;
       // the letter did not go out: the reason, and in a moment one more try
       if (r.err) { this.say(wrongText(r), true); until = Date.now() + Math.min(r.wait || 8, 60) * 1000; }
       else { this.step.o.sub = sent; this.say(sent); until = Date.now() + (r.wait || 45) * 1000; if (r.letter) this.post(r.letter); }
@@ -671,30 +686,53 @@ const Enter = {
     const b = $('#ent-go');
     if (b && !ring) this.btn({ x: 'Готово', ic: 'check' }); else if (b) { move(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }); b.disabled = true; }
     await Acc.took(r);
+    // the first lesson goes to the server, or everything of an old student comes from there. Nobody waits for the first
+    const slow = setTimeout(() => { if (this.run === run) this.busyLook(r.fresh ? 'Создаём|аккаунт' : 'Загружаем|уроки', false); }, 1600);
+    await Promise.race([Acc.join(), new Promise(ok => setTimeout(ok, r.fresh ? 5000 : 25000))]);
+    clearTimeout(slow);
     if (ring) await ring;
     if (this.run !== run) return;
+    if (this.orb) this.orb.wait(false);
+    if (!(await this.whole())) return;
     // a new student is asked a few questions first
     if (!S.met && !S.history.some(h => !h.trial)) return this.meet();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     this.home();
   },
+  // An old student on a new device: until the lessons and the words have come nothing is asked, or the talk would begin anew
+  // and write over what is there already. True when everything is here
+  async whole() {
+    const run = this.run;
+    while (Acc.how === 2 && Acc.s) {
+      const p = this.ask({ h: 'Связь|прервалась', sub: 'Уроки и\u00a0слова в\u00a0целости, осталось их\u00a0загрузить', b: 'Попробовать ещё раз', ic: 'again', check: async () => await Acc.join() ? {} : { err: 'net' } }), step = this.step, stop = new AbortController();
+      // they may come by themselves in the meantime
+      document.addEventListener('news', () => { if (!Acc.how) step.ok({}); }, { signal: stop.signal });
+      await p;
+      stop.abort();
+      if (this.run !== run) return false;
+    }
+    return true;
+  },
   // the first talk: a file of its own
   async meet() {
     const run = this.run;
+    // the page was opened anew before the things of an old student had come
+    if (Acc.how === 2) { this.busyLook('Загружаем|уроки'); await Promise.race([Acc.join(), new Promise(ok => setTimeout(ok, 15000))]); if (this.run !== run) return; if (this.orb) this.orb.wait(false); if (!(await this.whole())) return; if (S.met || S.history.some(h => !h.trial)) return this.home(); }
     try { await loadScript('meet.js'); } catch { return this.home(); }
     if (this.run === run) Meet.start();
   },
   // back from Google or Apple
   async hand(t) {
     this.busyLook('Входим');
-    const r = t === 'no' ? { err: 'none' } : await Acc.ask('handoff', { t, key: await Acc.key() });
+    let r = { err: 'none' };
+    if (t !== 'no') for (let i = 0; i < 3; i++) { r = await Acc.ask('handoff', { t, key: await Acc.key() }); if (r.err !== 'net' || !this.run) break; await new Promise(ok => setTimeout(ok, 1500)); }
     if (this.orb) this.orb.wait(false);
     if (!this.run) return;
     if (r.err) return this.in('in', t === 'no' ? 'Вход отменён. Попробуй ещё раз или выбери другой способ.' : wrongText(r.err === 'old' ? {} : r));
     const x = await this.second(r);
-    if (x) this.came(x); else this.in('in');
+    if (x && !x.note) this.came(x); else this.in('in', x ? x.note : '');
   },
-  busyLook(h) { this.top({}, true); swapText($('#ent-h'), h, true); if (this.orb) this.orb.wait(true); this.size(); },
+  busyLook(h, now = true) { this.top({}, now); swapText($('#ent-h'), h, now); this.say('', false, now); if (this.orb) this.orb.wait(true); this.size(); },
   // into the profile: the light floods the screen and draws together again as the light of the first page
   // fall: out of the programme just made. Its panel falls to dust, the title comes down and this is the first page already
   home(fall) {
@@ -744,6 +782,8 @@ Object.assign(ACT, {
   'ent-n'(b, v) { if (v && Enter.otp) Enter.otp.put(v); const a = move(b, [{ transform: 'translate3d(-50%,0,0)' }, { transform: 'translate3d(-50%,-130%,0)' }], { duration: 320, fill: 'forwards' }); if (a) a.onfinish = () => b.remove(); else b.remove(); },
   async 'ent-way'(b, v) {
     if (Enter.busy) return;
+    // the page is left only when there is somebody to go to
+    if (!Enter.hello || Date.now() - Enter.hello.at > 60000) { const g = await Enter.greet(true); if (g.err) return Enter.say(wrongText(g), true); }
     const k = await Acc.key(), h = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(k))));
     location.href = `${API}/api/${v}?page=${encodeURIComponent(location.origin)}&k=${h}`;
   }
