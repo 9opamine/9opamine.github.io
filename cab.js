@@ -67,6 +67,7 @@ const SIGNS = Object.fromEntries(Object.entries({
   auto: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
   style: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/>',
   history: '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+  find: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/>',
   user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
   trash: '<path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
 }).map(([k, v]) => [k, sv(v, 'stroke-width="1.7"')]));
@@ -277,33 +278,35 @@ const Cab = {
   },
   // another part of the same page
   to(sub, past) {
-    const p = pageOf(this.s), main = $('#cb-main'), calm = calmMotion(), w = $('#cb-w');
+    const p = pageOf(this.s), main = $('#cb-main'), calm = calmMotion(), w = $('#cb-w'), deep = p.deep ? p.deep(sub) : 0, y1 = deep ? p.hold(deep, this.scrolled()) : null;
     this.far = 0;
     if (p.close) p.close();
     const low = !this.wide && w.getBoundingClientRect().top < 1, y = w.offsetTop, P = $('#cb-p'), inner = main.contains(P), goes = !calm && (inner || this.wide && this.s === 'work'), b = goes && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = goes && this.panel().getBoundingClientRect();
     if (inner) this.back();
-    if (!calm) { this.still([goes && !inner ? P : null], main, !!from); if (goes) this.blank(); }
+    if (!calm) { this.still([goes && !inner ? P : null, deep ? w : null], main, !!from); if (goes) this.blank(); }
     main.style.removeProperty('--in');
     p.start(sub);
     $('.cab').dataset.a = p.at || '';
-    if (!past) this.note(sub);
+    if (!past) this.note(sub, deep > 0);
     this.head();
     main.innerHTML = p.html();
     this.laid();
     // the strip over the dictionary stays as low as it is
-    if (this.wide) this.top0(this.s === 'words' ? Math.min($('#cb-m').scrollTop, this.k) : 0); else if (low) window.scrollTo(0, y);
+    if (this.wide) this.top0(y1 != null ? y1 : this.s === 'words' ? Math.min($('#cb-m').scrollTop, this.low()) : 0); else if (y1 != null) window.scrollTo({ top: y1, behavior: 'instant' }); else if (low) window.scrollTo(0, y);
     this.paint();
     if (p.open) p.open();
     if (from) this.glide(from);
     if (r0) this.along(r0);
     if (this.wide) Dock.sync(p.of || this.s);
   },
-  // the address remembers the part that is open
-  note(sub) { const h = Nav.paths[S.screen]; if (PREVIEW || !h) return; try { history.replaceState({ s: S.screen, sub }, '', location.pathname + location.search + h + '/' + sub); } catch {} },
+  // how far the list has gone when the strip over it is at its lowest
+  low() { const c = getComputedStyle($('#cb-w')); return Math.max(0, parseFloat(c.marginTop) - parseFloat(c.top)) || 0; },
+  // the address remembers the part that is open; deep: the way back leads to the part before
+  note(sub, deep) { const h = Nav.paths[S.screen], to = h + (sub === 'topics' ? '' : '/' + sub); if (PREVIEW || !h || location.hash === to) return; try { history[deep ? 'pushState' : 'replaceState']({ s: S.screen, sub, deep: !!deep }, '', location.pathname + location.search + to); } catch {} },
   // the names of the parts, over the list
   head(now, lag = 0) {
-    const w = $('#cb-w'), p = pageOf(this.s), list = p.subs ? p.subs() : [], k = this.s + list.map(x => x[0]).join();
-    if (w._k !== k) { w._k = k; w.innerHTML = list.map(([v, x]) => `<button type="button" data-act="cab" data-v="${this.s}" data-sub="${v}">${x}</button>`).join(''); if (!now) [...w.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 90 + lag + i * 36, fill: 'backwards' })); }
+    const w = $('#cb-w'), p = pageOf(this.s), list = p.subs ? p.subs() : [], tool = p.tool ? p.tool() : '', k = this.s + list.map(x => x[0]).join() + (tool ? '+' : '');
+    if (w._k !== k) { w._k = k; w.innerHTML = list.map(([v, x]) => `<button type="button" data-act="cab" data-v="${this.s}" data-sub="${v}">${x}</button>`).join('') + tool; if (!now) [...w.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 90 + lag + i * 36, fill: 'backwards' })); }
     for (const b of w.children) if (b.dataset.sub === String(p.at)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
   },
   // where the light stands in the list itself, it goes back to its place before the list is changed, and a copy stays
@@ -891,7 +894,7 @@ function renewPage() {
 }
 document.addEventListener('news', renewPage);
 Object.assign(LAND, {
-  cab(b, v) { Cab.open(v, b && b.dataset ? b.dataset.sub || '' : ''); },
+  cab(b, v) { const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.open(v, sub); },
   row(b) { openRow(b.closest('.ro-r')); },
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
   'pl-mod'(b) { PlanPage.turn(b.closest('.pn').dataset.m); },

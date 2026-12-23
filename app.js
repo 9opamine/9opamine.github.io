@@ -92,7 +92,7 @@ const ACT = {
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
   'gate-text'() { Gate.leave(true); },
-  wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, ''); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
+  wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, b.dataset.ex || '', null, b.dataset.set); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
   'sheet-close'() { hideVeil(); },
   open(b, v) { const h = S.history[Number(v)]; if (h) { openReport(h); toTop(); } },
   // homework: the last one or that of an earlier lesson, from the beginning or one of its tasks

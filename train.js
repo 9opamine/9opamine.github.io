@@ -539,23 +539,32 @@ const ASK = {
     },
     ready: () => false
   },
-  // a new word: it is only looked at and listened to
-  card: { own: true, kick: () => 'Новое слово. Послушай и повтори вслух.', mount(t, q) { t.u.innerHTML = `<div class="crd" data-pen><p class="tp2">${esc(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`; setTimeout(() => { if (t.q === q && t.u.firstChild) Pen.draw(t.u.firstChild, true); }, calmMotion() ? 0 : 420); Say.say(q.en); t.right(true, ''); }, ready: () => true }
+  // A new word: it is only looked at and listened to. The word is the picture of its card, under it the translation and a sentence
+  card: {
+    own: true, kick: () => 'Новое слово. Послушай и повтори вслух.',
+    mount(t, q) {
+      t.u.innerHTML = `<div class="crd"><p class="crd-l">${/ – /.test(q.en) ? 'Новая пара' : /\S \S/.test(q.en.replace(/^(?:to|an?|the) /i, '')) ? 'Новое выражение' : 'Новое слово'}</p><p class="crd-w" lang="en"><span>${esc(q.en)}</span>${sayBtn(q.en)}</p><p class="crd-t">${txt(q.ru)}</p>${q.ex ? `<p class="crd-x" lang="en">${withWord(q.ex, q.en)}</p>` : ''}</div>`;
+      t.a.innerHTML = q.known ? '<button class="crd-k" type="button" data-act="tn-know">Уже знаю</button>' : '';
+      Say.say(q.en);
+      t.right(true, '');
+    },
+    ready: () => true
+  }
 };
 
 // what is still to be written while a shown answer is copied: whole words are counted, so a slip in one of them moves nothing
 const restOf = (x, v) => { const A = x.split(' '), B = v.split(' '), n = B.length - 1; return n < A.length ? A[n].slice(B[n].length) + A.slice(n + 1).map(w => ' ' + w).join('') : ''; };
 // what is said small above the question
-const labelOf = q => q.label || (q.k === 'fix' ? q.ask || 'Так прозвучало на уроке' : q.k === 'pick' ? q.ask || 'Что это значит?' : { type: 'Напиши по-английски', build: 'Собери фразу', ear: 'Послушай и запиши', trans: 'Переведи', pairs: 'Разминка', gaps: 'Впиши слова', card: 'Новое слово' }[q.k] || '');
+const labelOf = q => q.label || (q.k === 'fix' ? q.ask || 'Так прозвучало на уроке' : q.k === 'pick' ? q.ask || 'Что это значит?' : { type: 'Напиши по-английски', build: 'Собери фразу', ear: 'Послушай и запиши', trans: 'Переведи', pairs: 'Разминка', gaps: 'Впиши слова' }[q.k] || '');
 const tallest = { w: 0, h: 0 };
 class Trainer {
   // sc: the scene; o.step(q, how, this): 1 right at once, 2 with help, 3 it will come back; o.gap(i, how): one place of a text;
-  // o.count(done, all, again, q); o.end(). o.test: there is one attempt and no help, how is 1 or 0; 'back': what was wrong is asked again at the end
+  // o.count(done, all, again, q); o.end(). o.whole: new words and pairs are counted too. o.test: there is one attempt and no help, how is 1 or 0; 'back': what was wrong is asked again at the end
   constructor(sc, list, o) {
     this.sc = sc;
     this.o = o;
     this.list = list.slice();
-    this.all = list.filter(q => q.k !== 'pairs' && q.k !== 'card').length + (o.before || 0);
+    this.all = list.filter(q => this.counts(q)).length + (o.before || 0);
     this.n = o.before || 0;
     this.off = [];
     this.box = sc.put(cardHTML(sc.pic, '<p class="tn-k"></p><div class="tn-q"></div>', `<div class="tn-u"></div>${lineHTML}<div class="tn-w" role="status"></div>`, `<div class="tn-a"></div>${barHTML}`), 'task');
@@ -593,6 +602,7 @@ class Trainer {
   }
   stop() { document.removeEventListener('keydown', this.key); document.removeEventListener('selectionchange', this.moved); window.removeEventListener('resize', this.size); this.off.splice(0).forEach(f => f()); closeDeck(); Say.stop(); this.sc.mode('wait'); }
   get kind() { return ASK[this.q.k]; }
+  counts(q) { return !!this.o.whole || (q.k !== 'pairs' && q.k !== 'card'); }
   // there is nothing more to do here: it is right, or in a test wrong
   get fin() { return this.st === 'ok' || this.st === 'no'; }
   // the answer is typed
@@ -672,9 +682,10 @@ class Trainer {
   asks(q) {
     if (q.html) return q.html;
     if (q.k === 'ear') return playerHTML('ear', 'Прослушать фразу', q.en, `<button class="mt-s" type="button" data-act="ear" data-v="slow" aria-label="Медленнее">0,6×</button>`);
-    if (q.k === 'pairs') return '<p class="tp">Соедини слова и значения</p>';
-    const card = q.k === 'card', en = card || q.k === 'fix' || (q.show && !q.en2), x = card ? q.en : q.k === 'gaps' ? q.title || 'История' : q.show || (q.k === 'fix' ? q.said : q.ru) || (q.k === 'build' ? 'Собери предложение' : '');
-    return x ? `<p class="tp"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}><span>${en ? esc(x) : txt(x)}</span>${card || (q.show && en) ? sayBtn(card ? q.en : q.show) : ''}</p>` : '';
+    if (q.k === 'pairs') return '<p class="tp">Соедини слова и\u00a0значения</p>';
+    if (q.k === 'card') return '';
+    const en = q.k === 'fix' || (q.show && !q.en2), x = q.k === 'gaps' ? q.title || 'История' : q.show || (q.k === 'fix' ? q.said : q.ru) || (q.k === 'build' ? 'Собери предложение' : '');
+    return x ? `<p class="tp"${en ? ' lang="en"' : ''}${q.k === 'fix' ? ' data-pen' : ''}><span>${en ? esc(x) : txt(x)}</span>${q.show && en ? sayBtn(q.show) : ''}</p>` : '';
   }
   // The letters are as large as their half of the card allows. A phone counts with its keyboard from the beginning, so
   // nothing changes its size when the keyboard opens
@@ -687,6 +698,8 @@ class Trainer {
     const fit = (x, W, H, hi, lo) => { const L = String(x).split('\n').map(textWide), b = Math.max(1, ...String(x).split(/[ \n]+/).map(textWide)); let f = hi; while (f > lo && (L.reduce((n, a) => n + Math.ceil(a * f / (W * 0.95)), 0) * f * 1.16 > H || b * f > W)) f -= 0.5; return f; };
     const low = side && this.card.clientHeight < 330, A = q.wide || ($('.tp', this.h) || {}).textContent || '', room = side ? this.card.clientHeight * 0.5 : kb ? Math.max(64, Math.min(250, L * 0.145)) : 110;
     if (A) this.box.style.setProperty('--fq', fit(A, w - (q.k === 'trans' ? 36 : 0), room, Math.min(low ? 34 : side ? 58 : 40, w / 7), side ? 24 : 21) + 'px');
+    // the word of a card takes the place it is given: on one line, a phrase on two or three
+    if (q.k === 'card') this.box.style.setProperty('--fw', fit(q.en, W - (side ? 74 : 62), low ? 60 : side ? this.card.clientHeight * 0.3 : 150, low ? 44 : side ? 104 : 68, 26) + 'px');
     const own = this.kind && this.kind.own, B = own || q.k === 'gaps' || q.k === 'build' ? '' : this.forms()[0];
     // a long answer of one's own gets smaller letters too
     const C = B && this.t.value.length > B.length ? this.t.value : B;
@@ -836,7 +849,7 @@ class Trainer {
     if (q.k === 'fix') this.wrongAt('cut');
     if (q.close) q.close(this);
     this.willCome = back ? { ...q, again: (q.again || 0) + 1, tiles: false } : null;
-    if (!q.again && q.k !== 'pairs' && q.k !== 'card') this.n++;
+    if (!q.again && this.counts(q)) this.n++;
     this.o.step(q, back ? 3 : clean && !q.again ? 1 : 2, this);
     this.paint();
     this.sc.settle();
@@ -920,7 +933,8 @@ class Trainer {
 }
 Object.assign(ACT, {
   say(b, v) { Say.say(v, 0.94); move(b, [{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 420, easing: SPRING }); },
-  ear(b, v) { const t = TR(); if (!t) return; if (v === 'look') t.look(); else t.hear(v || ''); }
+  ear(b, v) { const t = TR(); if (!t) return; if (v === 'look') t.look(); else t.hear(v || ''); },
+  'tn-know'() { const t = TR(); if (t && t.fin && t.q.known) t.q.known(t); }
 });
 let trainerNow = null;
 const TR = () => trainerNow && trainerNow.box.isConnected ? trainerNow : null;
