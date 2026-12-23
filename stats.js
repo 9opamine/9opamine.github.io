@@ -1,6 +1,6 @@
 'use strict';
-// The page of statistics: four parts, each of a few tiles. A tile asks one thing, answers it with one large figure and draws it under
-// the figure. Everything is counted from the journal (diary.js), the dictionary and the map of the topics; what is only a
+// The page of statistics: four parts, each of a few tiles, and one of them is the light, on every part in another place and of another
+// form. A tile asks one thing, answers it with one large figure and draws it under the figure. Everything is counted from the journal (diary.js), the dictionary and the map of the topics; what is only a
 // calculation says so. Every drawing can be read by hand, by keys and as a table.
 const Stats = (() => {
   // ---------- figures and dates ----------
@@ -77,12 +77,16 @@ const Stats = (() => {
   const own = c => `var(--${c})`, mix = (k, c = 'sc') => `color-mix(in oklab,var(--${c}) ${k}%,var(--sg))`;
 
   // ---------- the tiles ----------
-  // of: what is counted; few: said in place of the drawing when there is too little; say: the figure and the line beside it; draw; key: the names of the
+  // fig: a small one, its figure is all of it; of: what is counted; few: said in place of the drawing when there is too little; say: the figure and the line beside it; draw; key: the names of the
   // colours; tip: what a place of the drawing says; table: the same as a table
   const TASK = { choose: 'Выбор ответа', pick: 'Выбор ответа', fill: 'Пропуск', translate: 'Перевод', fix: 'Исправить фразу', answer: 'Ответ на\u00a0вопрос', write: 'Письмо', draw: 'Запись от\u00a0руки' };
   const HOLD = ['новые', '1\u00a0день', '3\u00a0дня', 'неделя', '2\u00a0недели', 'месяц'];
   const by = p => [p.t, dm(p.at)].join(', ');
   const TILE = {
+    less: { h: 'Уроков всего', fig: 1, of: () => ({ n: S.past.length, s: sum(S.past.map(p => p.sec)) }), say: d => [big([d.n, '']), `вместе это ${span(d.s)}`] },
+    loud: { h: 'Сказано вслух', fig: 1, of: () => ({ n: sum(S.past.map(p => p.e)) }), say: d => [big([d.n, '']), `${nWord(d.n, 'английское слово', 'английских слова', 'английских слов')} за\u00a0все уроки`] },
+    gave: { h: 'Ответов дома', fig: 1, of: () => ({ n: sum(works().flatMap(p => p.h.l.map(x => x[3]))), t: works().flatMap(p => p.h.l).filter(x => x[1] && (x[0] === 'text' || x[0] === 'talk')).length }), say: d => [big([d.n, '']), d.t ? `и\u00a0${d.t} ${nWord(d.t, 'свой текст', 'своих текста', 'своих текстов')}` : 'за\u00a0всё время'] },
+    sure: { h: 'Верно при повторении', fig: 1, of() { const l = Object.entries(S.days).filter(([k]) => dayAt(k) > back(30)).map(x => x[1]); return { a: sum(l.map(x => x[3])), n: sum(l.map(x => x[4])) }; }, few: d => !d.n && 'Появится после первого повторения', say: d => [big([pc(d.a, d.n), '%']), 'за\u00a030\u00a0дней'] },
     time: {
       h: 'Время практики', wide: 1, opt: [['w', 'Неделя'], ['m', 'Месяц'], ['y', 'Год']],
       of(o) {
@@ -283,7 +287,7 @@ const Stats = (() => {
       table: () => [['Слово', 'Перевод', 'Ошибок'], hardWords().map(x => [esc(x.en), esc(x.ru), num(x.no)])]
     }
   };
-  const PART = { prog: ['time', 'days', 'map', 'first'], skill: ['skill', 'slips', 'said', 'share', 'eng'], task: ['home', 'part', 'long'], word: ['grow', 'box', 'next', 'fade', 'hard'] };
+  const PART = { prog: ['less', 'time', 'days', 'map', 'first'], skill: ['loud', 'skill', 'slips', 'said', 'share', 'eng'], task: ['gave', 'home', 'part', 'long'], word: ['sure', 'grow', 'box', 'next', 'fade', 'hard'] };
   const MOODS = { skill: ['#ffd2a3', '#ff9a52', '#ff6b4a', '#ffb3cf'], word: ['#c8f7e4', '#43d3a6', '#17b5a6', '#8ed6ff'] };
 
   // ---------- the page ----------
@@ -295,6 +299,7 @@ const Stats = (() => {
     const T = TILE[id], o = opt[id], d = data[id] = T.of(o), few = T.few && T.few(d);
     if (few) return `<p class="ss-e">${txt(few)}</p>`;
     const [v, note] = T.say(d, o), k = !flat && T.key && T.key(d);
+    if (T.fig) return `<p class="ss-v"><b style="--l:${v.replace(/<[^>]+>/g, '').length}">${v}</b><span>${txt(note)}</span></p>`;
     return `<p class="ss-v"><b>${v}</b><span>${txt(note)}</span></p>${flat ? tableHTML(T.table(d, o)) : `<div class="ss-c" ${T.tip ? `tabindex="0" role="group" aria-roledescription="график"` : 'role="group"'} aria-label="${esc(plain(`${T.h}: ${v} ${note}`))}">${T.draw(d, o)}</div>${k ? keys(k) : ''}`}`;
   }
   const tableHTML = ([head, rows]) => `<div class="ss-y"><table><thead><tr>${head.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -364,11 +369,11 @@ const Stats = (() => {
         const l = skillNow().list.filter(x => x.v != null).sort((a, b) => b.v - a.v), a = l[0], z = l[l.length - 1], mood = MOODS.skill;
         if (l.length < 2) return { h: 'Навыки|проявятся скоро', a: `Нужно хотя\u00a0бы ${ENOUGH} ответов в\u00a0каждом`, show: 'glass', mood, b: [go] };
         const on = S.aim === z.aim;
-        return { h: `Сильнее всего|${a.name.toLowerCase()}`, show: broad() ? 'glass' : 'none', mood, a: on ? `Упор уже на\u00a0${aimOf(z.aim).one.toLowerCase()}` : `Больше практики нужно ${DAT[z.id]}`, b: [on ? go : { x: aimOf(z.aim).sum.replace(/^упор/, 'Упор'), act: 'ss-aim', v: z.aim }] };
+        return { h: `Сильнее всего|${a.name.toLowerCase()}`, show: 'none', mood, a: on ? `Упор уже на\u00a0${aimOf(z.aim).one.toLowerCase()}` : `Больше практики нужно ${DAT[z.id]}`, b: [on ? go : { x: Cab.wide ? aimOf(z.aim).sum.replace(/^упор/, 'Упор') : 'Сделать упор', act: 'ss-aim', v: z.aim }] };
       }
       if (this.tab === 'task') {
         const n = works().filter(p => p.h.l.every(x => x[1])).length, due = Tasks.due ? { x: 'К\u00a0заданию', act: 'cab', v: 'work' } : go;
-        return n ? { ...WordsPage.num(n, `${nWord(n, 'задание', 'задания', 'заданий')}|${nWord(n, 'сделано', 'сделаны', 'сделано')} целиком`, '', due), mood: 'work' } : { h: 'Домашние задания|впереди', a: '', show: 'glass', mood: 'work', b: [due] };
+        return n ? { ...WordsPage.num(n, `${nWord(n, 'задание', 'задания', 'заданий')}|${nWord(n, 'сделано', 'сделаны', 'сделано')}`, '', due), mood: 'work' } : { h: 'Домашние задания|впереди', a: '', show: 'glass', mood: 'work', b: [due] };
       }
       if (this.tab === 'word') {
         const n = S.dict.length, k = WordsPage.due;
@@ -377,7 +382,9 @@ const Stats = (() => {
       const lv = courseLevel() || 'A1', n = COURSE[lv].filter(x => { const k = S.know[x.key]; return k && k.n && k.v >= FIRM; }).length, all = S.past.length;
       return n ? WordsPage.num(n, `${nWord(n, 'тема', 'темы', 'тем')} из\u00a0${COURSE[lv].length}|уровня ${lv}`, '', go) : WordsPage.num(all, `${nWord(all, 'урок', 'урока', 'уроков')}|с\u00a0преподавателем`, '', go);
     },
-    html() { return this.none ? '' : `<div class="ss" id="ss" data-t="${this.tab}">${PART[this.tab].map((id, i) => `<section class="ss-t${TILE[id].wide ? ' wide' : ''}" data-c="${id}" style="--i:${i}"><header class="ss-h"><h2>${TILE[id].h}</h2>${optHTML(id, TILE[id])}</header>${bodyHTML(id)}</section>`).join('')}<button class="ss-j" type="button" data-act="ss-flat" aria-pressed="${flat}">${flat ? 'Показать графиками' : 'Показать таблицами'}</button><div class="ss-q" role="status"></div></div>`; },
+    html() { return this.none ? '' : `<div class="ss" id="ss" data-t="${this.tab}">${PART[this.tab].map((id, i) => `<section class="ss-t${TILE[id].wide ? ' wide' : TILE[id].fig ? ' ss-z' : ''}" data-c="${id}" style="--i:${i};grid-area:${id}"><header class="ss-h"><h2>${TILE[id].h}</h2>${optHTML(id, TILE[id])}</header>${bodyHTML(id)}</section>`).join('')}<button class="ss-j" type="button" data-act="ss-flat" aria-pressed="${flat}">${flat ? 'Показать графиками' : 'Показать таблицами'}</button><div class="ss-q" role="status"></div></div>`; },
+    // the light has its place among the tiles
+    laid() { $('#ss').prepend(holdWords($('#cb-p'))); },
     open() {
       const box = $('#ss');
       if (!box) return;
@@ -404,7 +411,7 @@ const Stats = (() => {
       move(t.children[1], [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
       requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('.ss-c', t); if (c) c.classList.add('in'); }));
     },
-    turn() { flat = !flat; hide(); const b = $('.ss-j').getBoundingClientRect().top; $('#cb-main').innerHTML = this.html(); $('#ss').classList.add('still'); this.close(); this.open(); const m = $('.ss-j').getBoundingClientRect().top - b, y = Cab.wide ? $('#cb-m') : document.documentElement; y.scrollTop += m; $('.ss-j').focus({ preventScroll: true }); },
+    turn() { flat = !flat; hide(); const b = $('.ss-j').getBoundingClientRect().top; Cab.back(); $('#cb-main').innerHTML = this.html(); this.laid(); $('#ss').classList.add('still'); this.close(); this.open(); const m = $('.ss-j').getBoundingClientRect().top - b, y = Cab.wide ? $('#cb-m') : document.documentElement; y.scrollTop += m; Cab.size(); $('.ss-j').focus({ preventScroll: true }); },
     // what mistakes of a kind there were: the texts are kept with the last lessons
     slips(b, k) {
       const li = b.closest('li'), on = li.classList.contains('open');

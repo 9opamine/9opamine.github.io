@@ -90,8 +90,15 @@ const leadHTML = (k, name, val, act, v = '') => `<li class="ro-r" data-k="${k}">
 // a choice is a line of words: what is chosen is dark, the rest is pale
 const pickHTML = (act, name, items, on) => `<div class="pk" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${x}</button>`).join('')}</div>`;
 const pickSet = (el, on) => { if (el) for (const b of el.children) b.setAttribute('aria-pressed', String([].concat(on || '').includes(b.dataset.v))); };
-// a ring of as many parts as there are tasks, the done ones are dark
-const partsHTML = (n, k) => `<svg class="td-o" viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({ length: n }, (_, i) => { const a = 360 / n, g = n > 1 ? Math.min(12, a * 0.3) : 0, p = d => { const r = (d - 90) * Math.PI / 180; return `${(94 * Math.cos(r)).toFixed(2)} ${(94 * Math.sin(r)).toFixed(2)}`; }; return `<path d="M${p(i * a + g / 2)}A94 94 0 ${a - g > 180 ? 1 : 0} 1 ${p((i + 1) * a - g / 2 - (n > 1 ? 0 : 0.01))}" style="--n:${i}"${i < k ? ' class="on"' : ''}/>`; }).join('')}</svg>`;
+// A ring of as many parts as there are tasks, the done ones are dark: so many from the beginning, or those that are named. twin: one
+// half of them goes down the left side and the other one down the right, as the rows beside the ring do
+const partsHTML = (n, done, twin) => {
+  const hf = Math.ceil(n / 2), at = d => { const r = (d - 90) * Math.PI / 180; return `${(94 * Math.cos(r)).toFixed(2)} ${(94 * Math.sin(r)).toFixed(2)}`; };
+  return `<svg class="td-o" viewBox="-100 -100 200 200" aria-hidden="true">${Array.from({ length: n }, (_, i) => {
+    const two = twin && n > 1, a = two ? 180 / (i < hf ? hf : n - hf) : 360 / n, from = !two ? i * a : i < hf ? 360 - (i + 1) * a : (i - hf) * a, g = n > 1 ? Math.min(two ? 9 : 12, a * 0.3) : 0;
+    return `<path d="M${at(from + g / 2)}A94 94 0 ${a - g > 180 ? 1 : 0} 1 ${at(from + a - g / 2 - (n > 1 ? 0 : 0.01))}" style="--n:${i}"${(Array.isArray(done) ? done[i] : i < done) ? ' class="on"' : ''}/>`;
+  }).join('')}</svg>`;
+};
 
 // ---------- today ----------
 // one scene: what comes next and the button that begins it
@@ -107,8 +114,9 @@ const Today = {
 };
 
 // ---------- the homework ----------
-// The ring in the light has a part for every task of the last lesson. The list says which ones there are, a tap begins the one
-// that is touched; the homeworks of earlier lessons have a list of their own
+// The light is round here, with a ring that has a part for every task of the last lesson. On a computer the tasks stand on both sides of
+// it, each beside its part, on a phone under it; a tap begins the one that is touched. The homeworks of earlier lessons have a list
+// of their own, the light steps aside for it
 const workSum = r => r && r.hwk && r.hwk.sum || null;
 // of one task: [id, done, answers given, answers in all, right at once, minutes]; an older one knows only the first two
 const workRow = ([id, done, n = 0, all = 0, ok = 0, min = 0]) => ({ id, name: HWK[id] || '', done: !!done, n, all, ok, one: id === 'text' || id === 'talk', min });
@@ -122,34 +130,39 @@ const Tasks = {
   get at() { return this.s; },
   start(sub) { this.s = sub === 'past' && this.list.length ? 'past' : 'now'; },
   light() {
-    const r = lastWork(), s = workSum(r), n = s ? s.parts : 0, k = s ? s.done : 0, ring = { hero: n ? `ring${n}.${k}` : '', html: partsHTML(n, k), set() {}, show: 'glass', fit: n ? 0.74 : 1 };
+    const r = lastWork(), s = workSum(r), n = s ? s.parts : 0, k = s ? s.done : 0, on = s ? s.list.map(x => !!x[1]) : [], two = Cab.wide, ring = { hero: n ? `ring${two ? 2 : 1}${on.map(Number).join('')}` : '', html: partsHTML(n, on, two), set() {}, show: !lying() && innerWidth >= 600 ? 'glass' : 'none', fit: !n ? 1 : two ? 0.7 : 0.58 };
     if (!r) return { h: 'Задания|после урока', a: 'Преподаватель соберёт их по\u00a0твоим ошибкам и\u00a0новым словам', show: 'glass', mood: 'work', full: true, b: [{ x: 'Начать урок', act: 'start' }] };
-    if (s && k === n) return { ...ring, h: '|Всё готово', a: s.all ? `С\u00a0первого раза верно ${s.ok}\u00a0из\u00a0${s.all}` : '', mood: 'done', b: [{ x: 'Открыть разбор', act: 'hw', v: 'end' }] };
+    if (s && k === n) return { ...ring, h: '|Всё готово', a: s.all ? `С\u00a0первого раза верно ${s.ok}\u00a0из\u00a0${s.all}` : '', mood: 'done', b: [{ x: 'К\u00a0разбору', act: 'hw', v: 'end' }] };
     return { ...ring, h: 'Домашнее задание', a: !s ? `К\u00a0уроку «${r.title}»` : s.begun ? `Осталось ${n - k} из\u00a0${n}` : `${n} ${nWord(n, 'задание', 'задания', 'заданий')}, ${minOf(s.min)}`, mood: 'work', b: [{ x: s && s.begun ? 'Продолжить' : 'Начать', act: 'hw' }] };
   },
   html() {
     if (!this.list.length) return '';
-    const L = this.s === 'past' ? this.list.slice(1).map(r => this.old(r)) : this.now(), ul = L.length > 0;
-    return ul ? `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, L.length)}">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${L.join('')}</ol>` : `<p class="ro-e">${txt(this.s === 'past' ? 'Здесь останутся задания прошлых уроков' : 'Преподаватель соберёт задания, когда ты их откроешь')}</p>`;
+    const past = this.s === 'past', L = past ? this.list.slice(1).map(r => this.old(r)) : this.now();
+    return L.length ? `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, L.length)};--hf:${Math.ceil(L.length / 2)}"${L.length % 2 ? ' data-odd' : ''}>${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${L.join('')}</ol>` : past ? '<p class="ro-e">Здесь останутся задания прошлых уроков</p>' : '';
   },
+  // the part of the ring beside the row under the hand
+  under(li) { const P = $('#cb-o .td-o'), i = li ? [...li.parentElement.querySelectorAll('.ro-r')].indexOf(li) : -1; if (P && this.s === 'now') [...P.children].forEach((p, k) => p.classList.toggle('me', k === i)); },
   now() {
     const s = workSum(lastWork());
-    return s ? s.list.map(workRow).map((x, i) => this.row(x.id, x.done ? IC.check : i + 1, x.name, x.done ? x.one || !x.all ? 'готово' : `${x.ok} из\u00a0${x.all}` : x.n ? `осталось ${x.all - x.n}` : x.min ? minOf(x.min) : '', 'hw', x.id)) : [];
+    return s ? s.list.map(workRow).map((x, i) => this.row(x.id, x.done ? IC.check : i + 1, x.name, x.done ? x.one || !x.all ? 'готово' : `${x.ok} из\u00a0${x.all}` : x.n ? `осталось ${x.all - x.n}` : x.min ? minOf(x.min) : '', 'hw', x.id, `${i < s.list.length / 2 ? '' : ' r2'}${x.done ? ' ok' : ''}`)) : [];
   },
   old(r) { const s = workSum(r), end = s && s.done === s.parts; return this.row('h' + r.at, '', esc(r.title), end ? s.all ? percent(s.ok, s.all) : 'готово' : s && s.begun ? `${s.done} из\u00a0${s.parts}` : 'не\u00a0начато', 'work', r.at); },
-  row: (k, mark, name, val, act, v) => `<li class="ro-r" data-k="${k}"><button class="ro-b" type="button" data-act="${act}" data-v="${v}">${mark ? `<i>${mark}</i>` : ''}<b>${name}</b><span>${val}</span></button></li>`
+  row: (k, mark, name, val, act, v, cls = '') => `<li class="ro-r${cls}" data-k="${k}"><button class="ro-b" type="button" data-act="${act}" data-v="${v}">${mark ? `<i>${mark}</i>` : ''}<b>${name}</b><span>${val}</span></button></li>`
 };
 
 // ---------- the frame ----------
-// The light is one and the same on all pages: it fills the page of today, stands beside the list on a computer and over it on a
-// phone; in the plan of a phone it lies in the list itself. From place to place it goes, never blinks
+// The light is one and the same on all pages, but every page has its own place, form and size for it: all of the page today; in the plan
+// a tall panel whose tongue lies over the chosen topic, on a phone the row itself; a round one between the tasks; a low strip over
+// the dictionary; one tile among the figures; a small round one with the letter of the student. From place to place it flows, it
+// never blinks. Where it stands is said in cab.css, the light only fills its .en-p
 const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
 const Cab = {
-  s: '', wide: false, bare: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false,
+  s: '', wide: false, bare: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false, k: 0,
   // each page is a screen of its own for the history of the browser
   as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report' },
   html() {
     const wide = this.wide = broad() || lying();
+    this.flat = lying();
     return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}${this.bare ? ' data-b' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
       ${this.bare ? `<header class="cb-t"><button class="en-b" type="button" data-act="home" aria-label="Закрыть">${IC.x}</button>${LOGO}${themeBtn('en-b')}</header>` : wide ? '' : `<header class="cb-t">${themeBtn('en-b')}<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="en-b cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${this.face()}</button></header>`}
       <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
@@ -209,15 +222,15 @@ const Cab = {
     this.eye = new IntersectionObserver(es => { if (this.glow) this.glow.rest(!es[es.length - 1].isIntersecting); });
     this.eye.observe($('#cb-p'));
     // the head of a list stays over what goes under it
-    (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); }, { passive: true });
+    (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); this.press(); }, { passive: true });
     if (this.wide && !this.bare) Dock.put();
     if (!this.bare) soonStats();
     // a soft place goes from row to row under the hand
     if (mouse()) {
-      m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro-b:not(div)')); });
+      m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro .ro-b:not(div)')); });
       m.addEventListener('pointerleave', () => this.under(null));
     }
-    this.ro = new ResizeObserver(() => { if ((broad() || lying()) !== this.wide) this.turn(); else { this.size(); this.lens(true); } });
+    this.ro = new ResizeObserver(() => { if ((broad() || lying()) !== this.wide || lying() !== this.flat) this.turn(); else { this.size(); this.lens(true); } });
     for (const x of ['.cab', '#cb-p', '#cb-o']) this.ro.observe($(x));
   },
   // the window has become wide or narrow: the frame is laid for it anew
@@ -228,29 +241,29 @@ const Cab = {
   go(s, now, sub = '') {
     const was = this.s, box = $('.cab'), p = pageOf(s);
     if (!now && s === was) { if (sub && p.subs && sub !== p.at) this.to(sub); else this.up(true); return; }
-    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), alone = !!was && this.full, lag = this.soft && this.wide ? 420 : alone ? this.wide ? 190 : 50 : 0;
+    const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), alone = !!was && this.full, lag = this.soft && this.wide ? 420 : this.wide ? 170 : alone ? 50 : 0;
     if (was && pageOf(was).close) pageOf(was).close();
     if (p.start) p.start(sub);
     const l = p.light(), full = this.full = !!l.full;
-    // What stays behind of the old page is a still picture. When the light fills the next one, the list goes away as a whole beside it
+    // What stays behind of the old page is a still picture
     if (!calm) {
-      const aside = this.wide && full, inner = $('#cb-p').parentElement !== box;
-      this.back();
-      if (was) this.still([inner ? null : $('#cb-p'), aside ? null : $('#cb-w')], aside || alone ? null : main, l.b && l.b.length > 0);
-      this.far = aside ? 120 : this.soft ? 240 : 0;
+      const inner = main.contains($('#cb-p'));
+      if (inner) this.back();
+      if (was) this.still([inner ? null : $('#cb-p'), $('#cb-w')], alone ? null : main, l.b && l.b.length > 0);
+      if (!inner) this.back();
+      this.far = this.soft ? 240 : this.wide ? 90 : 0;
       this.blank();
-      clearTimeout(this.tm);
-      if (aside) this.tm = setTimeout(() => { if (this.full) main.replaceChildren(); }, 700);
     } else { this.far = 0; this.back(); }
     if (!now) { screenIn(this.as[s]); if (sub) this.note(sub); }
     app.classList.remove('in');
     this.s = s;
+    this.top0();
     box.dataset.s = s;
+    box.dataset.a = p.at || '';
     box.toggleAttribute('data-f', full);
     if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button,#cb-me')) if (b.dataset.v === (p.of || s)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
     document.title = (s === 'today' ? '' : (p.name || SECT.find(x => x[0] === s)[1]) + ' · ') + BRAND;
-    if (!full || calm) { main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = p.html(); this.laid(now); }
-    this.up();
+    main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = full ? '' : p.html(); this.laid(now);
     this.paint(now, l);
     if (p.open) p.open();
     this.size(now);
@@ -263,19 +276,22 @@ const Cab = {
     const p = pageOf(this.s), main = $('#cb-main'), calm = calmMotion(), w = $('#cb-w');
     this.far = 0;
     if (p.close) p.close();
-    const low = !this.wide && w.getBoundingClientRect().top < 1, y = w.offsetTop, inner = !this.wide && this.panel() !== $('#cb-p'), b = inner && !calm && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = from && this.panel().getBoundingClientRect();
-    this.back();
-    if (!calm) { this.still([], main, !!from); if (inner) this.blank(); }
+    const low = !this.wide && w.getBoundingClientRect().top < 1, y = w.offsetTop, P = $('#cb-p'), inner = main.contains(P), goes = !calm && (inner || this.wide && this.s === 'work'), b = goes && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = goes && this.panel().getBoundingClientRect();
+    if (inner) this.back();
+    if (!calm) { this.still([goes && !inner ? P : null], main, !!from); if (goes) this.blank(); }
     main.style.removeProperty('--in');
     p.start(sub);
+    $('.cab').dataset.a = p.at || '';
     if (!past) this.note(sub);
     this.head();
     main.innerHTML = p.html();
     this.laid();
-    if (this.wide) $('#cb-m').scrollTop = 0; else if (low) window.scrollTo(0, y);
+    // the strip over the dictionary stays as low as it is
+    if (this.wide) this.top0(this.s === 'words' ? Math.min($('#cb-m').scrollTop, this.k) : 0); else if (low) window.scrollTo(0, y);
     this.paint();
     if (p.open) p.open();
-    if (from) { this.glide(from); this.along(r0); }
+    if (from) this.glide(from);
+    if (r0) this.along(r0);
     if (this.wide) Dock.sync(p.of || this.s);
   },
   // the address remembers the part that is open
@@ -286,9 +302,31 @@ const Cab = {
     if (w._k !== k) { w._k = k; w.innerHTML = list.map(([v, x]) => `<button type="button" data-act="cab" data-v="${this.s}" data-sub="${v}">${x}</button>`).join(''); if (!now) [...w.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 90 + lag + i * 36, fill: 'backwards' })); }
     for (const b of w.children) if (b.dataset.sub === String(p.at)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
   },
-  // the light stands in the list of the plan on a phone; it goes back to its place before the list is changed, a copy stays
-  back() { const p = holdWords($('#cb-p')), box = $('.cab'); if (p.parentElement === box) return; const k = p.cloneNode(true); for (const x of [k, ...k.querySelectorAll('[id]')]) x.removeAttribute('id'); p.replaceWith(k); box.insertBefore(p, $('#cb-m')); },
-  panel() { const p = $('#cb-p'); return p.closest('.ro-r') || p; },
+  // where the light stands in the list itself, it goes back to its place before the list is changed, and a copy stays
+  back() { const p = holdWords($('#cb-p')), box = $('.cab'); if (p.parentElement === box) return; if ($('#cb-main').contains(p)) { const k = p.cloneNode(true); for (const x of [k, ...k.querySelectorAll('[id]')]) x.removeAttribute('id'); p.replaceWith(k); } box.insertBefore(p, $('#cb-m')); },
+  // the piece of the page the light fills
+  panel: () => $('#cb-p > .en-p'),
+  // the page is scrolled at once, the light stays where it is seen, or a little over the edge
+  top0(y = 0) {
+    const m = $('#cb-m'), g = this.glow, c = $('#cb-light'), of = () => this.wide ? m.scrollTop : window.scrollY, was = of();
+    if (this.wide) m.scrollTop = y; else window.scrollTo({ top: y, behavior: 'instant' });
+    const d = of() - was;
+    if (d && g && g.at && (!this.wide || c.parentElement === m)) { const low = g.at.y + g.at.h / 2 + c.getBoundingClientRect().top - (this.wide ? 0 : 0) + d; g.shift(low < -50 ? d - low - 50 : d); }
+    if (this.wide) this.press(true);
+  },
+  // what follows the scroll of the list: the strip over the dictionary gets lower, the tongue goes along with its row
+  press(soft) {
+    const g = this.glow, m = $('#cb-m'), P = $('#cb-p');
+    if (!this.wide || !P) return;
+    const k = this.s === 'words' && !this.full ? Math.round(m.scrollTop) : 0;
+    if (k !== this.k) { this.k = k; P.style.setProperty('--bk', k + 'px'); if (!soft) this.size(!!g && g.still); }
+    if (!soft && this.s === 'plan' && g && g.to) { const t = this.tongue(); if (t.tl && g.to.tl) g.slide(t.ta - g.to.ta); else if (!t.tl !== !g.to.tl) this.size(); }
+  },
+  // on a computer the light reaches out over the chosen row of the plan
+  tongue() {
+    const li = this.wide && this.s === 'plan' && !this.full && $('#ro .on'), b = li && li.firstElementChild.getBoundingClientRect(), y = $('#cb-light').getBoundingClientRect().top;
+    return b && b.top > $('#cb-w').getBoundingClientRect().bottom - b.height / 2 && b.top < innerHeight - b.height / 2 ? { tl: this.panel().getBoundingClientRect().left - b.left, ta: b.top - y, tb: b.bottom - y } : { tl: 0 };
+  },
   // the words of the light begin anew, the next ones come from below
   blank() {
     for (const x of ['#cb-h', '#cb-a']) { const e = $(x); e.replaceChildren(); e._x = ''; }
@@ -298,24 +336,23 @@ const Cab = {
     clearTimeout(this.dl);
     this.dl = setTimeout(() => q.style.removeProperty('--dl'), 1700);
   },
-  // What goes is a still picture: it is not laid anew with the page that comes, it fades where it stood. The list is moved into it
-  // as it is, the light is a copy; but: without the button, it goes along
+  // What goes is a still picture in a frame of its own beside this one: nothing the coming page says about itself touches it, it fades
+  // where it stood. The list is moved into it as it is, the light is a copy; but: without the button, it goes along
   still(parts, main, but) {
     const box = $('.cab'), g = document.createElement('div'), low = $('#cb-w').getBoundingClientRect().bottom;
-    g.className = 'cab cb-old';
+    g.className = [...box.classList].filter(x => x !== 'screen').join(' ') + ' cb-old';
     g.style.cssText = box.style.cssText;
     g.dataset.s = box.dataset.s;
+    g.dataset.a = box.dataset.a || '';
     g.toggleAttribute('data-f', box.hasAttribute('data-f'));
     if (this.wide) g.dataset.w = '';
     g.inert = true;
     for (const x of [...parts, main]) {
       const r = x && x.getBoundingClientRect();
       if (!r || !r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
-      const k = x.cloneNode(x !== main), W = '.cb-q,.en-h,.en-a', q = [...x.querySelectorAll(W)].map(e => { const c = getComputedStyle(e); return { padding: c.padding, margin: c.margin, fontSize: c.fontSize, lineHeight: c.lineHeight, maxWidth: c.maxWidth }; }), h = document.createElement('div'), y = x === main ? Math.max(0, low) : 0;
+      const k = x.cloneNode(x !== main), c = getComputedStyle(x), how = `display:${c.display};align-content:${c.alignContent};padding:${c.padding}`, h = document.createElement('div'), y = x === main ? Math.max(0, low) : 0;
       if (x === main) k.append(...x.childNodes);
-      k.style.cssText += `;position:absolute;inset:auto;left:${r.left}px;top:${r.top - y}px;width:${r.width}px;height:${r.height}px;margin:0`;
-      // the words stay as large as they were, whatever the page that comes says about them
-      k.querySelectorAll(W).forEach((e, i) => Object.assign(e.style, q[i]));
+      k.style.cssText += `;${how};position:absolute;inset:auto;left:${r.left}px;top:${r.top - y}px;width:${r.width}px;height:${r.height}px;margin:0`;
       if (but) for (const b of k.querySelectorAll('.cb-b .en-go')) b.style.visibility = 'hidden';
       h.className = 'cb-cut';
       h.style.top = y + 'px';
@@ -324,22 +361,22 @@ const Cab = {
     }
     for (const x of g.querySelectorAll('.go,.cb-old')) x.remove();
     for (const x of g.querySelectorAll('[id]')) x.removeAttribute('id');
-    box.append(g);
+    box.after(g);
     g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
   },
   // the rows are laid: they come one after another from behind their lines
   laid(now) {
     const ul = $('#ro'), p = pageOf(this.s);
+    if (p.laid && !this.full) p.laid(now);
     if (!ul) return;
     tidy(ul);
     if (!now && !calmMotion()) { [...ul.querySelectorAll('.ro-r')].slice(0, 20).forEach((r, i) => { r.style.setProperty('--n', i); if (r.matches('.on')) ul.style.setProperty('--on-n', i); }); ul.classList.add('ro-n'); setTimeout(() => ul.classList.remove('ro-n'), 1500); }
-    if (p.laid) p.laid(now);
     this.lens(true);
     this.sc();
   },
   // the dark place under the chosen row, and the soft one under the hand
   lens(now) { const ul = $('#ro'), l = ul && ul.querySelector('.ro-l'), li = l && ul.querySelector('.ro-r.on'); if (!l) return; l.style.opacity = li ? 1 : 0; if (li) this.lay(l, li, now); },
-  under(b) { const ul = b && b.closest('.ro'), li = ul && b.closest('.ro-r'), l = $('#ro .ro-h'); if (!l) return; const on = li && ul === l.parentElement && !li.matches('.on,.open'); if (on) this.lay(l, li, l.style.opacity !== '1'); l.style.opacity = on ? 1 : 0; },
+  under(b) { const ul = b && b.closest('.ro'), li = ul && b.closest('.ro-r'), l = $('#ro .ro-h'); if (!l) return; const on = li && ul === l.parentElement && !li.matches('.on,.open'); if (on) this.lay(l, li, l.style.opacity !== '1'); l.style.opacity = on ? 1 : 0; const p = pageOf(this.s); if (p && p.under) p.under(on ? li : null); },
   lay(l, li, now) { if (now) l.style.transition = 'none'; l.style.transform = `translate3d(0,${li.offsetTop}px,0)`; l.style.height = li.firstElementChild.offsetHeight + 'px'; if (now) { l.getBoundingClientRect(); l.style.transition = ''; } },
   // what the page says about itself: the words in the light, what stands over them, the buttons
   paint(now, l = pageOf(this.s).light()) {
@@ -387,8 +424,8 @@ const Cab = {
   },
   // the words that leave go a little way with the light
   along(r) {
-    const g = [...$('.cab').querySelectorAll('.cb-old')].pop(), k = g && g.querySelector('.cb-p'), p = this.panel().getBoundingClientRect(), x = p.left + p.width / 2 - r.left - r.width / 2, low = p.bottom - r.bottom, mid = (p.top + p.bottom - r.top - r.bottom) / 2;
-    for (const e of k ? k.children : []) { const y = e.matches('.cb-o') ? mid : low; if (Math.abs(x) + Math.abs(y) > 2) e.animate([{ transform: 'none' }, { transform: `translate3d(${x * 0.42}px,${y * 0.42}px,0)` }], { duration: 150, easing: 'cubic-bezier(.45,0,.8,.7)', fill: 'forwards' }); }
+    const g = [...document.querySelectorAll('.cb-old')].pop(), k = g && g.querySelector('.cb-p'), p = this.panel().getBoundingClientRect(), x = p.left + p.width / 2 - r.left - r.width / 2, low = p.bottom - r.bottom, mid = (p.top + p.bottom - r.top - r.bottom) / 2;
+    for (const e of k ? [...k.children].flatMap(e => e.matches('.cb-o') ? [...e.children] : e) : []) { const y = e.parentElement !== k ? mid : low; if (Math.abs(x) + Math.abs(y) > 2) e.animate([{ transform: 'none' }, { transform: `translate3d(${x * 0.42}px,${y * 0.42}px,0)` }], { duration: 150, easing: 'cubic-bezier(.45,0,.8,.7)', fill: 'forwards' }); }
   },
   // the button goes along to its new place
   glide(b) {
@@ -396,22 +433,34 @@ const Cab = {
     if (!g || !b.height || calmMotion() || Math.abs(b.left - z.left) + Math.abs(b.top - z.top) + Math.abs(b.width - z.width) < 1) return;
     if (Math.abs(b.top - z.top) > innerHeight) return;
     for (const a of g.getAnimations()) a.cancel();
-    g.animate([{ width: b.width + 'px', transform: `translate3d(${b.left - z.left}px,${b.top - z.top}px,0)` }, { width: z.width + 'px', transform: 'none' }], { duration: 640, easing: EASE });
+    // it may be held by its middle: the way is counted from where it stands with its old width. A round one has no room for its words
+    const dot = b.width < b.height * 1.2, pad = x => dot ? { padding: x } : {}, wide = pad(getComputedStyle(g).padding);
+    Object.assign(g.style, { width: b.width + 'px' }, pad('0px'));
+    const y = g.getBoundingClientRect();
+    g.style.width = g.style.padding = '';
+    g.animate([{ width: b.width + 'px', ...pad('0px'), transform: `translate3d(${b.left - y.left}px,${b.top - y.top}px,0)` }, { width: z.width + 'px', ...wide, transform: 'none' }], { duration: 640, easing: EASE });
+    if (dot) move(g.firstElementChild, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: 640 });
   },
   // the light fills its panel, the ball or the glass stands in the free place over the words
   size(now) {
-    const g = this.glow, box = $('.cab'), c = $('#cb-light');
+    const g = this.glow, box = $('.cab'), c = $('#cb-light'), m = $('#cb-m');
     if (!g || !g.ok || !box || !c) return;
     const card = this.panel(), p = card.getBoundingClientRect(), o = $('#cb-o'), ball = this.show === 'ball', big = p.height > 560 && this.wide, still = now && !this.soft;
+    if (!p.width) return;
     // on a phone the canvas is as high as the screen: it goes along to the card
     if (!this.wide) {
-      const H = c.offsetHeight, y = window.scrollY, top = card === $('#cb-p') ? 0 : Math.round(Math.max(0, p.bottom + y - H + 40, Math.min(y, p.top + y - 40, document.documentElement.scrollHeight - H)));
+      const H = c.offsetHeight, y = window.scrollY, top = $('#cb-p').parentElement === box ? 0 : Math.round(Math.max(0, p.bottom + y - H + 40, Math.min(y, p.top + y - 40, document.documentElement.scrollHeight - H)));
       if (top !== this.top) { c.style.top = top + 'px'; g.shift(this.top - top); this.top = top; }
+    } else {
+      // on a computer the list scrolls inside of the frame: a card that stands in it takes the canvas along
+      const inner = m.contains(card), y = m.scrollTop;
+      if (inner !== (c.parentElement === m)) { (inner ? m : box).prepend(c); g.shift(inner ? y : -y); }
+      c.style.height = inner ? Math.max(m.clientHeight, Math.ceil(p.bottom + y + 30)) + 'px' : '';
     }
-    const r = c.getBoundingClientRect(), free = o.offsetHeight;
+    const r = c.getBoundingClientRect(), q = o.getBoundingClientRect(), free = o.offsetHeight, R = getComputedStyle(card).borderTopLeftRadius;
     // half the height of the ball and of the glass in their own units
     const k = Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
-    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(card).borderTopLeftRadius) || 44, lx: 0, ly: free ? p.height / 2 - o.offsetTop - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0 }, still);
+    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: Math.min(p.width / 2, p.height / 2, /%/.test(R) ? p.width * parseFloat(R) / 100 : parseFloat(R) || 0), lx: free ? q.left + q.width / 2 - p.left - p.width / 2 : 0, ly: free ? p.top + p.height / 2 - q.top - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0, ...this.tongue() }, still);
     box.style.setProperty('--ball', `${(k * 1.12 * 104).toFixed(1)}px`);
   },
   // the lens of the bar stands under the page that is open
@@ -499,6 +548,8 @@ const Cab = {
     box.prepend(c);
     document.body.append(box);
     for (const x of box.children) if (x !== c && !(o && x === q.c)) out(x, 260);
+    // the next page is here before the ball goes, so that there is no empty moment between them
+    const next = loadReport().catch(() => {});
     try { await loadScript('glow.js'); } catch {}
     const g = window.Glow ? new Glow(c) : null;
     if (g && g.ok) {
@@ -507,6 +558,7 @@ const Cab = {
       g.place(ball ? { x: r.left + o.x, y: r.top + o.y, w: o.r * 2, h: o.r * 2, r: o.r, lx: 0, ly: 0, k: o.r / 51, mo: 1 } : { x: -9, y: -9, w: 2, h: 2, r: 1, lx: 0, ly: 0, k: 0, mo: 1 }, true);
       while (g.ok && !g.ready && Date.now() < by) await new Promise(ok => setTimeout(ok, 30));
     }
+    await Promise.race([next, new Promise(ok => setTimeout(ok, Math.max(0, by - Date.now())))]);
     if (g && g.ok && g.ready && c.isConnected) { for (const a of c.getAnimations()) a.finish(); this.lit = { c, orb: g, live: ball ? 'ball' : 'new' }; } else if (g) g.end();
     out(box, 340).onfinish = () => box.remove();
   },
@@ -633,7 +685,7 @@ const Me = {
   start(sub) { this.s = { study: 'study', who: 'study', acc: 'acc', safe: 'acc', look: 'acc' }[sub] || 'you'; },
   light() {
     const n = S.history.length, k = S.dict.length;
-    return { h: `|${S.name || 'Профиль'}`, a: [n ? `${n} ${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k} ${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), show: 'ball', hero: 'me', html: '<b class="me-0"></b>', set: (el, now) => swapText(el.firstElementChild, S.name ? [...S.name][0].toUpperCase() : '', now) };
+    return { h: `|${S.name || 'Профиль'}`, a: [n ? `${n} ${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k} ${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), show: 'none', hero: 'me', html: '<b class="me-0"></b>', set: (el, now) => swapText(el.firstElementChild, S.name ? [...S.name][0].toUpperCase() : '', now) };
   },
   // how every row stands now
   val: {
@@ -663,6 +715,8 @@ const Me = {
     };
     return `<ol class="ro me" id="ro">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${rows[this.s]()}</ol>`;
   },
+  // on a computer the round light goes along with the page
+  laid() { const p = $('#cb-p'), m = $('#cb-m'); if (broad() && p.parentElement !== m) m.prepend(holdWords(p)); },
   // the protection is a file of its own: it is asked for ahead
   open() { if (!PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {}); },
   safe() { const r = $('#me-safe'); if (!r || typeof Safe === 'undefined') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },

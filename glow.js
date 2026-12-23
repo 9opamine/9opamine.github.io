@@ -35,9 +35,18 @@ precision highp float;
 uniform vec2 R,V;uniform float S,Q,W,T,DK,HIT,RUN,FL;uniform vec4 P,L;uniform vec3 F,A,B,C,D;uniform highp sampler2D sd,fd,wd;out vec4 o;
 // the words: of each line where it has run to, how long one word is, which one it is and how far it is written; and the word before it
 uniform vec4 U[14],O[14],Y,G;uniform vec3 Z;
-float box(vec2 p){vec2 q=abs(p)-P.zw*.5+Q;return min(max(q.x,q.y),0.)+length(max(q,0.))-Q;}
+// J: a tongue of the card that lies over the chosen row of a list, both are one drop; I: its corners, how softly they flow together, and
+// how round the card is
+uniform vec4 J;uniform vec3 I;
+float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
+float box(vec2 p){float a=rb(p,P.zw*.5,Q);if(J.z<1.)return a;float b=rb(p-J.xy,J.zw*.5,I.x),h=max(I.y-abs(a-b),0.)/I.y;return min(a,b)-h*h*I.y*.25;}
 // the light that falls in over the four sides and dies out after k: no folds on the diagonals, a little more in the corners
-float fall(vec2 p,float k){vec2 h=max(P.zw*.5-abs(p),0.);return 1.-exp(-(exp(-h.x/k)+exp(-h.y/k))*1.55);}
+float side(vec2 p,vec2 b,float k){vec2 h=max(b-abs(p),-3.*k);return 1.-exp(-(exp(-h.x/k)+exp(-h.y/k))*1.55);}
+float fall(vec2 p,float k){
+ float a=side(p,P.zw*.5,k);
+ if(I.z>.001){float r=min(P.z,P.w)*.5;a=mix(a,1.-exp(-exp((dot(p,p)-r*r)/(2.*r*k))*1.7),I.z);}
+ if(J.z>1.)a=min(a,side(p-J.xy,J.zw*.5,k));
+ return a;}
 vec3 mesh(vec2 p){return texture(fd,p/(P.zw*1.5)+.5).rgb;}
 // how much of a letter is at a point. Y: the top of the first line, the height of a line, how many, how strong; G: the panel in front
 float pen(vec2 p){
@@ -170,7 +179,7 @@ void main(){
 
   const SMALL = 176;
   // the card and the glass move as weights on springs: [how strong, how much it is held]
-  const HOLD = { k: [190, 19], mo: [120, 20] }, FIRM = [210, 27], LAZY = [46, 13.4], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo'];
+  const HOLD = { k: [190, 19], mo: [120, 20], tl: [130, 21] }, FIRM = [210, 27], LAZY = [46, 13.4], LEAD = [420, 35], TAIL = [190, 25], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo', 'tl', 'ta', 'tb'];
   class Glow {
     // colors: four of a teacher, or nothing for all of them
     constructor(canvas, colors) {
@@ -193,7 +202,7 @@ void main(){
       try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       const { gl } = this;
       if (!gl) return;
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z'], ['p']]]);
+      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I'], ['p']]]);
       this.ok = true;
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
       this.vis = () => { if (!document.hidden) this.start(); };
@@ -213,7 +222,7 @@ void main(){
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0);
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      const m = relief(), tex = (n, ...a) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ...a); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+      const m = relief(), tex = (n, ...a) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ...a); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
       tex(0, gl.RG16F, m.w, m.h, 0, gl.RG, gl.FLOAT, m.two);
       const small = tex(1, gl.RGB10_A2, SMALL, SMALL, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null);
       this.fb = gl.createFramebuffer();
@@ -228,9 +237,11 @@ void main(){
     }
     fail() { this.stop(); this.ok = false; if (this.c.parentElement) this.c.parentElement.classList.remove('gl'); }
     // x, y: the middle of the card, w, h, r: its size and corners; lx, ly: the middle of the glass from the middle of the card,
-    // k: its size (0 hides it), mo: 1 when it is a ball. All in CSS pixels
+    // k: its size (0 hides it), mo: 1 when it is a ball; tl: how far a tongue of the card reaches out to the left, ta, tb: where it begins
+    // and ends from above. All in CSS pixels
     place(o, now) {
-      const to = { ...this.to, ...o };
+      const to = { ta: o.y, tb: o.y, ...this.to, tl: 0, ...o };
+      if (this.at && this.at.tl < 1 && to.tl) { this.at.ta = to.ta; this.at.tb = to.tb; }
       if (this.to && KEYS.every(k => Math.abs(to[k] - this.to[k]) < 0.01)) return;
       this.to = to;
       if (!this.at || now || calmMotion()) { this.at = { ...to }; this.v = {}; }
@@ -238,10 +249,13 @@ void main(){
       else this.easy = 3;
       this.start();
     }
+    get still() { return !!this.at && ['x', 'y', 'w', 'h', 'tl'].every(k => Math.abs(this.at[k] - this.to[k]) < 1.5); }
     // for a while the card goes to its place slowly
     soft(ms) { this.lazy = performance.now() + ms; }
     // the canvas has been laid elsewhere on the page: the light stays where it is seen
-    shift(d) { if (d && this.at) { this.at.y += d; if (this.to) this.to.y += d; } }
+    shift(d) { if (d && this.at) for (const o of [this.at, this.to]) if (o) { o.y += d; o.ta += d; o.tb += d; } }
+    // the list under the tongue is scrolled
+    slide(d) { for (const o of [this.at, this.to]) if (o) { o.ta += d; o.tb += d; } this.start(); }
     hit(v = 1) { this.hot = Math.min(1.4, this.hot + 0.55 * v); if (this.v) this.v.k = (this.v.k || 0) + 0.5 * v; this.start(); }
     wait(on) { this.wish.run = on ? 1 : 0; this.start(); }
     // a voice is heard: the ball moves with it
@@ -279,7 +293,7 @@ void main(){
       if (!this.at) return;
       if (!this.ready) { if (!this.prepare()) return; this.last = 0; }
       if (document.hidden) return this.stop();
-      const dt = this.last ? Math.min(this.easy-- > 0 ? 0.02 : 0.1, (now - this.last) / 1000) : 0.016;
+      const dt = this.last ? Math.min(this.easy-- > 0 ? 0.02 : 0.3, (now - this.last) / 1000) : 0.016;
       // a weak graphics card gets fewer pixels
       if (this.last && dt < 0.09) { this.slow += ((now - this.last > 24 ? 1 : 0) - this.slow) * 0.05; if (this.slow > 0.6 && ++this.n > 40) { this.n = this.slow = 0; if (this.most > 2e5) this.most *= 0.6; } }
       this.last = now;
@@ -287,7 +301,7 @@ void main(){
       for (const k of KEYS) {
         const goal = k === 'k' && this.loud ? to.k * (1 + this.loud * 0.17) : to[k];
         if (at[k] === goal && !v[k]) continue;
-        const [s, d] = HOLD[k] || (this.lazy > now ? LAZY : FIRM), n = dt > 0.02 ? 4 : 2, e = k === 'k' || k === 'mo' ? 0.0008 : 0.05;
+        const [s, d] = k === 'ta' ? goal < at[k] ? LEAD : TAIL : k === 'tb' ? goal > at[k] ? LEAD : TAIL : HOLD[k] || (this.lazy > now ? LAZY : FIRM), n = Math.max(2, Math.ceil(dt / 0.01)), e = k === 'k' || k === 'mo' ? 0.0008 : 0.05;
         for (let i = 0; i < n; i++) { v[k] = (v[k] || 0) + ((goal - at[k]) * s - (v[k] || 0) * d) * dt / n; at[k] += v[k] * dt / n; }
         if (Math.abs(goal - at[k]) < e && Math.abs(v[k]) < e * 8) { at[k] = goal; v[k] = 0; }
       }
@@ -377,20 +391,26 @@ void main(){
       const W = this.to.w;
       return g.run ? { x, s, p: z.long + z.gap, o: -W / 2 - (i * 0.37 % 1) * (z.long + z.gap) } : { x, s, p: W * 3, o: -z.long / 2 };
     }
+    // The stream is drawn small and stretched over the card. A long low card has many folds side by side: it gets more points across
+    grain(x, y) {
+      const { gl } = this, n = v => Math.max(96, Math.min(480, Math.ceil(v * 2.25) * 16)), a = n(x), b = n(y), [w, h] = a > SMALL || b > SMALL ? [a, b] : [SMALL, SMALL];
+      if (this.fw !== w || this.fh !== h) { this.fw = w; this.fh = h; gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB10_A2, w, h, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null); }
+      return [w, h];
+    }
     draw() {
       const { gl, c, at, flow, card } = this, u = card.u, W = c.clientWidth, H = c.clientHeight;
       if (!W || !H || !at) return;
       // as many pixels as the largest card needs, not the whole window
       const S = Math.min(2.4, window.devicePixelRatio || 1, Math.max(0.7, Math.sqrt(this.most / Math.max(1, this.to.w * this.to.h)))), w = Math.round(W * S), h = Math.round(H * S);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-      const pad = 2, x0 = Math.floor((at.x - at.w / 2 - pad) * S), y0 = Math.floor(h - (at.y + at.h / 2 + pad) * S), x1 = Math.ceil((at.x + at.w / 2 + pad) * S), y1 = Math.ceil(h - (at.y - at.h / 2 - pad) * S);
+      const th = at.tb - at.ta, soft = Math.max(1, th * 0.95), out = at.tl > 0.5 && th > 1, deep = Math.min(at.w / 2, at.r + soft), pad = 2, x0 = Math.floor((at.x - at.w / 2 - (out ? at.tl : 0) - pad) * S), y0 = Math.floor(h - (at.y + at.h / 2 + pad) * S), x1 = Math.ceil((at.x + at.w / 2 + pad) * S), y1 = Math.ceil(h - (at.y - at.h / 2 - pad) * S);
       gl.disable(gl.SCISSOR_TEST);
       // the flow, a little wider than the card: the glass bends the light from beside it
-      const z = Math.max(0.62, Math.min(2.3, Math.min(at.w, at.h) / 360)) * 240 / 1.5 * this.zoom;
+      const unit = c => Math.max(0.62, Math.min(2.3, Math.min(c.w, c.h) / 360)) * 160 * this.zoom, z = unit(at), [fw, fh] = this.grain(this.to.w / unit(this.to), this.to.h / unit(this.to));
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
-      gl.viewport(0, 0, SMALL, SMALL);
+      gl.viewport(0, 0, fw, fh);
       gl.useProgram(flow.p);
-      gl.uniform2f(flow.u.G, SMALL, SMALL); gl.uniform2f(flow.u.N, at.w / z, at.h / z); gl.uniform1f(flow.u.W, this.w); gl.uniform3fv(flow.u.K, this.col.flat());
+      gl.uniform2f(flow.u.G, fw, fh); gl.uniform2f(flow.u.N, at.w / z, at.h / z); gl.uniform1f(flow.u.W, this.w); gl.uniform3fv(flow.u.K, this.col.flat());
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, w, h);
@@ -402,6 +422,9 @@ void main(){
       gl.uniform2f(u.R, w, h); gl.uniform1f(u.S, S); gl.uniform1f(u.Q, Math.min(at.r, at.w / 2, at.h / 2));
       gl.uniform4f(u.P, at.x, at.y, at.w, at.h); gl.uniform4f(u.L, at.lx, at.ly + fl * 2.2, at.k, Math.max(0, Math.min(1, at.mo)));
       gl.uniform2f(u.V, this.sun[0] + slow * 0.16, this.sun[1] + fl * 0.10);
+      const less = Math.min(at.w, at.h), one = x => Math.max(0, Math.min(1, x));
+      gl.uniform4f(u.J, (deep - at.tl - at.w) / 2, at.y - (at.ta + at.tb) / 2, out ? at.tl + deep : 0, th);
+      gl.uniform3f(u.I, th / 2, soft, one((Math.min(at.r * 2, less) / less - 0.7) / 0.3) * one(1 - Math.abs(at.w - at.h) / less * 1.5));
       gl.uniform1f(u.W, this.w); gl.uniform1f(u.T, this.t); gl.uniform1f(u.DK, Theme.now === 'dark' ? 1 : 0); gl.uniform1f(u.HIT, Math.min(1.1, this.hot)); gl.uniform1f(u.RUN, this.run); gl.uniform1f(u.FL, this.fl);
       gl.uniform3f(u.F, ...this.f);
       const T = this.type;
