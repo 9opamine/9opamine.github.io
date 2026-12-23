@@ -328,7 +328,14 @@ async function gen(system, text, o = {}) {
   if (o.json && cand.finishReason === 'MAX_TOKENS') throw new Error('cut');
   return out;
 }
-const gTranslate = text => gen('You translate lines from an English lesson for a Russian-speaking student. Translate the text into natural, simple Russian; keep Russian words as they are. Reply with the translation only.', text);
+// one request by its name (ask.js); with the own server the page sends only the data, the words for the model stay there
+const wired = () => typeof Wire !== 'undefined' && Wire.on;
+async function askText(name, x, o) {
+  if (wired()) return Wire.text(name, x);
+  const a = TELL[name](x);
+  return gen(a.sys, a.text, { ...a, ...(a.pro ? { model: (S.pmodels || [])[0] || '' } : {}), ...o });
+}
+const gTranslate = text => askText('lines', text);
 // DeepL translates sentences most precisely; without its key on the server, Google's text model translates
 let deeplOff = false;
 async function dlTranslate(text, context, src) {
@@ -446,7 +453,7 @@ async function wordTr(word, ctx) {
   }
 }
 async function wordTrG(word, ctx, k) {
-  const raw = await gen('You help a Russian-speaking student of English. For the English word, give its dictionary form as used in the context and its Russian translation for this context, one to four words. Reply with JSON only: {"en": "dictionary form", "ru": "перевод"}', `Word: ${word}\nContext: ${ctx}`, { json: true, max: 160 });
+  const raw = await askText('forms', { word, ctx });
   let r;
   try { const j = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g, '')); r = { en: String(j.en || word).trim().slice(0, 80), ru: String(j.ru || '').trim().slice(0, 120) }; }
   catch { r = { en: word, ru: raw.trim().slice(0, 120) }; }

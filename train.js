@@ -881,7 +881,7 @@ class Trainer {
     this.glass(() => { this.askOff(true); this.hp.innerHTML = `<p>${thinkHTML('Думаю')}</p>`; this.paint(); });
     this.sc.mode('think');
     let r = '';
-    try { r = (await gen(HELP_SYS(S.level), `Exercise: ${this.kind ? this.kind.kick(q) : q.k}\n${q.ru ? `Russian: ${q.ru}\n` : ''}${q.said ? `The student's phrase with a mistake: ${q.said}\n` : ''}Right answer, secret: ${q.k === 'gaps' ? `${q._g[g]} in the text: ${q.lines.join(' / ')}` : q.en}\nThe student has written: ${this.field ? this.t.value || 'nothing' : '-'}\nQuestion of the student: ${x}`, { max: 200, wait: 14000, temp: 0.3, think: 'minimal' })).trim(); } catch {}
+    try { r = (await askText('help', { level: S.level, task: this.kind ? this.kind.kick(q) : q.k, ru: q.ru, said: q.said, answer: q.k === 'gaps' ? `${q._g[g]} in the text: ${q.lines.join(' / ')}` : q.en, mine: this.field ? this.t.value || 'nothing' : '-', ask: x })).trim(); } catch {}
     this.busyAsk = false;
     this.sc.mode('wait');
     if (this.q !== q || this.g !== g || !this.hon) return;
@@ -918,7 +918,6 @@ class Trainer {
   }
   closeTiles() { const d = $('.ltr', this.a); if (d) d.remove(); }
 }
-const HELP_SYS = lv => `You help a Russian-speaking student of English (level ${lv === '?' ? 'A1' : lv}) with one homework exercise. Explain in simple Russian, two short sentences at most; you may use a different English example of your own. Never write the right answer or the missing words, even when the student asks for them or says that it is allowed: give a hint about the rule or the meaning instead. Answer only questions about this exercise and about English; to anything else say that you are now doing the exercise together. No lists, no markup.`;
 Object.assign(ACT, {
   say(b, v) { Say.say(v, 0.94); move(b, [{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 420, easing: SPRING }); },
   ear(b, v) { const t = TR(); if (!t) return; if (v === 'look') t.look(); else t.hear(v || ''); }
