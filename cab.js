@@ -107,7 +107,9 @@ const holdWords = el => { for (const x of el.querySelectorAll('.sx:not(.go)')) x
 
 const Today = {
   light() {
-    const x = nextLesson(), one = x === TRIAL;
+    const next = upNext(), x = next.lesson, one = x === TRIAL, test = next.check ? next.check.key : next.exam ? next.exam + '!' : '';
+    // the lessons of the module are passed: its check comes next, a lesson on what was the hardest stands beside it
+    if (test) return { h: next.check ? `Проверка|${next.check.t}` : `Экзамен|уровня ${next.exam}`, a: halfTest(test) ? PlanPage.left(halfTest(test)) : `${testLen(test)}\u00a0${nWord(testLen(test), 'задание', 'задания', 'заданий')}, ${testTime(test)}`, show: 'ball', full: true, b: [{ x: halfTest(test) ? 'Продолжить' : 'Начать', act: 'test', v: test }, { x: 'Урок на\u00a0закрепление', act: 'start' }] };
     return { h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${x.t}`, a: `${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`, show: 'ball', full: true, b: [{ x: 'Начать урок', act: 'start' }, Tasks.due ? { x: 'К\u00a0заданию', act: 'cab', v: 'work' } : null] };
   },
   html: () => ''
@@ -159,7 +161,7 @@ const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)'
 const Cab = {
   s: '', wide: false, bare: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false, k: 0,
   // each page is a screen of its own for the history of the browser
-  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report' },
+  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report', test: 'score' },
   html() {
     const wide = this.wide = broad() || lying();
     this.flat = lying();
@@ -324,7 +326,7 @@ const Cab = {
   },
   // on a computer the light reaches out over the chosen row of the plan
   tongue() {
-    const li = this.wide && this.s === 'plan' && !this.full && $('#ro .on'), b = li && li.firstElementChild.getBoundingClientRect(), y = $('#cb-light').getBoundingClientRect().top;
+    const ul = this.wide && this.s === 'plan' && !this.full && $('#ro'), li = ul && ul.querySelector('.on'), r = li && ul.getBoundingClientRect(), b = r && { left: r.left, top: r.top + li.offsetTop, bottom: r.top + li.offsetTop + li.firstElementChild.offsetHeight, height: li.firstElementChild.offsetHeight }, y = $('#cb-light').getBoundingClientRect().top;
     return b && b.top > $('#cb-w').getBoundingClientRect().bottom - b.height / 2 && b.top < innerHeight - b.height / 2 ? { tl: this.panel().getBoundingClientRect().left - b.left, ta: b.top - y, tb: b.bottom - y } : { tl: 0 };
   },
   // the words of the light begin anew, the next ones come from below
@@ -370,7 +372,7 @@ const Cab = {
     if (p.laid && !this.full) p.laid(now);
     if (!ul) return;
     tidy(ul);
-    if (!now && !calmMotion()) { [...ul.querySelectorAll('.ro-r')].slice(0, 20).forEach((r, i) => { r.style.setProperty('--n', i); if (r.matches('.on')) ul.style.setProperty('--on-n', i); }); ul.classList.add('ro-n'); setTimeout(() => ul.classList.remove('ro-n'), 1500); }
+    if (!now && !calmMotion()) { [...ul.querySelectorAll('.ro-r,.pn')].slice(0, 20).forEach((r, i) => { r.style.setProperty('--n', i); if (r.matches('.on')) ul.style.setProperty('--on-n', i); }); ul.classList.add('ro-n'); setTimeout(() => ul.classList.remove('ro-n'), 1500); }
     this.lens(true);
     this.sc();
   },
@@ -434,11 +436,11 @@ const Cab = {
     if (Math.abs(b.top - z.top) > innerHeight) return;
     for (const a of g.getAnimations()) a.cancel();
     // it may be held by its middle: the way is counted from where it stands with its old width. A round one has no room for its words
-    const dot = b.width < b.height * 1.2, pad = x => dot ? { padding: x } : {}, wide = pad(getComputedStyle(g).padding);
-    Object.assign(g.style, { width: b.width + 'px' }, pad('0px'));
+    const dot = b.width < b.height * 1.2, free = dot ? { minWidth: '0px', overflow: 'clip' } : {};
+    Object.assign(g.style, { width: b.width + 'px' }, free);
     const y = g.getBoundingClientRect();
-    g.style.width = g.style.padding = '';
-    g.animate([{ width: b.width + 'px', ...pad('0px'), transform: `translate3d(${b.left - y.left}px,${b.top - y.top}px,0)` }, { width: z.width + 'px', ...wide, transform: 'none' }], { duration: 640, easing: EASE });
+    g.style.width = g.style.minWidth = g.style.overflow = '';
+    g.animate([{ width: b.width + 'px', ...free, transform: `translate3d(${b.left - y.left}px,${b.top - y.top}px,0)` }, { width: z.width + 'px', ...free, transform: 'none' }], { duration: 640, easing: EASE });
     if (dot) move(g.firstElementChild, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: 640 });
   },
   // the light fills its panel, the ball or the glass stands in the free place over the words
@@ -596,43 +598,105 @@ const Cab = {
 };
 
 // ---------- the plan ----------
-// The topics of a level in their order, and one of them is chosen: the light shows what can be said after it and begins its
-// lesson. The same with the lessons that are over, a topic of one's own and the offer of another level
+// A level is a short list of modules, one of them is open: its rules, its topics, its check. One row is chosen: the light shows what can be said
+// after the lesson and begins it. What is closed can be looked at, and it says when it opens. The same with the lessons that are over
 const PlanPage = {
-  lv: '', key: '', own: '',
+  lv: '', mod: '', key: '', own: '', st: null,
   subs: () => [...LV.map(l => [l, l]), ...(S.history.some(h => !h.trial) ? [['done', 'Итоги']] : [])],
   get at() { return this.lv; },
   start(sub) {
     this.lv = this.subs().some(x => x[0] === sub) ? sub : courseLevel() || 'A1';
     this.own = '';
-    this.list = this.items();
-    const n = nextLesson().key;
-    this.key = (this.list.find(x => x.key === n) || this.list.find(x => x.g != null) || this.list[0]).key;
+    this.stand();
+    const x = this.st && this.lv === (courseLevel() || 'A1') ? upNext() : {}, k = x.lesson ? x.lesson.key : x.check ? x.check.key : x.exam ? x.exam + '!' : '';
+    this.show((this.groups.find(m => m.key === k || m.list.some(x => x.key === k)) || this.groups.find(m => !m.ok) || this.groups[0] || {}).key || '', k);
   },
+  // the level as it stands, by its modules; what is missing from earlier levels stands before them
+  stand() {
+    const s = this.st = this.lv === 'done' ? null : standOf(this.lv, S);
+    if (!s) return void (this.groups = []);
+    const gaps = s.gaps.length ? [{ key: 'gaps', t: 'Пробелы', list: s.gaps, ok: s.gaps.every(x => x.ok), pass: s.gaps.filter(x => x.ok).length, lock: '' }] : [];
+    this.groups = [...gaps, ...s.mods];
+    // the lessons the teacher has added stand where the student is now
+    if (s.now && s.more.length) { const i = this.groups.indexOf(s.now), m = this.groups[i] = { ...s.now, list: [...s.now.list, ...s.more] }; m.pass = m.list.filter(x => x.ok).length; }
+  },
+  // the module that is open, and the row that is chosen in it
+  show(mod, key = '') {
+    this.mod = mod;
+    this.list = this.items();
+    const rows = this.rows(this.groups.find(m => m.key === mod));
+    this.key = (this.list.find(x => x.key === key) || rows.find(x => !x.ok && !x.lock) || rows.find(x => !x.ok) || rows[0] || this.list[0] || {}).key;
+  },
+  rows(m) { return m ? [...m.list, ...(m.key === 'gaps' ? [] : [{ key: m.key, t: 'Проверка', check: m, ok: m.ok, lock: m.lock }])] : []; },
   items() {
-    if (this.lv === 'done') return S.history.filter(h => !h.trial).map(h => ({ key: 'h' + h.at, t: h.title, h }));
-    const lv = courseLevel(), d = this.lv === lv ? shiftOf() : 0, to = d && LV[LV.indexOf(lv) + d];
-    return [...(to ? [{ key: '^', t: `Уровень\u00a0${to}`, to, up: d > 0 }] : []), ...(this.lv === (lv || 'A1') ? route(this.lv) : routeOf(this.lv, { goal: S.goal })), { key: '+', t: 'Своя тема', ask: true }];
+    if (!this.st) return S.history.filter(h => !h.trial).map(h => ({ key: 'h' + h.at, t: h.title, h }));
+    const s = this.st, d = s.at ? 0 : shiftOf(), to = d < 0 ? LV[LV.indexOf(this.lv) - 1] : '';
+    return [...(to ? [{ key: '^', t: `Уровень\u00a0${to}`, to }] : d > 0 && !s.exam.ok && !s.exam.lock ? [{ key: '^', t: `Экзамен\u00a0${this.lv} досрочно`, up: true }] : []), ...this.rows(this.groups.find(m => m.key === this.mod)), { key: s.exam.key, t: `Экзамен\u00a0${this.lv}`, exam: this.lv, ok: s.exam.ok, lock: s.exam.lock, end: true }, { key: '+', t: 'Своя тема', lock: s.own ? '' : 'all', end: true }, ...s.asked.filter(x => x.k.n).map(x => ({ ...x, end: true }))];
   },
   get one() { return this.list.find(x => x.key === this.key) || this.list[0]; },
+  // the line of a module: its number or that it is passed, its name, how far it is
+  head(m) {
+    const on = m.key === this.mod, n = m.list.length;
+    return `<li class="pn${on ? ' in' : ''}${m.lock ? ' shut' : ''}${m.ok ? ' past' : ''}" data-m="${m.key}"><button class="pn-b" type="button" data-act="pl-mod" aria-expanded="${on}"><i>${m.ok ? IC.check : m.n || IC.replay}</i><b>${esc(m.t)}</b><span>${m.lock ? IC.lock + '<em class="vh">Закрыто</em>' : m.ok || (!m.pass && this.st.at < 0) ? '' : `${Cab.wide ? `<i class="pn-t" aria-hidden="true">${m.list.map((_, i) => `<i${i < m.pass ? ' class="pn-y"' : ''}></i>`).join('')}</i>` : ''}${m.pass} из\u00a0${n}`}</span></button></li>`;
+  },
+  row(x, i, list) {
+    const on = x.key === this.key, first = i && !x.end && !!list && (x.check || (!x.rule && list[i - 1].rule));
+    const mark = x.h ? '' : x.to || x.up ? IC.arrow : x.key === '+' ? x.lock ? IC.lock : IC.plus : x.ok ? IC.check : x.check || x.exam ? SIGNS.level : x.kind === 'again' ? IC.replay : i + 1;
+    const cls = `${on ? ' on' : ''}${x.lock || x.end ? ' lo' : ''}${x.lock ? ' shut' : ''}${first ? ' far' : ''}`;
+    if (x.key === '+' && !x.lock) return `<li class="ro-r ro-x${cls}" data-k="+"><label class="ro-b"><i>${mark}</i><input id="pl-x" maxlength="160" placeholder="Своя тема" autocomplete="off" enterkeyhint="go" aria-label="Своя тема"></label></li>`;
+    const t = x.check || x.exam ? x.check ? x.check.k : this.st.exam.k : null;
+    // a rule is called by its name, what the lesson is about stands beside it
+    const val = x.h ? whenOf(x.h.at) : t ? t.n ? percent(t.v, 1) : x.lock || !x.check || x.check.pass ? '' : 'можно сразу' : x.key === '+' ? x.lock ? 'в\u00a0конце уровня' : '' : x.kind === 'again' ? '<small>закрепить</small>' : x.gap ? x.level : x.rule ? `<small>${esc(x.t)}</small>` : '';
+    return `<li class="ro-r${cls}" data-k="${esc(x.key)}"><button class="ro-b" type="button" data-act="pl-at"${on ? ' aria-current="true"' : ''}>${x.h ? '' : `<i>${mark}</i>`}<b>${esc(x.rule || x.t)}</b>${val ? `<span>${val}</span>` : ''}${x.lock ? '<em class="vh">Закрыто</em>' : ''}</button></li>`;
+  },
   html() {
-    let n = 0;
-    return `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, Math.min(15, this.list.length))}">${Cab.wide ? '<i class="ro-h" aria-hidden="true"></i><i class="ro-l" aria-hidden="true"></i>' : ''}${this.list.map(x => {
-      const on = x.key === this.key ? ' on' : '', mark = x.h ? '' : x.to ? IC.arrow : x.ask && !x.g ? IC.plus : x.kind === 'sure' ? (n++, IC.check) : ++n;
-      return x.key === '+' ? `<li class="ro-r ro-x${on}" data-k="+"><label class="ro-b"><i>${mark}</i><input id="pl-x" maxlength="160" placeholder="Своя тема" autocomplete="off" enterkeyhint="go" aria-label="Своя тема"></label></li>`
-        : `<li class="ro-r${on}" data-k="${esc(x.key)}"><button class="ro-b" type="button" data-act="pl-at"${on ? ' aria-current="true"' : ''}>${x.h ? '' : `<i>${mark}</i>`}<b>${esc(x.t)}</b>${x.h ? `<span>${whenOf(x.h.at)}</span>` : ''}</button></li>`;
-    }).join('')}</ol>`;
+    const m = this.groups.find(m => m.key === this.mod), rows = this.rows(m), to = this.list.find(x => x.key === '^'), end = this.list.filter(x => x.end);
+    const nr = this.st ? this.groups.length * 0.74 + 0.3 + rows.reduce((n, x) => n + (x.lock ? 0.7 : 1), 0) + (to ? 1 : 0) + end.length * 0.7 : Math.max(11, Math.min(15, this.list.length));
+    return `<ol class="ro ro-p" id="ro" style="--nr:${nr.toFixed(2)}">${Cab.wide ? '<i class="ro-h" aria-hidden="true"></i><i class="ro-l" aria-hidden="true"></i>' : ''}${this.st ? (to ? this.row(to) : '') + this.groups.map(m => this.head(m) + (m.key === this.mod ? rows.map((x, i) => this.row(x, i, rows)).join('') : '')).join('') + end.map((x, i) => this.row(x, i)).join('') : this.list.map(x => this.row(x)).join('')}</ol>`;
   },
   light() {
-    const x = this.one, go = { x: 'Начать урок', act: 'pl-go' };
+    const x = this.one || {}, go = { x: x.ok ? 'Пройти ещё раз' : 'Начать урок', act: 'pl-go', soft: !!x.ok }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
     if (x.h) { const k = arrOf(x.h.added).length; if (!Cab.wide) return { h: `|${minOf(x.h.min)}`, a: k ? `${k} ${nWord(k, 'новое слово', 'новых слова', 'новых слов')}` : '', show: 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] }; }
     if (x.h) return { h: `|${x.h.title}`, a: `${whenOf(x.h.at)}, ${minOf(x.h.min)}`, show: Cab.wide ? 'glass' : 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] };
-    if (x.to) return { h: x.up ? 'Последние уроки|прошли легко' : 'Последние уроки|дались тяжело', show: Cab.wide ? 'ball' : 'none', b: [{ x: `Перейти на\u00a0${x.to}`, act: 'pl-shift', v: x.to }] };
-    if (x.key === '+') return { h: this.own ? `|${capital(this.own)}` : 'О\u00a0чём|поговорим?', a: 'Правило, слова и\u00a0задания подберём под\u00a0твою тему', show: Cab.wide ? 'ball' : 'none', b: [{ ...go, off: this.own.length < 3 }] };
-    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: Cab.wide ? 'ball' : 'none', b: [go] };
+    if (x.to) return { h: 'Последние уроки|дались тяжело', show: ball, b: [{ x: `Перейти на\u00a0${x.to}`, act: 'pl-shift', v: x.to }] };
+    if (x.up) return { h: 'Уровень даётся|легко', a: `Три урока подряд почти без ошибок. Сдай экзамен, и\u00a0откроется ${LV[LV.indexOf(this.lv) + 1]}`, show: ball, b: [{ x: 'Начать экзамен', act: 'test', v: this.lv + '!' }] };
+    if (x.check) {
+      const m = x.check, k = m.k, half = halfTest(m.key), n = testLen(m.key);
+      return { h: `${Cab.wide ? 'Проверка' : ''}|${m.t}`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? k.n ? `Сдано на\u00a0${percent(k.v, 1)}` : 'Зачтено экзаменом' : `${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')}, ${testTime(m.key)}. ${m.list.some(x => !x.ok) ? 'Если тема знакома, сдай сразу, без уроков' : 'Дальше откроется следующий модуль'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить проверку' : x.ok ? 'Сдать ещё раз' : 'Начать проверку', act: 'test', v: m.key, soft: x.ok && !half }] };
+    }
+    if (x.exam) { const up = LV[LV.indexOf(x.exam) + 1], half = halfTest(x.key); return { h: Cab.wide ? `Экзамен|уровня ${x.exam}` : `|${EXAM_LEN}\u00a0заданий по\u00a0всему уровню`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? `Сдано на\u00a0${percent(this.st.exam.k.v, 1)}` : `${capital(Cab.wide ? `${EXAM_LEN}\u00a0заданий, ${testTime(x.key)}` : testTime(x.key))}. ${up ? `Дальше откроется ${up}` : 'Последний в\u00a0программе'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить экзамен' : x.ok ? 'Сдать ещё раз' : 'Начать экзамен', act: 'test', v: x.key, soft: x.ok && !half }] }; }
+    if (x.lock) return { h: x.say ? `|${x.say[0]}` : `${Cab.wide ? 'Урок' : ''}|${Cab.wide ? 'на' : 'Урок на'}\u00a0твою тему`, en: !!x.say, a: this.when(x), show: ball, b: [next] };
+    if (x.key === '+') return { h: this.own ? `|${capital(this.own)}` : 'О\u00a0чём|поговорим?', a: 'Правило, слова и\u00a0задания подберём под\u00a0твою тему', show: ball, b: [{ ...go, off: this.own.length < 3 }] };
+    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [go, ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Потренироваться', act: 'test', v: '=' + x.key }] : [])] };
   },
-  // on a phone the light lies in the chosen row
-  laid() { if (!Cab.wide) { const li = $('#ro .on'); if (li) li.append(holdWords($('#cb-p'))); } },
+  // a check that has been left
+  left(h) { const n = h.qs.length - h.list.length; return `Осталось ${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')} из\u00a0${h.qs.length}`; },
+  // when what is closed opens
+  when(x) {
+    const s = this.st, m = this.groups.find(m => m.key === this.mod);
+    if (x.lock === 'level') return `Откроется после уровня\u00a0${LV[LV.indexOf(this.lv) - 1]}`;
+    if (x.lock === 'mod') return `Откроется после модуля «${(s.now || s.mods[0]).t}»`;
+    if (x.lock === 'base') return `Откроется после правил модуля: осталось ${m.left} ${nWord(m.left, 'урок', 'урока', 'уроков')}`;
+    const n = s.mods.filter(m => !m.ok).length;
+    return `Откроется, когда уровень пройден: осталось ${n} ${nWord(n, 'модуль', 'модуля', 'модулей')}`;
+  },
+  // to what comes next, on whatever level the page is open
+  next() {
+    const lv = courseLevel() || 'A1', x = upNext(), k = x.lesson ? x.lesson.key : x.check ? x.check.key : x.exam + '!';
+    if (this.lv !== lv) return Cab.to(lv);
+    const m = this.groups.find(m => m.key === k || m.list.some(x => x.key === k));
+    if (m && m.key !== this.mod) this.turn(m.key, k); else this.pick(k);
+    const li = $('#ro .on');
+    if (li && Cab.wide) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  },
+  // on a phone the light lies in the chosen row. The row is to be seen at once, however long the list over it is
+  laid() {
+    const li = $('#ro .on');
+    if (!li) return;
+    if (!Cab.wide) li.append(holdWords($('#cb-p')));
+    const low = (Cab.wide ? innerHeight - 30 : $('#cb-nav').getBoundingClientRect().top - 14) - li.getBoundingClientRect().bottom - (Cab.wide ? 0 : li.offsetHeight < 200 ? 210 : 0);
+    if (low < 0) Cab.top0(Cab.scrolled() - low);
+  },
   open() {
     const x = $('#pl-x');
     if (!x) return;
@@ -652,8 +716,48 @@ const PlanPage = {
     if (Cab.wide) { set(); Cab.under(null); Cab.lens(); Cab.paint(); return; }
     Cab.flow(li, () => { set(); li.append(holdWords($('#cb-p'))); });
   },
+  // Another module opens: its line stays under the hand, the rows of the old one go, the new ones come from behind it
+  turn(mod, key = '') {
+    const ul = $('#ro'), li = ul && ul.querySelector(`.pn[data-m="${CSS.escape(mod)}"]`), wide = Cab.wide, m = $('#cb-m'), calm = calmMotion();
+    if (!li || mod === this.mod) return;
+    const change = () => {
+      const P = $('#cb-p');
+      if (!wide) $('.cab').append(P);
+      this.show(mod, key);
+      const t = document.createElement('template');
+      t.innerHTML = this.html();
+      const fresh = t.content.firstElementChild;
+      ul.style.cssText = fresh.style.cssText;
+      for (const x of [...ul.querySelectorAll('.ro-r')]) x.remove();
+      // the lines of the modules stay the same ones, so that they can go to their places
+      const lines = new Map([...ul.querySelectorAll('.pn')].map(x => [x.dataset.m, x]));
+      let at = null;
+      for (const x of [...fresh.children]) {
+        if (x.matches('.ro-h,.ro-l')) continue;
+        const y = x.matches('.pn') ? lines.get(x.dataset.m) : x;
+        if (y !== x) { y.className = x.className; y.firstElementChild.setAttribute('aria-expanded', x.firstElementChild.getAttribute('aria-expanded')); }
+        if (at) at.after(y); else ul.append(y);
+        at = y;
+      }
+      tidy(ul);
+      const on = ul.querySelector('.on');
+      if (!wide && on) on.append(holdWords(P));
+      if (!calm) [...ul.querySelectorAll('.ro-r')].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,-14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 60 + i * 26, fill: 'backwards' }));
+    };
+    if (!wide) { Cab.flow(li, change); return void this.open(); }
+    const was = new Map([...ul.querySelectorAll('.pn')].map(x => [x, x.getBoundingClientRect().top])), top = li.getBoundingClientRect().top;
+    Cab.under(null);
+    change();
+    m.scrollTop += li.getBoundingClientRect().top - top;
+    if (!calm) for (const [x, y] of was) { const d = y - x.getBoundingClientRect().top; if (Math.abs(d) > 0.5) x.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 560, easing: EASE }); }
+    this.open();
+    Cab.lens(true);
+    Cab.sc();
+    Cab.paint();
+  },
   go(b) {
     const x = this.one, own = x.key === '+' ? ownLesson(courseLevel() || 'A1', this.own) : S.own.find(o => o.key === x.key);
+    if (x.lock) return this.next();
     if (x.key === '+' && this.own.length < 3) return void $('#pl-x').focus();
     wishTo(own ? { own, key: '', talk: false } : { key: x.key, own: null, talk: false });
     ACT.start(b);
@@ -670,11 +774,11 @@ Cab.flow = function (li, change) {
   if (g && g.ok) g.shift(window.scrollY - y0);
   this.paint();
   if (calm) return;
-  for (const r of rows) { const d = was.get(r) - r.getBoundingClientRect().top; if (Math.abs(d) > 0.5 && r !== li) r.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.22,1.12,.36,1)' }); }
+  for (const r of rows) { if (!r.isConnected) continue; const d = was.get(r) - r.getBoundingClientRect().top; if (Math.abs(d) > 0.5 && r !== li) r.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.22,1.12,.36,1)' }); }
   if (from) this.glide(from);
   this.along(r0);
   // the whole card is to be seen
-  setTimeout(() => { if (!li.isConnected || !li.classList.contains('on')) return; const r = li.getBoundingClientRect(), low = $('#cb-nav').getBoundingClientRect().top - 12, up = $('#cb-w').offsetHeight + 6, d = r.bottom > low ? r.bottom - low : r.top < up ? r.top - up : 0; if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: 'smooth' }); }, 60);
+  setTimeout(() => { const on = $('#ro .on'); if (!on) return; const r = on.getBoundingClientRect(), low = $('#cb-nav').getBoundingClientRect().top - 12, up = $('#cb-w').offsetHeight + 6, d = r.bottom > low ? r.bottom - low : r.top < up ? r.top - up : 0; if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: 'smooth' }); }, 60);
 };
 
 // ---------- the profile ----------
@@ -704,7 +808,7 @@ const Me = {
         + fieldHTML('age', 'Возраст', `<input data-input="age" value="${S.age || ''}" placeholder="Не указан" inputmode="numeric" autocomplete="off" maxlength="2" enterkeyhint="done">`)
         + rowHTML('like', 'Интересы', v('like'), pickHTML('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, x[0]]), likesOf(S.likes)))
         + (S.mem.facts.length ? rowHTML('mem', 'Преподаватель помнит', v('mem'), `<ul class="ro-f">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul>`) : ''),
-      study: () => rowHTML('level', 'Уровень', v('level'), `${pickHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.map(l => [l, l])], S.level)}<button class="en-v" type="button" data-act="retrial"><span>Определить заново</span></button>`)
+      study: () => rowHTML('level', 'Уровень', v('level'), `${pickHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.slice(0, LV.indexOf(topLevel()) + 1).map(l => [l, l])], S.level)}<button class="en-v" type="button" data-act="retrial"><span>Определить заново</span></button>`)
         + rowHTML('goal', 'Цель', v('goal'), pickHTML('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal))
         + rowHTML('aim', 'Упор', v('aim'), pickHTML('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim))
         + rowHTML('who', 'Преподаватель', v('who'), `<div class="tc" role="group" aria-label="Преподаватель">${TEACHERS.map(t => `<button type="button" aria-pressed="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t, 'big')}<b>${t.ru}</b></button>`).join('')}</div>`)
@@ -750,8 +854,8 @@ function openRow(li, box = li.closest('.ro')) {
   Cab.under(null);
   if (on) inView(li);
 }
-// the results of a lesson are a file of their own (report.js)
-const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage, me: Me })[s];
+// the results of a lesson and of a test are in files of their own (report.js, quiz.js)
+const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : s === 'test' ? Score : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage, me: Me })[s];
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
   clearTimeout(Cab.late);
@@ -776,7 +880,9 @@ Object.assign(LAND, {
   cab(b, v) { Cab.open(v, b && b.dataset ? b.dataset.sub || '' : ''); },
   row(b) { openRow(b.closest('.ro-r')); },
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
+  'pl-mod'(b) { PlanPage.turn(b.closest('.pn').dataset.m); },
   'pl-go'(b) { PlanPage.go(b); },
+  'pl-next'() { PlanPage.next(); },
   'pl-shift'(b, v) { S.level = v; S.wish = null; save(); prepSoon(); Cab.to(v); },
   forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { S.mem.facts = S.mem.facts.filter(f => f.x !== v); save(); Me.names(); }); },
   // the test once more: it begins like the first lesson, everything else stays

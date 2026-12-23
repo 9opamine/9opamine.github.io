@@ -45,6 +45,15 @@ const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => open
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
 const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().catch(() => {}); }, 1600);
+// tests and practice: the scene of the homework, and the sentences of the levels they are about
+// a test needs the cards of the homework, its result the page of a lesson's results
+const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => loadScript('quiz.js')).then(() => Promise.all(lvs.map(l => loadScript(`bank/${l.toLowerCase()}.js`))));
+const quizStop = () => { if (typeof Quiz !== 'undefined') Quiz.stop(); };
+function openQuiz(v) {
+  if (!inside()) return void openEnter();
+  const keys = v[0] === '=' ? trainKeys(v) : [], lvs = keys.length ? [...new Set(keys.map(k => k.slice(0, 2)))] : [v.slice(0, 2)], put = () => Quiz.open(v, keys);
+  if (typeof Quiz !== 'undefined' && lvs.every(l => BANK[l])) put(); else openPart(() => loadQuiz(lvs), put, 'test', 'Готовлю задания');
+}
 const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
 
@@ -66,6 +75,8 @@ const ACT = {
     b._on = setTimeout(() => { b._on = 0; swapText(s, 'Выйти'); }, 3600);
   },
   theme(b) { Theme.flip(b); },
+  // a check, an exam or a practice
+  test(b, v) { openQuiz(v); },
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },

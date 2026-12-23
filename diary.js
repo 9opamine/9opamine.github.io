@@ -63,10 +63,11 @@ const slipOf = (() => {
 // S.past, the newest first: { at, key, t, lv, tr, sec, r, n: right and all answers, k: { kind of a task: [right at once, all] }, e, u: English and
 // Russian words of the student, w: words of the teacher, s: phrases of three English words and more, b: marked mistakes, m: { their kind: how many },
 // d: new words, v, trial, h: { l: [[part of the homework, done, right at once, answers]], s: seconds, end } }
-// S.days: { 20261223: [seconds of lessons, of homework, of words, words that were right, words that were asked] }
+// S.days: { 20261223: [seconds of lessons, of homework, of practice: words and tests, words that were right, words that were asked, answers of tests that
+// were right, all of them] }
 const Diary = {
   on: 0, t: 0,
-  day(t) { const k = dayKey(t); return S.days[k] || (S.days[k] = [0, 0, 0, 0, 0]); },
+  day(t) { const k = dayKey(t), d = S.days[k] || (S.days[k] = []); while (d.length < 7) d.push(0); return d; },
   from(h, log = h.log, sec = (h.min || 0) * 60) {
     const p = { at: h.at, key: h.key, t: h.title, lv: h.level || '', tr: h.teacher, sec, r: h.right || 0, n: h.total || 0, e: 0, u: 0, w: 0, s: 0, b: 0, m: {}, d: arrOf(h.words).length };
     if (h.trial) p.trial = 1;
@@ -96,9 +97,11 @@ const Diary = {
   },
   // a word was asked
   word(ok) { const d = this.day(); d[4]++; if (ok) d[3]++; },
+  // a question of a test or of a practice
+  quiz(ok) { const d = this.day(); d[6]++; if (ok) d[5]++; },
   // The time of the homework and of the words goes from one touch to the next; a longer pause counts as a minute
   tick() {
-    const now = Date.now(), on = S.screen === 'homework' ? 1 : S.screen === 'again' ? 2 : 0, sec = on && on === this.on ? Math.min(60, (now - this.t) / 1000) : 0;
+    const now = Date.now(), on = S.screen === 'homework' ? 1 : /^(?:again|test)$/.test(S.screen) ? 2 : 0, sec = on && on === this.on ? Math.min(60, (now - this.t) / 1000) : 0;
     this.on = on; this.t = now;
     if (!sec) return;
     const d = this.day(), p = on === 1 && typeof Work !== 'undefined' && Work ? this.of(Work.rep) : null;

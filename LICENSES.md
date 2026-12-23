@@ -14,10 +14,10 @@
 | [Voice Bloom](https://smoothui.dev/docs/components/voice-bloom) | поле, в котором отвечают письменно | `write.js`, `app.css` | smoothui, MIT |
 | [Ink Studio](https://smoothui.dev/docs/components/ink-studio) | лист для рисунка | `ink.js`, `app.css` | smoothui, MIT |
 | [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
-| [Letter Silt](https://smoothui.dev/docs/components/letter-silt) | работа над ошибками с ластиком | `report.js`, `app.css` | smoothui, MIT |
-| [Marker Swipe](https://smoothui.dev/docs/components/marker-swipe) | новые слова урока под маркером | `report.js`, `app.css` | smoothui, MIT |
+| [Letter Silt](https://smoothui.dev/docs/components/letter-silt) | ошибку исправляют прямо в строке | `pen.js`, `report.css` | smoothui, MIT |
+| [Marker Swipe](https://smoothui.dev/docs/components/marker-swipe) | слово в примере под маркером | `train.js`, `study.css` | smoothui, MIT |
 | [AI Loader](https://smoothui.dev/docs/components/ai-loader) | «преподаватель думает» | `core.js`, `app.css` | smoothui, MIT |
-| [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `app.css` | smoothui, MIT |
+| [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `report.css` | smoothui, MIT |
 | [Morph Surface](https://smoothui.dev/docs/components/morph-surface) | подсказка по шагам | `train.js`, `study.css` | smoothui, MIT |
 | [Gravity Letters](https://smoothui.dev/docs/components/gravity-letters) | слово из букв | `train.js`, `study.css` | smoothui, MIT |
 | [Music Toggle](https://smoothui.dev/docs/components/music-toggle) | диктант и запись рассказа | `train.js`, `study.css` | smoothui, MIT |
@@ -29,7 +29,7 @@
 | [Flow Hint](https://smoothui.dev/docs/components/flow-hint) | подпись, которая перетекает между пунктами | `dock.js`, `cab.css` | smoothui, MIT |
 | [OTP Slots](https://smoothui.dev/docs/components/otp-slots) | код из письма | `enter.js`, `enter.css` | smoothui, MIT |
 | [Meadow Type](https://smoothui.dev/docs/components/meadow-type) | имя из цветов после регистрации | `meadow.js`, `meet.css` | smoothui, MIT |
-| [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `report.js`, `app.css` | Magic UI, MIT; приём rough-notation, MIT |
+| [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `pen.js`, `report.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
 | [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
 | [Kinetic Text](https://magicui.design/docs/components/kinetic-text) | первый заголовок | `land.css` | Magic UI, MIT |

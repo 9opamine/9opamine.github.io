@@ -796,6 +796,8 @@ function changePlan(L, what, topic = '') {
     }
     case 'talk':
       if (L.lesson.talk) return 'It is a conversation already. Ask a better question.';
+      // a rule is learnt first: the talk about it comes at the end of the same lesson
+      if (isBase(L.lesson) && ['warmup', 'review', 'new', 'practice'].includes(L.stage)) return `Today's rule opens the next topics of the programme: until it is firm they stay closed, so the lesson stays a lesson. Say in one friendly sentence that the talk comes at the end of it. Until then make it livelier: explain in fewer words, ask more about the student's own life, and let every answer use today's rule. Go on: ${stepIdeas(L, L.stage)}. ${nextTask(L)}`;
       if (left < 5) return 'Too little time is left for that. Say that the next lesson can be only a talk, and finish this one.';
       L.lesson = { ...L.lesson, talk: true };
       setStage(L, 'speaking');
@@ -803,6 +805,8 @@ function changePlan(L, what, topic = '') {
       return `From now on this lesson is a conversation. ${stepText(L, 'speaking')}`;
     case 'topic': {
       if (topic.length < 3) return 'Ask the student what exactly they want to talk about, then call change_plan with topic.';
+      // a topic of one's own comes when all of ours are passed. Until then the subject comes into the examples
+      if (!ownOpen(L.lesson.level)) { const n = standOf(courseLevel() || L.lesson.level, S).mods.filter(m => !m.ok).length; return `Topics of the student's own open when the whole level is passed; ${n} ${n === 1 ? 'module is' : 'modules are'} left. The lesson stays as it is. Say so in one kind sentence and take «${topic}» into it at once: from now on your examples, questions and the role-play are about that, with today's rule. ${nextTask(L)}`; }
       const ls = ownLesson(L.lesson.level, topic);
       if (left < 12) { S.wish = { own: ls }; L.wished = true; save(); prepPack(ls); return `There is too little time for a new topic today: the app has made «${ls.t}» the next lesson. Tell the student so and finish today's topic.`; }
       if (L.swaps >= 2) return 'The topic has been changed twice today. Say that this one will wait for the next lesson (add_lesson, when: next), and go on.';

@@ -52,9 +52,11 @@
 .en-i u{padding-right:12px;font-size:14.5px;letter-spacing:-.015em;text-decoration:none;color:rgb(from var(--ink) r g b/.5);font-variant-numeric:tabular-nums}
 .en-i u:empty{display:none}
 
-/* the large button; the quiet ones beside it have its shape */
-.en-go{position:relative;display:grid;place-items:center;width:100%;height:var(--h);padding:0 calc(var(--h) + 2px);border-radius:calc(var(--h)/2);background:var(--solid);color:var(--on);font-size:17.5px;font-weight:520;letter-spacing:-.025em;text-decoration:none;transition:background-color .35s,color .35s,transform .45s var(--spring)}
-.en-go>span{position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* the large button; the quiet ones beside it have its shape. Its words stand in the middle and never come nearer to the arrow
+   than to the edge; a button that is too narrow for them grows */
+.en-go{--gl:calc(var(--h)*.42);--gr:calc(var(--h)*1.5);position:relative;display:grid;grid-template-columns:minmax(var(--gl),1fr) auto minmax(var(--gr),1fr);align-items:center;width:100%;min-width:min-content;height:var(--h);border-radius:calc(var(--h)/2);background:var(--solid);color:var(--on);font-size:17.5px;font-weight:520;letter-spacing:-.025em;text-decoration:none;transition:background-color .35s,color .35s,transform .45s var(--spring)}
+.en-go:not(:has(>i)){--gr:var(--gl)}
+.en-go>span{position:relative;grid-area:1/2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .en-go>i{position:absolute;right:calc((var(--h) - var(--hh))/2);top:calc((var(--h) - var(--hh))/2);display:grid;place-items:center;width:var(--hh);height:var(--hh);border-radius:50%;background:var(--on);color:var(--solid);transition:background-color .35s,color .35s,transform .5s var(--spring)}
 .en-go>i svg{width:21px;height:21px}
 .en-go:active:not(:disabled){transform:scale(.975)}

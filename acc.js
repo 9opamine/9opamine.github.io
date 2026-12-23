@@ -154,6 +154,7 @@ const Acc = {
     S.past.sort((a, b) => b.at - a.at);
     S.history = S.history.slice(0, 20);
     S.nid = Math.max(S.nid || 0, 0, ...S.notes.map(n => n.id));
+    renewKeys(S.know);
     if (S.history.length || S.level !== '?') S.trial = true;
   },
   // what is kept in the browser always comes from one tab as a whole: the things and what the server knows of them

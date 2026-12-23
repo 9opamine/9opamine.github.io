@@ -164,7 +164,7 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 .cab[data-s=stat]:not([data-f]) .cb-b{padding:0 calc(8*var(--z)) calc(8*var(--z))}
 .cab[data-s=stat]:not([data-f]) .cb-b .en-go{--h:calc(48*var(--z));--hh:calc(34*var(--z));font-size:calc(15.5*var(--z))}
 .cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b{grid-template-columns:minmax(0,1fr)}
-.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b .en-go{justify-items:start;padding:0 calc(46*var(--z)) 0 calc(18*var(--z))}
+.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b .en-go{--gl:calc(16*var(--z));--gr:calc(48*var(--z))}
 .cab[data-s=stat]:not([data-f]) .qa-age{font-size:min(112cqh,46cqw)}
 .cab[data-s=stat]:not([data-f]) .cb-o:has(>.en-u:not(.go)) .en-u{justify-items:start;padding-left:calc(16*var(--z))}
 .cab[data-s=stat]{--pd:20px}

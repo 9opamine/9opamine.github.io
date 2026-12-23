@@ -65,7 +65,8 @@ const Recap = {
     return (all ? `<li class="rc-t">${cut.map((x, i) => `<p${i || all.length > 260 && cut.length < 2 ? '' : ' class="rc-l"'}>${penned(x)}</p>`).join('')}${rep.trial && (rep.focus || []).length ? '<p>На уроках разберём:</p>' : ''}</li>` : '')
       + (rep.trial ? (rep.focus || []).map((x, i) => `<li class="ro-r rc-h"><div class="ro-b"><i>${i + 1}</i><b>${esc(capital(x))}</b></div></li>`).join('') : '')
       + (rep.up && rep.total ? `<li class="ro-r"><div class="ro-b"><b>Верных ответов</b><span>${rep.right} из ${rep.total}</span></div></li>` : '')
-      + (fresh && !rep.trial ? leadHTML('next', 'Дальше', esc(nextLesson().t), 'cab', 'plan') : '')
+      + (rep.base && fresh ? leadHTML('base', 'Открылись темы', `Модуль «${esc(rep.base)}»`, 'cab', 'plan') : '')
+      + (fresh && !rep.trial ? leadHTML('next', 'Дальше', esc(stepName(upNext())), 'cab', 'plan') : '')
       + (pics.length ? rowHTML('pics', 'Рисунки', pics.length, `<div class="rc-p">${pics.map(p => `<figure><img src="${p.img}" alt="${esc(p.q || 'Мой рисунок')}">${p.q ? `<figcaption>${esc(p.q)}</figcaption>` : ''}</figure>`).join('')}</div>`) : '')
       + (n ? rowHTML('talk', 'Разговор', `${n} ${nWord(n, 'реплика', 'реплики', 'реплик')}`, `<div class="rc-s" tabindex="0" data-tr>${said}</div>`) : '')
       + (rep.trial || !n ? '' : this.use());
@@ -163,7 +164,7 @@ Object.assign(ACT, {
 async function cheers(t) {
   if (calmMotion()) return;
   try { await loadScript('confetti.js'); } catch { return; }
-  if (S.screen !== 'report' || !window.confetti) return;
+  if (!['report', 'score'].includes(S.screen) || !window.confetti) return;
   const c = document.createElement('canvas');
   c.className = 'conf';
   c.setAttribute('aria-hidden', 'true');

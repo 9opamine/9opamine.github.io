@@ -81,7 +81,8 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .tn[data-left="0"] .tn-s,.tn[data-left="1"] .tn-s+.tn-s,.flying .tn-s{opacity:0}
 .flying .tn-s{transition:none}
 .tn-x{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(min-content,1fr) minmax(0,auto);height:100%;border-radius:var(--rd);overflow:hidden;container-type:size;color:#fff;background:var(--g);box-shadow:0 26px 44px -30px rgb(var(--b)/.75);transform-origin:50% 100%}
-.tn-x.gone{position:absolute;inset:0;z-index:3;height:auto;pointer-events:none}
+/* the one that is done leaves as a card of its own */
+.tn.out{position:absolute;inset:0 0 14px;z-index:3;pointer-events:none}
 .art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--g)}
 /* The picture hangs from the top and keeps its size when the card becomes lower; its last colours go on under the sheet */
 .art img{position:absolute;left:-6%;top:0;width:112%;max-width:none;height:auto;aspect-ratio:78/100;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);opacity:0;transition:opacity .5s}
@@ -180,7 +181,7 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .hp-q input::placeholder{color:var(--ink3);opacity:1}
 .asks .hp{padding-bottom:0;font-size:15.5px;color:var(--ink2)}
 /* round; when the answer is right it opens into a pill with a word */
-.tn-go{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;width:56px;height:56px;margin-left:auto;color:var(--oa,var(--on));font-size:17.5px;font-weight:540;letter-spacing:-.022em;white-space:nowrap;transition:transform .45s var(--spring),opacity .25s,color .25s}
+.tn-go{position:relative;isolation:isolate;border-radius:29px;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;width:56px;height:56px;margin-left:auto;color:var(--oa,var(--on));font-size:17.5px;font-weight:540;letter-spacing:-.022em;white-space:nowrap;transition:transform .45s var(--spring),opacity .25s,color .25s}
 .go-f{position:absolute;inset:0;z-index:-1;border-radius:29px;background:var(--acc,var(--solid));transition:background-color .3s}
 .hs .go-f{background:rgb(var(--ac))}
 .tn-go svg{width:24px;height:24px}
@@ -222,6 +223,44 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .ltr-b{display:grid;place-items:center;width:42px;height:46px;border-radius:14px;font-size:21px;font-weight:540;color:rgb(var(--ac));background:rgb(var(--ac)/.13);transition:opacity .2s,background-color .2s}
 .ltr-b:disabled{opacity:.26}
 .ltr-x{color:var(--ink2);background:none}
+
+/* ---------- a test: one attempt, what was wrong stays as it was given ---------- */
+/* a line of as many parts as there are questions; a long one has no gaps. Its colours are the same for every kind */
+.hs-g.tst i.on{background:var(--ink)}
+.hs-g.tst i.no{background:var(--bad)}
+.hs-g.thin{gap:0}
+.hs-g.thin i{border-radius:0}
+.hs-g.thin i:first-child{border-radius:3px 0 0 3px}.hs-g.thin i:last-child{border-radius:0 3px 3px 0}
+/* the place in the sentence, with the word whose form is asked for */
+.qz-g{display:inline-block;min-width:2.3em;margin:0 .04em;padding:0 .3em;border-radius:.32em;font-style:normal;line-height:1.1;font-weight:440;text-align:center;white-space:nowrap;color:rgba(255,255,255,.94);background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.qz-g:empty::before{content:"\00a0"}
+.qz-g.on{min-width:0;color:rgb(var(--b));background:#fff;box-shadow:none}
+.qz-g b{font-weight:580}
+/* a sentence in which one word is wrong */
+.qz-s{position:relative;isolation:isolate;font-size:clamp(23px,min(7.1cqw,6.4cqh),40px);line-height:1.54;font-weight:540;letter-spacing:-.04em;text-wrap:pretty}
+.qz-w{display:inline;margin:0 -.13em;padding:.09em .13em;border-radius:.3em;font:inherit;letter-spacing:inherit;color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s,color .3s}
+.qz-w:disabled{cursor:default}
+.qz-w:active:not(:disabled){background:var(--sh2)}
+@media (hover:hover){.qz-w:hover:not(:disabled){background:var(--sh1)}}
+.qz-w.miss{background:rgb(from var(--bad) r g b/.14)}
+.qz-n{display:inline-block;font-weight:620;white-space:nowrap;color:var(--ok)}
+.tn[data-st=ok] .qz-n{color:inherit}
+.qz-n .spk{margin:-6px 0 -6px 8px;color:var(--ink)}
+/* wrong: the right answer and its rule */
+.tn[data-st=no] .tn-a{display:none}
+.tn[data-st=no] .tn-w{gap:11px;margin-top:16px;color:var(--ink2)}
+.tn[data-st=no] .tn-e{font-size:21px;font-weight:460;letter-spacing:-.03em}
+.tn-e b{font-weight:620;color:var(--ok)}
+.tn[data-st=ok] .tn-e b{color:inherit}
+.tn[data-st=no] .crt{display:none}
+.hs .tn[data-st=no] .opt{color:var(--ink3)}
+.hs .tn[data-st=no] .opt.wrong{color:var(--bad)}
+.hs .tn[data-st=no] .opt.wrong .opt-f{background:rgb(from var(--bad) r g b/.12)}
+.hs .tn[data-st=no] .opt.wrong .opt-b{color:#fff;background:var(--bad)}
+.hs .tn[data-st=no] .opt.miss{color:var(--ok);font-weight:560}
+.hs .tn[data-st=no] .opt.miss .opt-f{background:rgb(from var(--ok) r g b/.13);clip-path:var(--p1);box-shadow:none}
+.hs .tn[data-st=no] .opt.miss .opt-b{color:#fff;background:var(--ok);opacity:1;transform:none}
+[data-theme=dark] .hs .tn[data-st=no] :is(.opt.wrong,.opt.miss) .opt-b{color:#0b0b10}
 
 /* ---------- words and meanings joined by a line ---------- */
 .tn[data-k=pairs]:not([data-st=ok]) .tn-d{display:none}
@@ -409,6 +448,9 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .tn.all:not(.tkw) .tn-x{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 .tn.all:not(.tkw) .tn-y{margin:0 10px 10px}
 .tn-b.one .tn-go{flex:none;min-width:170px}
+.tn-a{margin:0 20px 14px}
+/* the bricks lie right under the line they go to */
+.tn[data-k=build]:not([data-st=ok],[data-st=no]) .tn-m{align-content:safe end;padding-bottom:22px}
 }
 @media (min-width:560px) and (max-height:500px){
 .hs{padding-top:calc(2px + var(--sat));--rd:26px}
@@ -417,9 +459,37 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .fan{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 .fan-h{display:none}
 .fan-d{padding:10px 0 2px}.fan-i{max-width:32px}
+.fan-c{--ch:min(100cqh,230px);--cw:calc(var(--ch)*1.62)}
+.fan-c>img{object-position:50% 14%}
 .fan-t{padding:50px 20px 14px}.fan-x{min-height:0;margin-top:4px;font-size:15px}.fan-g{margin-top:9px}.fan-go{height:44px;padding:0 20px;font-size:16px}.fan-g>span{font-size:15px}
 .pj{min-height:38px;font-size:15.5px}
 .tx-f textarea{padding:14px 20px 8px}
+.hs .opts{gap:6px}
+.hs .opt{min-height:43px;padding:6px 18px;border-radius:17px}
+.tn:is([data-k=pick],[data-k=spot]):not([data-st=ok],[data-st=no]) .tn-d{display:none}
+.tn:is([data-st=no],[data-st=ok]) .opt.off{display:none}
+.tn[data-st=no] .opts{grid-template-columns:1fr 1fr}
+.tn[data-st=no] .tn-m{padding-bottom:0}
+/* the bricks and their line stand beside the round button */
+.tn[data-k=build] :is(.tn-ch,.tn-bs){height:36px;border-radius:12px}
+.tn[data-k=build] .tn-ch{padding:0 11px}
+.tn[data-k=build] .tn-bl{min-height:48px;padding:6px;border-radius:18px}
+.tn[data-k=build] .tn-bk{gap:6px}
+.tn[data-k=build] .tn-bl .spk{margin:-2px 0 -2px 6px}
+.tn[data-k=build]:not([data-st=ok],[data-st=no]) .tn-m{align-content:safe end;padding:10px 20px 8px}
+.tn[data-k=build]:not([data-st=ok],[data-st=no]) .tn-d{padding:0 14px 12px}
+.tn[data-k=build] .tn-a{margin:0 60px 0 6px}
+.tn[data-k=build]:not([data-st=ok],[data-st=no]) .tn-b{position:absolute;right:8px;bottom:8px;min-height:0}
+.tn[data-k=build][data-st=no] .tn-m{padding-top:8px}
+.tn[data-k=build][data-st=no] .tn-w{margin-top:3px}
+.tn[data-k=build][data-st=no] .tn-e{font-size:17px;line-height:1.25}
+.tn[data-k=build][data-st=no] .tn-w p:not(.tn-e){display:none}
+.tn[data-st=no] .tn-w{gap:5px;margin-top:9px;font-size:15.5px;line-height:1.33}
+.tn[data-st=no] .tn-e{font-size:19px}
+.tn[data-st=no] .tn-d{padding:4px 10px 10px}
+.tn[data-st=no] .tn-b{min-height:46px}
+.tn[data-st=no] .tn-go{height:46px;font-size:16.5px}
+.qz-s{font-size:clamp(20px,9cqh,26px);line-height:1.5}
 }
 @media (min-width:600px) and (max-width:899px) and (min-height:521px){
 .hs{--m:32px;--i:32px;--rd:36px}

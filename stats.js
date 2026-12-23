@@ -9,7 +9,7 @@ const Stats = (() => {
   const dm = t => { const d = new Date(t), m = d.getMonth(); return `${d.getDate()}${NB}${m === 4 ? 'мая' : MON[m]}`; }, long = t => new Date(t).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
   // so many days before a day: by the calendar, a day is not always 24 hours
   const back = (n, t = Date.now()) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n).getTime(); };
-  const dayIn = t => S.days[dayKey(t)] || [0, 0, 0, 0, 0], busy = d => d[0] + d[1] + d[2];
+  const dayIn = t => S.days[dayKey(t)] || [0, 0, 0, 0, 0, 0, 0], busy = d => d[0] + d[1] + d[2];
   const mins = s => s > 0 ? Math.max(1, Math.round(s / 60)) : 0;
   const parts = s => { const m = mins(s), h = Math.floor(m / 60), r = m % 60; return h ? r ? [[h, 'ч'], [r, 'мин']] : [[h, 'ч']] : [[m, 'мин']]; };
   const span = s => parts(s).map(x => x.join(NB)).join(' '), big = (...l) => l.map(([n, u]) => `${typeof n === 'number' ? num(n) : n}${u ? `<i${u === '%' ? ' class="p"' : ''}>${u}</i>` : ''}`).join('');
@@ -100,9 +100,9 @@ const Stats = (() => {
       },
       say(d, o) { const x = mins(d.all) - mins(d.was || 0), ago = o === 'w' ? 'неделей раньше' : 'месяцем раньше'; return [big(...parts(d.all)), o === 'y' ? 'за\u00a0двенадцать месяцев' : !d.was ? o === 'w' ? 'за\u00a0семь дней' : 'за\u00a0тридцать дней' : x ? `на\u00a0${span(Math.abs(x) * 60)} ${x > 0 ? 'больше' : 'меньше'}, чем ${ago}` : `столько\u00a0же, сколько ${ago}`]; },
       draw(d) { const sc = steps(Math.max(5, ...d.list.map(x => sum(x.v) / 60)), MIN); return cols(d.list.map(x => ({ ...x, v: x.v.map(s => s / 60) })), ['s1', 's2', 's3'], sc, y => y < 60 ? `${y}${NB}мин` : `${String(y / 60).replace('.', ',')}${NB}ч`); },
-      key: d => [0, 1, 2].map(i => [own('s' + (i + 1)), ['Уроки', 'Задания', 'Слова'][i], span(sum(d.list.map(x => x.v[i])))]),
+      key: d => [0, 1, 2].map(i => [own('s' + (i + 1)), ['Уроки', 'Задания', 'Практика'][i], span(sum(d.list.map(x => x.v[i])))]),
       tip: (d, i) => [d.list[i].t, sum(d.list[i].v) ? d.list[i].v.map((s, j) => s && [span(s), ['уроки', 'задания', 'слова'][j], 's' + (j + 1)]).filter(Boolean) : [['0\u00a0мин', '']]],
-      table: (d, o) => [[o === 'y' ? 'Месяц' : 'День', 'Уроки', 'Задания', 'Слова'], d.list.slice().reverse().map(x => [x.t, ...x.v.map(span)])]
+      table: (d, o) => [[o === 'y' ? 'Месяц' : 'День', 'Уроки', 'Задания', 'Практика'], d.list.slice().reverse().map(x => [x.t, ...x.v.map(span)])]
     },
     days: {
       h: 'Дни занятий',
@@ -124,14 +124,15 @@ const Stats = (() => {
       table: d => [['День', 'Практика'], d.list.filter(x => x.s > 0).reverse().map(x => [long(x.t), span(x.s)])]
     },
     map: {
-      h: 'Карта тем',
-      of() { const list = LV.flatMap(l => COURSE[l].map(x => { const k = S.know[x.key]; return { l, t: x.t, at: k && k.n ? k.at : 0, s: k && k.n ? k.v >= FIRM ? 2 : 1 : 0 }; })); return { list, firm: list.filter(x => x.s === 2).length, mid: list.filter(x => x.s === 1).length }; },
-      say: d => [big([d.firm, nWord(d.firm, 'тема', 'темы', 'тем')]), d.mid ? `уверенно, ещё ${d.mid} закрепим` : 'уверенно'],
-      draw: d => `<div class="ss-n">${LV.map((l, r) => `<u>${l}</u>${d.list.slice(r * 12, r * 12 + 12).map((x, i) => `<i class="ss-i q${x.s * 2}" data-i="${r * 12 + i}"></i>`).join('')}<b>${d.list.slice(r * 12, r * 12 + 12).filter(x => x.s === 2).length}</b>`).join('')}</div>`,
-      key: () => [[own('sc'), 'уверенно'], [mix(52), 'закрепим'], ['var(--s0)', 'впереди']],
-      tip: (d, i) => [`${d.list[i].l}${d.list[i].at ? `, ${dm(d.list[i].at)}` : ''}`, [[d.list[i].t, ['впереди', 'закрепим', 'уверенно'][d.list[i].s]]]],
+      h: 'Карта программы',
+      // a level below the student's own was not gone through here: the test has let them past it
+      of() { const at = LV.indexOf(courseLevel() || 'A1'), list = LV.flatMap((l, i) => standOf(l, S).mods.map(m => ({ l, t: m.t, n: m.pass, all: m.list.length, s: m.ok ? 4 : m.pass ? Math.max(1, Math.min(3, Math.round(m.pass / m.list.length * 3))) : 0, by: i < at && !m.ok && !m.pass }))); return { list, ok: list.filter(x => x.s === 4).length, n: list.reduce((n, x) => n + x.n, 0) }; },
+      say: d => d.ok ? [big([d.ok, nWord(d.ok, 'модуль', 'модуля', 'модулей')]), `пройдено из\u00a0${d.list.length}`] : [big([d.n, nWord(d.n, 'урок', 'урока', 'уроков')]), 'пройдено в\u00a0программе'],
+      draw(d) { let k = 0; return `<div class="ss-n">${LV.map(l => { const row = d.list.filter(x => x.l === l); return `<u>${l}</u>${Array.from({ length: 12 }, (_, i) => row[i] ? `<i class="ss-i q${row[i].s}" data-i="${k++}"></i>` : '<s></s>').join('')}<b>${row.filter(x => x.s === 4).length}</b>`; }).join('')}</div>`; },
+      key: () => [[own('sc'), 'пройден'], [mix(52), 'в\u00a0работе'], ['var(--s0)', 'впереди']],
+      tip: (d, i) => { const x = d.list[i]; return [x.l, [[x.t, x.s === 4 ? 'пройден' : x.by ? 'зачтён тестом уровня' : `${x.n} из\u00a0${x.all}`]]]; },
       across: 12,
-      table: d => [['Тема', 'Уровень', 'Как знаешь'], d.list.filter(x => x.s).map(x => [x.t, x.l, ['', 'закрепим', 'уверенно'][x.s]])]
+      table: d => [['Модуль', 'Уровень', 'Уроки'], d.list.filter(x => x.n || x.s).map(x => [x.t, x.l, x.s === 4 ? 'пройден' : `${x.n} из\u00a0${x.all}`])]
     },
     first: {
       h: 'Верно с\u00a0первого раза', wide: 1,
@@ -379,8 +380,8 @@ const Stats = (() => {
         const n = S.dict.length, k = WordsPage.due;
         return n ? { ...WordsPage.num(n, `${nWord(n, 'слово', 'слова', 'слов')}|в\u00a0словаре`, '', k ? { x: `Повторить ${k}`, act: 'wd-go', v: 'words' } : { x: 'Повторить ещё', act: 'wd-go', v: 'more' }), mood: MOODS.word } : { h: 'Словарь|пока пуст', a: '', show: 'glass', mood: MOODS.word, b: [go] };
       }
-      const lv = courseLevel() || 'A1', n = COURSE[lv].filter(x => { const k = S.know[x.key]; return k && k.n && k.v >= FIRM; }).length, all = S.past.length;
-      return n ? WordsPage.num(n, `${nWord(n, 'тема', 'темы', 'тем')} из\u00a0${COURSE[lv].length}|уровня ${lv}`, '', go) : WordsPage.num(all, `${nWord(all, 'урок', 'урока', 'уроков')}|с\u00a0преподавателем`, '', go);
+      const lv = courseLevel() || 'A1', s = standOf(lv, S), n = s.pass, all = S.past.length;
+      return n ? WordsPage.num(n, `${nWord(n, 'урок', 'урока', 'уроков')} из\u00a0${s.all}|уровня ${lv}`, '', go) : WordsPage.num(all, `${nWord(all, 'урок', 'урока', 'уроков')}|с\u00a0преподавателем`, '', go);
     },
     html() { return this.none ? '' : `<div class="ss" id="ss" data-t="${this.tab}">${PART[this.tab].map((id, i) => `<section class="ss-t${TILE[id].wide ? ' wide' : TILE[id].fig ? ' ss-z' : ''}" data-c="${id}" style="--i:${i};grid-area:${id}"><header class="ss-h"><h2>${TILE[id].h}</h2>${optHTML(id, TILE[id])}</header>${bodyHTML(id)}</section>`).join('')}<button class="ss-j" type="button" data-act="ss-flat" aria-pressed="${flat}">${flat ? 'Показать графиками' : 'Показать таблицами'}</button><div class="ss-q" role="status"></div></div>`; },
     // the light has its place among the tiles

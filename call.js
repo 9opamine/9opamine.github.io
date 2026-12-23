@@ -463,7 +463,7 @@ function openChange() {
   openVeil(`<div class="sheet chg" role="dialog" aria-modal="true" aria-labelledby="chg-h"><header class="chg-t"><h3 id="chg-h">Изменить урок</h3><button class="ib" data-act="veil-close" aria-label="Закрыть">${IC.x}</button></header>
     ${L.trial ? '' : `<section><h4>Сложность заданий</h4>${rulerHTML('chg-e', 'Сложность заданий', 3, L.ease + 1, 'Проще', 'Сложнее')}</section>`}
     <section><h4>Язык преподавателя</h4>${rulerHTML('chg-m', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский')}</section>
-    ${L.trial ? '' : `<ul class="chg-l">${row('repeat', 'Объяснить ещё раз')}${row('talk', 'Просто поговорить')}<li><form class="chg-f"><input name="x" placeholder="Другая тема" maxlength="160" autocomplete="off" enterkeyhint="send" aria-label="Другая тема"><button class="ib" aria-label="Сменить тему">${IC.arrow}</button></form></li></ul>`}</div>`);
+    ${L.trial ? '' : `<ul class="chg-l">${row('repeat', 'Объяснить ещё раз')}${isBase(L.lesson) ? '' : row('talk', 'Просто поговорить')}${ownOpen(L.lesson.level) ? `<li><form class="chg-f"><input name="x" placeholder="Другая тема" maxlength="160" autocomplete="off" enterkeyhint="send" aria-label="Другая тема"><button class="ib" aria-label="Сменить тему">${IC.arrow}</button></form></li>` : ''}</ul>`}</div>`);
   const f = $('.chg-f'), e = $('#chg-e');
   if (f) f.addEventListener('submit', e => { e.preventDefault(); const x = f.x.value.trim(); if (x.length > 2) askChange('topic', x); });
   // the hand comes to rest first, then the sheet goes away
