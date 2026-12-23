@@ -1,7 +1,7 @@
 'use strict';
 // The main page. The lesson is explained by the lesson itself: inside the phone and the computer runs the real page of the
 // call (preview.js), only without a sound. A student who has had the first lesson sees the next one here.
-const SECS = [['how', 'Как это работает'], ['course', 'Программа'], ['price', 'Стоимость'], ['faq', 'Вопросы']];
+const SECS = [['how', 'Как это работает'], ['vs', 'Сравнение'], ['price', 'Стоимость'], ['faq', 'Вопросы']];
 // what the phone shows while the page is scrolled: a part of the lesson, a line about it, what it means, and the same in a
 // few words for a phone. A part without them is only for wide screens
 const TOUR = [
@@ -18,20 +18,44 @@ const FIRST = [
   ['Мини-урок', 'Одна тема твоего уровня: правило, таблица и практика вслух.'],
   ['Результат', 'Уровень, разбор ошибок и программа под твою цель.']
 ];
+// who we are, in one breath, and three figures about it
+const WE = `${BRAND} – это ИИ-преподаватель английского. Звони, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
+const THREE = [['50', 'минут разговора один\u00a0на\u00a0один'], ['24/7', 'без записи и\u00a0переносов'], ['$8', 'за\u00a0урок с\u00a0домашним заданием']];
+// what becomes of one mistake: where it is now, the words over and under it, what happens there
+const WAY = [
+  ['Урок', 'Last night I', 'to the cinema.', 'Преподаватель слышит ошибку, поправляет и\u00a0объясняет правило.'],
+  ['Домашнее задание', 'Last summer we', 'to the sea.', 'Задания собраны из\u00a0твоего урока: слово нужно вспомнить самому.'],
+  ['Словарь', 'go', 'gone', 'Слово вернётся завтра, через\u00a0три дня и\u00a0через\u00a0неделю, пока не\u00a0запомнится.'],
+  ['Следующий урок', 'Yesterday we', 'for a walk.', 'Занятие начинается с\u00a0того, что раньше не\u00a0получалось.']
+];
+// The comparison. What is said about the others is what they say about themselves, see the links under it (December 2026).
+// A star: here they are as good as we are, or better
+const RIVALS = [['tutor', 'Репетитор'], ['app', 'Duolingo'], ['group', 'Группа']];
+const DUEL = [
+  ['Кто ведёт', 'ИИ-преподаватель', '*Живой человек', 'Приложение', '*Живой человек'],
+  ['Разговор', '50 минут один\u00a0на\u00a0один', '*Час один\u00a0на\u00a0один', 'Короткие звонки по\u00a0подписке', 'Делится на\u00a03–10\u00a0человек'],
+  ['Когда', 'Сейчас, без записи', 'По\u00a0записи', '*В\u00a0любую минуту', 'По\u00a0расписанию'],
+  ['Ошибки', 'Разбор сразу и\u00a0по-русски', '*Разбор сразу', 'Подсказка к\u00a0ответу', 'Общий разбор'],
+  ['Программа', 'Меняется после каждого урока', 'Зависит от\u00a0репетитора', 'Одна на\u00a0всех', 'Одна на\u00a0группу'],
+  ['Между уроками', 'Свои задания, словарь и\u00a0конспект', 'Как договоритесь', '*Упражнения каждый день', 'Общие материалы'],
+  ['Цена', '$8 за\u00a050\u00a0минут', 'В\u00a0среднем $20–28 за\u00a0час', '*Бесплатно, с\u00a0рекламой', 'От\u00a0€10 за\u00a0занятие']
+];
+const PROOF = [['Preply', 'https://preply.com/en/online/english-tutors'], ['Duolingo', 'https://blog.duolingo.com/video-call/'], ['Lingoda', 'https://www.lingoda.com/en/sprint/prices/'], ['British Council', 'https://englishonline.britishcouncil.org/']];
 // a phone shows the first five, the rest on request
 const FAQ = [
-  ['Как проходит урок?', 'Это живой разговор голосом. Преподаватель ведёт его по шагам: разминка, повторение, новая тема, практика и свободная беседа. Правила, таблицы и задания появляются на экране, когда о них заходит речь, а конспект складывается сам.'],
+  ['Как проходит урок?', 'Ты звонишь преподавателю, и 50 минут вы разговариваете: разминка, повторение, новая тема, практика и свободная беседа. Правила, таблицы и задания появляются на экране, когда о них заходит речь, а конспект складывается сам.'],
   ['С какого уровня можно начать?', 'С любого. Тем, кто начинает с нуля, преподаватель объясняет всё по-русски и вводит английский постепенно, слово за словом. С уровня B1 урок идёт в основном на английском. Правила всегда объясняются на русском, если не попросить иначе.'],
-  ['Как программа подстраивается под меня?', 'Она строится от твоего уровня и цели и пересчитывается после каждого урока: понятное проходим быстрее, к сложному возвращаемся с другой стороны. Тему, темп и длительность можно поменять в любой момент, даже посреди урока.'],
-  ['Можно ли заниматься без микрофона?', 'Да. Отвечай в чате, а преподаватель продолжит говорить вслух. Письмо и рисунок тоже входят в программу: в уроке есть задания, где нужно написать сообщение или нарисовать услышанное.'],
+  ['Чем это отличается от обычного ИИ-чата?', 'Чат отвечает на вопросы, а вести занятие приходится самому. Здесь урок ведёт преподаватель: держит план, проверяет каждый ответ, возвращается к ошибкам и помнит прошлые занятия.'],
   ['Сколько стоит обучение?', 'Первый урок бесплатный. Дальше $8 за урок на 50 минут, домашнее задание входит. Оплата появится позже.'],
-  ['Кто ведёт занятия?', '<span class="nb">ИИ-преподаватель</span>. Он понимает речь, отвечает голосом и помнит тебя от урока к уроку. Как и любой собеседник, он может ошибиться: переспроси, нажми «Непонятно» или исправь фразу, которую он расслышал неверно.'],
+  ['Нужна ли регистрация?', 'Для первого урока нет, он начинается сразу. Потом понадобятся почта и пароль: так уровень, план и словарь сохранятся и откроются на любом устройстве.'],
+  ['Как программа подстраивается под меня?', 'Она строится от твоего уровня, цели и интересов и пересчитывается после каждого урока: понятное проходим быстрее, к сложному возвращаемся с другой стороны. Тему и темп можно поменять в любой момент, даже посреди урока.'],
+  ['Можно ли заниматься без микрофона?', 'Да. Отвечай письменно, а преподаватель продолжит говорить вслух. Письмо и рисунок тоже входят в программу: в уроке есть задания, где нужно написать сообщение или нарисовать услышанное.'],
   ['Как быстро я заговорю?', 'Говорить ты начнёшь на первом же уроке. Обещать уровень к определённой дате было бы нечестно: у каждого свой темп. После каждого занятия видно, что уже получается и что осталось закрепить.'],
-  ['Будут ли домашние задания?', 'Да, и они собраны из твоего урока: слова, предложения, диктант, перевод, работа над ошибками, письмо и рассказ. Преподаватель видит результат и начинает с него следующее занятие.'],
-  ['Нужна ли регистрация?', 'Нет, урок начинается сразу. Уровень, план и словарь хранятся в этом браузере.'],
+  ['Какие будут домашние задания?', 'Собранные из твоего урока: слова, предложения, диктант, перевод, работа над ошибками, письмо и рассказ. Преподаватель видит результат и начинает с него следующее занятие.'],
+  ['Может ли преподаватель ошибиться?', 'Да, как и любой собеседник. Переспроси, нажми «Непонятно» или исправь фразу, которую он расслышал неверно: такая ошибка не засчитается.'],
   ['Что понадобится для занятий?', 'Телефон или компьютер, интернет и, если есть, наушники: так преподаватель слышит только тебя. Подойдёт Safari на iPhone или Chrome на компьютере и Android.'],
-  [`Чем ${BRAND} отличается от приложений с карточками?`, 'Карточки учат узнавать слова, а не говорить. Здесь почти весь урок говоришь ты, а преподаватель слышит, поправляет и объясняет, почему именно так.'],
-  ['Что происходит с моими данными?', 'Во время урока голос обрабатывает модель Google, у нас запись не сохраняется. Что преподаватель о тебе запомнил, видно в настройках, и любую запись можно удалить.']
+  ['Что происходит с моими данными?', 'Голос во время урока обрабатывает модель Google, у нас запись не сохраняется. В аккаунте лежат имя, почта, план, словарь и заметки преподавателя: всё это можно посмотреть, скачать и удалить в профиле.'],
+  ['Есть ли ограничение по возрасту?', `${BRAND} рассчитана на взрослых, от 18 лет.`]
 ];
 
 // The first view of the phone as a picture, for a computer and for a phone: where the screen is in it, its corners from the
@@ -254,17 +278,27 @@ function heroHTML(h) {
   const { wide } = h;
   if (!wide) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.']], 'kin')}
-      <p class="rv">Живые уроки <span class="nb">с ИИ-преподавателем</span></p>
+      <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент</p>
       <div class="cta rv">${goBtn(h, 'big')}</div></div>`;
   return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
-      <p class="rv">Персональные уроки с <span class="nb">ИИ-преподавателем</span>. Живой диалог, понятные объяснения и программа, которая подстраивается под тебя.</p>
+      <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент. 50\u00a0минут живого разговора, объяснения по-русски и\u00a0программа под\u00a0тебя.</p>
       <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : `<small>${h.trial ? 'Первый урок: 10 минут, без регистрации и карты' : S.level === '?' ? 'Твой план сохранён на этом устройстве' : `Твой уровень ${S.level} сохранён на этом устройстве`}</small>`}</div></div>`;
 }
 const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${walk(h.wide).length}"><div class="ln-stage">
     <div class="ln-w ln-tx">${heroHTML(h)}${walk(h.wide).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
       <div class="ln-prog" data-act="tour">${progHTML('ln-p', 'Знакомство с уроком')}</div></div>
     ${deviceHTML('phone', ...PH)}<i class="ln-fade"></i></div></section>`;
+// who we are: the words light up one after another while the page moves ("Scroll Reveal Paragraph" of smoothui, MIT)
+const weHTML = () => `<section class="ln-us" id="us"><div class="us-s"><div class="us-p lp"><i class="en-p"></i>
+    <p class="us-t"><span class="vh">${esc(WE)}</span><span aria-hidden="true">${hang(WE).split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</span></p>
+    <ul class="us-f">${THREE.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div></div></section>`;
+// the way of one mistake: the word stays where it is, everything round it changes
+const wayHTML = ({ wide }) => `<section class="ln-sec ln-way" id="way"><div class="ln-w"><header class="sh mid">${edges('h2', [['Каждая ошибка'], ['идёт в\u00a0дело.', true]])}</header>
+    <div class="wy rv" id="wy" aria-hidden="true"><div class="wy-a" lang="en">${WAY.map(x => `<p>${x[1]}</p>`).join('')}</div>
+      <div class="wy-m" lang="en"><s>goed</s>${WAY.map(() => `<b>${[...'went'].map((c, i) => `<i style="--k:${i}">${c}</i>`).join('')}</b>`).join('')}<u></u></div>
+      <div class="wy-b" lang="en">${WAY.map(x => `<p>${x[2]}</p>`).join('')}</div></div>
+    <ol class="wy-l rv">${WAY.map(([a, , , b], i) => `<li><button data-act="way" data-v="${i}"><i></i><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
 // the first lesson in four layers ("Step Layers" of smoothui, MIT)
 function firstHTML({ wide }) {
   const t = teacher(), d = DEMO.A2;
@@ -284,6 +318,14 @@ const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header 
 // teachers: a row opens under the pointer ("Hover Expand" of Unlumen UI, MIT), and the light of the teacher rises in it
 const whoHTML = ({ wide }) => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Четыре преподавателя.'], ['Четыре характера.', true]] : [['Выбери'], ['преподавателя.']])}${wide ? '<p class="rv">Преподаватель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p>' : ''}</header>
     <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b>${wide ? `<span>${t.tag}</span>` : ''}</button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${wide ? esc(t.about) : t.tag}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button>${VOICE[t.id] ? `<button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button>` : ''}</div></div></li>`).join('')}</ul></div></section>`;
+// we and the others, line by line. On a phone one of the others at a time stands beside us
+const whole = x => x.replace(/[а-яё]+-[а-яё]+|\$?\d+–\d+/gi, m => `<span class="nb">${m}</span>`);
+const vsHTML = ({ wide }) => { const cell = x => x[0] === '*' ? [x.slice(1), ' ok'] : [x, '']; return `<section class="ln-sec ln-vs" id="vs"><div class="ln-w"><header class="sh${wide ? '' : ' mid'}">${edges('h2', [['Честное сравнение.'], wide ? ['С\u00a0репетитором, Duolingo и\u00a0группой.', true] : ['']].filter(x => x[0]))}</header>
+    ${wide ? '' : `<div class="en-s vs-s rv" style="--n:${RIVALS.length}" role="group" aria-label="С чем сравнить"><b aria-hidden="true"></b>${RIVALS.map(([, x], i) => `<button data-act="vs" data-v="${i}" aria-pressed="${!i}">${x}</button>`).join('')}</div>`}
+    <div class="vs rv" id="vs-t" role="table" aria-label="Сравнение" data-on="0"><div class="vs-p lp"><i class="en-p"></i></div>
+      <div class="vs-r vs-h" role="row"><span role="columnheader"></span><b role="columnheader" aria-label="${BRAND}">${LOGO}</b>${RIVALS.map(([, x], i) => `<span role="columnheader" data-i="${i}">${x}</span>`).join('')}</div>
+      ${DUEL.map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
+    <p class="vs-n rv">Условия и цены сервисов на декабрь 2026: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p></div></section>`; };
 const priceHTML = ({ wide }) => wide ? `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок бесплатно.'], ['Дальше $8 за\u00a0урок.', true]])}</header>
     <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, диагностика голосом и <span class="nb">мини-урок</span> твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$8</b><p>50 минут с преподавателем, конспект и домашнее задание. Оплата появится позже.</p></dd></div></dl></div></section>` : `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок'], ['бесплатно.']])}</header>
     <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут</p></dd></div><div><dt>Дальше</dt><dd><b>$8</b><p>50 минут</p></dd></div></dl><p class="pr-n rv">Оплата появится позже.</p></div></section>`;
@@ -307,13 +349,14 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { trial: h.trial, wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: walk(h.wide), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, voice: null, low: null, q: -1, slow: 0, lean: false, off: [] });
+    Object.assign(this, { trial: h.trial, wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: walk(h.wide), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, way: -1, wayT: 0, kept: false, q: -1, slow: 0, lean: false, off: [] });
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
     this.phone = this.tour && new Device($('.dv-phone'), { kind: 'phone', w: PH[0], h: PH[1], lite, names: ['hero', ...this.steps.map(x => x[0])], wake });
     this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac', lite });
     this.prog = $('#ln-p'); this.hero = $('.tx.hero');
+    this.words = [...document.querySelectorAll('.us-t i'), $('.us-f')];
     if (this.phone) this.phone.part = 'talk';
     // on a computer the phone turns a little after the pointer
     if (this.phone && !lite && mouse()) on(window, 'pointermove', e => { this.aim = [(e.clientX / window.innerWidth - 0.5) * 7, (e.clientY / window.innerHeight - 0.5) * 4]; if (window.scrollY < this.y0 + this.len + this.vh) wake(); }, { passive: true });
@@ -326,15 +369,18 @@ const Land = {
     const hx = $('.hx');
     if (hx) on(hx, 'pointerover', e => { const r = e.pointerType === 'mouse' && e.target.closest('.hx-r'); if (r && !r.classList.contains('open')) { clearTimeout(this.hxT); this.hxT = setTimeout(() => this.who(r.dataset.t), 70); } });
     // what comes into sight appears once; what is far away is not even loaded
-    this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const x = e.target; x.classList.add('in'); setTimeout(() => x.classList.add('fin'), 2600); this.see.unobserve(x); if (e.target.classList.contains('lay')) this.layers(); } }, { rootMargin: '0px 0px -12% 0px' });
+    this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const x = e.target; x.classList.add('in'); setTimeout(() => x.classList.add('fin'), 2600); this.see.unobserve(x); if (x.classList.contains('lay')) this.layers(); if (x.id === 'wy') this.path(); } }, { rootMargin: '0px 0px -12% 0px' });
     for (const x of document.querySelectorAll('.land .st,.land .rv')) this.see.observe(x);
     // what is heavy is made while the page stands still. Only if the student scrolls without a stop, just before it is seen
     const watch = (gap, run) => new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) run(e.target); }, { rootMargin: `${gap}px 0px` });
     this.far = watch(3200, el => { this.far.unobserve(el); this.todo.add(el); this.rest(); });
     this.soon = watch(500, el => this.make(el));
-    for (const el of [this.mac, $('#who'), $('#course'), $('#foot')]) if (el) { this.far.observe(el); this.soon.observe(el); }
+    for (const el of [this.mac, $('#who'), $('#foot'), ...document.querySelectorAll('.lp')]) if (el) { this.far.observe(el); this.soon.observe(el); }
     this.size();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); this.size(); } });
+    // the light moves only while its panel is seen
+    this.eye = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) this.shine(e.target, true); else if (this.sun && this.sun.at === e.target) { this.sun.seen = false; if (this.sun.g) this.sun.g.rest(true); } }, { rootMargin: '160px 0px' });
+    for (const p of document.querySelectorAll('.lp')) this.eye.observe(p);
     // the lesson in the phone and the hand come to life after the page itself is drawn
     if (this.phone) setTimeout(() => { if (this.up) { this.phone.open(); this.phone.load(); } }, 350);
   },
@@ -347,6 +393,8 @@ const Land = {
     // on a phone the device waits under the words of the first screen
     if (this.phone && !this.wide) { const h = $('.tx.hero'), d = this.phone.el; this.stage.style.setProperty('--drop', Math.max(30, Math.round(h.offsetTop + h.offsetHeight + 34 - d.offsetTop - d.offsetHeight * 0.036)) + 'px'); }
     if (this.lap) { const b = this.lap.el.getBoundingClientRect(); this.m0 = b.top + window.scrollY; this.mh = b.height; }
+    this.u0 = top(this.us); this.ul = Math.max(1, this.us.offsetHeight - this.us.firstElementChild.offsetHeight);
+    this.lay();
     if (!this.lean) {
       Glass.on($('.ln-glass'), { d: 18, s: 54, b: 8 });
       Glass.on($('.soc-r'), { d: 13, s: 46, b: 0 });
@@ -377,7 +425,7 @@ const Land = {
   make(el) {
     this.todo.delete(el);
     this.far.unobserve(el); this.soon.unobserve(el);
-    if (el === this.mac) { this.lap.load(); this.lap.part = 'pin'; this.lap.open(); } else if (el.id === 'who') { this.near = true; this.glow(); } else if (el.id === 'course') Plan.open(); else this.bottom(el);
+    if (el === this.mac) { this.lap.load(); this.lap.part = 'pin'; this.lap.open(); } else if (el.id === 'who') { this.near = true; this.glow(); } else if (el.classList.contains('lp')) this.shine(el, false); else this.bottom(el);
   },
   wake() { if (this.up && !this.id) { this.last = 0; this.id = requestAnimationFrame(n => this.tick(n)); } },
   tick(now) {
@@ -407,6 +455,7 @@ const Land = {
       if (s !== this.step) this.show(s);
     }
     if (this.phone) this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen);
+    this.tell(y, calm);
     if (this.lap) {
       const b = !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh;
       if (b) this.lap.draw(ease(this.cur[1]));
@@ -422,6 +471,56 @@ const Land = {
     if (this.prog) { this.prog.setAttribute('aria-valuenow', Math.round(s / this.steps.length * 100)); if (s) this.prog.setAttribute('aria-valuetext', hang(this.steps[s - 1][1])); }
     this.stage.classList.toggle('go', s > 0);
     if (!was && s && this.phone.f.src === '') this.phone.open();
+  },
+  // ---------- who we are ----------
+  // the panel comes nearer, then its words light up one after another, and the figures at the end
+  tell(y, calm) {
+    const from = this.u0 - this.vh * 0.42, k = calm ? 1 : Math.max(0, Math.min(1, (y - from) / (this.ul + this.vh * 0.3))), all = this.words.length, n = Math.round(k * all), near = Math.max(0, Math.min(1, (y - this.u0) / this.vh + 1));
+    if (n !== this.read) { this.words.forEach((x, i) => { if ((i < n) !== (i < this.read)) x.classList.toggle('on', i < n); }); this.read = n; }
+    if (near !== this.near2) { this.near2 = near; this.us.firstElementChild.firstElementChild.style.transform = calm || near === 1 ? '' : `scale(${(0.9 + 0.1 * near * (2 - near)).toFixed(4)})`; }
+  },
+  // ---------- the living light of the panels: one for all of them ----------
+  // it is made while the page stands still, and it goes only to a panel that is seen
+  async shine(p, seen) {
+    const { sun } = this;
+    if (!sun) {
+      const c = document.createElement('canvas'), one = this.sun = { c, g: null, at: p, seen };
+      c.setAttribute('aria-hidden', 'true');
+      try { await loadScript('glow.js'); } catch { this.sun = null; return; }
+      if (!this.up || !window.Glow) return;
+      one.at.firstElementChild.after(c);
+      one.g = new Glow(c);
+      one.g.most = this.lite ? 2.2e5 : 8e5;
+      one.g.zoom = 1.7;
+      this.lay();
+      setTimeout(() => { if (!one.seen) one.g.rest(true); }, 1600);
+      return;
+    }
+    if (!seen) return;
+    sun.seen = true;
+    if (sun.at !== p) {
+      sun.at.classList.remove('gl');
+      sun.at = p;
+      if (sun.g) { p.firstElementChild.after(sun.c); this.lay(); if (sun.g.ready) requestAnimationFrame(() => requestAnimationFrame(() => { if (sun.at === p) p.classList.add('gl'); })); }
+    }
+    if (sun.g) sun.g.rest(false);
+  },
+  lay() { const s = this.sun; if (!s || !s.g) return; const w = s.at.clientWidth, h = s.at.clientHeight; if (w && h) s.g.place({ x: w / 2, y: h / 2, w, h, r: 0, lx: 0, ly: 0, k: 0, mo: 0 }, true); },
+  // ---------- the way of a mistake ----------
+  // i: the place on the way. The next one comes by itself when the line over the name is full, until the student chooses
+  path(i, hand) {
+    const w = $('#wy'), n = WAY.length;
+    if (!w) return;
+    if (hand) this.kept = true;
+    this.way = i == null ? (this.way + 1) % n : i;
+    clearTimeout(this.wayT);
+    w.dataset.i = this.way;
+    w.classList.remove('go'); w.getBoundingClientRect(); w.classList.add('go');
+    for (const box of [w.children[0], w.children[2]]) [...box.children].forEach((x, k) => x.classList.toggle('on', k === this.way));
+    w.querySelectorAll('.wy-m b').forEach((x, k) => x.classList.toggle('on', k === this.way));
+    document.querySelectorAll('.wy-l li').forEach((x, k) => { x.classList.toggle('on', k === this.way); x.classList.toggle('bef', k < this.way); x.firstElementChild.setAttribute('aria-pressed', String(k === this.way)); });
+    $('.wy-l').classList.toggle('kept', this.kept);
+    if (!this.kept && !calmMotion()) this.wayT = setTimeout(() => { if (this.up) this.path(); }, 4600);
   },
   // the layers change by themselves until the student touches them
   layers(i, hand) {
@@ -480,14 +579,14 @@ const Land = {
     this.up = false;
     this.under(false);
     cancelAnimationFrame(this.id);
-    clearTimeout(this.layT); clearTimeout(this.hxT); clearTimeout(this.restT);
+    clearTimeout(this.layT); clearTimeout(this.hxT); clearTimeout(this.restT); clearTimeout(this.wayT);
     Voices.stop();
     for (const f of this.off) f();
-    this.see.disconnect(); this.far.disconnect(); this.soon.disconnect();
+    this.see.disconnect(); this.far.disconnect(); this.soon.disconnect(); this.eye.disconnect();
+    if (this.sun && this.sun.g) this.sun.g.end();
     for (const d of [this.phone, this.lap]) if (d) d.end();
     for (const o of Object.values(this.orbs)) o.end();
     if (this.hills && this.hills.ok) this.hills.end();
-    Plan.close();
     const s = document.getElementById('lenses');
     if (s) s.remove();
   }
@@ -500,9 +599,8 @@ function renderHome(about = false) {
   screenIn(inside() ? 'about' : 'home');
   document.title = `${BRAND} — персональные уроки английского голосом`;
   const h = homeNow();
-  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${firstHTML(h)}${h.wide ? macHTML() : ''}${whoHTML(h)}${Plan.html(h)}${priceHTML(h)}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${weHTML()}${wayHTML(h)}${h.wide ? macHTML() : ''}${whoHTML(h)}${vsHTML(h)}${firstHTML(h)}${priceHTML(h)}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
   tidy(app);
-  Plan.fill();
   Theme.put();
   Land.open(h);
   Land.mine();
@@ -533,6 +631,13 @@ const LAND = {
     if (a) a.onfinish = () => { m.hidden = true; }; else m.hidden = true;
   },
   layer(b, v) { Land.layers(Number(v), true); },
+  way(b, v) { Land.path(Number(v), true); },
+  // another one stands beside us
+  vs(b, v) {
+    const t = $('#vs-t'), s = b.parentElement;
+    s.style.setProperty('--i', v); t.dataset.on = v;
+    for (const x of s.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+  },
   hx(b, v) { Land.who(v); },
   mine(b, v) { S.teacher = v; save(); Land.choose(v); },
   hear(b, v) { Land.hear(v); },

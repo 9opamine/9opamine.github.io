@@ -636,9 +636,6 @@ Object.assign(LAND, {
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
   'pl-go'(b) { PlanPage.go(b); },
   'pl-shift'(b, v) { S.level = v; S.wish = null; save(); prepSoon(); Cab.to(v); },
-  goal(b, v) { Plan.quiet(); S.goal = S.goal === v ? '' : v; save(); Plan.aim(S.goal); prepSoon(); },
-  'goal-next'() { LAND.goal(null, GOALS[(GOALS.findIndex(g => g.id === Plan.goal) + 1) % GOALS.length].id); },
-  lv(b, v) { Plan.quiet(); if (v !== Plan.lv) Plan.level(v); },
   forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { S.mem.facts = S.mem.facts.filter(f => f.x !== v); save(); Me.names(); }); },
   // the test once more: it begins like the first lesson, everything else stays
   retrial() { S.wish = { trial: true }; save(); Gate.open(); },
@@ -650,22 +647,6 @@ Object.assign(LAND, {
   'me-who'(b, v) { const o = b.querySelector('.orb'); if (S.teacher !== v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Me.names(); } if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, x => { o.style.scale = 1 + x * 0.2; }, () => { o.style.scale = ''; }); },
   'me-look'(b, v) { S.theme = v; save(); Theme.put(); pickSet(b.parentElement, v); Me.names(); }
 });
-
-// ---------- a line of words: one of them is chosen, a marker runs under it ----------
-const wordsHTML = (act, name, items, at, id = '', cls = '') => `<div class="tln-g ${cls}"${id ? ` id="${id}"` : ''} role="radiogroup" aria-label="${name}">${items.map(([v, x], i) => `<button role="radio" aria-checked="${String(v) === String(at)}" tabindex="${String(v) === String(at) || (at == null && !i) ? 0 : -1}" data-act="${act}" data-v="${v}">${x}</button>`).join('')}<i aria-hidden="true"></i></div>`;
-// the marker goes to the chosen word; now: at once
-function markWords(now, box = document) {
-  for (const g of box.querySelectorAll('.tln-g')) {
-    const b = g.querySelector('[aria-checked=true]'), m = g.lastElementChild;
-    m.style.opacity = b ? 1 : 0;
-    if (!b) continue;
-    if (now) m.style.transition = 'none';
-    m.style.width = b.offsetWidth + 'px';
-    m.style.transform = `translate3d(${b.offsetLeft}px,${b.offsetTop + b.offsetHeight - g.clientHeight}px,0)`;
-    if (now) { m.getBoundingClientRect(); m.style.transition = ''; }
-  }
-}
-function pickWord(g, v) { if (!g) return; for (const b of g.querySelectorAll('button')) { b.setAttribute('aria-checked', String(b.dataset.v === String(v))); b.tabIndex = b.dataset.v === String(v) ? 0 : -1; } markWords(); }
 
 // ---------- a ruler: a value between two ends ----------
 // The marks near the hand rise and follow it, and when it is let go it comes to rest at the nearest of the n places
@@ -718,66 +699,3 @@ class Ruler {
 // how much English the teacher speaks: by the level, and as the student wishes
 const mixAt = () => Math.max(0, Math.min(4, (S.mix || 0) + 2));
 const mixAbout = () => `Примерно ${englishShare(S.level === 'A0' ? 'A0' : courseLevel() || 'A1')}% английского`;
-
-// ---------- the programme on the main page ----------
-// A list in one hand: the topic on the left, what can be said after it on the right. Another aim, and the lines go to their new
-// places: the programme is laid anew before the eyes. The line in the middle of the screen is the clear one
-const FOR = { '': 'под\u00a0тебя.', c: 'для общения.', w: 'для работы.', t: 'для поездок.', m: 'для переезда.', s: 'для учёбы.' };
-const Plan = {
-  lv: 'A1', goal: '', list: [], auto: 0, hand: false, seen: false, on: null,
-  ways() { return routeOf(this.lv, { goal: this.goal }); },
-  heads() { return `<div>${edges('h2', [['Программа']])}<button class="pl-w" id="pl-w" data-act="goal-next" title="Другая цель"></button></div>`; },
-  tabs(wide) { return `<div class="tln">${wide ? wordsHTML('goal', 'Для чего нужен английский', GOALS.map(g => [g.id, g.ru]), this.goal, 'pl-g') : ''}${wordsHTML('lv', 'Уровень', LV.map(l => [l, l]), this.lv, 'pl-l')}</div>`; },
-  html({ wide }) {
-    Object.assign(this, { goal: S.goal || '', lv: courseLevel() || 'A1' });
-    this.list = this.ways();
-    return `<section class="ln-sec pl" id="course"><div class="ln-w">
-      <header class="sh pl-h">${this.heads()}${wide ? '<p class="rv">Уроки выстраиваются по твоему уровню и\u00a0цели. После каждого занятия порядок меняется: понятное проходим быстрее, к\u00a0сложному возвращаемся.</p>' : ''}</header>
-      <div class="rv">${this.tabs(wide)}</div>
-      <ol class="prs" id="prs">${this.list.map(x => this.row(x)).join('')}</ol></div></section>`;
-  },
-  row: x => `<li class="prw" data-k="${x.key}"><b>${hang(esc(x.t))}</b><p><span>${esc(x.say[0])}</span><small>${hang(esc(x.say[1]))}</small></p></li>`,
-  fill() { swapText($('#pl-w'), FOR[this.goal], true); markWords(true); },
-  open() {
-    markWords(true);
-    // the line in the middle of the screen, or the one under the pointer
-    this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) this.light(e.target); }, { rootMargin: '-46% 0px -53% 0px' });
-    for (const r of $('#prs').children) this.io.observe(r);
-    if (mouse()) $('#prs').addEventListener('pointerover', e => { const r = e.target.closest('.prw'); if (r) this.light(r); });
-    // the aim goes round by itself while nobody has touched it and the top of the list is in sight
-    if (!S.goal && !calmMotion()) {
-      this.eye = new IntersectionObserver(es => { this.seen = es[es.length - 1].isIntersecting; clearTimeout(this.auto); if (this.seen && !this.hand) this.auto = setTimeout(() => this.next(), 1500); }, { rootMargin: '-20% 0px -45% 0px' });
-      this.eye.observe($('.pl .tln'));
-    }
-  },
-  close() { clearTimeout(this.auto); if (this.eye) this.eye.disconnect(); if (this.io) this.io.disconnect(); Object.assign(this, { eye: null, io: null, hand: false, seen: false, on: null }); },
-  light(r) { if (this.on === r) return; if (this.on) this.on.classList.remove('on'); this.on = r; r.classList.add('on'); $('#prs').classList.add('lit'); },
-  quiet() { this.hand = true; clearTimeout(this.auto); },
-  next() {
-    if (!this.seen || this.hand || document.hidden) return;
-    this.aim(GOALS[(GOALS.findIndex(g => g.id === this.goal) + 1) % GOALS.length].id);
-    this.auto = setTimeout(() => this.next(), 4200);
-  },
-  // the lines go to their new places
-  order() {
-    const ul = $('#prs'), was = new Map([...ul.children].map(r => [r, r.offsetTop])), old = this.list;
-    this.list = this.ways();
-    if (this.list.some(x => !old.some(o => o.key === x.key)) || old.length !== this.list.length) return this.renew();
-    this.list.forEach(x => { ul.append(ul.querySelector(`[data-k="${CSS.escape(x.key)}"]`)); });
-    if (!calmMotion()) [...ul.children].forEach((r, i) => { const d = was.get(r) - r.offsetTop; if (d) r.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 900, delay: i * 16, easing: 'cubic-bezier(.3,1.1,.3,1)', fill: 'backwards' }); });
-  },
-  // other lines come one after another
-  renew() {
-    const ul = $('#prs'), rows = [...ul.children], fresh = this.list.map(x => { const t = document.createElement('template'); t.innerHTML = this.row(x); return t.content.firstChild; });
-    if (calmMotion()) return void ul.replaceChildren(...fresh);
-    rows.forEach((r, i) => {
-      const out = r.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-10px,0)' }], { duration: 170, delay: i * 24, easing: 'ease-in', fill: 'both' });
-      out.onfinish = () => { const n = fresh[i]; if (n) { r.replaceWith(n); if (this.io) this.io.observe(n); n.animate([{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' }); } else r.remove(); };
-    });
-    fresh.slice(rows.length).forEach(n => ul.append(n));
-  },
-  // the words over the list follow the aim and the level
-  said() { pickWord($('#pl-g'), this.goal); pickWord($('#pl-l'), this.lv); swapText($('#pl-w'), FOR[this.goal]); },
-  aim(v) { this.goal = v; this.order(); this.said(); },
-  level(v) { this.lv = v; this.list = this.ways(); this.renew(); this.said(); }
-};

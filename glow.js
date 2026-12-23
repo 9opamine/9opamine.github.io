@@ -188,6 +188,8 @@ void main(){
       this.f = [0.18, 0.86, 0.5];
       this.sun = [0, 0]; this.sunTo = [0, 0];
       this.most = 3e6;
+      // how large the folds of the stream are
+      this.zoom = 1;
       try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       const { gl } = this;
       if (!gl) return;
@@ -384,7 +386,7 @@ void main(){
       const pad = 2, x0 = Math.floor((at.x - at.w / 2 - pad) * S), y0 = Math.floor(h - (at.y + at.h / 2 + pad) * S), x1 = Math.ceil((at.x + at.w / 2 + pad) * S), y1 = Math.ceil(h - (at.y - at.h / 2 - pad) * S);
       gl.disable(gl.SCISSOR_TEST);
       // the flow, a little wider than the card: the glass bends the light from beside it
-      const z = Math.max(0.62, Math.min(2.3, Math.min(at.w, at.h) / 360)) * 240 / 1.5;
+      const z = Math.max(0.62, Math.min(2.3, Math.min(at.w, at.h) / 360)) * 240 / 1.5 * this.zoom;
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       gl.viewport(0, 0, SMALL, SMALL);
       gl.useProgram(flow.p);
