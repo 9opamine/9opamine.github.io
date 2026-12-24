@@ -526,6 +526,8 @@ mark{color:var(--acc);background:none}
 .pr dt{text-align:right}
 .pr.ax{width:100%;grid-template-columns:1fr 1fr}
 .pr.ax dt{max-width:none}
+.pr.wd.ax{width:auto;grid-template-columns:auto minmax(0,max-content) auto;justify-content:center}
+.pr.wd.ax dt{text-align:left}
 .note{font-size:clamp(15px,min(2.4cqi,4.2cqh),18px);text-wrap:balance}
 .tp{font-size:clamp(30px,min(7.4cqi,13cqh),60px)}
 .tp.long{font-size:clamp(23px,min(4.8cqi,8.4cqh),38px)}

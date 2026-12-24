@@ -20,6 +20,7 @@ const MARKS = Object.fromEntries(Object.entries({
   phone: '<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>',
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="3"/><path d="m2.6 7.4 7.9 5.2a2.7 2.7 0 0 0 3 0l7.9-5.2"/>',
   trash: '<path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
 }).map(([k, v]) => [k, sv(v, 'stroke-width="1.7"')]));
 const onApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -122,7 +123,7 @@ const Enter = {
       <button class="en-b en-x" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
       <header class="en-t"><button class="en-b en-w" id="ent-w" type="button" data-act="ent-go" aria-label="Назад" hidden>${IC.chevL}</button><div class="en-c" id="ent-c"></div>${themeBtn('en-b')}</header>
       <div class="en-o" id="ent-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="en-y" id="ent-y" aria-hidden="true">${LOGO}</div>
-      <div class="en-q" id="ent-q"><h1 class="en-h" id="ent-h"></h1><p class="en-a" id="ent-s" role="status"></p></div>
+      <div class="en-q" id="ent-q"><h1 class="en-h" id="ent-h"></h1><p class="en-a" id="ent-s" role="status"></p><p class="en-tip" id="ent-tp" hidden><i>${MARKS.mail}</i><span>Письма нет? Проверь «Спам»</span></p></div>
       <form class="en-f" id="ent-m" novalidate><div class="en-g" id="ent-f"></div><div class="en-d" id="ent-b"></div></form>
       <p class="en-n" id="ent-nt"></p>
       <div class="veil fix" id="veil" hidden></div></div>`;
@@ -233,6 +234,7 @@ const Enter = {
       if (q0) { q0.style.cssText = 'width:100%;height:100%;margin:0'; if (this.old.f !== 'hi') this.leave(q0, was.q, '', 150); for (const x of ['#ent-h', '#ent-s']) { const e = $(x); e.replaceChildren(); e._x = ''; } }
       swapText($('#ent-h'), o.h, !back);
       this.say(o.sub || '', false, !back);
+      this.tip(!!o.tip);
       const nt = $('#ent-nt');
       if (nt.innerHTML !== (o.note || '')) { nt.innerHTML = o.note || ''; if (back) move(nt, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 200, fill: 'backwards' }); }
       const y = $('#ent-y');
@@ -604,6 +606,13 @@ const Enter = {
       return a.go === 'late' ? late : a.go ? null : a.r;
     }
   },
+  // a letter with a code likes to lie in the spam folder: this is said at once, not after a minute of waiting
+  tip(on) {
+    const x = $('#ent-tp');
+    if (!x || x.hidden === !on) return;
+    x.hidden = !on;
+    if (on) move(x, [{ opacity: 0, transform: 'translate3d(0,10px,0) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 760, fill: 'backwards' });
+  },
   // six digits of a letter. first() sends it, got: it is on its way already. A new one can be sent after a while
   async slots({ to = '', sub = '', low = [], back = '', first, check, got }) {
     let r = got || null;
@@ -614,7 +623,7 @@ const Enter = {
       const wait = { ic: 'again', soft: true, v: 'again' };
       // a whole code that could not be asked about waits in its places: the button asks once more
       const tick = () => { if (this.busy) return; if (this.held && this.otp && this.otp.v === this.held) return this.btn({ x: 'Проверить код' }); const k = Math.ceil((until - Date.now()) / 1000); if (k > 0) return this.btn({ ...wait, x: `Новый код через ${mmss(k * 1000)}`, off: true }, true); clearInterval(this.tick); this.btn({ ...wait, x: 'Отправить новый код' }); };
-      const p = this.ask({ f: 'code', h: 'Проверь|почту', sub: r ? sent : 'Отправляем код', still: n > 0, low, back, check, tick, b: 'Отправляем код', ic: 'again', soft: true, off: true, bv: 'again' });
+      const p = this.ask({ f: 'code', h: 'Проверь|почту', sub: r ? sent : 'Отправляем код', still: n > 0, tip: true, low, back, check, tick, b: 'Отправляем код', ic: 'again', soft: true, off: true, bv: 'again' });
       if (!r) r = await first();
       if (r.err === 'late' || (r.err && !n && r.err !== 'often')) return r;
       // the letter did not go out: the reason, and in a moment one more try
@@ -631,8 +640,9 @@ const Enter = {
   },
   // the door is open: the light turns green, the things of this student come from the server
   async came(r) {
-    const run = this.run, ring = this.otp ? this.otp.good() : null, l = $('.ent-n');
+    const run = this.run, ring = this.otp ? this.otp.good() : null, l = $('.ent-n'), tp = $('#ent-tp');
     if (l) ACT['ent-n'](l);
+    if (tp && !tp.hidden) move(tp, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
     this.pw = '';
     if (this.orb) this.orb.flash();
     this.say(r.fresh ? 'Создаём аккаунт' : 'Готово');
@@ -686,7 +696,7 @@ const Enter = {
     const x = await this.second(r);
     if (x && !x.note) this.came(x); else this.in('in', x ? x.note : '');
   },
-  busyLook(h, now = true) { this.top({}, now); swapText($('#ent-h'), h, now); this.say('', false, now); if (this.orb) this.orb.wait(true); this.size(); },
+  busyLook(h, now = true) { this.top({}, now); this.tip(false); swapText($('#ent-h'), h, now); this.say('', false, now); if (this.orb) this.orb.wait(true); this.size(); },
   // into the profile: the light floods the screen and draws together again as the light of the first page
   // fall: out of the programme just made. Its panel falls to dust, the title comes down and this is the first page already
   home(fall) {
