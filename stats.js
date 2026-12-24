@@ -6,7 +6,7 @@ const Stats = (() => {
   // ---------- figures and dates ----------
   const NB = '\u00a0', MON = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'], WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const sum = l => l.reduce((a, b) => a + b, 0), pc = (a, b) => b ? Math.round(a / b * 100) : 0, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pct = k => `${Math.round(k * 100)}${NB}%`, num = n => n > 9999 ? n.toLocaleString('ru-RU') : String(n);
-  const dm = t => { const d = new Date(t), m = d.getMonth(); return `${d.getDate()}${NB}${m === 4 ? 'мая' : MON[m]}`; }, long = t => new Date(t).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dm = t => { const d = new Date(t), m = d.getMonth(); return `${d.getDate()}${NB}${m === 4 ? 'мая' : MON[m]}`; }, long = t => `${WEEKDAYS[new Date(t).getDay()]}, ${fmtDate(t)}`;
   // so many days before a day: by the calendar, a day is not always 24 hours
   const back = (n, t = Date.now()) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n).getTime(); };
   const dayIn = t => S.days[dayKey(t)] || [0, 0, 0, 0, 0, 0, 0], busy = d => d[0] + d[1] + d[2];

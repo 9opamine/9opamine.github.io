@@ -169,7 +169,17 @@ class Device {
   api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
   open() { if (this.f.isConnected && !this.f.src) this.f.src = `${location.pathname}?preview=phone`; }
   loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.lean) a.lean(); if (this.part) a.go(this.part); a.run(this.on); } }
-  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (on && a && a.part !== part) a.go(part); }
+  // another scene begins when the page stands still for a moment: to lay it takes longer than a frame, and in the middle of a scroll
+  // that is a jerk. Whoever scrolls past several steps at once does not wait for the scenes between them
+  play(part, on) {
+    this.part = part;
+    const a = this.api();
+    if (on !== this.on) { this.on = on; if (a) a.run(on); }
+    if (!on || !a || a.part === part || this.to === part) return;
+    this.to = part;
+    const by = performance.now() + 420, go = () => { if (this.dead || this.to !== part) return; if (performance.now() < Math.min(by, Land.moved + 90)) return void setTimeout(go, 40); this.to = ''; if (this.on && this.part === part) a.go(part); };
+    go();
+  }
   theme() { this.look(); const a = this.api(); if (a) a.theme(); }
   mine(on) { this.own = on; this.el.classList.toggle('own', on); if (!on) { this.q = STILL[this.lite ? 's' : 'a']; this.pin(); } }
   size() {
@@ -386,7 +396,7 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: tourOf(h), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
+    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: tourOf(h), ny: 0, id: 0, last: 0, moved: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
@@ -396,7 +406,7 @@ const Land = {
     this.words = [...document.querySelectorAll('.us-t i'), $('.us-f')];
     // on a computer the phone turns a little after the pointer
     if (this.phone && !lite && mouse()) on(window, 'pointermove', e => { this.aim = [(e.clientX / window.innerWidth - 0.5) * 7, (e.clientY / window.innerHeight - 0.5) * 4]; if (window.scrollY < this.y0 + this.len + this.vh) wake(); }, { passive: true });
-    on(window, 'scroll', () => { this.rest(); this.wake(); }, { passive: true });
+    on(window, 'scroll', () => { this.moved = performance.now(); this.rest(); this.wake(); }, { passive: true });
     // a phone is turned, a window gets narrow: the page is made anew for the other shape and stays at the same place
     on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(true); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
     for (const n of ['visibilitychange', 'cover']) on(document, n, () => { this.rest(); this.wake(); });

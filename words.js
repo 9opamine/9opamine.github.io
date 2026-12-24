@@ -180,14 +180,19 @@ const WordsPage = {
   // the field stands beside the names of the parts, on a phone under them
   tool() { return Cab.wide ? this.finder() : ''; },
   finder: cls => `<label class="wq${cls || ''}">${SIGNS.find}<input id="wq" type="search" maxlength="60" placeholder="Слово или тема" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Найти слово или тему"><button type="button" data-act="wq-x" aria-label="Очистить" hidden>${IC.x}</button></label>`,
-  html() { return `${Cab.wide || this.set || this.tab === 'notes' ? '' : this.finder(this.out ? ' in' : '')}<div class="rise" id="wd">${this.body()}</div>`; },
+  html() { return `${Cab.wide || this.set || this.tab === 'notes' ? '' : this.finder(this.out ? ' in' : '')}<div class="rise${this.shelves ? ' long' : ''}" id="wd">${this.body()}</div>`; },
+  // all the topics are on the page: most of them out of sight
+  get shelves() { return this.tab === 'topics' && !this.set && !this.q; },
   body() {
     if (this.q) return this.found();
     if (this.set) return this.setHTML(this.set);
     return this[{ topics: 'topics', words: 'mine', verbs: 'verbs', notes: 'notes' }[this.tab]]();
   },
+  // the shelves come up once: those that are scrolled to later just stand there
+  calm() { clearTimeout(this.rt); this.rt = setTimeout(() => { const x = $('#wd'); if (x) x.classList.remove('rise'); }, 1700); },
   open() {
     this.field();
+    this.calm();
     loadStudy().then(() => loadScript('again.js')).catch(() => {});
     if (!setsHere()) loadSets().then(() => { if (Cab.s !== 'words' || !$('#wd')) return; if (this.want) return Cab.to(this.want); Cab.paint(); if (this.tab === 'topics' || this.q) this.put(); }, noNet);
     this.onDict = () => { if (this.tab === 'words' && !this.set && !this.q && !$('.un')) { Cab.paint(); this.put(true); } };
@@ -199,15 +204,17 @@ const WordsPage = {
     const x = $('#wd');
     if (!x) return;
     x.innerHTML = this.body();
+    x.classList.toggle('long', this.shelves);
     tidy(x);
-    if (!still) x.classList.add('rise'); else x.classList.remove('rise');
+    x.classList.toggle('rise', !still);
+    this.calm();
     Cab.sc();
   },
-  get row1() { return !Cab.wide && innerWidth > 599 ? 3 : 4; },
+  get row1() { return !Cab.wide && roomier() ? 3 : 4; },
   topics() {
     if (!setsHere()) return `<section class="ws"><div class="ws-h"><h2>\u00a0</h2></div><div class="ws-g wait">${'<i class="ws-t"></i>'.repeat(Cab.wide ? 8 : 6)}</div></section>`;
-    const m = dictBy(), lv = LV.indexOf(courseLevel() || 'A1'), n = this.row1, now = setsNow(n, m), far = s => { const d = LV.indexOf(s.lv) - lv, k = setSum(s, m); return (k.got === k.n ? 20 : 0) + Math.abs(d) * 2 + (d > 0 ? 1 : 0); };
-    return `${now.length ? `<section class="ws"><div class="ws-h"><h2>Сейчас</h2></div><div class="ws-g">${now.map(x => tileHTML(x.s, m, x.note)).join('')}</div></section>` : ''}${SHELVES.map((h, i) => { const l = h.list.map((s, j) => [far(s), j, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]), all = this.all.has(i); return `<section class="ws" data-i="${i}"><div class="ws-h"><h2>${h.t}</h2>${l.length > n ? `<button type="button" data-act="ws-all" aria-expanded="${all}">${all ? 'Свернуть' : `Все\u00a0${l.length}`}</button>` : ''}</div><div class="ws-g">${(all ? l : l.slice(0, n)).map(s => tileHTML(s, m)).join('')}</div></section>`; }).join('')}`;
+    const m = dictBy(), lv = LV.indexOf(courseLevel() || 'A1'), n = this.row1, now = setsNow(n, m), rows = k => Math.ceil(k / (Cab.wide || n === 3 ? n : 2)), far = s => { const d = LV.indexOf(s.lv) - lv, k = setSum(s, m); return (k.got === k.n ? 20 : 0) + Math.abs(d) * 2 + (d > 0 ? 1 : 0); };
+    return `${now.length ? `<section class="ws" style="--rr:${rows(now.length)}"><div class="ws-h"><h2>Сейчас</h2></div><div class="ws-g">${now.map(x => tileHTML(x.s, m, x.note)).join('')}</div></section>` : ''}${SHELVES.map((h, i) => { const l = h.list.map((s, j) => [far(s), j, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]), all = this.all.has(i); return `<section class="ws" data-i="${i}" style="--rr:${rows(all ? l.length : Math.min(n, l.length))}"><div class="ws-h"><h2>${h.t}</h2>${l.length > n ? `<button type="button" data-act="ws-all" aria-expanded="${all}">${all ? 'Свернуть' : `Все\u00a0${l.length}`}</button>` : ''}</div><div class="ws-g">${(all ? l : l.slice(0, n)).map(s => tileHTML(s, m)).join('')}</div></section>`; }).join('')}`;
   },
   verbs() { return `<section class="ws"><div class="ws-g">${VSETS.map((s, i) => tileHTML(s, null, `${s.words.length}`, i)).join('')}</div></section>`; },
   setHTML(s) { const m = dictBy(), n = Math.ceil(s.words.length / 2); return `<ol class="wl${longSet(s.words) ? ' x' : ''}" style="--r:${n}">${s.words.map((w, i) => wordRow(w, s, m, '', !i || (Cab.wide && i === n))).join('')}</ol>`; },
@@ -311,6 +318,7 @@ Object.assign(LAND, {
     const to = $(`.ws[data-i="${i}"]`, t);
     b.textContent = $('.ws-h button', to).textContent;
     b.setAttribute('aria-expanded', on);
+    x.style.cssText = to.style.cssText;
     const fresh = [...$('.ws-g', to).children];
     if (on) { g.append(...fresh.slice(n)); [...g.children].slice(n).forEach((e, k) => move(e, [{ opacity: 0, transform: 'translate3d(0,-26px,0) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 40 + k * 26, fill: 'backwards' })); move(g, [{ height: was + 'px', overflow: 'clip', overflowClipMargin: '4px' }, { height: g.offsetHeight + 'px', overflow: 'clip', overflowClipMargin: '4px' }], { duration: 520 }); } else {
       const old = [...g.children].slice(n), end = () => old.forEach(e => e.remove());

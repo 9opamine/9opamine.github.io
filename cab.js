@@ -123,7 +123,7 @@ const Tasks = {
   get at() { return this.s; },
   start(sub) { this.s = sub === 'past' && this.list.length ? 'past' : 'now'; },
   light() {
-    const r = lastWork(), s = workSum(r), n = s ? s.parts : 0, k = s ? s.done : 0, on = s ? s.list.map(x => !!x[1]) : [], two = Cab.wide, ring = { hero: n ? `ring${two ? 2 : 1}${on.map(Number).join('')}` : '', html: partsHTML(n, on, two), set() {}, show: !lying() && innerWidth >= 600 ? 'glass' : 'none', fit: !n ? 1 : two ? 0.7 : 0.58 };
+    const r = lastWork(), s = workSum(r), n = s ? s.parts : 0, k = s ? s.done : 0, on = s ? s.list.map(x => !!x[1]) : [], two = Cab.wide, ring = { hero: n ? `ring${two ? 2 : 1}${on.map(Number).join('')}` : '', html: partsHTML(n, on, two), set() {}, show: !lying() && roomier() ? 'glass' : 'none', fit: !n ? 1 : two ? 0.7 : 0.58 };
     if (!r) return { h: 'Задания|после урока', a: 'Преподаватель соберёт их по\u00a0твоим ошибкам и\u00a0новым словам', show: 'glass', mood: 'work', full: true, b: [{ x: 'Начать урок', act: 'start' }] };
     if (s && k === n) return { ...ring, h: '|Всё готово', a: s.all ? `С\u00a0первого раза верно ${s.ok}\u00a0из\u00a0${s.all}` : '', mood: 'done', b: [{ x: 'К\u00a0разбору', act: 'hw', v: 'end' }] };
     return { ...ring, h: 'Домашнее задание', a: !s ? `К\u00a0уроку «${nameOf(r)}»` : s.begun ? `Осталось ${n - k} из\u00a0${n}` : `${n} ${nWord(n, 'задание', 'задания', 'заданий')}, ${minOf(s.min)}`, mood: 'work', b: [{ x: s && s.begun ? 'Продолжить' : 'Начать', act: 'hw' }] };
@@ -168,7 +168,7 @@ const Cab = {
   // live: the page comes with movement although nothing was here before it
   open(s = 'today', sub = '', live = false) {
     // the statistics are a file of their own: it is asked for ahead, and if it is not here yet, the open page waits for it
-    if (s === 'stat' && typeof Stats === 'undefined') { const go = () => this.open(s, sub, live); return void ($('.cab') ? loadStats().then(go, noNet) : openPart(loadStats, go, 'stats', 'Собираю статистику')); }
+    if (s === 'stat' && typeof Stats === 'undefined') { const go = () => this.open(s, sub, live); return void ($('.cab') ? loadStats().then(go, () => { noNet(); if (!this.wide) this.here(pageOf(this.s).of || this.s); }) : openPart(loadStats, go, 'stats', 'Собираю статистику')); }
     const first = !$('.cab'), lit = this.lit;
     if (S.wish && S.wish.trial) S.wish = null;
     if (first) { this.close(); Land.close(); screenIn(this.as[s]); this.put(); }
@@ -218,7 +218,8 @@ const Cab = {
     this.eye = new IntersectionObserver(es => { if (this.glow) this.glow.rest(!es[es.length - 1].isIntersecting); });
     this.eye.observe($('#cb-p'));
     // the head of a list stays over what goes under it
-    (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); this.press(); }, { passive: true });
+    // 0: the page is known to stand at its beginning, there is nothing to measure
+    (this.wide ? m : window).addEventListener('scroll', this.sc = y => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : y !== 0 && window.scrollY > 3 && $('#cb-w').getBoundingClientRect().top < 1); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); this.press(); }, { passive: true });
     if (this.wide) Dock.put();
     soonStats();
     // a soft place goes from row to row under the hand
@@ -232,12 +233,27 @@ const Cab = {
   // the window has become wide or narrow: the frame is laid for it anew
   turn() { const s = this.s, at = s && pageOf(s).at; if (!s || !$('#veil').hidden) return; this.close(); this.put(); this.go(s, true, at); Theme.put(); },
   scrolled() { return this.wide ? $('#cb-m').scrollTop : window.scrollY; },
+  // The names of the pages and of their parts answer the finger in the very next frame; the page, which takes longer to lay, comes right after that
+  tap(b, s, sub) {
+    const w = b && b.closest && b.closest('#cb-nav,#cb-me,#cb-w');
+    if (!w || b.hasAttribute('aria-current')) return this.open(s, sub);
+    if (w.id !== 'cb-w') this.here(s); else for (const x of w.children) if (x === b) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
+    const go = this.next = () => { if (this.next === go && $('.cab')) this.open(s, sub); };
+    requestAnimationFrame(() => setTimeout(go));
+  },
+  // which place of the bar is the open one
+  here(s, now) {
+    for (const b of document.querySelectorAll('#cb-nav button,#cb-me')) if (b.dataset.v === s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    this.mark(now);
+  },
   // up to the beginning of the list, or of the page
   up(smooth) { const o = { top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'instant' }; if (this.wide) $('#cb-m').scrollTo(o); else window.scrollTo(o); },
   go(s, now, sub = '') {
     const was = this.s, box = $('.cab'), p = pageOf(s);
     if (!now && s === was) { if (sub && p.subs && sub !== p.at) this.to(sub); else this.up(true); return; }
     const calm = now || calmMotion(), g = $('#cb-go'), from = !calm && g && g.getBoundingClientRect(), main = $('#cb-main'), r0 = !calm && this.panel().getBoundingClientRect(), alone = !!was && this.full, lag = this.soft && this.wide ? 420 : this.wide ? s === 'today' ? 300 : 170 : alone ? 50 : 0;
+    // where the page and the light stand is asked now, while nothing has been changed: every look at it later would lay the page anew
+    const y0 = this.scrolled(), c0 = y0 && this.glow ? $('#cb-light').getBoundingClientRect().top : null;
     if (was && pageOf(was).close) pageOf(was).close();
     if (p.start) p.start(sub);
     const l = p.light(), full = this.full = !!l.full;
@@ -253,14 +269,15 @@ const Cab = {
     if (!now) { screenIn(this.as[s]); if (sub) this.note(sub); }
     app.classList.remove('in');
     this.s = s;
-    this.top0();
+    this.top0(0, y0, c0);
     box.dataset.s = s;
     box.dataset.a = p.at || '';
     box.toggleAttribute('data-f', full);
-    if (!this.wide) { for (const b of box.querySelectorAll('#cb-nav button,#cb-me')) if (b.dataset.v === (p.of || s)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); this.mark(now); }
+    this.next = null;
+    if (!this.wide) this.here(p.of || s, now);
     document.title = (s === 'today' ? '' : (p.name || SECT.find(x => x[0] === s)[1]) + ' · ') + BRAND;
-    main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = full ? '' : p.html(); this.laid(now);
-    this.paint(now, l);
+    main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = full ? '' : p.html(); this.laid(now, s === 'plan' ? null : 0);
+    this.paint(now, l, true);
     if (p.open) p.open();
     this.size(now);
     if (from) this.glide(from);
@@ -271,6 +288,7 @@ const Cab = {
   to(sub, past) {
     const p = pageOf(this.s), main = $('#cb-main'), calm = calmMotion(), w = $('#cb-w'), deep = p.deep ? p.deep(sub) : 0, y1 = deep ? p.hold(deep, this.scrolled()) : null;
     this.far = 0;
+    this.next = null;
     if (p.close) p.close();
     const low = !this.wide && w.getBoundingClientRect().top < 1, y = w.offsetTop, P = $('#cb-p'), inner = main.contains(P), goes = !calm && (inner || this.wide && this.s === 'work'), b = goes && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = goes && this.panel().getBoundingClientRect();
     if (inner) this.back();
@@ -305,11 +323,15 @@ const Cab = {
   // the piece of the page the light fills
   panel: () => $('#cb-p > .en-p'),
   // the page is scrolled at once, the light stays where it is seen, or a little over the edge
-  top0(y = 0) {
-    const m = $('#cb-m'), g = this.glow, c = $('#cb-light'), of = () => this.wide ? m.scrollTop : window.scrollY, was = of();
-    if (this.wide) m.scrollTop = y; else window.scrollTo({ top: y, behavior: 'instant' });
-    const d = of() - was;
-    if (d && g && g.at && (!this.wide || c.parentElement === m)) { const low = g.at.y + g.at.h / 2 + c.getBoundingClientRect().top - (this.wide ? 0 : 0) + d; g.shift(low < -50 ? d - low - 50 : d); }
+  // was, at: how far the page is scrolled and where the canvas stands on the screen, when that is known already
+  top0(y = 0, was = this.scrolled(), at = null) {
+    const m = $('#cb-m'), g = this.glow, c = $('#cb-light');
+    if (was !== y) {
+      // to the very beginning, with both sides named, the browser goes without laying the page first
+      if (this.wide) m.scrollTop = y; else window.scrollTo({ left: 0, top: y, behavior: 'instant' });
+      const d = (y ? this.scrolled() : 0) - was;
+      if (d && g && g.at && (!this.wide || c.parentElement === m)) { const low = g.at.y + g.at.h / 2 + (at === null ? c.getBoundingClientRect().top + d : at); g.shift(low < -50 ? d - low - 50 : d); }
+    }
     if (this.wide) this.press(true);
   },
   // what follows the scroll of the list: the strip over the dictionary gets lower, the tongue goes along with its row
@@ -345,6 +367,10 @@ const Cab = {
     g.toggleAttribute('data-f', box.hasAttribute('data-f'));
     if (this.wide) g.dataset.w = '';
     g.inert = true;
+    // on a phone the end of a long list lies under the edge of the screen: nobody sees it go, so it does not go along
+    const under = [], look = (e, deep) => { for (let i = e.children.length; i--;) { const c = e.children[i], r = c.getBoundingClientRect(); if (r.top > innerHeight && r.height) under.push(c); else return void (deep && look(c, deep - 1)); } };
+    if (main && !this.wide) look(main, 2);
+    for (const x of under) x.remove();
     for (const x of [...parts, main]) {
       const r = x && x.getBoundingClientRect();
       if (!r || !r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
@@ -364,21 +390,23 @@ const Cab = {
     g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
   },
   // the rows are laid: they come one after another from behind their lines
-  laid(now) {
+  // First everything is written, then it is measured. y: 0 when the page is known to stand at its beginning
+  laid(now, y = null) {
     const ul = $('#ro'), p = pageOf(this.s);
+    if (ul) tidy(ul);
+    if (ul && !now && !calmMotion()) { [...ul.querySelectorAll('.ro-r,.pn')].slice(0, 20).forEach((r, i) => { r.style.setProperty('--n', i); if (r.matches('.on')) ul.style.setProperty('--on-n', i); }); ul.classList.add('ro-n'); setTimeout(() => ul.classList.remove('ro-n'), 1500); }
     if (p.laid && !this.full) p.laid(now);
     if (!ul) return;
-    tidy(ul);
-    if (!now && !calmMotion()) { [...ul.querySelectorAll('.ro-r,.pn')].slice(0, 20).forEach((r, i) => { r.style.setProperty('--n', i); if (r.matches('.on')) ul.style.setProperty('--on-n', i); }); ul.classList.add('ro-n'); setTimeout(() => ul.classList.remove('ro-n'), 1500); }
     this.lens(true);
-    this.sc();
+    this.sc(y);
   },
   // the dark place under the chosen row, and the soft one under the hand
   lens(now) { const ul = $('#ro'), l = ul && ul.querySelector('.ro-l'), li = l && ul.querySelector('.ro-r.on'); if (!l) return; l.style.opacity = li ? 1 : 0; if (li) this.lay(l, li, now); },
   under(b) { const ul = b && b.closest('.ro'), li = ul && b.closest('.ro-r'), l = $('#ro .ro-h'); if (!l) return; const on = li && ul === l.parentElement && !li.matches('.on,.open'); if (on) this.lay(l, li, l.style.opacity !== '1'); l.style.opacity = on ? 1 : 0; const p = pageOf(this.s); if (p && p.under) p.under(on ? li : null); },
   lay(l, li, now) { if (now) l.style.transition = 'none'; l.style.transform = `translate3d(0,${li.offsetTop}px,0)`; l.style.height = li.firstElementChild.offsetHeight + 'px'; if (now) { l.getBoundingClientRect(); l.style.transition = ''; } },
   // what the page says about itself: the words in the light, what stands over them, the buttons
-  paint(now, l = pageOf(this.s).light()) {
+  // more: the light is given its size later, by the one who has more to change
+  paint(now, l = pageOf(this.s).light(), more = false) {
     const h = $('#cb-h');
     if (l.en) h.lang = 'en'; else h.removeAttribute('lang');
     swapText(h, l.h, now, longOf(l.h));
@@ -387,7 +415,7 @@ const Cab = {
     this.btns(l.b || [], now);
     this.mood = l.mood || '';
     if (this.glow) this.glow.mood(this.mood);
-    this.size(now);
+    if (!more) this.size(now);
   },
   hero(l, now) {
     const w = $('#cb-o'), old = w.querySelector('.en-u:not(.go)'), k = l.hero || '';
@@ -461,7 +489,9 @@ const Cab = {
     // half the height of the ball and of the glass in their own units
     const k = this.wide && this.s === 'today' ? Math.min(free / (lying() ? 134 : 172), p.width * 0.34 / 126, 3.4) : Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
     g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: Math.min(p.width / 2, p.height / 2, /%/.test(R) ? p.width * parseFloat(R) / 100 : parseFloat(R) || 0), lx: free ? q.left + q.width / 2 - p.left - p.width / 2 : 0, ly: free ? p.top + p.height / 2 - q.top - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0, ...this.tongue() }, still);
-    box.style.setProperty('--ball', `${(k * 1.12 * 104).toFixed(1)}px`);
+    // it stands on the one who needs it: on the frame it would make every element of the page be counted anew
+    const b = `${(k * 1.12 * 104).toFixed(1)}px`;
+    if (o._b !== b) { o._b = b; o.style.setProperty('--ball', b); }
   },
   // the lens of the bar stands under the page that is open
   mark(now) {
@@ -470,16 +500,14 @@ const Cab = {
     // the profile has its place on top: there is nothing to lie under
     l.style.opacity = b ? '' : '0';
     if (!b) return;
-    now = now || off;
-    if (now) l.style.transition = 'none';
-    l.style.width = b.offsetWidth + 'px';
-    l.style.transform = `translate3d(${b.offsetLeft}px,0,0)`;
-    if (now) { l.getBoundingClientRect(); l.style.transition = ''; }
+    // the places are all of one width: which of them it is, is enough
+    if (now || off) { l.style.transition = 'opacity .3s'; requestAnimationFrame(() => requestAnimationFrame(() => l.style.transition = '')); }
+    l.style.setProperty('--i', [...b.parentElement.querySelectorAll('button')].indexOf(b));
   },
   // another teacher: the ball takes their colours for good, the light only for a moment
   who() {
-    const t = teacher(), g = this.glow, b = $('.cab').style.getPropertyValue('--ball');
-    $('.cab').style.cssText = `${tv(t)};--ball:${b}`;
+    const t = teacher(), g = this.glow;
+    $('.cab').style.cssText = tv(t);
     if (!g) return;
     clearTimeout(this.hue);
     g.dye(t.o); g.mood(t.o); g.hit();
@@ -871,7 +899,7 @@ function renewPage() {
   const x = document.activeElement;
   if ((x && /^(?:INPUT|TEXTAREA)$/.test(x.tagName)) || $('.un') || !$('#veil').hidden || $('#cb-main .open')) return void (Cab.late = setTimeout(renewPage, 3000));
   const p = pageOf(Cab.s), t = teacher(), at = p.at, key = PlanPage.key, m = $('#cb-m'), y = Cab.wide ? m.scrollTop : window.scrollY;
-  $('.cab').style.cssText = `${tv(t)};--ball:${$('.cab').style.getPropertyValue('--ball')}`;
+  $('.cab').style.cssText = tv(t);
   if (Cab.glow) Cab.glow.dye(t.o);
   if (p.close) p.close();
   if (p.start) p.start(at);
@@ -885,7 +913,7 @@ function renewPage() {
 }
 document.addEventListener('news', renewPage);
 Object.assign(LAND, {
-  cab(b, v) { const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.open(v, sub); },
+  cab(b, v) { const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.tap(b, v, sub); },
   row(b) { openRow(b.closest('.ro-r')); },
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
   'pl-mod'(b) { PlanPage.turn(b.closest('.pn').dataset.m); },

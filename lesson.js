@@ -404,21 +404,34 @@ function showTask(L, n, off) {
 }
 
 // ---------- the teacher speaks about something: it comes to the front, even if the teacher forgot to call the tool ----------
-const cues = new Map(), rx = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), GAPW = '[^\\p{L}\\p{N}]+';
-// the first words of a sentence, as they sound; a gap may hold a few words
-function cueRe(p) {
+// Words are compared one by one. An expression for every task did the same, but a browser needs longer to make a dozen of them than a
+// frame lasts, and it was just then that the teacher began to speak
+const cues = new Map();
+// the first words of a sentence, as they sound, in parts: between two of them there is a gap
+function cueOf(p) {
   const m = /«([^»]+)»/.exec(p);
   let left = 7;
   const parts = (m ? m[1] : p).replace(/\*\*/g, '').split(/_{2,}/).map(x => { const w = norm(x).split(' ').filter(Boolean).slice(0, Math.max(0, left)); left -= w.length; return w; });
   const all = parts.flat();
-  if (all.length < 3 || all.join('').length < 9) return null;
-  const body = parts.map(w => w.map(rx).join(GAPW)).filter(Boolean).join(`${GAPW}(?:[\\p{L}\\p{N}_'’]+${GAPW}){0,4}?`);
-  return new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, 'iu');
+  return all.length < 3 || all.join('').length < 9 ? null : parts.filter(w => w.length);
 }
+// the words of a text: [word, where it stands, 1 when it is the end of the one before: don't]
+let cueText = '', cueWords = [];
 function cueAt(s, p) {
-  if (!cues.has(p)) { let re = null; try { re = cueRe(p); } catch {} cues.set(p, re); }
-  const re = cues.get(p), m = re && re.exec(s);
-  return m ? m.index : -1;
+  if (!cues.has(p)) cues.set(p, cueOf(p));
+  const parts = cues.get(p);
+  if (!parts) return -1;
+  if (s !== cueText) { cueText = s; cueWords = [...s.matchAll(/[\p{L}\p{N}]+/gu)].map(m => [m[0].toLowerCase(), m.index, /['’]/.test(s[m.index - 1] || '') ? 1 : 0]); }
+  // a gap may hold up to four words
+  const W = cueWords, on = (k, i) => {
+    const q = parts[k];
+    if (!q.every((w, j) => W[i + j] && W[i + j][0] === w)) return false;
+    if (k === parts.length - 1) return true;
+    for (let g = i + q.length, n = 0; n <= 4 && W[g]; g++) { if (on(k + 1, g)) return true; if (!W[g][2]) n++; }
+    return false;
+  };
+  const i = W.findIndex((_, i) => on(0, i));
+  return i < 0 ? -1 : W[i][1];
 }
 const REF_EN = /\b(?:look at|have a look at|see|check|here(?:'s| is| are)|on the screen is)\s+(?:the|this|our|these|a|your)\s+(?:[\w']+\s+){0,2}?(table|rule|scene|words|role[- ]play)\b/i;
 const REF_RU = /(?:посмотри|взгляни|глянь|смотри|обрати внимание|на экране|перед тобой|видишь|вот)[^.!?]{0,40}?(таблиц|правил|сценк|слов(?:а|ам|ах)(?![\p{L}])|диалог)/iu;

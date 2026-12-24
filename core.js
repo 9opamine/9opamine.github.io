@@ -140,14 +140,15 @@ const Theme = {
   get now() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; },
   get want() { if (PREVIEW && parent !== window) try { return parent.document.documentElement.dataset.theme; } catch {} return S.theme || (deviceDark.matches ? 'dark' : 'light'); },
   put(v = this.want) {
-    document.documentElement.dataset.theme = v;
-    const m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-    const tone = this.tone && this.tone[v === 'dark' ? 1 : 0];
-    if (m) m.content = tone || (v === 'dark' ? '#000000' : '#fbfbfd');
-    document.body.style.background = tone || '';
-    for (const b of document.querySelectorAll('.thb')) { b.title = x; b.setAttribute('aria-label', x); }
+    const r = document.documentElement, turned = r.dataset.theme !== v, m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема', tone = this.tone && this.tone[v === 'dark' ? 1 : 0] || '', bar = tone || (v === 'dark' ? '#000000' : '#fbfbfd');
+    // every page asks for it: what is already so is left alone, or the browser would count the whole page anew
+    if (turned) r.dataset.theme = v;
+    if (m && m.content !== bar) m.content = bar;
+    document.body.style.background = tone;
+    for (const b of document.querySelectorAll('.thb')) if (b.title !== x) { b.title = x; b.setAttribute('aria-label', x); }
     // what is drawn on canvases takes the new colours in the same frame
-    document.dispatchEvent(new Event('theme'));
+    if (turned || this.last !== tone) document.dispatchEvent(new Event('theme'));
+    this.last = tone;
   },
   // the new colours open as a circle from the button (after the animated theme toggler of Magic UI, MIT)
   flip(btn) {
@@ -202,6 +203,8 @@ const courseLevel = () => S.level === '?' ? null : S.level === 'A0' ? 'A1' : S.l
 const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h.min >= 5));
 // there is room for two columns: the same words as in the styles
 const broad = () => window.matchMedia('(min-width:900px) and (min-height:520px)').matches;
+// innerWidth makes the browser finish the whole layout first, a query does not
+const roomier = () => window.matchMedia('(min-width:600px)').matches;
 // every large figure has some air on its left: without it the figure stands exactly under the first letter of the line above
 const AIR = { 1: 78, 2: 47, 3: 16, 8: 47, A: 16, B: 78, C: 47, f: 24 }, airOf = x => `margin-left:-${((AIR[String(x)[0]] ?? 31) / 1000).toFixed(3)}em`;
 const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
@@ -221,7 +224,9 @@ const Voices = {
   stop() { if (this.a) this.end(); }
 };
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+// written here: the browser makes a new formatter for every date it is asked to write, and a list of dates holds the page up
+const MONTHS = 'января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря'.split(','), WEEKDAYS = 'воскресенье,понедельник,вторник,среда,четверг,пятница,суббота'.split(',');
+const fmtDate = ts => { const d = new Date(ts); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
 
 // ---------- the lesson server ----------
 function explain(msg, status) {
@@ -242,7 +247,7 @@ function limitText(code, why) {
   const L = S.L, left = Number((/LIMIT_DAY (\d+)/.exec(why) || [])[1]) || 0;
   const d = new Date();
   d.setUTCHours(24, 0, 0, 0);
-  const at = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const at = [d.getHours(), d.getMinutes()].map(x => String(x).padStart(2, '0')).join(':');
   if (code === 4430) return left > 0 && L ? `Сегодня осталось ${left} мин. разговора с преподавателем, а этот урок идёт ${L.len} мин. Новые минуты появятся в ${at}.` : `Минуты разговора с преподавателем на сегодня закончились. Новые появятся в ${at}.`;
   if (code === 4431) return `Сегодня у сервера урока закончились минуты для всех учеников. Попробуй после ${at}.`;
   if (code === 4432) return 'Урок уже идёт в другой вкладке или на другом устройстве. Закрой его и начни заново.';
