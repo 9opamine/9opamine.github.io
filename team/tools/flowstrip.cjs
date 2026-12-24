@@ -1,7 +1,7 @@
 // strips of the way from one page to another: node flowstrip.cjs <out> WxH[t] light|dark "today>plan,plan>work,…" [t1,t2,…]
 const { launch, sleep, inside } = require('./mock.cjs'), fs = require('fs'), { execFileSync } = require('child_process');
 const src = fs.readFileSync('cabn.cjs', 'utf8'), at = Date.now() - 864e5, ST = new Function('at', src.slice(src.indexOf('const ST = '), src.indexOf('const cab = ')) + '; return { FREE, WITH, SHIFT };')(at);
-const J = fs.readFileSync('../cf/pv/journal.js', 'utf8').replace("'use strict';", '');
+const J = fs.readFileSync('./journal.js', 'utf8').replace("'use strict';", '');
 const [, , out, size, th, ways, times = '0,90,180,270,380,520,760'] = process.argv, mm = /^(\d+)x(\d+)(t?)$/.exec(size), [w, h, touch] = [+mm[1], +mm[2], !!mm[3]], T = times.split(',').map(Number);
 (async () => {
   const b = await launch(), errs = [], sheets = [];

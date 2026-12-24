@@ -2,7 +2,7 @@
 // states: full (a student with a history) | first (day one) | new (after the first lesson) | calm (all words repeated, homework done) | half (homework begun) | check | exam | lapse | b2
 // env: VIEW=1 only what is seen, DPR, JS, WAIT, KIND=w|f|i|x|t the thing for the day, DAY=n another day
 const { launch, sleep, inside } = require('./mock.cjs'), fs = require('fs'), E = process.env;
-const J = fs.readFileSync('../cf/pv/journal.js', 'utf8').replace("'use strict';", '');
+const J = fs.readFileSync('./journal.js', 'utf8').replace("'use strict';", '');
 const KEYS = ['words', 'build', 'story', 'ear', 'fix', 'trans', 'text', 'talk'];
 const ST = { trial: true, level: 'A2', name: 'Саша', goal: 'w', aim: 'talk', age: 29, likes: ['film'], teacher: 'emma', dict: [], history: [], met: true };
 const hist = (at, k) => ({ at, key: 'A2.past', title: 'Past Simple', level: 'A2', min: 50, sec: 3000, homework: 'x', teacher: 'emma', words: [], mistakes: [], right: 9, total: 11, hwk: { sum: { parts: 8, done: k, begun: k > 0, min: 34, all: 46, ok: 41, list: KEYS.map((id, i) => [id, i < k, i < k ? 6 : 0, 6, i < k ? 5 : 0, 4]) } } });

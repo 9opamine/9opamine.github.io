@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path');
 const REPO = process.env.SITE || path.join(__dirname, '../..'), SP = path.join(__dirname, 'speech');
 // the page is served under its own https address on this machine: a key only for this folder is made at the first start
 if (!fs.existsSync(path.join(__dirname, 'key.pem'))) require('child_process').execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', path.join(__dirname, 'key.pem'), '-out', path.join(__dirname, 'cert.pem'), '-days', '30', '-subj', '/CN=9opamine.github.io'], { stdio: 'ignore' });
+fs.writeFileSync(path.join(__dirname, 'spki.txt'), require('crypto').createHash('sha256').update(new (require('crypto').X509Certificate)(fs.readFileSync(path.join(__dirname, 'cert.pem'))).publicKey.export({ type: 'spki', format: 'der' })).digest('base64'));
 fs.mkdirSync('v', { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.bin': 'application/octet-stream', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.glb': 'model/gltf-binary', '.ico': 'image/x-icon', '.webmanifest': 'application/json', '.json': 'application/json' };
 // the site itself is served by a small local server under its real address, so scripts, worklets and rules of the page work as on the real one

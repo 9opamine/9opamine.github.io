@@ -3,7 +3,7 @@
 const { open, launch, sleep } = require('./mock.cjs'), fs = require('fs');
 const [seed0, size, th = 'light', secs = '50', who = 'student', hash = ''] = process.argv.slice(2), mm = /^(\d+)x(\d+)(t?)$/.exec(size), [w, h, touch] = [+mm[1], +mm[2], !!mm[3]];
 let s = (+seed0 * 7919 + 13) % 2147483647; const R = () => (s = s * 16807 % 2147483647) / 2147483647, pick = a => a[Math.floor(R() * a.length)];
-const J = fs.readFileSync('../cf/pv/journal.js', 'utf8').replace("'use strict';", ''), AUDIT = require('./audit.js');
+const J = fs.readFileSync('./journal.js', 'utf8').replace("'use strict';", ''), AUDIT = require('./audit.js');
 const ST = { trial: true, level: 'A2', name: 'Саша', goal: 'w', aim: 'talk', age: 29, likes: ['film'], teacher: 'emma', dict: [], history: [], met: true, theme: th };
 const KEYS = ['words', 'build', 'story', 'ear', 'fix', 'trans', 'text', 'talk'];
 const PACK = fs.existsSync('./pack.json') ? require('./pack.json') : undefined;

@@ -2,7 +2,7 @@
 // env: JS what to do before the picture (the page is open), VIEW=1 only what is seen, FLAT=1 tables, EMPTY=1 no lessons, FEW=1 one lesson
 const { launch, sleep, inside } = require('./mock.cjs'), fs = require('fs');
 const mm = /^(\d+)x(\d+)(t?)$/.exec(process.argv[2]), th = process.argv[3] || 'light', [w, h, touch] = [+mm[1], +mm[2], !!mm[3]], O = `v/ss-${process.argv[5] || w + th[0]}-`;
-const J = fs.readFileSync('../cf/pv/journal.js', 'utf8').replace("'use strict';", ''), E = process.env;
+const J = fs.readFileSync('./journal.js', 'utf8').replace("'use strict';", ''), E = process.env;
 const ST = { trial: true, level: 'A2', name: 'Саша', goal: 'w', aim: 'talk', age: 29, likes: ['film'], teacher: 'emma', dict: [], history: [] };
 (async () => {
   const b = await launch(), errs = [], tabs = (process.argv[4] || 'prog,skill,task,word').split(',');

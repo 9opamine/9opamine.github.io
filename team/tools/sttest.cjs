@@ -1,7 +1,7 @@
 // what the page of statistics does under the hand: node sttest.cjs [WxH[t]]
 const { launch, sleep, inside } = require('./mock.cjs'), fs = require('fs');
 const mm = /^(\d+)x(\d+)(t?)$/.exec(process.argv[2] || '393x695t'), [w, h, touch] = [+mm[1], +mm[2], !!mm[3]];
-const J = fs.readFileSync('../cf/pv/journal.js', 'utf8').replace("'use strict';", '');
+const J = fs.readFileSync('./journal.js', 'utf8').replace("'use strict';", '');
 let ok = 0, bad = 0; const is = (c, t, x = '') => { if (c) ok++; else { bad++; console.log('  FAIL', t, x); } };
 (async () => {
   const b = await launch(), errs = [], ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch }), p = await ctx.newPage();
