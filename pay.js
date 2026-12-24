@@ -48,11 +48,32 @@ const Pay = {
     const r = await Acc.call('pay/start', { plan: this.plan().id });
     this.busy = false;
     if (b.isConnected) b.disabled = false;
-    if (r.url) return void location.assign(r.url);
+    // the window with the card is a page of its own; from any other address nothing is opened
+    if (r.url) { const u = new URL(r.url, location.href); if (u.pathname !== '/pay' || !(u.origin === location.origin || u.origin === 'https://pay.studella.net')) return this.fail(''); try { sessionStorage.setItem('live.paid', String(Date.now())); } catch {} return void location.assign(u.href); }
+    if (r.err === 'have') { await Acc.sync(); return void (Cab.s === 'pay' && renewPage()); }
     if (r.test) { this.ask = r.test; const x = this.plan(); return void openVeil(sheet('dialog', 'Пробная касса', `Здесь деньги не\u00a0списываются. На\u00a0этом месте откроется страница банка: ${this.money(x.cost)}.`, '<button class="btn wide" type="button" data-act="pay-yes">Оплата прошла</button><button class="btn glass wide" type="button" data-act="pay-no">Банк отказал</button>')); }
     this.fail(r.err);
   },
-  fail(err) { openVeil(sheet('alertdialog', err === 'net' ? 'Нет соединения' : 'Оплата не\u00a0прошла', err === 'net' ? 'Проверь интернет и\u00a0попробуй ещё раз.' : 'Деньги не\u00a0списались. Попробуй ещё раз или\u00a0возьми другую карту.', '<button class="btn wide" type="button" data-act="sheet-close">Понятно</button>')); },
+  fail(err) {
+    const [h, a] = { net: ['Нет соединения', 'Проверь интернет и\u00a0попробуй ещё раз.'], busy: ['Касса не\u00a0отвечает', 'Попробуй ещё раз через минуту. Если оплата уже прошла, она засчитается сама.'], off: ['Оплата сейчас закрыта', 'Деньги не\u00a0списались. Попробуй позже.'], often: ['Слишком много попыток', 'Деньги не\u00a0списались. Попробуй завтра или напиши\u00a0нам.'], keep: ['Не\u00a0получилось', 'Подписка осталась как\u00a0была. Попробуй ещё раз через минуту.'] }[err] || ['Оплата не\u00a0прошла', 'Деньги не\u00a0списались. Попробуй ещё раз или\u00a0возьми другую карту.'];
+    openVeil(sheet('alertdialog', h, a, '<button class="btn wide" type="button" data-act="sheet-close">Понятно</button>'));
+  },
+  // Back from the window, or something is open: the server asks the cash desk itself. Whether it has been paid is only what it says then
+  looked: 0,
+  async look() {
+    if (!this.me || !this.me.check || this.looking) return;
+    let at = 0; try { at = Number(sessionStorage.getItem('live.paid')) || 0; } catch {}
+    const back = Date.now() - at < 1800000, was = this.me.left;
+    if (!back && Date.now() - this.looked < 60000) return;
+    this.looking = true; this.looked = Date.now();
+    try { sessionStorage.removeItem('live.paid'); } catch {}
+    for (let i = 0; i < (back ? 8 : 1) && this.me && this.me.check; i++) {
+      if (i) await new Promise(r => setTimeout(r, 2500));
+      await Acc.call('pay/check', {});
+      if (this.me && this.me.left > was) { if (back) Till.fresh = Date.now(); if (Cab.s === 'pay') renewPage(); break; }
+    }
+    this.looking = false;
+  },
   async done() {
     Till.fresh = Date.now() + 5000;
     const r = await Acc.call('pay/test', { id: this.ask });
@@ -65,7 +86,7 @@ const Pay = {
   async keep(on) {
     const r = await Acc.call('pay/keep', { on });
     hideVeil();
-    if (!r.ok) return this.fail('net');
+    if (!r.ok) return this.fail(r.err === 'net' ? 'net' : 'keep');
     if (Cab.s === 'pay') renewPage();
   },
   plan() { const l = this.me.offer.filter(x => !(x.every && this.me.plan)); return l.find(x => x.id === this.pick) || l[0]; },
@@ -86,6 +107,7 @@ const Pay = {
     if (this.shut) this.clear();
     if (this.was !== null && this.was !== k && Cab.s && $('.cab') && !S.L && this.was.startsWith('true') !== k.startsWith('true')) { $('#cb-main').innerHTML = ''; renewPage(); }
     this.was = k;
+    if (p && p.check) this.look();
   }
 };
 const LESSONS = n => nWord(n, 'урок', 'урока', 'уроков');
@@ -115,7 +137,7 @@ const Till = {
   },
   // what is agreed to with the button, all of it
   small: x => x.every ? `Спишется сейчас и\u00a0дальше каждый месяц, пока не\u00a0отменишь. Уроки, которые не\u00a0пройдены за\u00a0месяц, не\u00a0переносятся.` : 'Спишется один раз. Срока у\u00a0урока нет, задания и\u00a0словарь открыты ещё 30\u00a0дней после него.',
-  mine: p => { const o = p.offer.find(x => x.id === p.plan) || {}; return `<section class="py-m"><div><h2>${o.n} ${LESSONS(o.n)} в\u00a0месяц</h2><p>${p.stop ? `Отменена, действует до\u00a0${fmtDate(p.until)}` : `Продлится ${fmtDate(p.until)} за\u00a0${Pay.money(o.cost)}`}</p></div><button type="button" data-act="${p.stop ? 'pay-on' : 'pay-off'}">${p.stop ? 'Возобновить' : 'Отменить'}</button></section>`; }
+  mine: p => { const o = p.offer.find(x => x.id === p.plan) || {}; return `<section class="py-m"><div><h2>${o.n} ${LESSONS(o.n)} в\u00a0месяц</h2><p>${p.stop ? `Отменена, действует до\u00a0${fmtDate(p.until)}` : `Продлится ${fmtDate(p.until)} за\u00a0${Pay.money(p.cost || o.cost)}`}</p></div>${p.last ? '' : `<button type="button" data-act="${p.stop ? 'pay-on' : 'pay-off'}">${p.stop ? 'Возобновить' : 'Отменить'}</button>`}</section>`; }
 };
 Object.assign(LAND, {
   'pay-pick'(b, v) { Pay.pick = v; const x = Pay.plan(); for (const o of b.parentElement.children) o.setAttribute('aria-checked', String(o === b)); swapText($('#py-go').firstElementChild, `Оплатить ${Pay.money(x.cost)}`); $('#py-p').innerHTML = Till.small(x); },
