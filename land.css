@@ -206,8 +206,9 @@ i.ml:nth-of-type(3){background:linear-gradient(90deg,#9b9da3,#e6e7ea 12% 88%,#9b
 i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b8d93)}
 .mf{background:#050506;box-shadow:inset 0 0 0 3.5px #a5a7ad,inset 0 0 0 7.5px #1a1b1e}
 .mf::before{content:"";position:absolute;left:calc(50% - 6px);top:22px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2b3550,#0b0e18 60%)}
-.mf .dv-i{position:absolute;left:28.56px;top:50.77px;width:1360px;height:850px;border-radius:0;background:#000;opacity:0;transition:opacity .5s}
-.mf .dv-i.on{opacity:var(--on)}
+/* the new page comes over the old one, which waits under it: the screen never gets darker between them */
+.mf .dv-i{position:absolute;left:28.56px;top:50.77px;width:1360px;height:850px;border-radius:0;background:#000;opacity:0;transition:opacity 0s .5s}
+.mf .dv-i.on{opacity:var(--on);z-index:1;transition:opacity .5s}
 .mr{position:absolute;inset:7px;border-radius:46px;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.13) 47%,rgba(255,255,255,.05) 58%,transparent 64%) no-repeat;background-size:260% 100%;opacity:0}
 
 /* teachers */
@@ -393,13 +394,19 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .rd b{display:block;font-weight:340;letter-spacing:-.06em;line-height:1}
 .rd span{display:block;color:var(--ink);text-wrap:balance}
 .rd small{display:block;color:var(--ink3)}
-.rs-l li{border-top:.5px solid var(--line)}.rs-l li:last-child{border-bottom:.5px solid var(--line)}
+.rs-l li{position:relative;border-top:.5px solid var(--line)}.rs-l li:last-child{border-bottom:.5px solid var(--line)}
 .rs-l button{display:block;width:100%;text-align:left}
 .rs-l b{font-weight:500;letter-spacing:-.036em;color:var(--ink3);transition:color .4s}
 .rs-l .on b{color:var(--ink)}
 .rs-l li>div{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .3s}
 .rs-l .on>div{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .6s var(--ease),opacity .5s .12s}
-.rs-l p{overflow:hidden;color:var(--ink2);line-height:1.45;text-wrap:pretty}
+.rs-l p{min-height:0;overflow:hidden;color:var(--ink2);line-height:1.45;text-wrap:pretty}
+/* all of them are equally high: when one opens and another closes, nothing under them moves */
+.rs-l span{display:block}
+/* how long the open one stays: its end calls the next (land.js) */
+.rs-l.run:not(.held) .on::after{content:"";position:absolute;left:0;right:0;bottom:-.5px;height:1.5px;border-radius:1px;background:var(--ink);transform-origin:0 50%;animation:rsRun 2s linear both}
+@media (hover:hover){.rs-l.run:not(.held):hover .on::after{animation-play-state:paused}}
+@keyframes rsRun{from{transform:scaleX(0)}}
 .pc{display:grid}
 .pc-a,.pc-b{position:relative}
 .pc-b{background:var(--fill)}
@@ -418,7 +425,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .rs{grid-column:8/-1}
 .ln-mac .sh{margin-bottom:calc(40*var(--s))}.ln-mac .sh .st{font-size:clamp(34px,min(3.8vw,8svh),130px)}
 .rs-l button{padding:calc(20*var(--s)) 0}.rs-l b{font-size:calc(27*var(--s))}
-.rs-l p{font-size:max(15.5px,calc(17.5*var(--s)))}.rs-l .on p{padding-bottom:calc(24*var(--s));margin-top:calc(-8*var(--s))}
+.rs-l p{font-size:max(15.5px,calc(17.5*var(--s)))}.rs-l span{min-height:2.9em;margin:calc(-6*var(--s)) 0 calc(24*var(--s))}
 .ln-price .sh{margin-bottom:calc(52*var(--s))}
 .pc{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:calc(12*var(--s))}
 .ln-faq .tps-m{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:calc(58*var(--s));font-size:max(15.5px,calc(17*var(--s)));font-weight:460;color:var(--ink2)}.ln-faq .tps-m svg{width:18px;height:18px}

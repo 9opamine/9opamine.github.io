@@ -29,7 +29,7 @@ const Legal = (() => {
     terms: {
       name: 'Условия', h: 'Как мы|работаем', sub: 'Коротко о главном',
       rows: () => [
-        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, один на человека'], ['$8', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием'], ['18+', '', `${BRAND} для взрослых`]])],
+        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, один на человека'], ['$9', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием'], ['18+', '', `${BRAND} для взрослых`]])],
         ['Оплата', 'Появится позже.', 'До этого ничего платить не нужно, и карту мы не просим.'],
         ['Преподаватель', 'Это искусственный интеллект, а не человек.', 'Он может ошибиться. Переспрашивай и проверяй то, от чего многое зависит.'],
         ['Результат', 'Уровень на сайте – наша оценка по урокам и проверкам.', 'Официальный сертификат она не заменяет. Сроков не обещаем: у каждого свой темп.'],
@@ -127,8 +127,13 @@ const Legal = (() => {
         if (document.activeElement) document.activeElement.blur();
         this.say('Письмо|отправлено', `Ответ придёт на\u00a0${to}`);
         // the field dissolves, and what was written stays as the letter that has gone
-        f.innerHTML = `<div class="lg-y${said.length > 220 ? ' s' : ''}" tabindex="0"><p>${esc(said)}</p></div><button class="en-go" type="button" data-act="lg-x"><span>Готово</span></button>`;
-        [...f.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 70, fill: 'backwards' }));
+        f.innerHTML = `<div class="lg-ok"><span class="lg-v" aria-hidden="true"><i></i><svg viewBox="0 0 100 100"><path pathLength="1" d="M31 52.5 44.5 66 70 37"/></svg></span><div class="lg-y"><p>${esc(said)}</p></div></div><button class="en-go" type="button" data-act="lg-x"><span>Готово</span></button>`;
+        // a drop of the light swells, the tick is drawn in it, one ring runs out of it; then the letter and the button
+        const [v, l] = f.firstElementChild.children, up = (x, delay) => move(x, [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay, fill: 'backwards' });
+        move(v, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, offset: 0.2 }, { opacity: 1, transform: 'none' }], { duration: 900, easing: SPRING });
+        move(v.lastElementChild.firstElementChild, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 460, delay: 330, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' });
+        move(v.firstElementChild, [{ opacity: 0.7, transform: 'none' }, { opacity: 0, transform: 'scale(1.75)' }], { duration: 1100, delay: 420, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'backwards' });
+        up(l, 480); up(f.lastElementChild, 560);
         if (!this.side) e.scrollTo({ top: 0, behavior: 'smooth' });
       });
       look();
