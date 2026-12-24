@@ -591,6 +591,7 @@ PAPER.cap = {
   title(P) { const w = P.o.rep.hwk, s = w.sum; return [s.all ? `С\u00a0первого\u00a0раза ${s.ok}\u00a0из\u00a0${s.all}` : 'Всё готово', s.ok === s.all ? 'Каждый ответ был верным сразу' : s.ok >= s.all * 0.8 ? 'Тема усвоена, осталось закрепить несколько мест' : 'Основа есть, трудные места разберём на\u00a0уроке']; },
   open(P) {
     const { rep } = P.o, w = rep.hwk, st = w.st.text || {}, hard = arrOf(w.hard).slice(0, 8), t = teacherOf(rep);
+    P.el.setAttribute('data-still', '');
     w.read = true;
     save();
     P.w.innerHTML = `<div class="hq hc">${hard.length ? `<section><h3>Прочитай вслух: это далось не сразу</h3><ul>${hard.map(x => `<li><p lang="en">${sayLine(x.en, ruBtn(x.ru))}</p>${hqRu(x.ru)}</li>`).join('')}</ul></section>` : ''}${st.x && w.text ? `<section><h3>Твой текст${arrOf(st.fixes).length ? ' после правки' : ''}</h3><p class="ht-r" lang="en">${markedText(st)}</p>${st.better ? `<p class="hc-b"><span>Можно сказать естественнее:</span> <span lang="en">${esc(st.better)}</span>${sayBtn(st.better)}</p>` : ''}</section>` : ''}${w.life ? `<section><h3>${txt(w.life.when || 'Фраза для жизни')}</h3><p class="hc-l" lang="en">${sayLine(w.life.en, ruBtn(w.life.ru))}</p>${hqRu(w.life.ru)}</section>` : ''}${hard.length || st.x || w.life ? '' : `<p class="hq-s">${txt(`${t.ru} начнёт следующий урок с новой темы.`)}</p>`}</div>`;
@@ -600,6 +601,7 @@ PAPER.cap = {
   },
   ready: () => true,
   hint() {},
+  stop(P) { P.el.removeAttribute('data-still'); },
   go(P) { P.o.close(P); }
 };
 Object.assign(ACT, {

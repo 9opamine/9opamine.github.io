@@ -22,7 +22,7 @@
 | [Gravity Letters](https://smoothui.dev/docs/components/gravity-letters) | слово из букв | `train.js`, `study.css` | smoothui, MIT |
 | [Music Toggle](https://smoothui.dev/docs/components/music-toggle) | диктант и запись рассказа | `train.js`, `study.css` | smoothui, MIT |
 | [Cite Deck](https://smoothui.dev/docs/components/cite-deck) | объяснения к отмеченным местам | `train.js`, `study.css` | smoothui, MIT |
-| [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане | `cab.js`, `cab.css` | smoothui, MIT |
+| [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане, перевод под фразой в заданиях | `cab.js`, `cab.css`, `hw.js` | smoothui, MIT |
 | [Scroll Reveal Paragraph](https://smoothui.dev/docs/components/scroll-reveal-paragraph) | рассказ о Studella на главной | `land.js`, `land.css` | smoothui, MIT |
 | [Undo Row](https://smoothui.dev/docs/components/undo-row) | возврат удалённого слова | `words.js`, `cab.css` | smoothui, MIT |
 | [Soft Dock](https://smoothui.dev/docs/components/soft-dock) | меню слева на компьютере | `dock.js`, `cab.css` | smoothui, MIT |

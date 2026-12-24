@@ -388,6 +388,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 /* ---------- what came out of all of it ---------- */
 .hw-cap{align-content:start;max-width:600px}
 .hc{justify-items:stretch;text-align:left;gap:34px}
+.hc>.hq-s:only-child{text-align:center}
 .hc h3{margin-bottom:12px;font-size:15.5px;font-weight:460;letter-spacing:-.02em;color:rgb(from var(--ink) r g b/.55)}
 .hc ul{display:grid;gap:15px;list-style:none;margin:0;padding:0}
 .hc li p:first-child,.hc-l{font-size:22px;line-height:1.28;font-weight:480;letter-spacing:-.036em}
