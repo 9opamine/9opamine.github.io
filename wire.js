@@ -138,6 +138,8 @@ const Wire = {
     if (r.err === 'off' && OLD_HOME) { this.heard(false, true); return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
     if (r.err === 'over') return endLesson('ended');
     if (r.err === 'closed') return this.sheet('Этот урок сейчас закрыт', 'План изменился. Выбери в\u00a0нём урок ещё раз.', 'wire-plan', 'К плану');
+    // the first lesson costs nothing, so there is one for a person: the server counts accounts on a device and from an address
+    if (r.err === 'free') return r.why === 'ip' ? this.sheet('Попробуй завтра', 'Сегодня из\u00a0этой сети начали много первых уроков. Через мобильный интернет урок начнётся сразу.', 'wire-plan', 'К\u00a0плану') : this.sheet('Бесплатный урок уже был', 'На\u00a0этом устройстве его прошли с\u00a0других аккаунтов. Войди в\u00a0тот, где он был, и\u00a0продолжай с\u00a0него.', 'wire-plan', 'К\u00a0плану');
     if (!Acc.s && (r.err === 'day' || r.wait > 3600)) return this.sheet('Первый урок уже был', 'Сегодня его здесь начинали несколько раз. Создай аккаунт, и\u00a0урок начнётся сначала.', 'wire-in', 'Создать аккаунт');
     const [code, reason] = { day: [4430, `LIMIT_DAY ${r.left || 0}`], all: [4431, ''], often: [4429, ''], off: [4503, ''] }[r.err] || [1006, ''], ws = Live.ws = {};
     Live.onClose({ code, reason }, ws);
