@@ -182,7 +182,7 @@ const Enter = {
   size() {
     const box = $('.ent'), H = box ? box.clientHeight : 0, g = this.orb;
     if (!H) return;
-    box.dataset.low = box.clientWidth > 559 ? 0 : H < 340 ? 2 : H < 480 ? 1 : 0;
+    box.dataset.low = box.clientWidth > 559 ? (H < 210 ? 3 : 0) : H < 340 ? 2 : H < 480 ? 1 : 0;
     $('#ent-o').dataset.m = this.show;
     if (!g || !g.ok) return;
     const a = box.getBoundingClientRect(), p = $('#ent-pn').getBoundingClientRect(), o = $('#ent-o').getBoundingClientRect(), full = !!box.dataset.full, wide = !full && p.height > a.height * 0.9;
@@ -190,6 +190,25 @@ const Enter = {
     g.place({ x: p.left - a.left + p.width / 2, y: p.top - a.top + p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle($('#ent-pn')).borderTopLeftRadius) || 44, lx: 0, ly: m ? -m.y : p.top + p.height / 2 - o.top - o.height / 2, k: this.show === 'none' || this.late || k < 0.36 ? 0 : k * (this.show === 'ball' ? 1.12 : 1), mo: this.show === 'ball' ? 1 : 0 }, !this.sized);
     if (this.step && this.step.o.laid) this.step.o.laid();
     this.sized = true;
+  },
+  // the keyboard comes or goes: everything moves to its new place together with it, the words change their size on the way.
+  // mid is called when everything has its place and nothing moves yet: Safari looks for the field in this moment
+  bend(set, mid) {
+    const box = $('.ent'), q = $('#ent-q'), low = box.dataset.low, parts = [$('.en-t'), $('#ent-m')], calm = calmMotion(), was = parts.map(x => x.getBoundingClientRect().top), b = q.getBoundingClientRect(), old = calm ? null : this.fade([q], 0);
+    set();
+    this.size();
+    if (mid) mid();
+    if (calm) return;
+    const go = { duration: 420 }, from = d => [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], y = parts.map((x, i) => was[i] - x.getBoundingClientRect().top), n = q.getBoundingClientRect(), d = b.top + b.height / 2 - n.top - n.height / 2;
+    // the light is still on its way: nothing cuts it off
+    box.classList.add('en-mv');
+    clearTimeout(this.mv);
+    this.mv = setTimeout(() => box.classList.remove('en-mv'), 620);
+    parts.forEach((x, i) => { if (Math.abs(y[i]) > 0.5) move(x, from(y[i]), go); });
+    if (box.dataset.low === low) { old.remove(); if (Math.abs(d) > 0.5) move(q, from(d), go); return; }
+    // the words of the old size go up on the fields and are gone at once
+    move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, offset: 0.4 }, { opacity: 0, transform: `translate3d(0,${-y[1]}px,0)` }], { ...go, fill: 'forwards' }).onfinish = () => old.remove();
+    move(q, [{ opacity: 0, transform: `translate3d(0,${d * 0.5}px,0)` }, { opacity: 0, offset: 0.3 }, { opacity: 1, transform: 'none' }], go);
   },
   // a computer: the light stands beside the card and has a lot of room
   get wide() { return window.matchMedia('(min-width:900px) and (min-height:520px)').matches; },
@@ -718,14 +737,15 @@ const Enter = {
     setTimeout(() => { Cab.lit = { c: $('#ent-l'), orb: lit }; Cab.open('today'); }, 430);
   },
   // without the graphics card the panel only goes out: a still picture of it does that over the page that comes
-  fade(els) {
+  fade(els, ms = 460) {
     const w = document.createElement('div'), box = $('.ent');
     w.className = 'ent en-old'; w.inert = true;
-    w.dataset.f = box.dataset.f; w.dataset.full = box.dataset.full;
+    for (const k of ['f', 'full', 'low']) if (box.dataset[k]) w.dataset[k] = box.dataset[k];
     w.style.cssText = `${box.style.cssText};position:fixed;z-index:95`;
     for (const x of els) { const b = x.getBoundingClientRect(), k = x.cloneNode(true); for (const y of [k, ...k.querySelectorAll('[id]')]) y.removeAttribute('id'); k.style.cssText = `position:absolute;left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;margin:0`; w.append(k); }
     document.body.append(w);
-    w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-14px,0)' }], { duration: 460, easing: 'ease-in', fill: 'forwards' }).onfinish = () => w.remove();
+    if (ms) w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-14px,0)' }], { duration: ms, easing: 'ease-in', fill: 'forwards' }).onfinish = () => w.remove();
+    return w;
   },
   // the letter of a preview, where no mail is sent
   post(l) {

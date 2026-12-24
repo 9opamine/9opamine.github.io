@@ -143,7 +143,7 @@ function closeType() {
 function sizeType() {
   const f = typeForm(), i = $('#c-text'), call = $('.call');
   if (!f || f.hidden || f._out) return;
-  const vv = window.visualViewport, kb = !!vv && window.innerWidth < 760 && window.innerHeight - vv.height > 140;
+  const kb = !!Keyb.h && window.innerWidth < 760 && window.innerHeight - Keyb.h > 140;
   call.dataset.kb = String(kb);
   i.style.height = 'auto';
   const h = Math.min(i.scrollHeight, 25 * (kb ? 3 : 4));
