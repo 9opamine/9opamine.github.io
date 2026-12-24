@@ -117,6 +117,7 @@ async function open(o = {}) {
     window.__heard = text => window.__ws.push({ serverContent: { inputTranscription: { text } } });
   }, { clips, real: !!o.real, store: o.guest ? o.store : inside(o.store), voices: o.voices !== false, once: !!o.once });
   await p.goto('https://9opamine.github.io/');
+  await p.waitForFunction(() => typeof Late === 'undefined' || Late.here, null, { timeout: 15000 }).catch(() => {});
   await p.evaluate(() => { window.S = S; window.Snd = Snd; window.Live = Live; if (typeof Caps !== 'undefined') window.Caps = Caps; });
   return { b, ctx, p, errs };
 }

@@ -162,7 +162,7 @@ function faultText(r, word) {
   return r.n > 3 ? 'Пока не так. Проверь отмеченные места.' : 'Почти. Проверь отмеченное место.';
 }
 // what can be written by ear in one way only: no addresses, numbers of phones, names letter by letter
-const heardWell = x => !/[@\d]|\b(?:dot|at)\s+(?:com|example)\b|\b[b-hj-z]\b(?!['’])/i.test(x) && !/(?:\b[A-Za-z]-){2}/.test(x);
+const heardWell = x => !/[@\d]|\b(?:dot|at)\s+(?:com|example)\b|(?:^|[^\w'’])[b-hj-z](?![\w'’])/i.test(x) && !/(?:\b[A-Za-z]-){2}/.test(x);
 // «In the morning I drink tea» and «I drink tea in the morning» are the same: words of time may stand at either end of a sentence, and so may
 // its smaller part: «If it rains, we'll stay» and «We'll stay if it rains»
 const WHEN = "(?:yesterday|today|tomorrow|tonight|now|one day|(?:yesterday|tomorrow|this|last|next|every|on) (?:morning|afternoon|evening|night|day|week|weekend|month|year|summer|winter|spring|autumn|(?:mon|tues|wednes|thurs|fri|satur|sun)days?)|at (?:night|noon|midnight|the weekend|weekends|\\w+ o['’]clock|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve))|in (?:the (?:morning|afternoon|evening|summer|winter|spring|autumn)|summer|winter|spring|autumn|january|february|march|april|may|june|july|august|september|october|november|december)|(?:after|before) (?:lunch|dinner|breakfast|work|school)|(?:an?|two|three|five|ten|many|\\w+) (?:minutes?|hours?|days?|weeks?|months?|years?) ago)";
