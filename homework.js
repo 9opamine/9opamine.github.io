@@ -221,7 +221,7 @@ let Work = null;
 const teacherOf = rep => TEACHERS.find(x => x.id === rep.teacher) || teacher();
 function workStop() { if (!Work) return; const p = Work.paper; Work = null; if (p) p.stop(); document.body.classList.remove('doing'); }
 // which of the two looks: the owner chooses one of them in the running version
-const lookNow = () => store.get('hwlook', 'b') === 'a' ? 'a' : 'b';
+const lookNow = () => wayOf('sheet') === 'a' ? 'a' : 'b';
 function openWork(rep, part = '') {
   if (!rep) return renderHome();
   workStop();
