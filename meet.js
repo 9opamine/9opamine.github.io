@@ -137,6 +137,8 @@ const Meet = {
     const s = this.said, g = Enter.orb, box = $('.ent');
     if (!s || !g || !g.ok || !box.dataset.full) return;
     const p = $('#ent-pn').getBoundingClientRect(), mid = p.top + p.height / 2, big = Enter.wide, u = Enter.u, o = Enter.room();
+    // on a very low screen there is no room between the title and the panel: nothing is written there
+    if (/^(?:one|name)$/.test(s.how) && o.h < 40) return g.write([]);
     if (s.how === 'one') return g.write(s.list, { lines: 1, y: o.y, h: Math.min(o.h * 0.74, big ? 250 * u : 190), w: p.width * 0.88 });
     if (s.how === 'title') { const h = $('#ent-h').getBoundingClientRect(); return g.write(s.list, { lines: 1, y: h.top + h.height / 2 - mid, h: big ? 190 * u : Math.min(120, h.height * 1.5), w: p.width * (big ? 0.7 : 0.86) }); }
     if (s.how === 'name') return g.write(s.list, { lines: 1, run: true, y: o.y, h: Math.min(o.h * 0.68, big ? 270 * u : 200), pace: big ? 34 * u : 22 });

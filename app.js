@@ -344,16 +344,63 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') pauseLesson('hidden'); else wake(true);
 });
 window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) Live.close(); });
-// the on-screen keyboard shrinks the visible area on phones: the lesson stays inside it
-function fitViewport() {
-  const vv = window.visualViewport, r = document.documentElement.style;
-  if (!vv) return;
-  r.setProperty('--vvh', vv.height + 'px');
-  r.setProperty('--vvt', vv.offsetTop + 'px');
-  if (S.L && Caps.v) { Caps.size(); placeLight(); if (typeOn()) sizeType(); }
-}
-if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
-fitViewport();
+// ---------- the part of the screen that is seen ----------
+// A page that is as high as the screen stands on the part over the keyboard. Safari says how much that is only when the keyboard
+// is up, and until then it pushes the page by itself: the field jumps away from the finger and comes back. So the page makes room
+// at the touch, as much as the last time, and Safari finds the field where it can be seen.
+const Keyb = {
+  ios: CSS.supports('-webkit-touch-callout', 'none'), h: 0, top: 0, want: '', t: 0, k: 0, from: null, own: false,
+  typed: x => !!x && (x.tagName === 'TEXTAREA' || (x.tagName === 'INPUT' && !/^(?:button|checkbox|radio|range|file)$/.test(x.type))),
+  page: x => x && x.closest && x.closest('.ent,.hs,.call'),
+  id: () => window.innerWidth > window.innerHeight ? 'kbl' : 'kbp',
+  // mid: what is to be done when everything has its new place and nothing moves yet
+  put(h, top = 0, mid = null) {
+    h = Math.round(h); top = Math.round(top);
+    if (h === this.h && top === this.top) return void (mid && mid());
+    this.h = h; this.top = top;
+    const r = document.documentElement.style, set = () => { r.setProperty('--vvh', h + 'px'); r.setProperty('--vvt', top + 'px'); };
+    if ($('.ent') && typeof Enter !== 'undefined') Enter.bend(set, mid); else { set(); if (mid) mid(); }
+    if (S.L && Caps.v) { Caps.size(); placeLight(); if (typeOn()) sizeType(); }
+  },
+  fit() {
+    const vv = window.visualViewport, H = window.innerHeight, up = H - vv.height > 120;
+    // two fingers have made the page larger: that is no keyboard
+    if (vv.scale > 1.01) return;
+    if (this.want && (this.want === 'open') !== up) return;
+    this.want = '';
+    clearTimeout(this.t); clearTimeout(this.k);
+    if (up) { this.own = false; store.set(this.id(), Math.round(vv.height)); }
+    // Safari has pushed the page all the same: it is asked to go back before the page follows it
+    if (vv.offsetTop > 1 && this.ios && this.page(document.activeElement)) { window.scrollTo(0, 0); this.k = setTimeout(() => this.put(vv.height, vv.offsetTop), 90); return this.put(vv.height, this.top); }
+    this.put(vv.height, vv.offsetTop);
+  },
+  // a tablet with real keys shows no keyboard: then no room is made any more
+  wish(way, h, mid) { this.want = way; clearTimeout(this.t); this.t = setTimeout(() => { if (this.want === 'open') this.own = true; this.want = ''; this.fit(); }, 1100); this.put(h, 0, mid); },
+  open(x) {
+    const H = window.innerHeight, L = Math.max(screen.width, screen.height), n = x.value.length, go = () => {
+      x.focus({ preventScroll: true });
+      // a text that is there already is written on, not written before
+      try { if (n && !x.selectionEnd) x.setSelectionRange(n, n); } catch { /* a field for an address has no place to ask for */ }
+    };
+    if (this.own || H - visualViewport.height > 120) return go();
+    // the first time there is only a guess: as much as the keyboards of these phones leave
+    this.wish('open', Math.min(H, store.get(this.id(), 0) || Math.round(H > window.innerWidth ? L * (L > 740 ? 0.46 : 0.43) : Math.min(screen.width, screen.height) * 0.36)), go);
+  },
+  start() {
+    if (!window.visualViewport) return;
+    for (const n of ['resize', 'scroll']) visualViewport.addEventListener(n, () => this.fit());
+    this.fit();
+    document.addEventListener('touchstart', e => { const t = e.touches[0]; this.from = e.touches.length === 1 ? [t.clientX, t.clientY, e.timeStamp] : null; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const x = e.target, t = e.changedTouches[0], a = this.from;
+      if (!this.ios || !a || !this.typed(x) || x === document.activeElement || !this.page(x) || Math.hypot(t.clientX - a[0], t.clientY - a[1]) > 12 || e.timeStamp - a[2] > 600) return;
+      e.preventDefault();
+      this.open(x);
+    }, { passive: false });
+    document.addEventListener('focusout', () => { if (this.ios) setTimeout(() => { if (this.h < window.innerHeight - 120 && !this.typed(document.activeElement)) this.wish('shut', window.innerHeight); }, 70); });
+  }
+};
+Keyb.start();
 if (PREVIEW) loadScript('preview.js');
 // the first page may stand already: first.js has put it there
 else if (!S.screen) {

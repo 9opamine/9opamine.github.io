@@ -139,9 +139,9 @@ const Safe = {
 
   // ---------- a change ----------
   // f: the questions of this change; it says 'done' when something has changed
-  begin(f) { clearTimeout(this.wayBack); Enter.open(async run => { const r = await f(); if (Enter.run !== run) return; if (r === 'done') await this.done(); else if (r !== 'stay' && Enter.back) Enter.back(); }, () => this.home()); },
-  // the browser's own way back is taken; if it does not come, the section opens by itself, unless another change has been opened meanwhile
-  home() { const h = history.state; clearTimeout(this.wayBack); if (h && h.s === 'guard' && !PREVIEW) { this.wayBack = setTimeout(() => { if (S.screen === 'guard') Cab.open('me', 'safe'); }, 400); history.back(); } else Cab.open('me', 'safe'); },
+  begin(f) { Enter.open(async run => { const r = await f(); if (Enter.run !== run) return; if (r === 'done') await this.done(); else if (r !== 'stay' && Enter.back) Enter.back(); }, () => this.home()); },
+  // (the way back in the history may be slow: the page is then opened from here, but never over the next question)
+  home() { const h = history.state, run = Enter.run; if (h && h.s === 'guard' && !PREVIEW) { setTimeout(() => { if (S.screen === 'guard' && Enter.run === run) Cab.open('me', 'safe'); }, 400); history.back(); } else Cab.open('me', 'safe'); },
   // it is done: the light is green for a moment, then the section with the new state
   async done() {
     const run = Enter.run, ring = Enter.otp ? Enter.otp.good() : null;

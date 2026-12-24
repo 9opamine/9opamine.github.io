@@ -216,7 +216,7 @@ const Cab = {
     this.top = 0;
     const c = $('#cb-light'), m = $('#cb-m');
     if (lit) { lit.c.id = 'cb-light'; lit.c.className = 'cb-i'; lit.c.style.cssText = ''; c.replaceWith(lit.c); $('.cab').classList.add('gl'); this.glow = lit.orb; }
-    else loadScript('glow.js').then(() => { if (this.glow || !window.Glow || !c.isConnected) return; this.glow = new Glow(c); this.glow.mood(this.mood); this.size(true); }, () => {});
+    else loadScript('glow.js').then(() => { if (this.glow || !window.Glow || !c.isConnected) return; this.glow = new Glow(c); this.glow.mood(this.mood); this.size(true); }, () => { const b = $('.cab'); if (b) b.classList.add('nogl'); });
     this.eye = new IntersectionObserver(es => { if (this.glow) this.glow.rest(!es[es.length - 1].isIntersecting); });
     this.eye.observe($('#cb-p'));
     // the head of a list stays over what goes under it
@@ -854,15 +854,20 @@ const Me = {
 // a row that opens is seen whole: the page goes along with it as it grows, until a hand takes the page
 function inView(li) {
   const from = performance.now(), box = Cab.wide ? $('#cb-m') : window, stop = new AbortController(), end = () => stop.abort();
+  let was = from;
   for (const e of ['wheel', 'touchstart', 'keydown']) window.addEventListener(e, end, { passive: true, signal: stop.signal });
   const step = now => {
     if (stop.signal.aborted) return;
-    if (!li.isConnected || !li.classList.contains('open') || now - from > 1100) return end();
+    if (!li.isConnected || !li.classList.contains('open')) return end();
+    // the pace is that of the clock: a slow device takes larger steps and comes to the same place
+    const last = now - from > 1100, pace = 1 - Math.exp(-Math.max(0, now - was) * 0.0165);
+    was = now;
     const r = li.getBoundingClientRect(), low = Cab.wide || Cab.bare ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, p = li.previousElementSibling, q = p && p.getBoundingClientRect();
     let d = Math.min(r.bottom - low, r.top - up);
     // the line over it does not stay cut in half under the headings
     if (d <= 0.5 && q && q.top < up - 10 && q.bottom > up + 2) d = r.top - up;
-    if (d > 0.5) box.scrollBy({ top: calmMotion() ? d : Math.max(1, d * 0.24), behavior: 'instant' });
+    if (last) { if (d > 0.5) box.scrollBy({ top: d, behavior: calmMotion() ? 'instant' : 'smooth' }); return end(); }
+    if (d > 0.5) box.scrollBy({ top: calmMotion() ? d : Math.min(d, Math.max(1, d * pace)), behavior: 'instant' });
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
