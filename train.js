@@ -573,6 +573,7 @@ class Trainer {
     this.box.addEventListener('mousedown', e => { if (e.target.closest('button') && /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) e.preventDefault(); });
     this.go_.addEventListener('click', () => this.asking ? this.ask() : this.go());
     this.help_.addEventListener('click', () => this.asking ? this.askOff() : this.help());
+    this.hp.addEventListener('click', e => { if (e.target.closest('.hp-x')) this.unhelp(); });
     this.as_.addEventListener('click', () => this.askOn());
     this.ask_.addEventListener('submit', e => { e.preventDefault(); this.ask(); });
     $('input', this.ask_).addEventListener('input', () => this.paint());
@@ -872,7 +873,7 @@ class Trainer {
     const h = this.hints[this.hs - 1];
     this.helped = Math.max(this.helped, this.hs);
     if (this.g != null && this.hlp) this.hlp[this.g] = Math.max(this.hlp[this.g], this.hs);
-    this.glass(() => { this.hon = true; this.box.dataset.help = 'on'; this.hp.hidden = false; this.hp.innerHTML = `<p>${html || h.x}</p>`; this.paint(); });
+    this.glass(() => { this.hon = true; this.box.dataset.help = 'on'; this.hp.hidden = false; this.hp.innerHTML = `<p>${html || h.x}</p><button class="hp-x" type="button" aria-label="Закрыть подсказку">${IC.x}</button>`; this.paint(); });
     move(this.hp.firstChild, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 90, fill: 'backwards' });
     if (!html && h.run && !h.ran) { h.ran = true; h.run(this); }
   }
