@@ -207,6 +207,7 @@ class Device {
     if (this.args) this.draw(...this.args);
   }
   async load() {
+    if (thin()) return;
     try {
       await loadScript('hand.js');
       if (this.dead) return;

@@ -1772,7 +1772,7 @@ async function translateEntry(e) {
 
 // ---------- the course of the lesson ----------
 let vadBin = null;
-const loadVad = () => vadBin || (vadBin = fetch('vad.bin?v=' + VERSION).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
+const loadVad = () => vadBin || (vadBin = fetch(fileAt('vad.bin')).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
 const canTalk = () => !!((window.AudioContext || window.webkitAudioContext) && window.AudioWorkletNode && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket);
 const canHear = () => !!((window.AudioContext || window.webkitAudioContext) && window.WebSocket);
 const NO_VOICE = 'Этот браузер не умеет живой голос. Открой сайт в Safari или Chrome.';

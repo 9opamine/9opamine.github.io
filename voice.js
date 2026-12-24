@@ -141,7 +141,7 @@ const Snd = {
     const ctx = this.ctx;
     if (!ctx) { this.stream.getTracks().forEach(t => t.stop()); return; }
     if (ctx.state === 'suspended') { try { await ctx.resume(); } catch {} }
-    await ctx.audioWorklet.addModule('worklet.js?v=' + VERSION);
+    await ctx.audioWorklet.addModule(fileAt('worklet.js'));
     const src = ctx.createMediaStreamSource(this.stream), sink = ctx.createGain();
     sink.gain.value = 0;
     sink.connect(ctx.destination);
