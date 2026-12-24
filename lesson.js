@@ -935,9 +935,9 @@ function langWatch(L) {
 const notesNow = L => L.notesTo.splice(0).map(x => typeof x === 'function' ? x() : x).filter(Boolean);
 
 // ---------- messages from Google ----------
-function onMessage(txt) {
-  let m;
-  try { m = JSON.parse(txt); } catch { return; }
+function onMessage(x) {
+  let m = x;
+  if (typeof x === 'string') try { m = JSON.parse(x); } catch { return; }
   const L = S.L;
   if (!L || L.ended || L.paused) return;
   if (m.setupComplete) connected(L);
@@ -985,7 +985,7 @@ function onServerContent(L, sc) {
     if (said) { t.shut = again(L, t, said); if (!t.shut) { t.expect(isTask(L.on) && !answered(L.on) && /_{2,}/.test(L.on.prompt) ? L.on.prompt : ''); t.say(said); } }
     // an app note the teacher started to read aloud is not heard
     const open = t.raw.lastIndexOf('[') > t.raw.lastIndexOf(']');
-    for (const d of auds) Live.sec += d.data.length / 64000;
+    for (const d of auds) Live.sec += secOf(d.data);
     if (!t.shut && !open) for (const d of auds) Snd.add(t, d.data, d.mimeType);
     if (said && !t.shut) { spot(L, t); letGo(L, t); paintCaps(); }
   }
@@ -1822,9 +1822,9 @@ function startLesson(early, text = S.answer === 'type') {
   const go = async () => {
     if (!L.text) {
       await Snd.startMic(f => { if (S.L === L && L.ear && !L.paused && !L.failed) L.ear.push(f); });
-      let net = null;
-      try { const buf = await vad; net = buf ? new Hear.Vad(buf.slice(0)) : null; } catch {}
-      if (!L.text) L.ear = makeEar(L, net);
+      // the network that tells a voice from a noise is a quarter of a megabyte: on a slow line the lesson begins without it and gets it a little later
+      const net = vad.then(b => b ? new Hear.Vad(b.slice(0)) : null).catch(() => null), own = await Promise.race([net, new Promise(r => setTimeout(r, 1500, 0))]);
+      if (!L.text) { const ear = L.ear = makeEar(L, own || null); if (own === 0) net.then(v => { ear.vad = v; }); }
     }
     const m = await models;
     // the tasks of the theory stand before those of the material

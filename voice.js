@@ -115,7 +115,7 @@ class Turn {
 
 // ---------- audio ----------
 const Snd = {
-  ctx: null, out: null, an: null, buf: null, next: 0, stream: null, node: null, turn: null, low: false, onFrame: null,
+  ctx: null, out: null, an: null, buf: null, next: 0, air: 0.08, gaps: 0, stream: null, node: null, turn: null, low: false, onFrame: null,
   init(ctx) {
     this.ctx = ctx;
     // the volume the student hears; the microphone's ear gets the same sound, to know the echo from the student
@@ -126,6 +126,8 @@ const Snd = {
     this.out.connect(this.an);
     this.an.connect(ctx.destination);
     this.next = 0;
+    this.air = 0.08;
+    this.gaps = 0;
     this.turn = null;
     this.low = false;
     ctx.onstatechange = () => { if (S.L && !S.L.ended && ctx.state !== 'running' && ctx.state !== 'closed') pauseLesson('audio'); };
@@ -153,14 +155,15 @@ const Snd = {
     this.node = node;
     this.stream.getAudioTracks().forEach(t => { t.onended = () => { if (S.L && !S.L.ended && this.stream) pauseLesson('mic'); }; });
   },
-  // one more piece of the teacher's voice
-  add(turn, b64, mime) {
-    const ctx = this.ctx;
+  // one more piece of the teacher's voice: as Google sends it, or as our own server does, packed on the way (slim.js)
+  add(turn, data, mime) {
+    const ctx = this.ctx, far = typeof data === 'string';
     if (!ctx || ctx.state === 'closed') return;
-    const rate = Number((/rate=(\d+)/.exec(mime || '') || [])[1]) || 24000, bin = atob(b64), n = bin.length >> 1;
+    const rate = Number((/rate=(\d+)/.exec(mime || '') || [])[1]) || 24000, bin = far ? atob(data) : '', n = far ? bin.length >> 1 : data.length;
     if (!n) return;
     const buf = ctx.createBuffer(1, n, rate), f = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 0x8000) v -= 0x10000; f[i] = v / 32768; }
+    if (far) for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 0x8000) v -= 0x10000; f[i] = v / 32768; }
+    else for (let i = 0; i < n; i++) f[i] = data[i] / 32768;
     const p = { buf, off: turn.len, dur: buf.duration, at: null, skip: 0, src: null };
     turn.parts.push(p);
     turn.len += p.dur;
@@ -172,8 +175,12 @@ const Snd = {
     const src = ctx.createBufferSource();
     src.buffer = p.buf;
     src.connect(turn.g);
-    // a little air before the first sound, so the next pieces arrive in time
-    p.at = this.next > now + 0.02 ? this.next : now + 0.08;
+    // A little air before the first sound, so the next pieces arrive in time. When one is late in the middle of a phrase, the line is weak:
+    // more air then, one pause instead of a stutter. It goes away again, answer by answer
+    const late = this.next <= now + 0.02, i = turn.parts.indexOf(p);
+    if (late && i > 0 && turn.parts[i - 1].at != null && !skip) { this.air = Math.min(0.7, this.air * 2.2); if (++this.gaps === 2) Live.lighter(); }
+    else if (late) this.air = Math.max(0.08, this.air * 0.75);
+    p.at = late ? now + this.air : this.next;
     p.skip = skip;
     p.src = src;
     src.start(p.at, skip);
@@ -254,6 +261,16 @@ const Snd = {
     this.node = null; this.ctx = null; this.an = null; this.out = null; this.onFrame = null;
   }
 };
+// how many seconds of the teacher's voice there are in a piece
+const secOf = d => typeof d === 'string' ? d.length / 64000 : d.length / 24000;
+// A message of our server that carries sound: how long the words are, the words as Google said them, and then every sound of theirs, packed.
+// No words at all: nothing but one sound
+function unpackMsg(buf) {
+  const u = new Uint8Array(buf), n = Slim.count(u), m = n ? JSON.parse(new TextDecoder().decode(u.subarray(3, 3 + n))) : { serverContent: { modelTurn: { parts: [{ inlineData: { mimeType: 'audio/pcm;rate=24000' } }] } } };
+  let at = 3 + n;
+  for (const p of (m.serverContent && m.serverContent.modelTurn && m.serverContent.modelTurn.parts) || []) if (p.inlineData && !p.inlineData.data) { const k = Slim.count(u.subarray(at)); p.inlineData.data = Slim.open(u.subarray(at + 3, at + 3 + k)); at += 3 + k; }
+  return m;
+}
 function b64(list) {
   let n = 0, at = 0, s = '';
   for (const a of list) n += a.byteLength;
@@ -269,8 +286,9 @@ function b64(list) {
 // A line is short: with every answer Google charges again for all the sound on it, and a long line answers later. So the next
 // one is opened ahead (prepare) and takes over while nobody speaks (swap). What has been said so far it gets in writing.
 const Live = {
-  ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '',
-  reset() { Object.assign(this, { ws: null, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '' }); },
+  // slim: our server reads and writes packed sound; light: and packs it tighter, because the line hardly holds
+  ws: null, slim: false, light: false, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '',
+  reset() { Object.assign(this, { ws: null, slim: false, light: thin(), ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '' }); },
   // line: the way through our own server, already open (wire.js asks for a pass first). There the server says the beginning
   open(q, line) {
     let ws;
@@ -287,7 +305,7 @@ const Live = {
     ws.onmessage = ev => {
       const d = ev.data;
       if (typeof d === 'string') take(d);
-      else if (d instanceof ArrayBuffer) take(new TextDecoder().decode(d));
+      else if (d instanceof ArrayBuffer) take(line && this.slim ? unpackMsg(d) : new TextDecoder().decode(d));
       else if (d instanceof Blob) d.text().then(take);
     };
     // a line that could not be opened ahead: the old one goes on, a new try comes later
@@ -299,7 +317,7 @@ const Live = {
   connect(line) {
     const L = S.L;
     if (!L || L.ended) return;
-    this.ready = false;
+    this.ready = this.slim = false;
     this.closing = false;
     this.wait = [];
     this.drop();
@@ -383,8 +401,14 @@ const Live = {
   },
   flush() {
     const w = this.wait.splice(0);
-    if (w.length && this.ws && this.ws.bufferedAmount < 1024 * 1024) this.send({ realtimeInput: { audio: { data: b64(w), mimeType: 'audio/pcm;rate=16000' } } });
+    if (!w.length || !this.ws || this.ws.bufferedAmount > 1024 * 1024) return;
+    if (!this.slim) return void this.send({ realtimeInput: { audio: { data: b64(w), mimeType: 'audio/pcm;rate=16000' } } });
+    const all = new Int16Array(w.reduce((n, a) => n + a.length, 0));
+    let at = 0;
+    for (const a of w) { all.set(a, at); at += a.length; }
+    if (this.ws.readyState === 1) this.ws.send(Slim.pack(all, this.light ? 1.2 : 2.5));
   },
+  lighter() { if (!this.light) { this.light = true; if (this.slim) this.send({ studella: { light: true } }); } },
   end() { if (!this.ready) return; this.flush(); this.send({ realtimeInput: { activityEnd: {} } }); },
   // a picture and a few words about it, as one phrase of the student
   look(data, text) {
