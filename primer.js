@@ -132,7 +132,7 @@ const Primer = {
       mine: (P, L) => mineOk(P, L),
       // a question about a thought, or about a line under it: it is explained, the answer is not given away
       ask: (S, L, x) => L.K === PAPER.rule ? helpText(lv, { ask: `The student reads a rule: «${bare(S.p.t)}». ${S.p.x.map(bare).join(' ')} ${S.p.f ? bare(S.p.f.s) : ''}`.slice(0, 296) }, {}, x) : helpText(lv, { ask: L.q.do || S.ask || PAPER[S.k].ask }, { ru: L.q.ru, said: L.q.said, answer: L.q.a != null ? saidOf(L.q, L.q.o ? L.q.o[L.q.r] : L.q.en) : L.q.en }, x),
-      close: () => Cab.open('plan', lv),
+      close: () => Nav.back(() => Cab.open('plan', lv)),
       end: () => openQuiz('=' + this.key),
       again: i => { if (this.paper === p) this.lay(p.tasks, i); }
     });

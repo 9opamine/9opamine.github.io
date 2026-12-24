@@ -152,7 +152,7 @@ const Acc = {
   // each thing by its name: [kind, name, value]; whole: with the reports and marks, which only the server gives later on
   things(whole) {
     const out = [], at = new Set();
-    for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'mix', 'wish', 'parked', 'ava', 'set']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
+    for (const k of ['answer', 'name', 'goal', 'aim', 'likes', 'met', 'mix', 'wish', 'parked', 'ava', 'set']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
     if (S.level !== '?') out.push(['pref', 'level', S.level]);
     for (const d of S.dict) out.push(['dict', d.en.toLowerCase(), d]);
     for (const [a, v] of Object.entries(S.verbs)) out.push(['verb', a, v]);
@@ -166,7 +166,7 @@ const Acc = {
     if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
     return out;
   },
-  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: 'jake' }); },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: '' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
   // the server knows everything of this page already
   even() { return !this.how && this.things().every(([k, id, v]) => this.sums[k + '|' + id] === this.sum(v)); },
@@ -176,7 +176,7 @@ const Acc = {
   apply(items) {
     const into = (list, same, v, front) => { const i = list.findIndex(same); if (v === null) { if (i >= 0) list.splice(i, 1); } else if (i >= 0) Object.assign(list[i], v); else if (front) list.unshift(v); else list.push(v); };
     for (const [kind, id, v] of items) {
-      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else if (KEEP.includes(id)) S[id] = v === null ? { wish: null, parked: [], likes: [], age: 0, met: false, set: {} }[id] ?? '' : v; }
+      if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else if (KEEP.includes(id)) S[id] = v === null ? { wish: null, parked: [], likes: [], met: false, set: {} }[id] ?? '' : v; }
       else if (kind === 'know') { if (v === null) delete S.know[id]; else S.know[id] = v; }
       else if (kind === 'verb') { if (v === null) delete S.verbs[id]; else S.verbs[id] = v; }
       else if (kind === 'play') { if (v === null) delete S.play[id]; else S.play[id] = v; }

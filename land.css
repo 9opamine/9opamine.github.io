@@ -209,27 +209,23 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .mf .dv-i{position:absolute;left:28.56px;top:50.77px;width:1360px;height:850px;border-radius:0;background:#000;opacity:var(--on)}
 .mr{position:absolute;inset:7px;border-radius:46px;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.13) 47%,rgba(255,255,255,.05) 58%,transparent 64%) no-repeat;background-size:260% 100%;opacity:0}
 
-/* teachers */
-.hx{border-bottom:.5px solid var(--line)}
-.hx-r{position:relative;border-top:.5px solid var(--line);overflow-x:visible;overflow-y:clip}
-.hx-h{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;width:100%;padding:calc(26*var(--s)) 0 calc(25*var(--s));line-height:1.1}
-.hx-h b{grid-column:1/7;font-size:calc(52*var(--s));font-weight:500;letter-spacing:-.05em;color:var(--ink3);transition:color .4s,transform .7s var(--ease);transform-origin:0 70%}
-.hx-h span{grid-column:7/-1;font-size:max(16px,calc(19*var(--s)));color:var(--ink3)}
-.hx-r.open .hx-h b{color:var(--ink)}
-.hx-p{position:relative;z-index:1;height:0;opacity:0;overflow:clip;overflow-clip-margin:0px;transition:height .7s var(--ease),opacity .35s}
-.hx-r.open .hx-p{height:calc(236*var(--s));opacity:1;transition:height .7s var(--ease),opacity .6s .12s}
-.hx-r canvas,.hx-r::after{position:absolute;left:0;bottom:0;width:calc(50% - var(--gap)/2);height:calc(330*var(--s));pointer-events:none}
-.hx-r canvas{opacity:0;transform:translate3d(0,70px,0);transition:opacity .4s,transform .9s var(--ease)}
-.hx-r::after{content:"";background:linear-gradient(var(--bg),transparent 28%),linear-gradient(90deg,var(--bg),transparent 13% 87%,var(--bg));opacity:0}
-.hx-r.open::after{opacity:1}
-.hx-r.open canvas{opacity:1;transform:none;transition:opacity .9s .1s,transform 1.2s .05s var(--ease)}
-.hx-p p{position:relative;margin-left:calc(50% + var(--gap)/2);max-width:21em;font-size:calc(20*var(--s));line-height:1.45;color:var(--ink2);text-wrap:pretty}
-.hx-b{position:absolute;left:calc(50% + var(--gap)/2);right:0;bottom:calc(34*var(--s));display:flex;gap:8px}
-.hx-b .btn{min-height:46px;padding:0 20px;font-size:16px}
-.hx-b .btn.glass{background:var(--gx);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.hx-b svg{width:19px;height:19px}
-.hx-b .on{color:var(--bg);background:var(--ink)}
-.hx-c:disabled{background:none;padding:0;opacity:1;color:var(--ink2)}
+/* the teacher: his horizon and what he says over it. Everything has its place from the beginning, so nothing jumps while he speaks */
+.ln-who .sh{position:relative;z-index:1;margin:0}
+.ray{position:relative;height:calc(620*var(--s));margin-top:calc(-60*var(--s))}
+.ray>canvas,.ray-h,.ray::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ray::after{content:"";background:linear-gradient(var(--bg),transparent 16% 82%,var(--bg))}
+/* without a graphics card: the same horizon as a drawing */
+.ray-h{background:linear-gradient(90deg,var(--bg),transparent 45% 55%,var(--bg)),radial-gradient(circle 160vw at 50% calc(66% + 121vw),transparent 121vw,rgba(96,178,255,.85) calc(121vw + 1px),rgba(58,134,255,.3) calc(121vw + 12px),transparent calc(121vw + 190px))}
+.ray.gl .ray-h{display:none}
+.ray-w{position:absolute;z-index:1;inset:auto 0 calc(34% + 64*var(--s));width:min(calc(980*var(--s)),88vw);margin-inline:auto;text-align:center}
+.ray-w p[lang]{font-size:calc(46*var(--s));line-height:1.18;font-weight:440;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.ray-w i{display:inline-block;font-style:normal;opacity:0;transform:translate3d(0,.3em,0);transition:opacity .5s,transform .8s var(--ease)}
+.ray-w i.on{opacity:1;transform:none}
+.ray-w b{font-weight:560}
+.ray-w s{color:var(--ink3);text-decoration-thickness:.055em}
+.ray-w p+p{margin-top:calc(16*var(--s));font-size:max(15px,calc(19*var(--s)));line-height:1.4;letter-spacing:-.02em;color:var(--ink2);opacity:0;transition:opacity .9s .25s}
+.ray-w.on p+p{opacity:1}
+.ray-w.go{opacity:0;transform:translate3d(0,calc(-16*var(--s)),0);transition:opacity .4s,transform .6s ease-in}
 
 /* ---------- who we are: a panel of living light, its words light up while the page moves ---------- */
 .lp{isolation:isolate;overflow:clip}

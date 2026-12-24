@@ -169,7 +169,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .plv>:is(.ro-r,.pn){position:relative;z-index:1}
 .zn{position:absolute;z-index:0;inset:var(--zg) 0;border-radius:calc(var(--rw)/2 + var(--zi));background:var(--zb);box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
 .cab[data-s=plan] .cb-m{z-index:auto}
-.cab[data-s=plan] .cb-i{z-index:1}
+.cab[data-s=plan] .cb-i,.cab[data-s=plan] .ro-p>.on{z-index:1}
 .pn.in{margin-top:var(--zg);padding-top:3px}
 .pn.in .pn-b{height:var(--rw);font-size:calc(var(--fs)*1.03);color:var(--ink)}
 .pn.in .pn-b b{font-weight:640}
@@ -576,9 +576,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-h button::after{content:"";position:absolute;inset:-13px -12px}
 .ws-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gp)}
 .ws-t{--c:#1f6fe0;position:relative;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;align-items:center;gap:0 calc(9*var(--z));height:var(--th);padding:calc(17*var(--z)) calc(17*var(--z)) calc(19*var(--z));border-radius:calc(28*var(--z));background:var(--zb);text-align:left;container-type:inline-size;transition:background-color .3s,transform .5s var(--spring)}
-.ws-t[data-c="1"]{--c:#cf2f68}.ws-t[data-c="2"]{--c:#cc5210}.ws-t[data-c="3"]{--c:#0b8274}.ws-t[data-c="4"]{--c:#6a43d6}.ws-t[data-c="5"]{--c:#3f7f16}
+.ws-t[data-c="1"]{--c:#0a7cb2}.ws-t[data-c="2"]{--c:#cc5210}.ws-t[data-c="3"]{--c:#0b8274}.ws-t[data-c="4"]{--c:#3d5be6}.ws-t[data-c="5"]{--c:#3f7f16}
 [data-theme=dark] .ws-t{--c:#62a6ff}
-[data-theme=dark] .ws-t[data-c="1"]{--c:#ff7da8}[data-theme=dark] .ws-t[data-c="2"]{--c:#ff9a5e}[data-theme=dark] .ws-t[data-c="3"]{--c:#3ecfba}[data-theme=dark] .ws-t[data-c="4"]{--c:#ae93ff}[data-theme=dark] .ws-t[data-c="5"]{--c:#93d158}
+[data-theme=dark] .ws-t[data-c="1"]{--c:#5cc4f2}[data-theme=dark] .ws-t[data-c="2"]{--c:#ff9a5e}[data-theme=dark] .ws-t[data-c="3"]{--c:#3ecfba}[data-theme=dark] .ws-t[data-c="4"]{--c:#93a8ff}[data-theme=dark] .ws-t[data-c="5"]{--c:#93d158}
 .ws-t:active{transform:scale(.975)}
 .ws-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ws-t b{grid-column:1/-1;font-size:min(calc(16.5*var(--z)),calc(100cqw/(var(--m)*.57)));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}

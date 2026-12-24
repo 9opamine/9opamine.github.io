@@ -145,7 +145,7 @@ const Quiz = {
       // the model has read it and says that it is right too: the whole sentence goes to the server, which has heard the same
       mine: (P, L) => mineOk(P, L).then(x => { const n = P.T && P.T.n && P.T.n[L.i]; if (x && this.paper === P && n != null) { this.list[n] = [1, x.slice(0, 200), 1]; this.keep(); } }),
       ...(train ? { ask: (T, L, x) => helpText(String(L.q.key).slice(0, 2), T, { ru: L.q.ru, said: L.q.said, answer: T.k === 'gap' || T.k === 'form' ? saidOf(L.q, T.k === 'gap' ? L.q.o[L.q.r] : L.q.en) : L.q.en }, x) } : {}),
-      close: () => Cab.open('plan', train ? undefined : key.slice(0, 2)),
+      close: () => Nav.back(() => Cab.open('plan', train ? undefined : key.slice(0, 2))),
       end: () => this.end(),
       again: at => { if (me.paper === p) me.lay(at); }
     });

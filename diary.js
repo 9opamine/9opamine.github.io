@@ -73,7 +73,7 @@ const Diary = {
   on: 0, t: 0,
   day(t) { const k = dayKey(t), d = S.days[k] || (S.days[k] = []); while (d.length < 7) d.push(0); return d; },
   from(h, log = h.log, sec = (h.min || 0) * 60) {
-    const p = { at: h.at, key: h.key, t: h.title, lv: h.level || '', tr: h.teacher, sec, r: h.right || 0, n: h.total || 0, e: 0, u: 0, w: 0, s: 0, b: 0, m: {}, d: arrOf(h.words).length };
+    const p = { at: h.at, key: h.key, t: h.title, lv: h.level || '', sec, r: h.right || 0, n: h.total || 0, e: 0, u: 0, w: 0, s: 0, b: 0, m: {}, d: arrOf(h.words).length };
     if (h.trial) p.trial = 1;
     if (h.v != null) p.v = h.v;
     const typed = arrOf(log).some(x => x.w), chat = [0, 0];

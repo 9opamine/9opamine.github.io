@@ -113,10 +113,9 @@ function memoryText(L) {
   if (past.length) {
     out.push('Your last lessons with the student, newest first:');
     past.forEach((h, i) => {
-      const by = TEACHERS.find(x => x.id === h.teacher), mk = (h.mistakes || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
-      out.push(`- ${ago(h.at)}${by && by.id !== L.t.id ? `, taught by your colleague ${by.name}` : ''}: "${h.title}".${h.summary ? ' ' + unmark(h.summary) : ''}${i ? '' : workFacts(h)}${h.pulse && !i ? ` The student found it ${h.pulse.v === 'up' ? 'useful' : 'not useful'}${h.pulse.x ? ` and wrote: «${unmark(h.pulse.x).slice(0, 300)}». Take it into account` : ''}.` : ''}${mk ? ` Mistakes: ${mk}.` : ''}${h.next ? ` Planned for next time: ${h.next}` : ''}`);
+      const mk = (h.mistakes || []).slice(0, 4).map(m => `${m.said} → ${m.correct}`).join('; ');
+      out.push(`- ${ago(h.at)}: "${h.title}".${h.summary ? ' ' + unmark(h.summary) : ''}${i ? '' : workFacts(h)}${h.pulse && !i ? ` The student found it ${h.pulse.v === 'up' ? 'useful' : 'not useful'}${h.pulse.x ? ` and wrote: «${unmark(h.pulse.x).slice(0, 300)}». Take it into account` : ''}.` : ''}${mk ? ` Mistakes: ${mk}.` : ''}${h.next ? ` Planned for next time: ${h.next}` : ''}`);
     });
-    if (past[0].teacher !== L.t.id) out.push('The last lesson was with another tutor of this school. You have read their notes above; say so briefly.');
   }
   if (['review', 'new', 'practice'].includes(L.stage) && S.notes.length) out.push(`Notes of earlier lessons for show_note, when one would help: ${S.notes.slice(-8).map(n => `#${n.id} ${n.title}`).join('; ')}.`);
   return out.join('\n');
