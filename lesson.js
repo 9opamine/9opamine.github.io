@@ -534,7 +534,7 @@ function lineTag(L) {
   return [L.stage, L.near, L.lesson.key, !!L.lesson.talk, L.stage === 'warmup' || !!L.pack, L.level, S.level, S.mix, L.text].join('|');
 }
 // the same for our own server, which writes the setup there
-const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, text: L.text, part: L.thAt, he: saysHe(ownWords(L)), ...(L.packOut ? { pack: L.pack } : {}) });
+const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, text: L.text, part: L.thAt, he: saysHe(ownWords(L)), key: L.lesson.key, talk: !!L.lesson.talk, ...(L.lesson.ask ? { ask: L.lesson.ask } : {}), ...(L.packOut ? { pack: L.pack } : {}) });
 function buildSetup(compat, again) {
   const L = S.L, gen = { responseModalities: ['AUDIO'] };
   if (compat < 3) gen.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: L.t.voice } } };
