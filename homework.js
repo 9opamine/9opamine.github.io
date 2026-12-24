@@ -258,7 +258,7 @@ function workPaper(rep) {
       if (how > 1) { if (x && had < 0) w.hard.push(x); } else if (had >= 0 && w.hard[had].k === T.k) w.hard.splice(had, 1);
       kept();
     },
-    ask: (T, L, x) => { const q = L.q || T.q[0], h = hardOf(T, L.q ? L.i : L.now || 0) || {}; return askText('help', { level: rep.level, task: PAPER[T.k].ask instanceof Function ? 'Fill the gaps of a story' : PAPER[T.k].ask, ru: h.ru || '', said: q.said || '', answer: h.en || '', mine: '', ask: x }).then(r => String(r || '').trim().slice(0, 400)); },
+    ask: (T, L, x) => { const q = L.q || T.q[0], h = hardOf(T, L.q ? L.i : L.now || 0) || {}; return helpText(rep.level, T, { ru: h.ru, said: q.said, answer: h.en }, x); },
     mine: (P, L) => mineOk(P, L, x => rep.hwk.doubt.push(x)),
     close: () => { if (inside()) Cab.open('work'); else renderHome(); },
     end: P => workEnd(P),
@@ -297,11 +297,13 @@ function wordMet(en, ru, ex, how, rep) {
   if (!d.lt) { d.lt = rep.title; d.lat = rep.at; }
   stepBox(d, how === 1);
 }
+// a question about a line: it is explained, the answer itself is not given away. x: { ru, said, answer }
+const helpText = (level, T, x, ask) => askText('help', { level, task: T.ask || (typeof PAPER[T.k].ask === 'function' ? 'Fill the gaps of a story' : PAPER[T.k].ask), ru: x.ru || '', said: x.said || '', answer: x.answer || '', mine: '', ask }).then(r => String(r || '').replace(/\*+/g, '').trim().slice(0, 400));
 // the student is sure that another translation is right too: the text model decides, or later the teacher
 // doubt: what is written down when nobody could answer; without it the line stays as it is. → the sentence that is right too
 async function mineOk(P, L, doubt) {
   // a word in a sentence is judged together with it
-  const q = L.q, said = L.said, me = P.at, one = P.T.k === 'gap', right = one ? q.o[q.r] : q.en, all = one || P.T.k === 'form' ? x => inPlace(x, { a: q.a, z: q.z, en: right }) ? x : saidOf(q, x) : x => x;
+  const q = L.q, said = L.said, me = P.at, one = L.K === PAPER.gap, right = one ? q.o[q.r] : q.en, all = q.a != null ? x => inPlace(x, { a: q.a, z: q.z, en: right }) ? x : saidOf(q, x) : x => x;
   if (!said) return;
   P.note(L, thinkHTML('Проверяю твой вариант'));
   let r = null;

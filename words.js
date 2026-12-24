@@ -38,9 +38,24 @@ function wordForms(en) {
   for (const x of all.split(one ? /\s*[\/;|]\s*/ : /\s*[\/;,|]\s*/)) { const s = x.replace(/…|\.{3}/g, ' ').replace(/\s+/g, ' ').trim(); if (!s) continue; out.push(s); const cut = s.replace(/^(?:to|an?|the)\s+/i, ''); if (cut !== s && cut.length > 1) out.push(cut); }
   return out.length ? out : [String(en || '')];
 }
-// where a sentence has its word
-const wordPlace = (x, en) => new RegExp(`(^|[^A-Za-z'’-])(${wordForms(en)[0].replace(/^(?:to|an?|the)\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:s|es|d|ed|ing)?)(?![A-Za-z'’-])`, 'i').exec(x);
-const exHTML = (x, en) => { const m = wordPlace(x, en), a = m && m.index + m[1].length; return m ? `${esc(x.slice(0, a))}<b>${esc(m[2])}</b>${esc(x.slice(m.index + m[0].length))}` : esc(x); };
+// Where a sentence has its word. The first word of an expression may stand in any of its forms: carried out, fell out with, putting off
+const asIs = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let bends = null;
+function bendsOf(w) {
+  if (!bends) { bends = new Map([['be', ['be', 'am', 'is', 'are', 'was', 'were', 'been']]]); for (const g of VERBS) for (const v of g.list) if (v.a !== 'be') bends.set(v.a, [v.a, v.b, v.c].flatMap(x => x.split('/'))); }
+  const cut = asIs(w.slice(0, -1));
+  return `(?:${(bends.get(w.toLowerCase()) || [w]).map(asIs).join('|')}${/[^aeiou]y$/i.test(w) ? `|${cut}ie[sd]` : ''}${/[^e]e$/i.test(w) ? `|${cut}(?:ing|ed)` : ''}${/[aeiou][bdfgklmnprtvz]$/i.test(w) ? `|${asIs(w + w.slice(-1))}(?:ing|ed)` : ''})`;
+}
+const wordPlace = (x, en) => { const [a, ...b] = wordForms(en)[0].replace(/^(?:to|an?|the)\s+/i, '').split(/\s+/); return new RegExp(`(^|[^A-Za-z'’-])(${bendsOf(a)}${b.length ? `(?:s|es|d|ed|ing)?\\s+${b.map(y => /^(?:someone|somebody|one)['’]s$/i.test(y) ? "(?:my|your|his|her|its|our|their|[A-Z][a-z]+['’]s)" : asIs(y)).join('\\s+')}` : ''}(?:s|es|d|ed|ing)?)(?![A-Za-z'’-])`, 'i').exec(x); };
+function exHTML(x, en) {
+  let m = wordPlace(x, en);
+  const end = m => esc(x.slice(m.index + m[0].length)), head = m => esc(x.slice(0, m.index + m[1].length));
+  if (m) return `${head(m)}<b>${esc(m[2])}</b>${end(m)}`;
+  // an expression may be taken apart: pick you up
+  const [a, ...b] = wordForms(en)[0].replace(/^(?:to|an?|the)\s+/i, '').split(/\s+/);
+  m = b.length ? new RegExp(`(^|[^A-Za-z'’-])(${bendsOf(a)}(?:s|es|d|ed|ing)?)(\\s+(?:[\\w'’]+\\s+){1,3})(${b.map(asIs).join('\\s+')})(?![A-Za-z'’-])`, 'i').exec(x) : null;
+  return m ? `${head(m)}<b>${esc(m[2])}</b>${esc(m[3])}<b>${esc(m[4])}</b>${end(m)}` : esc(x);
+}
 // A row that has been deleted can come back for a few seconds ("Undo Row" of SmoothUI, MIT, see LICENSES.md): a strip opens
 // over it out of the button that was pressed
 function undoRow(li, label, gone) {
@@ -146,7 +161,7 @@ const WordsPage = {
   },
   lightSet(s, go) {
     const k = setSum(s), left = k.n - k.got, T = n => nameSet(s, n);
-    if (s.verbs) return this.num(k.n, `${T(k.n)}|${s.t}`, k.got ? `${k.got} из ${k.n} выучено` : '', go(k.got ? 'Повторить' : 'Учить', 'g' + s.id.slice(1)));
+    if (s.verbs) return this.num(k.n, `${T(k.n)}|${s.t}`, k.got ? `${k.got} из ${k.n} выучено` : '', go(s.words.some(w => !S.verbs[w.a]) ? 'Учить' : 'Повторить', 'g' + s.id.slice(1)));
     if (this.done) return { ...this.num(this.done, `${this.did}|${s.t}`, left ? `Осталось ${left}` : 'Тема пройдена', left ? go('Дальше', 's:' + s.id) : go('Повторить', 'r:' + s.id)), mood: 'done' };
     return left ? this.num(k.n, `${T(k.n)}|${s.t}`, k.got ? `${k.got} из ${k.n} выучено` : '', go('Учить', 's:' + s.id)) : { ...this.num(k.n, `${T(k.n)}|${s.t}`, 'Тема пройдена', go('Повторить', 'r:' + s.id)), mood: 'done' };
   },
@@ -167,7 +182,7 @@ const WordsPage = {
   },
   open() {
     this.field();
-    loadStudy().catch(() => {});
+    loadStudy().then(() => loadScript('again.js')).catch(() => {});
     if (!setsHere()) loadSets().then(() => { if (Cab.s !== 'words' || !$('#wd')) return; if (this.want) return Cab.to(this.want); Cab.paint(); if (this.tab === 'topics' || this.q) this.put(); }, noNet);
     this.onDict = () => { if (this.tab === 'words' && !this.set && !this.q && !$('.un')) { Cab.paint(); this.put(true); } };
     document.addEventListener('dict', this.onDict);
@@ -244,26 +259,32 @@ async function wordEntry(x) {
 }
 
 // ---------- repeating ----------
-let Again = null;
-function againStop() { if (!Again) return; const a = Again; Again = null; if (a.tr) a.tr.stop(); Say.stop(); a.sc.end(); document.body.classList.remove('doing'); }
+// the sheets with the words are in again.js
+const ONCE_NEW = 7;
 const wordsToday = () => S.dict.filter(isDue).sort(byDue).slice(0, ONCE);
 const hardWords = () => S.dict.filter(d => d.no).sort((a, b) => b.no - a.no || byDue(a, b));
-// how a word is asked for: it is written; a phrase is put together; of a pair the second word is written
-const askWord = d => { const p = d.en.split(' – '); return p.length > 1 ? { k: 'gaps', title: d.ru, ask: 'Впиши вторую половину пары.', lines: [`${p[0]} – {${p[1]}}`], d } : d.en.split(/\s+/).length > 3 ? { k: 'build', en: d.en, ru: d.ru, d } : { k: 'type', word: true, en: d.en, ru: d.ru, ex: d.ex, d }; };
-// three wrong answers from the same set
-function wrongsOf(w, s, k) { const own = plainOf(w[k]), out = []; for (const x of mixUp(s.words)) if (x !== w && plainOf(x[k]) !== own && !out.includes(x[k])) { out.push(x[k]); if (out.length === 3) break; } return out; }
-// New words: a few at a time are looked at and listened to, then recognised, and in the end all of them are written. A word the student
-// knows already goes away with its questions, the next one takes its place
-const ONCE_NEW = 7;
-function learnList(s, words, wait, known) {
-  const card = w => ({ k: 'card', en: w.en, ru: w.ru, ex: w.ex, w, known: t => { const n = wait.shift(), was = t.q; known(w); t.list = [was, ...(n ? [card(n)] : []), ...t.list.slice(1).flatMap(q => q.k === 'pairs' ? [{ ...q, list: q.list.flatMap(x => x === w ? n ? [n] : [] : [x]) }] : q.w !== w ? [q] : n ? [q.k === 'pick' ? pick(n, q.way) : type(n)] : [])].filter(q => q.k !== 'pairs' || q.list.length > 2); t.all = t.n + t.list.filter(q => t.counts(q)).length - 1; t.go(); } });
-  const pick = (w, way) => way ? { k: 'pick', way, once: true, label: 'Как это по-английски', show: w.ru, en2: true, right: w.en, wrong: wrongsOf(w, s, 'en'), en: w.en, ru: w.ru, w } : { k: 'pick', way, once: true, label: 'Что это значит', show: w.en, right: w.ru, wrong: wrongsOf(w, s, 'ru'), en: w.en, ru: w.ru, w };
-  const type = w => ({ ...askWord(w), w }), out = [], l = words.slice();
-  let i = 0;
-  while (l.length) { const g = l.splice(0, l.length === 4 || l.length === 2 ? 2 : 3); out.push(...g.map(card), ...mixUp(g).map(w => pick(w, i++ % 2))); }
-  if (words.length > 3 && words.every(w => w.en.length < 18 && w.ru.length < 24)) out.push({ k: 'pairs', label: 'Закрепим', list: mixUp(words).slice(0, 5) });
-  return [...out, ...mixUp(words).map(type)];
+const againStop = () => { if (typeof Again !== 'undefined') Again.stop(); };
+// words: those of this day; more: a few before their day; hard: where there were mistakes; verbs and g3: the irregular verbs;
+// s:fruit new words of a set, r:fruit its words once more
+function openAgain(kind) {
+  const sets = /^[sr]:/.test(kind), put = () => Again.open(kind);
+  wakeVoice();
+  // the words of all sets tell whether another word would do as well
+  if (!setsHere() && !sets) loadSets().catch(() => {});
+  return typeof Again !== 'undefined' && (!sets || setsHere()) ? put() : openPart(() => Promise.all([loadStudy().then(() => loadScript('again.js')), sets && loadSets()]), put, 'again', sets && kind[0] === 's' ? 'Открываю новые слова' : 'Открываю повторение');
 }
+// what a word means, one meaning after another
+const meansOf = ru => plainOf(String(ru || '').replace(/\([^)]*\)/g, ' ')).split(/\s*[,;/]\s*/).filter(Boolean);
+const sameMeaning = (a, b) => { const M = meansOf(a); return meansOf(b).some(x => M.includes(x)); };
+// Another word with the same meaning is right too, only not the one that is asked for. → what to say about it, or nothing
+function twinOf(v, q) {
+  const bareOf = x => plainOf(x).replace(/^(?:to|an?|the) /, ''), k = bareOf(v);
+  if (k.length < 2) return '';
+  const all = [...S.dict, ...VERBS.flatMap(g => g.list.map(x => ({ en: x.a, ru: x.ru }))), ...(setsHere() ? [...SETS.values()].flatMap(s => s.words) : [])];
+  return all.some(w => bareOf(w.en) !== bareOf(q.en) && wordForms(w.en).some(f => bareOf(f) === k) && sameMeaning(w.ru, q.ru)) ? `Так тоже можно сказать. Здесь нужно другое слово, на\u00a0«${bareOf(wordForms(q.en)[0])[0]}».` : '';
+}
+// two wrong answers from the same set, none of them right too; the short ones first: then all of them stand in one row
+function wrongsOf(w, s, k) { const own = plainOf(w[k]), all = [...new Set(mixUp(s.words).filter(x => x !== w && plainOf(x[k]) !== own && !sameMeaning(x.ru, w.ru)).map(x => x[k]))]; return all.sort((a, b) => (a.length > 11) - (b.length > 11)).slice(0, 2); }
 // what has been learnt lies in the dictionary under its set and comes back tomorrow
 function keepWord(w, box, set) {
   addWord(w.en, w.ru, w.ex, null, set);
@@ -272,39 +293,6 @@ function keepWord(w, box, set) {
   if (!d.set) d.set = set;
   d.box = Math.max(d.box || 0, box);
   d.seen = Date.now();
-}
-// words: those of this day; more: a few before their day; hard: where there were mistakes; verbs and g3: the irregular verbs;
-// s:fruit new words of a set, r:fruit its words once more
-function openAgain(kind) {
-  const [, way, id] = /^([sr]):(.+)$/.exec(kind) || [];
-  if (way && !setsHere()) return void loadSets().then(() => openAgain(kind), noNet);
-  const g = /^g(\d+)$/.exec(kind), verbs = !!g || kind === 'verbs', set = way ? setBy(id) : g ? VSETS[g[1]] : null, m = dictBy(), fresh = way === 's' ? set.words.filter(w => boxOf(set, w, m) < 1) : [];
-  const list = way ? way === 's' ? fresh.splice(0, ONCE_NEW) : set.words.map(w => m.get(w.en.toLowerCase())).filter(Boolean).sort(byDue).slice(0, ONCE)
-    : verbs ? (g ? VERBS[g[1]].list : VERBS.flatMap(x => x.list).filter(v => S.verbs[v.a] && isDue(verbState(v)))).slice().sort((a, b) => byDue(verbState(a), verbState(b))).slice(0, ONCE) : kind === 'more' ? S.dict.slice().sort(byDue).slice(0, 12) : kind === 'hard' ? hardWords().slice(0, 12) : wordsToday();
-  if (!list.length) return;
-  const home = set ? set.id : verbs ? 'verbs' : '', name = set && !verbs ? set.t : verbs ? 'Глаголы' : 'Слова';
-  return openStudy(() => {
-    againStop();
-    screenIn('again');
-    document.title = (way === 's' ? 'Новые слова · ' : 'Повторение · ') + BRAND;
-    document.body.classList.add('doing');
-    const sc = new Stage('hk', teacher()), me = Again = { sc, tr: null, n: 0 };
-    sc.part(verbs ? 'build' : 'words');
-    sc.head(`<button class="ib" data-act="cab" data-v="words"${home ? ` data-sub="${home}"` : ''} aria-label="К словарю">${IC.chevL}</button><h1 class="hs-n">${esc(name)}</h1>`, '<p class="hk-c"></p>');
-    const qs = verbs ? mixUp(list).map(v => ({ k: 'gaps', title: v.ru, ask: 'Впиши вторую и третью форму.', lines: [`${v.a}, {${v.b}}, {${v.c}}`], v })) : way === 's' ? learnList(set, list, fresh, w => { keepWord(w, 4, set.id); me.n++; save(); }) : list.map(askWord);
-    me.tr = new Trainer(sc, qs, {
-      last: 'Готово', whole: way === 's',
-      count: (n, m, again, q) => { $('.hk-c').textContent = again ? 'Ещё раз' : way !== 's' ? `${Math.min(n + 1, m)} из ${m}` : q.k === 'type' || q.k === 'gaps' || q.k === 'build' ? 'По памяти' : 'Новые слова'; sc.steps(again ? m : n, m); },
-      step: (q, how) => {
-        if (q.again || q.k === 'card' || q.k === 'pairs' || q.k === 'pick') return;
-        if (q.v) { const s = S.verbs[q.v.a] || (S.verbs[q.v.a] = { box: 0, seen: 0 }); stepBox(s, how === 1); } else if (q.w) keepWord(q.w, how === 1 ? 1 : 0, set.id); else { const d = S.dict.find(x => x.en === q.d.en); if (d) { stepBox(d, how === 1); if (how !== 1) d.no = (d.no || 0) + 1; } }
-        Diary.word(how === 1);
-        me.n++;
-        save();
-      },
-      end: () => { WordsPage.done = verbs ? 0 : me.n; WordsPage.did = way === 's' ? 'выучено' : 'повторено'; Cab.open('words', home); }
-    });
-  }, 'again', way === 's' ? 'Открываю новые слова' : 'Открываю повторение');
 }
 Object.assign(LAND, {
   'wd-go'(b, v) { openAgain(v); },

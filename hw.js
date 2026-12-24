@@ -48,6 +48,8 @@ function wrongPlace(said, en, at) {
     else if (q > j) { gaps.push([p, B.slice(j, q).join(' ')]); if (p) set.add(p - 1); if (p < A.length) set.add(p); }
     i = p + 1; j = q + 1;
   }
+  // the words are all there and only stand in another order: they are written anew as one place
+  if (!at && runs.length + gaps.length > 1 && A.map(bareWord).sort().join() === B.map(bareWord).sort().join()) { const s = A.findIndex((w, k) => bareWord(w) !== bareWord(B[k])), e = A.length - A.findLastIndex((w, k) => bareWord(w) !== bareWord(B[k])) - 1; at = [s, A.length - e, B.slice(s, B.length - e).join(' ')]; gaps.length = 0; }
   const R = at ? [[at[0], at[1], at[2]]] : runs;
   if (at) set.clear();
   for (const r of R) for (let k = r[0]; k < r[1]; k++) set.add(k);
@@ -176,7 +178,9 @@ const PAPER = {
   words: {
     ...writeIt, name: HWK.words, ask: 'Вспомни слова', min: 3, cls: 'hq-2',
     html: q => `<p class="hq-s">${txt(q.ru)}</p>${hfHTML({ line: true, max: 60, label: 'По-английски' })}`,
-    test(L) { const v = Hf.val(L.F[0]), r = nearest(v, wordForms(L.q.en)); return { ok: r.ok, r, said: L.q.en, v }; },
+    test(L) { const v = Hf.val(L.F[0]), r = nearest(v, [...wordForms(L.q.en), ...arrOf(L.q.also)]); return { ok: r.ok, r, said: r.ok ? r.right : L.q.en, v, near: r.ok || r.slip ? '' : twinOf(v, L.q) }; },
+    no(L, P, x) { if (!x.near) writeIt.no(L, P, x); },
+    mine: L => L.st === 'bad',
     first: (L, x) => faultText(x.r, true),
     why: L => L.q.ex ? `<span lang="en">${exHTML(L.q.ex, L.q.en)}</span>` : '', html_: true,
     hints: L => { const gap = L.q.ex && withWord(L.q.ex, L.q.en, true), en = wordForms(L.q.en)[0], bare = en.replace(/^(?:to|an?|the)\s+/i, ''); return [{ x: gap ? `Это слово из фразы: <span lang="en">${gap}</span>` : txt(`${bare.length} ${nWord(bare.length, 'буква', 'буквы', 'букв')}, первая «${bare[0]}».`) }, { x: `Первая буква и длина: <span class="hq-z" lang="en">${esc(bones(en))}</span>` }]; }
@@ -215,8 +219,9 @@ const PAPER = {
     shut(L) { L.el.classList.add('done'); $('.hq-l', L.el).insertAdjacentHTML('beforeend', sayBtn(L.q.en)); },
     mine: L => L.st === 'bad',
     good(L, said) { L.line.innerHTML = said.split(' ').map(w => `<button class="hq-x ok" type="button" disabled><span>${esc(w)}</span></button>`).join(''); L.line.parentElement.classList.add('full'); this.shut(L); },
-    why: L => L.q.tip || tipFor(L.q.en),
-    hints: L => [{ x: txt(L.q.tip || tipFor(L.q.en)) }, { x: 'Начало уже на месте. Продолжай.', run: () => { const W = bitsOf(L.q.en), n = Math.min(W.length - 2, Math.max(1, Math.round(W.length / 3))); for (const c of [...L.line.children]) PAPER.build.out(L, c); for (const w of W.slice(0, n)) { const b = L.X.find(x => !x.disabled && norm(x.textContent) === norm(w)); if (b) PAPER.build.put(L, b); } } }]
+    // an expression of the dictionary has nothing to explain in its order
+    why: L => L.q.word ? '' : L.q.tip || tipFor(L.q.en),
+    hints: L => [!L.q.word && { x: txt(L.q.tip || tipFor(L.q.en)) }, { x: 'Начало уже на месте. Продолжай.', run: () => { const W = bitsOf(L.q.en), n = Math.min(W.length - 2, Math.max(1, Math.round(W.length / 3))); for (const c of [...L.line.children]) PAPER.build.out(L, c); for (const w of W.slice(0, n)) { const b = L.X.find(x => !x.disabled && norm(x.textContent) === norm(w)); if (b) PAPER.build.put(L, b); } } }]
   },
   // Every word can be touched: the one that is touched opens and is written anew in its place. Wrong words that stand together open together
   spot: {
@@ -258,7 +263,7 @@ const PAPER = {
     // what was wrong is struck through, beside it stands how it should be
     shut(L) {
       const D = wordDiff(L.q.said, L.q.en);
-      L.p.innerHTML = (D ? D.map(c => c.bad ? `${c.bad.length ? `<s>${esc(c.bad.join(' '))}</s> ` : ''}${c.good.length ? `<b>${esc(c.good.map(g => g.t).join(' '))}</b>` : ''}` : esc(c.b)).join(' ') : `<b>${esc(L.q.en)}</b>`) + sayBtn(L.q.en);
+      L.p.innerHTML = (D ? diffHTML(D) : `<b>${esc(L.q.en)}</b>`) + sayBtn(L.q.en);
       L.el.classList.add('done');
       const b = $('b', L.p); if (b) move(b, [{ opacity: 0, transform: 'translate3d(0,-.4em,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 120, fill: 'backwards' });
     },
@@ -385,6 +390,9 @@ PAPER.fix = {
   bad(L, P, x) { if (L.q.w) this.shut(L); else writeIt.bad(L, P, x); },
   hints: L => L.q.w ? PAPER.spot.hints(L) : [{ x: txt(tipSpot(L.q)) }, { x: `Первые буквы: <span class="hq-z" lang="en">${esc(bones(L.q.en))}</span>` }]
 };
+// a few on every sheet, and the sheets are of nearly the same length; sheets of different kinds take turns
+const evenly = (L, most) => { const m = Math.ceil(L.length / most); return Array.from({ length: m }, (_, j) => L.slice(Math.floor(L.length * j / m), Math.floor(L.length * (j + 1) / m))); };
+const byTurns = LL => { const out = []; for (let j = 0; LL.some(x => x[j]); j++) for (const x of LL) if (x[j]) out.push(x[j]); return out; };
 const bitsOf = en => en.replace(/[.!?…]+$/, '').split(/\s+/).filter(Boolean);
 
 // ---------- lines made of a sentence ----------
@@ -423,7 +431,7 @@ let paperNow = null;
 class Paper {
   // how(T): what has come out of the lines of a task before; step(T, i, how, said, again): a line is finished, 1 right at once, 2 with help or at the second
   // try, 3 it had to be shown; said: what stood there when it was wrong for the first time; draft(T), keep(T, x): what has been begun; tries: how many there are;
-  // close, end, review; last: the last button; dock: the section in the menu. final: a finished sheet stays as it came out; strict: a test, one try and no help
+  // close, end, review; last: the last button; dock: the section in the menu; long: the names in the list are sentences. final: a finished sheet stays as it came out; strict: a test, one try and no help
   constructor(o) {
     Object.assign(this, { o, tasks: [], at: -1, L: [], T: null, K: null, kb: false, wide: broad(), over: '', part: 0, okNow: false });
     paperNow = this;
@@ -446,7 +454,7 @@ class Paper {
   }
   html() {
     const { o } = this;
-    return `<div class="hw" data-look="${o.look}"${o.strict ? ' data-strict' : ''} style="${tv(o.t)}">${this.wide ? Dock.html() : ''}<aside class="hw-l" id="hw-l"><header><h1>${o.title}</h1><p>${txt(o.sub)}</p></header><ol></ol><p class="hw-n"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/><path pathLength="1" d="M17.6 19.2v2.6"/><path pathLength="1" d="M30.4 19.2v2.6"/><path pathLength="1" d="M15.8 28.2c2 3.2 4.9 4.8 8.2 4.8s6.2-1.6 8.2-4.8"/></svg><span></span></p></aside>
+    return `<div class="hw" data-look="${o.look}"${o.strict ? ' data-strict' : ''}${o.long ? ' data-long' : ''} style="${tv(o.t)}">${this.wide ? Dock.html() : ''}<aside class="hw-l" id="hw-l"><header><h1>${o.title}</h1><p>${txt(o.sub)}</p></header><ol></ol><p class="hw-n"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/><path pathLength="1" d="M17.6 19.2v2.6"/><path pathLength="1" d="M30.4 19.2v2.6"/><path pathLength="1" d="M15.8 28.2c2 3.2 4.9 4.8 8.2 4.8s6.2-1.6 8.2-4.8"/></svg><span></span></p></aside>
 <main class="hw-p"><canvas class="hw-c" aria-hidden="true"></canvas><header class="hw-h"><i class="hw-bg en-p" aria-hidden="true"></i><div class="hw-t"><button class="en-b" type="button" data-act="hw-hint" aria-label="Подсказка" title="Подсказка">${IC.bulb}</button><div class="hw-z">${LOGO}<button class="hw-i" type="button" data-act="hw-list" aria-expanded="false" aria-controls="hw-l"><span></span>${IC.chevD}</button></div><button class="en-b" type="button" data-act="hw-x" aria-label="Закрыть" title="Закрыть">${IC.x}</button></div><div class="hw-g" aria-hidden="true"></div><div class="hw-a"></div></header><section class="hw-m" tabindex="-1"><div class="hw-w"></div></section><footer class="hw-f"><button class="en-go" type="button" data-act="hw-go"><span>Проверить</span><i>${IC.arrow}</i></button></footer></main><div class="veil fix" id="veil" hidden></div></div>`;
   }
   // the homework is still being written
@@ -460,13 +468,25 @@ class Paper {
   }
   // the tasks: { k, q: [...], … }
   fill(tasks) {
-    this.tasks = tasks;
     this.el.removeAttribute('data-wait');
     this.w.innerHTML = '';
-    this.list.style.setProperty('--n', tasks.length);
-    $('ol', this.list).innerHTML = `${tasks.map((T, i) => `<li data-i="${i}" data-k="${T.k}"><button type="button" data-act="hw-to" data-v="${i}"><i>${i + 1}</i><b>${T.name || PAPER[T.k].name}</b>${TICK}</button></li>`).join('')}<li class="hw-ln" aria-hidden="true"><b></b></li>`;
-    $('.hw-g', this.head).innerHTML = '<i><b></b></i>'.repeat(tasks.length);
+    this.rows(tasks);
   }
+  // The rows of the list. Sheets with the same g that follow each other (new words and the questions about them, a thought and its tasks) are one row
+  rows(tasks) {
+    const R = this.R = [];
+    this.tasks = tasks;
+    tasks.forEach((T, i) => { const l = R[R.length - 1]; if (T.g != null && l && tasks[l[0]].g === T.g) l.push(i); else R.push([i]); });
+    this.list.style.setProperty('--n', R.length);
+    $('ol', this.list).innerHTML = `${R.map(([i], n) => `<li data-i="${n}" data-k="${tasks[i].k}"><button type="button" data-act="hw-to" data-v="${n}"><i>${n + 1}</i><b>${tasks[i].name || PAPER[tasks[i].k].name}</b>${TICK}</button></li>`).join('')}<li class="hw-ln" aria-hidden="true"><b></b></li>`;
+    $('.hw-g', this.head).innerHTML = '<i><b></b></i>'.repeat(R.length);
+  }
+  // the tasks have become others on the way: the list is laid anew without movement, the open sheet stays
+  relay(tasks, at = tasks.indexOf(this.T)) { this.at = at; this.rows(tasks); this.marks(true); void this.list.offsetWidth; this.el.classList.add('mv'); }
+  // the row of the sheet that is open
+  get row() { return this.R.findIndex(r => r.includes(this.at)); }
+  // a row is opened at what is not done in it
+  to(n) { const r = this.R[n]; if (!r) return; const i = r.find(k => !this.full(k)); this.open(i == null ? r[0] : i); }
   stop() {
     if (paperNow === this) paperNow = null;
     this.save();
@@ -559,10 +579,11 @@ class Paper {
     this.w.className = `hw-w hw-${T.k}`;
     this.w.removeAttribute('style');
     this.m.scrollTop = 0;
-    this.go('Проверить');
+    this.go(K.btn || 'Проверить');
+    this.help();
     if (K.own) { const [h, x] = K.title(this); this.title(h, x, !now, K.head ? K.head(T) : ''); K.open(this, T); this.paint(); }
     else {
-      this.title(typeof K.ask === 'function' ? K.ask(T) : K.ask, T.sub || (typeof K.sub === 'function' ? K.sub(T) : K.sub) || '', !now, K.head ? K.head(T) : '');
+      this.title(T.ask || (typeof K.ask === 'function' ? K.ask(T) : K.ask), T.sub || (typeof K.sub === 'function' ? K.sub(T) : K.sub) || '', !now, K.head ? K.head(T) : '');
       if (K.whole) {
         this.w.innerHTML = K.page(T);
         const D = this.whole = { st: T.q.map((_, k) => again ? 0 : how[k] || 0), tries: T.q.map((_, k) => d && d.t ? d.t[k] || 0 : 0), T, i: 0 };
@@ -571,13 +592,15 @@ class Paper {
         T.q.forEach((q, k) => { if (D.st[k]) { if (D.tie) D.tie(D.A[k], D.B.find(b => +b.dataset.i === k), null, null, true); K.ok(D, k, T, null); } });
         if (d) K.back(D, this, arrOf(d.v).map((x, k) => D.st[k] ? null : x));
       } else {
-        this.w.innerHTML = T.q.map((q, k) => `<div class="hq ${K.cls || ''}" data-i="${k}">${K.html(q, k, T)}<div class="hq-n" role="status"></div></div>`).join('') + '<div class="hq-u"></div>';
-        this.L = T.q.map((q, k) => ({ q, i: k, el: this.w.children[k], st: 'ask', tries: d && d.t ? d.t[k] || 0 : 0, help: 0 }));
+        // on one sheet there may be lines of different kinds (K.of), each of them then says what is to be done
+        const of = q => K.of ? K.of(q) : K;
+        this.w.innerHTML = T.q.map((q, k) => `<div class="hq ${of(q).cls || ''}" data-i="${k}">${q.do ? `<p class="hq-d">${txt(q.do)}</p>` : ''}${of(q).html(q, k, T)}<div class="hq-n" role="status"></div></div>`).join('') + '<div class="hq-u"></div>';
+        this.L = T.q.map((q, k) => ({ q, i: k, K: of(q), el: this.w.children[k], st: 'ask', tries: d && d.t ? d.t[k] || 0 : 0, help: 0 }));
         for (const L of this.L) {
-          if (K.set) K.set(L);
-          K.on(L, this);
+          if (L.K.set) L.K.set(L);
+          L.K.on(L, this);
           const h = again ? 0 : how[L.i];
-          if (h) this.rest(L, h); else if (d && d.v && d.v[L.i] != null) K.back(L, this, d.v[L.i]);
+          if (h) this.rest(L, h); else if (d && d.v && d.v[L.i] != null) L.K.back(L, this, d.v[L.i]);
         }
       }
       this.paint();
@@ -591,7 +614,7 @@ class Paper {
     if (mouse() && !now) this.focus();
   }
   // what has been begun is kept in this browser
-  save() { clearTimeout(this.dt); const { K, L, whole: D, T } = this; if (!K || K.own || this.fin || this.busy || !T) return; this.o.keep(T, { v: D ? K.keep(D) : L.map(x => x.st === 'ok' || x.st === 'bad' ? null : K.keep(x)), t: D ? D.tries : L.map(x => x.tries) }); }
+  save() { clearTimeout(this.dt); const { K, L, whole: D, T } = this; if (!K || K.own || this.fin || this.busy || !T) return; this.o.keep(T, { v: D ? K.keep(D) : L.map(x => x.st === 'ok' || x.st === 'bad' ? null : x.K.keep(x)), t: D ? D.tries : L.map(x => x.tries) }); }
   // the sentences come one after another
   come(now, back) { const X = this.K.whole || this.K.own ? [...this.w.querySelectorAll('.hq>*:not(.hq-n):not(svg),.hq-y>p')] : [...this.w.children]; X.filter(x => x.offsetHeight).forEach((x, i) => move(x, [{ opacity: 0, transform: now ? 'translate3d(0,24px,0)' : `translate3d(${back ? -24 : 24}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 520, delay: (now ? 160 : 70) + Math.min(9, i) * 40, fill: 'backwards' })); }
   // what is to be done, in the light; under it the player when one text belongs to all of the sheet
@@ -608,7 +631,7 @@ class Paper {
   tell(html) { const p = $('p', this.a) || this.a.insertBefore(document.createElement('p'), $('h2', this.a).nextSibling); if (p._was != null) { p.innerHTML = p._was; p._was = null; } else { p._was = p.innerHTML; p.innerHTML = html; } move(p, [{ opacity: 0, transform: 'translate3d(0,-6px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420 }); }
   // a line that was finished before
   rest(L, h) {
-    const { K } = this;
+    const { K } = L;
     L.st = h === 3 ? 'bad' : 'ok';
     L.el.dataset.st = L.st;
     if (K === PAPER.build) { const own = new Set(); K.back(L, this, bitsOf(L.q.en).map(w => { const i = L.q.w.findIndex((x, n) => !own.has(n) && norm(x) === norm(w)); own.add(i); return i; })); }
@@ -619,10 +642,12 @@ class Paper {
   // something has been written or chosen
   changed(L) { if (L.st === 'no') { L.st = 'ask'; L.el.dataset.st = 'ask'; } if (L.skip) this.unskip(L); if (L === this.whole) L.new = true; this.here(L); this.paint(); clearTimeout(this.dt); this.dt = setTimeout(() => this.save(), 400); }
   here(L) { if (L !== this.whole) this.cur = L; }
-  ready() { const { K, L, whole: D } = this; return K.own ? K.ready(this) : D ? K.full(D) && (D.new || !D.tried) : L.every(x => x.st === 'ok' || x.st === 'bad' || (x.st === 'ask' && (K.full(x) || x.skip))); }
-  paint() { const b = $('.en-go', this.f), ok = this.fin || this.ready(), pass = this.o.strict && !ok; b.disabled = !ok && !pass; b.classList.toggle('soft', !!pass); if (this.o.strict && !this.fin) this.go(pass ? 'Не знаю' : 'Проверить'); this.f.classList.toggle('on', ok); this.line(); }
-  // In a test nobody helps: a line that is not known is passed over, one after another. Touched again it can be answered after all
-  blank(L) { return L.st === 'ask' && !L.skip && !this.K.full(L); }
+  ready() { const { K, L, whole: D } = this; return K.own ? K.ready(this) : D ? K.full(D) && (D.new || !D.tried) : L.every(x => x.st === 'ok' || x.st === 'bad' || x.skip || (x.st === 'ask' && x.K.full(x))); }
+  // what is not known can be passed over: in a test, and where the page says so (o.pass: with which word)
+  get may() { return !this.K.own && !this.whole && (this.o.pass || (this.o.strict ? 'Не знаю' : '')); }
+  paint() { const b = $('.en-go', this.f), ok = this.fin || this.ready(), may = this.may, pass = !!may && !ok; b.disabled = !ok && !pass; b.classList.toggle('soft', pass); if (may && !this.fin) this.go(pass ? may : 'Проверить'); this.f.classList.toggle('on', ok); this.line(); }
+  // A line that is not known is passed over, one after another. Touched again it can be answered after all
+  blank(L) { return !L.skip && (L.st === 'no' || (L.st === 'ask' && !L.K.full(L))); }
   skip() {
     const L = this.cur && this.blank(this.cur) ? this.cur : this.L.find(x => this.blank(x));
     if (!L) return;
@@ -637,7 +662,7 @@ class Paper {
   unskip(L) { L.skip = false; delete L.el.dataset.skip; this.note(L, ''); }
   go(x) { swapText($('.en-go', this.f).firstElementChild, x); }
   // the first line that waits for an answer
-  next1() { return this.L.find(x => x.st === 'no') || this.L.find(x => x.st === 'ask' && !x.skip && !this.K.full(x)); }
+  next1() { return this.L.find(x => x.st === 'no' && !x.skip) || this.L.find(x => x.st === 'ask' && !x.skip && !x.K.full(x)); }
   focus() { const f = this.whole ? this.whole.F && this.whole.F.find(f => !f.classList.contains('end') && !Hf.val(f)) : (L => L && L.F && L.F[0])(this.next1()), x = f ? Hf.of(f) : $('textarea:not([readonly])', this.w); if (x) x.focus({ preventScroll: true }); }
   enter(i) { const all = [...this.w.querySelectorAll('.hf:not(.end) :is(input,textarea)')], at = all.indexOf(i), n = [...all.slice(at + 1), ...all.slice(0, at)].find(x => !x.value.trim()); if (n) return void (n.focus({ preventScroll: true }), this.see(n)); if (this.ready()) this.press(); }
   keys(e) {
@@ -645,13 +670,13 @@ class Paper {
     if (e.key === 'Escape' && this.el.hasAttribute('data-list')) return this.menu(false);
     if (Keyb.typed(e.target)) return;
     if (e.key === 'Enter' && !e.target.closest('button,a')) { const b = $('.hw-e .en-go', this.p) || $('.en-go', this.f); if (!b.disabled) { e.preventDefault(); b.click(); } return; }
-    const L = this.L.find(x => (x.st === 'ask' || x.st === 'no') && x.X && !this.K.full(x)) || (this.cur && this.can(this.cur) ? this.cur : null);
-    if (/^[1-9]$/.test(e.key) && L && this.K.key) this.K.key(L, this, +e.key - 1);
+    const L = this.L.find(x => (x.st === 'ask' || x.st === 'no') && x.X && !x.K.full(x)) || (this.cur && this.can(this.cur) ? this.cur : null);
+    if (/^[1-9]$/.test(e.key) && L && L.K.key) L.K.key(L, this, +e.key - 1);
   }
 
   // ---------- the check ----------
   // the large button
-  press() { if (this.busy || $('.en-go', this.f).disabled) return; if (this.K.own && (!this.fin || this.K === PAPER.cap)) return this.K.go(this); if (this.fin) return this.next(); if (this.o.strict && !this.ready()) return this.skip(); this.check(); }
+  press() { if (this.busy || $('.en-go', this.f).disabled) return; if (this.K.own && (!this.fin || this.K === PAPER.cap)) return this.K.go(this); if (this.fin) return this.next(); if (this.may && !this.ready()) return this.skip(); this.check(); }
   async check() {
     const { K, T, whole: D } = this, tries = this.o.tries || K.tries || 2, gap = calmMotion() ? 0 : 90, me = this.at;
     this.busy = true;
@@ -673,27 +698,27 @@ class Paper {
       this.note({ el: D.box }, left ? txt(K.say(left)) : '');
     } else for (const L of this.L) {
       if (L.st === 'ok' || L.st === 'bad') continue;
-      const x = L.skip ? { ok: false } : K.test(L, T);
+      const { K } = L, skip = !!L.skip, x = skip ? { ok: false } : K.test(L, T), soft = !!x.near || slipped(K, x.r);
       L.said = x.v || x.said || '';
-      if (L.skip) this.unskip(L);
+      if (skip) this.unskip(L);
       if (x.ok) this.right(L, x);
       // where nothing can be corrected a slip is only told of
       else if (this.o.strict && slipped(K, x.r)) this.right(L, x, 'Опечатка исправлена');
-      // a slip of the finger is no mistake: it is put right and does not count
-      else if (slipped(K, x.r) || ++L.tries < tries) { const y = slipped(K, x.r) || x.r && x.r.swap ? faultText(x.r) : K.first ? K.first(L, x) : K.why(L, x); left++; L.st = 'no'; L.el.dataset.st = 'no'; if (L.miss == null) L.miss = L.said; K.no(L, this, x); this.note(L, (told.has(y) ? '' : txt(y)) + (slipped(K, x.r) ? '' : this.mineBtn(L)), 'no'); told.add(y); }
+      // a slip of the finger is no mistake: it is put right and does not count; so does another word that would do here too (near: what is said about it)
+      else if (!skip && (soft || ++L.tries < tries)) { const y = x.near || (soft || x.r && x.r.swap ? faultText(x.r) : K.first ? K.first(L, x) : K.why(L, x)); left++; L.st = 'no'; L.el.dataset.st = x.near ? 'near' : 'no'; if (L.miss == null && !soft) L.miss = L.said; K.no(L, this, x); this.note(L, (told.has(y) ? '' : txt(y)) + (soft ? '' : this.mineBtn(L)), 'no'); told.add(y); }
       else { bad++; this.wrong(L, x, told); }
       await wait(gap); if (!here()) return;
     }
     this.busy = false;
     if (left) { this.save(); this.paint(); this.after(); } else this.done(bad);
   }
-  right(L, x, note = '') { const how = L.tries || L.help ? 2 : 1; L.st = 'ok'; L.el.dataset.st = 'ok'; this.K.ok(L, this, x); this.note(L, note); this.o.step(this.T, L.i, how, L.miss || '', this.again); }
+  right(L, x, note = '') { const how = L.tries || L.help ? 2 : 1; L.st = 'ok'; L.el.dataset.st = 'ok'; L.K.ok(L, this, x); this.note(L, note); this.o.step(this.T, L.i, how, L.miss || '', this.again); }
   // told: what has been said on this sheet; the same rule is not told twice
-  wrong(L, x, told) { const { K } = this, y = K.why(L, x, true), w = told.has(y) ? '' : y; told.add(y); if (L.miss == null) L.miss = L.said; L.st = 'bad'; L.el.dataset.st = 'bad'; this.flow(() => K.bad(L, this, x)); this.note(L, (K.html_ ? w : txt(w)) + this.mineBtn(L), 'no'); this.o.step(this.T, L.i, 3, L.miss, this.again); }
+  wrong(L, x, told) { const { K } = L, y = K.why(L, x, true), w = told.has(y) ? '' : y; told.add(y); if (L.miss == null) L.miss = L.said; L.st = 'bad'; L.el.dataset.st = 'bad'; this.flow(() => K.bad(L, this, x)); this.note(L, (K.html_ ? w : txt(w)) + this.mineBtn(L), 'no'); this.o.step(this.T, L.i, 3, L.miss, this.again); }
   // the answer of the student was right too: the line is laid anew with it
   pardon(L, said, note) {
-    const { K } = this, late = L.st === 'bad', at = L.el;
-    this.flow(() => { at.innerHTML = `${K.html(L.q, L.i, this.T)}<div class="hq-n" role="status"></div>`; });
+    const { K } = L, late = L.st === 'bad', at = L.el;
+    this.flow(() => { at.innerHTML = `${L.q.do ? `<p class="hq-d">${txt(L.q.do)}</p>` : ''}${K.html(L.q, L.i, this.T)}<div class="hq-n" role="status"></div>`; });
     const n = at.cloneNode(true);
     at.replaceWith(n);
     Object.assign(L, { el: n, st: 'ok', w: [], v: null, bad: null });
@@ -733,16 +758,18 @@ class Paper {
   flow(f) { const X = [...this.w.querySelectorAll('.hq,.hq-u')], a = X.map(x => x.getBoundingClientRect().top); f(); X.forEach((x, i) => { if (!x.isConnected) return; const d = a[i] - x.getBoundingClientRect().top; if (Math.abs(d) > 0.5) move(x, [{ transform: `translate3d(0,${d.toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 440 }); }); tails(this.m); }
   note(L, html, cls = '') { const n = $('.hq-n', L.el); if (!n || (!html && !n.innerHTML)) return; this.flow(() => { n.className = `hq-n ${cls}`; n.innerHTML = html ? `<p>${html}</p>` : ''; }); if (html) move(n.firstChild, [{ opacity: 0, transform: 'translate3d(0,-6px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60, fill: 'backwards' }); }
   under(html) { const u = $('.hq-u', this.w); if (!u) return; this.flow(() => { u.innerHTML = html; }); move(u.firstChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 480, fill: 'backwards' }); setTimeout(() => { if (u.isConnected) this.see(u); }, 480); }
-  mineBtn(L) { return this.o.mine && L.said && this.K.mine && this.K.mine(L) ? ' <button class="hq-m" type="button" data-act="hw-mine">Я считаю, что верно</button>' : ''; }
+  mineBtn(L) { return this.o.mine && L.said && L.K.mine && L.K.mine(L) ? ' <button class="hq-m" type="button" data-act="hw-mine">Я считаю, что верно</button>' : ''; }
+  // the button at the left of the head: help, and on a sheet that is only looked at the same once more
+  help() { const b = $('[data-act=hw-hint]', this.head), x = this.K.redo || 'Подсказка'; if (b.title === x) return; b.title = x; b.setAttribute('aria-label', x); b.innerHTML = this.K.redo ? IC.replay : IC.bulb; }
   // help goes in steps: the rule, then something plainer, then a question of one's own
   hint() {
     const { K, whole: D } = this;
     if (!K || this.fin || this.busy || this.o.strict) return;
     if (K.hint) return K.hint(this, D);
-    const L = D || (this.cur && (this.cur.st === 'ask' || this.cur.st === 'no') && !(K.full(this.cur) && this.cur.st === 'ask' && this.next1()) ? this.cur : this.next1() || this.L.find(x => x.st === 'ask'));
+    const L = D || (this.cur && (this.cur.st === 'ask' || this.cur.st === 'no') && !(this.cur.K.full(this.cur) && this.cur.st === 'ask' && this.next1()) ? this.cur : this.next1() || this.L.find(x => x.st === 'ask'));
     if (!L) return;
     if (D) { const i = K.which(D); if (i < 0) return; if (D.i !== i) { D.i = i; D.hs = 0; } D.helped = [...new Set([...arrOf(D.helped), i])]; } else L.help++;
-    const box = D ? { el: D.box } : L, H = K.hints(L, this.T).filter(Boolean), n = L.hs || 0;
+    const box = D ? { el: D.box } : L, H = (D ? K : L.K).hints(L, this.T).filter(Boolean), n = L.hs || 0;
     if (n >= H.length) return this.askOne(box, L);
     L.hs = n + 1;
     this.note(box, H[n].x + (n + 1 >= H.length && this.o.ask ? ' <button class="hq-m" type="button" data-act="hw-ask">Спросить</button>' : ''));
@@ -774,7 +801,7 @@ class Paper {
   // The browser does not let its voice be measured, so the wave goes by the length of the text
   say(v, rate = 0.94) {
     if (!v) return;
-    const x = v.dataset.x, on = v.dataset.on === 'true', w = $('.on', v), quiet = () => { v.dataset.on = 'false'; $('.hv-b', v).setAttribute('aria-label', 'Послушать'); if (v._a) { v._a.cancel(); v._a = null; } if (this.glow) this.glow.voice(0); clearInterval(this.beat); };
+    const x = v.dataset.x, on = v.dataset.on === 'true', w = $('.on', v), quiet = () => { v.dataset.on = 'false'; $('.hv-b', v).setAttribute('aria-label', 'Послушать'); if (v._a) { v._a.cancel(); v._a = null; } this.pulse(false); };
     for (const o of this.p.querySelectorAll('.hv')) if (o !== v && o._q) o._q();
     v._q = quiet;
     if (on && rate > 0.7) { Say.stop(); return quiet(); }
@@ -786,32 +813,34 @@ class Paper {
       v.dataset.on = 'true';
       $('.hv-b', v).setAttribute('aria-label', 'Остановить');
       v._a = w.animate([{ clipPath: 'inset(-4px 100% -4px 0)' }, { clipPath: 'inset(-4px 0% -4px 0)' }], { duration: len, fill: 'forwards', easing: 'linear' });
-      if (this.glow && this.head.contains(v)) { const t = performance.now(); this.beat = setInterval(() => { const s = (performance.now() - t) / 1000; this.glow.hit(0.16 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); }, 120); }
+      if (this.head.contains(v)) this.pulse(true);
     });
   }
+  // the light moves while a voice sounds
+  pulse(on) { clearInterval(this.beat); if (!this.glow) return; if (!on) return void this.glow.voice(0); const t = performance.now(); this.beat = setInterval(() => { const s = (performance.now() - t) / 1000; this.glow.hit(0.16 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); }, 120); }
   // a device without voices shows the phrase for a moment: it is written from memory
   read(v) { let m = v.nextElementSibling; if (!m || !m.classList.contains('hv-t')) { v.insertAdjacentHTML('afterend', `<p class="hv-t" lang="en">${esc(v.dataset.x)}</p>`); m = v.nextElementSibling; } m.classList.remove('gone'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.add('gone'), 1200 + v.dataset.x.length * 75); }
 
   // ---------- the list ----------
   // a line in the colour of the task runs to the one that is open and grows with every sentence that is done
   line() {
-    const li = this.list.querySelector(`li[data-i="${this.at}"]`), n = $('.hw-ln', this.list), D = this.whole;
+    const row = this.R ? this.row : -1, li = this.list.querySelector(`li[data-i="${row}"]`), n = $('.hw-ln', this.list), D = this.whole;
     if (li && n) n.style.transform = `translate3d(0,${li.offsetTop + li.offsetHeight}px,0)`;
     // a long list (an exam) keeps the open one in sight
     const box = li && (this.wide ? li.parentElement : this.list);
     if (box && box.scrollHeight > box.clientHeight + 2) box.scrollTop = li.offsetTop + li.offsetHeight / 2 - box.clientHeight / 2;
-    const T = this.T && this.T.q, k = this.fin ? 1 : !T || this.K.own ? this.part : (D ? D.st.filter((s, i) => s || (D.link && D.link.has(i))).length : this.L.filter(x => x.st === 'ok' || x.st === 'bad' || (x.st === 'ask' && this.K.full(x))).length) / T.length;
-    this.el.style.setProperty('--k', k.toFixed(3));
+    const T = this.T && this.T.q, k = this.fin ? 1 : !T || this.K.own ? this.part : (D ? D.st.filter((s, i) => s || (D.link && D.link.has(i))).length : this.L.filter(x => x.st === 'ok' || x.st === 'bad' || (x.st === 'ask' && x.K.full(x))).length) / T.length, r = row < 0 ? [] : this.R[row];
+    this.el.style.setProperty('--k', (r.length > 1 ? (r.filter(i => i !== this.at && this.full(i)).length + k) / r.length : k).toFixed(3));
   }
   marks(now) {
-    const T = this.tasks, done = T.map((_, i) => this.full(i)), n = done.filter(Boolean).length;
-    this.list.querySelectorAll('li[data-i]').forEach((li, i) => { const b = li.firstElementChild; li.classList.toggle('ok', done[i]); if (i === this.at && !this.over) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    this.head.querySelectorAll('.hw-g i').forEach((x, i) => { x.classList.toggle('ok', done[i]); x.classList.toggle('now', i === this.at && !this.over); });
+    const T = this.R, at = this.row, done = T.map(r => r.every(i => this.full(i))), n = done.filter(Boolean).length;
+    this.list.querySelectorAll('li[data-i]').forEach((li, i) => { const b = li.firstElementChild; li.classList.toggle('ok', done[i]); if (i === at && !this.over) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    this.head.querySelectorAll('.hw-g i').forEach((x, i) => { x.classList.toggle('ok', done[i]); x.classList.toggle('now', i === at && !this.over); });
     const s = $('.hw-n', this.list);
     s.style.setProperty('--k', (n / T.length).toFixed(4));
     s.classList.toggle('all', n === T.length);
     $('span', s).textContent = `${n} из\u00a0${T.length}`;
-    swapText($('.hw-i span', this.head), this.over || (this.at < T.length ? `${this.at + 1} из\u00a0${T.length}` : 'Разбор'), now === true);
+    swapText($('.hw-i span', this.head), this.over || (at >= 0 ? `${at + 1} из\u00a0${T.length}` : 'Разбор'), now === true);
     this.el.classList.toggle('mv', now !== true);
     this.line();
   }
@@ -837,7 +866,7 @@ class Paper {
     this.fin = true;
     if (this.K && this.K.stop) this.K.stop(this);
     if (this.el.hasAttribute('data-list')) this.menu(false);
-    const n = this.tasks.length;
+    const n = this.R.length;
     this.over = o.short || 'Готово';
     this.el.style.setProperty('--lh', this.p.clientHeight - 2 * this.head.offsetTop + 'px');
     this.el.setAttribute('data-end', '');
@@ -887,7 +916,7 @@ function raysHTML(W, H, w, h, u) {
 }
 
 Object.assign(ACT, {
-  'hw-to'(b, v) { const p = paperNow; if (!p) return; p.menu(false); if (+v !== p.at || p.over || p.fin) p.open(+v); },
+  'hw-to'(b, v) { const p = paperNow; if (!p) return; p.menu(false); if (+v !== p.row || p.over || p.fin) p.to(+v); },
   'hw-go'() { if (paperNow) paperNow.press(); },
   'hw-hint'(b) { if (paperNow) { paperNow.hint(); move(b, [{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 420, easing: SPRING }); } },
   'hw-list'() { if (paperNow && paperNow.tasks.length && !paperNow.over) paperNow.menu(); },

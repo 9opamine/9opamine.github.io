@@ -69,44 +69,8 @@ function drawn(key, n) {
   return L.map(i => [key, i]);
 }
 
-// ---------- the questions as the trainer asks them ----------
-const holed = (x, clue = '') => `<p class="tp" lang="en"><span>${twoLines(`${esc(x.a)}\u0001${esc(x.z)}`).replace('\u0001', `<i class="qz-g">${esc(clue)}</i>`)}</span></p><p class="tn-c">${twoLines(esc(x.ru))}</p>`;
-// the place in the sentence is filled, now it can be listened to
-function fillGap(t) {
-  const g = $('.qz-g', t.h), q = t.q;
-  if (!g) return;
-  const was = g.offsetWidth;
-  g.classList.add('on');
-  g.innerHTML = `<b>${esc(q.x.o[0])}</b>`;
-  move(g, [{ width: was + 'px' }, { width: g.offsetWidth + 'px' }], { duration: 460 });
-  move(g.firstChild, [{ opacity: 0, transform: 'translate3d(0,.3em,0)' }, { opacity: 1, transform: 'none' }], { duration: 460 });
-  $('.tp', t.h).insertAdjacentHTML('beforeend', sayBtn(q.full));
-  move($('.spk', t.h), [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 160, easing: SPRING, fill: 'backwards' });
-}
 // a rule explains any mistake in its sentences, the note of a topic only one of them
 const tipOf = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
-// the sentence is cut into words, one of them is wrong. It is crossed out and the right one is written beside it
-ASK.spot = {
-  own: true,
-  kick: () => 'Найди в предложении ошибку.',
-  mount(t, q) {
-    t.u.innerHTML = `<p class="qz-s" lang="en" data-pen>${q.bits.map((b, i) => `<button class="qz-w" type="button" data-i="${i}">${esc(b)}</button>`).join(' ')}</p>`;
-    t.u.onclick = e => {
-      const b = e.target.closest('.qz-w'), p = $('.qz-s', t.u);
-      if (!b || t.fin) return;
-      const ok = +b.dataset.i === q.at, w = p.children[q.at + (p._pen ? 1 : 0)];
-      if (!ok) { b.classList.add('miss'); move(b, [{ transform: 'none' }, { transform: 'translate3d(-5px,0,0)' }, { transform: 'translate3d(4px,0,0)' }, { transform: 'none' }], { duration: 320, easing: 'ease-in-out' }); }
-      for (const x of p.querySelectorAll('.qz-w')) x.disabled = true;
-      w.innerHTML = `<span class="mrk" data-m="cut">${w.innerHTML}</span>`;
-      w.insertAdjacentHTML('afterend', ` <b class="qz-n">${esc(q.now)}${sayBtn(q.full)}</b>`);
-      const n = w.nextElementSibling;
-      move(n, [{ opacity: 0, transform: 'translate3d(0,-.4em,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 340, fill: 'backwards' });
-      if (ok) t.right(true, null, '', b); else t.miss(null, q.bits[q.at]);
-      Pen.draw(p, true);
-    };
-  },
-  ready: () => false
-};
 
 // ---------- a test on its sheets ----------
 // which sheet it is and how many lines stand on it at most; the hand does something else on each next one
@@ -128,12 +92,12 @@ function lineOf([key, i, k], mix) {
 function sheetsOf(qs, seed) {
   const all = {}, out = [];
   qs.forEach(([, , k], i) => { (all[k] = all[k] || []).push(i); });
-  for (const k in all) {
-    const had = {}, turn = new Map(all[k].map(i => [i, had[qs[i][0]] = (had[qs[i][0]] || 0) + 1])), L = all[k].sort((a, b) => turn.get(a) - turn.get(b) || a - b), m = Math.ceil(L.length / SHEET[k][1]);
-    all[k] = Array.from({ length: m }, (_, j) => L.slice(Math.floor(L.length * j / m), Math.floor(L.length * (j + 1) / m)));
+  for (const k in SHEET) {
+    if (!all[k]) continue;
+    const had = {}, turn = new Map(all[k].map(i => [i, had[qs[i][0]] = (had[qs[i][0]] || 0) + 1])), L = all[k].sort((a, b) => turn.get(a) - turn.get(b) || a - b);
+    out.push(evenly(L, SHEET[k][1]).map(n => ({ k: SHEET[k][0], n, q: n.map(i => lineOf(qs[i], mixBy(seed + i * 7919))) })));
   }
-  for (let j = 0; Object.values(all).some(x => x[j]); j++) for (const k in SHEET) if (all[k] && all[k][j]) out.push({ k: SHEET[k][0], n: all[k][j], q: all[k][j].map(i => lineOf(qs[i], mixBy(seed + i * 7919))) });
-  return out;
+  return byTurns(out);
 }
 
 // ---------- a test from the first sheet to the last ----------
@@ -179,7 +143,7 @@ const Quiz = {
       step: (T, i, how, said) => { const n = T.n[i], k = this.qs[n][2]; if (!this.list[n]) Diary.quiz(how === 1); this.list[n] = [how === 1 ? 1 : 0, how === 1 ? '' : (k === 'spot' ? T.q[i].bad : String(said || '')).slice(0, 120), how]; this.keep(); save(); },
       // the model has read it and says that it is right too: the whole sentence goes to the server, which has heard the same
       mine: (P, L) => mineOk(P, L).then(x => { const n = P.T && P.T.n && P.T.n[L.i]; if (x && this.paper === P && n != null) { this.list[n] = [1, x.slice(0, 200), 1]; this.keep(); } }),
-      ...(train ? { ask: (T, L, x) => askText('help', { level: String(L.q.key).slice(0, 2), task: PAPER[T.k].ask, ru: L.q.ru || '', said: L.q.said || '', answer: T.k === 'gap' || T.k === 'form' ? saidOf(L.q, T.k === 'gap' ? L.q.o[L.q.r] : L.q.en) : L.q.en, mine: '', ask: x }).then(r => String(r || '').trim().slice(0, 400)) } : {}),
+      ...(train ? { ask: (T, L, x) => helpText(String(L.q.key).slice(0, 2), T, { ru: L.q.ru, said: L.q.said, answer: T.k === 'gap' || T.k === 'form' ? saidOf(L.q, T.k === 'gap' ? L.q.o[L.q.r] : L.q.en) : L.q.en }, x) } : {}),
       close: () => Cab.open('plan', train ? undefined : key.slice(0, 2)),
       end: () => this.end(),
       again: at => { if (me.paper === p) me.lay(at); }
@@ -231,6 +195,6 @@ const Score = {
   },
   wrong({ key, i, k, said }) {
     const x = bankOf(key).list[i], one = k !== 'build' && k !== 'ear' && !(k === 'type' && nWords(said) > nWords(x.o[0]) + 1), d = !one && said ? wordDiff(said, saidWith(x)) : null, no = said && one ? `<del>${esc(said)}</del> ` : '';
-    return `<p class="qz-e" lang="en">${d ? d.map(p => p.bad ? `${p.bad.length ? `<del>${esc(p.bad.join(' '))}</del> ` : ''}<b>${esc(p.good.map(g => g.t).join(' '))}</b>` : esc(p.b)).join(' ') : twoLines(`${esc(x.a)}${no}<b>${esc(x.o[0])}</b>${esc(x.z)}`)}${sayBtn(saidWith(x))}</p><p class="qz-u">${twoLines(esc(x.ru))}</p>`;
+    return `<p class="qz-e" lang="en">${d ? diffHTML(d, 'del') : twoLines(`${esc(x.a)}${no}<b>${esc(x.o[0])}</b>${esc(x.z)}`)}${sayBtn(saidWith(x))}</p><p class="qz-u">${twoLines(esc(x.ru))}</p>`;
   }
 };

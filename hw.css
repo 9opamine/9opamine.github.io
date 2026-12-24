@@ -1,14 +1,15 @@
 /* The sheet of the homework (hw.js): the menu of a computer, the list of the tasks and one task as a whole. The common pieces (the light, the
    large button, the glass) are in kit.css. Two looks: a, the sheet is a calm panel; b, over the sentences lies the living light.
    --z: how large the words of this task are, chosen so that all of it is seen at once; --k: how much of the task is done */
+body.doing{overflow:hidden}
 .hw{--gd:#fff;--zb:#f4f4f6;--pad:20px;--z:1;--k:0;--fs:calc(23px*var(--z));--fr:15.5px;--fx:17.5px;--hx:48px;--gq:calc(34px*var(--z));--ac:27 66 255;--acc:rgb(var(--ac));--yes:#0b8f4d;--not:#d3263c;--fc:var(--zb);
 position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);z-index:3;overflow:hidden;background:var(--gd);color:var(--ink);letter-spacing:-.022em}
 [data-theme=dark] .hw{--gd:#000;--zb:#161618;--yes:#3fe08c;--not:#ff7d72}
 .hw[data-look=a]{--fc:var(--k1)}
 [data-theme=dark] .hw[data-look=a]{--fc:rgba(255,255,255,.1)}
-[data-k=pairs]{--ac:0 128 122}[data-k=tf]{--ac:104 52 235}[data-k=build]{--ac:0 132 86}[data-k=spot],[data-k=fix]{--ac:208 20 92}[data-k=form]{--ac:216 66 8}[data-k=trans]{--ac:0 108 172}[data-k=ear]{--ac:78 54 240}[data-k=story]{--ac:206 62 24}[data-k=text]{--ac:66 58 226}[data-k=talk]{--ac:206 24 128}
+[data-k=pairs]{--ac:0 128 122}:is([data-k=tf],[data-k=mean]){--ac:104 52 235}[data-k=build]{--ac:0 132 86}[data-k=spot],[data-k=fix]{--ac:208 20 92}:is([data-k=form],[data-k=fit],[data-k=verbs]){--ac:216 66 8}:is([data-k=trans],[data-k=turn]){--ac:0 108 172}[data-k=ear]{--ac:78 54 240}[data-k=story]{--ac:206 62 24}:is([data-k=text],[data-k=rule],[data-k=sum]){--ac:66 58 226}[data-k=talk]{--ac:206 24 128}
 [data-theme=dark] .hw{--ac:132 164 255}
-[data-theme=dark] :is([data-k=pairs]){--ac:76 222 204}[data-theme=dark] :is([data-k=tf]){--ac:186 158 255}[data-theme=dark] :is([data-k=build]){--ac:86 224 160}[data-theme=dark] :is([data-k=spot],[data-k=fix]){--ac:255 128 172}[data-theme=dark] :is([data-k=form]){--ac:255 154 92}[data-theme=dark] :is([data-k=trans]){--ac:96 204 246}[data-theme=dark] :is([data-k=ear]){--ac:164 156 255}[data-theme=dark] :is([data-k=story]){--ac:255 152 104}[data-theme=dark] :is([data-k=text]){--ac:160 164 255}[data-theme=dark] :is([data-k=talk]){--ac:255 134 194}
+[data-theme=dark] :is([data-k=pairs]){--ac:76 222 204}[data-theme=dark] :is([data-k=tf],[data-k=mean]){--ac:186 158 255}[data-theme=dark] :is([data-k=build]){--ac:86 224 160}[data-theme=dark] :is([data-k=spot],[data-k=fix]){--ac:255 128 172}[data-theme=dark] :is([data-k=form],[data-k=fit],[data-k=verbs]){--ac:255 154 92}[data-theme=dark] :is([data-k=trans],[data-k=turn]){--ac:96 204 246}[data-theme=dark] :is([data-k=ear]){--ac:164 156 255}[data-theme=dark] :is([data-k=story]){--ac:255 152 104}[data-theme=dark] :is([data-k=text],[data-k=rule],[data-k=sum]){--ac:160 164 255}[data-theme=dark] :is([data-k=talk]){--ac:255 134 194}
 .hw :is(.en-b,.en-v){color:var(--ink)}
 
 /* ---------- the sheet: its head, the sentences, the button ---------- */
@@ -91,9 +92,15 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw:is([data-list],[data-end]) :is(.hw-a,.hw-g,.hw-m,.hw-f){opacity:0;pointer-events:none}
 :is(.hw-a,.hw-g,.hw-m,.hw-f){transition:opacity .22s}
 .hw[data-look=a][data-list] .hw-bg{background:var(--zb)}
-.hw[data-list] [data-act=hw-hint],.hw[data-full] [data-act=hw-hint],.hw[data-end] [data-act=hw-hint]{opacity:0;pointer-events:none}
+:is(.hw[data-list],.hw[data-full],.hw[data-end],.hw[data-still]) [data-act=hw-hint]{opacity:0;pointer-events:none}
 .hw[data-strict] [data-act=hw-hint]{visibility:hidden}
 .hq[data-skip]>:not(.hq-n){opacity:.38}
+
+/* the names are whole sentences */
+.hw[data-long] .hw-l button{height:auto;min-height:clamp(48px,8.2svh,60px);padding-block:6px}
+.hw[data-long] .hw-l li b{font-size:17px;line-height:1.18;letter-spacing:-.03em;white-space:normal;text-wrap:balance}
+/* the open one is darker, not wider: its lines must not break anew */
+.hw[data-long] .hw-l [aria-current] b{font-weight:480;-webkit-text-stroke:.45px currentColor}
 
 /* the first look on a phone: the sheet is the whole page */
 @media not all and (min-width:900px) and (min-height:520px){.hw[data-look=a]{background:var(--zb)}.hw[data-look=a][data-list] .hw-bg{background:var(--k1)}}
@@ -104,7 +111,10 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-r{margin-top:calc(5px*var(--z));font-size:var(--fr);line-height:1.35;color:rgb(from var(--ink) r g b/.54);text-wrap:balance}
 .hq-s em{font-style:normal;color:rgb(from var(--ink) r g b/.45);white-space:nowrap}
 .hq-s .spk{margin:-.3em 0 -.3em .3em}
-.hw .spk{width:34px;height:34px;color:rgb(from var(--ink) r g b/.6);background:none}
+.spk{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink);background:none;vertical-align:middle;letter-spacing:0}
+.hw .spk{width:34px;height:34px;color:rgb(from var(--ink) r g b/.6)}
+/* a place for a word inside a sentence of a hint */
+.hq-gap{display:inline-block;width:2.6em;height:1em;border-bottom:2px solid currentColor;vertical-align:-.12em}
 .hw .spk svg{width:20px;height:20px}
 /* the gap is as wide as the longest of the words that may stand in it */
 .hq-g{position:relative;display:inline-grid;justify-items:center;min-width:2.4em;margin:0 .08em;padding:0 .18em;vertical-align:baseline;border-bottom:2.5px solid rgb(from var(--ink) r g b/.2);transition:border-color .3s}
@@ -134,6 +144,8 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-x.ok{color:var(--yes);background:rgb(from var(--yes) r g b/.13)}
 .hq-x .tick{width:18px;height:18px;margin-right:-4px;stroke-dashoffset:0;animation:tickIn .45s .08s backwards cubic-bezier(.5,0,.2,1)}
 @keyframes tickIn{from{stroke-dashoffset:1}}
+/* lines of different kinds on one sheet: each says what is to be done with it */
+.hq-d{margin-bottom:calc(9px*var(--z));font-size:15.5px;line-height:1.25;letter-spacing:-.02em;color:rgb(from var(--ink) r g b/.54)}
 /* what is said about a sentence */
 .hq-n{width:100%;font-size:16px;line-height:1.4;color:rgb(from var(--ink) r g b/.66)}
 .hq-n:empty{display:none}
@@ -253,9 +265,44 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-2 .hq-s{justify-self:end;text-align:right;font-size:calc(var(--fs)*.84);line-height:1.18}
 .hq-2 .hf-l{margin:0;font-size:calc(var(--fs)*.92)}
 .hq-2 .hf-l :is(.hf-m,textarea){text-align:left;padding-left:2px}
-.hq-2 :is(.hq-n,.hq-b){grid-column:1/-1}
-.hq-2 .hq-b{justify-self:center}
+.hq-2 .hq-n{grid-column:1/-1}
+/* the right word comes into the place of the field, or under what was written there */
+.hq-2 .hq-b{grid-column:2;justify-self:start;margin:0;padding-left:2px;text-align:left;font-size:calc(var(--fs)*.92);line-height:1.3;font-weight:520}
+.hq-2 .hf.no .hf-m{padding-bottom:0;min-height:0}
 .hq-2 .hq-n p{margin:4px auto 10px}
+.hq-2[data-skip] .hq-n{grid-column:2;text-align:left}
+.hq-2[data-skip] .hq-n p{margin:4px 2px 8px}
+
+/* ---------- new words: to look at and to listen to. The one that sounds is in colour ---------- */
+.hm{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;text-align:left}
+.hm-b{display:grid;justify-items:start;width:100%;text-align:left}
+.hm-b>b{max-width:100%;font-size:calc(var(--fs)*1.36);line-height:1.12;font-weight:560;letter-spacing:-.048em;overflow-wrap:break-word;text-wrap:balance;transition:color .3s}
+.hm.on .hm-b>b{color:rgb(var(--ac))}
+.hm-t{display:grid}
+.hm-t span{margin-top:calc(4px*var(--z));font-size:calc(var(--fs)*.8);line-height:1.28;color:rgb(from var(--ink) r g b/.64);text-wrap:balance}
+.hm-b small{margin-top:calc(5px*var(--z));font-size:calc(var(--fs)*.68);line-height:1.38;color:rgb(from var(--ink) r g b/.5);text-wrap:pretty}
+.hm-b small b{font-weight:560;color:rgb(from var(--ink) r g b/.8)}
+.hm-k{height:42px;padding:0 16px 1px;border-radius:21px;background:var(--fc);font-size:15.5px;font-weight:480;letter-spacing:-.022em;white-space:nowrap;transition:transform .45s var(--spring)}
+.hm-k:active{transform:scale(.95)}
+/* a long expression has all of the width */
+.hm-w .hm-b{grid-area:1/1/2/3}
+.hm-w .hm-k{grid-area:1/2;align-self:end;justify-self:end}
+.hm-w .hm-t{align-content:center;min-height:42px;margin-top:calc(3px*var(--z));padding-right:122px}
+.hm-w .hm-t span{margin-top:0}
+.hm-3 .hm-b>b{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:calc(16px*var(--z));width:100%;font-size:calc(var(--fs)*1.06);letter-spacing:-.042em}
+.hm-3 i{font-style:normal;min-width:0}
+/* what a word means: the answers are as wide as they are */
+.hq-i .hq-s{font-size:calc(var(--fs)*1.2);font-weight:540;letter-spacing:-.045em}
+.hq-i .hq-o .hq-x{flex:0 1 auto}
+/* three forms of a verb */
+.hq-f{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);align-items:start;gap:calc(16px*var(--z));width:100%;text-align:left;font-size:calc(var(--fs)*.96)}
+.hq-f b{display:block;padding-top:calc(9px*var(--z));line-height:1.3;font-weight:560;letter-spacing:-.04em;overflow-wrap:break-word}
+.hq-f span:not(.hf-m,.mrk){display:flex;align-items:center;min-height:34px;margin-top:-3px;font-size:var(--fr);line-height:1.2;color:rgb(from var(--ink) r g b/.54);text-wrap:balance}
+.hq-f .spk{flex:none;margin:0 0 0 2px}
+.hq-f .hf-l{margin:0;font-size:1em}
+.hq-f .hf-l :is(.hf-m,textarea){padding-left:0;padding-right:0;text-align:left}
+.hq-f .hf-m b{display:inline;padding:0;font-weight:600}
+.hq-f .hf .tick{display:none}
 
 /* ---------- a story ---------- */
 .hq-y{justify-self:center;width:fit-content;max-width:100%;justify-items:stretch;text-align:left;gap:calc(12px*var(--z))}
@@ -367,11 +414,11 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-l .hq-x:hover:not(:disabled,.no){background:rgb(from var(--solid) r g b/.86)}
 .hq-p .hq-x.on:hover:not(:disabled,.sel){background:rgb(var(--ac)/.2)}
 .hq-w:hover{background:rgb(from var(--ink) r g b/.08)}
-.hq-m:hover,.hv-s:hover{background:rgb(from var(--ink) r g b/.12)}
+.hq-m:hover,.hv-s:hover,.hm-k:hover{background:rgb(from var(--ink) r g b/.12)}
 .hv-b:hover{transform:scale(1.05)}
 .hw-l button:hover b{color:var(--ink)}
 }
-.hq-x:focus-visible,.hq-w:focus-visible,.hw-l button:focus-visible{outline:2px solid rgb(var(--ac));outline-offset:2px}
+.hq-x:focus-visible,.hq-w:focus-visible,:is(.hm-b,.hm-k):focus-visible,.hw-l button:focus-visible{outline:2px solid rgb(var(--ac));outline-offset:2px}
 
 @media (max-width:374px){.hw{--fs:calc(20.5px*var(--z));--fr:14.5px;--fx:16px;--hx:44px;--gq:calc(26px*var(--z))}.hw-a{margin-top:16px}.hq-x{padding:7px 11px}.hq-o{gap:6px}.hv{gap:10px}.hv-b{width:50px;height:50px}}
 /* a tablet that stands */
@@ -442,7 +489,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 /* the list of the tasks */
 .hw-l{left:var(--dk);right:auto;top:0;bottom:0;width:var(--cl);max-height:none;-webkit-mask:none;mask:none;padding:calc(38*var(--u)) calc(22*var(--u)) calc(26*var(--u)) calc(10*var(--u));display:grid;grid-template-rows:auto minmax(0,1fr) auto;visibility:visible;opacity:1;pointer-events:auto;overflow:hidden}
 .hw-l header{display:block;padding:0 calc(10*var(--u)) calc(30*var(--u))}
-.hw-l h1{font-size:calc(25*var(--u));line-height:1.1;font-weight:600;letter-spacing:-.045em}
+.hw-l h1{text-wrap:balance;font-size:calc(25*var(--u));line-height:1.1;font-weight:600;letter-spacing:-.045em}
 .hw-l header p{margin-top:calc(9*var(--u));font-size:calc(16*var(--u));line-height:1.3;letter-spacing:-.02em;color:rgb(from var(--ink) r g b/.54);text-wrap:balance}
 .hw-l ol{align-self:stretch;align-content:start;overflow:hidden auto;scrollbar-width:none}
 .hw-l button{grid-template-columns:calc(24*var(--u)) minmax(0,1fr) calc(20*var(--u));column-gap:calc(6*var(--u));height:clamp(32*var(--u),(100vh - 252*var(--u))/max(9,var(--n,9)),54*var(--u));padding:0 calc(10*var(--u))}
@@ -450,6 +497,9 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-l li b{font-size:calc(19*var(--u))}
 .hw-l li:not(.ok) button:not([aria-current]) b{color:rgb(from var(--ink) r g b/.5);transition:color .25s}
 .hw-l .tick{width:calc(19*var(--u));height:calc(19*var(--u))}
+.hw[data-long] .hw-l button{height:auto;min-height:calc(56*var(--u));padding-block:calc(7*var(--u))}
+.hw[data-long] .hw-l li b{font-size:calc(16.5*var(--u))}
+.hq-d{margin-bottom:calc(10*var(--u)*var(--z));font-size:calc(17*var(--u))}
 .hw-ln{left:calc(10*var(--u));right:calc(10*var(--u));height:calc(3*var(--u))}
 .hw-n{gap:calc(13*var(--u));margin:0;padding:0 calc(10*var(--u));font-size:calc(17*var(--u))}
 .hw-n svg{width:calc(44*var(--u));height:calc(44*var(--u))}
@@ -489,6 +539,13 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hp-l path{stroke-width:calc(3.4*var(--u))}
 .hq-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(34*var(--u));min-height:calc(66*var(--u)*var(--z))}
 .hq-2 .hq-n p{margin:calc(4*var(--u)) auto calc(12*var(--u))}
+.hq-2[data-skip] .hq-n p{margin:calc(4*var(--u)) calc(2*var(--u)) calc(10*var(--u))}
+.hm{column-gap:calc(28*var(--u))}
+.hm-k{height:calc(46*var(--u));padding:0 calc(20*var(--u)) 1px;border-radius:calc(23*var(--u));font-size:calc(16.5*var(--u))}
+.hm-w .hm-t{min-height:calc(46*var(--u));padding-right:calc(150*var(--u))}
+.hm-3 .hm-b>b{gap:calc(34*var(--u)*var(--z))}
+.hq-f{gap:calc(34*var(--u)*var(--z))}
+.hq-f span:not(.hf-m,.mrk){min-height:calc(36*var(--u));margin-top:calc(-3*var(--u))}
 .hw-e{inset:var(--m);padding:calc(90*var(--u)) calc(20*var(--u)) calc(34*var(--u))}
 .hw[data-look=a] .hw-e{inset:0}
 .hw-e h2{font-size:calc(96*var(--u))}
