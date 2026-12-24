@@ -129,7 +129,7 @@ const Acc = {
     this.me = null; this.s = this.a = '';
     clearTimeout(this.t);
     // somebody else is in here by now: what lies in the storage is theirs
-    if (own) try { for (const k of Object.keys(localStorage)) if (k.startsWith('live.') && !['live.theme', 'live.model', 'live.models', 'live.tmodel', 'live.tmodels', 'live.pmodels'].includes(k)) localStorage.removeItem(k); } catch {}
+    if (own) try { for (const k of Object.keys(localStorage)) if (k.startsWith('live.') && !['live.theme', 'live.mine', 'live.model', 'live.models', 'live.tmodel', 'live.tmodels', 'live.pmodels'].includes(k)) localStorage.removeItem(k); } catch {}
     (all ? Vault.drop('key') : Promise.resolve()).then(() => {
       if (!quiet) try { sessionStorage.setItem('note', 'Сеанс завершён. Войди снова: твои уроки и\u00a0слова сохранены.'); } catch {}
       location.replace(location.pathname);
