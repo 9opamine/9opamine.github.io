@@ -162,7 +162,7 @@ const PAPER = {
   trans: {
     ...writeIt, name: HWK.trans, ask: 'Переведи', min: 3, big: 1.42,
     kind: q => q.o ? pickOne : writeIt,
-    html: q => q.o ? `${hqEn(esc(q.en) + sayBtn(q.en))}${hqOpts(q.o, true).replace('hq-o', 'hq-o hq-3')}` : `<p class="hq-s">${txt(q.ru)}</p>${hfHTML({ line: true, max: 200, label: 'По-английски' })}`,
+    html: q => q.o ? `${hqEn(sayLine(q.en))}${hqOpts(q.o, true).replace('hq-o', 'hq-o hq-3')}` : `<p class="hq-s">${txt(q.ru)}</p>${hfHTML({ line: true, max: 200, label: 'По-английски' })}`,
     on(L, P) { this.kind(L.q).on.call(this.kind(L.q), L, P); },
     pick(L, P, i, q) { pickOne.pick(L, P, i, q); },
     key(L, P, n) { if (L.q.o) pickOne.key(L, P, n); },
@@ -263,13 +263,13 @@ const PAPER = {
     // what was wrong is struck through, beside it stands how it should be
     shut(L) {
       const D = wordDiff(L.q.said, L.q.en);
-      L.p.innerHTML = (D ? diffHTML(D) : `<b>${esc(L.q.en)}</b>`) + sayBtn(L.q.en);
+      L.p.innerHTML = D ? diffHTML(D) + sayBtn(L.q.en) : `<b>${sayLine(L.q.en)}</b>`;
       L.el.classList.add('done');
       const b = $('b', L.p); if (b) move(b, [{ opacity: 0, transform: 'translate3d(0,-.4em,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 120, fill: 'backwards' });
     },
     // when the place itself is wrong there is nothing to argue about
     mine: L => L.st === 'bad' || !!$('.hf', L.p),
-    good(L, said) { L.el.classList.add('done'); L.p.innerHTML = `<b>${esc(said)}</b>${sayBtn(said)}`; },
+    good(L, said) { L.el.classList.add('done'); L.p.innerHTML = `<b>${sayLine(said)}</b>`; },
     why: (L, x, end) => tipSpot(L.q, end),
     hints: L => [{ x: txt(tipSpot(L.q)) }, { x: 'Ошибка отмечена.', run: () => { for (const i of PAPER.spot.where(L).set) { const b = $(`.hq-w[data-i="${i}"]`, L.p); if (b) b.classList.add('here'); } } }]
   },

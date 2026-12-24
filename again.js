@@ -55,7 +55,7 @@ PAPER.meet = {
 // What a word means, or which word it is. A wrong choice is not lost: it says what it means itself
 PAPER.mean = {
   ...pickOne, name: 'Значение', ask: 'Что это значит', big: 1.42, cls: 'hq-i',
-  html: q => `<p class="hq-s"${q.back ? `>${txt(q.ru)}` : ` lang="en">${esc(q.en)}${sayBtn(q.en)}`}</p>${hqOpts(q.o, !q.back)}`,
+  html: q => `<p class="hq-s"${q.back ? `>${txt(q.ru)}` : ` lang="en">${sayLine(q.en)}`}</p>${hqOpts(q.o, !q.back)}`,
   test: L => ({ ok: L.v === L.q.r, i: L.v }),
   first: (L, x) => { const a = L.q.o[x.i], b = L.q.t[x.i], A = a[0].toUpperCase() + a.slice(1); return L.q.back ? `${A} – это «${b}».` : `«${A}» – это ${b}.`; },
   why: () => '',

@@ -586,7 +586,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 [data-theme=dark] .ws-t[data-c="1"]{--c:#ff7da8}[data-theme=dark] .ws-t[data-c="2"]{--c:#ff9a5e}[data-theme=dark] .ws-t[data-c="3"]{--c:#3ecfba}[data-theme=dark] .ws-t[data-c="4"]{--c:#ae93ff}[data-theme=dark] .ws-t[data-c="5"]{--c:#93d158}
 .ws-t:active{transform:scale(.975)}
 .ws-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.ws-t b{grid-column:1/-1;font-size:calc(16.5*var(--z));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}
+.ws-t b{grid-column:1/-1;font-size:min(calc(16.5*var(--z)),calc(100cqw/(var(--m)*.57)));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}
 .ws-t small{font-size:max(11.2px,calc(12.5*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:rgb(from var(--ink) r g b/.6)}
 .ws-t>span:not(.vh){grid-column:1/-1;align-self:end;padding-bottom:calc(10*var(--z));font-size:min(calc(41*var(--z)),calc(100cqw/(var(--l)*.56)));line-height:1.05;font-weight:360;letter-spacing:-.055em;white-space:nowrap;color:var(--c)}
 .ws-k{height:calc(5*var(--z));margin-right:-3px;border-radius:2px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)/var(--n)),color-mix(in oklab,var(--c) 52%,var(--zb)) 0 calc(100%*var(--g)/var(--n)),rgb(from var(--ink) r g b/.13) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)))}
@@ -594,8 +594,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-e{max-width:25em;margin:calc(26*var(--z)) auto;padding:0 var(--pd);font-size:calc(17.5*var(--z));line-height:1.42;letter-spacing:-.02em;text-align:center;text-wrap:balance;color:var(--ink2)}
 /* the notes: what stood on the board, under the name of its lesson */
 .ws-h small{flex:none;font-size:calc(16*var(--z));letter-spacing:-.024em;color:rgb(from var(--ink) r g b/.5)}
-.ws-n{columns:1;column-gap:var(--gp)}
-.ws-n .nt{break-inside:avoid;margin-bottom:var(--gp);padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb)}
+.ws-n{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gp)}
+.ws-n .nt{grid-column:span 6;align-content:start;padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb)}
 .ws-n .nt{--f:calc(16.5*var(--z));gap:calc(12*var(--z))}
 .ws-n .nt .kick{font-size:max(11.2px,calc(14*var(--z)))}
 .ws-n .nt h3{font-size:calc(21*var(--z))}
@@ -661,8 +661,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .seek .wq{position:sticky;z-index:4;top:calc(10px + var(--sat))}
 .seek #cb-main{min-height:100lvh}
 @media (hover:hover){.ws-t:hover{background:color-mix(in oklab,var(--ink) 4%,var(--zb))}.ws-h button:hover{color:var(--ink)}.wl-b:hover i{color:var(--ink)}.wl .wadd:hover{background:var(--k2)}}
-@media (max-width:374px){.cab{--z:.92px}.cab[data-s=words] .cb-q .en-h{font-size:21px}}
-@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab{--z:1.14px}.ws-n{columns:2}.cab:not([data-w])[data-s=words]{--fh:32px}.cab:not([data-w])[data-s=words] .cb-w{justify-content:start;gap:28px}.ws-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-b{grid-template-columns:calc(22*var(--z)) minmax(0,1fr) minmax(0,1.2fr)}}
+@media (max-width:374px){.cab{--z:.92px}.ws-t{height:calc(163*var(--z))}.cab[data-s=words] .cb-q .en-h{font-size:21px}}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab{--z:1.14px}.ws-n .nt{grid-column:span var(--s2)}.cab:not([data-w])[data-s=words]{--fh:32px}.cab:not([data-w])[data-s=words] .cb-w{justify-content:start;gap:28px}.ws-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-b{grid-template-columns:calc(22*var(--z)) minmax(0,1fr) minmax(0,1.2fr)}}
 .cab[data-w]{--z:var(--u)}
 .cab[data-w][data-s=words]:not([data-f]) :is(.cb-w,#cb-main){width:auto;margin-inline:0}
 .cab[data-w][data-s=words]:not([data-f]) .cb-w{align-items:center;padding:calc(20*var(--u)) 0 calc(14*var(--u)) calc(20*var(--u))}
@@ -670,12 +670,12 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .wq:focus-within,.cab[data-w] .wq:has(input:not(:placeholder-shown)){width:calc(430*var(--u))}
 .cab[data-w] .ws-g{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cab[data-w] .ws-t{height:calc(168*var(--u));padding:calc(20*var(--u)) calc(21*var(--u)) calc(22*var(--u))}
-.cab[data-w] .ws-t b{font-size:calc(18*var(--u))}
+.cab[data-w] .ws-t b{font-size:min(calc(18*var(--u)),calc(100cqw/(var(--m)*.57)))}
 .cab[data-w] .ws-t small{font-size:max(11.2px,calc(14*var(--u)))}
 .cab[data-w] .ws-t>span:not(.vh){padding-bottom:calc(13*var(--u));font-size:min(calc(52*var(--u)),calc(100cqw/(var(--l)*.56)))}
 .cab[data-w] .ws-h{padding-inline:calc(20*var(--u))}
 .cab[data-w] .ws-h h2{font-size:calc(24*var(--u))}
-.cab[data-w] .ws-n{columns:3}
+.cab[data-w] .ws-n .nt{grid-column:span var(--s3)}
 .cab[data-w] .wl{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r,1),auto);column-gap:calc(44*var(--u))}
 .cab[data-w] .wl .wl-b{grid-template-columns:calc(24*var(--u)) minmax(0,1fr) minmax(0,1.1fr)}
 .cab[data-w] .wl.x .wl-b b{grid-column:2}.cab[data-w] .wl.x .wl-b span{grid-column:3}.cab[data-w] .wl.x .wl-b small{grid-column:2/-1;margin:0}.cab[data-w] .wl.x .wl-b i{grid-row:auto}
@@ -685,7 +685,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* a phone on its side: the words are read from the same distance as on a standing one */
 @media (min-width:560px) and (max-height:519px){
 .cab[data-w] .wl-b b{font-size:15px}.cab[data-w] .wl-b span{font-size:14px}.cab[data-w] .wl-b small{font-size:12.6px}
-.cab[data-w] .ws-t b{font-size:13.6px}
-.cab[data-w] .ws-n{columns:2}.cab[data-w] .ws-n .nt{--f:14.4px}.cab[data-w] .ws-n .nt th{font-size:11.6px}
+.cab[data-w] .ws-t{height:calc(182*var(--u))}.cab[data-w] .ws-t b{font-size:min(13.6px,calc(100cqw/(var(--m)*.57)))}
+.cab[data-w] .ws-n .nt{--f:14.4px;grid-column:span var(--s2)}.cab[data-w] .ws-n .nt th{font-size:11.6px}
 .cab[data-w] .wl-n{font-size:15px}
 }

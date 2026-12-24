@@ -111,6 +111,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-r{margin-top:calc(5px*var(--z));font-size:var(--fr);line-height:1.35;color:rgb(from var(--ink) r g b/.54);text-wrap:balance}
 .hq-s em{font-style:normal;color:rgb(from var(--ink) r g b/.45);white-space:nowrap}
 .hq-s .spk{margin:-.3em 0 -.3em .3em}
+.nb{white-space:nowrap}
 .spk{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink);background:none;vertical-align:middle;letter-spacing:0}
 .hw .spk{width:34px;height:34px;color:rgb(from var(--ink) r g b/.6)}
 /* a place for a word inside a sentence of a hint */

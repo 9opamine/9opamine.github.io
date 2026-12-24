@@ -153,6 +153,7 @@ function inPlace(said, q, no = []) {
 const isWord = x => !/\s/.test(String(x).trim());
 function faultText(r, word) {
   if (r.swap) return 'Две буквы стоят наоборот. Поменяй их местами.';
+  if (r.slip && r.marks.every(m => m.m === 'ins' || m.m === 'end')) return r.slips > 1 ? 'Не хватает букв. Места отмечены.' : 'Не хватает буквы. Место отмечено.';
   if (r.slip) return r.slips > 1 ? 'Опечатки. Поправь отмеченные буквы.' : 'Опечатка. Поправь отмеченную букву.';
   if (r.order) return 'Слова верные. Проверь их порядок.';
   if (word) return r.marks.every(m => m.m === 'ins' || m.m === 'end') ? 'Почти. Здесь не хватает буквы.' : r.marks.some(m => m.m === 'wave' && m.b - m.a > 2) ? 'Это другое слово. Вспомни ещё раз.' : 'Почти. Проверь отмеченное место.';

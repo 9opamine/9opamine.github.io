@@ -105,7 +105,7 @@ const nameSet = (s, n) => { const half = f => s.words.filter(f).length * 2 > s.w
 const longSet = l => l.some(w => /[^\s-]{15}/.test(w.ru) || /[^\s-]{14}/.test(w.en) || w.en.length > 27 || w.ru.length > 32) || l.filter(w => w.en.length > 15).length * 2 > l.length;
 // the word that stands for a set: a short one of its first. A pattern of verbs shows its three forms, on a phone the one that tells it
 const faceOf = s => s.verbs ? (([a, b, c]) => Cab.wide ? [a, b, c].join(' ') : /[ou], |i – a|снова|Третья на/.test(s.t) ? c : b)([s.words[0].a, s.words[0].b, s.words[0].c].map(x => x.split('/')[0])) : s.face || (s.face = (s.words.find(w => /^[\w'’-]{4,10}$/.test(w.en)) || s.words.slice().sort((a, b) => a.en.length - b.en.length)[0]).en);
-const tileHTML = (s, m, note = '', hue = setsHere() ? SHELVES.indexOf(s.shelf) : 0) => { const k = setSum(s, m), f = faceOf(s); return `<button class="ws-t" type="button" data-act="cab" data-v="words" data-sub="${s.id}" data-c="${Math.max(0, hue) % 6}"><b>${hang(esc(s.t))}</b><span lang="en" style="--l:${s.verbs && Cab.wide ? 18 : Math.max(7, f.length)}">${esc(f)}</span><i class="ws-k" aria-hidden="true" style="--n:${k.n};--g:${k.got};--f:${k.firm}"></i><small>${note || s.lv || ''}</small><span class="vh">${k.got} из ${k.n} выучено</span></button>`; };
+const tileHTML = (s, m, note = '', hue = setsHere() ? SHELVES.indexOf(s.shelf) : 0) => { const k = setSum(s, m), f = faceOf(s); return `<button class="ws-t" type="button" data-act="cab" data-v="words" data-sub="${s.id}" data-c="${Math.max(0, hue) % 6}"><b style="--m:${Math.max(...s.t.split(/[\s-]+/).map(x => x.length))}">${hang(esc(s.t))}</b><span lang="en" style="--l:${s.verbs && Cab.wide ? 18 : Math.max(7, f.length)}">${esc(f)}</span><i class="ws-k" aria-hidden="true" style="--n:${k.n};--g:${k.got};--f:${k.firm}"></i><small>${note || s.lv || ''}</small><span class="vh">${k.got} из ${k.n} выучено</span></button>`; };
 const plainOf = x => String(x || '').toLowerCase().replace(/\u2060/g, '').replace(/ё/g, 'е').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
 // everything that can be found: the words of all sets, the verbs, and what the student has added
 let wordIndex = null;
@@ -129,6 +129,12 @@ function wordRow(w, s, m, more = '', top = false) {
   const k = s && s.verbs ? boxOf(s, w, m) : m.has(w.en.toLowerCase()) ? Math.max(-1, boxOf({}, w, m)) : -2, x = markOf(k) || (s && s.verbs ? '' : waddHTML(w.en, w.ru, w.ex, s ? s.id : w.set && w.set.id));
   return `<li class="wl-r${top ? ' t' : ''}"><button class="wl-b" type="button" data-act="wsay" data-v="${esc(w.en)}"><i aria-hidden="true">${IC.vol}</i><b lang="en">${esc(w.en)}</b><span>${txt(w.ru)}</span>${w.ex ? `<small lang="en">${exHTML(w.ex, w.en)}</small>` : ''}</button>${more}${x}</li>`;
 }
+
+// n cards in rows of m at the most, without an empty place at the end: how many sixths of a row each of them takes
+const inRows = (n, m) => {
+  const r = Math.ceil(n / m), k = Math.floor(n / r), x = n % r;
+  return Array.from({ length: r }, (_, i) => i < x ? k + 1 : k).flatMap(c => Array(c).fill(6 / c));
+};
 
 // ---------- the page ----------
 // The light says one number and has one button: the words of this day, or a new topic. Under it the topics, the words of the student,
@@ -248,7 +254,7 @@ const WordsPage = {
       if (!g) groups.push(g = { lesson: n.lesson, lt: n.lt, at: n.at, items: [] });
       g.items.push(n);
     }
-    return groups.sort((a, b) => b.at - a.at).map(g => `<section class="ws"><div class="ws-h"><h2>${hang(esc(nameOf({ key: g.lesson || '', t: g.lt })))}</h2><small>${whenOf(g.at)}</small></div><div class="ws-n">${g.items.map(n => `<div class="nt" data-tr>${noteBox(n)}</div>`).join('')}</div></section>`).join('');
+    return groups.sort((a, b) => b.at - a.at).map(g => `<section class="ws"><div class="ws-h"><h2>${hang(esc(nameOf({ key: g.lesson || '', t: g.lt })))}</h2><small>${whenOf(g.at)}</small></div><div class="ws-n">${g.items.map((n, i) => `<div class="nt" data-tr style="--s2:${inRows(g.items.length, 2)[i]};--s3:${inRows(g.items.length, 3)[i]}">${noteBox(n)}</div>`).join('')}</div></section>`).join('');
   }
 };
 // an entry for a word in either language: the word itself, its translation and a sentence with it

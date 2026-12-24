@@ -396,7 +396,7 @@ PAPER.text = {
     P.go('Проверить');
     this.see(P);
   },
-  more: st => st.better ? `<div class="ht-o"><p>Одну мысль можно сказать естественнее</p><p lang="en">${esc(st.better)}${sayBtn(st.better)}</p></div>` : '',
+  more: st => st.better ? `<div class="ht-o"><p>Одну мысль можно сказать естественнее</p><p lang="en">${sayLine(st.better)}</p></div>` : '',
   open_: P => [...P.w.querySelectorAll('.hf:not(.end)')],
   now(P) { return this.open_(P).find(f => Hf.val(f) === f.dataset.was) || this.open_(P)[0]; },
   see(P) { const F = this.open_(P); P.okNow = F.length > 0 && F.every(f => Hf.val(f) && Hf.val(f) !== f.dataset.was); P.paint(); },
@@ -598,7 +598,7 @@ PAPER.cap = {
     const { rep } = P.o, w = rep.hwk, st = w.st.text || {}, hard = arrOf(w.hard).slice(0, 8), t = teacherOf(rep);
     w.read = true;
     save();
-    P.w.innerHTML = `<div class="hq hc">${hard.length ? `<section><h3>Прочитай вслух: это далось не сразу</h3><ul>${hard.map(x => `<li><p lang="en">${esc(x.en)}${sayBtn(x.en)}</p>${x.ru ? `<p>${txt(x.ru)}</p>` : ''}</li>`).join('')}</ul></section>` : ''}${st.x && w.text ? `<section><h3>Твой текст${arrOf(st.fixes).length ? ' после правки' : ''}</h3><p class="ht-r" lang="en">${markedText(st)}</p>${st.better ? `<p class="hc-b"><span>Можно сказать естественнее:</span> <span lang="en">${esc(st.better)}</span>${sayBtn(st.better)}</p>` : ''}</section>` : ''}${w.life ? `<section><h3>${txt(w.life.when || 'Фраза для жизни')}</h3><p class="hc-l" lang="en">${esc(w.life.en)}${sayBtn(w.life.en)}</p><p class="hc-r">${txt(w.life.ru)}</p></section>` : ''}${hard.length || st.x || w.life ? '' : `<p class="hq-s">${txt(`${t.ru} начнёт следующий урок с новой темы.`)}</p>`}</div>`;
+    P.w.innerHTML = `<div class="hq hc">${hard.length ? `<section><h3>Прочитай вслух: это далось не сразу</h3><ul>${hard.map(x => `<li><p lang="en">${sayLine(x.en)}</p>${x.ru ? `<p>${txt(x.ru)}</p>` : ''}</li>`).join('')}</ul></section>` : ''}${st.x && w.text ? `<section><h3>Твой текст${arrOf(st.fixes).length ? ' после правки' : ''}</h3><p class="ht-r" lang="en">${markedText(st)}</p>${st.better ? `<p class="hc-b"><span>Можно сказать естественнее:</span> <span lang="en">${esc(st.better)}</span>${sayBtn(st.better)}</p>` : ''}</section>` : ''}${w.life ? `<section><h3>${txt(w.life.when || 'Фраза для жизни')}</h3><p class="hc-l" lang="en">${esc(w.life.en)}${sayBtn(w.life.en)}</p><p class="hc-r">${txt(w.life.ru)}</p></section>` : ''}${hard.length || st.x || w.life ? '' : `<p class="hq-s">${txt(`${t.ru} начнёт следующий урок с новой темы.`)}</p>`}</div>`;
     P.okNow = true;
     P.part = 1;
     P.go('Готово');
