@@ -32,7 +32,7 @@ You [aren't|isn't|don't] late.=Ты не опаздываешь.
 [What|Who|How] is your name?=Как тебя зовут?
 [Where|What|Who] are you from?=Откуда ты?
 [How|What|How many] old is your brother?=Сколько лет твоему брату?
-[Who|What|~Where] is that man?=Кто этот мужчина?
+[Who|What|Whose] is that man?=Кто этот мужчина?
 What [is|are|does] your phone number?=Какой у тебя номер телефона?
 How [are|is|do] your parents?=Как твои родители?
 When [is|are|does] your birthday?=Когда у тебя день рождения?
@@ -71,7 +71,7 @@ Is [that|those|these] your car over there?=Вон там твоя машина?
 @my
 ! My – мой, your – твой, his – его, her – её, our – наш, their – их. Для одного предмета и для многих слово одно.
 [Her|His|She] name is Lena.=Её зовут Лена.
-[His|He|Her] brother is a pilot.=Его брат лётчик.
+[His|He|Him] brother is a pilot.=Его брат лётчик.
 This is [our|we|us] house.=Это наш дом.
 What's [your|you|yours] address?=Какой у тебя адрес?
 [Their|They|Them] children are at school.=Их дети в школе.
@@ -100,13 +100,13 @@ It's quite [cheap|cheaply|a cheap].=Это довольно дёшево.
 This is my [sister|brother|uncle], she's a nurse.=Это моя сестра, она медсестра.
 My grandparents [are|is|have] seventy.=Моим бабушке и дедушке семьдесят лет.
 My [aunt|uncle|nephew] is my mother's sister.=Моя тётя – сестра моей мамы.
-What does your father [do|does|~make]?=Кем работает твой отец?
+What does your father [do|does|doing]?=Кем работает твой отец?
 We [have|are|has] two daughters and a son.=У нас две дочери и сын.
 @lost
 ! Сначала размер, потом цвет: a small black bag.
 I can't [find|search|look] my wallet.=Не могу найти кошелёк.
 My bag is [small and black|small black and|a small black].=Моя сумка маленькая и чёрная.
-What [colour|size|day] is it?=Какого она цвета?
+What [colour|size|day] is your bag, red or blue?=Какого цвета твоя сумка, красного или синего?
 There's a phone [inside|into|out].=Внутри телефон.
 Is this umbrella [yours|your|you]?=Это твой зонт?
 @ps
@@ -153,7 +153,7 @@ We [often go|often goes|are often go] to the cinema.=Мы часто ходим 
 How [often|many|usually] do you train?=Как часто ты тренируешься?
 I go running [twice|two|second] a week.=Я бегаю два раза в неделю.
 He [usually|usual|is usually] has breakfast at eight.=Обычно он завтракает в восемь.
-They clean the flat [every|~all|always] Saturday.=Они убирают квартиру каждую субботу.
+They clean the flat [every|ever|always] Saturday.=Они убирают квартиру каждую субботу.
 @time
 ! At – про часы: at six. On – про дни: on Monday. In – про месяцы и части дня: in May, in the morning.
 The meeting is [on|at|in] Monday.=Встреча в понедельник.
@@ -173,10 +173,10 @@ I like my job [because|so|but] it's interesting.=Мне нравится моя 
 @week
 ! On Saturdays – каждую субботу, on Saturday – в эту субботу.
 [On|At|In] Saturdays I see my parents.=По субботам я вижусь с родителями.
-I go to the gym [before|after|until] work.=Я хожу в спортзал до работы.
-First I check my email, [then|before|after] I call clients.=Сначала я проверяю почту, потом звоню клиентам.
+I go to the gym [before|ago|first] work.=Я хожу в спортзал до работы.
+First I check my email, [then|than|that] I call clients.=Сначала я проверяю почту, потом звоню клиентам.
 We stay at home [at|in|by] the weekend.=На выходных мы дома.
-What do you do [after|before|at] work?=Что ты делаешь после работы?
+What do you do [after|ago|then] work?=Что ты делаешь после работы?
 @some
 ! A – для одного предмета, some – в утверждении, any – в вопросе и отрицании.
 We don't have [any|some|a] milk.=У нас нет молока.
@@ -202,11 +202,11 @@ How [much|many|big] is a kilo of apples?=Сколько стоит килогр�
 Would you [like|likes|to like] some water?=Хотите воды?
 We'd like [to pay|pay|paying] by card.=Мы хотели бы заплатить картой.
 Could I [have|has|to have] a knife, please?=Можно мне нож, пожалуйста?
-What [would|~do|are] you like to order?=Что вы хотите заказать?
+What [would|are|does] you like to order?=Что вы хотите заказать?
 I [like|would like|liking] coffee, I drink it every day.=Я люблю кофе и пью его каждый день.
 @cafe
 ! Счёт – the bill. Столик на двоих – a table for two.
-Can we have the [bill|~list|~price], please?=Можно счёт, пожалуйста?
+Can we have the [bill|pay|paying], please?=Можно счёт, пожалуйста?
 A table [for|on|to] two, please.=Столик на двоих, пожалуйста.
 What's [in|on|into] this salad?=Что в этом салате?
 Excuse me, my soup is [cold|colder|coldly].=Извините, мой суп холодный.
@@ -236,13 +236,13 @@ How many rooms [are|is|does] there?=Сколько там комнат?
 [There is|It is|They are] a cat on the sofa.=На диване кошка.
 @place
 ! On – на, in – в, under – под, next to – рядом, between – между, behind – за, opposite – напротив.
-Your keys are [under|on|in] the sofa.=Твои ключи под диваном.
+Your keys are [under|between|into] the sofa.=Твои ключи под диваном.
 The lamp is [next to|next|between] the bed.=Лампа рядом с кроватью.
-The bank is [between|behind|under] the café and the school.=Банк между кафе и школой.
+The bank is [between|next|into] the café and the school.=Банк между кафе и школой.
 There's a mirror [on|in|at] the wall.=На стене зеркало.
-The cat is [behind|in front of|on] the door.=Кошка за дверью.
+The cat is [behind|between|into] the door.=Кошка за дверью.
 The bus stop is [opposite|between|on] the hotel.=Остановка напротив отеля.
-The milk is [in|on|at] the fridge.=Молоко в холодильнике.
+The milk is [in|at|to] the fridge.=Молоко в холодильнике.
 @imper
 ! Просьба начинается сразу с глагола, запрет – с don't: Wait! Don't wait!
 [Turn|Turns|Turning] left at the bank.=У банка поверни налево.
@@ -255,7 +255,7 @@ Don't [worry|worries|to worry].=Не волнуйся.
 @flat
 ! Этаж – с on: on the third floor.
 Is there a [washing machine|machine washing|wash machine]?=Там есть стиральная машина?
-How much is it [for|on|in] a week?=Сколько это стоит на неделю?
+How much is it [for|on|by] a week?=Сколько это стоит на неделю?
 Can I [smoke|smoking|to smoke] in the flat?=В квартире можно курить?
 The flat is [on|in|at] the third floor.=Квартира на третьем этаже.
 What [time|hour|clock] is check-in?=Во сколько заселение?
@@ -264,7 +264,7 @@ What [time|hour|clock] is check-in?=Во сколько заселение?
 Go [straight on|direct on|straightly] and turn right.=Иди прямо и поверни направо.
 How do I [get|come|arrive] to the station?=Как мне добраться до вокзала?
 It's [on|in|at] the left, next to the bank.=Это слева, рядом с банком.
-How [far|~long|much] is it from here?=Как далеко это отсюда?
+How [far|away|distance] is it from here?=Как далеко это отсюда?
 Take the second street [on|in|at] the right.=Поверни на вторую улицу справа.
 @town
 ! Near – сразу с местом, без to: near my house.
@@ -375,7 +375,7 @@ I like your [trousers|trouser|a trousers].=Мне нравятся твои бр
 The man [in|on|at] the black jacket is my boss.=Мужчина в чёрной куртке – мой начальник.
 @call
 ! По телефону говорим This is Tom, а не I am Tom.
-Can I speak [to|for|at] Emma, please?=Можно поговорить с Эммой?
+Can I speak [to|at|on] Emma, please?=Можно поговорить с Эммой?
 Hi, Kate, [this|here|I] is Tom.=Привет, Кейт, это Том.
 Can I [take|make|do] a message?=Что ей передать?
 Can you call me [back|return|behind] later?=Можешь перезвонить мне позже?
@@ -429,7 +429,7 @@ How long does it [take|need|go]?=Сколько времени это займё
 A [return|back|turn] ticket to Bath, please.=Билет до Бата туда и обратно, пожалуйста.
 What time [does|is|do] the next train leave?=Во сколько отправляется следующий поезд?
 I go to work [by|on|with] bus.=Я езжу на работу на автобусе.
-Which [platform|~place|~road] does it leave from?=С какой платформы он отправляется?
+Which [platform|perron|way] does it leave from?=С какой платформы он отправляется?
 @bio
 ! Родиться – was born, вырасти – grew up, пожениться – got married.
 My parents [grew|grow|growed] up in a small town.=Мои родители выросли в маленьком городе.

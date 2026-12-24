@@ -45,9 +45,9 @@ It was a blessing in [disguise|mask|secret].=Не было бы счастья, 
 ! Смотреть на вещи одинаково – see eye to eye.
 We don't always see eye to [eye|face|eyes].=Мы не всегда сходимся во взглядах.
 The generation [gap|hole|space] is wider than ever.=Пропасть между поколениями шире, чем когда-либо.
-I take [after|over|from] my grandmother.=Я пошёл в бабушку.
+I take [after|over|behind] my grandmother.=Я пошёл в бабушку.
 They were [brought|grown|carried] up to respect their elders.=Их воспитали в уважении к старшим.
-Old habits die [hard|hardly|slow].=От старых привычек трудно избавиться.
+Old habits die [hard|hardly|heavy].=От старых привычек трудно избавиться.
 @inversion
 ! Never, rarely, not only, only then в начале фразы – и дальше порядок вопроса: Never have I seen…
 Never [have I seen|I have seen|I saw have] such a view.=Никогда ещё я не видел такого вида.
@@ -80,7 +80,7 @@ Even worse [was|were|it was] the food.=Ещё хуже была еда.
 I'm asking you to [do|make|be] just one thing.=Я прошу вас сделать только одно.
 Let me [take|put|make] you back to 1969.=Давайте вернёмся в 1969 год.
 Now is the time to [act|action|be act].=Пришло время действовать.
-If there's one thing I want you to take [away|out|off], it's this.=Если вы запомните только одно, пусть это будет вот что.
+If there's one thing I want you to take [away|out of|away of], it's this.=Если вы запомните только одно, пусть это будет вот что.
 It speaks [volumes|books|loudness].=Это говорит о многом.
 @critic
 ! Блестяще снято, но слабо написано – beautifully shot but poorly written.
@@ -262,7 +262,7 @@ Quite [frankly|frank|franky], I don't care.=Откровенно говоря, �
 [Needless|No need|Unneeded] to say, she was furious.=Само собой, она была в ярости.
 @ellipsis
 ! Не повторяем то, что ясно: We're going to. If so. I'd love to. The former – первый, the latter – второй.
-We haven't told him, but we're [going to|going|going to do].=Мы ему ещё не сказали, но собираемся.
+We haven't told him, but we're [going to|go to|going to do].=Мы ему ещё не сказали, но собираемся.
 Would you like to join us? – I'd love [to|it|to do].=Хочешь с нами? – С удовольствием.
 Is it open? If [not|no|don't], we'll go home.=Открыто? Если нет, пойдём домой.
 I need a pen. Have you got [one|it|some one]?=Мне нужна ручка. У тебя есть?
@@ -321,13 +321,13 @@ I didn't understand [what|that|which] he said.=Я не понял, что он �
 [However|Whatever|No matter] hard I try, I can't remember.=Как я ни стараюсь, не могу вспомнить.
 @intens
 ! У сильных слов свои усилители: utterly useless, deeply sorry, highly unlikely, bitterly disappointed.
-We're [deeply|~highly|strongly] grateful to you.=Мы глубоко вам благодарны.
+We're [deeply|strongly|heavily] grateful to you.=Мы глубоко вам благодарны.
 It's [highly|deeply|utterly] unlikely that he'll come.=Крайне маловероятно, что он придёт.
 This map is [utterly|deeply|highly] useless.=Эта карта совершенно бесполезна.
-I was [bitterly|~highly|utterly of] disappointed.=Я был горько разочарован.
-She's [absolutely|~very|highly] furious.=Она просто в ярости.
+I was [bitterly|bitter|utterly of] disappointed.=Я был горько разочарован.
+She's [absolutely|highly|much] furious.=Она просто в ярости.
 It's a [thought-provoking|thinking-provoke|thought-provoked] film.=Это фильм, который заставляет задуматься.
-I [strongly|hardly|heavily] recommend this book.=Я настоятельно рекомендую эту книгу.
+I [strongly|hard|heavily] recommend this book.=Я настоятельно рекомендую эту книгу.
 @wild
 ! Время на исходе – We're running out of time.
 We're running out [of|from|off] time to act.=У нас остаётся всё меньше времени, чтобы действовать.
@@ -368,7 +368,7 @@ They finally [reached|came|arrived] an agreement.=Они наконец приш
 She's [fluent|fluently|flowing] in four languages.=Она свободно говорит на четырёх языках.
 He [made|did|took] every effort to help.=Он приложил все усилия, чтобы помочь.
 I have no [recollection|remember|memorise] of it.=Я совершенно этого не помню.
-The situation [calls|asks|~cries] for quick action.=Ситуация требует быстрых действий.
+The situation [calls|asks|demands] for quick action.=Ситуация требует быстрых действий.
 @family
 ! Одно слово – целая семья: sense, sensible, sensitive, nonsense, senseless.
 There's no [sense|sensible|sensing] in arguing.=Спорить нет смысла.
@@ -407,7 +407,7 @@ I didn't say HE took it, I said his [brother|he|himself] did.=Я не говор
 I DID lock the door, so stop [asking|to ask|ask].=Я ЗАПЕР дверь, так что хватит спрашивать.
 It's not WHAT you say, it's [how|that|what] you say it.=Дело не в том, ЧТО ты говоришь, а в том, как.
 Oh, [great|greatly|grand of]! Another meeting.=О, чудесно! Ещё одно совещание.
-I like the FILM, just not the [book|movie|cinema].=ФИЛЬМ мне нравится, а вот книга нет.
+I like the FILM, just not the [book|movie|film].=ФИЛЬМ мне нравится, а вот книга нет.
 Are you SURE? – Quite [sure|surely|surest].=Ты УВЕРЕН? – Вполне.
 @accents
 ! В Британии lift, flat, lorry, в Америке elevator, apartment, truck.
@@ -510,7 +510,7 @@ The law is open to [interpretation|interpreting|interpret].=Этот закон 
 No one is [above|over|up] the law.=Никто не стоит выше закона.
 He was let [off|out of|away] with a warning.=Его отпустили с предупреждением.
 Ignorance of the law is no [excuse|excusing|reason of].=Незнание закона не освобождает от ответственности.
-It violates basic human [rights|right|laws].=Это нарушает основные права человека.
+It violates basic human [rights|right|righteous].=Это нарушает основные права человека.
 @progress
 ! Изменить то, как мы живём – change the way we live.
 It could change the [way|how|method] we live.=Это может изменить нашу жизнь.
@@ -537,7 +537,7 @@ Home is [where|there|what] the heart is.=Дом там, где сердце.
 I've [been|being|am] here for two years.=Я здесь уже два года.
 Could you explain [it to me|me it|me] again?=Объясни мне это ещё раз, пожалуйста.
 I look forward to [hearing|hear|heard] from you.=Жду вашего ответа.
-She didn't say when she [would|will|is] come.=Она не сказала, когда придёт.
+She didn't say when she [would|was|is] come.=Она не сказала, когда придёт.
 It depends [on|from|of] the price.=Это зависит от цены.
 I have a lot of [work|works|jobs of] to do.=У меня много работы.
 He [suggested going|suggested to go|suggested me to go] by car.=Он предложил поехать на машине.
