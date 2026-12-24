@@ -24,11 +24,11 @@ PAPER.meet = {
     if (!el) { if (w === undefined) return; return this.play(P, i + 1, wait, one); }
     this.t = setTimeout(() => {
       if (Say.no) return;
-      const off = () => { if (this.n !== n) return; el.classList.remove('on'); P.pulse(false); if (!one) this.play(P, i + 1, 900); };
-      Say.say(w.en.replace(/ – /g, ', '), 0.9, off).then(ok => { if (ok && this.n === n && Say.u) { el.classList.add('on'); P.pulse(true); } });
+      const off = () => { if (this.n !== n) return; el.classList.remove('on'); if (!one) this.play(P, i + 1, 900); };
+      Say.say(w.en.replace(/ – /g, ', '), 0.9, off).then(ok => { if (ok && this.n === n && Say.u) el.classList.add('on'); });
     }, wait);
   },
-  hush(P) { this.n = (this.n || 0) + 1; clearTimeout(this.t); Say.stop(); P.pulse(false); for (const x of P.w.querySelectorAll('.hm.on')) x.classList.remove('on'); },
+  hush(P) { this.n = (this.n || 0) + 1; clearTimeout(this.t); Say.stop(); for (const x of P.w.querySelectorAll('.hm.on')) x.classList.remove('on'); },
   hint(P) { this.play(P, 0, 0); },
   ready: () => true,
   go(P) { P.o.step(P.T, 0, 1, '', false); P.fin = true; P.marks(); P.next(); },
@@ -84,9 +84,6 @@ PAPER.fit = {
   ...PAPER.form, exact: false, name: 'В предложении', ask: 'Впиши слово', min: 3, mine: L => L.st === 'bad',
   test(L) { const x = PAPER.form.test.call(this, L), q = L.q; return x.ok ? x : { ...x, near: wordForms(q.w.en).some(f => weigh(x.v, f).ok) ? 'Слово верное. Здесь нужна другая его форма.' : twinOf(x.v, { en: q.en, ru: q.ru }) }; }
 };
-HUES.meet = HUES.words;
-HUES.mean = HUES.tf;
-HUES.verbs = HUES.fit = HUES.form;
 
 // ---------- which sheets ----------
 // a word of a set or of the dictionary as a line; w: whose it is
@@ -177,7 +174,7 @@ const Again = {
   },
   lay(tasks, at, over) {
     const me = this.now, p = me.paper = new Paper({
-      title: me.title, sub: me.sub, look: lookNow(), t: teacher(), dock: 'words', last: 'Готово', final: true, pass: 'Не помню',
+      title: me.title, sub: me.sub, t: teacher(), dock: 'words', last: 'Готово', final: true, pass: 'Не помню',
       how: T => T.how || [],
       draft: T => T.d || null,
       keep: (T, x) => { T.d = x; },

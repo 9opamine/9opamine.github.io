@@ -135,7 +135,7 @@ const Quiz = {
     const { how, key } = this, train = how === 'train', L = [...new Set(this.qs.map(q => q[0]))], me = this;
     const p = this.paper = new Paper({
       title: how === 'check' ? 'Проверка' : this.name(), sub: how === 'check' ? modOf(key).t : how === 'exam' ? (LV_NAME[key.slice(0, 2)] || '') : L.length < 3 ? L.map(k => nameOf(topicOf(k))).join(', ') : 'Пройденное',
-      look: lookNow(), t: teacher(), dock: 'plan', last: 'Готово', final: true, strict: !train, tries: train ? 0 : 1,
+      t: teacher(), dock: 'plan', last: 'Готово', final: true, strict: !train, tries: train ? 0 : 1,
       how: T => T.n.map(i => { const a = this.list[i]; return a ? a[2] || (a[0] ? 1 : 3) : 0; }),
       // what has been begun is kept by questions
       draft: T => ({ v: T.n.map(i => (this.begun[i] || [])[0]), t: T.n.map(i => (this.begun[i] || [])[1] || 0) }),
@@ -195,6 +195,6 @@ const Score = {
   },
   wrong({ key, i, k, said }) {
     const x = bankOf(key).list[i], one = k !== 'build' && k !== 'ear' && !(k === 'type' && nWords(said) > nWords(x.o[0]) + 1), d = !one && said ? wordDiff(said, saidWith(x)) : null, no = said && one ? `<del>${esc(said)}</del> ` : '';
-    return `<p class="qz-e" lang="en">${d ? diffHTML(d, 'del') : twoLines(`${esc(x.a)}${no}<b>${esc(x.o[0])}</b>${esc(x.z)}`)}${sayBtn(saidWith(x))}</p><p class="qz-u">${twoLines(esc(x.ru))}</p>`;
+    return `<p class="qz-e" lang="en">${d ? diffHTML(d, 'del') : twoLines(`${esc(x.a)}${no}<b>${esc(x.o[0])}</b>${esc(x.z)}`)}${sayBtn(saidWith(x))}${ruBtn(x.ru)}</p>${hqRu(x.ru)}`;
   }
 };

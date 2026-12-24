@@ -38,7 +38,7 @@ const Say = {
 if (window.speechSynthesis) try { speechSynthesis.getVoices(); } catch {}
 const sayBtn = (x, cls = '') => `<button class="ib spk ${cls}" type="button" data-act="say" data-v="${esc(x)}" aria-label="Прослушать: ${esc(x)}">${IC.vol}</button>`;
 // the loudspeaker never stands alone on a line: it goes with the last word
-const sayLine = x => { const h = esc(x), i = h.lastIndexOf(' ') + 1; return `${h.slice(0, i)}<span class="nb">${h.slice(i)}${sayBtn(x)}</span>`; };
+const sayLine = (x, more = '') => { const h = esc(x), i = h.lastIndexOf(' ') + 1; return `${h.slice(0, i)}<span class="nb">${h.slice(i)}${sayBtn(x)}${more}</span>`; };
 
 // two more marks of the felt pen: a word or a letter is missing here
 Object.assign(Pen.kinds, {

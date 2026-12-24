@@ -37,7 +37,6 @@ PAPER.rule = {
         if (!ok) { this.hush(P); return P.note(P.L[0], 'На этом устройстве нет английского голоса.'); }
         this.d.setAttribute('data-on', '');
         for (const l of L) l.el.classList.toggle('on', l === L[i]);
-        P.pulse(true);
       });
     };
     next(0);
@@ -48,7 +47,6 @@ PAPER.rule = {
     if (!this.on) return;
     this.on = false;
     Say.stop();
-    P.pulse(false);
     const b = $('[data-act=th-hear]', P.w);
     if (b) b.setAttribute('aria-pressed', 'false');
     this.d.removeAttribute('data-on');
@@ -72,9 +70,6 @@ PAPER.sum = {
   go(P) { P.o.step(P.T, 0, 1, '', false); P.fin = true; P.marks(); P.o.end(P); },
   stop(P) { P.el.removeAttribute('data-still'); }
 };
-HUES.rule = HUES.sum = HUES.text;
-HUES.mix = HUES.gap;
-HUES.turn = HUES.trans;
 // the line of a drawing that says it all
 function briefly(p) {
   if (!p.f) return '';
@@ -128,7 +123,7 @@ const Primer = {
   lay(tasks, at) {
     const T = theoryOf(this.key), ls = topicOf(this.key), lv = ls.level;
     const p = this.paper = new Paper({
-      title: ls.rule || ls.t, sub: 'Теория', look: lookNow(), t: teacher(), dock: 'plan', last: 'Дальше', final: true, long: true, pass: 'Не знаю',
+      title: ls.rule || ls.t, sub: 'Теория', t: teacher(), dock: 'plan', last: 'Дальше', final: true, long: true, pass: 'Не знаю',
       how: T => T.how || [],
       draft: T => T.d || null,
       keep: (T, x) => { T.d = x; },
