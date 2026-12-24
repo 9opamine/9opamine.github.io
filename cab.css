@@ -444,6 +444,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* a low strip over the dictionary, the list begins right under it */
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-p{height:auto;grid-template:auto/auto minmax(0,1fr) auto;align-items:center;column-gap:15px;padding:62px 14px 15px 21px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-o{container-type:normal}
+/* the drawn mark takes no place here: Safari gives a picture without a width 300 px, and nothing is left for the words */
+.cab[data-s=words]:not([data-f]) .cb-o>.en-m{position:absolute;inset:0;margin:auto}
 .cab:not([data-w])[data-s=words]:not([data-f])[data-m=glass] .cb-o{width:86px;height:86px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age{font-size:clamp(76px,23vw,96px)}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-q{justify-items:start;padding:0;text-align:left}

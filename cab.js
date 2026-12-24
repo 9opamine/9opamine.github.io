@@ -12,7 +12,7 @@ function swapText(el, x, still = false, z = null) {
   x = String(x);
   if (!el || el._x === x) return;
   // «|» ends a line, and what stands after it is strong
-  const words = (x, calm) => { const s = document.createElement('span'); let n = 0; s.className = 'sx' + (calm ? ' still' : ''); s.innerHTML = hang(x).split('|').map((l, k) => l && l.split(' ').map(w => `<i${k ? ' class="b"' : ''} style="--w:${n++}">${esc(w)}</i>`).join(' ')).filter(Boolean).join(' <br>'); return s; };
+  const words = (x, calm) => { const s = document.createElement('span'); let n = 0; s.className = 'sx' + (calm ? ' still' : ''); s.innerHTML = hang(x).split('|').map((l, k) => l && l.split(' ').filter(Boolean).map(w => `<i${k ? ' class="b"' : ''} style="--w:${n++}">${esc(w)}</i>`).join(' ')).filter(Boolean).join(' <br>'); return s; };
   // the words that have come with the page go in the same way
   if (el.firstChild && !el.querySelector('.sx')) { el._x = el.textContent; if (el._x === x) return; el.replaceChildren(words(el._x, true)); }
   const was = el.querySelector('.sx:not(.go)'), calm = still || el._x == null || calmMotion(), s = words(x, calm);
