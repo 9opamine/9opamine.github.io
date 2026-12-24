@@ -258,7 +258,7 @@ function workPaper(rep) {
     },
     ask: (T, L, x) => { const q = L.q || T.q[0], h = hardOf(T, L.q ? L.i : L.now || 0) || {}; return helpText(rep.level, T, { ru: h.ru, said: q.said, answer: h.en }, x); },
     mine: (P, L) => mineOk(P, L, x => rep.hwk.doubt.push(x)),
-    close: () => { if (inside()) Cab.open('work'); else renderHome(); },
+    close: () => Nav.back(() => { if (inside()) Cab.open('work'); else renderHome(); }),
     end: P => workEnd(P),
     review: P => P.open('cap'),
     again: (at, over) => { if (!Work || Work.rep !== rep) return; const p = Work.paper = workPaper(rep); p.fill(partsOf(rep.hwk)); if (over) workEnd(p, true); else p.open(at, true); }

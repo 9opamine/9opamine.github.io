@@ -351,7 +351,7 @@ const Cab = {
   // how far the list has gone when the strip over it is at its lowest
   low() { const c = getComputedStyle($('#cb-w')); return Math.max(0, parseFloat(c.marginTop) - parseFloat(c.top)) || 0; },
   // the address remembers the part that is open; deep: the way back leads to the part before
-  note(sub, deep) { const h = Nav.paths[S.screen], to = h + (sub === 'topics' ? '' : '/' + sub); if (PREVIEW || !h || location.hash === to) return; try { history[deep ? 'pushState' : 'replaceState']({ s: S.screen, sub, deep: !!deep }, '', location.pathname + location.search + to); } catch {} },
+  note(sub, deep) { const h = Nav.paths[S.screen], p = deep ? 1 : (history.state || {}).p, to = h + (sub === 'topics' ? '' : '/' + sub); if (PREVIEW || !h || location.hash === to) return; try { history[deep ? 'pushState' : 'replaceState']({ s: S.screen, sub, deep: !!deep, p }, '', location.pathname + location.search + to); } catch {} },
   // the names of the parts, over the list
   head(now, lag = 0) {
     const w = $('#cb-w'), p = pageOf(this.s), list = p.subs ? p.subs() : [], tool = p.tool ? p.tool() : '', k = this.s + list.map(x => x[0]).join() + (tool ? '+' : '');
@@ -669,13 +669,13 @@ const PlanPage = {
   subs: () => [...LV.map(l => [l, l]), ...(S.history.some(h => !h.trial) ? [['done', 'Итоги']] : [])],
   get at() { return this.lv; },
   start(sub) {
-    // back from the theory of a lesson: to its row
-    const back = topicOf(this.want);
+    // back from the theory of a lesson, or from its results: to its row
+    const want = this.want, back = topicOf(want);
     this.want = '';
     this.lv = this.subs().some(x => x[0] === sub) ? sub : back ? back.level : courseLevel() || 'A1';
     this.own = '';
     this.stand();
-    const x = this.st && this.lv === (courseLevel() || 'A1') ? upNext() : {}, k = back && back.level === this.lv ? back.key : x.lesson ? x.lesson.key : x.check ? x.check.key : x.exam ? x.exam + '!' : '';
+    const x = this.st && this.lv === (courseLevel() || 'A1') ? upNext() : {}, k = this.lv === 'done' ? want : back && back.level === this.lv ? back.key : x.lesson ? x.lesson.key : x.check ? x.check.key : x.exam ? x.exam + '!' : '';
     this.show((this.groups.find(m => m.key === k || m.list.some(x => x.key === k)) || this.groups.find(m => !m.ok) || this.groups[0] || {}).key || '', k);
   },
   // the level as it stands, by its modules; what is missing from earlier levels stands before them
@@ -731,9 +731,9 @@ const PlanPage = {
   },
   light() {
     // before the first lesson there is no level: every row can be looked at, and all of them lead to that lesson
-    const x = this.one || {}, go = S.trial ? { x: x.ok ? 'Пройти ещё раз' : 'Начать урок', act: 'pl-go', soft: !!x.ok } : { x: 'Первый урок', act: 'start' }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
-    if (x.h) { const k = arrOf(x.h.added).length; if (!Cab.wide) return { h: `|${minOf(x.h.min)}`, a: k ? `${k} ${nWord(k, 'новое слово', 'новых слова', 'новых слов')}` : '', show: 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] }; }
-    if (x.h) return { h: `|${x.t}`, a: `${whenOf(x.h.at)}, ${minOf(x.h.min)}`, show: Cab.wide ? 'glass' : 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] };
+    const x = this.one || {}, was = x.key && S.history.find(h => h.key === x.key), sum = was ? [{ x: 'Итоги урока', act: 'open', v: String(was.at) }] : [], go = S.trial ? { x: x.ok ? was && Cab.wide ? 'Ещё раз' : 'Пройти ещё раз' : 'Начать урок', act: 'pl-go', soft: !!x.ok } : { x: 'Первый урок', act: 'start' }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
+    if (x.h) { const k = arrOf(x.h.added).length; if (!Cab.wide) return { h: `|${minOf(x.h.min)}`, a: k ? `${k} ${nWord(k, 'новое слово', 'новых слова', 'новых слов')}` : '', show: 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(x.h.at) }] }; }
+    if (x.h) return { h: `|${x.t}`, a: `${whenOf(x.h.at)}, ${minOf(x.h.min)}`, show: Cab.wide ? 'glass' : 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(x.h.at) }] };
     if (x.to) return { h: 'Последние уроки|дались тяжело', show: ball, b: [{ x: `Перейти на\u00a0${x.to}`, act: 'pl-shift', v: x.to }] };
     if (x.up) return { h: 'Уровень даётся|легко', a: `Три урока подряд почти без ошибок. Сдай экзамен, и\u00a0откроется ${LV[LV.indexOf(this.lv) + 1]}`, show: ball, b: [{ x: 'Начать экзамен', act: 'test', v: this.lv + '!' }] };
     if (x.check) {
@@ -743,7 +743,7 @@ const PlanPage = {
     if (x.exam) { const up = LV[LV.indexOf(x.exam) + 1], half = halfTest(x.key); return { h: Cab.wide ? `Экзамен|уровня ${x.exam}` : `|${EXAM_LEN}\u00a0заданий по\u00a0всему уровню`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? `Сдано на\u00a0${percent(this.st.exam.k.v, 1)}` : `${capital(Cab.wide ? `${EXAM_LEN}\u00a0заданий, ${testTime(x.key)}` : testTime(x.key))}. ${up ? `Дальше откроется ${up}` : 'Это последний уровень'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить экзамен' : x.ok ? 'Сдать ещё раз' : 'Начать экзамен', act: 'test', v: x.key, soft: x.ok && !half }] }; }
     if (x.lock) return { h: x.say ? `|${x.say[0]}` : `${Cab.wide ? 'Урок' : ''}|${Cab.wide ? 'на' : 'Урок на'}\u00a0твою тему`, en: !!x.say, a: this.when(x), show: ball, b: [next] };
     if (x.key === '+') return { h: this.own ? `|${capital(this.own)}` : 'О\u00a0чём|поговорим?', a: 'Правило, слова и\u00a0задания подберём под\u00a0твою тему', show: ball, b: [{ ...go, off: this.own.length < 3 }] };
-    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [go, ...(hasTheory(x) ? [{ x: 'Теория', act: 'theory', v: x.key }] : []), ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Практика', act: 'test', v: '=' + x.key }] : [])] };
+    return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [...(x.ok && was ? [...sum, { ...go, soft: false }] : [go, ...sum, ...(hasTheory(x) ? [{ x: 'Теория', act: 'theory', v: x.key }] : [])]), ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Практика', act: 'test', v: '=' + x.key }] : [])] };
   },
   // a check that has been left
   left(h) { const n = h.qs.length - halfDone(h); return `Осталось ${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')} из\u00a0${h.qs.length}`; },

@@ -61,7 +61,7 @@ function openTheory(key) {
   const lv = key.slice(0, 2), put = () => { if (theoryOf(key)) Primer.open(key); else Cab.open('plan', lv); };
   if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
-const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
+const openReport = (rep, fresh = false, sub = '') => openPart(loadReport, () => Recap.show(rep, fresh, sub), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
 // the numbers of the owner. Whose page this is, the server knows: for everybody else the address is the main page, and nothing more is loaded
 function openOwner() {
@@ -110,7 +110,8 @@ const ACT = {
   'gate-text'() { Gate.leave(true); },
   wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, b.dataset.ex || '', null, b.dataset.set); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
   'sheet-close'() { hideVeil(); },
-  open(b, v) { const h = S.history[Number(v)]; if (h) { openReport(h); toTop(); } },
+  // the results of a lesson, by the time it was given; the plan will stand at this lesson when the student comes back
+  open(b, v) { const h = S.history.find(x => String(x.at) === v) || S.history[Number(v)]; if (!h) return; if (Cab.s === 'plan') PlanPage.want = PlanPage.lv === 'done' ? 'h' + h.at : h.key; openReport(h); toTop(); },
   // homework: the last one or that of an earlier lesson, from the beginning or one of its tasks
   hw(b, v) { openHomework(lastWork(), v); },
   work(b, v) { openHomework(S.history.find(h => String(h.at) === v)); },

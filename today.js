@@ -41,8 +41,14 @@ const Today = {
     const g = Diary.goal(), t = Diary.sec(Date.now()), m = Math.floor(t / 60);
     return this.tile('work', 'Цель дня', { act: 'cab', v: 'stat', sub: 'prog', cls: t >= g ? 'ok' : '', say: `Цель дня: ${m} из ${g / 60} минут. К статистике`, html: this.num(m, `из\u00a0${g / 60}<br>минут`) + this.ring(`<svg class="td-o" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="94"/>${m ? `<circle class="on" r="94" pathLength="1" style="--p:${Math.min(1, t / g).toFixed(3)}"/>` : ''}</svg>`, t >= g ? IC.check : '') });
   },
-  // the last lessons: what was right at the first try
+  get last() { return !!S.history[0] && Date.now() - S.history[0].at < 3 * DAY; },
+  // For a few days what the last lesson has left: its synopsis, mistakes and words. Later the last lessons: what was right at the first try
   stat() {
+    const h = S.history[0];
+    if (this.last) {
+      const n = h.total || 0, k = Math.min(n, h.right || 0), name = h.trial ? 'Первый урок' : nameOf(h);
+      return this.tile('stat', 'Итоги', { act: 'open', v: h.at, say: `Прошлый урок: ${esc(name)}. ${n ? `Верно ${k} из ${n}. ` : ''}К итогам, конспекту и ошибкам`, html: (n ? this.num(k, `из\u00a0${n}<br>верно`) : this.num(h.min, `${nWord(h.min, 'минута', 'минуты', 'минут')}<br>разговора`)) + (n ? this.foot(hang(esc(name)), k, n) : `<div class="ds-f"><p class="ds-s">${hang(esc(name))}</p></div>`) });
+    }
     const L = S.past.filter(p => !p.trial).map(Diary.first).filter(x => x[1] > 0).slice(0, 10).reverse();
     if (L.length < 2) return this.level();
     const v = Math.round(L.reduce((a, x) => a + x[0], 0) / L.reduce((a, x) => a + x[1], 0) * 100);
@@ -108,7 +114,9 @@ const Today = {
     const few = !Cab.wide && !S.dict.length && !WordsPage.verb, end = [this.stat(), this.weak()], mod = Cab.wide ? '' : this.plan();
     // before the first lesson, and before one on a topic of the student's own, there is no module: its place goes to the level
     const lone = Cab.wide || mod ? '' : end[0].includes('<h2>Уровень') ? 'lev' : 'yes';
-    return `<div class="ds" id="ds"${few ? ' data-few' : ''}${lone ? ` data-lone="${lone}"` : end.every(x => x.includes('ds-f"')) ? ' data-two' : ''}>${[this.row(), few ? '' : this.rep(), this.work(), this.fresh(), end[0], this.day(), end[1], mod].join('')}</div>`;
+    // what the last lesson has left stands first on a phone, beside its homework
+    const last = !Cab.wide && this.last;
+    return `<div class="ds" id="ds"${few ? ' data-few' : ''}${last ? ` data-last${mod ? '' : ' data-lone'}` : lone ? ` data-lone="${lone}"` : end.every(x => x.includes('ds-f"')) ? ' data-two' : ''}>${[this.row(), few ? '' : this.rep(), this.work(), this.fresh(), end[0], this.day(), end[1], mod].join('')}</div>`;
   },
   // on a computer the light lies among the tiles
   laid(now) {

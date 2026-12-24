@@ -139,20 +139,32 @@ const keepCard = (c, gone, back) => {
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (gone() === false) return; c.style.visibility = 'hidden'; look(); });
   c.addEventListener('webglcontextrestored', () => { clearTimeout(t); back(c); });
 };
-// every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
-// its report take the place of the page that led to them: "back" never returns into a lesson that is over
+// every screen has its place in the history of the browser, so its "back" goes to the screen before. A lesson gives its place to its
+// results: "back" never returns into a lesson that is over, but it does return to what came out of it
 const Nav = {
-  paths: { home: '', gate: '#start', call: '#lesson', report: '#report', homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
+  // the results have an address of their own for every lesson
+  paths: { home: '', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
-    try { history[/^(?:gate|call|report|test|theory|score)$/.test(from) ? 'replaceState' : 'pushState']({ s: name }, '', location.pathname + location.search + h); } catch {}
+    // p: the entry before this one is a page of ours as well
+    const over = from === name || /^(?:gate|call|test|theory|score)$/.test(from);
+    try { history[over ? 'replaceState' : 'pushState']({ s: name, p: over ? (history.state || {}).p : 1 }, '', location.pathname + location.search + h); } catch {}
+  },
+  // What lay over a page is closed: the page it was opened on comes back, whichever it was; other() when there is none. The way
+  // through the history may be slow: then the page is opened from here
+  back(other) {
+    const h = history.state, k = this.way = {}, from = S.screen;
+    if (PREVIEW || !h || !h.p || h.s !== from) return other();
+    setTimeout(() => { if (this.way === k && S.screen === from) other(); }, 500);
+    history.back();
   },
   route() {
     const h = location.hash;
     if (h === '#start') return inside() ? nextLesson() === TRIAL ? Gate.open() : Cab.open('today') : void openEnter({ mode: 'new' });
     if (h === '#homework') return openHomework();
-    if (h === '#report' && S.history.length) return void openReport(S.history[0]);
+    const r = S.history.length && /^#report(?:\/(\w+)(?:\/(\w+))?)?$/.exec(h);
+    if (r) { const rep = r[1] ? S.history.find(x => x.at.toString(36) === r[1]) : S.history[0]; return void (rep ? openReport(rep, false, r[2]) : Cab.open('plan', 'done')); }
     // back from Google or Apple: what they have sent stays neither in the address nor in the history
     if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
     if (h === '#login' && !inside()) return void openEnter();
@@ -171,6 +183,7 @@ const Nav = {
   }
 };
 window.addEventListener('popstate', () => {
+  Nav.way = null;
   // in a lesson "back" asks first
   if (S.L && !S.L.ended) { try { history.pushState({ s: 'call' }, '', location.pathname + location.search + '#lesson'); } catch {} return void askEnd(); }
   // the text about data lies over a page, and that page is still there

@@ -14,7 +14,6 @@
 | [Voice Bloom](https://smoothui.dev/docs/components/voice-bloom) | поле, в котором отвечают письменно | `write.js`, `app.css` | smoothui, MIT |
 | [Ink Studio](https://smoothui.dev/docs/components/ink-studio) | лист для рисунка | `ink.js`, `app.css` | smoothui, MIT |
 | [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
-| [Letter Silt](https://smoothui.dev/docs/components/letter-silt) | ошибку исправляют прямо в строке | `pen.js`, `report.css` | smoothui, MIT |
 | [AI Loader](https://smoothui.dev/docs/components/ai-loader) | «преподаватель думает» | `core.js`, `app.css` | smoothui, MIT |
 | [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `report.css` | smoothui, MIT |
 | [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане, перевод под фразой в заданиях | `cab.js`, `cab.css`, `hw.js` | smoothui, MIT |

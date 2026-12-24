@@ -3,6 +3,7 @@
 .cab[data-s=today]{--hot:#e8641f;--ca:.26;--ph:min(54svh,430px)}
 [data-theme=dark] .cab[data-s=today]{--hot:#ff8a4a;--ca:.27}
 .ds{display:grid;gap:var(--gp);grid-template-columns:repeat(2,minmax(0,1fr));--g1:"rep new";--g2:"weak weak" "stat stat";--g3:"work mod";grid-template-areas:"row row" var(--g1) var(--g3) "day day" var(--g2);padding-top:var(--gp)}
+@media (max-width:599px){.ds[data-last]{grid-template-areas:"work stat" "row row" var(--g1) "day day" "weak weak" "mod mod"}.ds[data-last][data-lone]{grid-template-areas:"work stat" "row row" var(--g1) "day day" "weak weak"}}
 .ds[data-few]{--g1:"new new"}
 .ds[data-two]{--g2:"stat weak"}
 .ds[data-lone]{--g3:"work work"}
