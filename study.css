@@ -314,7 +314,7 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .crd-t{margin-top:10px;font-size:27px;line-height:1.2;font-weight:420;letter-spacing:-.038em;color:rgba(255,255,255,.92);text-wrap:balance}
 .crd-x{margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.24);font-size:18.5px;line-height:1.4;letter-spacing:-.022em;color:rgba(255,255,255,.8);text-wrap:pretty}
 .crd-x b{font-weight:560;color:#fff}
-.crd-k{position:absolute;z-index:2;left:10px;bottom:10px;height:56px;padding:0 22px;border-radius:28px;font-size:16.5px;font-weight:480;letter-spacing:-.02em;color:#fff;background:rgba(255,255,255,.18);transition:transform .45s var(--spring),background-color .25s}
+.crd-k{position:relative;height:56px;white-space:nowrap;padding:0 22px;border-radius:28px;font-size:16.5px;font-weight:480;letter-spacing:-.02em;color:#fff;background:rgba(255,255,255,.18);transition:transform .45s var(--spring),background-color .25s}
 .crd-k:active{transform:scale(.95)}
 @media (hover:hover){.crd-k:hover{background:rgba(255,255,255,.28)}}
 /* the card of a new word has no sheet and no question beside it */
@@ -323,7 +323,11 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .tn[data-k=card] .tn-y{background:none;overflow:visible}
 .tn[data-k=card] .tn-fl{display:none}
 .tn[data-k=card] .tn-y::before{content:"";position:absolute;z-index:-1;inset:-110px -8px -8px;background:linear-gradient(0deg,rgb(var(--b)/.74),rgb(var(--b)/.66) 58%,rgb(var(--b)/0))}
-.tn[data-k=card] .tn-a{display:block;margin:0}
+.tn[data-k=card] .tn-d{display:flex;align-items:flex-end;gap:10px}
+.tn[data-k=card] .tn-a{display:block;flex:none;margin:0}
+.tn[data-k=card] .tn-a:empty{display:none}
+.tn[data-k=card] .tn-b{flex:1;min-width:0}
+@media (max-width:374px){.crd-k{padding:0 16px;font-size:15.5px}}
 
 /* ---------- dictation: the wave of the phrase ---------- */
 .mt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding-top:4px}
@@ -532,7 +536,7 @@ padding:calc(6px + var(--sat)) max(var(--i),env(safe-area-inset-right,0px)) calc
 .tn{position:absolute;inset:0 0 14px;width:min(100%,620px);height:min(100% - 14px,860px);margin:auto}
 }
 /* a tablet and a computer */
-@media (min-width:900px) and (min-height:520px),(min-width:560px) and (max-height:500px){.tn[data-k=card] .tn-y::before{content:none}.crd-k{left:26px;bottom:14px}.crd-t{font-size:clamp(20px,calc(var(--fw)*.4),38px)}}
+@media (min-width:900px) and (min-height:520px),(min-width:560px) and (max-height:500px){.tn[data-k=card] .tn-y::before{content:none}.crd-t{font-size:clamp(20px,calc(var(--fw)*.4),38px)}}
 @media (min-width:900px) and (min-height:520px){.tn[data-k=pairs]:not([data-st=ok]) .tn-d{display:block;visibility:hidden}.tn[data-k=pairs]:not([data-st=ok]) .tn-m{padding-bottom:12px}}
 @media (min-width:760px) and (min-height:520px){
 .hs{--m:32px;--i:32px;--rd:38px;padding-top:calc(14px + var(--sat));padding-bottom:calc(28px + var(--sab))}

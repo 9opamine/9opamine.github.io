@@ -445,6 +445,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-b{grid-template-columns:auto;justify-content:center;padding-bottom:calc(var(--dd)*.15)}
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-b .en-go{--h:52px;--hh:38px;width:214px;font-size:17px}
 /* a low strip over the dictionary, the list begins right under it */
+/* the still logo has no place beside a number: Safari counts its natural width and leaves nothing for the words */
+.cab[data-s=words]:not([data-f]):not([data-m=glass]) .cb-o>svg{display:none}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-p{height:auto;grid-template:auto/auto minmax(0,1fr) auto;align-items:center;column-gap:15px;padding:62px 14px 15px 21px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-o{container-type:normal}
 .cab:not([data-w])[data-s=words]:not([data-f])[data-m=glass] .cb-o{width:86px;height:86px}

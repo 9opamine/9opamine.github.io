@@ -1,0 +1,34 @@
+// how much the main thread does while the main page is scrolled: node perf.cjs WxH[t] [cpu slowdown] [seconds]
+const { launch, sleep } = require('./mock.cjs');
+const wh = process.argv[2] || '390x844t', slow = +(process.argv[3] || 4), secs = +(process.argv[4] || 14), t = /t$/.test(wh), [w, h] = wh.replace('t', '').split('x').map(Number);
+(async () => {
+  const b = await launch(), ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: t, isMobile: t, colorScheme: process.env.DARK ? 'dark' : 'light', deviceScaleFactor: +(process.env.DPR || 1) }), p = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: slow });
+  let bytes = 0, reqs = 0; cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; reqs++; }); await cdp.send('Network.enable');
+  const t0 = Date.now();
+  await p.addInitScript(() => { window.__cls = 0; window.__shifts = []; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { __cls += e.value; __shifts.push([Math.round(e.startTime), +e.value.toFixed(4), (e.sources || []).slice(0, 2).map(s => s.node && (s.node.className || s.node.nodeName)).join('|')]); } }).observe({ type: 'layout-shift', buffered: true }); window.__lcp = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) __lcp = Math.round(e.startTime); }).observe({ type: 'largest-contentful-paint', buffered: true }); });
+  await p.goto('https://9opamine.github.io/', { waitUntil: 'load' }); const tl = Date.now() - t0;
+  await sleep(5000);
+  console.log('load', tl, 'ms, bytes', Math.round(bytes / 1024), 'KB in', reqs, 'requests, LCP', await p.evaluate(() => __lcp));
+  const ev = []; cdp.on('Tracing.dataCollected', e => ev.push(...e.value));
+  await cdp.send('Tracing.start', { transferMode: 'ReportEvents', categories: 'devtools.timeline,toplevel,v8.execute,disabled-by-default-v8.cpu_profiler' + (process.env.LONG ? ',blink,cc,gpu,ipc,blink.user_timing,disabled-by-default-devtools.timeline' : ''), options: '' });
+  const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  if (process.env.HUMAN) await p.evaluate(async H => { const gaps = window.__gaps = []; const step = innerHeight * 0.8; for (let y = 0; y < H; y += step) { const t0 = performance.now(), from = scrollY, to = Math.min(H, y + step); await new Promise(done => { let last = t0, n = 0; const f = t => { if (n++) gaps.push([Math.round(t - last), Math.round(scrollY)]); last = t; const k = Math.min(1, (t - t0) / 520), e = 1 - Math.pow(1 - k, 3); window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' }); k < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); }); await new Promise(r => setTimeout(r, 850)); } }, H);
+  else await p.evaluate(([H, ms]) => new Promise(done => { const t0 = performance.now(), gaps = window.__gaps = []; let last = t0; const f = t => { gaps.push([Math.round(t - last), Math.round(scrollY)]); last = t; const k = Math.min(1, (t - t0) / ms); window.scrollTo({ top: H * k, behavior: 'instant' }); k < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); }), [H, secs * 1000]);
+  const end = new Promise(r => cdp.once('Tracing.tracingComplete', r)); await cdp.send('Tracing.end'); await end;
+  const names = ev.filter(e => e.name === 'thread_name'), mains = names.filter(e => e.args.name === 'CrRendererMain').map(e => e.pid + ':' + e.tid);
+  const tasks = ev.filter(e => e.ph === 'X' && /RunTask|ThreadControllerImpl::RunTask/.test(e.name) && mains.includes(e.pid + ':' + e.tid)).map(e => ({ d: e.dur / 1000, ts: e.ts, id: e.pid + ':' + e.tid }));
+  const by = {}; for (const e of ev) if (e.ph === 'X' && mains.includes(e.pid + ':' + e.tid) && /^(FunctionCall|UpdateLayoutTree|Layout|Paint|PrePaint|Layerize|Commit|EvaluateScript|FireAnimationFrame|EventDispatch|TimerFire|MajorGC|MinorGC|HitTest|IntersectionObserverController::computeIntersections|ParseHTML|DecodeImage|Decode Image)$/.test(e.name)) { const o = by[e.name] = by[e.name] || { n: 0, ms: 0, max: 0 }; o.n++; o.ms += e.dur / 1000; o.max = Math.max(o.max, e.dur / 1000); }
+  const g = (await p.evaluate(() => __gaps)).slice(3), s = g.map(x => x[0]).sort((a, b) => a - b);
+  console.log('frames', g.length, 'median gap', s[s.length >> 1], 'p95', s[Math.floor(s.length * 0.95)], 'max', s[s.length - 1]);
+  console.log('worst frames (ms @ y):', g.slice().sort((a, b) => b[0] - a[0]).slice(0, 10).map(x => x.join('@')).join('  '));
+  const td = tasks.map(x => x.d).sort((a, b) => b - a); console.log('main-thread tasks', td.length, 'busy', Math.round(td.reduce((a, x) => a + x, 0) / (secs * 10)) + '%', 'over 50ms:', td.filter(x => x > 50).length, 'longest', td.slice(0, 8).map(x => x.toFixed(0)).join(' '));
+  if (process.env.LONG) for (const t of tasks.slice().sort((a, b) => b.d - a.d).slice(0, +process.env.LONG)) { const kids = ev.filter(e => e.ph === 'X' && e.pid + ':' + e.tid === t.id && e.ts >= t.ts && e.ts + (e.dur || 0) <= t.ts + t.d * 1000 + 1 && (e.dur || 0) > 4000 && !/RunTask/.test(e.name)).sort((a, b) => a.ts - b.ts).slice(0, 14); console.log(' LONG', t.d.toFixed(0) + 'ms:', kids.map(e => e.name + ' ' + (e.dur / 1000).toFixed(0) + ((e.args && e.args.data && (e.args.data.functionName || e.args.data.type || e.args.data.url)) ? '(' + String(e.args.data.functionName || e.args.data.type || e.args.data.url).split('/').pop() + ':' + (e.args.data.lineNumber || '') + ')' : '')).join(' > ')); }
+  for (const [k, o] of Object.entries(by).sort((a, b) => b[1].ms - a[1].ms).slice(0, 14)) console.log('  ', k.padEnd(22), 'n', String(o.n).padStart(5), 'total', o.ms.toFixed(0).padStart(6), 'per frame', (o.ms / g.length).toFixed(2), 'max', o.max.toFixed(1));
+  // which functions take the time (self time from the profiler samples)
+  const nodes = {}, self = {}; const chunks = ev.filter(e => e.name === 'ProfileChunk').sort((a, b) => a.ts - b.ts);
+  for (const c of chunks) { const key = c.pid + c.id, d = c.args.data, cp = d.cpuProfile || {}; nodes[key] = nodes[key] || {}; for (const n of cp.nodes || []) nodes[key][n.id] = n; (cp.samples || []).forEach((id, i) => { const n = nodes[key][id]; if (!n) return; const f = n.callFrame, nm = (f.functionName || '(anon)') + ' ' + (f.url || '').split('/').pop().replace(/\?.*/, '') + ':' + f.lineNumber; self[nm] = (self[nm] || 0) + (d.timeDeltas[i] || 0) / 1000; }); }
+  console.log('self time:'); Object.entries(self).filter(([k]) => !/^\((idle|program|root)\)/.test(k)).sort((a, b) => b[1] - a[1]).slice(0, +(process.env.TOP || 16)).forEach(([k, v]) => console.log('  ', v.toFixed(0).padStart(6), 'ms ', k));
+  console.log('CLS', (await p.evaluate(() => __cls)).toFixed(4), JSON.stringify((await p.evaluate(() => __shifts)).slice(0, 8)));
+  await b.close();
+})().catch(e => { console.log('ERR', e.message); process.exit(1); });

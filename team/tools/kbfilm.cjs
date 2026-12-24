@@ -24,7 +24,7 @@ const { open, sleep, inside } = require('./mock.cjs'), kb = require('./kbd.js'),
   const fs = require('fs'), dir = `v/kb-${out}`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const meta = []; T.forEach((t, i) => { let f = frames[0]; for (const x of frames) if (x[0] <= t0 + t) f = x; const v = at(t0 + t); fs.writeFileSync(`${dir}/${i}.jpg`, Buffer.from(f[1], 'base64')); meta.push([i, t, v[1], v[2]]); });
   fs.writeFileSync(`${dir}/m.json`, JSON.stringify({ w, h, meta }));
-  execFileSync('../logo/env/bin/python', ['-I', '-c', `
+  execFileSync('python3', ['-I', '-c', `
 import json,sys
 from PIL import Image,ImageDraw
 d=sys.argv[1]; m=json.load(open(d+'/m.json')); w,h=m['w'],m['h']; S=Image.new('RGB',((w+10)*len(m['meta'])+10,h+34),(120,120,130)); D=ImageDraw.Draw(S)
