@@ -8,11 +8,14 @@ const hasRu = x => /[а-яё]/i.test(x), nWords = x => (String(x || '').match(/[
 
 // ---------- the material, checked: what cannot work is left out and filled from the lesson itself ----------
 const HOLE = /\{([^{}|]+)(?:\|([^{}]*))?\}/g;
-function cleanWork(j, own) {
-  const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [], o = v => v && typeof v === 'object' ? v : {};
+const HELPERS = /^(?:would|could|should|might|must|will|shall|have|has|had|been|being|were|was|does|did|don['’]t|didn['’]t|doesn['’]t|when|while|that|than|with|from|into|this|there|they|what|where|which|because)$/i;
+// said to a man only: «ты потерял», «выбрал бы ты»
+const MANLY = /(?:^|[^а-яё])ты(?:\s+[а-яё-]+){0,2}\s+[а-яё]+л(?:ся)?(?![а-яё])|[а-яё]+л(?:ся)?\s+(?:бы\s+)?ты(?![а-яё])/i;
+function tidyWork(j) {
+  const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/\s?—\s?/g, ' – ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [], o = v => v && typeof v === 'object' ? v : {};
   const en = v => { const x = s(v); return x && !hasRu(x) ? x : ''; }, w = {}, seen = new Set(), once = x => { const k = norm(x); if (!k || seen.has(k)) return false; seen.add(k); return true; };
-  // a hint must not say the right words
-  const tip = (x, right = x.en) => { const t = s(x.tip, 160); return hasRu(t) && !wordsIn(s(right)).some(y => y.w.length > 3 && new RegExp(`\\b${y.w.replace(/[^A-Za-z]/g, '.')}\\b`, 'i').test(t)) ? t : ''; };
+  // a hint must not give the answer away: the small words of grammar may be named, unless they are the answer themselves, and one word of a whole sentence
+  const tip = (x, right = x.en) => { const t = s(x.tip, 160), W = wordsIn(s(right)).map(y => y.w), big = W.filter(y => y.length > 3 && !HELPERS.test(y)), told = (big.length ? big : W.length < 4 ? W : []).filter(y => new RegExp(`\\b${y.replace(/[^A-Za-z]/g, '.')}\\b`, 'i').test(t)).length; return hasRu(t) && told <= (W.length > 3 ? 1 : 0) ? t : ''; };
   j = o(j);
   w.words = a(j.words, 10).map(x => ({ en: en(o(x).en).replace(/[.!?]+$/, ''), ru: s(o(x).ru, 90), ex: en(o(x).ex) })).filter(x => x.en && x.ru && x.en.length < 40 && once(x.en)).slice(0, 8);
   w.gap = a(j.gap, 6).map(o).map(x => { const r = en(x.right), no = a(x.wrong, 3).map(en).filter(y => y && norm(y) !== norm(r)).filter((y, i, L) => L.findIndex(z => norm(z) === norm(y)) === i).slice(0, 2), A = String(x.a || '').replace(/\s+/g, ' ').slice(0, 120), Z = String(x.z || '').replace(/\s+/g, ' ').slice(0, 120); return { a: A.trimStart() && !/\s$/.test(A) ? `${A.trimStart()} ` : A.trimStart(), z: Z && !/^[\s.,!?’']/.test(Z) ? ` ${Z.trimEnd()}` : Z.trimEnd(), right: r, wrong: no, ru: s(x.ru), tip: tip(x, r) }; }).filter(x => x.right && x.wrong.length && !hasRu(x.a + x.z) && !/_{2}/.test(x.a + x.z) && nWords(x.a + x.z) > 1 && nWords(x.a + x.z) < 14 && hasRu(x.ru) && once(x.a + x.right + x.z)).slice(0, 4);
@@ -25,13 +28,42 @@ function cleanWork(j, own) {
   w.ear = a(j.dictation, 6).map(x => ({ en: en(o(x).en), ru: s(o(x).ru) })).filter(x => nWords(x.en) > 2 && nWords(x.en) < 13 && heardWell(x.en) && once(x.en)).slice(0, 3);
   w.trans = a(j.translate, 7).map(x => ({ ru: s(o(x).ru), en: en(o(x).en), tip: tip(o(x)), also: a(o(x).also, 4).map(en).filter(Boolean) })).filter(x => hasRu(x.ru) && nWords(x.en) > 1 && once(x.en)).slice(0, 4);
   w.back = a(j.back, 4).map(o).map(x => ({ en: en(x.en), ru: s(x.ru, 120), wrong: a(x.wrong, 3).map(y => s(y, 120)).filter(y => hasRu(y) && norm(y) !== norm(s(x.ru))).slice(0, 2) })).filter(x => x.en && hasRu(x.ru) && x.wrong.length && once(x.en)).slice(0, 3);
-  const t = o(j.text), k = o(j.talk), l = o(j.life);
-  w.text = hasRu(s(t.topic)) ? { topic: s(t.topic, 260), plan: a(t.plan, 4).map(x => s(x, 90)).filter(Boolean), use: a(t.use, 5).map(x => en(x).replace(/[.!?]+$/, '')).filter(x => x && x.length < 30), min: Math.round(Math.max(25, Math.min(140, Number(t.min) || 60)) / 10) * 10 } : null;
-  w.talk = hasRu(s(k.topic)) ? { topic: s(k.topic, 220), plan: a(k.plan, 5).map(x => s(x, 90)).filter(Boolean) } : null;
+  const t = o(j.text), k = o(j.talk), l = o(j.life), plan = (x, n) => { const L = a(x, n).map(y => s(y, 90)).filter(Boolean), M = L.filter(y => !MANLY.test(y)); return M.length > 1 ? M : L; };
+  w.text = hasRu(s(t.topic)) ? { topic: s(t.topic, 260), plan: plan(t.plan, 4), use: a(t.use, 5).map(x => en(x).replace(/[.!?]+$/, '')).filter(x => x && x.length < 30), min: 0 } : null;
+  w.talk = hasRu(s(k.topic)) ? { topic: s(k.topic, 220), plan: plan(k.plan, 5) } : null;
   w.life = en(l.en) && hasRu(s(l.ru)) ? { en: en(l.en), ru: s(l.ru), when: s(l.when) } : null;
+  return w;
+}
+// what is missing comes from the lesson itself
+function fillWork(w, own) {
   for (const p of ['words', 'gap', 'build', 'ear', 'trans']) if (w[p].length < 2 && own[p].length > w[p].length) w[p] = own[p];
   for (const p of ['story', 'text', 'talk']) if (!w[p]) w[p] = own[p];
-  return { ...w, spot: own.spot, fix: own.fix };
+  return { ...w, text: { ...w.text, min: own.text.min }, spot: own.spot, fix: own.fix };
+}
+const cleanWork = (j, own) => fillWork(tidyWork(j), own);
+// The second reading: the model gets its keys once more, line by line, and names what is wrong in them (TELL.proof). at: whose line it is
+function proofOf(w) {
+  const at = [], out = [], one = (k, i, x) => { at.push([k, i]); out.push(`${at.length}. ${x}`); }, L = x => x.join(' / ');
+  w.gap.forEach((x, i) => one('gap', i, `RU: ${x.ru} EN: ${x.a}[${x.right}]${x.z} NOT: ${L(x.wrong)}`));
+  w.build.forEach((x, i) => one('build', i, `RU: ${x.ru} EN: ${x.en}`));
+  w.trans.forEach((x, i) => one('trans', i, `RU: ${x.ru} EN: ${x.en}${x.also.length ? ` ALSO: ${L(x.also)}` : ''}`));
+  w.back.forEach((x, i) => one('back', i, `EN: ${x.en} RU: ${x.ru} NOT: ${L(x.wrong)}`));
+  if (w.story) { let n = 0; for (const l of w.story.lines) { const H = [...l.matchAll(HOLE)]; if (!H.length) out.push(`STORY: ${l}`); for (const h of H) one('story', n++, `STORY: ${l.replace(HOLE, (m, a, c, p) => p === h.index ? `[${a.trim()}]` : a)} CLUE: ${h[2] || ''}`); } }
+  if (w.listen) { out.push(`TALK: ${w.listen.text}`); w.listen.say.forEach((x, i) => one('say', i, `ABOUT THE TALK: ${x.x} KEY: ${x.ok}`)); }
+  return { at, text: out.join('\n') };
+}
+// a line with a wrong key goes, so does a wrong choice that would be right; one more right answer is added to a gap of the story
+function provedWork(w, at, r) {
+  const o = r && typeof r === 'object' ? r : {}, of = n => at[n - 1] || [], bad = arrOf(o.bad).filter(n => of(n)[0]), gone = {}, lose = (k, i) => { (gone[k] = gone[k] || new Set()).add(i); }, more = {};
+  // who finds everything wrong has not understood the task
+  if (bad.length * 2 > at.length) return w;
+  for (const n of bad) lose(...of(n));
+  for (const { n, x } of arrOf(o.drop).filter(Boolean)) { const [k, i] = of(n), q = k && arrOf(w[k])[i], p = k === 'trans' ? 'also' : 'wrong'; if (!q || !Array.isArray(q[p])) continue; q[p] = q[p].filter(y => norm(y) !== norm(String(x))); if (p === 'wrong' && !q.wrong.length) lose(k, i); }
+  for (const { n, x } of arrOf(o.more).filter(Boolean)) { const [k, i] = of(n), t = String(x || '').trim(); if (k === 'story' && t && t.length < 30 && !/[{}|/]/.test(t) && !hasRu(t)) (more[i] = more[i] || []).push(t); }
+  for (const k of ['gap', 'build', 'trans', 'back']) if (gone[k]) w[k] = w[k].filter((_, i) => !gone[k].has(i));
+  if (gone.story) w.story = null; else if (w.story) { let n = 0; w.story.lines = w.story.lines.map(l => l.replace(HOLE, (m, a, c) => { const L = arrOf(more[n++]).filter(x => norm(x) !== norm(a)).slice(0, 2); return `{${[a.trim(), ...L].join(' / ')}${c ? `|${c}` : ''}}`; })); }
+  if (gone.say) { const S = w.listen.say.filter((_, i) => !gone.say.has(i)); w.listen = S.length > 1 && S.some(x => x.ok) && S.some(x => !x.ok) ? { ...w.listen, say: S } : null; }
+  return w;
 }
 // the same without the model: from what the lesson itself has left
 function ownWork(rep) {
@@ -67,6 +99,8 @@ const WORK_SETS = {
 };
 // what the student wants to work on first of all gets one task more
 const AIM_MORE = { talk: ['talk'], ear: ['tf', 'ear'], fix: ['form', 'spot'], words: ['words', 'pairs'], text: ['text'] };
+// what comes in the place of a task that this lesson has no material for
+const INSTEAD = { form: ['trans', 'ear', 'build'], trans: ['form', 'ear'], ear: ['trans', 'form'], story: ['form', 'trans', 'ear'], words: ['trans', 'ear'], pairs: ['words', 'build'], build: ['trans', 'form'], gap: ['form'], tf: ['gap'] };
 const ALIKE = { gap: 'pick', tf: 'pick', pairs: 'pick', words: 'type', form: 'type', trans: 'type', ear: 'type', story: 'type', spot: 'find', fix: 'find', build: 'lay' };
 function layWork(rep, m, before = null) {
   const lv = String(rep.key).split('.')[0], ls = topicOf(rep.key), kind = ls ? ls.rule ? 'rule' : 'topic' : rep.talk || (S.own.find(x => x.key === rep.key) || {}).talk ? 'talk' : 'rule', turn = S.history.filter(h => h.hwk && h !== rep).length, voice = !!window.speechSynthesis && !Say.no;
@@ -79,7 +113,7 @@ function layWork(rep, m, before = null) {
   // a sentence of the bank with one of its wrong words in it, and where they stand
   const two = (key, x) => { const bad = mixUp(slipsOf(x))[0], said = saidWith(x, bad), en = saidWith(x), from = said.slice(0, said.length - x.z.length - bad.length).split(' ').length - 1; return { said, en, at: [from, from + bad.split(' ').length, en.split(' ').slice(from, from + x.o[0].split(' ').length).join(' ')], ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) }; };
   const MAKE = {
-    gap: () => { const b = take('pick', 3).map(({ key, x }) => line(x, x.o[0], x.o.slice(1, 3), x.ru, tipHere(key))); return { q: [...b, ...m.gap.map(x => line(x, x.right, x.wrong, x.ru, x.tip))].slice(0, mod ? 3 : 4) }; },
+    gap: () => { const b = take('pick', 3).map(({ key, x }) => line(x, x.o[0], x.o.slice(1, 3), x.ru, tipHere(key))); return { q: [...b, ...m.gap.map(x => ({ ...line(x, x.right, x.wrong, x.ru, x.tip), m: 1 }))].slice(0, mod ? 3 : 4) }; },
     form: () => ({ q: take('type', 3).map(({ key, x }) => ({ a: x.a, z: x.z, en: x.o[0], b: baseOf(x), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })) }),
     spot: () => ({ q: [...take('spot', 3).map(({ key, x }) => two(key, x)), ...m.spot].slice(0, 3) }),
     fix: () => ({ q: m.fix.map(x => ({ ...x, w: oneWrong(x.said, x.en) ? 1 : 0 })) }),
@@ -109,7 +143,8 @@ function layWork(rep, m, before = null) {
   // one's own mistakes come first of all: they are what the lesson has shown
   if (m.fix.length < 1) ks = ks.map(k => k === 'fix' ? 'spot' : k).filter((k, i, L) => L.indexOf(k) === i); else if (!ks.includes('fix')) ks = ks.map(k => k === 'spot' ? 'fix' : k);
   for (const k of AIM_MORE[(aimOf(S.aim) || {}).part] || []) if (!ks.includes(k)) ks.splice(k === 'text' || k === 'talk' ? ks.length : Math.max(1, ks.length - 2), 0, k);
-  let out = ks.map(make).filter(Boolean);
+  let out = ks.filter(make);
+  out = ks.map(k => { const x = make(k) ? k : arrOf(INSTEAD[k]).find(y => !out.includes(y) && make(y)); if (x && x !== k) out.push(x); return x; }).filter(Boolean).map(make);
   for (const k of ['gap', 'spot', 'build', 'tf', 'ear', 'pairs', 'words', 'story', 'trans']) if (out.length < 5 && !out.some(T => T.k === k)) { const T = make(k); if (T) out.splice(Math.max(0, out.length - 1), 0, T); }
   out = out.slice(0, 9);
   out = apart(out);
@@ -139,19 +174,20 @@ const makingWork = {};
 function prepWork(rep) {
   if (rep.hwk) return Promise.resolve(newWork(rep));
   if (!makingWork[rep.at]) makingWork[rep.at] = (async () => {
-    const lv = String(rep.key).split('.')[0], bankHere = topicOf(rep.key) ? loadQuiz([lv]).catch(() => {}) : Promise.resolve(), done = new Promise((ok, no) => setTimeout(() => no(new Error('late')), 45000));
+    const lv = String(rep.key).split('.')[0], bankHere = topicOf(rep.key) ? loadQuiz([lv]).catch(() => {}) : Promise.resolve(), late = ms => new Promise((ok, no) => setTimeout(() => no(new Error('late')), ms));
     const ask = async () => { const m = wired() ? [''] : [...new Set([...(S.pmodels || []).slice(0, 1), S.tmodel].filter(Boolean))]; let err; for (const x of m.length ? m : ['']) try { return JSON.parse(await askText('work', rep, { model: x, only: !!x })); } catch (e) { err = e; } throw err; };
-    let j = null;
-    try { j = await Promise.race([ask(), done]); } catch {}
+    let w = null;
+    try { w = tidyWork(await Promise.race([ask(), late(45000)])); } catch {}
+    if (w) try { const p = proofOf(w); w = provedWork(w, p.at, JSON.parse(await Promise.race([askText('proof', { text: p.text }), late(20000)]))); } catch {}
     await bankHere;
-    setWork(rep, j);
+    setWork(rep, null, w);
     save();
     return rep.hwk;
   })().finally(() => { delete makingWork[rep.at]; });
   return makingWork[rep.at];
 }
-// j: what the model has written, or nothing
-function setWork(rep, j) { const own = ownWork(rep); rep.hwk = { v: 2, at: Date.now(), aim: S.aim || '', ...layWork(rep, j ? cleanWork(j, own) : own), st: {}, hard: [], doubt: [] }; sumWork(rep); return rep.hwk; }
+// j: what the model has written, w: the same when it is read already, or nothing
+function setWork(rep, j, w = j && tidyWork(j)) { const own = ownWork(rep); rep.hwk = { v: 2, at: Date.now(), aim: S.aim || '', ...layWork(rep, w ? fillWork(w, own) : own), st: {}, hard: [], doubt: [] }; sumWork(rep); return rep.hwk; }
 // a homework of the time of the cards: the same answers on the new sheets
 function newWork(rep) {
   const w = rep.hwk;
@@ -270,14 +306,14 @@ function wordMet(en, ru, ex, how, rep) {
 // the student is sure that another translation is right too: the text model decides, or later the teacher
 async function mineOk(P, L, rep) {
   // a word in a sentence is judged together with it
-  const q = L.q, said = L.said, me = P.at, all = P.T.k === 'form' ? x => inPlace(x, q) ? x : saidOf(q, x) : x => x;
+  const q = L.q, said = L.said, me = P.at, one = P.T.k === 'gap', right = one ? q.o[q.r] : q.en, all = one || P.T.k === 'form' ? x => inPlace(x, { a: q.a, z: q.z, en: right }) ? x : saidOf(q, x) : x => x;
   if (!said) return;
   P.note(L, thinkHTML('Проверяю твой вариант'));
   let r = null;
-  try { r = JSON.parse(await askText('own', { ru: q.ru || 'The student corrects a sentence', en: all(q.en), said: all(said) })); } catch {}
+  try { r = JSON.parse(await askText('own', { ru: q.ru || 'The student corrects a sentence', en: all(right), said: all(said) })); } catch {}
   if (paperNow !== P || P.at !== me) return;
   if (r && r.right === false) return P.note(L, txt(String(r.why || 'Здесь всё-таки есть ошибка.').slice(0, 240)), 'no');
-  if (r && r.right === true) q.also = [...arrOf(q.also), said]; else rep.hwk.doubt.push({ ru: q.ru || all(q.en), said: all(said) });
+  if (!r || r.right !== true) rep.hwk.doubt.push({ ru: q.ru || all(right), said: all(said) }); else if (one) q.r = q.o.indexOf(said); else q.also = [...arrOf(q.also), said];
   P.pardon(L, said, r ? '' : 'Оставим этот вариант преподавателю: он ответит на уроке.');
 }
 

@@ -120,6 +120,10 @@ const PAPER = {
     ...pickOne, name: HWK.gap, ask: 'Выбери верное слово', min: 2,
     html: q => `${hqEn(holeIn(q, `<span class="hq-g"><b></b>${q.o.map(x => `<i>${x === '–' ? '' : esc(x)}</i>`).join('')}</span>`))}${hqRu(q.ru)}${hqOpts(q.o)}`,
     why: L => tipGap(L.q, L.q.o[L.q.r]),
+    test: L => ({ ok: L.v === L.q.r, v: L.q.o[L.v] }),
+    // the options that the model has written may fit both
+    mine: L => !!L.q.m && !!L.said,
+    good(L, said) { L.v = L.q.o.indexOf(said); if (L.v < 0) return; const b = L.X[L.v]; b.classList.add('ok'); b.insertAdjacentHTML('beforeend', TICK); this.fill(L); this.shut(L); },
     hints: L => [{ x: txt(tipGap(L.q, L.q.o[L.q.r])) }, L.X.filter(b => !b.disabled).length > 2 && { x: 'Один лишний вариант убран.', run: () => { const b = L.X.find((b, i) => i !== L.q.r && !b.disabled && i !== L.v) || L.X.find((b, i) => i !== L.q.r && !b.disabled); b.disabled = true; b.classList.add('off'); if (L.v === +b.dataset.i) { L.v = null; b.setAttribute('aria-pressed', 'false'); $('.hq-g b', L.el).textContent = ''; } } }]
   },
   tf: {
