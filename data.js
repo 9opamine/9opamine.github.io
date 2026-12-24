@@ -41,6 +41,7 @@ const IC = {
   undo: sv('<path d="M8.5 14.5L4 10l4.5-4.5"/><path d="M4 10h10.2a5 5 0 0 1 0 10H11"/>'),
   pen: sv('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'),
   plus: sv('<path d="M12 5.5v13M5.5 12h13"/>', 'stroke-width="2.4"'),
+  tasks: sv('<path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/>'),
   notes: sv('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>'),
   chat: sv('<path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 10h7M9 13.2h4.5"/>'),
   book: sv('<path d="M5 19V6a2.5 2.5 0 0 1 2.5-2.5H19v13H7.5A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5H19"/><path d="M9 8h6"/>'),

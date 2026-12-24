@@ -99,10 +99,10 @@ function taskRow(it) {
 }
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m > 1 && m < 5 && (h < 12 || h > 14) ? b : c; };
 function tasksHTML(L) {
-  const { pend } = taskStats(L), list = L.taskLog.filter(it => it.uid), real = list.filter(it => it.k === 'task' && !it.open && answered(it));
-  if (!list.length) return blankHTML(IC.tasks, 'Заданий пока не было', pend ? `На уроке их будет ${pend}. Здесь останутся все ответы.` : 'Здесь останутся все ответы.');
+  const list = L.taskLog.filter(it => it.uid), real = list.filter(it => it.k === 'task' && !it.open && answered(it));
+  if (!list.length) return blankHTML(IC.tasks, 'Заданий пока не было', 'Здесь останутся все твои ответы.');
   const ok = real.filter(it => vis(it).state === 'ok').length;
-  return (real.length ? `<p class="d-sum"><b>${ok} из ${real.length}</b> верно</p>` : '') + `<div class="tks">${list.slice().reverse().map(taskRow).join('')}</div>` + (pend ? `<p class="d-more">Впереди ещё ${pend} ${plural(pend, 'задание', 'задания', 'заданий')}</p>` : '');
+  return (real.length ? `<p class="d-sum"><b>${ok} из ${real.length}</b> верно</p>` : '') + `<div class="tks">${list.slice().reverse().map(taskRow).join('')}</div>`;
 }
 function talkHTML(L) {
   const list = L.log.filter(e => e.x);

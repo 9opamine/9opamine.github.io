@@ -74,7 +74,7 @@ const SIGNS = Object.fromEntries(Object.entries({
 const SECT = [
   ['today', 'Сегодня', sv('<path d="M4 10.5v3M8 7v10M12 4v16M16 7.5v9M20 10.5v3"/>')],
   ['plan', 'План', sv('<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01" stroke-width="3"/>')],
-  ['work', 'Задания', sv('<path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/>')],
+  ['work', 'Задания', IC.tasks],
   ['words', 'Словарь', IC.book],
   ['stat', 'Статистика', sv('<path d="M4 20.5h16"/><path d="M6.5 16.5v-5M12 16.5v-13M17.5 16.5V8" stroke-width="2.6"/>')],
   ['me', 'Профиль', SIGNS.user]
