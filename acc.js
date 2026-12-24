@@ -166,7 +166,7 @@ const Acc = {
     if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
     return out;
   },
-  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: 'emma' }); },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', age: 0, aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: 'jake' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
   // the server knows everything of this page already
   even() { return !this.how && this.things().every(([k, id, v]) => this.sums[k + '|' + id] === this.sum(v)); },

@@ -101,7 +101,7 @@ class Tape {
 const IN_EN = { c: 'TALK', w: 'WORK', t: 'TRAVEL', m: 'NEW LIFE', s: 'STUDY', talk: 'SPEAK', hear: 'LISTEN', gram: 'GRAMMAR', word: 'WORDS', write: 'WRITE', film: 'FILMS', music: 'MUSIC', sport: 'SPORT', tech: 'TECH', games: 'GAMES', books: 'BOOKS', food: 'FOOD', trip: 'TRAVEL', biz: 'BUSINESS', science: 'SCIENCE', art: 'ART', mind: 'MIND', nature: 'NATURE', auto: 'CARS', style: 'STYLE', history: 'HISTORY' };
 
 const Meet = {
-  on: false, i: 0, list: [],
+  on: false, i: 0, list: [], own: false,
   AGE: [18, 80],
   async start() {
     const run = Enter.run;
@@ -172,11 +172,12 @@ const Meet = {
   async goal(o) { const a = await this.pick({ ...o, h: 'Для\u00a0чего тебе|английский?' }, GOALS.map(g => [g.id, `<i>${SIGNS[g.id]}</i><b>${g.ru}</b>`]), S.goal); if (a.go) return a.go; S.goal = a.v; },
   async aim(o) { const a = await this.pick({ ...o, h: 'На\u00a0что сделать|упор?' }, AIMS.map(x => [x.id, `<i>${SIGNS[x.id]}</i><b>${x.ru}</b>`]), S.aim); if (a.go) return a.go; S.aim = a.v; },
   async who(o) {
-    const on = S.trial ? S.teacher : '', a = await this.pick({ ...o, h: 'Кто будет|вести уроки?', ...(Object.keys(VOICE).length ? { sub: 'Нажми, чтобы услышать голос' } : {}), show: on ? 'ball' : '' }, TEACHERS.map(t => [t.id, `${orbHTML(t)}<b>${t.ru}</b><small>${esc(t.tag)}</small>`]), on, 'who');
+    const on = S.trial || this.own || S.teacher !== TEACHERS[0].id ? S.teacher : '', a = await this.pick({ ...o, h: 'Кто будет|вести уроки?', ...(Object.keys(VOICE).length ? { sub: 'Нажми, чтобы услышать голос' } : {}), show: on ? 'ball' : '' }, TEACHERS.map(t => [t.id, `${orbHTML(t)}<b>${t.ru}</b><small>${esc(t.tag)}</small>`]), on, 'who');
     Voices.stop();
     if (Enter.orb) Enter.orb.mood('');
     if (a.go) { $('.ent').style.cssText = tv(teacher()); if (Enter.orb) Enter.orb.dye(teacher().o); return a.go; }
     S.teacher = a.v;
+    this.own = true;
   },
   // one answer out of a few: it is chosen, written in the light, and taken with the large button
   pick(o, items, on, kind = 'list') {
@@ -234,21 +235,24 @@ const Meet = {
   },
 
   // ---------- the programme ----------
-  // what it is made of, each on a panel of its own: { ic, x, sub, en: what the light writes }
+  // What it is made of, each on a panel of its own: { ic, x, sub, en: what the light writes, open: nobody has said it yet }.
+  // Nothing is chosen for the student: what has been skipped is asked in the first lesson, see beginBeat in lesson.js, and stands
+  // here as open. The first lesson finds the level anyway, so the level has a panel when there is room for it
   parts() {
-    const lv = S.trial && S.level !== '?' ? S.level : '', aim = aimOf(S.aim) || AIMS[0], g = goalOf(S.goal), t = teacher(), k = likesOf(S.likes), name = x => x === 'film' ? 'Кино' : LIKES[x][0];
+    const lv = S.trial && S.level !== '?' ? S.level : '', aim = aimOf(S.aim), g = goalOf(S.goal), t = teacher(), k = likesOf(S.likes), name = x => x === 'film' ? 'Кино' : LIKES[x][0], mine = S.trial || this.own || t !== TEACHERS[0];
     return [
-      { ic: SIGNS[g ? g.id : 'c'], x: g ? g.ru : 'Общение', sub: 'Цель', en: IN_EN[g ? g.id : 'c'] },
-      { ic: SIGNS[aim.id], x: aim.one, sub: 'Упор', en: IN_EN[aim.id] },
+      g && { ic: SIGNS[g.id], x: g.ru, sub: 'Цель', en: IN_EN[g.id] },
+      aim && { ic: SIGNS[aim.id], x: aim.one, sub: 'Упор', en: IN_EN[aim.id] },
+      g && aim ? null : { open: true, ic: SIGNS.c, x: 'Решим на\u00a0уроке', sub: g ? 'Упор' : aim ? 'Цель' : 'Цель и\u00a0упор', en: 'HELLO' },
       k.length ? { ic: k.slice(0, 3).map(x => SIGNS[x]).join(''), x: k.slice(0, 2).map((x, i) => i ? name(x).toLowerCase() : name(x)).join(', '), sub: k.length > 2 ? `и\u00a0ещё ${k.length - 2}` : 'Интересы', en: IN_EN[k[0]] }
-        : { ic: SIGNS.level, x: lv || 'Подберём', sub: 'Уровень', en: lv || 'LEVEL' },
-      { ic: orbHTML(t), x: t.ru, sub: 'Преподаватель', en: t.name.toUpperCase() }
-    ];
+        : { open: !lv, ic: SIGNS.level, x: lv || 'Узнаем на\u00a0уроке', sub: 'Уровень', en: lv || 'LEVEL' },
+      { ic: orbHTML(t), x: t.ru, sub: mine ? 'Преподаватель' : 'Проведёт первый урок', en: t.name.toUpperCase() }
+    ].filter(Boolean);
   },
   // The panels are filled one after another and the light writes each of them in large; then the title of the first lesson comes to
   // that place. A tap makes it quicker
   async last() {
-    const run = Enter.run, parts = this.parts(), x = Today.light(), calm = calmMotion(), h = $('#ent-h');
+    const run = Enter.run, parts = this.parts(), some = goalOf(S.goal) || aimOf(S.aim) || likesOf(S.likes).length, x = Today.light(), calm = calmMotion(), h = $('#ent-h');
     let quick = calm, on = () => {};
     const wait = ms => new Promise(ok => { on = ok; setTimeout(ok, quick ? 0 : ms); }), end = Enter.end.signal;
     S.met = true; save();
@@ -256,7 +260,7 @@ const Meet = {
     loadScript('dust.js').then(() => Dust.prepare()).catch(() => {});
     this.said = null;
     h.dataset.z = longOf(x.h);
-    Enter.ask({ full: 'end', f: 'sum', at: [this.list.length, this.list.length], h: x.h, sub: 'Собираем программу', show: 'none', laid: () => this.lay(), html: `<ul class="qa-z">${parts.map(p => `<li><i>${p.ic}</i><b>${p.x}</b><small>${p.sub}</small></li>`).join('')}</ul>` }).then(() => { this.off(); Enter.home(true); });
+    Enter.ask({ full: 'end', f: 'sum', at: [this.list.length, this.list.length], h: x.h, sub: some ? 'Собираем программу' : 'Начнём с\u00a0разговора', show: 'none', laid: () => this.lay(), html: `<ul class="qa-z" style="--n:${parts.length}">${parts.map(p => `<li${p.open ? ' class="open"' : ''}><i>${p.ic}</i><b>${p.x}</b><small>${p.sub}</small></li>`).join('')}</ul>` }).then(() => { this.off(); Enter.home(true); });
     const rows = [...Enter.field.querySelectorAll('li')];
     $('.ent').addEventListener('pointerdown', () => { quick = true; on(); }, { signal: end });
     await wait(1050);

@@ -55,13 +55,23 @@ function kitOf(L) {
   if (!S.notes.length) all.delete('show_note');
   return [...all];
 }
+// What has been skipped in the interview is not chosen for the student: the teacher asks it in the first lesson, and start_test
+// brings the answer to the app
+const TOLD_GOAL = { talk: 'c', work: 'w', travel: 't', move: 'm', study: 's' };
+const toldProps = () => ({
+  ...(goalOf(S.goal) ? {} : { goal: { type: 'STRING', format: 'enum', enum: Object.keys(TOLD_GOAL), description: 'why they need English, if they have told it: everyday talk, work, travel, a move to another country, study' } }),
+  ...(aimOf(S.aim) ? {} : { first: { type: 'STRING', format: 'enum', enum: AIMS.map(x => x.id), description: 'what they want to get better at before all, if they have told it: speaking, understanding by ear, grammar, words, writing' } }),
+  ...(S.name ? {} : { name: { ...STR, description: 'what they are called, in Russian letters, if they have told it' } })
+});
+// the question about it, in one breath
+const askGoal = () => { const g = goalOf(S.goal), more = aimOf(S.aim) ? '' : ', and what they would like to get better at before all: speaking, understanding by ear, grammar, words or writing'; return `${g ? `what exactly they need English for (they have chosen: ${g.en})` : 'why they need English'}${more}`; };
 // BLOCKING: the teacher waits for the app's answer before it speaks, so it never talks about a card that is not there
 function toolsFor(L, compat) {
   const how = compat < 1 ? 'BLOCKING' : 'NON_BLOCKING';
   return [{ functionDeclarations: kitOf(L).map(name => {
     const [description, props, required] = TOOLS[name];
-    // in the test the teacher also says how the last question, the talk, sounded
-    const properties = name === 'check' && L.trial && L.stage !== 'demo' ? { ...props, level: { type: 'STRING', format: 'enum', enum: ['A0', ...LV], description: 'only for the talk at the end of the test: the level of the English you have heard' } } : props;
+    // in the test the teacher also says how the last question, the talk, sounded; what the interview has not been told comes with the talk
+    const properties = name === 'check' && L.trial && L.stage !== 'demo' ? { ...props, level: { type: 'STRING', format: 'enum', enum: ['A0', ...LV], description: 'only for the talk at the end of the test: the level of the English you have heard' } } : name === 'start_test' ? { ...props, ...toldProps() } : props;
     return { name, description, parameters: { type: 'OBJECT', properties, ...(required ? { required } : {}) }, behavior: how };
   }) }];
 }
@@ -257,7 +267,7 @@ function stepText(L, id) {
 }
 // the steps of the free lesson
 const TRIAL_TEXT = {
-  hello: L => `The beginning, about a minute and a half: you greet the student, ask how they are and react to it; then the app puts the plan of these ten minutes on the screen. Then one question at a time: ${goalOf(S.goal) ? `what exactly they need English for (they have chosen: ${goalOf(S.goal).en})` : 'why they need English'}; how long they have learnt it or what level they think they have. Then call start_test.`,
+  hello: L => `The beginning, about a minute and a half: you greet the student, ask how they are and react to it; then the app puts the plan of these ten minutes on the screen. Then one question at a time: ${askGoal()}; how long they have learnt it or what level they think they have. Then call start_test.`,
   test: () => `The placement test, up to ${TEST_LEN} short questions. The app picks every question by the answers and puts it on the screen: read it aloud exactly as the app gives it, wait, and call check. No questions of your own. Do not help, do not explain, do not correct, do not say whether an answer was right. If the student does not know, call check with correct false and go on. When the app says that the test is over, call set_level: the app works the level out, you never name one yourself.`,
   demo: L => `The mini-lesson, one thing at a time; the app tells you what comes next. The scene (show_card scene): read it aloud and ask one simple question about it. The rule (show_card rule): two or three sentences of your own with the memory trick, then one short question. Then tasks 1 to ${L.tasks.length || 5} one by one: show_task, read, wait, check. Then two sentences of the student's own, then the role-play (show_card role) until the app tells you to stop.`,
   questions: () => `The last two minutes: the student asks about you and the lessons. Facts: ${FACTS}. If you do not know something, say so. When they have no more questions, call finish_lesson and say goodbye.`

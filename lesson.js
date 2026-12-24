@@ -296,8 +296,7 @@ function cardBeat(L) {
 function beginBeat(L, n) {
   const plan = `the plan comes to the screen as you speak: ${mapText(L)}`, put = how => () => { showPlan(L); return `The plan of the lesson is on the screen now. React to the answer in a few words, then ${how}`; };
   if (L.trial) {
-    const goal = goalOf(S.goal) ? `what exactly they need English for (they have chosen: ${goalOf(S.goal).en})` : 'why they need English';
-    if (n < 2 && L.elapsed < 100000) return { id: 'plan', say: `React to it in a few words. Then say in two short sentences how these ten minutes go, ${plan}. Then ask one question: ${goal}.` };
+    if (n < 2 && L.elapsed < 100000) return { id: 'plan', say: `React to it in a few words. Then say in two short sentences how these ten minutes go, ${plan}. Then ask one question: ${askGoal()}.` };
     if (n < 3 && !L.askedOwn && L.elapsed < 110000) return { say: 'React to it in one sentence and ask only this: how long they have learnt English, or what level they think they have.' };
     return { say: 'React in two or three words, say that a few short questions come now, and call start_test.', run: () => `The app has started the test. React in two or three words, say that a few short questions come now. ${askLine(askTest(L, nextQ(L)))}` };
   }
@@ -849,10 +848,10 @@ function buildSetup(compat, again) {
 }
 // Said in Russian to those who will be spoken to in Russian: a teacher that is asked in English begins its Russian with an accent
 function kickoff(L) {
-  const name = S.name ? ` по имени ${S.name}` : '', lv = levelNow(L), known = S.history.some(h => h.min >= 3);
+  const name = S.name ? ` по имени ${S.name}` : '', lv = levelNow(L), known = S.history.some(h => h.min >= 3), who = !S.name && !known;
   L.told = screenText(L);
-  if (!L.trial && englishShare(lv) >= 70) return `[The lesson begins now.${L.text ? ' The student answers in writing today.' : ''} ${known ? `Greet ${S.name || 'the student'} warmly, like someone you know well, say that you are glad to see them` : `This is your first lesson together. Greet ${S.name || 'the student'}, say your name and that you are glad to meet them`}, and ask how they are. Two short sentences and nothing else yet. The screen is empty: they see only the captions of what you say.]`;
-  return `[Урок начинается.${L.text ? ' Сегодня ученик отвечает письменно.' : ''} Поздоровайся с учеником${name} ${known && !L.trial ? 'тепло, как с хорошим знакомым, скажи, что тебе приятно снова его видеть' : 'тепло, назови своё имя, скажи, что приятно познакомиться'}, и спроси, как у него дела${lv === 'A2' && !L.trial ? ': этот вопрос задай по-английски' : ''}. Две-три короткие фразы, больше пока ничего. На экране пусто, видны только субтитры твоей речи.]`;
+  if (!L.trial && englishShare(lv) >= 70) return `[The lesson begins now.${L.text ? ' The student answers in writing today.' : ''} ${known ? `Greet ${S.name || 'the student'} warmly, like someone you know well, say that you are glad to see them` : `This is your first lesson together. Greet ${S.name || 'the student'}, say your name and that you are glad to meet them`}, and ask ${who ? 'what they are called and ' : ''}how they are. Two short sentences and nothing else yet. The screen is empty: they see only the captions of what you say.]`;
+  return `[Урок начинается.${L.text ? ' Сегодня ученик отвечает письменно.' : ''} Поздоровайся с учеником${name} ${known && !L.trial ? 'тепло, как с хорошим знакомым, скажи, что тебе приятно снова его видеть' : 'тепло, назови своё имя, скажи, что приятно познакомиться'}, и спроси, ${who ? 'как его зовут и ' : ''}как у него дела${lv === 'A2' && !L.trial ? ': этот вопрос задай по-английски' : ''}. Две-три короткие фразы, больше пока ничего. На экране пусто, видны только субтитры твоей речи.]`;
 }
 // what the teacher does when the student has spoken
 function onward(L) {
@@ -1296,6 +1295,14 @@ const CARD_HOW = {
 };
 const cardHow = it => it.k === 'talk' ? capital(talkStep(S.L, 0)) : CARD_HOW[it.k] || '';
 const WANT_STOP = /законч|заканч|хватит|стоп|остановим|прекрат|заверш|на сегодня|(?:мне|нам) пора|устал|надо (?:идти|бежать)|не хочу|до свидания|\bstop|\bfinish|\benough|have to go|need to go|got to go|\btired|\bbye/i;
+// The student has said in the talk what they skipped in the interview: now it is known. A name only when it was really heard
+function keepTold(L, a) {
+  const name = String(a.name || '').replace(/[^а-яёa-z '-]/gi, '').trim().slice(0, 40), low = x => x.toLowerCase().replace(/ё/g, 'е');
+  if (!goalOf(S.goal) && TOLD_GOAL[a.goal]) S.goal = TOLD_GOAL[a.goal];
+  if (!aimOf(S.aim) && aimOf(a.first)) S.aim = a.first;
+  if (!S.name && name.length > 1 && L.log.some(e => e.r === 's' && low(e.x).includes(low(name).slice(0, 4)))) S.name = capital(name);
+  save();
+}
 function runTool(L, name, a) {
   const str = (v, n = 300) => String(v == null ? '' : v).slice(0, n).trim(), arr = (v, n = 12) => Array.isArray(v) ? v.slice(0, n) : [];
   switch (name) {
@@ -1305,6 +1312,7 @@ function runTool(L, name, a) {
       // their own guess is where the test begins: the question about it must not run into the first question of the test
       if (!L.tested.length && !L.askedOwn && !Place.scale.includes(a.level) && L.elapsed < 90000 && !L.log.some(e => e.r === 't' && /уровен|давно|сколько|изуча|учил|level|long|stud/i.test(e.x))) { L.askedOwn = true; return 'Not yet: first ask only this, how long they have studied English or what level they think they have, and wait. After their answer call start_test.'; }
       if (!L.tested.length) L.own = Place.scale.includes(a.level) ? a.level : '';
+      keepTold(L, a);
       const q = nextQ(L);
       return q ? `The test has started. ${askLine(askTest(L, q))}` : testDone(L);
     }
