@@ -47,7 +47,7 @@ It doesn't [make|do|have] any sense.=В этом нет никакого смы�
 Could you tell me about a time [when|which|what] you failed?=Расскажите о случае, когда у вас что-то не получилось.
 I had to [deal with|deal|deal on] a difficult client.=Мне пришлось работать со сложным клиентом.
 As a [result|resulting|reason], we kept the contract.=В результате мы сохранили контракт.
-What would you have done [differently|~different|in difference]?=Что бы вы сделали иначе?
+What would you have done [differently|in difference|differ]?=Что бы вы сделали иначе?
 I took [responsibility|responsible|the response] for the mistake.=Я взял на себя ответственность за ошибку.
 @narr
 ! Фон – was doing, событие – did, раньше – had done, долго до этого – had been doing.
@@ -120,9 +120,9 @@ In an hour he'll have been [sleeping|slept|sleep] for twelve hours!=Через �
 @about-to
 ! About to – вот-вот, due to – по расписанию, bound to – наверняка, likely to – скорее всего.
 The meeting is about [to start|starting|start].=Совещание вот-вот начнётся.
-The plane is [due|~about|~bound] to land at 5.40.=Самолёт должен приземлиться в 5.40.
+The plane is [due|must|supposing] to land at 5.40.=Самолёт должен приземлиться в 5.40.
 He's [bound|due of|about] to find out sooner or later.=Рано или поздно он точно узнает.
-I was just [about to|~due to|~bound to] call you!=Я как раз собирался тебе позвонить!
+I was just [about to|about|going] call you!=Я как раз собирался тебе позвонить!
 Prices are likely [to go|going|go] up.=Цены, скорее всего, вырастут.
 The baby is due [in|on|at] March.=Ребёнок должен родиться в марте.
 She's [unlikely|not probably|improbable] to change her mind.=Вряд ли она передумает.
@@ -151,14 +151,14 @@ Let's focus [on|at|in] one thing at a time.=Давайте сосредоточ�
 ! Provided и as long as – при условии, otherwise – иначе, in case – на случай если.
 You can borrow it as [long|far|well] as you return it.=Можешь взять, если вернёшь.
 Leave now, [otherwise|unless|provided] you'll be late.=Выходи сейчас, иначе опоздаешь.
-We'll go [provided|unless|otherwise] the weather is good.=Мы поедем при условии, что будет хорошая погода.
+We'll go [provided|despite|otherwise] the weather is good.=Мы поедем при условии, что будет хорошая погода.
 If you [should|would|will] need anything, just call.=Если вдруг что-то понадобится, просто позвони.
-[Unless|If|In case] you hurry, you'll miss it.=Если не поторопишься, опоздаешь.
+[Unless|Despite|Without] you hurry, you'll miss it.=Если не поторопишься, опоздаешь.
 If I [were to|was to be|would to] offer you the job, would you take it?=Если бы я предложил вам эту работу, вы бы согласились?
 Write it down [in case|unless|otherwise] you forget.=Запиши, а то вдруг забудешь.
 @cond3
 ! If и had done, а во второй части would, could или might have done.
-We might have [won|win|been winning] if he had played.=Мы могли бы выиграть, если бы он играл.
+We might have [won|win|winning] if he had played.=Мы могли бы выиграть, если бы он играл.
 If I [had known|would have known|have known], I'd have told you.=Если бы я знал, я бы тебе сказал.
 She [wouldn't have fallen|wouldn't fall|hadn't fallen] if she had been careful.=Она бы не упала, если бы была осторожна.
 If they'd left earlier, they [could have caught|could catch|can have caught] the train.=Если бы они вышли раньше, успели бы на поезд.
@@ -251,7 +251,7 @@ Don't bite your [nails|fingers of|lips on]!=Не грызи ногти!
 ! После предлогов и глаголов вроде hate – being done, после want, need, hope – to be done.
 I hate [being told|be told|been told] what to do.=Терпеть не могу, когда мне указывают.
 The car might have [been stolen|be stolen|stolen].=Возможно, машину угнали.
-She hopes [to be chosen|being chosen|to choose] for the team.=Она надеется, что её возьмут в команду.
+She hopes [to be chosen|being chosen|be chosen] for the team.=Она надеется, что её возьмут в команду.
 The suspect is [being questioned|been questioned|questioning] now.=Подозреваемого сейчас допрашивают.
 He was angry about [not being|being not|not be] invited.=Он злился, что его не пригласили.
 The work will have [been done|be done|done] by Friday.=К пятнице работа будет сделана.
@@ -284,7 +284,7 @@ The punishment should [fit|suit to|match with] the crime.=Наказание д�
 @fake
 ! Проверить факты – check the facts, предвзятый – biased.
 You can't believe [everything|all what|every thing what] you read.=Нельзя верить всему, что читаешь.
-Always check the [source|sauce|spring] first.=Всегда сначала проверяй источник.
+Before you share the news, check the [source|sauce|spring].=Прежде чем делиться новостью, проверь источник.
 The article was completely made [up|out|over].=Статья была полностью выдумана.
 The story [spread|spreaded|sprayed] within hours.=История разошлась за несколько часов.
 That newspaper is known to be [biased|bias|biasing].=Известно, что эта газета предвзята.
@@ -317,7 +317,7 @@ He said he would do it the [following|next to|followed] week.=Он сказал,
 ! Remember doing – помню, как делал. Regret doing – жалею. Go on doing – продолжать, go on to do – перейти к другому.
 I don't regret [leaving|to leave|leave] my job.=Я не жалею, что ушёл с работы.
 I remember [closing|to close|close] the window, I'm sure I did.=Я помню, как закрывал окно, я уверен.
-She stopped [to tie|tying|tie] her shoes, then ran on.=Она остановилась завязать шнурки и побежала дальше.
+She was running, but stopped [to tie|tying|tie] her shoes.=Она бежала, но остановилась завязать шнурки.
 We regret [to inform|informing|inform] you that the course is full.=С сожалением сообщаем, что мест на курсе нет.
 He went on [talking|to talking|talk] for an hour without a break.=Он говорил целый час без перерыва.
 Learning a language means [practising|to practise|practise] every day.=Учить язык – значит заниматься каждый день.
@@ -331,7 +331,7 @@ That's our final [offer|offering|propose].=Это наше последнее п
 We have a [deal|dealing|do]!=Договорились!
 @music
 ! Возвращает меня в прошлое – It takes me back to…
-This song takes me [back|again|behind] to my childhood.=Эта песня возвращает меня в детство.
+This song takes me [back|behind|return] to my childhood.=Эта песня возвращает меня в детство.
 I can't get this tune out of my [head|ear|mind's].=Эта мелодия никак не выходит у меня из головы.
 The concert was [sold|sell|selling] out.=Все билеты на концерт раскупили.
 She's really [into|inside|onto] jazz.=Она очень любит джаз.
@@ -469,7 +469,7 @@ How will this [affect|effect|affection] us?=Как это на нас повли
 Be [sensible|sensitive|sensual], don't walk home alone.=Будь благоразумным, не ходи домой один.
 [Actually|Currently|Lately], I've never been there.=Вообще-то я там никогда не был.
 He was [lying|laying|lied] on the sofa.=Он лежал на диване.
-We [eventually|possibly|actually of] found the house.=В конце концов мы нашли дом.
+We [eventually|lastly|at the end] found the house.=В конце концов мы нашли дом.
 @register
 ! Официально: receive, require, inform. По-дружески: get, need, tell. Сокращения – только в неформальном.
 I'd be [grateful|thank|gratitude] if you could reply soon.=Буду признателен за скорый ответ.
@@ -481,7 +481,7 @@ I am writing with [regard|regards|look] to your advert.=Пишу по повод
 Could you [let me know|let me to know|let know me] by Friday?=Дай мне знать до пятницы, хорошо?
 @fashion
 ! Идёт по стилю – suit, по размеру – fit.
-That colour really [suits|~fits|goes] you.=Тебе очень идёт этот цвет.
+That colour really [suits|goes|suits to] you.=Тебе очень идёт этот цвет.
 These jeans don't [fit|suit|match] me any more, they're too small.=Эти джинсы мне уже малы.
 That tie doesn't go [with|to|by] your shirt.=Этот галстук не подходит к твоей рубашке.
 Long coats are back in [fashion|mode|style of].=Длинные пальто снова в моде.
@@ -499,13 +499,13 @@ Overall, I was [impressed|impressing|impress].=В целом я остался �
 [By|On|In] the way, have you seen Tom?=Кстати, ты видел Тома?
 To be [honest|honestly|honesty], I didn't like it.=Честно говоря, мне не понравилось.
 [On|In|By] the whole, it was a good year.=В целом это был хороший год.
-In [any|every|all] case, we have no choice.=В любом случае у нас нет выбора.
+In [any|some|all] case, we have no choice.=В любом случае у нас нет выбора.
 As a matter of [fact|reality|truth], I agree with you.=На самом деле я с тобой согласен.
 Speaking [of|on|to] food, are you hungry?=Кстати о еде, ты голоден?
 @time-win
 ! Пауза без тишины: Well, let me think. How shall I put it?
 That's a good question. Let me [think|to think|thinking].=Хороший вопрос. Дай подумать.
-How shall I [put|place|set] it?=Как бы это сказать?
+How shall I [put|speak|say to] it?=Как бы это сказать?
 What I [mean|meaning|am mean] is that we need a plan.=Я имею в виду, что нам нужен план.
 It's [sort|type|some] of hard to explain.=Это вроде как трудно объяснить.
 It's on the tip of my [tongue|mouth|language].=Вертится на языке.
@@ -532,14 +532,14 @@ Could I just come [in|into of|on] here?=Можно мне вставить сл�
 Sales went up [by|on|at] twelve per cent.=Продажи выросли на двенадцать процентов.
 Prices fell sharply and then [levelled|level|levelling] off.=Цены резко упали, а затем выровнялись.
 There was a slight [increase|increasing|raise up] in June.=В июне был небольшой рост.
-The number rose [from|since|by] 200 to 350.=Число выросло с 200 до 350.
+The number rose [from|since|of] 200 to 350.=Число выросло с 200 до 350.
 [Roughly|Rough|Around about of] a third of users come back.=Примерно треть пользователей возвращается.
 @society
 ! Сильнее всего касается кого-то – It affects … most of all.
 It affects young people [most|more|the mostly] of all.=Больше всего это касается молодёжи.
 Everyone should have [access|an access|excess] to healthcare.=У всех должен быть доступ к медицине.
 Not [everyone|anyone|none] can afford a university degree.=Не каждый может позволить себе высшее образование.
-Women are still [paid|~paying|pay] less than men.=Женщинам всё ещё платят меньше, чем мужчинам.
+Women are still [paid|pay|pays] less than men.=Женщинам всё ещё платят меньше, чем мужчинам.
 The [government|governing|govern] should do more.=Правительство должно делать больше.
 @idioms
 ! Идиому нельзя перевести по словам: under the weather – нездоровится, a piece of cake – проще простого.
@@ -554,7 +554,7 @@ Better late than [never|ever|none].=Лучше поздно, чем никогд
 ! Одно и то же по-разному: It's not worth waiting. There's no point in waiting.
 It's not worth [waiting|to wait|wait] any longer.=Дольше ждать не стоит.
 There's no point [in waiting|to wait|of wait] any longer.=Нет смысла дольше ждать.
-The tea is [too hot|so hot|hot enough] to drink.=Чай слишком горячий, его не выпить.
+The tea is [too hot|so hot|hot enough] to drink, let's wait.=Чай слишком горячий, давай подождём.
 It's the first time I [have eaten|eat|am eating] oysters.=Я впервые ем устриц.
 I haven't been here [for|since|from] ages.=Я сто лет здесь не был.
 You [had|have|would] better see a doctor.=Тебе лучше сходить к врачу.

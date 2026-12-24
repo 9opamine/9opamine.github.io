@@ -81,7 +81,9 @@ PAPER.verbs = {
 };
 // A word is written into its own sentence. The right word in another form, or another word that would do there, is told of and does not count
 PAPER.fit = {
-  ...PAPER.form, exact: false, name: 'В предложении', ask: 'Впиши слово', min: 3, mine: L => L.st === 'bad',
+  ...PAPER.form, exact: false, name: 'В предложении', ask: 'Впиши слово', sub: '', min: 3, mine: L => L.st === 'bad',
+  // what the word means is the question here, it stands there from the start
+  html: q => `${hqEn(holeIn({ ...q, ru: '' }, hfHTML({ max: 60 })))}<p class="hq-r">${twoSaid(txt(q.ru))}</p>`,
   test(L) { const x = PAPER.form.test.call(this, L), q = L.q; return x.ok ? x : { ...x, near: wordForms(q.w.en).some(f => weigh(x.v, f).ok) ? 'Слово верное. Здесь нужна другая его форма.' : twinOf(x.v, { en: q.en, ru: q.ru }) }; }
 };
 

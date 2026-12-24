@@ -13,7 +13,7 @@ I [don't believe|am not believing|not believe] this story.=Я не верю эт
 @q-order
 ! Порядок в вопросе: вопросительное слово, помощник, кто, действие. Предлог уходит в конец: Who do you live with?
 What kind of music [do you listen|you listen|are you listen] to?=Какую музыку ты слушаешь?
-Who do you live [with|by|along]?=С кем ты живёшь?
+Who do you live [with|along|to]?=С кем ты живёшь?
 What [are you looking|you are looking|do you looking] for?=Что ты ищешь?
 How long [did you|you did|were you] stay there?=Сколько ты там пробыл?
 Where [does your brother work|your brother works|works your brother]?=Где работает твой брат?
@@ -51,7 +51,7 @@ She looks [like|as|how] her mother.=Она похожа на маму.
 @met
 ! Познакомиться – meet: We met at university.
 We [met|knew|meeted] at university in 2019.=Мы познакомились в университете в 2019 году.
-How do you [know|~meet|~find] each other?=Откуда вы друг друга знаете?
+How do you [know|known|knowing] each other?=Откуда вы друг друга знаете?
 We have a lot [in|on|of] common.=У нас много общего.
 I get [on|in|at] well with my sister.=Мы с сестрой хорошо ладим.
 They fell in [love|loving|lovely] at first sight.=Они полюбили друг друга с первого взгляда.
@@ -77,9 +77,9 @@ We met them [while|during|for] we were travelling in Peru.=Мы встретил
 @link
 ! Although – хотя, so – поэтому, because – потому что, suddenly – вдруг, finally – наконец.
 [Although|Because|So] it was late, we went out.=Хотя было поздно, мы вышли погулять.
-I was tired, [so|because|although] I went to bed.=Я устал, поэтому лёг спать.
+I was tired, [so|because|but] I went to bed.=Я устал, поэтому лёг спать.
 We stayed at home [because|so|although] it was raining.=Мы остались дома, потому что шёл дождь.
-[Suddenly|Finally|After], somebody screamed.=Вдруг кто-то закричал.
+[Suddenly|Sudden|After], somebody screamed.=Вдруг кто-то закричал.
 We waited for two hours. [Finally|First|Although], the bus came.=Мы ждали два часа. Наконец автобус пришёл.
 He was ill, [but|because|so] he went to work.=Он болел, но пошёл на работу.
 First we had lunch, and after [that|then|it's] we went to the museum.=Сначала мы пообедали, а после этого пошли в музей.
@@ -101,8 +101,8 @@ You should see it, it's really [exciting|excited|excite].=Посмотри ег�
 ! Оставить, забыть где-то – leave: I left my bag on the train.
 I [left|forgot|lived] my bag on the train.=Я оставил сумку в поезде.
 My suitcase hasn't [arrived|arrive|arriving].=Мой чемодан не прибыл.
-Can you [describe|~say|tell] it, please?=Вы можете его описать?
-It's a black bag [with|has|and] a red label.=Это чёрная сумка с красной биркой.
+Can you [describe|say|tell] your suitcase, please?=Вы можете описать свой чемодан?
+It's a black bag [with|has|have] a red label.=Это чёрная сумка с красной биркой.
 When did you last [see|saw|seen] it?=Когда вы видели её в последний раз?
 @plans
 ! Going to – намерение, Present Continuous – уже договорились: есть время или место.
@@ -116,7 +116,7 @@ He [isn't going to|doesn't going to|isn't going] apologise.=Он не собир
 @will
 ! Решили прямо сейчас, предлагаем, обещаем – will: I'll help you.
 Don't worry, I [will do|do|doing] it.=Не волнуйся, я это сделаю.
-[Shall|Will|Do] I open the window?=Открыть окно?
+[Shall|Will|Am] I open the window?=Открыть окно?
 I [won't|don't|am not] tell anyone, I promise.=Я никому не скажу, обещаю.
 – It's cold. – I'll [get|getting|to get] you a blanket.=– Холодно. – Я принесу тебе плед.
 [Will|Shall|Are] you help me with this box?=Поможешь мне с этой коробкой?
@@ -128,9 +128,9 @@ Look at the sky! It's [going to rain|will rain|raining soon].=Посмотри �
 I think robots [will do|are doing|do] most jobs one day.=Думаю, когда-нибудь роботы будут делать большую часть работы.
 Be careful! You're [going to|will|go to] fall!=Осторожно! Ты сейчас упадёшь!
 She'll [probably|probable|maybe be] be late.=Она, наверное, опоздает.
-I'm sure you [will|are|do] love it.=Уверен, тебе понравится.
+I'm sure you [will|are|will to] love it.=Уверен, тебе понравится.
 Do you think it [will|is|does] snow tomorrow?=Как думаешь, завтра пойдёт снег?
-They [won't|don't|aren't] win, I'm afraid.=Боюсь, они не выиграют.
+They [won't|aren't|willn't] win, I'm afraid.=Боюсь, они не выиграют.
 @cond1
 ! После if и when о будущем говорим в настоящем: If it rains, we'll stay at home.
 If it [rains|will rain|rained], we'll stay at home.=Если пойдёт дождь, мы останемся дома.
@@ -153,11 +153,11 @@ Our flight is [delayed|delay|late of] by two hours.=Наш рейс задерж
 Can I have a window [seat|place|chair], please?=Можно место у окна, пожалуйста?
 Do you have any [hand|arm|handy] luggage?=У вас есть ручная кладь?
 The plane [takes|goes|puts] off at eight.=Самолёт взлетает в восемь.
-Which [gate|~door|~exit] do we need?=Какой выход на посадку нам нужен?
+Which [gate|door|exit] does our plane leave from?=С какого выхода улетает наш самолёт?
 @art
 ! Первый раз – a, снова о том же – the, вообще о таких вещах – без артикля: I love dogs.
 She bought a jacket. [The|A|–] jacket is blue.=Она купила куртку. Куртка синяя.
-I love [dogs|the dogs|a dogs].=Я люблю собак.
+I love animals, especially [dogs|the dogs|a dogs].=Я люблю животных, особенно собак.
 Can you close [the|a|–] door, please?=Закрой дверь, пожалуйста.
 He's [an|the|–] excellent cook.=Он отличный повар.
 We go to [work|the work|a work] by metro.=Мы ездим на работу на метро.
@@ -184,8 +184,8 @@ It's [too|very much|enough] late to call her.=Звонить ей уже сли�
 @some-one
 ! Something – что-то, anything – в вопросе и отрицании, nothing – ничего. Второго отрицания рядом не нужно.
 There's [nothing|anything|something not] in the fridge.=В холодильнике ничего нет.
-Is [anyone|someone of|no one] at home?=Кто-нибудь дома?
-I didn't see [anybody|nobody|~somebody].=Я никого не видел.
+Is [anyone|any|someone of] at home?=Кто-нибудь дома?
+I didn't see [anybody|nobody|no one].=Я никого не видел.
 [Everybody|All body|Every people] likes her.=Она всем нравится.
 Let's go [somewhere|anything|some place where] warm.=Давай поедем туда, где тепло.
 I want to tell you [something|anything|some].=Хочу тебе кое-что сказать.
@@ -194,14 +194,14 @@ I can't find my glasses [anywhere|nowhere|everything].=Нигде не могу 
 ! Вернуть деньги – give a refund: Can I have a refund?
 I'd like to [return|turn|come back] this jacket.=Я хотел бы вернуть эту куртку.
 Can I have a [refund|return money|cash], please?=Можно вернуть деньги?
-Do you have the [receipt|recipe|ticket]?=У вас есть чек?
+You need the [receipt|recipe|cheque] to return it.=Чтобы это вернуть, нужен чек.
 It doesn't [fit|fits|go] me, it's too tight.=Она мне не подходит, слишком узкая.
 Can I [change|exchange with|move] it for a bigger size?=Можно обменять на размер больше?
 @cook
 ! Готовить на огне – fry (жарить), boil (варить), в духовке – bake.
 [Cut|Cutting|Cuts] the onion and fry it for five minutes.=Нарежь лук и жарь его пять минут.
 Add [a little|a few|many] salt.=Добавь немного соли.
-Cook it [until|while|since] it's soft.=Готовь, пока не станет мягким.
+Cook it [until|since|by] it's soft.=Готовь, пока не станет мягким.
 You need two [spoons|spoon|spoonful] of flour.=Нужно две ложки муки.
 [Mix|Mixing|Mixed] the eggs and the sugar.=Смешай яйца и сахар.
 @comp
@@ -235,7 +235,7 @@ He answered [politely|polite|politly].=Он вежливо ответил.
 ! Знаменит чем-то – famous for: It's famous for its bridges.
 It's famous [for|of|with] its old bridges.=Он славится старыми мостами.
 The best way to [get|go to|come] around is by tram.=Удобнее всего ездить на трамвае.
-It's [on|in|to] the river, in the north of the country.=Он стоит на реке, на севере страны.
+It's [on|to|onto] the river, in the north of the country.=Он стоит на реке, на севере страны.
 There's a lot to [see|look|watch at] there.=Там есть что посмотреть.
 You should [visit|to visit|visiting] the old market.=Тебе стоит сходить на старый рынок.
 @hotel
@@ -249,7 +249,7 @@ We've [booked|reservation|book] a double room.=Мы забронировали �
 ! Их там много – There are: There are bears near the river.
 There [are|is|have] bears near the river.=У реки водятся медведи.
 We saw a [whale|wale|whales] from the boat.=С лодки мы видели кита.
-Don't [feed|food|eat] the animals.=Не кормите животных.
+Don't [feed|food|feeding] the animals.=Не кормите животных.
 The view from the [top|high|up] was amazing.=Вид с вершины был потрясающий.
 It's the most beautiful beach I've [ever|never|always] seen.=Это самый красивый пляж, который я видел.
 @perf
@@ -304,8 +304,8 @@ Who usually [takes|brings|gives] out the rubbish?=Кто у вас обычно 
 Could you [help|to help|helping] me with the cleaning?=Поможешь мне с уборкой?
 @must
 ! Have to – нужно, don't have to – не обязательно, mustn't – нельзя.
-You [don't have to|mustn't|haven't to] wear a tie.=Галстук надевать не обязательно.
-You [mustn't|don't have to|don't must] smoke here.=Здесь нельзя курить.
+You [don't have to|mustn't|haven't to] wear a tie, but you can.=Галстук надевать не обязательно, но можно.
+You [mustn't|don't have to|don't must] smoke here, it's dangerous.=Здесь нельзя курить, это опасно.
 She [has to|have to|must to] get up at five.=Ей приходится вставать в пять.
 [Do|Must|Are] we have to pay now?=Нам нужно платить сейчас?
 I [must|must to|have] call my mother.=Я должен позвонить маме.
@@ -328,7 +328,7 @@ I [could|can|could to] swim when I was four.=В четыре года я уже 
 She [couldn't|can't|didn't can] read until she was seven.=До семи лет она не умела читать.
 Could you [open|to open|opening] the window?=Не могли бы вы открыть окно?
 You [can|could to|may to] use my phone if you want.=Можешь взять мой телефон, если хочешь.
-We [couldn't|can't|could] find a taxi last night.=Вчера вечером мы не смогли найти такси.
+We [couldn't|can't|didn't can] find a taxi last night.=Вчера вечером мы не смогли найти такси.
 @might
 ! Might и may – может быть: We might go to the mountains. Отрицание – might not.
 We [might|might to|are might] go to the mountains.=Может быть, мы поедем в горы.
@@ -380,11 +380,11 @@ Thank you for [helping|help|to help] me.=Спасибо, что помог мн�
 @phrasal
 ! Местоимение всегда внутри: turn it off, а не turn off it.
 Can you turn [it down|down it|it under], please?=Сделай потише, пожалуйста.
-I'm looking [for|after|at] my glasses.=Я ищу свои очки.
+Where are my glasses? I'm looking [for|after|at] them everywhere.=Где мои очки? Я ищу их повсюду.
 It's cold, put [on your coat|your coat in|over your coat].=Холодно, надень пальто.
 Please turn [off|out of|down of] your phones.=Пожалуйста, выключите телефоны.
 I have to give this book [back|out|return] to Anna.=Мне нужно вернуть эту книгу Анне.
-What time do you usually get [up|on|out]?=Во сколько ты обычно встаёшь?
+What time do you usually get [up|upon|down]?=Во сколько ты обычно встаёшь?
 We need to find [out|up|off] the truth.=Нам нужно узнать правду.
 @so-do
 ! «Я тоже»: So do I – на утверждение, Neither do I – на отрицание. Помощник тот же, что у собеседника.
@@ -424,24 +424,24 @@ Is this pen yours or [mine|my|me]?=Это твоя ручка или моя?
 That's not our car, [ours|our|us] is white.=Это не наша машина, наша белая.
 She made this dress [herself|her|by her].=Она сама сшила это платье.
 I live by [myself|me|my own self].=Я живу один.
-He cut [himself|him|his] with a knife.=Он порезался ножом.
+He cut [himself|hisself|his] with a knife.=Он порезался ножом.
 These seats are [theirs|their|them].=Это их места.
 Did you enjoy [yourself|you|your] at the party?=Тебе понравилось на вечеринке?
 @move
 ! Into – внутрь, out of – наружу, through – сквозь, across – через, along – вдоль, past – мимо.
-We walked [along|across of|through] the river.=Мы шли вдоль реки.
-The train goes [through|across|along] a tunnel.=Поезд проезжает через туннель.
+We walked [along|across of|long] the river.=Мы шли вдоль реки.
+The train goes [through|across|along of] a tunnel.=Поезд проезжает через туннель.
 She got [out of|out|from out] the car.=Она вышла из машины.
-Be careful when you walk [across|along|into] the road.=Будь осторожен, когда переходишь дорогу.
+Be careful when you walk [across|cross|through] the road.=Будь осторожен, когда переходишь дорогу.
 He jumped [into|in to the|onto] the water.=Он прыгнул в воду.
 Go [past|pass|passed] the bank and turn left.=Пройди мимо банка и поверни налево.
-The cat climbed [up|on|over up] the tree.=Кошка залезла на дерево.
+The cat climbed [up|upper|over up] the tree.=Кошка залезла на дерево.
 @passive
 ! Важно, что сделано, а не кем: is, are, was, were и третья форма глагола.
 This bridge [was built|built|was build] in 1890.=Этот мост построили в 1890 году.
 Paper [is made|makes|is make] from wood.=Бумагу делают из дерева.
 These cars [are made|is made|are make] in Germany.=Эти машины делают в Германии.
-The photo was taken [by|from|with] my father.=Фото сделал мой отец.
+This house was built [by|from|of] my grandfather.=Этот дом построил мой дедушка.
 The windows [were broken|was broken|were broke] last night.=Вчера ночью разбили окна.
 English [is spoken|speaks|is speaking] all over the world.=По-английски говорят во всём мире.
 When [was|did|were] the radio invented?=Когда изобрели радио?

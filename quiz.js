@@ -6,7 +6,8 @@
 
 // ---------- the bank ----------
 // @lesson, ! its rule in a sentence or two, then sentences: before [right|wrong|wrong] after=in Russian. A dash among the options: no word at all.
-// ~wrong: the sentence with it is English too, only not the best one or not what the Russian line says. It stands among the options and makes no «mistake to find»
+// The Russian line is shown only when it is asked for: with a wrong word in it the sentence must be no English at all, or say what cannot be. ~wrong: people do
+// say it, only not quite so. It stands among the options and makes no «mistake to find»
 const BANK = {}, NAMES = new Set();
 function bank(lv, text) {
   const L = BANK[lv] = {};
