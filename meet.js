@@ -214,7 +214,7 @@ const Meet = {
   // ---------- the greeting: the name grows in a meadow, over it is the light ----------
   async hello() {
     const run = Enter.run, n = this.list.filter(k => k !== 'name').length;
-    const p = Enter.ask({ f: 'hi', at: [0, this.list.length], h: 'Соберём|программу', sub: `${['Один вопрос', 'Два вопроса', 'Три вопроса', 'Четыре вопроса', 'Пять вопросов', 'Шесть вопросов'][n - 1] || n + ' вопросов'}, и\u00a0всё готово`, b: 'Начать', show: 'none' });
+    const p = Enter.ask({ f: 'hi', at: [0, this.list.length], h: 'Соберём|твой план', sub: `${['Один вопрос', 'Два вопроса', 'Три вопроса', 'Четыре вопроса', 'Пять вопросов', 'Шесть вопросов'][n - 1] || n + ' вопросов'}, и\u00a0всё готово`, b: 'Начать', show: 'none' });
     if (Enter.orb) Enter.orb.mood('hello');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     try { await loadScript('meadow.js'); } catch {}
@@ -260,7 +260,7 @@ const Meet = {
     loadScript('dust.js').then(() => Dust.prepare()).catch(() => {});
     this.said = null;
     h.dataset.z = longOf(x.h);
-    Enter.ask({ full: 'end', f: 'sum', at: [this.list.length, this.list.length], h: x.h, sub: some ? 'Собираем программу' : 'Начнём с\u00a0разговора', show: 'none', laid: () => this.lay(), html: `<ul class="qa-z" style="--n:${parts.length}">${parts.map(p => `<li${p.open ? ' class="open"' : ''}><i>${p.ic}</i><b>${p.x}</b><small>${p.sub}</small></li>`).join('')}</ul>` }).then(() => { this.off(); Enter.home(true); });
+    Enter.ask({ full: 'end', f: 'sum', at: [this.list.length, this.list.length], h: x.h, sub: some ? 'Собираем план' : 'Начнём с\u00a0разговора', show: 'none', laid: () => this.lay(), html: `<ul class="qa-z" style="--n:${parts.length}">${parts.map(p => `<li${p.open ? ' class="open"' : ''}><i>${p.ic}</i><b>${p.x}</b><small>${p.sub}</small></li>`).join('')}</ul>` }).then(() => { this.off(); Enter.home(true); });
     const rows = [...Enter.field.querySelectorAll('li')];
     $('.ent').addEventListener('pointerdown', () => { quick = true; on(); }, { signal: end });
     await wait(1050);

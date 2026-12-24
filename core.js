@@ -16,8 +16,9 @@ if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 // Jake is the one to begin with now. A browser that has only looked around still holds the former one, whom nobody has chosen
 if (!store.get('jake')) { store.set('jake', 1); if (S.teacher === 'emma' && !S.met && !S.trial) S.teacher = 'jake'; }
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.cols) && Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
-// an older version kept a Google key and reward counters on this device: neither is used now
-try { ['key', 'xp', 'days', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
+// an older version kept a Google key and reward counters on this device: neither is used now. One of the counters had the name that the journal of days has today
+try { ['key', 'xp', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
+S.days = Object.fromEntries(Object.entries(S.days || {}).filter(([k, v]) => /^\d{8}$/.test(k) && Array.isArray(v)));
 // marks that live only while a page is open are not taken from the last time
 for (const h of S.history) delete h._make;
 const save = () => { for (const k of KEEP) store.set(k, S[k]); if (typeof Acc !== 'undefined') Acc.touch(); };

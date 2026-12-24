@@ -15,13 +15,8 @@
 | [Ink Studio](https://smoothui.dev/docs/components/ink-studio) | лист для рисунка | `ink.js`, `app.css` | smoothui, MIT |
 | [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
 | [Letter Silt](https://smoothui.dev/docs/components/letter-silt) | ошибку исправляют прямо в строке | `pen.js`, `report.css` | smoothui, MIT |
-| [Marker Swipe](https://smoothui.dev/docs/components/marker-swipe) | слово в примере под маркером | `train.js`, `study.css` | smoothui, MIT |
 | [AI Loader](https://smoothui.dev/docs/components/ai-loader) | «преподаватель думает» | `core.js`, `app.css` | smoothui, MIT |
 | [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `report.css` | smoothui, MIT |
-| [Morph Surface](https://smoothui.dev/docs/components/morph-surface) | подсказка по шагам | `train.js`, `study.css` | smoothui, MIT |
-| [Gravity Letters](https://smoothui.dev/docs/components/gravity-letters) | слово из букв | `train.js`, `study.css` | smoothui, MIT |
-| [Music Toggle](https://smoothui.dev/docs/components/music-toggle) | диктант и запись рассказа | `train.js`, `study.css` | smoothui, MIT |
-| [Cite Deck](https://smoothui.dev/docs/components/cite-deck) | объяснения к отмеченным местам | `train.js`, `study.css` | smoothui, MIT |
 | [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане, перевод под фразой в заданиях | `cab.js`, `cab.css`, `hw.js` | smoothui, MIT |
 | [Scroll Reveal Paragraph](https://smoothui.dev/docs/components/scroll-reveal-paragraph) | рассказ о Studella на главной | `land.js`, `land.css` | smoothui, MIT |
 | [Undo Row](https://smoothui.dev/docs/components/undo-row) | возврат удалённого слова | `words.js`, `cab.css` | smoothui, MIT |

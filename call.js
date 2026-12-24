@@ -356,7 +356,7 @@ function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
     // the drawing can be seen in motion once more by a touch
-    case 'theory': return `<h3>${marked(it.title)}</h3>${theoryHTML(it).replace('class="fg-v"', 'class="fg-v" data-act="replay"')}`;
+    case 'theory': return `${Fig.html(it.f, it.ru).replace('class="fg-v"', 'class="fg-v" data-act="replay"')}<div class="th-t"><h3>${marked(it.title)}</h3>${thoughtHTML(it)}</div>`;
     case 'rule': return `<h3>${titleHTML(it.title)}</h3>${linesHTML(it.lines)}${it.example ? `<p class="ex">${marked(it.example)}</p>` : ''}${hookHTML(it.hook)}`;
     case 'scene': return `${it.title ? `<h3>${txt(it.title)}</h3>` : ''}${rowsHTML((it.lines || []).map(sceneRow), ' sc')}`;
     case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${txt(unstar(x))}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(unstar(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;

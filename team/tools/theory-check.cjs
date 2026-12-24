@@ -6,7 +6,7 @@ const src = f => fs.readFileSync(R + f, 'utf8').replace("'use strict';", '');
 vm.runInContext(`${src('data.js').replace(/\blocation\b/g, '({hostname:"",search:"",origin:""})')}\n${src('course.js')}\n${src('theory.js')}\nthis.COURSE=COURSE;this.MODS=MODS;this.THEORY=THEORY;`, c);
 const file = `theory/${lv.toLowerCase()}.js`;
 if (fs.existsSync(R + file)) vm.runInContext(src(file), c);
-const T = c.THEORY[lv] || {}, bare = x => String(x || '').replace(/[*[\]{}]/g, '').replace(/\s+/g, ' ').trim(), norm = x => bare(x).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-zа-яё0-9' ]/gi, '').trim();
+const T = c.THEORY[lv] || {}, bare = x => String(x || '').replace(/[*[\]{}~]/g, '').replace(/\s+/g, ' ').trim(), norm = x => bare(x).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-zа-яё0-9' ]/gi, '').trim();
 const bad = [], missing = []; let parts = 0, tasks = 0, done = 0;
 const no = (k, x) => bad.push(`${k}: ${x}`), cyr = x => /[а-яё]/i.test(x), lat = x => /[a-z]/i.test(x);
 for (const ls of c.COURSE[lv]) {

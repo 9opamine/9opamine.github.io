@@ -76,7 +76,7 @@ const Legal = (() => {
       // the wheel over the light scrolls the text beside it
       e.addEventListener('wheel', ev => { if (!this.side || ev.ctrlKey || ev.target.closest('.lg-r')) return; ev.preventDefault(); this.roll.scrollTop += ev.deltaY * (ev.deltaMode ? 30 : 1); }, { ...s, passive: false });
       e.addEventListener('scroll', () => { const y = e.scrollTop; e.classList.toggle('lg-dn', y > 24); e.classList.toggle('lg-on', y > e.querySelector('.lg-r').offsetTop - 28); }, { ...s, passive: true });
-      Theme.tone = ['#efeff3', '#000000']; Theme.put();
+      Theme.tone = ['#e6e7ec', '#000000']; Theme.put();
       this.show(k, true);
       this.light();
       this.roll.focus({ preventScroll: true });

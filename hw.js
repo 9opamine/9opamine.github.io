@@ -218,7 +218,7 @@ const PAPER = {
   build: {
     name: HWK.build, ask: 'Собери фразы', min: 2,
     // an expression of the dictionary is asked for in Russian; what a sentence means is told when it is asked
-    html: q => `${q.word && q.ru ? `<p class="hq-s">${txt(q.ru)}</p>` : ''}<div class="hq-l" lang="en"><span${/[?!]$/.test(q.en) ? ` data-z="${q.en.slice(-1)}"` : ''}></span>${q.word ? '' : ruBtn(q.ru)}</div>${q.word ? '' : hqRu(q.ru)}<div class="hq-k" lang="en">${q.w.map((w, i) => `<button class="hq-x" type="button" data-i="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`,
+    html: q => `${q.word && q.ru ? `<p class="hq-s">${txt(q.ru)}</p>` : ''}<div class="hq-l" lang="en"><span${/[.?!]$/.test(q.en) ? ` data-z="${q.en.slice(-1)}"` : ''}></span>${q.word ? '' : ruBtn(q.ru)}</div>${q.word ? '' : hqRu(q.ru)}<div class="hq-k" lang="en">${q.w.map((w, i) => `<button class="hq-x" type="button" data-i="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`,
     on(L, P) {
       L.X = [...L.el.querySelectorAll('.hq-k .hq-x')];
       L.line = $('.hq-l span', L.el);
@@ -452,7 +452,7 @@ class Paper {
     if (!o.into) app.classList.remove('in');
     this.el = $('.hw'); this.p = $('.hw-p'); this.head = $('.hw-h'); this.bg = $('.hw-bg'); this.a = $('.hw-a'); this.m = $('.hw-m'); this.w = $('.hw-w'); this.f = $('.hw-f'); this.list = $('.hw-l');
     this.list.inert = !this.wide;
-    if (!o.into) { Theme.tone = this.wide ? ['#ffffff', '#000000'] : ['#f4f4f6', '#161618']; Theme.put(); }
+    if (!o.into) { Theme.tone = this.wide ? ['#ffffff', '#000000'] : ['#e6e7ec', '#161618']; Theme.put(); }
     if (this.wide) { Dock.put(); Dock.sync(o.dock || 'work', true); }
     this.H = this.el.clientHeight; this.W0 = this.el.clientWidth;
     this.ro = new ResizeObserver(() => { if (!this.el.isConnected) return this.ro.disconnect(); if (broad() !== this.wide) return this.turn(); this.settle(); });
@@ -464,7 +464,7 @@ class Paper {
   html() {
     const { o } = this;
     return `<div class="hw"${o.strict ? ' data-strict' : ''}${o.long ? ' data-long' : ''} style="${tv(o.t)}">${this.wide ? Dock.html() : ''}<aside class="hw-l" id="hw-l"><header><h1>${o.title}</h1><p>${txt(o.sub)}</p></header><ol></ol><p class="hw-n"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/><path pathLength="1" d="M17.6 19.2v2.6"/><path pathLength="1" d="M30.4 19.2v2.6"/><path pathLength="1" d="M15.8 28.2c2 3.2 4.9 4.8 8.2 4.8s6.2-1.6 8.2-4.8"/></svg><span></span></p></aside>
-<main class="hw-p"><canvas class="hw-c" aria-hidden="true"></canvas><header class="hw-h"><i class="hw-bg en-p" aria-hidden="true"></i><div class="hw-t"><button class="en-b" type="button" data-act="hw-hint" aria-label="Подсказка" title="Подсказка">${IC.bulb}</button><div class="hw-z">${LOGO}<button class="hw-i" type="button" data-act="hw-list" aria-expanded="false" aria-controls="hw-l"><span></span>${IC.chevD}</button></div><button class="en-b" type="button" data-act="hw-x" aria-label="Закрыть" title="Закрыть">${IC.x}</button></div><div class="hw-g" aria-hidden="true"></div><div class="hw-a"></div></header><section class="hw-m" tabindex="-1"><div class="hw-w"></div></section><footer class="hw-f"><button class="en-go" type="button" data-act="hw-go"><span>Проверить</span><i>${IC.arrow}</i></button></footer></main><div class="veil fix" id="veil" hidden></div></div>`;
+<main class="hw-p"><canvas class="hw-c" aria-hidden="true"></canvas><header class="hw-h"><i class="hw-bg en-p" aria-hidden="true"></i><div class="hw-t"><button class="en-b" type="button" data-act="hw-hint" aria-label="Подсказка" title="Подсказка">${IC.bulb}</button><div class="hw-z">${LOGO}<button class="hw-i" type="button" data-act="hw-list" aria-expanded="false" aria-controls="hw-l"><span></span>${IC.chevD}</button></div><button class="en-b" type="button" data-act="hw-x" aria-label="Закрыть" title="Закрыть">${IC.x}</button></div><div class="hw-g">${progHTML('hw-p', 'Пройдено')}</div><div class="hw-a"></div></header><section class="hw-m" tabindex="-1"><div class="hw-w"></div></section><footer class="hw-f"><button class="en-go" type="button" data-act="hw-go"><span>Проверить</span><i>${IC.arrow}</i></button></footer></main><div class="veil fix" id="veil" hidden></div></div>`;
   }
   // the homework is still being written
   wait(x) {
@@ -487,7 +487,6 @@ class Paper {
     tasks.forEach((T, i) => { const l = R[R.length - 1]; if (T.g != null && l && tasks[l[0]].g === T.g) l.push(i); else R.push([i]); });
     this.list.style.setProperty('--n', R.length);
     $('ol', this.list).innerHTML = `${R.map(([i], n) => `<li data-i="${n}" data-k="${tasks[i].k}"><button type="button" data-act="hw-to" data-v="${n}"><i>${n + 1}</i><b>${tasks[i].name || PAPER[tasks[i].k].name}</b>${TICK}</button></li>`).join('')}<li class="hw-ln" aria-hidden="true"><b></b></li>`;
-    $('.hw-g', this.head).innerHTML = '<i><b></b></i>'.repeat(R.length);
   }
   // the tasks have become others on the way: the list is laid anew without movement, the open sheet stays
   relay(tasks, at = tasks.indexOf(this.T)) { this.at = at; this.rows(tasks); this.marks(true); void this.list.offsetWidth; this.el.classList.add('mv'); }
@@ -842,11 +841,12 @@ class Paper {
     if (box && box.scrollHeight > box.clientHeight + 2) box.scrollTop = li.offsetTop + li.offsetHeight / 2 - box.clientHeight / 2;
     const T = this.T && this.T.q, k = this.fin ? 1 : !T || this.K.own ? this.part : (D ? D.st.filter((s, i) => s || (D.link && D.link.has(i))).length : this.L.filter(x => x.st === 'ok' || x.st === 'bad' || (x.st === 'ask' && x.K.full(x))).length) / T.length, r = row < 0 ? [] : this.R[row];
     this.el.style.setProperty('--k', (r.length > 1 ? (r.filter(i => i !== this.at && this.full(i)).length + k) / r.length : k).toFixed(3));
+    // the line on top is the one of the lesson: every answer moves it on, and nothing takes it back
+    if (this.R) setProg($('#hw-p', this.head), this.R.reduce((a, r) => a + (r.every(i => this.full(i)) ? 1 : (r.filter(i => i !== this.at && this.full(i)).length + (r.includes(this.at) && !this.over ? k : 0)) / r.length), 0) / (this.R.length || 1));
   }
   marks(now) {
     const T = this.R, at = this.row, done = T.map(r => r.every(i => this.full(i))), n = done.filter(Boolean).length;
     this.list.querySelectorAll('li[data-i]').forEach((li, i) => { const b = li.firstElementChild; li.classList.toggle('ok', done[i]); if (i === at && !this.over) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    this.head.querySelectorAll('.hw-g i').forEach((x, i) => { x.classList.toggle('ok', done[i]); x.classList.toggle('now', i === at && !this.over); });
     const s = $('.hw-n', this.list);
     s.style.setProperty('--k', (n / T.length).toFixed(4));
     s.classList.toggle('all', n === T.length);

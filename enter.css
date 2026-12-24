@@ -19,7 +19,7 @@
 .en-bk .en-x{visibility:hidden}
 :where(.ent) .en-c{grid-column:2;grid-row:1;display:grid;justify-items:center}
 :where(.ent) .en-r{display:grid;align-items:center;width:100%;height:48px;padding:0 20px;border-radius:24px;background:var(--eb);box-shadow:var(--es)}
-:where(.ent) .en-r .prog{height:4px;background:rgb(from var(--ink) r g b/.16)}
+:where(.ent) .en-r .prog{height:4px;background:rgb(from var(--ink) r g b/calc(.16*var(--lk)))}
 :where(.ent) .en-r .prog i{background:var(--ink)}
 
 /* what stands in the light */

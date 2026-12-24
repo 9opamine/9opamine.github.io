@@ -151,7 +151,7 @@ const Enter = {
     for (const x of ['.ent', '#ent-pn', '#ent-o']) this.ro.observe($(x));
     if (window.visualViewport) visualViewport.addEventListener('resize', () => this.size(), s);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#veil').hidden) ACT['ent-x'](); }, s);
-    Theme.tone = ['#efeff3', '#000000'];
+    Theme.tone = ['#e6e7ec', '#000000'];
     Theme.put();
     if (!back && !inside()) Wire.seen('enter');
     flow(this.run);
@@ -578,7 +578,7 @@ const Enter = {
       const a = await this.ask({
         f: 'both', fresh: !old, ways: !lost, v: { mail: this.mail, pass: this.pw }, tabs: lost ? '' : mode, back: lost ? 'in' : '',
         h: old ? 'Продолжим|разговор' : lost ? 'Новый|пароль' : 'Начнём|разговор',
-        sub: note || (old ? 'Преподаватель помнит, на\u00a0чём вы остановились' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : 'Создай аккаунт, и\u00a0мы соберём программу под\u00a0тебя'),
+        sub: note || (old ? 'Преподаватель помнит, на\u00a0чём вы остановились' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : 'Создай аккаунт, и\u00a0мы соберём план под\u00a0тебя'),
         b: old ? 'Войти' : lost ? 'Получить код' : 'Создать аккаунт',
         note: old ? 'На\u00a0новом устройстве попросим код из\u00a0письма' : lost ? '' : '<span class="en-n1">Первый урок бесплатный: 10\u00a0минут, без\u00a0карты</span><span class="en-n2">Продолжая, ты принимаешь <a href="#terms">условия</a> и\u00a0<a href="#privacy">обработку данных</a></span>',
         check: async v => {

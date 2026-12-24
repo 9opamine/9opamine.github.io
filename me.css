@@ -1,8 +1,8 @@
 /* The page of the student: tiles of the same make as on the page of statistics. In each stand a name, a drawing that shows what is chosen,
    and the choice itself. --z is one unit of size */
-.mt{--z:1px;--sg:#f4f4f6;--s0:#e2e2e8;--card:#fff;--th:#fff;--sc:#2f86ee;--bad:#e5484d;--good:#0f9d6c;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gp);padding-top:4px}
-[data-theme=dark] .mt{--sg:#161618;--s0:#2b2b30;--card:#242428;--th:#46464e;--sc:#4b9cf7;--bad:#ff6b6f;--good:#2fc98f}
-.mt-t{display:flex;flex-direction:column;min-width:0;padding:calc(19*var(--z)) calc(20*var(--z)) calc(20*var(--z));border-radius:30px;background:var(--sg);animation:mtIn .8s calc(var(--i)*55ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+.mt{--z:1px;--sg:var(--tile);--s0:#cfd1da;--card:#fff;--th:#fff;--sc:#2f86ee;--bad:#e5484d;--good:#0f9d6c;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gp);padding-top:4px}
+[data-theme=dark] .mt{--s0:#2b2b30;--card:#242428;--th:#46464e;--sc:#4b9cf7;--bad:#ff6b6f;--good:#2fc98f}
+.mt-t{display:flex;flex-direction:column;min-width:0;padding:calc(19*var(--z)) calc(20*var(--z)) calc(20*var(--z));border-radius:30px;background:var(--sg);box-shadow:inset 0 0 0 1px var(--edge);animation:mtIn .8s calc(var(--i)*55ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
 @keyframes mtIn{from{opacity:0;transform:translate3d(0,34px,0)}}
 .mt-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 .mt-h h2{font-size:calc(17*var(--z));line-height:1.25;font-weight:520;letter-spacing:-.034em}
@@ -19,13 +19,13 @@
 .mt-b>:first-child:is(.mt-k){margin-top:calc(16*var(--z))}
 
 /* one of a few: a white plate goes to the one that is chosen */
-.mt-q{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:calc(18*var(--z));padding:3px;border-radius:99px;background:rgb(from var(--ink) r g b/.06)}
+.mt-q{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:calc(18*var(--z));padding:3px;border-radius:99px;background:rgb(from var(--ink) r g b/calc(.06*var(--lk)))}
 .mt-q>i{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:99px;background:var(--th);box-shadow:0 1px 2px rgba(11,11,13,.06),0 3px 10px rgba(11,11,13,.07);transform:translate3d(calc(var(--at)*100%),0,0);transition:transform .52s var(--spring)}
 .mt-q button{position:relative;z-index:1;min-width:0;text-align:center;height:calc(42*var(--z));padding:0 2px;font-size:calc(15*var(--z));line-height:1.1;font-weight:500;letter-spacing:-.034em;white-space:nowrap;color:var(--ink2);transition:color .3s}
 .mt-q [aria-pressed=true]{color:var(--ink)}
 /* any of many */
 .mt-k{display:flex;flex-wrap:wrap;gap:calc(7*var(--z))}
-.mt-k button{height:calc(42*var(--z));padding:0 calc(16*var(--z));border-radius:99px;font-size:calc(16*var(--z));font-weight:500;letter-spacing:-.034em;white-space:nowrap;background:rgb(from var(--ink) r g b/.06);color:var(--ink);transition:background-color .3s,color .3s,transform .45s var(--spring)}
+.mt-k button{height:calc(42*var(--z));padding:0 calc(16*var(--z));border-radius:99px;font-size:calc(16*var(--z));font-weight:500;letter-spacing:-.034em;white-space:nowrap;background:var(--card);color:var(--ink);transition:background-color .3s,color .3s,transform .45s var(--spring)}
 .mt-k button:active{transform:scale(.95)}
 .mt-k [aria-pressed=true]{background:var(--ink);color:var(--gd)}
 
@@ -102,7 +102,7 @@
 .c0 span[style]{opacity:1;color:transparent;border-radius:.3em;background:rgba(255,255,255,.17)}
 /* a translation */
 .mt-r .mt-s{display:flex;align-items:center;gap:calc(10*var(--z))}
-.mt-r .mt-s i{flex:none;display:grid;place-items:center;width:calc(32*var(--z));height:calc(32*var(--z));border-radius:50%;background:rgb(from var(--ink) r g b/.07);color:var(--ink2);transition:opacity .3s}
+.mt-r .mt-s i{flex:none;display:grid;place-items:center;width:calc(32*var(--z));height:calc(32*var(--z));border-radius:50%;background:rgb(from var(--ink) r g b/calc(.07*var(--lk)));color:var(--ink2);transition:opacity .3s}
 .mt-r .mt-s svg{width:56%;height:56%}
 .mt-r>p:last-child{margin-top:calc(4*var(--z));font-size:calc(17*var(--z));letter-spacing:-.024em;color:var(--ink2);opacity:0;transform:translate3d(0,-5px,0);transition:opacity .35s,transform .45s var(--spring)}
 .mt-r.on>p:last-child{opacity:1;transform:none}
@@ -116,7 +116,7 @@
 .mt-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12*var(--z));margin-top:calc(16*var(--z));flex:1 1 auto}
 .mt-m button,.mt-z button{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:calc(11*var(--z));min-width:0;text-align:center;font-size:calc(15*var(--z));line-height:1.2;font-weight:500;letter-spacing:-.03em;color:var(--ink2);transition:color .3s}
 .mt-m [aria-pressed=true],.mt-z [aria-pressed=true]{color:var(--ink)}
-.mt-mw{position:relative;display:block;min-height:calc(86*var(--z));border-radius:calc(20*var(--z));overflow:hidden;box-shadow:inset 0 0 0 1px rgb(from var(--ink) r g b/.1);transition:transform .5s var(--spring)}
+.mt-mw{position:relative;display:block;min-height:calc(86*var(--z));border-radius:calc(20*var(--z));overflow:hidden;box-shadow:inset 0 0 0 1px rgb(from var(--ink) r g b/calc(.1*var(--lk)));transition:transform .5s var(--spring)}
 .mt-m button:active .mt-mw{transform:scale(.97)}
 .mt-m [aria-pressed=true] .mt-mw{outline:2.5px solid var(--ink);outline-offset:3px}
 .mt-mw s{position:absolute;inset:0;background:#fff;text-decoration:none}
@@ -149,7 +149,7 @@
 /* the account: what can be changed is a line with a name, how it stands and an arrow */
 .mt-u,.mt-g{display:grid;margin:0;padding:0;list-style:none}
 .mt-b>.mt-u:first-child{margin-top:calc(5*var(--z))}
-.mt-u li+li{box-shadow:0 -1px rgb(from var(--ink) r g b/.075)}
+.mt-u li+li{box-shadow:0 -1px rgb(from var(--ink) r g b/calc(.075*var(--lk)))}
 .mt-u :is(button,a){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:calc(12*var(--z));width:100%;min-height:calc(50*var(--z));font-size:calc(17*var(--z));line-height:1.2;letter-spacing:-.03em;text-align:left;text-decoration:none;color:var(--ink)}
 .mt-u b{font-weight:480}
 .mt-u b:not(:has(+span)){grid-column:1/3}
@@ -214,11 +214,11 @@
 .me-ew{justify-self:center;width:112px;height:112px}
 .me-ew .av{width:100%;height:100%;font-size:50px}
 .me-ef{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
-.me-ef label{display:grid;gap:3px;padding:11px 16px 10px;border-radius:19px;background:rgb(from var(--ink) r g b/.055)}
+.me-ef label{display:grid;gap:3px;padding:11px 16px 10px;border-radius:19px;background:rgb(from var(--ink) r g b/calc(.055*var(--lk)))}
 .me-ef span{font-size:13px;line-height:1.2;letter-spacing:-.01em;color:var(--ink2)}
 .me-ef input{width:100%;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:19px;font-weight:480;letter-spacing:-.03em}
 .me-ef label:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
-.me-e .av-s{--k2:rgb(from var(--ink) r g b/.06)}
+.me-e .av-s{--k2:rgb(from var(--ink) r g b/calc(.06*var(--lk)))}
 .me-e .btn{margin-top:4px}
 @media (max-height:640px){.me-ew{width:76px;height:76px}.me-ew .av{font-size:34px}.sheet.me-e{gap:12px;padding-top:14px}}
 
@@ -279,6 +279,6 @@
 .cab[data-w][data-s=me] .me-p img{width:min(calc(230*var(--u)),62cqmin);height:min(calc(230*var(--u)),62cqmin)}
 /* a phone on its side */
 @media (min-width:560px) and (max-height:519px){.cab[data-w] .mt{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;--z:.92px;grid-template-areas:"light light" "lv day" "goal aim" "like like" "mem mem"}.cab[data-w] .mt[data-t=less]{grid-template-rows:none;grid-template-areas:"light light" "pace mix" "fix firm" "cap tr" "ans ans"}.cab[data-w] .mt[data-t=look]{grid-template-rows:none;grid-template-areas:"theme theme" "size light"}.cab[data-w] .mt[data-t=acc]{grid-template-rows:none}.cab[data-w] .mt[data-t=acc] .cb-p{grid-area:1/1/2/3}.cab[data-w][data-s=me] .cb-p{min-height:min(200px,calc(100dvh - 82px))}.cab[data-w] .mt-t{padding:15px 17px 17px;border-radius:24px}}
-@media (hover:hover){.mt-h button:hover,.mt-q button:hover{color:var(--ink)}.mt-k button:hover{background:rgb(from var(--ink) r g b/.1)}.mt-k [aria-pressed=true]:hover{background:var(--ink)}.mt-u :is(button,a):hover svg{transform:translate3d(4px,0,0);color:var(--ink)}.mt-l button:not(:disabled,[aria-pressed=true]):hover i{transform:scaleY(1.05)}.mt-m button:hover,.mt-z button:hover{color:var(--ink)}}
+@media (hover:hover){.mt-h button:hover,.mt-q button:hover{color:var(--ink)}.mt-k button:hover{background:color-mix(in oklab,var(--ink) 9%,var(--card))}.mt-k [aria-pressed=true]:hover{background:var(--ink)}.mt-u :is(button,a):hover svg{transform:translate3d(4px,0,0);color:var(--ink)}.mt-l button:not(:disabled,[aria-pressed=true]):hover i{transform:scaleY(1.05)}.mt-m button:hover,.mt-z button:hover{color:var(--ink)}}
 [data-calm] .mt *,[data-calm] .mt-t{animation:none!important}
 [data-calm] .mt :is(.mt-pace,.mt-fix,.mt-c:not(.c0)) span,[data-calm] .mt-a>*{opacity:1}

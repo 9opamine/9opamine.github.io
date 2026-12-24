@@ -14,7 +14,7 @@ const Today = {
   },
   // the module the next step belongs to, and how much of it is done
   mod(next = upNext()) { const x = next.lesson, s = standOf(courseLevel() || 'A1', S); return next.check ? s.mods.find(m => m.key === next.check.key) : x && x !== TRIAL && s.mods.find(m => m.list.some(y => y.key === x.key)) || null; },
-  scale: m => `<button class="ds-m" type="button" data-act="cab" data-v="plan" aria-label="Модуль ${m.n}, ${esc(m.t)}: пройдено ${m.pass} из ${m.list.length}. К плану"><b>Модуль\u00a0${m.n}</b><i class="ds-k" style="--n:${m.list.length};--k:${m.pass}"></i><span>${m.pass} из\u00a0${m.list.length}</span></button>`,
+  scale: m => `<button class="ds-m" type="button" data-act="cab" data-v="plan" aria-label="Модуль ${m.n}, ${esc(m.t)}: пройдено ${m.pass} из ${m.list.length}. К плану"><b>Модуль\u00a0${m.n}</b><i class="prog" style="--p:${(m.pass / m.list.length).toFixed(3)}"><i></i></i><span>${m.pass} из\u00a0${m.list.length}</span></button>`,
 
   // ---------- the tiles ----------
   // o: { act, v, sub: where it leads, say: the same in words, html, cls, x: other buttons }

@@ -291,7 +291,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .vs-p{left:0;top:0;bottom:0;border-radius:34px}
 .vs-r{grid-template-columns:var(--b) calc(100% - var(--b));align-items:start;padding:15px 0 16px}
 .vs-r+.vs-r{border-top:0}
-.vs-r+.vs-r::before{content:"";position:absolute;left:20px;right:0;top:0;height:.5px;background:rgb(from var(--ink) r g b/.14)}
+.vs-r+.vs-r::before{content:"";position:absolute;left:20px;right:0;top:0;height:.5px;background:rgb(from var(--ink) r g b/calc(.14*var(--lk)))}
 .vs-h{padding:22px 0 18px;align-items:center}
 .vs-h>:first-child{display:none}
 .vs-h>b{padding-left:20px}

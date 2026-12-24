@@ -1,7 +1,7 @@
 /* The common pieces of the sign-in, the first talk and the pages of a student. On a grey ground lie panels and capsules of a few
    fixed sizes with the same gap between them; one of them is alive with light. Everything that is pressed is one of these. */
-.ent,.cab,.hw{--gd:#efeff3;--k1:#fff;--k2:rgba(11,11,13,.055);--k3:rgba(11,11,13,.1);--u:1px;--m:10px;--gp:8px;--h:62px;--hh:46px;--rad:44px;--fc:var(--k1);--t1:clamp(37px,11.6vw,50px);--t2:clamp(33px,10.4vw,44px);--t3:clamp(29px,8.8vw,37px);--t4:clamp(25px,7.4vw,31px);
---eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.07),0 6px 16px -8px rgba(11,11,13,.25)}
+.ent,.cab,.hw{--gd:var(--tile);--k1:#fff;--k2:rgba(26,32,66,.108);--k3:rgba(26,32,66,.17);--u:1px;--m:10px;--gp:8px;--h:62px;--hh:46px;--rad:44px;--fc:var(--k1);--t1:clamp(37px,11.6vw,50px);--t2:clamp(33px,10.4vw,44px);--t3:clamp(29px,8.8vw,37px);--t4:clamp(25px,7.4vw,31px);
+--eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.12),0 6px 16px -8px rgba(11,11,13,.25)}
 [data-theme=dark] :is(.ent,.cab,.hw){--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--k3:rgba(255,255,255,.15);--eb:rgba(16,14,24,.42);--es:inset 0 1px .5px rgba(255,255,255,.5),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(255,255,255,.09),0 0 0 .75px rgba(0,0,0,.4)}
 
 /* The panel of light before the graphics card draws it, or instead of it: small pictures of the light itself (its moment 21), a tall one and
@@ -163,4 +163,4 @@
 .qa-g span{font-size:12px}
 }
 @media (hover:hover){.en-b:hover{transform:scale(1.05)}.en-go:hover:not(:disabled)>i{transform:scale(1.05)}.en-v:hover{background:var(--k3)}.en-go.soft:hover:not(:disabled){background:var(--k3)}.en-s button:hover{color:var(--ink)}
-.qa-l button:hover:not([aria-pressed=true]),.qa-g button:hover:not([aria-pressed=true]){background:var(--k3)}[data-theme=light] :is(.qa-l,.qa-g) button:hover:not([aria-pressed=true]){background:rgb(from var(--ink) r g b/.09)}}
+.qa-l button:hover:not([aria-pressed=true]),.qa-g button:hover:not([aria-pressed=true]){background:var(--k3)}[data-theme=light] :is(.qa-l,.qa-g) button:hover:not([aria-pressed=true]){background:rgb(from var(--ink) r g b/calc(.09*var(--lk)))}}

@@ -173,7 +173,7 @@ const Score = {
     if (!res.key) return { ...ring, h: k === n ? '|Без ошибок' : 'Тренировка|готова', a: res.base ? `Правила модуля «${res.base}» закреплены: темы открыты` : k === n ? 'Все ответы верны с\u00a0первого раза' : 'Ошибки собраны по\u00a0темам', b: [{ x: 'Ещё одна', act: 'test', v: key }, plan] };
     if (res.exam) {
       const up = LV[LV.indexOf(res.lv) + 1];
-      if (res.ok) return { ...ring, h: `Уровень ${res.lv}|пройден`, a: `${score}. ${up ? `Дальше темы ${up}` : 'Это последний уровень программы'}`, b: [{ x: up ? `К\u00a0темам ${up}` : 'К\u00a0плану', act: 'cab', v: 'plan', sub: res.up || '' }] };
+      if (res.ok) return { ...ring, h: `Уровень ${res.lv}|пройден`, a: `${score}. ${up ? `Дальше темы ${up}` : 'Это последний уровень'}`, b: [{ x: up ? `К\u00a0темам ${up}` : 'К\u00a0плану', act: 'cab', v: 'plan', sub: res.up || '' }] };
       return { ...ring, h: k / n < 0.6 ? '|Пока рано' : '|Ещё немного', a: `Для зачёта нужно ${need}${res.mods.length ? `. ${res.mods.length} ${nWord(res.mods.length, 'модуль зачтён', 'модуля зачтены', 'модулей зачтены')}` : ''}`, b: [this.train(), again].filter(Boolean) };
     }
     const next = MODS[res.lv][modOf(res.key).n];

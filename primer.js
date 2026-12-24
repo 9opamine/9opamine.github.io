@@ -4,7 +4,7 @@
 
 // ---------- the kinds ----------
 // What can be heard of a drawing: its lines one after another, and the one that sounds stays bright. A line with a Russian word in it is for the eyes only
-const heardLines = box => [...box.querySelectorAll('.fg-order .fg-r,.fg-turn .fg-r:not(.h),.fg-not .fg-r:not(.no),.fg-talk .fg-b,.fg-one .fg-r,.fg-when .fg-r,.fg-vs p,.fg-count p,.fg-nest p,.fg-scale .fg-r,.fg-time .fg-l,.fg-place .fg-c,.fg-parts .fg-g')].map(el => {
+const heardLines = box => [...box.querySelectorAll('.fg-order .fg-r:not(.fg-o),.fg-turn .fg-r:not(.h),.fg-not .fg-r:not(.no,.fg-o),.fg-talk .fg-b,.fg-one .fg-r,.fg-vs p,.fg-count p,.fg-nest p,.fg-scale .fg-r,.fg-time .fg-l,.fg-place .fg-c,.fg-parts .fg-g')].map(el => {
   const c = el.cloneNode(true), cells = el.matches('.fg-turn .fg-r');
   for (const x of c.querySelectorAll('.fg-q,i,u,small,svg')) x.remove();
   return { el, x: (cells ? [...c.children].map(y => y.textContent) : [...c.querySelectorAll('span:not(span span)')].map(y => y.textContent).filter(Boolean)).join(cells ? ', ' : ' ').replace(/\s+/g, ' ').trim() || c.textContent.replace(/\s+/g, ' ').trim() };

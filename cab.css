@@ -1,8 +1,8 @@
 /* The pages of a student after signing in. On every page the living light says one thing and has one button; beside it on a
    computer, or under it on a phone, stands one plain list on the bare ground. The common pieces are in kit.css. */
-.cab{--av:48px;--gd:#fff;--zb:#f4f4f6;--nb:calc(var(--m) + var(--sab));--pd:18px;--rw:55px;--fs:19px;--fh:clamp(20px,6.5vw,27px);--ph:min(47svh,352px);
+.cab{--av:48px;--kb:#fff;--gd:#fff;--zb:var(--tile);--nb:calc(var(--m) + var(--sab));--pd:18px;--rw:55px;--fs:19px;--fh:clamp(20px,6.5vw,27px);--ph:min(47svh,352px);
 position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--nb) + var(--h) + 36px);background:var(--gd)}
-[data-theme=dark] .cab{--gd:#000;--zb:#161618}
+[data-theme=dark] .cab{--gd:#000;--kb:var(--k2)}
 .cb-i{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
 /* the line on top of a phone: the logo, and the picture of the student right in the corner. The card of light goes round it: the graphics
    card cuts the place out with soft shoulders (N in glow.js), without it a plain round one is cut out here */
@@ -68,7 +68,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* rows: the name on one line down the page, its value on another */
 .ro,.ro-z{position:relative;display:grid;margin:0;padding:0;list-style:none}
 .ro-r{position:relative;min-width:0;scroll-margin:calc(84px + var(--sat)) 0 calc(var(--nb) + var(--h) + 26px);transition:opacity .3s}
-.ro-r::before{content:"";position:absolute;z-index:1;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/.09);transition:opacity .3s;pointer-events:none}
+.ro-r::before{content:"";position:absolute;z-index:1;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/calc(.09*var(--lk)));transition:opacity .3s;pointer-events:none}
 .ro>.ro-r:first-of-type::before,.on::before,.on+.ro-r::before{opacity:0}
 .ro-b{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;width:100%;height:var(--rw);padding:0 var(--pd);text-align:left;font-size:var(--fs);line-height:1.2;letter-spacing:-.034em;color:var(--ink)}
 .ro-b:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:calc(var(--rw)/2)}
@@ -89,7 +89,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-e{padding:18px var(--pd);font-size:16px;line-height:1.4;letter-spacing:-.016em;color:var(--ink2)}
 /* the soft place under the hand, and the dark one under the chosen row */
 .ro-h,.ro-l{position:absolute;left:0;right:0;top:0;height:var(--rw);border-radius:calc(var(--rw)/2);pointer-events:none;opacity:0;transition:transform .5s var(--spring),height .3s var(--ease),opacity .2s}
-.ro-h{background:rgb(from var(--ink) r g b/.05);transition-duration:.34s,.3s,.2s;transition-timing-function:var(--ease)}
+.ro-h{background:rgb(from var(--ink) r g b/calc(.05*var(--lk)));transition-duration:.34s,.3s,.2s;transition-timing-function:var(--ease)}
 [data-theme=dark] .ro-h{background:rgb(from var(--ink) r g b/.1)}
 .ro-l{background:var(--k3)}
 /* the rows come from behind their lines */
@@ -155,9 +155,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .pn-b{display:grid;align-items:center;width:100%;height:var(--lw);padding:0 var(--pd);text-align:left;font-size:calc(var(--fs)*.9);line-height:1.2;letter-spacing:-.034em;color:rgb(from var(--ink) r g b/.72)}
 .pn-b:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:calc(var(--lw)/2)}
 .pn-b b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pn-t{display:flex;gap:4px}
-.pn-t i{width:13px;height:5px;border-radius:3px;background:rgb(from var(--ink) r g b/.13);transition:background-color .5s}
-.pn-t .pn-y{background:var(--ink)}
+.pn-b .prog{width:110px;height:4px}
 /* A level. The open module is a block: its head and its lessons stand on a ground of their own, the other modules are plain lines around it.
    The ground lies under the light, the rows over it: so the tongue of the light goes into the block, and on a phone its card lies there */
 .plv{--nc:32px;--cg:8px;--zi:6px;--zg:8px}
@@ -166,7 +164,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .plv .ro-r::before{display:none}
 .plv>:is(.ro-h,.ro-l){left:var(--zi);right:var(--zi)}
 .plv>:is(.ro-r,.pn){position:relative;z-index:1}
-.zn{position:absolute;z-index:0;inset:var(--zg) 0;border-radius:calc(var(--rw)/2 + var(--zi));background:var(--zb);pointer-events:none}
+.zn{position:absolute;z-index:0;inset:var(--zg) 0;border-radius:calc(var(--rw)/2 + var(--zi));background:var(--zb);box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
 .cab[data-s=plan] .cb-m{z-index:auto}
 .cab[data-s=plan] .cb-i{z-index:1}
 .pn.in{margin-top:var(--zg);padding-top:3px}
@@ -326,8 +324,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .ro-p :is(.ro-b,.pn-b)>span{gap:calc(11*var(--u));font-size:calc(17.5*var(--u))}
 .cab[data-w] .ro-p :is(.ro-b,.pn-b) svg{width:calc(19*var(--u));height:calc(19*var(--u))}
 .cab[data-w] .ro-p .on .ro-b>span{color:rgb(from var(--ink) r g b/.62)}
-.cab[data-w] .pn-t{gap:calc(4*var(--u))}
-.cab[data-w] .pn-t i{width:calc(17*var(--u));height:calc(5*var(--u));border-radius:calc(3*var(--u))}
+.cab[data-w] .pn-b .prog{width:calc(140*var(--u));height:calc(4*var(--u))}
 .cab[data-w] .pn.in{padding-top:calc(3*var(--u))}
 .cab[data-w] .ro-o{gap:calc(18*var(--u));padding:calc(2*var(--u)) var(--pd) calc(28*var(--u))}
 .cab[data-w] .ro-o p{font-size:calc(17*var(--u))}
@@ -534,7 +531,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .dk-i>.av{width:calc(31*var(--u));height:calc(31*var(--u))}
 .dk-l>i>.av{width:calc(46*var(--u));height:calc(46*var(--u))}
 .dk-r,.dk-g{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
-.dk-r{fill:rgb(from var(--ink) r g b/.07)}
+.dk-r{fill:var(--tile)}
 [data-theme=dark] .dk-r{fill:rgb(from var(--ink) r g b/.15)}
 .dk-g{z-index:2;fill:var(--solid)}
 .dk-l{position:absolute;z-index:3;inset:0;display:grid;padding-left:env(safe-area-inset-left,0px);color:var(--on);pointer-events:none}
@@ -584,13 +581,13 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-t b{grid-column:1/-1;font-size:min(calc(16.5*var(--z)),calc(100cqw/(var(--m)*.57)));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}
 .ws-t small{font-size:max(11.2px,calc(12.5*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:rgb(from var(--ink) r g b/.6)}
 .ws-t>span:not(.vh){grid-column:1/-1;align-self:end;padding-bottom:calc(10*var(--z));font-size:min(calc(41*var(--z)),calc(100cqw/(var(--l)*.56)));line-height:1.05;font-weight:360;letter-spacing:-.055em;white-space:nowrap;color:var(--c)}
-.ws-k{height:calc(5*var(--z));margin-right:-3px;border-radius:2px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)/var(--n)),color-mix(in oklab,var(--c) 52%,var(--zb)) 0 calc(100%*var(--g)/var(--n)),rgb(from var(--ink) r g b/.13) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)))}
+.ws-k{height:calc(5*var(--z));margin-right:-3px;border-radius:2px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)/var(--n)),color-mix(in oklab,var(--c) 52%,var(--zb)) 0 calc(100%*var(--g)/var(--n)),rgb(from var(--ink) r g b/calc(.13*var(--lk))) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)))}
 .wait .ws-t{animation:roWait 1.4s ease-in-out infinite alternate}
 .ws-e{max-width:25em;margin:calc(26*var(--z)) auto;padding:0 var(--pd);font-size:calc(17.5*var(--z));line-height:1.42;letter-spacing:-.02em;text-align:center;text-wrap:balance;color:var(--ink2)}
 /* the notes: what stood on the board, under the name of its lesson */
 .ws-h small{flex:none;font-size:calc(16*var(--z));letter-spacing:-.024em;color:rgb(from var(--ink) r g b/.5)}
 .ws-n{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gp)}
-.ws-n .nt{grid-column:span 6;align-content:start;padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb)}
+.ws-n .nt{grid-column:span 6;align-content:start;padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb);box-shadow:inset 0 0 0 1px var(--edge)}
 .ws-n .nt{--f:calc(16.5*var(--z));gap:calc(12*var(--z))}
 .ws-n .nt .kick{font-size:max(11.2px,calc(14*var(--z)))}
 .ws-n .nt h3{font-size:calc(21*var(--z))}
@@ -604,13 +601,13 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .wd .wl-k{width:auto;height:auto;margin:0}
 .wd .ro-o .wd-e{font-size:calc(17.5*var(--z))}
 .wd-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:calc(44*var(--z))}
-@media (hover:hover){.wd-2 .ro-b::after{content:"";position:absolute;z-index:-1;inset:2px 8px;border-radius:calc(20*var(--z));background:rgb(from var(--ink) r g b/.05);opacity:0;transition:opacity .2s}.wd-2 .ro-r:not(.open) .ro-b:hover::after{opacity:1}}
+@media (hover:hover){.wd-2 .ro-b::after{content:"";position:absolute;z-index:-1;inset:2px 8px;border-radius:calc(20*var(--z));background:rgb(from var(--ink) r g b/calc(.05*var(--lk)));opacity:0;transition:opacity .2s}.wd-2 .ro-r:not(.open) .ro-b:hover::after{opacity:1}}
 /* on a phone a tick would be a point: there the scale is one line */
 .cab:not([data-w]) .ws-k{height:calc(4*var(--z));margin:0;border-radius:2px;-webkit-mask:none;mask:none}
 /* rows of words */
 .wl{display:grid;margin:0;padding:0;list-style:none}
 .wl-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(35*var(--z) + var(--pd));align-items:center;min-height:calc(56*var(--z))}
-.wl-r::before{content:"";position:absolute;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/.09)}
+.wl-r::before{content:"";position:absolute;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/calc(.09*var(--lk)))}
 .wl-r.t::before{opacity:0}
 .wl-b{display:grid;grid-template-columns:calc(20*var(--z)) minmax(0,1fr) minmax(0,1.06fr);align-items:center;gap:calc(2*var(--z)) calc(13*var(--z));align-self:stretch;padding:calc(9*var(--z)) 0 calc(9*var(--z)) var(--pd);text-align:left}
 .wl-b i{display:grid;color:rgb(from var(--ink) r g b/.32);transition:color .2s}

@@ -123,10 +123,10 @@ const Stats = (() => {
       table: d => [['День', 'Практика'], d.list.filter(x => x.s > 0).reverse().map(x => [long(x.t), span(x.s)])]
     },
     map: {
-      h: 'Карта программы',
+      h: 'Карта уроков',
       // a level below the student's own was not gone through here: the test has let them past it
       of() { const at = LV.indexOf(courseLevel() || 'A1'), list = LV.flatMap((l, i) => standOf(l, S).mods.map(m => ({ l, t: m.t, n: m.pass, all: m.list.length, s: m.ok ? 4 : m.pass ? Math.max(1, Math.min(3, Math.round(m.pass / m.list.length * 3))) : 0, by: i < at && !m.ok && !m.pass }))); return { list, ok: list.filter(x => x.s === 4).length, n: list.reduce((n, x) => n + x.n, 0) }; },
-      say: d => d.ok ? [big([d.ok, nWord(d.ok, 'модуль', 'модуля', 'модулей')]), `пройдено из\u00a0${d.list.length}`] : [big([d.n, nWord(d.n, 'урок', 'урока', 'уроков')]), 'пройдено в\u00a0программе'],
+      say: d => d.ok ? [big([d.ok, nWord(d.ok, 'модуль', 'модуля', 'модулей')]), `пройдено из\u00a0${d.list.length}`] : [big([d.n, nWord(d.n, 'урок', 'урока', 'уроков')]), 'пройдено по\u00a0плану'],
       draw(d) { let k = 0; return `<div class="ss-n">${LV.map(l => { const row = d.list.filter(x => x.l === l); return `<u>${l}</u>${Array.from({ length: 12 }, (_, i) => row[i] ? `<i class="ss-i q${row[i].s}" data-i="${k++}"></i>` : '<s></s>').join('')}<b>${row.filter(x => x.s === 4).length}</b>`; }).join('')}</div>`; },
       key: () => [[own('sc'), 'пройден'], [mix(52), 'в\u00a0работе'], ['var(--s0)', 'впереди']],
       tip: (d, i) => { const x = d.list[i]; return [x.l, [[x.t, x.s === 4 ? 'пройден' : x.by ? 'зачтён тестом уровня' : `${x.n} из\u00a0${x.all}`]]]; },

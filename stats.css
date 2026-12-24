@@ -1,13 +1,13 @@
 /* The page of statistics: tiles on the bare ground. In each stand a name, one large figure, a drawing and the names of its colours.
    Every part has a colour of its own, the empty places are grey. --z is one unit of size, --gr the place of the figures at the right
    end of the lines */
-.ss{--z:1px;--gr:46px;--sg:#f4f4f6;--s0:#e3e3e8;--s1:#2f86ee;--s2:#6d28c9;--s3:#19b894;--s4:#e8641f;--s5:#8b8b95;--s6:#cbcbd3;--sc:var(--s1);--sl:color-mix(in oklab,var(--sc) 44%,var(--sg));
+.ss{--z:1px;--gr:46px;--sg:var(--tile);--s0:#cfd1da;--s1:#2f86ee;--s2:#6d28c9;--s3:#19b894;--s4:#e8641f;--s5:#8b8b95;--s6:#b4b6c2;--sc:var(--s1);--sl:color-mix(in oklab,var(--sc) 44%,var(--sg));
 position:relative;display:grid;gap:var(--gp);padding-top:4px}
-[data-theme=dark] .ss{--sg:#161618;--s0:#2b2b30;--s1:#3d95f5;--s2:#7c4fe8;--s3:#00a888;--s4:#e8762b;--s5:#92929c;--s6:#4b4b53}
+[data-theme=dark] .ss{--s0:#2b2b30;--s1:#3d95f5;--s2:#7c4fe8;--s3:#00a888;--s4:#e8762b;--s5:#92929c;--s6:#4b4b53}
 .ss[data-t=skill]{--sc:var(--s4)}
 .ss[data-t=task]{--sc:var(--s2)}
 .ss[data-t=word]{--sc:var(--s3)}
-.ss-t{display:flex;flex-direction:column;min-width:0;padding:calc(19*var(--z)) calc(20*var(--z)) calc(20*var(--z));border-radius:30px;background:var(--sg);animation:ssIn .8s calc(var(--i)*55ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+.ss-t{display:flex;flex-direction:column;min-width:0;padding:calc(19*var(--z)) calc(20*var(--z)) calc(20*var(--z));border-radius:30px;background:var(--sg);box-shadow:inset 0 0 0 1px var(--edge);animation:ssIn .8s calc(var(--i)*55ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
 .ss.still .ss-t{animation:none}
 @keyframes ssIn{from{opacity:0;transform:translate3d(0,34px,0)}}
 .ss-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
@@ -37,8 +37,8 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 
 /* the plot: thin lines at whole steps, their figures at the right end, a firm line at the bottom */
 .ss-g{position:relative;flex:1 1 auto;min-height:calc(148*var(--z))}
-.ss-g::after{content:"";position:absolute;left:0;right:var(--gr);bottom:0;height:1px;background:rgb(from var(--ink) r g b/.16)}
-.ss-g>i{position:absolute;left:0;right:var(--gr);bottom:calc(var(--y)*100%);height:1px;background:rgb(from var(--ink) r g b/.08)}
+.ss-g::after{content:"";position:absolute;left:0;right:var(--gr);bottom:0;height:1px;background:rgb(from var(--ink) r g b/calc(.16*var(--lk)))}
+.ss-g>i{position:absolute;left:0;right:var(--gr);bottom:calc(var(--y)*100%);height:1px;background:rgb(from var(--ink) r g b/calc(.08*var(--lk)))}
 .ss-g u{position:absolute;right:calc(0px - var(--gr));top:0;font-style:normal;text-decoration:none;font-size:max(11.2px,calc(12*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3);transform:translate3d(0,-50%,0);font-variant-numeric:tabular-nums}
 .ss-b{position:absolute;inset:0 var(--gr) 0 0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
 .ss-b .ss-i{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0}
@@ -132,7 +132,7 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 .ss-k b{grid-column:2;font-size:calc(17*var(--z));line-height:1.3;font-weight:500;letter-spacing:-.034em;color:var(--ink)}
 /* words */
 .ss-u{display:grid;margin:0;padding:0;list-style:none}
-.ss-u li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1px 14px;padding:calc(9*var(--z)) 0;border-top:1px solid rgb(from var(--ink) r g b/.08);letter-spacing:-.02em;line-height:1.3}
+.ss-u li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1px 14px;padding:calc(9*var(--z)) 0;border-top:1px solid rgb(from var(--ink) r g b/calc(.08*var(--lk)));letter-spacing:-.02em;line-height:1.3}
 .ss-u b{font-size:calc(17*var(--z));font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
 .ss-u span{grid-row:2;font-size:max(11.2px,calc(15*var(--z)));color:var(--ink2)}
 .ss-u em{font-style:normal;font-size:max(11.2px,calc(15*var(--z)));color:var(--ink2);white-space:nowrap}
@@ -140,7 +140,7 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 /* the same as a table */
 .ss-y{max-height:calc(330*var(--z));margin-top:calc(12*var(--z));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .ss-y table{width:100%;border-collapse:collapse;font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;letter-spacing:-.018em}
-.ss-y :is(th,td){padding:calc(10*var(--z)) 0 calc(10*var(--z)) 14px;border-top:1px solid rgb(from var(--ink) r g b/.08);font-weight:400;text-align:right;vertical-align:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ss-y :is(th,td){padding:calc(10*var(--z)) 0 calc(10*var(--z)) 14px;border-top:1px solid rgb(from var(--ink) r g b/calc(.08*var(--lk)));font-weight:400;text-align:right;vertical-align:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ss-y :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal;text-wrap:pretty}
 .ss-y thead th{position:sticky;top:0;border:0;color:var(--ink3);font-size:max(11.2px,calc(13.5*var(--z)));background:var(--sg)}
 .ss-j{justify-self:center;height:52px;margin-top:4px;padding:0 24px;border-radius:26px;font-size:16px;font-weight:480;letter-spacing:-.022em;color:var(--ink2);transition:color .25s,background-color .25s}
