@@ -9,7 +9,8 @@ const Wire = {
   // The way of a visitor, for the numbers of the school: has seen the page, has come to the way in. One word goes out, each of them
   // once from a page; who it is nobody asks. What comes after it the server counts itself
   told: new Set(),
-  seen(what) { if (PREVIEW || this.told.has(what)) return; this.told.add(what); Acc.ask('seen', { what }); },
+  // The owner's own browser (openOwner marks it) and one that a program drives, such as our checks of the site, are no visitors
+  seen(what) { if (PREVIEW || navigator.webdriver || store.get('mine', false) || this.told.has(what)) return; this.told.add(what); Acc.ask('seen', { what }); },
 
   // ---------- which way ----------
   // Every answer of the server may say it (see send in acc.js). A lesson that is on stays on its way

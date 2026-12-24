@@ -67,7 +67,7 @@ const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand 
 function openOwner() {
   const mine = !!store.get('num', 0), yes = r => !r.err || r.err === 'confirm'; let r;
   if (!mine) renderHome();
-  openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
+  openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) { store.set('mine', true); await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); } }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
 }
 // what is kept, how the school works, a letter to it: a layer over the page that is open. The links to it are plain ones: #privacy,
 // #terms, #contact. The letter takes its field and its words about errors from the way in
