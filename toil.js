@@ -1,5 +1,5 @@
 'use strict';
-// A little work for every letter and for the first lesson of a guest. Whoever asks for one pays with a fraction of a second of
+// A little work for every letter. Whoever asks for one pays with a fraction of a second of
 // counting: for one person it is nothing, for a flood it is a lot. See count in wire.js
 const Toil = (() => {
   const K = [], H = [], fr = x => (x - Math.floor(x)) * 4294967296 | 0;

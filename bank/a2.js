@@ -51,7 +51,7 @@ She looks [like|as|how] her mother.=Она похожа на маму.
 @met
 ! Познакомиться – meet: We met at university.
 We [met|knew|meeted] at university in 2019.=Мы познакомились в университете в 2019 году.
-How do you [know|meet|find] each other?=Откуда вы друг друга знаете?
+How do you [know|~meet|~find] each other?=Откуда вы друг друга знаете?
 We have a lot [in|on|of] common.=У нас много общего.
 I get [on|in|at] well with my sister.=Мы с сестрой хорошо ладим.
 They fell in [love|loving|lovely] at first sight.=Они полюбили друг друга с первого взгляда.
@@ -67,7 +67,7 @@ She [was wearing|wearing|were wearing] a blue dress that night.=В тот веч
 [Was he driving|Did he driving|He was driving] fast?=Он ехал быстро?
 @past-both
 ! Долгое действие – was doing, короткое, которое его прервало, – did: While we were walking, it started to rain.
-While we [were walking|walked|are walking], it started to rain.=Пока мы гуляли, начался дождь.
+While we [were walking|was walking|are walking], it started to rain.=Пока мы гуляли, начался дождь.
 I was cooking when the lights [went|were going|go] out.=Я готовил, когда погас свет.
 She [cut|was cutting|cuts] her finger while she was making a salad.=Она порезала палец, когда делала салат.
 When I arrived, everybody [was dancing|were dancing|danced already].=Когда я пришёл, все танцевали.
@@ -86,7 +86,7 @@ First we had lunch, and after [that|then|it's] we went to the museum.=Снача
 @story
 ! Когда рассказывают историю, помогай: What happened next? What did you do?
 You won't [believe|believing|believed] what happened!=Ты не поверишь, что случилось!
-What happened [next|after|then that]?=Что было дальше?
+What happened [next|more|then that]?=Что было дальше?
 I was so [embarrassed|embarrassing|embarrass]!=Мне было так неловко!
 [In the end|In the finish|At last of all] everything was fine.=В итоге всё было хорошо.
 – I missed my flight. – Oh no! What [did you do|you did|do you did]?=– Я опоздал на рейс. – О нет! И что ты сделал?
@@ -101,7 +101,7 @@ You should see it, it's really [exciting|excited|excite].=Посмотри ег�
 ! Оставить, забыть где-то – leave: I left my bag on the train.
 I [left|forgot|lived] my bag on the train.=Я оставил сумку в поезде.
 My suitcase hasn't [arrived|arrive|arriving].=Мой чемодан не прибыл.
-Can you [describe|say|tell] it, please?=Вы можете его описать?
+Can you [describe|~say|tell] it, please?=Вы можете его описать?
 It's a black bag [with|has|and] a red label.=Это чёрная сумка с красной биркой.
 When did you last [see|saw|seen] it?=Когда вы видели её в последний раз?
 @plans
@@ -115,7 +115,7 @@ I [can't come, I'm working|can't come, I work|can't come, I worked] tomorrow.=Я
 He [isn't going to|doesn't going to|isn't going] apologise.=Он не собирается извиняться.
 @will
 ! Решили прямо сейчас, предлагаем, обещаем – will: I'll help you.
-Don't worry, I [will do|do|am doing] it.=Не волнуйся, я это сделаю.
+Don't worry, I [will do|do|doing] it.=Не волнуйся, я это сделаю.
 [Shall|Will|Do] I open the window?=Открыть окно?
 I [won't|don't|am not] tell anyone, I promise.=Я никому не скажу, обещаю.
 – It's cold. – I'll [get|getting|to get] you a blanket.=– Холодно. – Я принесу тебе плед.
@@ -151,9 +151,9 @@ I'm looking forward to [seeing|see|saw] you.=Жду нашей встречи.
 ! Выйти на посадку – boarding, посадочный талон – boarding pass.
 Our flight is [delayed|delay|late of] by two hours.=Наш рейс задерживается на два часа.
 Can I have a window [seat|place|chair], please?=Можно место у окна, пожалуйста?
-Do you have any [hand|arm|small] luggage?=У вас есть ручная кладь?
+Do you have any [hand|arm|handy] luggage?=У вас есть ручная кладь?
 The plane [takes|goes|puts] off at eight.=Самолёт взлетает в восемь.
-Which [gate|door|exit] do we need?=Какой выход нам нужен?
+Which [gate|~door|~exit] do we need?=Какой выход на посадку нам нужен?
 @art
 ! Первый раз – a, снова о том же – the, вообще о таких вещах – без артикля: I love dogs.
 She bought a jacket. [The|A|–] jacket is blue.=Она купила куртку. Куртка синяя.
@@ -185,7 +185,7 @@ It's [too|very much|enough] late to call her.=Звонить ей уже сли�
 ! Something – что-то, anything – в вопросе и отрицании, nothing – ничего. Второго отрицания рядом не нужно.
 There's [nothing|anything|something not] in the fridge.=В холодильнике ничего нет.
 Is [anyone|someone of|no one] at home?=Кто-нибудь дома?
-I didn't see [anybody|nobody|somebody].=Я никого не видел.
+I didn't see [anybody|nobody|~somebody].=Я никого не видел.
 [Everybody|All body|Every people] likes her.=Она всем нравится.
 Let's go [somewhere|anything|some place where] warm.=Давай поедем туда, где тепло.
 I want to tell you [something|anything|some].=Хочу тебе кое-что сказать.
@@ -235,7 +235,7 @@ He answered [politely|polite|politly].=Он вежливо ответил.
 ! Знаменит чем-то – famous for: It's famous for its bridges.
 It's famous [for|of|with] its old bridges.=Он славится старыми мостами.
 The best way to [get|go to|come] around is by tram.=Удобнее всего ездить на трамвае.
-It's [on|at|by] the river, in the north of the country.=Он стоит на реке, на севере страны.
+It's [on|in|to] the river, in the north of the country.=Он стоит на реке, на севере страны.
 There's a lot to [see|look|watch at] there.=Там есть что посмотреть.
 You should [visit|to visit|visiting] the old market.=Тебе стоит сходить на старый рынок.
 @hotel
@@ -265,7 +265,7 @@ Tom isn't here, he's [gone|been|went] to the shop.=Тома нет, он ушё�
 ! Just – только что, already – уже, yet – ещё (в отрицании) и уже (в вопросе), в конце фразы.
 We've [already washed|yet washed|already wash] the dishes.=Мы уже помыли посуду.
 I haven't finished [yet|already|just].=Я ещё не закончил.
-She has [just|yet|now] left.=Она только что ушла.
+She has [just|yet|ago] left.=Она только что ушла.
 Have you called the bank [yet|just|still]?=Ты уже звонил в банк?
 He [has already paid|already has pay|is already paid].=Он уже заплатил.
 Look! They've [painted|paint|painting] the door red.=Смотри! Они покрасили дверь в красный.
@@ -291,7 +291,7 @@ They [have had|have|had have] this dog for six years.=У них эта соба�
 @dream
 ! Давняя мечта: I've always wanted to…
 She's always wanted [to see|see|seeing] whales.=Она всегда хотела увидеть китов.
-I've [never|ever|not] tried diving, but I'd like to.=Я никогда не пробовал нырять, но хотел бы.
+I've [never|ever|no] tried diving, but I'd like to.=Я никогда не пробовал нырять, но хотел бы.
 One day I'd love [to live|live|living] by the ocean.=Когда-нибудь я бы хотел жить у океана.
 It was the best trip I've ever [had|have|has].=Это была лучшая поездка в моей жизни.
 Her dream has come [true|truth|real].=Её мечта сбылась.
@@ -318,7 +318,7 @@ He [shouldn't|don't should|not should] eat so much sugar.=Ему не стоит
 What [should I|I should|do I should] do?=Что мне делать?
 I think you [should|are should|should to] see a doctor.=Думаю, тебе нужно к врачу.
 You [should|shouldn't|mustn't] go to bed earlier, you look tired.=Тебе стоит раньше ложиться, ты выглядишь усталым.
-[Should|Do|Would] we invite them?=Стоит ли нам их пригласить?
+[Should|Should to|Are] we invite them?=Стоит ли нам их пригласить?
 Maybe she should [take|takes|to take] a break.=Может быть, ей стоит сделать перерыв.
 @could
 ! Could – умел в прошлом, а в просьбе звучит вежливее, чем can.
@@ -356,7 +356,7 @@ Who should I [call|to call|calling] if something breaks?=Кому звонить
 ! Заниматься чем-то регулярно – practise: You should practise every day.
 You should practise [every day|all day every|each days].=Тебе стоит заниматься каждый день.
 I learn words [by|with|on] writing sentences.=Я учу слова, когда пишу предложения.
-What's the [best|better|goodest] way to learn grammar?=Как лучше всего учить грамматику?
+What's the [best|goodest|most good] way to learn grammar?=Как лучше всего учить грамматику?
 Don't be afraid [of|from|for] mistakes.=Не бойся ошибок.
 My goal is [to pass|pass|passing to] the exam in June.=Моя цель – сдать экзамен в июне.
 @to-do
@@ -375,7 +375,7 @@ Do you mind [waiting|to wait|wait] a minute?=Ты не против подожд
 He's good at [drawing|draw|to draw].=Он хорошо рисует.
 Stop [talking|to talk|talk], please!=Перестаньте разговаривать, пожалуйста!
 [Swimming|Swim|The swim] is good for your back.=Плавание полезно для спины.
-I can't stand [getting|to get|get] up early.=Не выношу рано вставать.
+I can't stand [getting|got|get] up early.=Не выношу рано вставать.
 Thank you for [helping|help|to help] me.=Спасибо, что помог мне.
 @phrasal
 ! Местоимение всегда внутри: turn it off, а не turn off it.
@@ -398,7 +398,7 @@ We need to find [out|up|off] the truth.=Нам нужно узнать прав�
 @job
 ! Отвечать за что-то – be responsible for: She's responsible for sales.
 She's responsible [for|of|on] customers in Spain.=Она отвечает за клиентов в Испании.
-I work in a [team|command|collective] of six people.=Я работаю в команде из шести человек.
+I work in a [team|command|teamwork] of six people.=Я работаю в команде из шести человек.
 We often have to work [overtime|over hours|more time].=Нам часто приходится работать сверхурочно.
 What do you enjoy [most|more of|the best of] about your job?=Что тебе больше всего нравится в работе?
 I'm [in|on|at] charge of the website.=Я отвечаю за сайт.

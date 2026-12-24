@@ -9,9 +9,6 @@ const nUrok = n => nWord(n, 'урок', 'урока', 'уроков');
 const topBar = left => `<header class="bar">${left}<div class="c-acts">${themeBtn()}${left === LOGO ? `<button class="ib" data-act="home" aria-label="На главную">${IC.x}</button>` : ''}</div></header>`;
 const back = title => `${topBar(`<button class="ib" data-act="home" aria-label="Назад">${IC.chevL}</button>`)}<h1>${title}</h1>`;
 const page = (cls, body, t = teacher()) => `<div class="screen" style="${tv(t)}"><main class="page ${cls}">${body}</main><div class="veil fix" id="veil" hidden></div></div>`;
-// rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
-// the open one grows a little, its plus turns into a minus
-const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 
 // what the student has chosen for the next lesson
 const wishTo = o => { const w = { ...(S.wish || {}), ...o }; for (const k in w) if (!w[k]) delete w[k]; S.wish = Object.keys(w).length ? w : null; save(); prepSoon(); };
@@ -60,8 +57,9 @@ function openQuiz(v) {
 // the theory of a lesson by its parts, without a teacher
 function openTheory(key) {
   if (!inside()) return void openEnter();
+  wakeVoice();
   const lv = key.slice(0, 2), put = () => { if (theoryOf(key)) Primer.open(key); else Cab.open('plan', lv); };
-  if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadQuiz([lv]), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
+  if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
 const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
@@ -71,8 +69,9 @@ function openOwner() {
   if (!mine) renderHome();
   openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
 }
-// what is kept and how the school works: a layer over the page that is open. The links to it are plain ones: #privacy, #terms
-const openLegal = k => Promise.all([loadStyle('legal.css'), loadScript('legal.js')]).then(() => Legal.open(k), () => { if (!S.screen) renderHome(); noNet(); });
+// what is kept, how the school works, a letter to it: a layer over the page that is open. The links to it are plain ones: #privacy,
+// #terms, #contact. The letter takes its field and its words about errors from the way in
+const openLegal = k => Promise.all([loadStyle('legal.css'), loadEnter().then(() => loadScript('legal.js'))]).then(() => Legal.open(k), () => { if (!S.screen) renderHome(); noNet(); });
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
@@ -98,15 +97,14 @@ const ACT = {
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
-  // the first lesson has a page of its own before it and needs no account; every next one belongs to a student
+  // every lesson belongs to a student. The first one has a page of its own before it, for the microphone
   start(b) {
+    if (!inside()) return void openEnter({ mode: 'new' });
     if (nextLesson() === TRIAL) return Gate.open();
-    if (!inside()) return void openEnter();
     const fly = b && $('.cab') && (S.answer === 'type' ? canHear() : canTalk()) && Cab.leave(b);
     startLesson();
     if (fly) fly();
   },
-  'gate-who'(b, v) { Gate.who(v); },
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
   'gate-text'() { Gate.leave(true); },
@@ -354,7 +352,7 @@ window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) Live.close();
 const Keyb = {
   ios: CSS.supports('-webkit-touch-callout', 'none'), h: 0, top: 0, want: '', t: 0, k: 0, from: null, own: false,
   typed: x => !!x && (x.tagName === 'TEXTAREA' || (x.tagName === 'INPUT' && !/^(?:button|checkbox|radio|range|file)$/.test(x.type))),
-  page: x => x && x.closest && x.closest('.ent,.hs,.call'),
+  page: x => x && x.closest && x.closest('.ent,.hs,.hw,.call,.lg'),
   id: () => window.innerWidth > window.innerHeight ? 'kbl' : 'kbp',
   // mid: what is to be done when everything has its new place and nothing moves yet
   put(h, top = 0, mid = null) {
@@ -405,7 +403,8 @@ const Keyb = {
 };
 Keyb.start();
 if (PREVIEW) loadScript('preview.js');
-else {
+// the first page may stand already: first.js has put it there
+else if (!S.screen) {
   // why the student is outside, when it was not their own wish
   let note = '';
   try { note = sessionStorage.getItem('note') || ''; sessionStorage.removeItem('note'); } catch {}

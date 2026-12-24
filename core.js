@@ -9,9 +9,11 @@ const store = {
 };
 const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
+// how the student wants the teacher and the app to be, and how they are as long as nothing is said
+const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20 }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
 const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
-S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
+S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.cols) && Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now
 try { ['key', 'xp', 'days', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
 // marks that live only while a page is open are not taken from the last time
@@ -31,14 +33,27 @@ const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { cons
 const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 // what is done between the lessons: the homework, the repetition of words. The files come together and run one after another
 const study = { on: false };
-const loadStudy = () => { const f = ['pen.js', 'train.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('study.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
+const loadStudy = () => { const f = ['pen.js', 'right.js', 'train.js', 'hw.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('hw.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
+// An iPhone lets a voice begin only in the tap itself. An empty phrase in the tap that opens a page opens the way for the phrases that begin by themselves there
+let voiceWoken = false;
+const wakeVoice = () => { if (voiceWoken || !window.speechSynthesis || !/iP(?:hone|ad|od)/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return; voiceWoken = true; try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {} };
 const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
 const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-let calmNow = calmAsk.matches;
-if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => { calmNow = calmAsk.matches; });
+// less of it: as the device asks, or as the student has said in the settings
+let calmNow = false;
+const Calm = { put() { calmNow = calmAsk.matches || wayOf('calm') === 1; document.documentElement.toggleAttribute('data-calm', calmNow); document.dispatchEvent(new Event('cover')); } };
+Calm.put();
+if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => Calm.put());
 const calmMotion = () => calmNow;
+// everything larger, on a phone and a tablet: viewSize in index.html does it, before the first picture. A phone of 320 has no room for it
+const Sizer = { can: !PREVIEW && !mouse() && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) > 340, put() { if (this.can) viewSize(S.set || {}); } };
+if (Sizer.can) matchMedia('(orientation:landscape)').addEventListener('change', () => Sizer.put());
+// the settings may have come from another device
+document.addEventListener('news', () => { Calm.put(); Sizer.put(); });
+// A layer as large as the screen lies over the page: what draws under it rests until the layer is gone. rests(c): is it so for this canvas
+const Cover = { on: false, set(v) { if (v !== this.on) { this.on = v; document.dispatchEvent(new Event('cover')); } }, rests: c => document.hidden || (Cover.on && !(c && c.closest('.lg'))) };
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const SPRING = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0,1)') ? 'linear(0,.0105,.0399 2.2%,.1501,.3021 7.6%,.6413 14.9%,.7717 18.5%,.8743 22.3%,.9477 26.3%,.9955 30.6%,1.0213 35.3%,1.0294 41.3%,1.0246 48.6%,1.0052 69.3%,1)' : EASE;
 const move = (el, frames, o) => { if (!el || !el.animate || calmMotion()) return null; try { return el.animate(frames, { easing: EASE, duration: 420, ...o }); } catch { return null; } };
@@ -71,6 +86,18 @@ class Shaders {
 }
 // what a card has drawn for the first time comes softly, unless something else moves it already
 const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: 'ease-out' }); };
+// The first picture of a program takes the card long, and a canvas that is seen makes the whole page wait for it. So a canvas stays
+// hidden until the card has done its work. whenDrawn: calls back then; unveil: shows a canvas that was hidden for this reason
+const whenDrawn = (gl, done) => {
+  const f = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null, t = performance.now(), look = () => {
+    if (f && !gl.isContextLost() && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - t < 5000) return void setTimeout(look, 20);
+    if (f) gl.deleteSync(f);
+    done();
+  };
+  gl.flush();
+  setTimeout(look, 20);
+};
+const unveil = (gl, c, done) => whenDrawn(gl, () => { c.style.visibility = ''; softly(c); if (done) done(); });
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
@@ -82,7 +109,7 @@ const Nav = {
   },
   route() {
     const h = location.hash;
-    if (h === '#start' && nextLesson() === TRIAL) return Gate.open();
+    if (h === '#start') return inside() ? nextLesson() === TRIAL ? Gate.open() : Cab.open('today') : void openEnter({ mode: 'new' });
     if (h === '#homework') return openHomework();
     if (h === '#report' && S.history.length) return void openReport(S.history[0]);
     // back from Google or Apple: what they have sent stays neither in the address nor in the history
@@ -90,7 +117,7 @@ const Nav = {
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#owner' && inside()) return void openOwner();
-    if (h === '#privacy' || h === '#terms') return void openLegal(h.slice(1));
+    if (/^#(?:privacy|terms|contact)$/.test(h)) return void openLegal(h.slice(1));
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score|theory)$/.test(h) && inside()) return Cab.open('plan');
@@ -109,7 +136,9 @@ window.addEventListener('popstate', () => {
 });
 // the pages of a student have one frame; without it "home" is the main page
 const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score'];
-function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); }
+function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
+// a page of the site knows itself where it opens (the plan at the coming lesson); only the main page comes back where it was left
+function placeBy(own) { try { history.scrollRestoration = own ? 'manual' : 'auto'; } catch {} }
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page
@@ -121,21 +150,24 @@ const Theme = {
   get now() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; },
   get want() { if (PREVIEW && parent !== window) try { return parent.document.documentElement.dataset.theme; } catch {} return S.theme || (deviceDark.matches ? 'dark' : 'light'); },
   put(v = this.want) {
-    document.documentElement.dataset.theme = v;
-    const m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-    const tone = this.tone && this.tone[v === 'dark' ? 1 : 0];
-    if (m) m.content = tone || (v === 'dark' ? '#000000' : '#fbfbfd');
-    document.body.style.background = tone || '';
-    for (const b of document.querySelectorAll('.thb')) { b.title = x; b.setAttribute('aria-label', x); }
+    const r = document.documentElement, turned = r.dataset.theme !== v, m = $('meta[name=theme-color]'), x = v === 'dark' ? 'Светлая тема' : 'Тёмная тема', tone = this.tone && this.tone[v === 'dark' ? 1 : 0] || '', bar = tone || (v === 'dark' ? '#000000' : '#fbfbfd');
+    // every page asks for it: what is already so is left alone, or the browser would count the whole page anew
+    if (turned) r.dataset.theme = v;
+    if (m && m.content !== bar) m.content = bar;
+    document.body.style.background = tone;
+    for (const b of document.querySelectorAll('.thb')) if (b.title !== x) { b.title = x; b.setAttribute('aria-label', x); }
     // what is drawn on canvases takes the new colours in the same frame
-    document.dispatchEvent(new Event('theme'));
+    if (turned || this.last !== tone) document.dispatchEvent(new Event('theme'));
+    this.last = tone;
   },
   // the new colours open as a circle from the button (after the animated theme toggler of Magic UI, MIT)
-  flip(btn) {
-    const r = document.documentElement, v = this.now === 'dark' ? 'light' : 'dark', W = window.innerWidth, H = window.innerHeight;
-    const done = () => { S.theme = v; save(); this.put(v); };
+  flip(btn) { this.to(this.now === 'dark' ? 'light' : 'dark', btn); },
+  // v: what has been chosen, '' for «as the device has it». also: what changes on the page together with it
+  to(v, btn, also) {
+    const r = document.documentElement, W = window.innerWidth, H = window.innerHeight;
+    const done = () => { S.theme = v; save(); this.put(); if (also) also(); };
     if (this.busy) return;
-    if (calmMotion() || !document.startViewTransition || !W || !H) return done();
+    if ((v || (deviceDark.matches ? 'dark' : 'light')) === this.now || calmMotion() || !document.startViewTransition || !W || !H) return done();
     const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
     // in percents: Chrome puts pixels in the wrong place here on screens with a fractional scale
     const at = `${x / W * 100}% ${y / H * 100}%`, clip = [`circle(0% at ${at})`, `circle(${R / Math.hypot(W, H) * Math.SQRT2 * 100}% at ${at})`];
@@ -183,6 +215,8 @@ const courseLevel = () => S.level === '?' ? null : S.level === 'A0' ? 'A1' : S.l
 const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h.min >= 5));
 // there is room for two columns: the same words as in the styles
 const broad = () => window.matchMedia('(min-width:900px) and (min-height:520px)').matches;
+// innerWidth makes the browser finish the whole layout first, a query does not
+const roomier = () => window.matchMedia('(min-width:600px)').matches;
 // every large figure has some air on its left: without it the figure stands exactly under the first letter of the line above
 const AIR = { 1: 78, 2: 47, 3: 16, 8: 47, A: 16, B: 78, C: 47, f: 24 }, airOf = x => `margin-left:-${((AIR[String(x)[0]] ?? 31) / 1000).toFixed(3)}em`;
 const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
@@ -202,7 +236,9 @@ const Voices = {
   stop() { if (this.a) this.end(); }
 };
 const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const fmtDate = ts => new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+// written here: the browser makes a new formatter for every date it is asked to write, and a list of dates holds the page up
+const MONTHS = 'января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря'.split(','), WEEKDAYS = 'воскресенье,понедельник,вторник,среда,четверг,пятница,суббота'.split(',');
+const fmtDate = ts => { const d = new Date(ts); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
 
 // ---------- the lesson server ----------
 function explain(msg, status) {
@@ -223,7 +259,7 @@ function limitText(code, why) {
   const L = S.L, left = Number((/LIMIT_DAY (\d+)/.exec(why) || [])[1]) || 0;
   const d = new Date();
   d.setUTCHours(24, 0, 0, 0);
-  const at = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const at = [d.getHours(), d.getMinutes()].map(x => String(x).padStart(2, '0')).join(':');
   if (code === 4430) return left > 0 && L ? `Сегодня осталось ${left} мин. разговора с преподавателем, а этот урок идёт ${L.len} мин. Новые минуты появятся в ${at}.` : `Минуты разговора с преподавателем на сегодня закончились. Новые появятся в ${at}.`;
   if (code === 4431) return `Сегодня у сервера урока закончились минуты для всех учеников. Попробуй после ${at}.`;
   if (code === 4432) return 'Урок уже идёт в другой вкладке или на другом устройстве. Закрой его и начни заново.';
@@ -490,6 +526,9 @@ async function openPhrase(txt, rect) {
 }
 // a tap on a word in the subtitles, on the board or in the summary
 function tapWord(e) {
+  // a line that is only heard shows its words first
+  const mute = e.target.closest && e.target.closest('.hush');
+  if (mute) return unhush(mute);
   const zone = e.target.closest && e.target.closest('[data-tr]');
   if (!zone || e.target.closest('button,a,input,select,[role=button]')) return;
   const sel = window.getSelection && window.getSelection();

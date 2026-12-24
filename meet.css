@@ -119,4 +119,4 @@
 .qa-z i{--o:27px;margin-bottom:3px}
 .qa-z i svg{width:19px;height:19px}
 }
-@media (prefers-reduced-motion:reduce){.qa-z li>*{transition:none}}
+[data-calm] .qa-z li>*{transition:none}

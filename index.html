@@ -22,7 +22,11 @@
 <title>Studella — английский голосом</title>
 <link rel="preload" href="fonts/studella-cyr.woff2?2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/studella-lat.woff2?2" as="font" type="font/woff2" crossorigin>
-<script>(function(d,t){try{t=JSON.parse(localStorage.getItem("live.theme"))}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})(document.documentElement)</script>
+<script>(function(d,t){try{t=JSON.parse(localStorage.getItem("live.theme"))}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})(document.documentElement);
+/* Everything larger, if the student has asked for it: the window is told to be narrower, so the page is laid as on a smaller phone and all of it
+   grows together. Not narrower than 320, and not when the phone lies on its side: there the height is short as it is */
+function viewSize(s){var m=document.querySelector("meta[name=viewport]"),w=Math.min(screen.width,screen.height),k=1,x;try{s=s||JSON.parse(localStorage.getItem("live.set"));if(s&&s.size=="big"&&navigator.maxTouchPoints&&!matchMedia("(hover:hover) and (pointer:fine)").matches&&!(matchMedia("(orientation:landscape)").matches&&w<600))k=Math.min(1.15,w/320)}catch(e){}x=(k>1.02?"width=320, initial-scale="+k.toFixed(3):"width=device-width, initial-scale=1")+", viewport-fit=cover, interactive-widget=resizes-content";if(m.content!=x)m.content=x}
+viewSize()</script>
 <link rel="stylesheet" href="app.css?v=31">
 <link rel="stylesheet" href="land.css?v=31">
 <link rel="stylesheet" href="kit.css?v=31">
@@ -32,34 +36,36 @@
 <body>
 <div id="app"></div>
 <noscript><p style="padding:40px;font:18px sans-serif">Для урока нужен JavaScript: включи его в настройках браузера.</p></noscript>
+<!-- "late": the first page does not wait for these, first.js brings them right after its first picture -->
+<script type="late" src="ask.js?v=31"></script>
+<script type="late" src="course.js?v=31"></script>
+<script type="late" src="theory.js?v=31"></script>
+<script type="late" src="plan.js?v=31"></script>
+<script type="late" src="diary.js?v=31"></script>
+<script type="late" src="level.js?v=31"></script>
+<script type="late" src="answers.js?v=31"></script>
+<script type="late" src="opts.js?v=31"></script>
+<script type="late" src="ear.js?v=31"></script>
+<script type="late" src="orb.js?v=31"></script>
+<script type="late" src="voice.js?v=31"></script>
+<script type="late" src="tutor.js?v=31"></script>
+<script type="late" src="lesson.js?v=31"></script>
+<script type="late" src="call.js?v=31"></script>
+<script type="late" src="panel.js?v=31"></script>
+<script type="late" src="wins.js?v=31"></script>
+<script type="late" src="write.js?v=31"></script>
+<script type="late" src="ink.js?v=31"></script>
+<script type="late" src="gate.js?v=31"></script>
+<script type="late" src="dock.js?v=31"></script>
+<script type="late" src="cab.js?v=31"></script>
+<script type="late" src="words.js?v=31"></script>
+<script type="late" src="today.js?v=31"></script>
+<script type="late" src="app.js?v=31"></script>
 <script src="data.js?v=31"></script>
-<script src="ask.js?v=31"></script>
-<script src="course.js?v=31"></script>
-<script src="theory.js?v=31"></script>
 <script src="core.js?v=31"></script>
 <script src="acc.js?v=31"></script>
 <script src="wire.js?v=31"></script>
-<script src="plan.js?v=31"></script>
-<script src="diary.js?v=31"></script>
-<script src="level.js?v=31"></script>
-<script src="answers.js?v=31"></script>
-<script src="opts.js?v=31"></script>
-<script src="ear.js?v=31"></script>
-<script src="orb.js?v=31"></script>
-<script src="voice.js?v=31"></script>
-<script src="tutor.js?v=31"></script>
-<script src="lesson.js?v=31"></script>
-<script src="call.js?v=31"></script>
-<script src="panel.js?v=31"></script>
-<script src="wins.js?v=31"></script>
-<script src="write.js?v=31"></script>
-<script src="ink.js?v=31"></script>
-<script src="gate.js?v=31"></script>
 <script src="land.js?v=31"></script>
-<script src="dock.js?v=31"></script>
-<script src="cab.js?v=31"></script>
-<script src="words.js?v=31"></script>
-<script src="today.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="first.js?v=31"></script>
 </body>
 </html>

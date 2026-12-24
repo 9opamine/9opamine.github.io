@@ -212,7 +212,8 @@ const testTime = key => key.endsWith('!') ? 'около\u00a025\u00a0минут'
 // may it be taken now?
 function testOpen(key) { const m = modOf(key), lv = m ? m.lv : key.slice(0, -1); if (!LV.includes(lv)) return false; const s = standOf(lv, S); return m ? !s.mods[m.n - 1].lock : !s.exam.lock; }
 // a check that has been left goes on for a day
-function halfTest(key) { const h = store.get('quiz', null); return h && h.key === key && arrOf(h.qs).length > arrOf(h.list).length && Date.now() - h.at < 864e5 ? h : null; }
+function halfTest(key) { const h = store.get('quiz', null); return h && h.key === key && arrOf(h.qs).length > halfDone(h) && Date.now() - h.at < 864e5 ? h : null; }
+const halfDone = h => arrOf(h.list).filter(Boolean).length;
 // What a practice is about. '=A1.be,A1.have': these lessons. '=': what the student has had, the weakest first, or the beginning of their module
 function trainKeys(v) {
   const L = v.slice(1).split(',').filter(topicOf), s = standOf(courseLevel() || 'A1', S), all = [...s.gaps, ...s.mods.flatMap(m => m.list)];

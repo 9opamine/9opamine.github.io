@@ -71,7 +71,7 @@ void main(){
 }`;
   const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   const dark = () => document.documentElement.dataset.theme !== 'light';
-  const calm = calmMotion;
+  const calm = calmMotion, GLASS = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' };
   // what each state looks like: speed of the light inside, ring instead of a full ball, light running round, lit edge
   const MOOD = { idle: [0.34, 1, 0, 0.22], wait: [0.4, 1, 1, 0.3], think: [0.5, 1, 1, 0.5], talk: [0.62, 0, 0, 0], hear: [0.42, 1, 0, 0.3], off: [0.08, 1, 0, 0], ball: [0.34, 0, 0, 0] };
 
@@ -99,18 +99,21 @@ void main(){
       this.ok = true;
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
       if (window.IntersectionObserver) { this.io = new IntersectionObserver(es => { this.seen = es[es.length - 1].isIntersecting; if (this.seen) this.start(); }); this.io.observe(canvas); }
-      this.vis = () => { if (!document.hidden) this.start(); };
-      document.addEventListener('visibilitychange', this.vis);
+      this.vis = () => { if (!Cover.rests(this.c)) this.start(); };
+      for (const n of ['visibilitychange', 'cover']) document.addEventListener(n, this.vis);
       this.lit = () => { if (this.ready && this.ok && this.on) this.draw(); };
       document.addEventListener('theme', this.lit);
+      window.addEventListener('resize', this.fresh = () => { this.cw = 0; }, { passive: true });
+      this.touch = !mouse();
       canvas.parentElement && canvas.parentElement.classList.add('gl');
       this.start();
     }
     setup() {
       let gl;
-      try { gl = this.c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
+      try { gl = this.c.getContext('webgl2', GLASS) || this.c.getContext('webgl', GLASS); } catch {}
       if (!gl) return false;
       this.gl = gl;
+      this.c.style.visibility = 'hidden';
       this.sh = new Shaders(gl, [[VERT, FRAG, ['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'FL', 'A', 'B', 'C', 'D']]]);
       return true;
     }
@@ -128,13 +131,11 @@ void main(){
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       gl.disable(gl.BLEND);
-      this.ready = true;
-      softly(this.c);
-      return true;
+      return this.ready = true;
     }
     // without the card the light is a drawing made by the styles
     fail() { this.stop(); this.ok = false; if (this.c.parentElement) this.c.parentElement.classList.remove('gl'); }
-    set(mode, level = 0) { this.mode = mode; this.level = level; if (!this.on) this.start(); }
+    set(mode, level = 0) { if (mode !== this.mode) this.quiet = false; this.mode = mode; this.level = level; if (!this.on) this.start(); }
     // a right answer: the light turns green for a moment
     flash() { this.glad = 1; this.start(); }
     // another teacher: the colours flow over
@@ -142,6 +143,7 @@ void main(){
     // where the light is, in CSS pixels of the canvas: the middle, the radius, how far it reaches, how much of the ball
     // is seen, and 1 when it is a horizon. The first place is taken at once, the next ones smoothly.
     place(o, now) {
+      this.cw = 0;
       const to = { x: o.x, y: o.y, r: o.r, g: o.g || o.r * 0.55, b: o.b == null ? 1 : o.b, h: o.h || 0 };
       const same = this.to && Object.keys(to).every(k => Math.abs(to[k] - this.to[k]) < 0.5 && to.b === this.to.b && to.h === this.to.h);
       if (same) return;
@@ -150,23 +152,27 @@ void main(){
       this.start();
     }
     start() {
-      if (!this.ok || this.on || !this.seen || document.hidden) return;
+      this.quiet = false;
+      if (!this.ok || this.on || !this.seen || Cover.rests(this.c)) return;
       this.on = true;
       this.last = 0;
-      const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); };
+      const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); if (!this.early(now)) this.frame(now); };
       this.id = requestAnimationFrame(step);
     }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
-    end() { this.stop(); this.ok = false; if (this.io) this.io.disconnect(); document.removeEventListener('visibilitychange', this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    // sixty pictures a second are enough on any screen, and on a phone half of that while nobody speaks: it stays cool
+    early(now) { const d = now - this.last; return !!this.last && d >= 0 && d < (this.quiet ? 29 : 10); }
+    end() { this.stop(); this.ok = false; window.removeEventListener('resize', this.fresh); if (this.io) this.io.disconnect(); for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     frame(now) {
       if (!this.c.isConnected) return this.end();
       // the first picture is the slow one, so it is drawn even before the light comes into sight
-      if (!this.ready) { if (!this.prepare()) return; this.draw(); }
-      if (!this.seen || document.hidden) return this.stop();
+      if (!this.ready) { if (!this.prepare()) return; this.draw(); this.veil = true; unveil(this.gl, this.c, () => { this.veil = false; this.last = 0; if (this.ok) this.draw(); }); }
+      if (!this.seen || Cover.rests(this.c)) return this.stop();
+      if (this.veil) return;
       const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.016;
       // a weak graphics card: fewer pixels first, then every second frame
       if (this.last && dt < 0.09) {
-        this.slow += ((now - this.last > 24 ? 1 : 0) - this.slow) * 0.05;
+        this.slow += ((now - this.last > (this.quiet ? 48 : 24) ? 1 : 0) - this.slow) * 0.05;
         if (this.slow > 0.6 && ++this.n > 40) { this.n = 0; this.slow = 0; if (this.max > 2e5) this.max *= 0.55; else this.skip = true; }
       }
       this.last = now;
@@ -197,9 +203,13 @@ void main(){
       this.t += d * slowly;
       this.w += d * (v.speed + v.lv * 0.9) * slowly;
       this.draw();
+      this.quiet = this.touch && !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl + this.glad < 0.01 && Math.abs(m[1] - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
     }
     draw() {
-      const { gl, u, v, c } = this, cw = c.clientWidth, ch = c.clientHeight, k = Math.min(this.scale, Math.sqrt(this.max / Math.max(1, cw * ch))), w = Math.max(2, Math.round(cw * k)), h = Math.max(2, Math.round(ch * k));
+      const { gl, u, v, c } = this;
+      // asked when it could have changed, and once in a second to be sure: to ask on every frame would make the browser lay the page each time
+      if (!this.cw || !(this.k = (this.k || 0) + 1 & 63)) { this.cw = c.clientWidth; this.ch = c.clientHeight; }
+      const { cw, ch } = this, k = Math.min(this.scale, Math.sqrt(this.max / Math.max(1, cw * ch))), w = Math.max(2, Math.round(cw * k)), h = Math.max(2, Math.round(ch * k));
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
       const m = Math.min(cw, ch) / 2, at = this.at || { x: cw / 2, y: ch / 2, r: m * 0.7, g: m * 0.3, b: 1, h: 0 }, q = w / Math.max(1, cw);
       gl.uniform2f(u.R, w, h);

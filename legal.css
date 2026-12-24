@@ -1,9 +1,11 @@
-/* What is kept and how the school works: a layer over any page. Two panels of the same family as in the sign-in, one of living light
+/* What is kept, how the school works, a letter to it: a layer over any page. Two panels of the same family as in the sign-in, one of living light
    with a voice that comes and goes, one with short answers. On a phone they lie one under another and move together, on a computer
    they stand side by side and only the answers move */
 .lg{--gd:#efeff3;--k1:#fff;--k2:rgba(11,11,13,.055);--u:1px;--m:10px;--gp:8px;--rad:44px;--pad:22px;--bm:10px;--fc:var(--k2);
 --eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.07),0 6px 16px -8px rgba(11,11,13,.25);
-position:fixed;inset:0;z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--m) + var(--sab));overflow:hidden auto;overscroll-behavior:contain;background:var(--gd);color:var(--ink)}
+--h:62px;--hh:46px;position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--m) + var(--sab));overflow:hidden auto;overscroll-behavior:contain;background:var(--gd);color:var(--ink);
+/* while the keyboard comes up the layer is lower than the screen: nothing of the page may be seen under it */
+box-shadow:0 0 0 100vmax var(--gd)}
 [data-theme=dark] .lg{--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--eb:rgba(16,14,24,.42);--es:inset 0 1px .5px rgba(255,255,255,.5),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(255,255,255,.09),0 0 0 .75px rgba(0,0,0,.4)}
 
 /* the light */
@@ -18,7 +20,8 @@ position:fixed;inset:0;z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) c
 .lg-w svg{display:block;width:calc(2160*var(--u));height:100%;animation:lgRun 15s linear infinite}
 .lg-w path{fill:none;stroke:var(--ink);stroke-width:4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 @keyframes lgRun{from{transform:translate3d(-66.6667%,0,0)}to{transform:translate3d(-33.3333%,0,0)}}
-.lg[data-k=terms] .lg-w{opacity:0;transform:scale(1,.1)}
+.lg:not([data-k=privacy]) .lg-w{opacity:0;transform:scale(1,.1)}
+.lg-q .en-a.bad{margin-top:17px}
 
 /* the bar: over the light at first, then over the text */
 .lg-t{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:var(--gp);justify-items:center;height:48px;margin:var(--bm) var(--bm) calc(-48px - var(--bm))}
@@ -44,8 +47,18 @@ position:fixed;inset:0;z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) c
 .lg-f{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:30px;font-size:14.5px;line-height:1.35;letter-spacing:-.012em;color:var(--ink3)}
 .lg-f a{color:var(--ink);text-decoration:none}
 
+/* a letter to the school */
+.lg-m{display:grid;gap:var(--gp)}
+.lg-m textarea{display:block;width:100%;height:clamp(150px,26svh,240px);margin:0;padding:19px 22px;border:0;border-radius:31px;outline:0;resize:none;background:var(--fc);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .25s;font-family:inherit;font-size:17px;font-weight:460;line-height:1.45;letter-spacing:-.02em;color:var(--ink);caret-color:var(--acc);-webkit-appearance:none;appearance:none}
+.lg-m textarea:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lg-m textarea::placeholder{color:rgb(from var(--ink) r g b/.5);opacity:1}
+.lg-y{max-height:34svh;padding:4px 4px 16px;overflow:auto;overscroll-behavior:contain;outline:0;font-size:17px;line-height:1.46;letter-spacing:-.019em;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.lg[data-kb] .lg-m textarea{height:clamp(86px,var(--vvh,100dvh) - 326px,26svh)}
+.lg[data-k=contact] .lg-r{padding-block:var(--pad)}
+
 /* a small phone */
-@media (max-width:374px){.lg{--pad:18px}.lg-d dd{font-size:16.5px}}
+@media (max-width:379px){.lg .en-s button{font-size:14px}}
+@media (max-width:374px){.lg{--pad:18px}.lg-d dd{font-size:16.5px}.lg-t{grid-template-columns:48px minmax(0,1fr)}.lg-t>.thb{display:none}}
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
 .lg{--m:14px;--gp:10px;--rad:48px;--pad:44px;--bm:14px}
@@ -82,7 +95,15 @@ position:fixed;inset:0;z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) c
 .lg-q .en-a{margin-top:calc(14*var(--u))}
 .lg-w{height:min(100%,calc(170*var(--u)))}
 .lg-w path{stroke-width:calc(4.4*var(--u))}
-.lg-t>.en-s{width:calc(330*var(--u))}
+.lg-t>.en-s{width:calc(372*var(--u))}
+.lg{--h:calc(64*var(--u));--hh:calc(48*var(--u))}
+.lg-m{height:100%;grid-template-rows:auto minmax(0,1fr) auto}
+.lg-m:not(:has(textarea)){grid-template-rows:minmax(0,1fr) auto}
+.lg-y{max-height:none;padding:0 0 calc(24*var(--u));font-size:calc(31*var(--u));font-weight:460;line-height:1.26;letter-spacing:-.034em;color:var(--ink)}
+.lg-y.s{font-size:calc(17.5*var(--u));line-height:1.5;letter-spacing:-.019em}
+.lg-m textarea{height:100%;min-height:calc(120*var(--u));padding:calc(20*var(--u)) calc(26*var(--u));border-radius:calc(32*var(--u))}
+.lg-m :is(textarea,.en-i input,.en-go){font-size:calc(17.5*var(--u))}
+.lg[data-k=contact] .lg-r{padding:calc(36*var(--u)) var(--pad) var(--pad)}
 .lg-r{padding:calc(36*var(--u)) var(--pad) calc(36*var(--u))}
 .lg-d{gap:calc(25*var(--u))}
 .lg-d :is(dt,dd){font-size:calc(17.5*var(--u));line-height:1.5}
@@ -99,7 +120,22 @@ position:fixed;inset:0;z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) c
 .lg-l{padding:54px 0 20px}
 .lg-q .en-a{margin-top:6px;font-size:14.5px}
 .lg-w path{stroke-width:3px}
-.lg-t>.en-s{width:min(240px,calc(100% - 2*var(--pad) - 54px))}
+.lg-t>.en-s{width:min(286px,calc(100% - 2*var(--pad) - 54px))}
+.lg{--h:46px;--hh:34px}
+.lg-m{height:100%;grid-template-rows:auto minmax(0,1fr) auto}
+.lg-m:not(:has(textarea)){grid-template-rows:minmax(0,1fr) auto}
+.lg-y{max-height:none;padding:0 0 10px;font-size:16px}
+.lg-m textarea{height:100%;min-height:62px;padding:12px 18px;border-radius:23px;font-size:16px}
+.lg[data-k=contact] .lg-r{padding:16px var(--pad) 14px}
+/* the keyboard takes more than a half of so low a screen: only the letter is left */
+.lg[data-kb]{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.lg[data-kb] :is(.lg-l,.lg-t){display:none}
+.lg[data-kb]::before,.lg[data-kb] .lg-r{grid-area:1/1/2/2}
+.lg[data-kb][data-k=contact] .lg-r{padding:8px;-webkit-mask:none;mask:none}
+.lg[data-kb] .lg-m{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}
+.lg[data-kb] .lg-m textarea{grid-area:2/1/3/3;height:100%;min-height:0}
+.lg[data-kb] .lg-m .en-go{grid-area:1/2/2/3;width:auto;padding:0 24px}
+.lg[data-kb] .lg-m .en-go>i{display:none}
 .lg-t>.thb{margin-right:8px}
 .lg-r{padding:20px var(--pad) 20px;--fd:18px}
 .lg-d{gap:20px}

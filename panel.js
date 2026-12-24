@@ -108,7 +108,7 @@ function talkHTML(L) {
   const list = L.log.filter(e => e.x);
   if (!list.length) return blankHTML(IC.chat, 'Здесь будет весь разговор', 'Каждую фразу можно перечитать и перевести.');
   const en = x => /[a-z]{2}/i.test(x);
-  return `<div class="d-talk" data-tr>${list.map(e => e.img ? `<img class="ink" src="${e.img}" alt="Мой рисунок">` : e.r !== 't' ? `<p class="s-line">${esc(e.x)}</p>` : `<div class="tl"><p class="t-line" data-id="${e.id}">${esc(e.x)}</p>${en(e.x) ? `<button class="ib sm" data-act="tl-tr" data-v="${e.id}" aria-pressed="${!!(e.tr || e.trBusy) && !e.trHide}" aria-label="Перевод фразы" title="Перевод фразы">${IC.tr}</button>` : ''}${e.trHide ? '' : e.tr ? `<p class="tr">${esc(e.tr)}</p>` : e.trBusy ? skelHTML(1 + Math.min(2, e.x.length / 60 | 0), 'tr') : ''}</div>`).join('')}</div>`;
+  return `<div class="d-talk" data-tr>${list.map(e => e.img ? `<img class="ink" src="${e.img}" alt="Мой рисунок">` : e.r !== 't' ? `<p class="s-line">${esc(e.x)}</p>` : hushed(e) ? `<div class="tl hush"><p class="t-line" data-id="${e.id}">${strips(e.x)}</p></div>` : `<div class="tl"><p class="t-line" data-id="${e.id}">${esc(e.x)}</p>${en(e.x) ? `<button class="ib sm" data-act="tl-tr" data-v="${e.id}" aria-pressed="${!!(e.tr || e.trBusy) && !e.trHide}" aria-label="Перевод фразы" title="Перевод фразы">${IC.tr}</button>` : ''}${e.trHide ? '' : e.tr ? `<p class="tr">${esc(e.tr)}</p>` : e.trBusy ? skelHTML(1 + Math.min(2, e.x.length / 60 | 0), 'tr') : ''}</div>`).join('')}</div>`;
 }
 const leftText = L => { const m = Math.max(0, Math.ceil((L.len * 60000 - L.elapsed) / 60000)); return `${m} ${plural(m, 'минута', 'минуты', 'минут')}`; };
 function paintDrawer(fresh) {

@@ -6,7 +6,7 @@ const Stats = (() => {
   // ---------- figures and dates ----------
   const NB = '\u00a0', MON = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'], WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const sum = l => l.reduce((a, b) => a + b, 0), pc = (a, b) => b ? Math.round(a / b * 100) : 0, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pct = k => `${Math.round(k * 100)}${NB}%`, num = n => n > 9999 ? n.toLocaleString('ru-RU') : String(n);
-  const dm = t => { const d = new Date(t), m = d.getMonth(); return `${d.getDate()}${NB}${m === 4 ? 'мая' : MON[m]}`; }, long = t => new Date(t).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dm = t => { const d = new Date(t), m = d.getMonth(); return `${d.getDate()}${NB}${m === 4 ? 'мая' : MON[m]}`; }, long = t => `${WEEKDAYS[new Date(t).getDay()]}, ${fmtDate(t)}`;
   // so many days before a day: by the calendar, a day is not always 24 hours
   const back = (n, t = Date.now()) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n).getTime(); };
   const dayIn = t => S.days[dayKey(t)] || [0, 0, 0, 0, 0, 0, 0], busy = d => d[0] + d[1] + d[2];
@@ -26,7 +26,7 @@ const Stats = (() => {
   const DAT = { talk: 'речи', hear: 'слуху', gram: 'грамматике', word: 'словам', write: 'письму' };
   function skills(from, to) {
     const o = { talk: [0, 0], hear: [0, 0], gram: [0, 0], word: [0, 0], write: [0, 0] }, add = (k, ok, n) => { o[k][0] += ok; o[k][1] += n; };
-    const KIND = { choose: 'gram', pick: 'gram', fill: 'gram', fix: 'gram', translate: 'write', write: 'write' }, PART = { words: 'word', build: 'gram', story: 'gram', fix: 'gram', ear: 'hear', trans: 'write' };
+    const KIND = { choose: 'gram', pick: 'gram', fill: 'gram', fix: 'gram', translate: 'write', write: 'write' }, PART = { words: 'word', pairs: 'word', gap: 'gram', form: 'gram', build: 'gram', story: 'gram', spot: 'gram', fix: 'gram', ear: 'hear', tf: 'hear', trans: 'write' };
     for (const p of S.past) {
       if (p.at < from || p.at >= to) continue;
       add('talk', Math.max(0, p.s - p.b), p.s);
@@ -42,6 +42,8 @@ const Stats = (() => {
     const now = Date.now(), all = !S.past.some(p => p.at > now - 30 * DAY), a = skills(all ? 0 : now - 30 * DAY, now + 1), b = all ? null : skills(now - 60 * DAY, now - 30 * DAY);
     return { all, list: SKILL.map(([id, name, aim, what]) => ({ id, name, aim, what, n: a[id][1], v: a[id][1] >= ENOUGH ? a[id][0] / a[id][1] : null, was: b && b[id][1] >= ENOUGH ? b[id][0] / b[id][1] : null })) };
   }
+  // the tasks of a homework are other ones each time, so its picture is drawn by what they train
+  const SIDES = [['Слова', 'words pairs'], ['Грамматика', 'gap form story build spot fix'], ['На\u00a0слух', 'ear tf'], ['Перевод', 'trans'], ['Свой текст', 'text'], ['Рассказ вслух', 'talk']].map(([name, ids]) => ({ name, ids: ids.split(' ') }));
   // how likely a word is remembered so many days after it was right: the curve of the open scheduler FSRS, nine of ten on the day it is due
   const recall = (days, hold) => Math.pow(1 + 19 / 81 * Math.max(0, days) / hold, -0.5);
 
@@ -188,14 +190,14 @@ const Stats = (() => {
 
     home: {
       h: 'Домашние задания', wide: 1,
-      of() { const n = Cab.wide ? 14 : 9, all = works(), list = last(all, n), l = all.flatMap(p => p.h.l), end = pc(l.filter(x => x[1]).length, l.length); return { list, n: all.length, end, cells: Object.keys(HWK).flatMap(id => list.map(p => { const x = p.h.l.find(x => x[0] === id); return { id, p, has: !!x, done: !!(x && x[1]), ok: x ? x[2] : 0, n: x ? x[3] : 0, one: id === 'text' || id === 'talk' }; })) }; },
+      of() { const n = Cab.wide ? 14 : 9, all = works(), list = last(all, n), l = all.flatMap(p => p.h.l), end = pc(l.filter(x => x[1]).length, l.length); return { list, n: all.length, end, cells: SIDES.flatMap(({ name, ids }) => list.map(p => { const l = p.h.l.filter(x => ids.includes(x[0])); return { name, p, has: l.length > 0, done: l.length > 0 && l.every(x => x[1]), ok: sum(l.map(x => x[2])), n: sum(l.map(x => x[3])), one: ids.includes('text') || ids.includes('talk') }; })) }; },
       few: d => !d.n && 'Появятся после первого задания',
       say: d => [big([d.end, '%']), 'всех частей сделано'],
       shade: x => !x.done ? 0 : x.one || !x.n ? 4 : x.ok / x.n >= 0.9 ? 4 : x.ok / x.n >= 0.6 ? 3 : 1,
-      draw(d) { const w = d.list.length; return `<div class="ss-f" style="--n:${w}">${Object.values(HWK).map((name, r) => `<u>${name}</u>${d.cells.slice(r * w, r * w + w).map((x, i) => `<i class="ss-i q${this.shade(x)}" data-i="${r * w + i}"></i>`).join('')}`).join('')}<u></u>${d.list.map((p, i) => `<small>${i === 0 || i === w - 1 && w > 3 ? dm(p.at) : ''}</small>`).join('')}</div>`; },
+      draw(d) { const w = d.list.length; return `<div class="ss-f" style="--n:${w}">${SIDES.map(({ name }, r) => `<u>${name}</u>${d.cells.slice(r * w, r * w + w).map((x, i) => `<i class="ss-i ${x.has ? `q${this.shade(x)}` : 'no'}" data-i="${r * w + i}"></i>`).join('')}`).join('')}<u></u>${d.list.map((p, i) => `<small>${i === 0 || i === w - 1 && w > 3 ? dm(p.at) : ''}</small>`).join('')}</div>`; },
       key: () => [[own('sc'), 'почти без ошибок'], [mix(76), 'больше половины'], [mix(28), 'трудно'], ['var(--s0)', 'не\u00a0сделано']],
       get across() { return data.home.list.length; },
-      tip: (d, i) => { const x = d.cells[i]; return [`${HWK[x.id]}, ${dm(x.p.at)}`, [[!x.done ? x.n ? 'начато' : 'не\u00a0сделано' : x.one || !x.n ? 'готово' : `${x.ok} из\u00a0${x.n}`, x.done && !x.one && x.n ? 'верно сразу' : '']]]; },
+      tip: (d, i) => { const x = d.cells[i]; return [`${x.name}, ${dm(x.p.at)}`, [[!x.has ? 'не\u00a0было в\u00a0задании' : !x.done ? x.n ? 'начато' : 'не\u00a0сделано' : x.one || !x.n ? 'готово' : `${x.ok} из\u00a0${x.n}`, x.done && !x.one && x.n ? 'верно сразу' : '']]]; },
       table: d => [['Урок', 'Дата', 'Сделано', 'Верно сразу'], d.list.slice().reverse().map(p => { const [a, n] = home(p); return [p.t, dm(p.at), `${p.h.l.filter(x => x[1]).length} из\u00a0${p.h.l.length}`, n ? pct(a / n) : '–']; })]
     },
     part: {

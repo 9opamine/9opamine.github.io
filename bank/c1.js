@@ -36,7 +36,7 @@ My upbringing [shaped|formed out|did] who I am.=Воспитание сдела�
 He tends to [bottle up|bottle in|close up of] his feelings.=Он склонен держать чувства в себе.
 @turn
 ! Ухватиться за возможность – jump at the chance.
-She jumped [at|on|to] the chance.=Она ухватилась за эту возможность.
+She jumped [at|by|to] the chance.=Она ухватилась за эту возможность.
 He handed in his [notice|note|notification to] yesterday.=Вчера он подал заявление об уходе.
 I felt completely burnt [out|off|down].=Я совершенно выгорел.
 She's found her true [calling|calls|vocational].=Она нашла своё призвание.
@@ -78,7 +78,7 @@ Even worse [was|were|it was] the food.=Ещё хуже была еда.
 @speech
 ! Правило трёх: три слова подряд запоминаются лучше.
 I'm asking you to [do|make|be] just one thing.=Я прошу вас сделать только одно.
-Let me [take|bring|make] you back to 1969.=Давайте вернёмся в 1969 год.
+Let me [take|put|make] you back to 1969.=Давайте вернёмся в 1969 год.
 Now is the time to [act|action|be act].=Пришло время действовать.
 If there's one thing I want you to take [away|out|off], it's this.=Если вы запомните только одно, пусть это будет вот что.
 It speaks [volumes|books|loudness].=Это говорит о многом.
@@ -93,17 +93,17 @@ It left a lot [to be desired|to desire of|being desired].=Это оставля�
 ! Попросить подробнее – Could you elaborate on that?
 Could you elaborate [on|about of|for] that?=Не могли бы вы рассказать об этом подробнее?
 If I understand you [correctly|correct|rightful], you disagree.=Если я правильно вас понял, вы не согласны.
-What do you [make|do|think] of this trend?=Что вы думаете об этой тенденции?
+What do you [make|do|take] of this trend?=Что вы думаете об этой тенденции?
 With all due [respect|respects|regard to], I'm not sure that's right.=При всём уважении, я не уверен, что это так.
 To what [extent|extend|degree of] is that true?=Насколько это верно?
 @unreal
 ! Время прошедшее, а смысл – настоящий: It's time we left. I'd rather you stayed.
 It's high time we [left|leave|have left].=Нам давно пора уходить.
-I'd rather you [came|come|will come] tomorrow instead.=Лучше приходи завтра.
+I'd rather you [came|coming|will come] tomorrow instead.=Лучше приходи завтра.
 He talks as if he [owned|has owned|will own] the place.=Он говорит так, будто он тут хозяин.
 Suppose you [won|win been|had win] the lottery, what would you do?=Представь, что ты выиграл в лотерею. Что бы ты сделал?
 It's about time she [learned|learns|has learned] to drive.=Ей давно пора научиться водить.
-I'd sooner you [didn't mention|don't mention|not mention] it.=Я бы предпочёл, чтобы ты об этом не упоминал.
+I'd sooner you [didn't mention|don't mention|won't mention] it.=Я бы предпочёл, чтобы ты об этом не упоминал.
 If only he [knew|knows|would know] how lucky he is!=Знал бы он, как ему повезло!
 @no-if
 ! Без if: Had I known – если бы я знал, Should you need – если понадобится, Were it not for – если бы не.
@@ -237,7 +237,7 @@ She was given a clean bill of [health|healthy|medicine].=Врачи призна
 He's as fit as a [fiddle|horse|guitar].=Он здоров как бык.
 @screen
 ! Не отрываться от телефона – be glued to the phone.
-He's [glued|stuck|sewn] to his phone.=Он не отрывается от телефона.
+He's [glued|nailed|sewn] to his phone.=Он не отрывается от телефона.
 I need to wean myself [off|out|away] social media.=Мне нужно отучить себя от соцсетей.
 It's designed to grab your [attention|attend|focus of].=Это создано, чтобы привлекать внимание.
 Our attention [span|time|length of] is getting shorter.=Мы всё хуже умеем удерживать внимание.
@@ -294,7 +294,7 @@ The results were in [line|row|track] with expectations.=Результаты с�
 No significant [changes|change of|changing] were observed.=Значительных изменений не обнаружено.
 @nouns
 ! A friend of mine, a friend of my sister's. A three-day trip – без -s.
-She's a friend of my [sister's|sister|sisters].=Она подруга моей сестры.
+She's a friend of [my sister's|mine sister's|my sister hers].=Она подруга моей сестры.
 He's an old friend of [mine|me|my].=Он мой старый друг.
 It was a [three-day|three-days|three day's] trip.=Это была трёхдневная поездка.
 Write your name at the [top of the page|page's top|top page].=Напишите имя вверху страницы.
@@ -321,18 +321,18 @@ I didn't understand [what|that|which] he said.=Я не понял, что он �
 [However|Whatever|No matter] hard I try, I can't remember.=Как я ни стараюсь, не могу вспомнить.
 @intens
 ! У сильных слов свои усилители: utterly useless, deeply sorry, highly unlikely, bitterly disappointed.
-We're [deeply|highly|strongly] grateful to you.=Мы глубоко вам благодарны.
+We're [deeply|~highly|strongly] grateful to you.=Мы глубоко вам благодарны.
 It's [highly|deeply|utterly] unlikely that he'll come.=Крайне маловероятно, что он придёт.
 This map is [utterly|deeply|highly] useless.=Эта карта совершенно бесполезна.
-I was [bitterly|highly|utterly of] disappointed.=Я был горько разочарован.
-She's [absolutely|very|highly] furious.=Она просто в ярости.
+I was [bitterly|~highly|utterly of] disappointed.=Я был горько разочарован.
+She's [absolutely|~very|highly] furious.=Она просто в ярости.
 It's a [thought-provoking|thinking-provoke|thought-provoked] film.=Это фильм, который заставляет задуматься.
 I [strongly|hardly|heavily] recommend this book.=Я настоятельно рекомендую эту книгу.
 @wild
 ! Время на исходе – We're running out of time.
 We're running out [of|from|off] time to act.=У нас остаётся всё меньше времени, чтобы действовать.
 The species is on the brink of [extinction|extinct|extincting].=Вид на грани вымирания.
-The forest is home [to|for|of] hundreds of birds.=Этот лес – дом для сотен птиц.
+The forest is home [to|at|of] hundreds of birds.=Этот лес – дом для сотен птиц.
 Humans have [encroached|come in|entered to] on their habitat.=Люди вторглись в их среду обитания.
 We must strike a [balance|equal|scale] between farming and nature.=Мы должны найти баланс между сельским хозяйством и природой.
 @taste
@@ -368,7 +368,7 @@ They finally [reached|came|arrived] an agreement.=Они наконец приш
 She's [fluent|fluently|flowing] in four languages.=Она свободно говорит на четырёх языках.
 He [made|did|took] every effort to help.=Он приложил все усилия, чтобы помочь.
 I have no [recollection|remember|memorise] of it.=Я совершенно этого не помню.
-The situation [calls|asks|cries] for quick action.=Ситуация требует быстрых действий.
+The situation [calls|asks|~cries] for quick action.=Ситуация требует быстрых действий.
 @family
 ! Одно слово – целая семья: sense, sensible, sensitive, nonsense, senseless.
 There's no [sense|sensible|sensing] in arguing.=Спорить нет смысла.
@@ -458,12 +458,12 @@ The report is [due|owe|about] out on Friday.=Отчёт должен выйти 
 She was [about to|due|set for] leave when he arrived.=Она уже собиралась уходить, когда он пришёл.
 @subj
 ! После suggest, insist, demand, it's essential that – глагол без -s и без времени: that he be told.
-I suggest that he [be|is|will be] told.=Я предлагаю сказать ему.
-It's essential that she [see|sees|will see] a doctor.=Крайне важно, чтобы она показалась врачу.
-They insisted that he [leave|leaves|will leave] at once.=Они настаивали, чтобы он немедленно ушёл.
+I suggest that he [be|being|to be] told.=Я предлагаю сказать ему.
+It's essential that she [see|seeing|to see] a doctor.=Крайне важно, чтобы она показалась врачу.
+They insisted that he [leave|leaving|to leave] at once.=Они настаивали, чтобы он немедленно ушёл.
 Come [what|that|which] may, we'll stay together.=Что бы ни случилось, мы будем вместе.
 If need [be|is|are], I'll do it myself.=Если будет нужно, я сделаю это сам.
-The judge ordered that the money [be returned|is returned|returns].=Судья приказал вернуть деньги.
+The judge ordered that the money [be returned|being returned|to return].=Судья приказал вернуть деньги.
 Far [be|is|are] it from me to criticise.=Я вовсе не хочу критиковать.
 @lead
 ! Взять на себя руководство – take the lead.
@@ -516,7 +516,7 @@ It violates basic human [rights|right|laws].=Это нарушает основ�
 It could change the [way|how|method] we live.=Это может изменить нашу жизнь.
 We're only scratching the [surface|top|skin].=Мы видим лишь самую верхушку.
 It's a major [breakthrough|breakout|broke through].=Это крупный прорыв.
-The project is short [of|on|for] funding.=Проекту не хватает финансирования.
+The project is short [of|from|for] funding.=Проекту не хватает финансирования.
 The benefits [outweigh|overweight|outweight] the risks.=Польза перевешивает риски.
 @debate
 ! Ответить на довод – respond to a point.
@@ -527,7 +527,7 @@ I beg to [differ|different|disagree with].=Позволю себе не согл
 We'll have to agree to [disagree|be different|disagreeing].=Останемся каждый при своём мнении.
 @identity
 ! Чувствовать себя своим – feel at home.
-I feel at home [in|with|at] both cultures.=Я чувствую себя своим в обеих культурах.
+I feel at home [in|on|at] both cultures.=Я чувствую себя своим в обеих культурах.
 She's torn [between|among|from] two worlds.=Она разрывается между двумя мирами.
 He's proud of his [roots|root|rooting].=Он гордится своими корнями.
 I've never really [fitted|suited|matched] in here.=Я так и не стал здесь своим.
@@ -541,10 +541,10 @@ She didn't say when she [would|will|is] come.=Она не сказала, ког
 It depends [on|from|of] the price.=Это зависит от цены.
 I have a lot of [work|works|jobs of] to do.=У меня много работы.
 He [suggested going|suggested to go|suggested me to go] by car.=Он предложил поехать на машине.
-Do you know where [is it|it is|does it be]?=Ты знаешь, где это?
+Do you know where [it is|is it|does it be]?=Ты знаешь, где это?
 @style
 ! Официально: Would you mind if I joined you? По-дружески: Mind if I join you?
-Would you mind if I [joined|join|will join] you?=Вы не против, если я к вам присоединюсь?
+Would you mind if I [joined|joining|will join] you?=Вы не против, если я к вам присоединюсь?
 I'd [appreciate|thank|gratitude] it if you could come on time.=Буду признателен, если вы придёте вовремя.
 [Could I possibly|Can I possible|May I could] borrow your pen?=Не могли бы вы одолжить мне ручку?
 We are writing to [inform|say|speak] you of the changes.=Сообщаем вам об изменениях.
@@ -554,7 +554,7 @@ I [regret|sorry|am regret] to say that we can't accept.=К сожалению, �
 @stories
 ! Короче говоря – To cut a long story short…
 To cut a long story [short|shorter|shortly], they got married.=Короче говоря, они поженились.
-You could have heard a pin [drop|dropping|falls].=Было так тихо, что муха пролетит – услышишь.
+You could have heard a pin [drop|dropped|falls].=Было так тихо, что муха пролетит – услышишь.
 And before I [knew|know|was knowing] it, I was on stage.=И не успел я опомниться, как оказался на сцене.
 The moral of the story [is|are|has]: always read the contract.=Мораль этой истории: всегда читай договор.
 I'll never live it [down|out|over].=Мне этого никогда не забудут.

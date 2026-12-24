@@ -247,7 +247,8 @@ void main(){
   class Scene {
     // host holds the canvas and, over it, the box of the word; day, night: the colours of the letters; mist: the colour of
     // the haze and of the page below, by day and by night
-    constructor(host, canvas, box, day, night, mist) {
+    // still(run): when the first picture may be drawn. It takes the card long, so the page should stand still
+    constructor(host, canvas, box, day, night, mist, still = run => run()) {
       Object.assign(this, { host, c: canvas, box, day: day.map(rgbOf), night: night.map(rgbOf), mist: mist.map(rgbOf), lean: false, t: 0, at: { ...ZERO }, to: { ...ZERO }, lamp: LAMP, lampTo: LAMP, active: new Set(), grab: null, hover: null, seen: false, id: 0, last: 0, met: false, off: [] });
       box.innerHTML = svg(Theme.now === 'dark' ? night : day);
       this.list = PLACE.map(bodyOf);
@@ -257,8 +258,8 @@ void main(){
       if (!gl) return;
       this.ok = true;
       const sh = new Shaders(gl, [[FULL, LAND, ['size', 'pointer', 'time', 'N', 'zone', 'paper', 'mist']], [FULL, SHOW, ['land', 'size']], [FIELD_V, FIELD_F, ['world']], [FULL, GEL, ['fields', 'land', 'size', 'world', 'fill', 'box', 'ink[0]', 'beads[0]', 'area[0]', 'warp[0]', 'count', 'clear']]]);
-      canvas.style.opacity = 0;
-      const poll = () => { if (!this.ok) return; const made = sh.get(); if (made == null) this.poll = setTimeout(poll, 50); else if (made) this.begin(made); else this.end(); };
+      canvas.style.visibility = 'hidden';
+      const poll = () => { if (!this.ok) return; const made = sh.get(); if (made == null) this.poll = setTimeout(poll, 50); else if (made) still(() => { if (this.ok) this.begin(made); }); else this.end(); };
       poll();
     }
     // the card is ready
@@ -266,7 +267,6 @@ void main(){
       const { host, box, c: canvas } = this;
       this.setup(made);
       box.classList.add('live');
-      canvas.style.opacity = '';
       const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); };
       on(host, 'pointermove', e => { if (e.pointerType === 'touch' || calmMotion()) return; const b = host.getBoundingClientRect(); this.to = { x: (e.clientX - b.left) / b.width - 0.5, y: 0.5 - (e.clientY - b.top) / b.height }; });
       on(host, 'pointerleave', () => { this.to = { ...ZERO }; });
@@ -274,7 +274,7 @@ void main(){
       on(box, 'pointermove', e => this.move(e));
       for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) on(box, n, e => { if (this.grab && this.grab.id === e.pointerId) this.free(n === 'pointerup', e.timeStamp); });
       on(box, 'pointerleave', () => { this.hover = null; box.classList.remove('hot'); this.lampTo = LAMP; });
-      on(document, 'visibilitychange', () => this.go());
+      for (const n of ['visibilitychange', 'cover']) on(document, n, () => this.go());
       on(document, 'theme', () => { if (this.ok && this.seen) this.draw(); });
       on(canvas, 'webglcontextlost', e => { e.preventDefault(); this.end(); });
       this.io = new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.go(); }, { rootMargin: '60px' });
@@ -283,8 +283,10 @@ void main(){
       this.hi = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.met) { this.met = true; this.wave(); } }, { threshold: 0.7 });
       this.size();
       this.io.observe(host); this.ro.observe(host); this.hi.observe(box);
-      this.draw();
-      softly(canvas);
+      // the first picture in two halves: the ground, then the word on it
+      this.veil = true;
+      this.draw(true);
+      whenDrawn(this.gl, () => { if (!this.ok) return; this.draw(); unveil(this.gl, canvas, () => { this.veil = false; if (this.ok) this.go(); }); });
     }
     setup(made) {
       const gl = this.gl;
@@ -343,7 +345,7 @@ void main(){
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, this.fw, this.fh, 1, gl.RED, gl.UNSIGNED_BYTE, full);
       SPOTS[b.i].forEach(([x, y, r], j) => this.dots.set([SIGN.x + x * SIGN.k, SIGN.y + y * SIGN.k, r], (i * BEADS + j) * 3));
     }
-    draw() {
+    draw(half = false) {
       const { gl, c, list } = this;
       if (!this.ok || gl.isContextLost()) return;
       const night = Theme.now === 'dark' ? 1 : 0, paper = night ? [0, 0, 0] : [251 / 255, 251 / 255, 253 / 255], tints = night ? this.night : this.day, first = LAYERS - MARKS;
@@ -360,6 +362,7 @@ void main(){
       gl.uniform1f(this.land.u.N, night);
       gl.uniform3fv(this.land.u.paper, paper);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (half) return;
       // the letters that have moved
       gl.enable(gl.BLEND);
       gl.blendEquation(gl.MAX);
@@ -433,8 +436,8 @@ void main(){
       cancelAnimationFrame(this.id);
       this.id = 0;
       this.last = 0;
-      if (!this.ok) return;
-      if (!this.seen || document.hidden) {
+      if (!this.ok || this.veil) return;
+      if (!this.seen || Cover.rests()) {
         if (this.grab) this.free();
         for (const b of this.active) rest(b);
         this.active.clear();

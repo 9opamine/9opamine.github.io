@@ -2,9 +2,11 @@
    a drawing of its own */
 .cab[data-s=today]{--hot:#e8641f;--ca:.17;--ph:min(54svh,430px)}
 [data-theme=dark] .cab[data-s=today]{--hot:#ff8a4a;--ca:.27}
-.ds{display:grid;gap:var(--gp);grid-template-columns:repeat(2,minmax(0,1fr));--g1:"rep new";--g2:"weak weak" "stat stat";grid-template-areas:"row row" var(--g1) "work mod" "day day" var(--g2);padding-top:var(--gp)}
+.ds{display:grid;gap:var(--gp);grid-template-columns:repeat(2,minmax(0,1fr));--g1:"rep new";--g2:"weak weak" "stat stat";--g3:"work mod";grid-template-areas:"row row" var(--g1) var(--g3) "day day" var(--g2);padding-top:var(--gp)}
 .ds[data-few]{--g1:"new new"}
 .ds[data-two]{--g2:"stat weak"}
+.ds[data-lone]{--g3:"work work"}
+.ds[data-lone=lev]{--g2:"weak weak";--g3:"work stat"}
 .ds-t{--c:#1f6fe0;--c0:rgb(from var(--c) r g b/var(--ca));position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);align-content:start;min-width:0;min-height:calc(196*var(--z));padding:calc(18*var(--z)) calc(19*var(--z)) calc(20*var(--z));border-radius:calc(32*var(--z));background:var(--zb);container-type:inline-size;transition:background-color .3s,transform .5s var(--spring)}
 .ds-t[data-c=row]{--c:var(--hot);grid-area:row}.ds-t[data-c=rep]{grid-area:rep}.ds-t[data-c=new]{grid-area:new}.ds-t[data-c=work]{--c:#6d3be0;grid-area:work}.ds-t[data-c=weak]{--c:#cf2f68;grid-area:weak}.ds-t[data-c=stat]{grid-area:stat}.ds-t[data-c=day]{grid-area:day}.ds-t[data-c=mod]{grid-area:mod}
 [data-theme=dark] .ds-t{--c:#4d9bff}
@@ -126,7 +128,7 @@
 .cab[data-w] .ds-n b.t{font-size:min(calc(38*var(--u)),15cqw)}
 .cab[data-w] .ds-n span{font-size:calc(16*var(--u))}
 /* a tablet that stands: four tiles in a line, the wide ones take two places */
-@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab[data-s=today]{--z:1.06px}.ds{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"row row rep new" "day day work mod" "weak weak stat stat"}.ds[data-few]{grid-template-areas:"row row new new" "day day work mod" "weak weak stat stat"}}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab[data-s=today]{--z:1.06px}.ds{--t1:"row row rep new";--t2:"day day work mod";--t3:"weak weak stat stat";grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:var(--t1) var(--t2) var(--t3)}.ds[data-few]{--t1:"row row new new"}.ds[data-lone]{--t2:"day day work work"}}
 /* a phone on its side: the lesson is as high as the screen, a tile is half of it: its figure, and the drawing small beside it */
 @media (min-width:560px) and (max-height:519px){
 .cab[data-w] .ds{--gp:7px;grid-template-rows:repeat(3,max(126px,calc((100dvh - 2*var(--m) - 7px)/2)))}
@@ -179,4 +181,4 @@
 .rise .ds-t:is([data-c=work],[data-c=new]){--t:50ms}.rise .ds-t[data-c=day]{--t:80ms}.rise .ds-t:is([data-c=stat],[data-c=weak],[data-c=mod]){--t:110ms}
 .rise>.ds-t.wait{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards,roWait 1.4s .9s ease-in-out infinite alternate}
 @media (hover:hover){.ds-t:has(>.ds-b:hover){background:color-mix(in oklab,var(--ink) 3.5%,var(--zb))}.ds-t:has(>.ds-b:hover) .ds-b i{background:var(--solid);color:var(--on)}}
-@media (prefers-reduced-motion:reduce){.rise .ds-t{animation:none}}
+[data-calm] .rise .ds-t{animation:none}

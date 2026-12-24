@@ -1,18 +1,28 @@
 /* The pages of a student after signing in. On every page the living light says one thing and has one button; beside it on a
    computer, or under it on a phone, stands one plain list on the bare ground. The common pieces are in kit.css. */
-.cab{--gd:#fff;--zb:#f4f4f6;--nb:calc(var(--m) + var(--sab));--pd:18px;--rw:55px;--fs:19px;--fh:clamp(20px,6.5vw,27px);--ph:min(47svh,352px);
+.cab{--av:48px;--gd:#fff;--zb:#f4f4f6;--nb:calc(var(--m) + var(--sab));--pd:18px;--rw:55px;--fs:19px;--fh:clamp(20px,6.5vw,27px);--ph:min(47svh,352px);
 position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--nb) + var(--h) + 36px);background:var(--gd)}
 [data-theme=dark] .cab{--gd:#000;--zb:#161618}
 .cb-i{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
-/* the line on top of a phone: the theme, the logo and the profile. A guest after the first lesson has the way out and the theme there,
-   and no menu */
-.cb-z{display:grid;place-items:center;justify-self:center;height:48px;padding:0 14px}
-.cb-me b{font-size:17.5px;line-height:1;font-weight:560;letter-spacing:-.02em}
-.cb-me[aria-current]{background:var(--solid);color:var(--on);box-shadow:none}
-.cab[data-b]{padding-bottom:calc(var(--m) + var(--sab) + 22px)}
-.cab[data-b]:not([data-w])::after{display:none}
-.cb-t{position:absolute;z-index:4;left:calc(var(--m) + 10px);right:calc(var(--m) + 10px);top:calc(var(--m) + var(--sat) + 10px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
-.cb-t .logo{--lh:21px;justify-self:center}
+/* the line on top of a phone: the logo, and the picture of the student right in the corner. The card of light goes round it: the graphics
+   card cuts the place out with soft shoulders (N in glow.js), without it a plain round one is cut out here */
+.cb-t{position:absolute;z-index:4;left:calc(var(--m) + 9px);right:var(--m);top:calc(var(--m) + var(--sat));display:flex;align-items:center;justify-content:space-between}
+.cb-z{display:grid;place-items:center;height:var(--av);padding:5px 12px 0}
+.cb-t .logo{--lh:21px}
+.cb-me{position:relative;flex:none;width:var(--av);height:var(--av);border-radius:50%;transition:transform .62s var(--ease),opacity .3s,visibility 0s}
+.cb-me::before{content:"";position:absolute;inset:-6px}
+.cb-me:active{transform:scale(.92);transition-duration:.2s}
+/* on the page of the profile it is the large one in the middle: it goes there, and comes back from there */
+.cab[data-s=me] .cb-me{transform:translate3d(calc(var(--m) + var(--av)/2 - 50vw),94px,0) scale(2.1);opacity:0;visibility:hidden;transition:transform .62s var(--ease),opacity .3s .1s,visibility 0s .62s}
+.cab[data-cut] .cb-p>.en-p{-webkit-mask:radial-gradient(circle calc(var(--av)/2 + 7px) at calc(100% - var(--av)/2) calc(var(--av)/2),#0000 calc(100% - .6px),#000);mask:radial-gradient(circle calc(var(--av)/2 + 7px) at calc(100% - var(--av)/2) calc(var(--av)/2),#0000 calc(100% - .6px),#000)}
+/* the picture itself: a sign on a colour, or a photo */
+.av{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#fff;container-type:size;background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
+.av::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.24)}
+.av svg{width:58%;height:58%}
+.av b{font-size:45cqh;line-height:1;font-weight:600;letter-spacing:-.02em}
+.av img,.me-p img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+:is(.av,.av-s,.me-0) svg{fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+:is(.av,.av-s,.me-0) .l{fill:none}
 
 /* the light, with what stands in it, its words and its buttons */
 .cb-p{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:var(--ph);padding-top:52px}
@@ -35,7 +45,15 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .td-o{position:relative;width:min(96cqh,66cqw);height:auto;aspect-ratio:1;overflow:visible}
 .td-o path{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;opacity:.15;transition:opacity .5s calc(var(--n)*60ms)}
 .td-o .on{opacity:1}
-.me-0{font-size:calc(var(--ball,120px)*.42);line-height:1;font-weight:480;letter-spacing:-.04em;color:#fff;text-shadow:0 1px 14px rgb(0 0 0/.22)}
+/* the large picture of the profile. The sign in it is made of glass by the graphics card, here it stands only until then; a photo has a rim
+   of living light */
+.me-0,.me-p{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:#fff;transition:transform .45s var(--spring)}
+:is(.me-0,.me-p):active{transform:scale(.96)}
+.me-0 svg{width:58%;height:58%;transition:opacity .4s}
+.me-0 b{font-size:calc(var(--dd)*.46);line-height:1;font-weight:600;letter-spacing:-.02em;transition:opacity .4s}
+.gl .me-0>*{opacity:0}
+.nogl .me-0{background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
+.me-p{padding:calc(var(--dd)*.042)}
 
 /* today, and a page that has nothing to list yet: all of it is the light */
 .cab[data-f]{--ph:calc(100svh - 2*var(--m) - var(--sat) - var(--sab) - var(--h) - var(--gp));padding-bottom:0}
@@ -105,6 +123,38 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .tc b{font-size:16px;line-height:1.2;font-weight:500;letter-spacing:-.03em;color:rgb(from var(--ink) r g b/.34);transition:color .3s}
 .tc [aria-pressed=true] .orb{transform:none}
 .tc [aria-pressed=true] b{color:var(--ink)}
+/* the picture of the student: nine colours, eleven signs and a photo of one's own */
+.av-c{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));justify-items:center;margin-inline:-3px}
+.av-c button{position:relative;display:grid;place-items:center;width:min(100%,38px);aspect-ratio:1;border-radius:50%}
+.av-c .av{width:74%;height:74%;transition:transform .45s var(--spring)}
+.av-c button::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;transform:scale(.8);transition:opacity .25s,transform .45s var(--spring)}
+.av-c [aria-pressed=true]::after{opacity:1;transform:none}
+.av-c [aria-pressed=true] .av{transform:scale(.94)}
+.av-s{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.av-s button{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;overflow:hidden;color:var(--ink);background:var(--k2);transition:color .25s,transform .45s var(--spring)}
+.av-s button::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
+.av-s [aria-pressed=true]{color:#fff}
+.av-s [aria-pressed=true]::before{opacity:1}
+.av-s button:active{transform:scale(.9)}
+.av-s svg{position:relative;width:52%;height:52%}
+.av-s b{position:relative;font-size:21px;line-height:1;font-weight:600}
+.av-s .av-f svg{width:44%;height:44%;fill:none;stroke-width:2}
+.av-f img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.av-f[aria-pressed=true] img{inset:3.5px;width:calc(100% - 7px);height:calc(100% - 7px)}
+.av-f[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink)}
+.av-f:has(img)::before{display:none}
+/* the photo under its round window */
+.sheet.cr{max-width:384px;gap:18px;padding:20px 22px 22px;text-align:left}
+.cr .chg-t{margin:0}
+.cr-w{width:100%;height:min(100vw - 76px,340px,52svh);border-radius:26px;background:var(--k2);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.cr-w:active{cursor:grabbing}
+.cr .rul-m{height:34px}.cr .rul-m i{height:28px}
+@media (min-width:560px) and (max-height:480px){.sheet.cr{max-width:620px;grid-template:auto 1fr auto/auto minmax(0,1fr);column-gap:28px}.cr-w{grid-area:1/1/4/2;width:calc(100svh - 76px);height:calc(100svh - 76px)}.sheet.cr .chg-t{grid-area:1/2}.cr .rul{grid-area:2/2;align-self:end}.cr>.btn{grid-area:3/2}}
+/* the name of a part of a list */
+.ro-g{padding:30px var(--pd) 7px}
+.ro-g:first-of-type{padding-top:8px}
+.ro-g h2{margin:0;font-size:15.5px;line-height:1.3;font-weight:460;letter-spacing:-.012em;color:rgb(from var(--ink) r g b/.48)}
+.ro-g+.ro-r::before{opacity:0}
 .orb.big .sph{background:radial-gradient(34% 24% at 35% 22%,rgb(255 255 255/.8),rgb(255 255 255/0)),radial-gradient(48% 44% at 72% 74%,rgb(from var(--o4) r g b/.95),rgb(from var(--o4) r g b/0)),linear-gradient(155deg,var(--o1),var(--o2) 38%,var(--o3) 78%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 2px 7px rgb(255 255 255/.5),inset 0 -9px 16px -5px rgb(from var(--o3) r g b/.8),0 14px 24px -12px rgb(from var(--o3) r g b/.75)}
 /* a list inside a row: what the teacher remembers, the devices */
 .ro-f{display:grid;margin:0;padding:0;list-style:none}
@@ -199,7 +249,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* the bar of a phone: a capsule of glass and a lens under the page that is open */
 .cb-n{position:fixed;z-index:7;left:var(--m);right:var(--m);bottom:var(--nb);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--h);padding:4px;border-radius:calc(var(--h)/2);background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.09),0 10px 34px -14px rgb(0 0 0/.24)}
 [data-theme=dark] .cb-n{background:rgb(38 38 42/.62);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 1px 0 rgb(255 255 255/.1)}
-.cb-l{position:absolute;left:0;top:4px;bottom:4px;border-radius:999px;background:var(--k2);transition:transform .6s var(--spring),width .6s var(--spring),opacity .3s}
+.cb-l{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/5);transform:translate3d(calc(100%*var(--i,0)),0,0);border-radius:999px;background:var(--k2);transition:transform .6s var(--spring),opacity .3s}
 .cb-n button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:999px;font-size:11.5px;line-height:14px;font-weight:500;letter-spacing:-.005em;text-align:center;color:var(--ink2);transition:color .25s,transform .45s var(--spring)}
 .cb-n button svg{width:24px;height:24px}
 .cb-n button:active{transform:scale(.94)}
@@ -248,8 +298,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 @media (max-width:374px){.cab{--pd:14px;--fs:17.5px;--rw:51px}.cb-n button{font-size:10.5px;letter-spacing:-.02em}.pk{gap:2px 16px}.cb-b .en-v{font-size:16px}}
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
-.cab{--pd:26px;--rw:66px;--fs:23px;--fh:34px;--ph:min(46svh,500px)}
-.cb-t{top:calc(var(--m) + var(--sat) + 14px);left:calc(var(--m) + 14px);right:calc(var(--m) + 14px)}.cb-t .logo{--lh:25px}
+.cab{--av:58px;--pd:26px;--rw:66px;--fs:23px;--fh:34px;--ph:min(46svh,500px)}
+.cb-t{left:calc(var(--m) + 12px)}.cb-t .logo{--lh:25px}
+.av-c{justify-content:start;grid-template-columns:repeat(9,54px);margin-inline:-7px}.av-c button{width:50px}.av-s{grid-template-columns:repeat(12,minmax(0,1fr))}.av-s b{font-size:22px}.ro-g h2{font-size:18px}
 .cb-p{padding-top:66px}
 .cb-q{padding-bottom:34px}
 .cb-b{grid-template-columns:repeat(auto-fit,minmax(0,300px));justify-content:center;padding-bottom:22px}
@@ -274,10 +325,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w]::after{position:absolute;z-index:2;left:var(--l0);right:var(--r0);height:calc(74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd));opacity:0;transition:opacity .25s}
 .cab[data-w].cb-mr:not([data-f])::after{display:block;opacity:1}
 .cab[data-w] .cb-i{height:100%}
-.cab[data-w][data-b]{--dk:calc(var(--m) + env(safe-area-inset-left,0px))}
-.cab[data-w] .cb-t{left:calc(var(--dk) + 12*var(--u));right:calc(var(--m) + 12*var(--u));top:calc(var(--m) + 12*var(--u))}
-.cab[data-w] .cb-t .logo{--lh:calc(24*var(--u))}
-.cab[data-w][data-b] .cb-o{margin-top:calc(80*var(--u))}
 .cab[data-w] .cb-p{position:absolute;z-index:3;right:var(--m);top:var(--m);bottom:var(--m);width:var(--st);height:auto;padding-top:0;pointer-events:none}
 .cab[data-w] .cb-b>*{pointer-events:auto}
 .cab[data-w] .cb-o{margin-top:calc(26*var(--u))}
@@ -290,6 +337,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .cb-b{display:flex;justify-content:center;gap:var(--gp);padding:0 calc(26*var(--u)) calc(44*var(--u))}
 .cab[data-w] .cb-b>*{width:min(100%,calc(292*var(--u)));flex:0 1 auto}
 .cab[data-w] .cb-b .en-go:only-child{width:min(100%,calc(330*var(--u)))}
+/* two of them share the row: the words keep their width, the second gives way */
+.cab[data-w] .cb-b .en-go>span{min-width:max-content}
 .cab[data-w] .cb-b .en-v{font-size:calc(18*var(--u))}
 .cab[data-w][data-f] .cb-p{width:var(--fr)}
 .cab[data-w][data-f] .cb-o{margin-top:calc(40*var(--u))}
@@ -327,6 +376,13 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .ro-e{padding:calc(20*var(--u)) var(--pd);font-size:calc(18*var(--u))}
 .cab[data-w] .pk{gap:calc(4*var(--u)) calc(26*var(--u))}
 .cab[data-w] .pk button{min-height:calc(40*var(--u))}
+.cab[data-w] .av-c{justify-content:start;grid-template-columns:repeat(9,calc(46*var(--u)));margin-inline:calc(-6*var(--u))}
+.cab[data-w] .av-c button{width:calc(40*var(--u))}
+.cab[data-w] .av-s{grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(9*var(--u))}
+.cab[data-w] .av-s b{font-size:calc(21*var(--u))}
+.cab[data-w] .ro-g{padding:calc(34*var(--u)) var(--pd) calc(8*var(--u))}
+.cab[data-w] .ro-g:first-of-type{padding-top:calc(10*var(--u))}
+.cab[data-w] .ro-g h2{font-size:calc(16.5*var(--u))}
 .cab[data-w] .tc .orb{width:calc(92*var(--u))}
 .cab[data-w] .tc b{font-size:calc(18.5*var(--u))}
 .cab[data-w] .tc button{gap:calc(13*var(--u));padding:calc(12*var(--u)) 0 calc(4*var(--u))}
@@ -416,7 +472,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-s=me] .cb-p>.en-p{position:relative;inset:auto;grid-area:1/1;width:var(--dd);height:var(--dd);border-radius:50%}
 .cab[data-s=me] .cb-o{grid-area:1/1;width:var(--dd);height:var(--dd);margin:0}
 .cab[data-s=me] .cb-b{display:none}
-.cab[data-s=me] .me-0{font-size:calc(var(--dd)*.5);font-weight:340;color:var(--ink);text-shadow:none}
+.cab[data-s=me] .en-m{display:none}
 .cab[data-s=me]{--dd:112px}
 .cab:not([data-w])[data-s=me] .cb-p{padding-top:62px}
 .cab[data-s=me] .cb-q{padding:16px 18px 6px}
@@ -434,21 +490,21 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w][data-s=rep] .cb-b{padding:0}
 .cab[data-w][data-s=rep] .cb-m{padding-bottom:calc(var(--bh) + var(--m) + 20*var(--u))}
 .cab[data-w][data-s=rep]::after{height:calc(var(--bh) + var(--m) + 74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd) calc(74*var(--u)))}
-.cab[data-w][data-b] .cb-w{margin-top:calc(44*var(--u))}
 
 /* on a phone: the round one under the bar */
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-p{width:var(--dd);height:var(--dd);margin:6px auto 0;padding:0}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-z{visibility:hidden}
+/* beside the circle there is room for the sign, not for the word */
+@media (max-width:600px){.cab:not([data-w])[data-s=work]:not([data-f]) .cb-z .wm{display:none}}
 .cab:not([data-w])[data-s=work]:not([data-f]) .en-h{font-size:calc(var(--dd)*.088);max-width:8em}
 .cab:not([data-w])[data-s=work]:not([data-f]) .en-a{margin-top:7px}
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-q{padding:0 30px 14px}
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-b{grid-template-columns:auto;justify-content:center;padding-bottom:calc(var(--dd)*.15)}
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-b .en-go{--h:52px;--hh:38px;width:214px;font-size:17px}
 /* a low strip over the dictionary, the list begins right under it */
-/* the still logo has no place beside a number: Safari counts its natural width and leaves nothing for the words */
-.cab[data-s=words]:not([data-f]):not([data-m=glass]) .cb-o>svg{display:none}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-p{height:auto;grid-template:auto/auto minmax(0,1fr) auto;align-items:center;column-gap:15px;padding:62px 14px 15px 21px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-o{container-type:normal}
+/* the drawn mark takes no place here: Safari gives a picture without a width 300 px, and nothing is left for the words */
+.cab[data-s=words]:not([data-f]) .cb-o>.en-m{position:absolute;inset:0;margin:auto}
 .cab:not([data-w])[data-s=words]:not([data-f])[data-m=glass] .cb-o{width:86px;height:86px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age{font-size:clamp(76px,23vw,96px)}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-q{justify-items:start;padding:0;text-align:left}
@@ -493,6 +549,11 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .pk button{min-height:34px}
 .cab[data-w] .cb-b .en-go{font-size:16px}
 .cab[data-w] .cb-b .en-go:only-child{width:min(100%,280px)}
+/* two in a row have no room for the arrow */
+.cab[data-w] .cb-b:has(>:nth-child(2)){padding-inline:12px}
+.cab[data-w] .cb-b:has(>:nth-child(2))>*{font-size:14.5px}
+.cab[data-w] .cb-b:has(>:nth-child(2))>.en-go{--gl:14px;--gr:14px}
+.cab[data-w] .cb-b:has(>:nth-child(2))>.en-go>i{display:none}
 /* the homework: the round one takes all the height, the tasks stand at its sides, the names of the parts over the left ones */
 .cab[data-w][data-s=work]:not([data-f]),.cab[data-w][data-s=work][data-a=past]{--hd:50px;--dd:min(calc(100dvh - 2*var(--m) - 6px),33vw,268px);--cy:50dvh}
 .cab[data-w][data-s=work]:not([data-f]) .en-h,.cab[data-w][data-s=work][data-a=past] .en-h{font-size:calc(var(--dd)*.092)}
@@ -540,7 +601,10 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .dk-z:active{transform:scale(.92)}
 .dk-n{position:relative;display:grid;padding-left:env(safe-area-inset-left,0px);touch-action:none;-webkit-user-select:none;user-select:none}
 .dk-i{position:relative;z-index:1;display:grid;place-items:center;height:calc(62*var(--u));color:var(--ink);outline:0}
-.dk-i svg,.dk-l svg{width:calc(24*var(--u));height:calc(24*var(--u));will-change:transform}
+.dk-i>svg,.dk-l i>svg{width:calc(24*var(--u));height:calc(24*var(--u));will-change:transform}
+/* the student: a small round picture in the channel, a large one in the drop, which is then a rim round it */
+.dk-i>.av{width:calc(31*var(--u));height:calc(31*var(--u))}
+.dk-l>i>.av{width:calc(46*var(--u));height:calc(46*var(--u))}
 .dk-r,.dk-g{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .dk-r{fill:rgb(from var(--ink) r g b/.07)}
 [data-theme=dark] .dk-r{fill:rgb(from var(--ink) r g b/.15)}
@@ -556,7 +620,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 
 @media (hover:hover){.cb-w button:hover,.pk button:hover,.tc button:hover b{color:rgb(from var(--ink) r g b/.7)}.cb-w [aria-current]:hover,.pk [aria-pressed=true]:hover,.tc [aria-pressed=true]:hover b{color:var(--ink)}
 .cb-n button:hover{color:var(--ink)}.k-x:hover{color:var(--ink);background:var(--k2)}.k-s:hover{background:var(--k3)}.cb-b .en-v:hover{background:var(--eb);transform:scale(1.015)}}
-@media (prefers-reduced-motion:reduce){.ro-n .ro-b>*,.ro-n .ro-r::before,.ro-n>.ro-l{animation:none}.ro-h,.ro-l,.pr-o,.ro-o{transition:none}}
+[data-calm] .ro-n .ro-b>*,[data-calm] .ro-n .ro-r::before,[data-calm] .ro-n>.ro-l{animation:none}[data-calm] .ro-h,[data-calm] .ro-l,[data-calm] .pr-o,[data-calm] .ro-o{transition:none}
 
 /* ---------- the words by topics ---------- */
 /* A topic is a tile: its name, a word of it in large thin letters and a line of ticks, one for each word; a tick is filled when the
@@ -571,6 +635,11 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .wq button{flex:none;display:grid;place-items:center;width:calc(38*var(--z));height:calc(38*var(--z));border-radius:50%}
 .wq button[hidden]{display:none}
 .wq button svg{width:calc(17*var(--z));height:calc(17*var(--z))}
+/* A shelf that is not seen yet is not laid: the page opens at once however many topics it has. --rr: how many rows of tiles it
+   shows, --th: how high a tile is, --sh: the line over them. The edge of 4px is for the frame of a tile that is chosen by keys */
+.cab{--th:calc(150*var(--z));--sh:calc(39.4*var(--z))}
+#wd.long{margin-top:-4px}
+#wd.long .ws{content-visibility:auto;contain-intrinsic-size:auto calc(var(--sh) + var(--rr,2)*(var(--th) + var(--gp)) - var(--gp));padding:4px;margin-inline:-4px;margin-bottom:-8px}
 .ws+.ws{margin-top:calc(34*var(--z))}
 .ws:first-child{margin-top:calc(20*var(--z))}
 .ws-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 calc(9*var(--z)) calc(13*var(--z))}
@@ -578,13 +647,13 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-h button{position:relative;font-size:calc(16*var(--z));line-height:1.2;font-weight:480;letter-spacing:-.024em;color:rgb(from var(--ink) r g b/.5);transition:color .25s}
 .ws-h button::after{content:"";position:absolute;inset:-13px -12px}
 .ws-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gp)}
-.ws-t{--c:#1f6fe0;position:relative;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;align-items:center;gap:0 calc(9*var(--z));height:calc(150*var(--z));padding:calc(17*var(--z)) calc(17*var(--z)) calc(19*var(--z));border-radius:calc(28*var(--z));background:var(--zb);text-align:left;container-type:inline-size;transition:background-color .3s,transform .5s var(--spring)}
+.ws-t{--c:#1f6fe0;position:relative;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;align-items:center;gap:0 calc(9*var(--z));height:var(--th);padding:calc(17*var(--z)) calc(17*var(--z)) calc(19*var(--z));border-radius:calc(28*var(--z));background:var(--zb);text-align:left;container-type:inline-size;transition:background-color .3s,transform .5s var(--spring)}
 .ws-t[data-c="1"]{--c:#cf2f68}.ws-t[data-c="2"]{--c:#cc5210}.ws-t[data-c="3"]{--c:#0b8274}.ws-t[data-c="4"]{--c:#6a43d6}.ws-t[data-c="5"]{--c:#3f7f16}
 [data-theme=dark] .ws-t{--c:#62a6ff}
 [data-theme=dark] .ws-t[data-c="1"]{--c:#ff7da8}[data-theme=dark] .ws-t[data-c="2"]{--c:#ff9a5e}[data-theme=dark] .ws-t[data-c="3"]{--c:#3ecfba}[data-theme=dark] .ws-t[data-c="4"]{--c:#ae93ff}[data-theme=dark] .ws-t[data-c="5"]{--c:#93d158}
 .ws-t:active{transform:scale(.975)}
 .ws-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.ws-t b{grid-column:1/-1;font-size:calc(16.5*var(--z));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}
+.ws-t b{grid-column:1/-1;font-size:min(calc(16.5*var(--z)),calc(100cqw/(var(--m)*.57)));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}
 .ws-t small{font-size:max(11.2px,calc(12.5*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:rgb(from var(--ink) r g b/.6)}
 .ws-t>span:not(.vh){grid-column:1/-1;align-self:end;padding-bottom:calc(10*var(--z));font-size:min(calc(41*var(--z)),calc(100cqw/(var(--l)*.56)));line-height:1.05;font-weight:360;letter-spacing:-.055em;white-space:nowrap;color:var(--c)}
 .ws-k{height:calc(5*var(--z));margin-right:-3px;border-radius:2px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)/var(--n)),color-mix(in oklab,var(--c) 52%,var(--zb)) 0 calc(100%*var(--g)/var(--n)),rgb(from var(--ink) r g b/.13) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)))}
@@ -592,8 +661,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-e{max-width:25em;margin:calc(26*var(--z)) auto;padding:0 var(--pd);font-size:calc(17.5*var(--z));line-height:1.42;letter-spacing:-.02em;text-align:center;text-wrap:balance;color:var(--ink2)}
 /* the notes: what stood on the board, under the name of its lesson */
 .ws-h small{flex:none;font-size:calc(16*var(--z));letter-spacing:-.024em;color:rgb(from var(--ink) r g b/.5)}
-.ws-n{columns:1;column-gap:var(--gp)}
-.ws-n .nt{break-inside:avoid;margin-bottom:var(--gp);padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb)}
+.ws-n{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gp)}
+.ws-n .nt{grid-column:span 6;align-content:start;padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb)}
 .ws-n .nt{--f:calc(16.5*var(--z));gap:calc(12*var(--z))}
 .ws-n .nt .kick{font-size:max(11.2px,calc(14*var(--z)))}
 .ws-n .nt h3{font-size:calc(21*var(--z))}
@@ -659,21 +728,22 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .seek .wq{position:sticky;z-index:4;top:calc(10px + var(--sat))}
 .seek #cb-main{min-height:100lvh}
 @media (hover:hover){.ws-t:hover{background:color-mix(in oklab,var(--ink) 4%,var(--zb))}.ws-h button:hover{color:var(--ink)}.wl-b:hover i{color:var(--ink)}.wl .wadd:hover{background:var(--k2)}}
-@media (max-width:374px){.cab{--z:.92px}.cab[data-s=words] .cb-q .en-h{font-size:21px}}
-@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab{--z:1.14px}.ws-n{columns:2}.cab:not([data-w])[data-s=words]{--fh:32px}.cab:not([data-w])[data-s=words] .cb-w{justify-content:start;gap:28px}.ws-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-b{grid-template-columns:calc(22*var(--z)) minmax(0,1fr) minmax(0,1.2fr)}}
+@media (max-width:374px){.cab{--z:.92px;--th:calc(163*var(--z))}.cab[data-s=words] .cb-q .en-h{font-size:21px}}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab{--z:1.14px}.ws-n .nt{grid-column:span var(--s2)}.cab:not([data-w])[data-s=words]{--fh:32px}.cab:not([data-w])[data-s=words] .cb-w{justify-content:start;gap:28px}.ws-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wl-b{grid-template-columns:calc(22*var(--z)) minmax(0,1fr) minmax(0,1.2fr)}}
 .cab[data-w]{--z:var(--u)}
 .cab[data-w][data-s=words]:not([data-f]) :is(.cb-w,#cb-main){width:auto;margin-inline:0}
 .cab[data-w][data-s=words]:not([data-f]) .cb-w{align-items:center;padding:calc(20*var(--u)) 0 calc(14*var(--u)) calc(20*var(--u))}
 .cab[data-w] .wq{width:calc(330*var(--u));height:calc(50*var(--u));margin:0 0 0 auto;transition:width .5s var(--ease),box-shadow .3s}
 .cab[data-w] .wq:focus-within,.cab[data-w] .wq:has(input:not(:placeholder-shown)){width:calc(430*var(--u))}
 .cab[data-w] .ws-g{grid-template-columns:repeat(4,minmax(0,1fr))}
-.cab[data-w] .ws-t{height:calc(168*var(--u));padding:calc(20*var(--u)) calc(21*var(--u)) calc(22*var(--u))}
-.cab[data-w] .ws-t b{font-size:calc(18*var(--u))}
+.cab[data-w]{--th:calc(168*var(--u));--sh:calc(28.8*var(--u) + 13*var(--z))}
+.cab[data-w] .ws-t{padding:calc(20*var(--u)) calc(21*var(--u)) calc(22*var(--u))}
+.cab[data-w] .ws-t b{font-size:min(calc(18*var(--u)),calc(100cqw/(var(--m)*.57)))}
 .cab[data-w] .ws-t small{font-size:max(11.2px,calc(14*var(--u)))}
 .cab[data-w] .ws-t>span:not(.vh){padding-bottom:calc(13*var(--u));font-size:min(calc(52*var(--u)),calc(100cqw/(var(--l)*.56)))}
 .cab[data-w] .ws-h{padding-inline:calc(20*var(--u))}
 .cab[data-w] .ws-h h2{font-size:calc(24*var(--u))}
-.cab[data-w] .ws-n{columns:3}
+.cab[data-w] .ws-n .nt{grid-column:span var(--s3)}
 .cab[data-w] .wl{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r,1),auto);column-gap:calc(44*var(--u))}
 .cab[data-w] .wl .wl-b{grid-template-columns:calc(24*var(--u)) minmax(0,1fr) minmax(0,1.1fr)}
 .cab[data-w] .wl.x .wl-b b{grid-column:2}.cab[data-w] .wl.x .wl-b span{grid-column:3}.cab[data-w] .wl.x .wl-b small{grid-column:2/-1;margin:0}.cab[data-w] .wl.x .wl-b i{grid-row:auto}
@@ -683,7 +753,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* a phone on its side: the words are read from the same distance as on a standing one */
 @media (min-width:560px) and (max-height:519px){
 .cab[data-w] .wl-b b{font-size:15px}.cab[data-w] .wl-b span{font-size:14px}.cab[data-w] .wl-b small{font-size:12.6px}
-.cab[data-w] .ws-t b{font-size:13.6px}
-.cab[data-w] .ws-n{columns:2}.cab[data-w] .ws-n .nt{--f:14.4px}.cab[data-w] .ws-n .nt th{font-size:11.6px}
+.cab[data-w]{--th:calc(182*var(--u))}.cab[data-w] .ws-t b{font-size:min(13.6px,calc(100cqw/(var(--m)*.57)))}
+.cab[data-w] .ws-n .nt{--f:14.4px;grid-column:span var(--s2)}.cab[data-w] .ws-n .nt th{font-size:11.6px}
 .cab[data-w] .wl-n{font-size:15px}
 }

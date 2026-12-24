@@ -58,9 +58,12 @@ class Sprung {
 const Dock = {
   // cur: the page that is open, on: the place whose name is shown, -1 when none
   el: null, cur: 0, on: -1,
+  // the place of the profile shows the picture of the student
+  icon: x => x[0] === 'me' ? Ava.html() : x[2],
+  face() { const i = SECT.findIndex(x => x[0] === 'me'); if (this.el) for (const e of [this.items[i], this.marks[i]]) { const t = e.firstElementChild.style.transform; e.innerHTML = Ava.html(); e.firstElementChild.style.transform = t; } },
   html() {
     return `<nav class="dock" id="dk" aria-label="Разделы"><button class="dk-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня"><svg viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></button>
-      <div class="dk-n" id="dk-n"><svg class="dk-r" aria-hidden="true"><path/></svg>${SECT.map(([id, x, ic]) => `<button class="dk-i" type="button" data-act="cab" data-v="${id}" aria-label="${x}">${ic}</button>`).join('')}<svg class="dk-g" aria-hidden="true"><path/></svg><div class="dk-l" aria-hidden="true">${SECT.map(x => `<i>${x[2]}</i>`).join('')}</div><div class="dk-o" id="dk-o" aria-hidden="true">${SECT.map(x => `<b>${x[1]}</b>`).join('')}</div></div>
+      <div class="dk-n" id="dk-n"><svg class="dk-r" aria-hidden="true"><path/></svg>${SECT.map(x => `<button class="dk-i" type="button" data-act="cab" data-v="${x[0]}" aria-label="${x[1]}">${this.icon(x)}</button>`).join('')}<svg class="dk-g" aria-hidden="true"><path/></svg><div class="dk-l" aria-hidden="true">${SECT.map(x => `<i>${this.icon(x)}</i>`).join('')}</div><div class="dk-o" id="dk-o" aria-hidden="true">${SECT.map(x => `<b>${x[1]}</b>`).join('')}</div></div>
       ${themeBtn('dk-t')}</nav>`;
   },
   put() {

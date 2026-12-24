@@ -17,7 +17,6 @@ function renderCall() {
       ${LOGO}
       <div class="c-acts">
         <button class="ib" id="c-notes" data-act="drawer" data-v="notes" aria-label="Конспект, задания и весь разговор">${IC.notes}</button>
-        ${themeBtn()}
         <button class="ib" id="c-clock" data-act="clock" aria-haspopup="menu" aria-expanded="false" aria-label="Время и пауза"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle class="ck0" cx="12" cy="12" r="8.5"/><circle class="ck1" id="ck1" cx="12" cy="12" r="8.5" pathLength="100"/><path d="M12 7.8V12l2.8 1.8"/></svg></button>
       </div>
       <div class="menu glass" id="menu" role="menu" hidden><div class="mn-h"><b id="c-time">${mmss(L.len * 60000)}</b><span>осталось</span></div>${item('type', IC.kb, 'Написать', 'Написать ответ')}${item('ink', IC.draw, 'Рисовать', 'Нарисовать или написать от руки')}${item('change', IC.tune, 'Изменить', 'Изменить урок: темп, тему или язык')}${item('pause', IC.pause, 'Пауза', 'Поставить урок на паузу')}${item('end', IC.end, 'Завершить', 'Завершить урок').replace('<button', '<button class="mn-e"')}</div>
@@ -159,6 +158,19 @@ const Caps = {
     this.glide(() => this.size());
   }
 };
+// The student can ask for the words after the phrase, or for none at all (settings): soft strips stand in their place then, light up with the
+// voice, and a tap shows the line. e: a line of the talk; t: the turn it is, or was, said in
+const hushed = (e, t = e.turn) => !(e.open || t && t.open) && (wayOf('cap') === 0 || wayOf('cap') === 2 && !!t && !t.done);
+const strips = x => esc(x).split(/\s+/).map(w => `<span class="w on">${w}</span>`).join(' ');
+function unhush(el) {
+  const L = S.L, p = el.matches('[data-id]') ? el : el.querySelector('[data-id]'), e = L && p && L.log.find(x => x.id === p.dataset.id), t = e ? e.turn : L && L.turn;
+  if (e) e.open = true;
+  if (t) t.open = true;
+  if (!L) return;
+  L.peeked = true;
+  seen(L);
+  paintCaps();
+}
 function capItem(r) {
   const el = document.createElement('div');
   el.className = r === 't' ? 'm-t' : 'm-s';
@@ -195,11 +207,11 @@ function drawTurn(t) {
 }
 // a line from long ago needs no words of its own
 function drawOld(e) {
-  const el = e.el;
-  if (el._w.length || el._x !== e.x) { el._w = []; el._on = 0; el._x = e.x; el.firstChild.innerHTML = esc(e.x).replace(/_{2,}/g, '<i class="bl">___</i>'); }
+  const el = e.el, mute = hushed(e), x = (mute ? '~' : '') + e.x;
+  if (el._w.length || el._x !== x) { el._w = []; el._on = 0; el._x = x; el.firstChild.innerHTML = mute ? strips(e.x) : esc(e.x).replace(/_{2,}/g, '<i class="bl">___</i>'); }
 }
 function drawTr(e, el) {
-  const h = e.trBusy ? '…' : e.wantTr ? 'Переведу, когда договорит…' : e.tr && !e.trHide ? e.tr : '';
+  const h = hushed(e) ? '' : e.trBusy ? '…' : e.wantTr ? 'Переведу, когда договорит…' : e.tr && !e.trHide ? e.tr : '';
   if (el._tr === h || (!h && !el._tr)) return;
   el._tr = h;
   let p = el.children[1];
@@ -236,12 +248,13 @@ function paintCaps() {
         if (p.dataset.id !== e.id) p.dataset.id = e.id;
         if (e.turn && n - i > 8 && !Caps.open) e.turn = null;
         if (e.turn) { e.turn.el = el; drawTurn(e.turn); } else drawOld(e);
+        el.classList.toggle('hush', hushed(e));
         drawTr(e, el);
       } else drawSay(el, e.x, e === mine, e.id);
       el.classList.toggle('old', i < from);
       els.push(el);
     });
-    if (t && !t.log && (t.words.length || t.len)) { if (!t.el) t.el = capItem('t'); drawTurn(t); els.push(t.el); }
+    if (t && !t.log && (t.words.length || t.len)) { if (!t.el) t.el = capItem('t'); drawTurn(t); t.el.classList.toggle('hush', hushed(t, t)); els.push(t.el); }
     // only what has changed moves in the page
     let prev = null;
     for (const el of els) {
@@ -279,7 +292,8 @@ function paintHint() {
     : was ? was
     : said < 2 ? 'Просто говори, как по телефону'
     : open && it.options.length && L.taskLog.length < 2 ? 'Скажи ответ или нажми на него'
-    : !S.trSeen && said < 14 ? 'Нажми на слово, чтобы увидеть перевод' : '';
+    : wayOf('cap') === 0 ? !L.peeked && said < 14 ? 'Нажми на фразу, чтобы прочитать её' : ''
+    : !S.trSeen && said < 14 && wayOf('tr') === 0 ? 'Нажми на слово, чтобы увидеть перевод' : '';
   // the open field has its own place for what matters now, without the advice how to speak
   const news = L.failed || L.paused ? '' : !Live.ready || tip || L.finishing || L.ending ? h : '', ty = $('#ty-h');
   if (ty._h !== news) { ty._h = news; ty.innerHTML = news; if (news) move(ty, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); }
@@ -409,7 +423,7 @@ function paintBoard() {
       tails(el);
       move(el, [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: cur ? 120 : 200, fill: 'backwards' });
       // the first time a drawing comes to life on its own, later when the student asks for it
-      if (it.k === 'theory' && !it.seen) { it.seen = true; Fig.play(el, cur ? 460 : 540); }
+      if (it.k === 'theory') { if (it.seen) Fig.free(el); else { it.seen = true; Fig.play(el, cur ? 460 : 540); } }
     }
   }
   // a task to write brings the field with it, and the field leaves with the task
@@ -468,6 +482,7 @@ function openChange() {
   openVeil(`<div class="sheet chg" role="dialog" aria-modal="true" aria-labelledby="chg-h"><header class="chg-t"><h3 id="chg-h">Изменить урок</h3><button class="ib" data-act="veil-close" aria-label="Закрыть">${IC.x}</button></header>
     ${L.trial ? '' : `<section><h4>Сложность заданий</h4>${rulerHTML('chg-e', 'Сложность заданий', 3, L.ease + 1, 'Проще', 'Сложнее')}</section>`}
     <section><h4>Язык преподавателя</h4>${rulerHTML('chg-m', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский')}</section>
+    <section><h4>Темп речи</h4>${rulerHTML('chg-p', 'Темп речи', 3, PACES.indexOf(wayOf('pace')), 'Медленнее', 'Быстрее')}</section>
     ${L.trial ? '' : `<ul class="chg-l">${row('repeat', 'Объяснить ещё раз')}${isBase(L.lesson) ? '' : row('talk', 'Просто поговорить')}${ownOpen(L.lesson.level) ? `<li><form class="chg-f"><input name="x" placeholder="Другая тема" maxlength="160" autocomplete="off" enterkeyhint="send" aria-label="Другая тема"><button class="ib" aria-label="Сменить тему">${IC.arrow}</button></form></li>` : ''}</ul>`}</div>`);
   const f = $('.chg-f'), e = $('#chg-e');
   if (f) f.addEventListener('submit', e => { e.preventDefault(); const x = f.x.value.trim(); if (x.length > 2) askChange('topic', x); });
@@ -475,14 +490,15 @@ function openChange() {
   const moved = (up, down) => (v, was) => setTimeout(() => { if ($('.chg')) askChange(v > was ? up : down, '', Math.abs(v - was)); }, calmMotion() ? 0 : 460);
   if (e) new Ruler(e, v => ['Проще', 'Как сейчас', 'Сложнее'][v], moved('harder', 'easier'));
   new Ruler($('#chg-m'), mixAbout, moved('more_english', 'more_russian'));
+  new Ruler($('#chg-p'), v => TUNES.pace[1][v][1], moved('faster', 'slower'));
 }
-const CHANGED = { easier: 'Дальше будет проще', harder: 'Дальше будет сложнее', more_russian: 'Больше русского', more_english: 'Больше английского', repeat: 'Разберём ещё раз', talk: 'Дальше просто разговор' };
+const CHANGED = { easier: 'Дальше будет проще', harder: 'Дальше будет сложнее', more_russian: 'Больше русского', more_english: 'Больше английского', slower: 'Дальше будет медленнее', faster: 'Дальше будет быстрее', repeat: 'Разберём ещё раз', talk: 'Дальше просто разговор' };
 // n: how many steps at once
 function askChange(what, topic = '', n = 1) {
-  const L = S.L, d = /harder|english/.test(what) ? n - 1 : 1 - n;
+  const L = S.L, d = /harder|english|faster/.test(what) ? n - 1 : 1 - n;
   hideVeil();
   if (!L || !Live.ready || L.ended || L.failed || L.paused) return;
-  if (d && /er$/.test(what)) setEase(L, L.ease + d); else if (d) S.mix = (S.mix || 0) + d;
+  if (d && /^(?:slow|fast)er$/.test(what)) setPace(d); else if (d && /er$/.test(what)) setEase(L, L.ease + d); else if (d) S.mix = (S.mix || 0) + d;
   seen(L);
   say(L, () => `[The student has changed the lesson on the screen: ${topic ? `they want to talk about «${topic}»` : what.replace('_', ' ')}. ${changePlan(L, what, topic)}]`);
   toast(topic ? 'Меняю тему' : CHANGED[what] || '');

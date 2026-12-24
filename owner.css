@@ -283,4 +283,4 @@
 .z-ls .z-c{display:block}
 .z-ls .z-nm b{font-size:calc(17*var(--z))}
 .z-ls>.z-bt{margin-top:calc(18*var(--z))}}
-@media (prefers-reduced-motion:reduce){.z-o *,.z-t{animation:none!important;transition:none!important}}
+[data-calm] .z-o *,[data-calm] .z-t{animation:none!important;transition:none!important}

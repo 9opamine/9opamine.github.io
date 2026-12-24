@@ -28,6 +28,13 @@ function wordDiff(was, now) {
   }
   return out.some(x => x.bad && x.bad.length) ? out : null;
 }
+// The same for the eyes. Where a word was only missing, only the word stands out, and nothing is struck through. tag: what the wrong ones stand in
+function diffHTML(D, tag = 's') {
+  // the last words had to go: the full stop comes after them
+  const z = D[D.length - 1], y = D[D.length - 2], dot = z.bad && !z.good.length && y && !y.bad && /[.!?]+$/.exec(y.b);
+  if (dot) { D = [...D.slice(0, -2), { b: y.b.slice(0, dot.index) }, { bad: z.bad.map((w, i, l) => i === l.length - 1 ? w.replace(/[.!?]+$/, '') : w), good: [] }]; return diffHTML(D, tag) + dot[0]; }
+  return D.map(c => !c.bad ? esc(c.b) : c.good.some(g => !g.n) ? c.good.map(g => g.n ? `<b>${esc(g.t)}</b>` : esc(g.t)).join(' ') : `${c.bad.length ? `<${tag}>${esc(c.bad.join(' '))}</${tag}> ` : ''}${c.good.length ? `<b>${esc(c.good.map(g => g.t).join(' '))}</b>` : ''}`.trim()).join(' ').replace(/<\/b> <b>/g, ' ');
+}
 // the mistakes of a lesson that can be shown word by word
 const fixable = rep => rep.mistakes.map(m => ({ ...m, parts: wordDiff(m.said, m.correct) })).filter(m => m.parts && m.said.length < 160).slice(0, 12);
 // the sentence of the lesson in which a new word was heard: only what the teacher said or put right

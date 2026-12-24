@@ -117,7 +117,7 @@ function wrongText(r) {
 
 // ---------- the scene ----------
 const Enter = {
-  mail: '', pw: '', lit: null,
+  mail: '', pw: '',
   html() {
     return `<div class="screen ent" style="${tv(teacher())}"><i class="en-p" id="ent-pn"></i><canvas class="en-l" id="ent-l" aria-hidden="true"></canvas><i class="en-k" id="ent-k"></i>
       <button class="en-b en-x" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
@@ -134,10 +134,6 @@ const Enter = {
     landStop();
     screenIn(back ? 'guard' : 'enter');
     app.innerHTML = this.html();
-    // the light has come along from the results of the first lesson: its place is taken before anything is drawn
-    const lit = this.lit, y = lit && lit.y;
-    this.lit = null;
-    if (lit) { const c = lit.c; c.id = 'ent-l'; c.className = 'en-l'; c.style.cssText = ''; $('#ent-l').replaceWith(c); $('.ent').classList.add('gl'); }
     toTop();
     document.title = `${back ? 'Защита' : 'Вход'} · ${BRAND}`;
     this.back = back || null;
@@ -145,8 +141,7 @@ const Enter = {
     this.miss = 0;
     this.sized = false;
     this.end = new AbortController();
-    if (lit) { this.orb = lit.orb; this.orb.shift(-y); this.orb.mood(''); this.sized = true; }
-    else this.orb = window.Glow ? new Glow($('#ent-l')) : null;
+    this.orb = window.Glow ? new Glow($('#ent-l')) : null;
     if (!this.orb) $('.ent').classList.add('nogl');
     const f = $('#ent-m'), s = { signal: this.end.signal };
     f.addEventListener('submit', () => this.send());
@@ -160,11 +155,6 @@ const Enter = {
     Theme.put();
     if (!back && !inside()) Wire.seen('enter');
     flow(this.run);
-    if (!lit) return;
-    const up = (x, d, y) => move($(x), [{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: d, fill: 'backwards' });
-    app.classList.remove('in');
-    move($('.ent'), [{ backgroundColor: lit.gd }, { backgroundColor: getComputedStyle($('.ent')).backgroundColor }], { duration: 520 });
-    up('.en-t', 60, -18); up('#ent-q', 110, 34); up('#ent-m', 170, 46);
   },
   stop() {
     this.run = null;
@@ -582,15 +572,15 @@ const Enter = {
   // ---------- coming in ----------
   // mode: 'in' for who has been here, 'new' for a new account, 'lost' for a password that is forgotten
   async in(mode, note = '') {
-    if (!mode) mode = S.trial ? 'new' : 'in';
+    if (!mode) mode = 'in';
     for (;;) {
-      const old = mode === 'in', lost = mode === 'lost', lv = S.trial && S.level !== '?' ? S.level : '';
+      const old = mode === 'in', lost = mode === 'lost';
       const a = await this.ask({
         f: 'both', fresh: !old, ways: !lost, v: { mail: this.mail, pass: this.pw }, tabs: lost ? '' : mode, back: lost ? 'in' : '',
         h: old ? 'Продолжим|разговор' : lost ? 'Новый|пароль' : 'Начнём|разговор',
-        sub: note || (old ? 'Преподаватель помнит, на\u00a0чём вы остановились' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : lv ? `Сохраним уровень ${lv} и\u00a0соберём программу под\u00a0тебя` : 'Создай аккаунт, и\u00a0мы соберём программу под\u00a0тебя'),
+        sub: note || (old ? 'Преподаватель помнит, на\u00a0чём вы остановились' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : 'Создай аккаунт, и\u00a0мы соберём программу под\u00a0тебя'),
         b: old ? 'Войти' : lost ? 'Получить код' : 'Создать аккаунт',
-        note: old ? 'На\u00a0новом устройстве попросим код из\u00a0письма' : lost ? '' : `${S.trial ? '' : '<span class="en-n1">Первый урок бесплатный: 10\u00a0минут, без\u00a0карты</span>'}<span class="en-n2">Продолжая, ты принимаешь <a href="#terms">условия</a> и\u00a0<a href="#privacy">обработку данных</a></span>`,
+        note: old ? 'На\u00a0новом устройстве попросим код из\u00a0письма' : lost ? '' : '<span class="en-n1">Первый урок бесплатный: 10\u00a0минут, без\u00a0карты</span><span class="en-n2">Продолжая, ты принимаешь <a href="#terms">условия</a> и\u00a0<a href="#privacy">обработку данных</a></span>',
         check: async v => {
           if (!old) return [...v.pass].length < 8 ? { err: 'weak', why: 'short' } : this.letter(v.mail, v.pass);
           const r = await Acc.ask('password', { mail: v.mail, pass: v.pass, key: await Acc.key() });
@@ -671,7 +661,7 @@ const Enter = {
     const b = $('#ent-go');
     if (b && !ring) this.btn({ x: 'Готово', ic: 'check' }); else if (b) { move(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }); b.disabled = true; }
     await Acc.took(r);
-    // the first lesson goes to the server, or everything of an old student comes from there. Nobody waits for the first
+    // everything of an old student comes from the server; a new one is not kept waiting
     const slow = setTimeout(() => { if (this.run === run) this.busyLook(r.fresh ? 'Создаём|аккаунт' : 'Загружаем|уроки', false); }, 1600);
     await Promise.race([Acc.join(), new Promise(ok => setTimeout(ok, r.fresh ? 5000 : 25000))]);
     clearTimeout(slow);

@@ -14,11 +14,13 @@
 //   x He like it.=He likes it.  find the mistake
 //   t Она врач.=She is a doctor.
 //   q Задай вопрос: She is here.=Is she here?
+//     after = there may be several answers that are right, with | between them: the first one is shown
+//   ^ …                         why it is so, for the task over it, when the words under the drawing do not say it
 //   & …? | …?                   questions for the talk at the end
 const THEORY = {}, FIGS = ['order', 'turn', 'time', 'scale', 'place', 'nest', 'count', 'one', 'vs', 'parts', 'talk', 'not'];
 const bare = x => String(x || '').replace(/[*[\]{}]/g, '').replace(/\s+/g, ' ').trim();
 function theory(lv, text) {
-  const all = THEORY[lv] = {}, list = x => x.split('|').map(y => y.trim()).filter(Boolean);
+  const all = THEORY[lv] = {}, list = x => x.split('|').map(y => y.trim()).filter(Boolean), ways = x => { const [a, ...also] = list(x); return also.length ? { a, also } : { a }; };
   let T = null, p = null;
   for (const raw of text.split('\n')) {
     const l = raw.trim(), c = l[0], x = l.slice(1).trim(), eq = x.lastIndexOf('='), a = x.slice(0, eq).trim(), b = x.slice(eq + 1).trim(), w = l.split(' ', 1)[0];
@@ -30,10 +32,11 @@ function theory(lv, text) {
     else if (c === '=') p.ru = x;
     else if (c === '>') p.say = x;
     else if (c === '!') p.note = x;
+    else if (c === '^') p.c[p.c.length - 1].tip = x;
     else if (c === '?') { const m = /^(.*?)\[([^\]]*)\](.*)$/.exec(a), o = m[2].split('|'); p.c.push({ k: o.length > 1 ? 'choose' : 'fill', p: `${m[1]}___${m[3]}`, o: o.length > 1 ? o : [], a: o[0], ru: b }); }
-    else if (w === 'x') p.c.push({ k: 'fix', p: a, o: [], a: b });
-    else if (w === 't') p.c.push({ k: 'translate', p: a, o: [], a: b });
-    else if (w === 'q') { const m = /^([^:]+):\s*(.+)$/.exec(a); p.c.push({ k: 'turn', kick: m[1], p: m[2], o: [], a: b }); }
+    else if (w === 'x') p.c.push({ k: 'fix', p: a, o: [], ...ways(b) });
+    else if (w === 't') p.c.push({ k: 'translate', p: a, o: [], ...ways(b) });
+    else if (w === 'q') { const m = /^([^:]+):\s*(.+)$/.exec(a); p.c.push({ k: 'turn', kick: m[1], p: m[2], o: [], ...ways(b) }); }
     else if (FIGS.includes(w)) p.f = { k: w, s: l.slice(w.length).trim() };
     else p.x.push(l);
   }

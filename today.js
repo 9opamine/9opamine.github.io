@@ -57,6 +57,7 @@ const Today = {
   // before there is anything to count: where the student stands
   level() {
     const lv = courseLevel() || 'A1', s = standOf(lv, S), k = s.mods.filter(m => m.ok).length;
+    if (!S.trial) return this.tile('stat', 'Уровень', { act: 'start', say: 'Уровень узнаем на первом уроке. Начать урок', html: '<p class="ds-n"><b class="t">Узнаем<br>на\u00a0уроке</b></p>' });
     return this.tile('stat', 'Уровень', { act: 'cab', v: 'plan', say: `Уровень ${lv}: пройдено ${k} из ${s.mods.length} модулей. К плану`, html: this.num(lv, `${k} из\u00a0${s.mods.length}<br>модулей`) + this.foot('', k, s.mods.length) });
   },
   // the words that are due, their names stand in the tile
@@ -104,8 +105,10 @@ const Today = {
   html() {
     this.key = dayKey();
     // on a phone there is no place for two things of the day: while there are no words to repeat, the new ones take the whole line
-    const few = !Cab.wide && !S.dict.length && !WordsPage.verb, end = [this.stat(), this.weak()];
-    return `<div class="ds" id="ds"${few ? ' data-few' : ''}${end.every(x => x.includes('ds-f"')) ? ' data-two' : ''}>${[this.row(), few ? '' : this.rep(), this.work(), this.fresh(), end[0], this.day(), end[1], Cab.wide ? '' : this.plan()].join('')}</div>`;
+    const few = !Cab.wide && !S.dict.length && !WordsPage.verb, end = [this.stat(), this.weak()], mod = Cab.wide ? '' : this.plan();
+    // before the first lesson, and before one on a topic of the student's own, there is no module: its place goes to the level
+    const lone = Cab.wide || mod ? '' : end[0].includes('<h2>Уровень') ? 'lev' : 'yes';
+    return `<div class="ds" id="ds"${few ? ' data-few' : ''}${lone ? ` data-lone="${lone}"` : end.every(x => x.includes('ds-f"')) ? ' data-two' : ''}>${[this.row(), few ? '' : this.rep(), this.work(), this.fresh(), end[0], this.day(), end[1], mod].join('')}</div>`;
   },
   // on a computer the light lies among the tiles
   laid(now) {

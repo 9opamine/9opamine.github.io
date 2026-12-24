@@ -38,14 +38,20 @@ uniform vec4 U[14],O[14],Y,G;uniform vec3 Z;
 // J: a tongue of the card that lies over the chosen row of a list, both are one drop; I: its corners, how softly they flow together, and
 // how round the card is
 uniform vec4 J;uniform vec3 I;
+// N: a round place cut out of the upper right corner, the picture of the student lies in it: its middle, how far from it the middles of the
+// two shoulders beside it stand, and how much of all this is there; M: how round the shoulders are, and where they stand
+uniform vec4 N;uniform vec3 M;
 float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
-float box(vec2 p){float a=rb(p,P.zw*.5,Q);if(J.z<1.)return a;float b=rb(p-J.xy,J.zw*.5,I.x),h=max(I.y-abs(a-b),0.)/I.y;return min(a,b)-h*h*I.y*.25;}
+float box(vec2 p){float a=rb(p,P.zw*.5,Q);
+ if(N.w>.001){vec2 q=p-N.xy;if(q.x>q.y)q=q.yx;vec2 v=q+vec2(M.y,-M.z);a=mix(a,(v.x>0.&&v.y*M.y+v.x*M.z>=0.?length(v):max(a+M.x,N.z-length(q)))-M.x,N.w);}
+ if(J.z<1.)return a;float b=rb(p-J.xy,J.zw*.5,I.x),h=max(I.y-abs(a-b),0.)/I.y;return min(a,b)-h*h*I.y*.25;}
 // the light that falls in over the four sides and dies out after k: no folds on the diagonals, a little more in the corners
 float side(vec2 p,vec2 b,float k){vec2 h=max(b-abs(p),-3.*k);return 1.-exp(-(exp(-h.x/k)+exp(-h.y/k))*1.55);}
 float fall(vec2 p,float k){
  float a=side(p,P.zw*.5,k);
  if(I.z>.001){float r=min(P.z,P.w)*.5;a=mix(a,1.-exp(-exp((dot(p,p)-r*r)/(2.*r*k))*1.7),I.z);}
  if(J.z>1.)a=min(a,side(p-J.xy,J.zw*.5,k));
+ if(N.w>.001)a=1.-(1.-a)*exp(-exp(-max(length(p-N.xy)-N.z+M.x,0.)/k)*1.55*N.w);
  return a;}
 vec3 mesh(vec2 p){return texture(fd,p/(P.zw*1.5)+.5).rgb;}
 // how much of a letter is at a point. Y: the top of the first line, the height of a line, how many, how strong; G: the panel in front
@@ -151,35 +157,44 @@ void main(){
   const over = (a, b, k) => { const p = Math.hypot(a[1], a[2]), c = p + (Math.hypot(b[1], b[2]) - p) * k, h = turn(a) + (turn(b) - turn(a)) * k + CUT; return [a[0] + (b[0] - a[0]) * k, c * Math.cos(h), c * Math.sin(h)]; };
   const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => v / 255); };
   // how far each point of the sign is from its edge ("TinySDF" of Mapbox, BSD): exact, and softened for the slope of the glass
-  let made = null;
-  function relief() {
-    if (made) return made;
+  // put: draws the sign round the middle
+  function* relief(put) {
     const k = 1.5, w = 208 * k, h = 192 * k, c = document.createElement('canvas'), line = new Float64Array(1024), knot = new Float64Array(1025), low = new Uint16Array(1024), a = new Float64Array(w * h), b = new Float64Array(w * h);
     c.width = w; c.height = h;
     const x = c.getContext('2d', { willReadFrequently: true });
-    x.setTransform(k, 0, 0, k, (104 - 96.2) * k, (96 - 85) * k); x.fill(new Path2D(MARK));
+    x.setTransform(k, 0, 0, k, 104 * k, 96 * k); put(x);
     const px = x.getImageData(0, 0, w, h).data;
-    for (let i = 0; i < w * h; i++) { const v = px[i * 4 + 3] / 255; a[i] = v === 1 ? 0 : v === 0 ? 1e20 : Math.max(0, 0.5 - v) ** 2; b[i] = v === 0 ? 0 : v === 1 ? 1e20 : Math.max(0, v - 0.5) ** 2; }
+    yield;
+    for (let i = 0; i < w * h; i++) { if (i % 9e3 === 0) yield; const v = px[i * 4 + 3] / 255; a[i] = v === 1 ? 0 : v === 0 ? 1e20 : Math.max(0, 0.5 - v) ** 2; b[i] = v === 0 ? 0 : v === 1 ? 1e20 : Math.max(0, v - 0.5) ** 2; }
     const sweep = (g, from, step, n) => {
       low[0] = 0; knot[0] = -1e20; knot[1] = 1e20; line[0] = g[from];
       for (let q = 1, j = 0, s = 0; q < n; q++) { line[q] = g[from + q * step]; do { const r = low[j]; s = (line[q] - line[r] + q * q - r * r) / (q - r) / 2; } while (s <= knot[j] && --j > -1); low[++j] = q; knot[j] = s; knot[j + 1] = 1e20; }
       for (let q = 0, j = 0; q < n; q++) { while (knot[j + 1] < q) j++; const r = low[j]; g[from + q * step] = line[r] + (q - r) * (q - r); }
     };
-    for (const g of [a, b]) { for (let i = 0; i < w; i++) sweep(g, i, w, h); for (let j = 0; j < h; j++) sweep(g, j * w, 1, w); }
-    let q = Float32Array.from(a, (_, i) => (Math.sqrt(b[i]) - Math.sqrt(a[i])) / k), z = new Float32Array(w * h);
+    for (const g of [a, b]) { for (let i = 0; i < w; i++) { if (i % 24 === 0) yield; sweep(g, i, w, h); } for (let j = 0; j < h; j++) { if (j % 24 === 0) yield; sweep(g, j * w, 1, w); } }
+    let q = new Float32Array(w * h), z = new Float32Array(w * h);
     const two = new Float32Array(w * h * 2);
-    q.forEach((v, i) => { two[i * 2] = v; });
-    for (let t = 0; t < 3; t++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
-      for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { let v = 0; for (let j = -2; j <= 2; j++) v += q[Math.min(h - 1, Math.max(0, y + j * dy)) * w + Math.min(w - 1, Math.max(0, i + j * dx))]; z[y * w + i] = v / 5; }
+    for (let i = 0; i < w * h; i++) { if (i % 9e3 === 0) yield; two[i * 2] = q[i] = (Math.sqrt(b[i]) - Math.sqrt(a[i])) / k; }
+    // five neighbours together, along the lines and then across them: the sum goes along, so it is counted once
+    for (let t = 0; t < 3; t++) for (const [n, m, s, u] of [[w, h, 1, w], [h, w, w, 1]]) {
+      for (let l = 0; l < m; l++) { if (l % 24 === 0) yield; const o = l * u, at = i => q[o + Math.min(n - 1, Math.max(0, i)) * s]; let v = 3 * at(0) + at(1) + at(2); for (let i = 0; i < n; i++) { z[o + i * s] = v / 5; v += at(i + 3) - at(i - 2); } }
       [q, z] = [z, q];
     }
-    q.forEach((v, i) => { two[i * 2 + 1] = v; });
-    return made = { w, h, two };
+    for (let i = 0; i < w * h; i++) two[i * 2 + 1] = q[i];
+    return { w, h, two };
   }
+  // it is counted in small pieces, one in a frame: all at once a slow phone would stand still for a tenth of a second, and people see
+  // that, because they scroll the page just then. True when it is ready
+  const made = {}, work = {}, school = x => { x.translate(-96.2, -85); x.fill(new Path2D(MARK)); };
+  const cook = (ms, key = '', put = school) => {
+    if (made[key]) return made[key];
+    const w = work[key] = work[key] || relief(put);
+    for (const by = performance.now() + ms; ;) { const x = w.next(); if (x.done) { delete work[key]; return made[key] = x.value; } if (performance.now() > by) return null; }
+  };
 
   const SMALL = 176;
   // the card and the glass move as weights on springs: [how strong, how much it is held]
-  const HOLD = { k: [190, 19], mo: [120, 20], tl: [130, 21] }, FIRM = [210, 27], LAZY = [46, 13.4], LEAD = [420, 35], TAIL = [190, 25], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo', 'tl', 'ta', 'tb'];
+  const HOLD = { k: [190, 19], mo: [120, 20], tl: [130, 21], n: [150, 22] }, FIRM = [210, 27], LAZY = [46, 13.4], LEAD = [420, 35], TAIL = [190, 25], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo', 'tl', 'ta', 'tb', 'n'];
   class Glow {
     // colors: four of a teacher, or nothing for all of them
     constructor(canvas, colors) {
@@ -199,22 +214,29 @@ void main(){
       this.most = 3e6;
       // how large the folds of the stream are
       this.zoom = 1;
+      // the sign that is made of glass now, and the one that comes after it
+      this.key = ''; this.next = null;
       try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       const { gl } = this;
       if (!gl) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I'], ['p']]]);
+      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I', 'N', 'M'], ['p']]]);
       this.ok = true;
+      canvas.style.visibility = 'hidden';
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
-      this.vis = () => { if (!document.hidden) this.start(); };
+      this.vis = () => { if (!Cover.rests(canvas)) this.start(); };
       this.lit = () => { this.col = this.want = this.now(); if (this.ready && this.at) this.draw(); };
+      window.addEventListener('resize', this.fresh = () => { this.cw = 0; }, { passive: true });
+      this.touch = !mouse();
       // on a computer the lights of the studio follow the hand a little
       this.hand = e => { if (e.pointerType === 'mouse') this.sunTo = [(e.clientX / window.innerWidth - 0.5) * 0.7, (0.5 - e.clientY / window.innerHeight) * 0.6]; };
-      document.addEventListener('visibilitychange', this.vis);
+      for (const n of ['visibilitychange', 'cover']) document.addEventListener(n, this.vis);
       document.addEventListener('theme', this.lit);
       window.addEventListener('pointermove', this.hand, { passive: true });
       this.start();
     }
     prepare() {
+      const q = this.next, m = q ? cook(6, q.key, q.put) : cook(6);
+      if (!m) return false;
       const { gl } = this, done = this.sh.get();
       if (!done) { if (done === false) this.fail(); return false; }
       [this.flow, this.card] = done; this.sh = null;
@@ -222,27 +244,28 @@ void main(){
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0);
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      const m = relief(), tex = (n, ...a) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ...a); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+      const tex = (n, ...a) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ...a); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
       tex(0, gl.RG16F, m.w, m.h, 0, gl.RG, gl.FLOAT, m.two);
+      if (q) { this.key = q.key; this.next = null; }
       const small = tex(1, gl.RGB10_A2, SMALL, SMALL, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null);
       this.fb = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, small, 0);
       gl.useProgram(this.card.p);
       gl.uniform1i(this.card.u.sd, 0); gl.uniform1i(this.card.u.fd, 1); gl.uniform1i(this.card.u.wd, 2);
-      this.ready = true;
-      softly(this.c);
-      setTimeout(() => { const b = this.ok && this.box(); if (b) b.classList.add('gl'); }, 420);
-      return true;
+      return this.ready = true;
     }
     // the page is told that the light is drawn, wherever in it the canvas stands now
     box() { return this.c.closest('.cab') || this.c.parentElement; }
     fail() { this.stop(); this.ok = false; const b = this.box(); if (b) { b.classList.remove('gl'); b.classList.add('nogl'); } }
     // x, y: the middle of the card, w, h, r: its size and corners; lx, ly: the middle of the glass from the middle of the card,
     // k: its size (0 hides it), mo: 1 when it is a ball; tl: how far a tongue of the card reaches out to the left, ta, tb: where it begins
-    // and ends from above. All in CSS pixels
-    place(o, now) {
-      const to = { ta: o.y, tb: o.y, ...this.to, tl: 0, ...o };
+    // and ends from above; n: 1 when the upper right corner makes room for a round thing, c: { r, gap, turn } the radius of the thing, how far
+    // the light stays away from it, how round it turns into the edges. All in CSS pixels
+    place({ c, ...o }, now) {
+      const to = { ta: o.y, tb: o.y, ...this.to, tl: 0, n: 0, ...o };
+      if (c) this.cut = c;
+      this.cw = 0;
       if (this.at && this.at.tl < 1 && to.tl) { this.at.ta = to.ta; this.at.tb = to.tb; }
       if (this.to && KEYS.every(k => Math.abs(to[k] - this.to[k]) < 0.01)) return;
       this.to = to;
@@ -255,7 +278,7 @@ void main(){
     // for a while the card goes to its place slowly
     soft(ms) { this.lazy = performance.now() + ms; }
     // the canvas has been laid elsewhere on the page: the light stays where it is seen
-    shift(d) { if (d && this.at) for (const o of [this.at, this.to]) if (o) { o.y += d; o.ta += d; o.tb += d; } }
+    shift(d) { this.due = true; if (d && this.at) for (const o of [this.at, this.to]) if (o) { o.y += d; o.ta += d; o.tb += d; } }
     // the list under the tongue is scrolled
     slide(d) { for (const o of [this.at, this.to]) if (o) { o.ta += d; o.tb += d; } this.start(); }
     hit(v = 1) { this.hot = Math.min(1.4, this.hot + 0.55 * v); if (this.v) this.v.k = (this.v.k || 0) + 0.5 * v; this.start(); }
@@ -269,6 +292,9 @@ void main(){
     colors(list) { this.own = list || null; if (list) this.ballTo = list.map(rgb); this.want = this.now(); this.start(); }
     // the ball alone takes the colours of a teacher, the light stays
     dye(list) { this.ballTo = list.map(rgb); this.start(); }
+    // Another sign of glass: its name, and what draws it round the middle, about 120 wide. The one that is there melts away first. No name:
+    // the mark of the school
+    sign(key = '', put) { if (key === (this.next ? this.next.key : this.key)) return; this.next = key === this.key ? null : { key, put }; this.start(); }
     // another moment, another light: a name of MOOD, or the colours of a teacher, or nothing for the usual blue
     mood(x = '') { if (String(x) === String(this.is)) return; this.is = x; this.want = this.now(); this.start(); }
     // Words written in the light itself. list: what is written, one after another; at: { y, h } the place for them, from the middle of
@@ -281,27 +307,40 @@ void main(){
     }
     // out of sight it rests
     rest(on) { this.off = on; if (on) this.stop(); else this.start(); }
-    start() { if (!this.ok || this.on || this.off || document.hidden) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); }; this.id = requestAnimationFrame(step); }
+    start() { this.due = true; if (!this.ok || this.on || this.off || Cover.rests(this.c)) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); if (!this.early(now)) this.frame(now); }; this.id = requestAnimationFrame(step); }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
+    // Not every frame of the screen is needed: sixty a second are enough on any of them, and on a phone, while the light only flows,
+    // half of that. It is as smooth to the eye, and the phone stays cool and has its strength for the page. due: something has just
+    // been asked of the light, this frame counts
+    early(now) { const d = now - this.last; return !this.due && !!this.last && d >= 0 && d < (this.quiet ? 29 : 10); }
     end() {
       this.stop();
       if (!this.ok) return;
       this.ok = false;
-      document.removeEventListener('visibilitychange', this.vis); document.removeEventListener('theme', this.lit); window.removeEventListener('pointermove', this.hand);
+      window.removeEventListener('resize', this.fresh);
+      for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); window.removeEventListener('pointermove', this.hand);
       const x = this.gl.getExtension('WEBGL_lose_context'); if (x) setTimeout(() => x.loseContext(), 60);
     }
     frame(now) {
       if (!this.c.isConnected) return this.end();
       if (!this.at) return;
-      if (!this.ready) { if (!this.prepare()) return; this.last = 0; }
-      if (document.hidden) return this.stop();
+      if (!this.ready) {
+        if (!this.prepare()) return;
+        // the first picture is made behind the scenes
+        this.draw(); this.veil = true;
+        unveil(this.gl, this.c, () => { this.veil = false; this.last = 0; if (!this.ok) return; this.draw(); setTimeout(() => { const b = this.ok && this.box(); if (b) b.classList.add('gl'); }, 420); });
+      }
+      if (Cover.rests(this.c)) return this.stop();
+      if (this.veil) return;
+      if (!this.cw || ++this.age > 60) this.measure();
       const dt = this.last ? Math.min(this.easy-- > 0 ? 0.02 : 0.3, (now - this.last) / 1000) : 0.016;
       // a weak graphics card gets fewer pixels
-      if (this.last && dt < 0.09) { this.slow += ((now - this.last > 24 ? 1 : 0) - this.slow) * 0.05; if (this.slow > 0.6 && ++this.n > 40) { this.n = this.slow = 0; if (this.most > 2e5) this.most *= 0.6; } }
+      if (this.last && dt < 0.09) { this.slow += ((now - this.last > (this.quiet ? 48 : 24) ? 1 : 0) - this.slow) * 0.05; if (this.slow > 0.6 && ++this.n > 40) { this.n = this.slow = 0; if (this.most > 2e5) this.most *= 0.6; } }
       this.last = now;
       const { at, to, v } = this;
+      if (this.next) this.turn();
       for (const k of KEYS) {
-        const goal = k === 'k' && this.loud ? to.k * (1 + this.loud * 0.17) : to[k];
+        const goal = k !== 'k' ? to[k] : this.next && to.mo < 0.5 && !calmMotion() ? 0 : this.loud ? to.k * (1 + this.loud * 0.17) : to.k;
         if (at[k] === goal && !v[k]) continue;
         const [s, d] = k === 'ta' ? goal < at[k] ? LEAD : TAIL : k === 'tb' ? goal > at[k] ? LEAD : TAIL : HOLD[k] || (this.lazy > now ? LAZY : FIRM), n = Math.max(2, Math.ceil(dt / 0.01)), e = k === 'k' || k === 'mo' ? 0.0008 : 0.05;
         for (let i = 0; i < n; i++) { v[k] = (v[k] || 0) + ((goal - at[k]) * s - (v[k] || 0) * d) * dt / n; at[k] += v[k] * dt / n; }
@@ -317,16 +356,26 @@ void main(){
       this.sun = this.sun.map((x, i) => x + (this.sunTo[i] - x) * ease(4));
       if (this.col !== this.want) { const k = ease(this.wish.fl ? 9 : 3.6); this.col = this.col.map((c, i) => over(c, this.want[i], k)); if (this.col.every((c, i) => c.every((x, j) => Math.abs(x - this.want[i][j]) < 0.003))) this.col = this.want; }
       if (this.ball !== this.ballTo) { const k = ease(6); this.ball = this.ball.map((c, i) => c.map((x, j) => x + (this.ballTo[i][j] - x) * k)); if (this.ball.every((c, i) => c.every((x, j) => Math.abs(x - this.ballTo[i][j]) < 0.003))) this.ball = this.ballTo; }
-      const busy = this.lines(q);
+      const busy = this.lines(q), even = !this.wish.run && !this.wish.fl && !busy && !this.next && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k]);
       this.draw();
+      this.due = false;
+      this.quiet = even && this.touch && !(this.type && this.page.run);
       // whoever asked for less movement gets a still picture
-      if (calmMotion() && !this.wish.run && !this.wish.fl && !busy && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k])) this.stop();
+      if (calmMotion() && even) this.stop();
+    }
+    // the glass takes its next form while nobody sees it: it has melted away, or it is a ball
+    turn() {
+      const { gl, at, next: x } = this, m = cook(5, x.key, x.put);
+      if (!m || (at.k > 0.05 && at.mo < 0.99 && !calmMotion())) return;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, m.w, m.h, 0, gl.RG, gl.FLOAT, m.two);
+      this.key = x.key; this.next = null;
     }
     // the lines of words: each is written from left to right over what was there, and all the time it runs a little
     lines(dt) {
       const { page: g, text, gl } = this, T = this.type;
       if (!g || !text) return false;
-      const S = this.c.width / Math.max(1, this.c.clientWidth), key = [g.lines, Math.round(g.h * S), g.run ? 1 : 0, g.run ? 0 : Math.round(g.w * S)].join();
+      const S = this.c.width / Math.max(1, this.cw), key = [g.lines, Math.round(g.h * S), g.run ? 1 : 0, g.run ? 0 : Math.round(g.w * S)].join();
       // other lines, or other sizes: the old ones go out first
       if (!T || T.key !== key) {
         if (T && T.on > 0.004) { T.on = calmMotion() ? 0 : Math.max(0, T.on - dt * 4); return true; }
@@ -399,11 +448,16 @@ void main(){
       if (this.fw !== w || this.fh !== h) { this.fw = w; this.fh = h; gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB10_A2, w, h, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null); }
       return [w, h];
     }
+    // How large the canvas is: asked when it could have changed, and once in a second to be sure. To ask on every frame would make the
+    // browser lay the page each time
+    measure() { this.cw = this.c.clientWidth; this.ch = this.c.clientHeight; this.age = 0; }
     draw() {
-      const { gl, c, at, flow, card } = this, u = card.u, W = c.clientWidth, H = c.clientHeight;
+      const { gl, c, at, flow, card } = this, u = card.u;
+      if (!this.cw) this.measure();
+      const W = this.cw, H = this.ch;
       if (!W || !H || !at) return;
       // as many pixels as the largest card needs, not the whole window
-      const S = Math.min(2.4, window.devicePixelRatio || 1, Math.max(0.7, Math.sqrt(this.most / Math.max(1, this.to.w * this.to.h)))), w = Math.round(W * S), h = Math.round(H * S);
+      const S = Math.min(this.touch ? 2 : 2.4, window.devicePixelRatio || 1, Math.max(0.7, Math.sqrt(this.most / Math.max(1, this.to.w * this.to.h)))), w = Math.round(W * S), h = Math.round(H * S);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       const th = at.tb - at.ta, soft = Math.max(1, th * 0.95), out = at.tl > 0.5 && th > 1, deep = Math.min(at.w / 2, at.r + soft), pad = 2, x0 = Math.floor((at.x - at.w / 2 - (out ? at.tl : 0) - pad) * S), y0 = Math.floor(h - (at.y + at.h / 2 + pad) * S), x1 = Math.ceil((at.x + at.w / 2 + pad) * S), y1 = Math.ceil(h - (at.y - at.h / 2 - pad) * S);
       gl.disable(gl.SCISSOR_TEST);
@@ -427,6 +481,8 @@ void main(){
       const less = Math.min(at.w, at.h), one = x => Math.max(0, Math.min(1, x));
       gl.uniform4f(u.J, (deep - at.tl - at.w) / 2, at.y - (at.ta + at.tb) / 2, out ? at.tl + deep : 0, th);
       gl.uniform3f(u.I, th / 2, soft, one((Math.min(at.r * 2, less) / less - 0.7) / 0.3) * one(1 - Math.abs(at.w - at.h) / less * 1.5));
+      const k = this.cut || { r: 0, gap: 0, turn: 0 }, on = k.r ? one(at.n) : 0, far = k.r + k.gap + k.turn, up = k.r - k.turn;
+      gl.uniform4f(u.N, at.w / 2 - k.r, at.h / 2 - k.r, far, on > 0.001 ? on : 0); gl.uniform3f(u.M, k.turn, Math.sqrt(Math.max(0, far * far - up * up)), up);
       gl.uniform1f(u.W, this.w); gl.uniform1f(u.T, this.t); gl.uniform1f(u.DK, Theme.now === 'dark' ? 1 : 0); gl.uniform1f(u.HIT, Math.min(1.1, this.hot)); gl.uniform1f(u.RUN, this.run); gl.uniform1f(u.FL, this.fl);
       gl.uniform3f(u.F, ...this.f);
       const T = this.type;

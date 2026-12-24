@@ -24,8 +24,7 @@ const Recap = {
     // the words of the lesson are in the dictionary at once: here one can only take them out again
     if (fresh) { for (const w of this.words) { const h = heardIn(rep, w.en); addWord(w.en, w.ru, h ? h.a + h.w + h.b : '', rep); } makeWork(rep); prepPack(nextLesson()); }
     if (Cab.s === 'rep') { Cab.close(); app.replaceChildren(); }
-    // the first lesson is over before there is an account: the same page, without the menu
-    Cab.open('rep', '', fresh, rep.trial);
+    Cab.open('rep', '', fresh);
     if (fresh && (rep.level && rep.trial || lessonFull(rep))) setTimeout(() => { if (this.rep === rep && Cab.s === 'rep') cheers(this.t); }, 620);
   },
   get t() { return TEACHERS.find(x => x.id === this.rep.teacher) || teacher(); },
@@ -37,7 +36,7 @@ const Recap = {
   start(sub) { this.tab = this.subs().some(x => x[0] === sub) ? sub : 'sum'; },
   light() {
     const { rep, fresh } = this, n = rep.total || 0, k = Math.min(n, rep.right || 0), full = lessonFull(rep), by = minOf(rep.min), s = rep.hwk && rep.hwk.sum, num = (x, h, a, b) => ({ ...WordsPage.num(x, h, a), b, mood: 'done' });
-    if (rep.trial) return rep.level ? num(rep.level, 'Твой|уровень', LV_NAME[rep.level], [{ x: 'Продолжить', act: 'rc-in' }])
+    if (rep.trial) return rep.level ? num(rep.level, 'Твой|уровень', LV_NAME[rep.level], [{ x: 'К\u00a0плану', act: 'cab', v: 'plan' }])
       : { h: 'Уровень|не\u00a0определён', a: 'Урок закончился раньше проверки', show: 'ball', b: [{ x: 'Начать заново', act: 'rc-again' }] };
     const go = lessonWork(rep) ? [{ x: s && s.done === s.parts ? 'Разбор задания' : s && s.begun ? 'Продолжить задание' : 'Домашнее задание', act: 'rc-hw' }] : fresh ? [{ x: 'Начать заново', act: 'start' }] : [];
     if (rep.up) return num(rep.up, `Уровень ${LV[LV.indexOf(rep.up) - 1] || 'A0'}|пройден`, `Дальше темы ${rep.up}`, go);
@@ -66,7 +65,7 @@ const Recap = {
       + (rep.trial ? (rep.focus || []).map((x, i) => `<li class="ro-r rc-h"><div class="ro-b"><i>${i + 1}</i><b>${esc(capital(x))}</b></div></li>`).join('') : '')
       + (rep.up && rep.total ? `<li class="ro-r"><div class="ro-b"><b>Верных ответов</b><span>${rep.right} из ${rep.total}</span></div></li>` : '')
       + (rep.base && fresh ? leadHTML('base', 'Открылись темы', `Модуль «${esc(rep.base)}»`, 'cab', 'plan') : '')
-      + (fresh && !rep.trial ? leadHTML('next', 'Дальше', esc(stepName(upNext())), 'cab', 'plan') : '')
+      + (fresh && (rep.level || !rep.trial) ? leadHTML('next', 'Дальше', esc(stepName(upNext())), 'cab', 'plan') : '')
       + (pics.length ? rowHTML('pics', 'Рисунки', pics.length, `<div class="rc-p">${pics.map(p => `<figure><img src="${p.img}" alt="${esc(p.q || 'Мой рисунок')}">${p.q ? `<figcaption>${esc(p.q)}</figcaption>` : ''}</figure>`).join('')}</div>`) : '')
       + (n ? rowHTML('talk', 'Разговор', `${n} ${nWord(n, 'реплика', 'реплики', 'реплик')}`, `<div class="rc-s" tabindex="0" data-tr>${said}</div>`) : '')
       + (rep.trial || !n ? '' : this.use());
@@ -155,9 +154,7 @@ Object.assign(ACT, {
   'rc-word'(b, v) { const w = Recap.words[v], on = !inDict(w.en); if (on) { const h = heardIn(Recap.rep, w.en); addWord(w.en, w.ru, h ? h.a + h.w + h.b : '', Recap.rep); } else dropWord(w.en); b.setAttribute('aria-pressed', String(on)); if (Cab.glow) Cab.glow.hit(0.5); },
   'rc-use'(b, v) { Recap.useful(b, v); },
   'rc-hw'() { openHomework(Recap.rep); },
-  'rc-again'() { Gate.open(); },
-  // the light goes on into the registration
-  'rc-in'() { Cab.on(); }
+  'rc-again'() { Gate.open(); }
 });
 // the lesson is over: confetti from both lower corners in the colours of the teacher, with the sign of the school among
 // the pieces (canvas-confetti, ISC, as in "Confetti" of Magic UI). The file is loaded only here.
