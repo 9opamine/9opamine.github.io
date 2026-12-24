@@ -218,7 +218,6 @@ function sumWork(rep) {
 
 // ---------- the screen ----------
 let Work = null;
-const teacherOf = rep => TEACHERS.find(x => x.id === rep.teacher) || teacher();
 function workStop() { if (!Work) return; const p = Work.paper; Work = null; if (p) p.stop(); document.body.classList.remove('doing'); }
 function openWork(rep, part = '') {
   if (!rep) return renderHome();
@@ -242,7 +241,7 @@ function openWork(rep, part = '') {
 function workPaper(rep) {
   const kept = () => { sumWork(rep); save(); }, drafts = () => { const d = store.get('hwd', null); return d && d.at === rep.at && d.t ? d : { at: rep.at, t: {} }; };
   return new Paper({
-    title: 'Домашнее задание', sub: nameOf(rep), t: teacherOf(rep), rep, last: 'Готово',
+    title: 'Домашнее задание', sub: nameOf(rep), t: teacher(), rep, last: 'Готово',
     how: T => T.k === 'text' || T.k === 'talk' ? [partState(rep.hwk, T).done ? 1 : 0] : arrOf(rep.hwk.st[T.k]),
     draft: T => drafts().t[T.k] || null,
     keep(T, x) { const d = drafts(); if (x) d.t[T.k] = x; else if (T.k in d.t) delete d.t[T.k]; else return; store.set('hwd', d); },
@@ -276,7 +275,7 @@ function hardOf(T, i) {
 const saidOf = (q, w) => (w === '–' ? `${q.a.trimEnd()} ${q.z.trimStart()}` : q.a + w + q.z).trim().replace(/\s+([.,!?])/g, '$1').replace(/^[a-z]/, c => c.toUpperCase());
 // everything is done: the light fills the sheet
 function workEnd(P, now) {
-  const { rep } = P.o, w = rep.hwk, t = teacherOf(rep), hard = arrOf(w.hard).length;
+  const { rep } = P.o, w = rep.hwk, t = teacher(), hard = arrOf(w.hard).length;
   sumWork(rep);
   save();
   P.finish({ now, more: 'Разбор', x: `${t.ru} ${w.st.text && w.st.text.ok && w.text ? 'прочитает твой текст и ' : ''}начнёт следующий урок с\u00a0${hard ? 'трудных мест' : 'новой темы'}.` });
@@ -371,7 +370,7 @@ PAPER.text = {
   },
   // the text with its places; soft: it has just been read
   read(P, soft) {
-    const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacherOf(rep);
+    const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacher();
     P.part = 0.8;
     P.okNow = false;
     if (st.later) P.title('Текст сохранён', `${t.ru} прочитает его и\u00a0разберёт с\u00a0тобой на\u00a0следующем уроке`, soft);
@@ -590,7 +589,7 @@ PAPER.cap = {
   name: 'Разбор', own: true, min: 0, flat: () => true,
   title(P) { const w = P.o.rep.hwk, s = w.sum; return [s.all ? `С\u00a0первого\u00a0раза ${s.ok}\u00a0из\u00a0${s.all}` : 'Всё готово', s.ok === s.all ? 'Каждый ответ был верным сразу' : s.ok >= s.all * 0.8 ? 'Тема усвоена, осталось закрепить несколько мест' : 'Основа есть, трудные места разберём на\u00a0уроке']; },
   open(P) {
-    const { rep } = P.o, w = rep.hwk, st = w.st.text || {}, hard = arrOf(w.hard).slice(0, 8), t = teacherOf(rep);
+    const { rep } = P.o, w = rep.hwk, st = w.st.text || {}, hard = arrOf(w.hard).slice(0, 8), t = teacher();
     P.el.setAttribute('data-still', '');
     w.read = true;
     save();

@@ -429,7 +429,7 @@ const Enter = {
       was.inert = true;
       if (this.old) this.leave(was, this.old.g, 'en-g', this.far ? 140 : 170); else was.remove();
       // one after another, from below
-      const items = el.children.length === 1 && el.firstElementChild.children.length > 1 && !el.querySelector('.en-i,.otp,.qa-n') ? el.firstElementChild.children : el.children;
+      const items = el.children.length === 1 && el.firstElementChild.children.length > 1 && !el.querySelector('.en-i,.otp') ? el.firstElementChild.children : el.children;
       [...items].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,22px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: (this.far ? this.old.k && this.old.k.width && !this.old.full && this.wide ? 560 : 380 : this.old && this.old.f === 'hi' ? 240 : 90) + i * 28, fill: 'backwards' }));
     }
   },

@@ -275,8 +275,7 @@
     theme() { Theme.put(); if (!on) pose(); },
     pose,
     // the page around it cannot keep up: a smaller light, every second frame
-    lean() { const o = S.L.orb; if (o) { o.max = Math.min(o.max, 2e5); o.skip = true; } },
-    who(id) { S.teacher = id; const L = S.L; L.t = teacher(); $('.call').style.cssText = tv(L.t); if (L.orb) L.orb.colors(L.t.o); }
+    lean() { const o = S.L.orb; if (o) { o.max = Math.min(o.max, 2e5); o.skip = true; } }
   };
 
   document.documentElement.classList.add('pv', 'pv-phone');

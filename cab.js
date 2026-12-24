@@ -560,15 +560,8 @@ const Cab = {
     if (now || off) { l.style.transition = 'opacity .3s'; requestAnimationFrame(() => requestAnimationFrame(() => l.style.transition = '')); }
     l.style.setProperty('--i', [...b.parentElement.querySelectorAll('button')].indexOf(b));
   },
-  // another teacher: the ball takes their colours for good, the light only for a moment
-  who() {
-    const t = teacher(), g = this.glow;
-    $('.cab').style.cssText = tv(t);
-    if (!g) return;
-    clearTimeout(this.hue);
-    g.dye(t.o); g.mood(t.o); g.hit();
-    this.hue = setTimeout(() => { if (this.glow === g) g.mood(this.mood); }, 1500);
-  },
+  // the ball and the small marks have the colours of the light
+  dye() { const t = teacher(), c = $('.cab'); if (c) c.style.cssText = tv(t); if (this.glow) this.glow.dye(t.o); },
   // The lesson begins in the same place: the light draws together into the ball of the teacher, the button becomes the microphone
   leave(b) {
     const g = this.glow, box = $('.cab'), c = $('#cb-light');
@@ -649,7 +642,7 @@ const Cab = {
   close() {
     if (!this.s) return;
     if (pageOf(this.s).close) pageOf(this.s).close();
-    for (const t of [this.hue, this.late, this.dl, this.tm]) clearTimeout(t);
+    for (const t of [this.late, this.dl, this.tm]) clearTimeout(t);
     if (this.ro) this.ro.disconnect();
     if (this.eye) this.eye.disconnect();
     window.removeEventListener('scroll', this.sc);
@@ -869,6 +862,8 @@ Cab.flow = function (li, change) {
 // Each one is a row: its name, what can be chosen, and one line about what the choice does. The first two parts are heard by the teacher in
 // the very next lesson (tutor.js), the third one is about the app
 const TUNES = {
+  // the teacher speaks of themselves with it as well: «рад» or «рада»
+  voice: ['Голос', [['m', 'Мужской голос'], ['f', 'Женский голос']]],
   pace: ['Темп речи', [['slow', 'Медленнее', 'Преподаватель говорит медленнее, с\u00a0паузами между фразами.'], ['norm', 'Обычный', 'Темп подстраивается под твой уровень.'], ['fast', 'Быстрее', 'Живая речь, как с\u00a0приятелем за\u00a0границей.']]],
   fix: ['Исправления', [['now', 'Сразу', 'Преподаватель поправит на\u00a0месте и\u00a0попросит повторить.'], ['after', 'После мысли', 'Преподаватель дослушает до\u00a0конца, а\u00a0потом разберёт главные ошибки.']]],
   firm: ['Требовательность', [['soft', 'Мягкая', 'Преподаватель поправит только то, что мешает тебя понять.'], ['even', 'Обычная', 'Преподаватель поправит важное, а\u00a0мелочи пропустит.'], ['firm', 'Высокая', 'Преподаватель поправит каждую неточность и\u00a0будет ждать полных предложений.']]],
@@ -914,15 +909,15 @@ function openRow(li, box = li.closest('.ro')) {
 }
 // the results of a lesson and of a test are in files of their own (report.js, quiz.js)
 const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : s === 'me' ? Me : s === 'test' ? Score : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage })[s];
+document.addEventListener('theme', () => Cab.dye());
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
   clearTimeout(Cab.late);
   if (!Cab.s || !$('.cab') || S.L) return;
   const x = document.activeElement;
   if ((x && /^(?:INPUT|TEXTAREA)$/.test(x.tagName)) || $('.un') || !$('#veil').hidden || $('#cb-main .open')) return void (Cab.late = setTimeout(renewPage, 3000));
-  const p = pageOf(Cab.s), t = teacher(), at = p.at, key = PlanPage.key, m = $('#cb-m'), y = Cab.wide ? m.scrollTop : window.scrollY;
-  $('.cab').style.cssText = tv(t);
-  if (Cab.glow) Cab.glow.dye(t.o);
+  const p = pageOf(Cab.s), at = p.at, key = PlanPage.key, m = $('#cb-m'), y = Cab.wide ? m.scrollTop : window.scrollY;
+  Cab.dye();
   if (p.close) p.close();
   if (p.start) p.start(at);
   if (Cab.s === 'plan' && PlanPage.list.some(x => x.key === key)) PlanPage.key = key;

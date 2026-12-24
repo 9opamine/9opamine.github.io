@@ -270,8 +270,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.input;
-  if (k === 'name') S.name = e.target.value.trim().slice(0, 40);
-  else if (k === 'age') { const x = e.target.value = e.target.value.replace(/\D/g, ''), n = Number(x); S.age = n >= 18 ? n : 0; } else return;
+  if (k !== 'name') return;
+  S.name = e.target.value.trim().slice(0, 40);
   save();
   if ($('.me-e')) Me.names();
 });

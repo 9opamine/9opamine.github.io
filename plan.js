@@ -29,7 +29,7 @@ const likesOf = list => arrOf(list).filter(k => LIKES[k]);
 // what the material is written for: other answers, other material
 const tasteOf = () => [S.goal, S.aim, likesOf(S.likes).join('+')].filter(Boolean).join(' ');
 // who the student is, as the teacher and the writer of the material read it
-const whoText = () => [S.age ? `They are ${S.age} years old.` : '', likesOf(S.likes).length ? `They like ${likesOf(S.likes).map(k => LIKES[k][1]).join(', ')}: take some of the examples from there.` : ''].filter(Boolean).join(' ');
+const whoText = () => likesOf(S.likes).length ? `They like ${likesOf(S.likes).map(k => LIKES[k][1]).join(', ')}: take some of the examples from there.` : '';
 // a lesson of the programme by its key, A2.past; a module by its own, A2#3
 const topicOf = key => { const l = String(key).split('.')[0]; return COURSE[l] ? COURSE[l].find(x => x.key === key) || null : null; };
 const modOf = key => { const [l, n] = String(key).split('#'); return MODS[l] ? MODS[l][n - 1] || null : null; };

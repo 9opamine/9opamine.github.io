@@ -7,14 +7,16 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
 // how the student wants the teacher and the app to be, and how they are as long as nothing is said
-const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue' }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'jake'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
+const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue', voice: 'm' };
+// S.teacher: there were four teachers once, a student of that time keeps the voice
+const wayOf = k => S.set && S.set[k] != null ? S.set[k] : k === 'voice' && /^(?:emma|mia)$/.test(S.teacher) ? 'f' : WAYS[k];
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', ''), level: store.get('level', '?'), goal: store.get('goal', ''), aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
-// Jake is the one to begin with now. A browser that has only looked around still holds the former one, whom nobody has chosen
-if (!store.get('jake')) { store.set('jake', 1); if (S.teacher === 'emma' && !S.met && !S.trial) S.teacher = 'jake'; }
+// the former teacher counts only for somebody who has had lessons
+if (!S.met && !S.trial) S.teacher = '';
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.cols) && Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
 // an older version kept a Google key and reward counters on this device: neither is used now. One of the counters had the name that the journal of days has today
 try { ['key', 'xp', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
@@ -62,6 +64,8 @@ const Lit = {
   get now() { const x = wayOf('lit'); return this.all.includes(x) ? x : 'blue'; },
   get deep() { return Theme.now !== 'dark' && !['aura', 'steel'].includes(this.now); },
   get on() { return this.deep ? 'lit dark' : 'lit'; },
+  // the ball of the teacher and the small marks of the pages wear its colours
+  balls: { blue: ['#c4f1ff', '#45a8ff', '#2a5df0', '#5fd0ff'], steel: ['#eef3fa', '#a9bad2', '#566a8c', '#cfdbea'], green: ['#d9fbe9', '#3ccf9b', '#0e8a73', '#7fe0c8'], amber: ['#fff0c8', '#ffb648', '#e8741a', '#ffd592'], aura: ['#e4dcff', '#9d86ff', '#5546ee', '#86b4ff'] },
   // whether this element lies over the light now
   over(e, on) { e.classList.toggle('lit', on); e.classList.toggle('dark', on && this.deep); },
   put() {
@@ -267,7 +271,8 @@ const loosen = c => c.length < 15 ? c : c.split('\u00a0').reduceRight((out, w) =
 const txt = x => esc(hang(x));
 // the same for everything written on a page
 function tidy(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, x = hang(n.data); if (x !== n.data) n.data = x; } }
-const teacher = () => TEACHERS.find(t => t.id === S.teacher) || TEACHERS[0];
+// f: the teacher speaks of herself as a woman. o: four colours
+const teacher = () => { const v = wayOf('voice'); return { ...TEACHER, voice: SPEAKS[v], f: v === 'f', get o() { return Lit.balls[Lit.now]; } }; };
 // a teacher's colours for the styles: as they are, as numbers for see-through light, and one for text on a light or dark page
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const tv = t => `${t.o.map((c, i) => `--o${i + 1}:${c};--c${i + 1}:${hexRgb(c).join(' ')}`).join(';')};--acc-l:rgb(${hexRgb(t.o[2]).map(x => Math.round(x * 0.76)).join(' ')});--acc-d:${t.o[1]}`;

@@ -26,7 +26,6 @@
 | [Week Rail](https://smoothui.dev/docs/components/week-rail) | неделя в плитке «Серия» | `today.js`, `today.css` | smoothui, MIT |
 | [Highlighter](https://magicui.design/docs/components/highlighter) | пометки преподавателя в итогах | `pen.js`, `report.css` | Magic UI, MIT; приём rough-notation, MIT |
 | [Motion FAQs Accordion](https://ui.unlumen.com/components/motion-faqs-accordion) | вопросы, разбор урока | `app.js`, `app.css` | Unlumen UI, MIT |
-| [Hover Expand](https://ui.unlumen.com/components/hover-expand) | учителя | `land.js`, `land.css` | Unlumen UI, MIT |
 | [Kinetic Text](https://magicui.design/docs/components/kinetic-text) | первый заголовок | `land.css` | Magic UI, MIT |
 | [Dither](https://magicui.design/docs/components/dither) | вход в первый урок | `gate.js` | Magic UI, MIT |
 | [Animated Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler) | смена темы | `core.js`, `app.css` | Magic UI, MIT |

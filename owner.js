@@ -278,7 +278,7 @@ const Owner = (() => {
       for (let from = 0; from < 20000; from += 500) { const r = await Acc.call('numbers', { who: { sort: 'at', from, size: 500 } }); if (r.err) { b.disabled = false; return noNet(); } all.push(...r.list); if (all.length >= r.n || !r.list.length) break; }
       // a name that begins like a formula must not become one in a table
       const cell = x => { const s = String(x ?? ''), v = /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return `"${v.replace(/"/g, '""')}"`; }, date = t => new Date(t).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
-      const text = '\ufeff' + [['Имя', 'Почта', 'Уровень', 'Уроки', 'Минуты', 'Слова', 'Задания', 'Возраст', 'Регистрация', 'Последний визит'], ...all.map(p => [p.name, p.mail, p.level, p.less, p.min, p.words, p.hw, p.age || '', date(p.at), date(p.seen)])].map(r => r.map(cell).join(';')).join('\r\n');
+      const text = '\ufeff' + [['Имя', 'Почта', 'Уровень', 'Уроки', 'Минуты', 'Слова', 'Задания', 'Регистрация', 'Последний визит'], ...all.map(p => [p.name, p.mail, p.level, p.less, p.min, p.words, p.hw, date(p.at), date(p.seen)])].map(r => r.map(cell).join(';')).join('\r\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = `studella-${iso(Date.now())}.csv`; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);

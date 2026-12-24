@@ -99,7 +99,7 @@ const Me = (() => {
     get tint() { return tint; }, get pic() { return pic; },
     start(sub) { at = WAY[sub] || 'you'; all = false; },
     light() {
-      if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: t.about, show: 'ball' }; }
+      if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: `${t.f ? 'Рада' : 'Рад'} тебя видеть`, show: 'ball' }; }
       if (at === 'look') { const still = wayOf('calm'); return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
       if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
       const n = S.history.length, k = S.dict.length, a = Ava.of(), pics = { show: 'none', hero: 'pic', html: '<button class="me-p" type="button" data-act="me-edit" aria-label="Изменить фото"><img alt="" draggable="false"></button>', set: el => { el.querySelector('img').src = a.pic; } };
@@ -111,11 +111,13 @@ const Me = (() => {
       // the tiles of the account are of any height: on a computer they stand in two columns of their own
       return `<div class="mt" id="mt" data-t="${at}">${at === 'acc' ? [0, 1].map(n => `<div class="mt-2">${l.filter((k, i) => i % 2 === n).map(one).join('')}</div>`).join('') : l.map(one).join('')}</div>`;
     },
-    // the light has its place among the tiles; in the part about lessons the four teachers stand under its words
+    // the light has its place among the tiles; in the part about lessons the voice is chosen under its words
     laid() {
       const p = holdWords($('#cb-p'));
       $('#mt').prepend(p);
-      if (at === 'less') p.insertAdjacentHTML('beforeend', `<div class="mt-p" role="group" aria-label="Преподаватель">${TEACHERS.map(t => `<button type="button" aria-pressed="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}" aria-label="${t.ru}">${orbHTML(t)}</button>`).join('')}</div>`);
+      if (at !== 'less') return;
+      const l = TUNES.voice[1], v = wayOf('voice');
+      p.insertAdjacentHTML('beforeend', `<div class="mt-p"><div class="en-s" role="group" aria-label="Голос" style="--i:${l.findIndex(x => x[0] === v)}"><b aria-hidden="true"></b>${l.map(([k, x]) => `<button type="button" data-act="me-voice" data-v="${k}" aria-pressed="${k === v}">${x}</button>`).join('')}</div></div>`);
     },
     // the protection is a file of its own: it is asked for ahead
     open() {
@@ -128,7 +130,7 @@ const Me = (() => {
       if (at === 'acc' && !PREVIEW) loadSafe().then(() => this.safe(), () => {});
     },
     safe() { if (at !== 'acc' || Cab.s !== 'me') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
-    close() { undoAll(); if (eye) eye.disconnect(); eye = null; const w = $('#cb-p .mt-p'); if (w) w.remove(); },
+    close() { undoAll(); if (eye) eye.disconnect(); eye = null; Voices.stop(); const w = $('#cb-p .mt-p'); if (w) w.remove(); },
     names() { if (Cab.s !== 'me') return; const w = $('#me-ew'), h = w && Ava.html(); if (w && w._x !== h) { w._x = h; w.innerHTML = h; } this.face(); Cab.paint(); },
     // the picture has changed: everywhere it is seen
     face() { const b = $('#cb-me'), h = Ava.html(); if (b && b._x !== h) { b._x = h; b.innerHTML = h; } if (Cab.wide) Dock.face(); },
@@ -138,7 +140,7 @@ const Me = (() => {
     edit() {
       openVeil(`<div class="sheet me-e" role="dialog" aria-modal="true" aria-labelledby="me-eh"><header class="chg-t"><h3 id="me-eh">Имя и\u00a0аватар</h3><button class="ib" type="button" data-act="sheet-close" aria-label="Закрыть">${IC.x}</button></header>
         <div class="me-ew" id="me-ew">${Ava.html()}</div>
-        <div class="me-ef"><label><span>Имя</span><input data-input="name" value="${esc(S.name)}" placeholder="Как к\u00a0тебе обращаться" autocomplete="given-name" maxlength="40" enterkeyhint="done"></label><label><span>Возраст</span><input data-input="age" value="${S.age || ''}" placeholder="–" inputmode="numeric" autocomplete="off" maxlength="2" enterkeyhint="done"></label></div>
+        <div class="me-ef"><label><span>Имя</span><input data-input="name" value="${esc(S.name)}" placeholder="Как к\u00a0тебе обращаться" autocomplete="given-name" maxlength="40" enterkeyhint="done"></label></div>
         ${heads()}<button class="btn wide" type="button" data-act="sheet-close">Готово</button></div>`);
     },
     wear(v) {
@@ -184,7 +186,13 @@ Object.assign(ACT, {
   },
   'me-ans'(b, v) { S.answer = v; save(); Me.segSet(b.parentElement, v); Me.redo('ans'); },
   'me-calm'() { S.set = { ...S.set, calm: wayOf('calm') ? 0 : 1 }; save(); Calm.put(); Cab.paint(); },
-  'me-who'(b, v) { const o = b.querySelector('.orb'); if (S.teacher !== v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Cab.paint(); } if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, x => { o.style.scale = 1 + x * 0.2; }, () => { o.style.scale = ''; }); },
+  // the ball says a few words in the new voice, when they are recorded
+  'me-voice'(b, v) {
+    const g = Cab.glow, see = x => { if (g && g.ok) g.voice(x); };
+    if (wayOf('voice') !== v) { S.set = { ...S.set, voice: v }; save(); pickSet(b.parentElement, v); b.parentElement.style.setProperty('--i', TUNES.voice[1].findIndex(x => x[0] === v)); if (g) g.hit(); Cab.paint(); }
+    if (Voices.id === v) return Voices.stop();
+    Voices.stop(); Voices.play(v, see, () => see(0));
+  },
   'me-lit'(b, v) { Lit.to(v, b, () => { pickSet(b.parentElement, v); $('#me-lit').textContent = tuneOf('lit')[1]; }); },
   'me-look'(b, v) { Theme.to(v, b, () => { pickSet(b.parentElement, v); Cab.paint(); }); }
 });

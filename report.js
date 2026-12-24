@@ -33,7 +33,7 @@ const Recap = {
     Cab.open('rep', sub, fresh);
     if (fresh && (rep.level && rep.trial || lessonFull(rep))) setTimeout(() => { if (this.rep === rep && Cab.s === 'rep') cheers(this.t); }, 620);
   },
-  get t() { return TEACHERS.find(x => x.id === this.rep.teacher) || teacher(); },
+  get t() { return teacher(); },
   // the place in the menu the page belongs to
   get of() { return this.fresh ? 'today' : 'plan'; },
   get at() { return this.tab; },

@@ -1488,7 +1488,7 @@ function runTool(L, name, a) {
     }
     case 'add_lesson': {
       if (L.added.length >= 2) return 'refused: at most two new lessons per lesson.';
-      const item = { key: `${L.lesson.level}+${Date.now().toString(36)}`, level: L.lesson.level, t: str(a.title, 80), g: str(a.grammar, 120), v: str(a.vocabulary, 120), own: true, later: a.when === 'later', why: str(a.reason, 200), by: L.t.id };
+      const item = { key: `${L.lesson.level}+${Date.now().toString(36)}`, level: L.lesson.level, t: str(a.title, 80), g: str(a.grammar, 120), v: str(a.vocabulary, 120), own: true, later: a.when === 'later', why: str(a.reason, 200) };
       if (!item.t || !item.g) return 'error: title and grammar are needed.';
       S.own.push(item);
       L.added.push(item);
@@ -2006,7 +2006,7 @@ function endLesson(how) {
   wake(false);
   const full = how === 'time' || L.elapsed >= L.len * 60000 * 0.6;
   const log = L.log.filter(e => e.x).slice(-120).map(e => ({ r: e.r, x: e.x, ...(e.tr ? { tr: e.tr } : {}), ...(e.w ? { w: 1 } : {}) }));
-  const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, teacher: L.t.id, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary, homework: L.homework, next: L.next, notes: L.notes, facts: L.facts, added: L.added.map(x => ({ t: x.t, g: x.g, why: x.why })), talk: !!L.lesson.talk, astray: L.astray, mistakes: L.mistakes, words: L.words, parked: L.parked, pics: L.log.filter(e => e.img).slice(-3).map(e => ({ img: e.img, q: e.q || '' })), log, how, right: L.right, total: taskStats(L).done };
+  const rep = { at: Date.now(), key: L.lesson.key, title: L.lesson.t, trial: L.trial, level: L.level || (L.trial ? '' : L.lesson.level), strengths: L.strengths, focus: L.focus, min: Math.max(1, Math.round(L.elapsed / 60000)), len: L.len, summary: L.summary, homework: L.homework, next: L.next, notes: L.notes, facts: L.facts, added: L.added.map(x => ({ t: x.t, g: x.g, why: x.why })), talk: !!L.lesson.talk, astray: L.astray, mistakes: L.mistakes, words: L.words, parked: L.parked, pics: L.log.filter(e => e.img).slice(-3).map(e => ({ img: e.img, q: e.q || '' })), log, how, right: L.right, total: taskStats(L).done };
   Wire.done(L, rep);
   const real = L.live && L.elapsed > 15000;
   if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
