@@ -1,0 +1,154 @@
+'use strict';
+// What is kept about a student, and how the school works: two short pages in one frame, #privacy and #terms. They open as a layer
+// over the page they were called from, so nothing that is typed or read there is lost. Every sentence about data is true to the
+// code: the test of the server looks for a voice, a password and an address in the storage itself
+const Legal = (() => {
+  // From the owner: the address for questions and who stands behind the school. While they are empty, their line is not shown
+  const MAIL = '', WHO = '', SINCE = '23 декабря 2026';
+  const link = (x, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${x}${IC.arrow}</a>`;
+  const nums = list => `<ul class="lg-n" style="--n:${list.length}">${list.map(([n, u, t]) => `<li><b>${n}${u ? `<small>${u}</small>` : ''}</b><span>${t}</span></li>`).join('')}</ul>`;
+  // what lies here about this very person
+  const mine = () => {
+    const n = S.history.length, w = S.dict.length, f = S.mem.facts.length, l = [n && `${n} ${nWord(n, 'урок', 'урока', 'уроков')}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`, f && `${f} ${nWord(f, 'факт', 'факта', 'фактов')} о\u00a0тебе`].filter(Boolean);
+    return l.length ? ` Сейчас это ${l.length > 1 ? l.slice(0, -1).join(', ') + ' и\u00a0' + l[l.length - 1] : l[0]}.` : '';
+  };
+  const PAGES = {
+    privacy: {
+      name: 'Данные', h: 'Что мы|храним', sub: 'И чего не храним',
+      rows: () => [
+        ['Голос', 'Запись не хранится.', 'Во время урока звук уходит в Google Gemini, у нас остаётся только текст разговора. Рассказ из домашнего задания не покидает твой браузер.'],
+        ['Занятия', 'По ним собирается следующий урок.', `Имя, возраст, цель, интересы, план, итоги, ошибки, слова и то, что преподаватель запомнил о тебе. Запомненное видно в профиле, там же его можно стереть.${mine()}`],
+        ['Аккаунт', 'Прочитать пароль не можем даже мы.', 'Ещё здесь почта и последние входы: устройство, город и время.'],
+        ['Где лежит', 'На серверах Cloudflare.', `Голос и тексты уроков обрабатывает Google. Свои продукты он на них не улучшает, а запросы хранит до 55\u00a0дней, чтобы находить нарушения. ${link('Правила Google', 'https://ai.google.dev/gemini-api/terms')}`],
+        ['Кто видит', 'Рекламы, чужих счётчиков и продажи данных нет.', 'Владелец школы видит имя, почту, возраст, уровень, цель, число уроков и день последнего визита. Разговоров в его списке нет.'],
+        ['Как долго', '', nums([['10', 'минут', 'код из письма'], ['2', 'дня', 'отпечаток сетевого адреса, чтобы считать лимиты'], ['30', 'дней', 'первый урок без аккаунта'], ['90', 'дней', 'вход на забытом устройстве']])],
+        ['Как удалить', 'В профиле, в строке «Защита и\u00a0данные».', `Там же можно скачать всё одним файлом. Резервные копии исчезают за 30\u00a0дней. Без аккаунта достаточно очистить данные сайта в браузере.${inside() ? `<button class="en-v lg-b" type="button" data-act="lg-safe"><span>Защита и\u00a0данные</span></button>` : ''}`]
+      ]
+    },
+    terms: {
+      name: 'Условия', h: 'Как мы|работаем', sub: 'Коротко о главном',
+      rows: () => [
+        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, без регистрации и карты'], ['$8', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием'], ['18+', '', `${BRAND} для взрослых`]])],
+        ['Оплата', 'Появится позже.', 'До этого ничего платить не нужно, и карту мы не просим.'],
+        ['Преподаватель', 'Это искусственный интеллект, а не человек.', 'Он может ошибиться. Переспрашивай и проверяй то, от чего многое зависит.'],
+        ['Результат', 'Уровень на сайте – наша оценка по урокам и проверкам.', 'Официальный сертификат она не заменяет. Сроков не обещаем: у каждого свой темп.'],
+        ['Аккаунт', 'Он для одного человека.', 'Пароль и коды из писем не передавай никому: мы их не спрашиваем.'],
+        ['Правила', 'Нельзя вредить людям и сервису:', 'взламывать, перегружать, обходить лимиты, выдавать себя за другого. За это аккаунт можно потерять.'],
+        ['Изменения', 'О важных предупредим здесь заранее.', 'Иногда сервис останавливается: на обновление или из-за сбоя у нас либо у Google.']
+      ]
+    }
+  };
+  const last = () => [WHO, MAIL && `Вопросы: <a href="mailto:${MAIL}">${MAIL}</a>`, `Действует с\u00a0${SINCE}`].filter(Boolean).map(x => `<p>${x}</p>`).join('');
+  // A voice: words of different length with pauses between them. Three of the same in a row, so that it can run without an end
+  const wave = () => {
+    let d = '';
+    for (let i = 0; i < 216; i++) { const k = i % 72, a = k / 36 * Math.PI, word = Math.max(0, Math.sin(a * 5 + Math.sin(a * 2) * 1.6)), h = 1 + 47 * word * (0.42 + 0.58 * Math.abs(Math.sin(k * 2.4) * Math.cos(k * 0.83))); d += `M${i * 10 + 5} ${(50 - h).toFixed(1)}V${(50 + h).toFixed(1)}`; }
+    return `<svg viewBox="0 0 2160 100" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+  };
+  return {
+    el: null, k: '',
+    get wide() { return matchMedia('(min-width:900px) and (min-height:520px)').matches; },
+    get side() { return this.wide || matchMedia('(min-width:560px) and (max-height:519px)').matches; },
+    // what is scrolled: the card beside the light, or the whole layer
+    get roll() { return this.side ? this.el.querySelector('.lg-r') : this.el; },
+    open(k) {
+      if (!PAGES[k]) return;
+      if (this.el) return this.show(k);
+      const e = this.el = document.createElement('section'), a = document.activeElement;
+      // over: there is a page under the layer
+      Object.assign(this, { over: !!S.screen, from: a && a !== document.body ? a : null, title: document.title, tone: Theme.tone, k: '' });
+      e.className = 'lg'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-labelledby', 'lg-h');
+      e.innerHTML = `<header class="lg-t"><button class="en-b" type="button" data-act="lg-x" aria-label="Закрыть">${IC.x}</button><div class="en-s" role="group" aria-label="О чём рассказать"><b></b>${Object.entries(PAGES).map(([v, p]) => `<button type="button" data-act="lg" data-v="${v}">${p.name}</button>`).join('')}</div>${themeBtn('en-b')}</header>
+        <div class="lg-l"><i class="en-p"></i><canvas aria-hidden="true"></canvas><div class="lg-o" aria-hidden="true"><div class="lg-w">${wave()}</div></div><div class="lg-q"><h1 class="en-h" id="lg-h"></h1><p class="en-a" id="lg-s"></p></div></div>
+        <div class="lg-r" tabindex="0"><dl class="lg-d"></dl><footer class="lg-f">${last()}</footer></div>`;
+      document.body.append(e);
+      app.inert = true;
+      this.off = new AbortController();
+      const s = { signal: this.off.signal };
+      // Escape closes the layer and nothing under it
+      window.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; ev.stopPropagation(); ev.preventDefault(); this.close(); }, { ...s, capture: true });
+      // the wheel over the light scrolls the text beside it
+      e.addEventListener('wheel', ev => { if (!this.side || ev.ctrlKey || ev.target.closest('.lg-r')) return; ev.preventDefault(); this.roll.scrollTop += ev.deltaY * (ev.deltaMode ? 30 : 1); }, { ...s, passive: false });
+      e.addEventListener('scroll', () => { const y = e.scrollTop; e.classList.toggle('lg-dn', y > 24); e.classList.toggle('lg-on', y > e.querySelector('.lg-r').offsetTop - 28); }, { ...s, passive: true });
+      Theme.tone = ['#efeff3', '#000000']; Theme.put();
+      this.show(k, true);
+      this.light();
+      this.roll.focus({ preventScroll: true });
+      if (this.over) move(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+      for (const [q, d, y] of [['.lg-l', 0, 26], ['.lg-r', 60, 44]]) move(e.querySelector(q), [{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: d, fill: 'backwards' });
+    },
+    // one of the two
+    show(k, first) {
+      const e = this.el, p = PAGES[k], d = e.querySelector('.lg-d');
+      if (this.k === k) return;
+      this.k = e.dataset.k = k;
+      document.title = `${p.name} · ${BRAND}`;
+      e.querySelector('.en-s').style.setProperty('--i', String(Object.keys(PAGES).indexOf(k)));
+      for (const b of e.querySelectorAll('.en-s button')) b.setAttribute('aria-pressed', String(b.dataset.v === k));
+      swapText(e.querySelector('.en-h'), p.h, false); swapText(e.querySelector('.en-a'), p.sub, false);
+      const put = () => {
+        d.innerHTML = p.rows().map(([t, b, x]) => `<div><dt>${t}</dt><dd>${b ? `<b>${b}</b> ` : ''}${x}</dd></div>`).join('');
+        tidy(e.querySelector('.lg-r'));
+        this.roll.scrollTop = 0; e.classList.remove('lg-dn', 'lg-on');
+        [...d.children].slice(0, 7).forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: (first ? 180 : 30) + i * 45, fill: 'backwards' }));
+      };
+      const a = first ? null : move(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in' });
+      if (a) a.onfinish = put; else put();
+      this.size();
+    },
+    // the living light of the frame: a voice runs over it, or the sign of the school stands in it as glass
+    light() {
+      const c = this.el.querySelector('canvas');
+      loadScript('glow.js').then(() => {
+        if (!window.Glow || !c.isConnected) return;
+        this.glow = new Glow(c);
+        this.ro = new ResizeObserver(() => this.size());
+        this.ro.observe(c); this.ro.observe(this.el.querySelector('.lg-o'));
+      }, () => {});
+    },
+    size() {
+      const g = this.glow, e = this.el;
+      if (!g || !g.ok || !e) return;
+      const p = e.querySelector('.lg-l').getBoundingClientRect(), o = e.querySelector('.lg-o').getBoundingClientRect(), k = Math.min(o.height / 150, p.width * 0.5 / 126, 3.4);
+      if (p.width) g.place({ x: p.width / 2, y: p.height / 2, w: p.width, h: p.height, r: parseFloat(getComputedStyle(e.querySelector('.en-p')).borderTopLeftRadius) || 44, lx: 0, ly: p.top + p.height / 2 - o.top - o.height / 2, k: this.k === 'terms' && k > 0.36 ? k : 0, mo: 0 }, !this.sized);
+      this.sized = true;
+    },
+    // Away with the layer. The page under it is the same as it was; at an address of its own the main page takes its place
+    close() {
+      if (!this.el) return;
+      if (this.over) return void history.back();
+      try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
+      this.hide(); renderHome();
+    },
+    // the history has moved. true: that was about this layer, the page under it stays as it is
+    back() {
+      if (!this.el) return false;
+      const k = location.hash.slice(1), over = this.over;
+      if (PAGES[k]) { this.show(k); return true; }
+      this.hide();
+      return over;
+    },
+    hide() {
+      const e = this.el, g = this.glow, from = this.from;
+      this.off.abort();
+      if (this.ro) this.ro.disconnect();
+      this.el = this.glow = this.ro = null; this.sized = false;
+      app.inert = false;
+      document.title = this.title; Theme.tone = this.tone; Theme.put();
+      e.inert = true; e.style.pointerEvents = 'none';
+      const a = move(e, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,18px,0)' }], { duration: 240, easing: 'ease-in', fill: 'forwards' }), done = () => { if (g) g.end(); e.remove(); };
+      if (a) a.onfinish = done; else done();
+      if (from && from.isConnected) from.focus({ preventScroll: true });
+    }
+  };
+})();
+Object.assign(ACT, {
+  lg(b, v) { if (Legal.k === v) return; try { history.replaceState(history.state, '', '#' + v); } catch {} Legal.show(v); },
+  'lg-x'() { Legal.close(); },
+  // to where everything can be taken away or deleted
+  'lg-safe'() {
+    if (Legal.over && Cab.s === 'me' && $('#me-safe')) Legal.close();
+    else { try { history.replaceState({ s: 'me' }, '', '#profile/safe'); } catch {} Legal.hide(); Nav.route(); }
+    loadSafe().then(() => Safe.more(), () => {});
+  }
+});

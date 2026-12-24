@@ -54,7 +54,7 @@ const FAQ = [
   ['Какие будут домашние задания?', 'Собранные из твоего урока: слова, предложения, диктант, перевод, работа над ошибками, письмо и рассказ. Преподаватель видит результат и начинает с него следующее занятие.'],
   ['Может ли преподаватель ошибиться?', 'Да, как и любой собеседник. Переспроси, нажми «Непонятно» или исправь фразу, которую он расслышал неверно: такая ошибка не засчитается.'],
   ['Что понадобится для занятий?', 'Телефон или компьютер, интернет и, если есть, наушники: так преподаватель слышит только тебя. Подойдёт Safari на iPhone или Chrome на компьютере и Android.'],
-  ['Что происходит с моими данными?', 'Голос во время урока обрабатывает модель Google, у нас запись не сохраняется. В аккаунте лежат имя, почта, план, словарь и заметки преподавателя: всё это можно посмотреть, скачать и удалить в профиле.'],
+  ['Что происходит с моими данными?', 'Голос во время урока обрабатывает модель Google, у нас запись не сохраняется. В аккаунте лежат имя, почта, план, словарь и заметки преподавателя: всё это можно посмотреть, скачать и удалить в профиле. <a class="more" href="#privacy">Что мы храним</a>'],
   ['Есть ли ограничение по возрасту?', `${BRAND} рассчитана на взрослых, от 18 лет.`]
 ];
 
@@ -339,7 +339,7 @@ function socHTML(i) {
 // the colour of the haze over the hills and of what lies below the page, by day and by night (--foot in the styles)
 const MIST = ['#a9c3ee', '#0b1536'];
 const footHTML = () => `<footer class="ln-foot" id="foot"><canvas aria-hidden="true"></canvas><div class="ln-land"><div class="gel" role="img" aria-label="${BRAND}"></div>
-    <div class="soc" style="--i:0"><div><i class="soc-r" aria-hidden="true"></i>${SOCIAL.map((s, i) => `<button data-act="soc" data-v="${i}" aria-label="${esc(s.name)}" aria-pressed="${!i}"><svg viewBox="0 0 24 24"><path d="${s.d}"/></svg></button>`).join('')}</div><p id="soc-t" aria-live="polite"><span>${socHTML(0)}</span></p></div></div></footer>`;
+    <div class="soc" style="--i:0"><div><i class="soc-r" aria-hidden="true"></i>${SOCIAL.map((s, i) => `<button data-act="soc" data-v="${i}" aria-label="${esc(s.name)}" aria-pressed="${!i}"><svg viewBox="0 0 24 24"><path d="${s.d}"/></svg></button>`).join('')}</div><p id="soc-t" aria-live="polite"><span>${socHTML(0)}</span></p></div><nav class="ln-law" aria-label="О сервисе"><a href="#privacy">Что мы храним</a><a href="#terms">Условия</a></nav></div></footer>`;
 
 // the way from one step to the next: slow at both ends
 const between = f => f * 0.25 + f * f * (3 - 2 * f) * 0.75;

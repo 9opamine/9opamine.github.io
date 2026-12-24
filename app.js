@@ -69,8 +69,10 @@ const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand 
 function openOwner() {
   const mine = !!store.get('num', 0), yes = r => !r.err || r.err === 'confirm'; let r;
   if (!mine) renderHome();
-  openPart(async () => { r = await Acc.call('numbers', { days: 2 * store.get('num', 30) }); if (yes(r)) await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
+  openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
 }
+// what is kept and how the school works: a layer over the page that is open. The links to it are plain ones: #privacy, #terms
+const openLegal = k => Promise.all([loadStyle('legal.css'), loadScript('legal.js')]).then(() => Legal.open(k), () => { if (!S.screen) renderHome(); noNet(); });
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
