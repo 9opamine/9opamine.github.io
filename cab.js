@@ -150,27 +150,25 @@ const Tasks = {
 // never blinks. Where it stands is said in cab.css, the light only fills its .en-p
 const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
 const Cab = {
-  s: '', wide: false, bare: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false, k: 0,
+  s: '', wide: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false, k: 0,
   // each page is a screen of its own for the history of the browser
   as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report', test: 'score' },
   html() {
     const wide = this.wide = broad() || lying();
     this.flat = lying();
-    return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}${this.bare ? ' data-b' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
-      ${this.bare ? `<header class="cb-t"><button class="en-b" type="button" data-act="home" aria-label="Закрыть">${IC.x}</button>${LOGO}${themeBtn('en-b')}</header>` : wide ? '' : `<header class="cb-t">${themeBtn('en-b')}<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="en-b cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${this.face()}</button></header>`}
+    return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
+      ${wide ? '' : `<header class="cb-t">${themeBtn('en-b')}<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="en-b cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${this.face()}</button></header>`}
       <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
       <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
-      ${this.bare ? '' : wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.filter(x => x[0] !== 'me').map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
+      ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.filter(x => x[0] !== 'me').map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
       <div class="veil fix" id="veil" hidden></div></div>`;
   },
   // on a phone the profile is a round button on top: the first letter of the name
   face: () => S.name ? `<b>${esc([...S.name][0].toUpperCase())}</b>` : SIGNS.user,
-  // live: the page comes with movement although nothing was here before it; bare: without the menu, for a guest
-  open(s = 'today', sub = '', live = false, bare = s === this.s && this.bare) {
+  // live: the page comes with movement although nothing was here before it
+  open(s = 'today', sub = '', live = false) {
     // the statistics are a file of their own: it is asked for ahead, and if it is not here yet, the open page waits for it
-    if (s === 'stat' && typeof Stats === 'undefined') { const go = () => this.open(s, sub, live, bare); return void ($('.cab') ? loadStats().then(go, noNet) : openPart(loadStats, go, 'stats', 'Собираю статистику')); }
-    if ($('.cab') && this.bare !== bare) { this.close(); app.replaceChildren(); }
-    this.bare = bare;
+    if (s === 'stat' && typeof Stats === 'undefined') { const go = () => this.open(s, sub, live); return void ($('.cab') ? loadStats().then(go, noNet) : openPart(loadStats, go, 'stats', 'Собираю статистику')); }
     const first = !$('.cab'), lit = this.lit;
     if (S.wish && S.wish.trial) S.wish = null;
     if (first) { this.close(); Land.close(); screenIn(this.as[s]); this.put(); }
@@ -221,8 +219,8 @@ const Cab = {
     this.eye.observe($('#cb-p'));
     // the head of a list stays over what goes under it
     (this.wide ? m : window).addEventListener('scroll', this.sc = () => { const b = $('.cab'); if (!b) return; b.classList.toggle('sc', this.wide ? m.scrollTop > 3 : $('#cb-w').getBoundingClientRect().top < 1 && window.scrollY > 3); b.classList.toggle('cb-mr', this.wide && m.scrollHeight - m.clientHeight - m.scrollTop > 4); this.press(); }, { passive: true });
-    if (this.wide && !this.bare) Dock.put();
-    if (!this.bare) soonStats();
+    if (this.wide) Dock.put();
+    soonStats();
     // a soft place goes from row to row under the hand
     if (mouse()) {
       m.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') this.under(e.target.closest('.ro .ro-b:not(div)')); });
@@ -564,24 +562,6 @@ const Cab = {
     if (g && g.ok && g.ready && c.isConnected) { for (const a of c.getAnimations()) a.finish(); this.lit = { c, orb: g, live: ball ? 'ball' : 'new' }; } else if (g) g.end();
     out(box, 340).onfinish = () => box.remove();
   },
-  // from the results of the first lesson into the registration: the words go out, the light stays and goes to its place there
-  async on() {
-    const box = $('.cab'), g = this.glow, lit = g && g.ok && g.ready && !calmMotion(), { rep } = Recap;
-    if (box.inert) return;
-    box.inert = true;
-    await loadEnter().catch(() => {});
-    if (!box.isConnected) return;
-    if (typeof Enter === 'undefined') { box.inert = false; return void openEnter({ mode: 'new' }); }
-    if (lit) {
-      for (const x of ['.cb-t', '#cb-o', '#cb-q', '#cb-b', '#cb-m']) $(x).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
-      await new Promise(ok => setTimeout(ok, 190));
-      if (!box.isConnected) return;
-      this.glow = null;
-      Enter.lit = { c: $('#cb-light'), orb: g, y: window.scrollY, gd: getComputedStyle(box).backgroundColor };
-    }
-    Enter.open(() => Enter.in('new'));
-    Enter.back = () => openReport(rep);
-  },
   close() {
     if (!this.s) return;
     if (pageOf(this.s).close) pageOf(this.s).close();
@@ -666,7 +646,8 @@ const PlanPage = {
     if (Math.abs(y) > 0.5 || Math.abs(d) > 0.5) move(z, [{ top: a + y + 'px', bottom: b + d + 'px' }, { top: a + 'px', bottom: b + 'px' }], { duration: 560 });
   },
   light() {
-    const x = this.one || {}, go = { x: x.ok ? 'Пройти ещё раз' : 'Начать урок', act: 'pl-go', soft: !!x.ok }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
+    // before the first lesson there is no level: every row can be looked at, and all of them lead to that lesson
+    const x = this.one || {}, go = S.trial ? { x: x.ok ? 'Пройти ещё раз' : 'Начать урок', act: 'pl-go', soft: !!x.ok } : { x: 'Первый урок', act: 'start' }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
     if (x.h) { const k = arrOf(x.h.added).length; if (!Cab.wide) return { h: `|${minOf(x.h.min)}`, a: k ? `${k} ${nWord(k, 'новое слово', 'новых слова', 'новых слов')}` : '', show: 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] }; }
     if (x.h) return { h: `|${x.t}`, a: `${whenOf(x.h.at)}, ${minOf(x.h.min)}`, show: Cab.wide ? 'glass' : 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(S.history.indexOf(x.h)) }] };
     if (x.to) return { h: 'Последние уроки|дались тяжело', show: ball, b: [{ x: `Перейти на\u00a0${x.to}`, act: 'pl-shift', v: x.to }] };
@@ -862,7 +843,7 @@ function inView(li) {
     // the pace is that of the clock: a slow device takes larger steps and comes to the same place
     const last = now - from > 1100, pace = 1 - Math.exp(-Math.max(0, now - was) * 0.0165);
     was = now;
-    const r = li.getBoundingClientRect(), low = Cab.wide || Cab.bare ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, p = li.previousElementSibling, q = p && p.getBoundingClientRect();
+    const r = li.getBoundingClientRect(), low = Cab.wide ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, p = li.previousElementSibling, q = p && p.getBoundingClientRect();
     let d = Math.min(r.bottom - low, r.top - up);
     // the line over it does not stay cut in half under the headings
     if (d <= 0.5 && q && q.top < up - 10 && q.bottom > up + 2) d = r.top - up;

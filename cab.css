@@ -9,8 +9,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cb-z{display:grid;place-items:center;justify-self:center;height:48px;padding:0 14px}
 .cb-me b{font-size:17.5px;line-height:1;font-weight:560;letter-spacing:-.02em}
 .cb-me[aria-current]{background:var(--solid);color:var(--on);box-shadow:none}
-.cab[data-b]{padding-bottom:calc(var(--m) + var(--sab) + 22px)}
-.cab[data-b]:not([data-w])::after{display:none}
 .cb-t{position:absolute;z-index:4;left:calc(var(--m) + 10px);right:calc(var(--m) + 10px);top:calc(var(--m) + var(--sat) + 10px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
 .cb-t .logo{--lh:21px;justify-self:center}
 
@@ -274,10 +272,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w]::after{position:absolute;z-index:2;left:var(--l0);right:var(--r0);height:calc(74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd));opacity:0;transition:opacity .25s}
 .cab[data-w].cb-mr:not([data-f])::after{display:block;opacity:1}
 .cab[data-w] .cb-i{height:100%}
-.cab[data-w][data-b]{--dk:calc(var(--m) + env(safe-area-inset-left,0px))}
 .cab[data-w] .cb-t{left:calc(var(--dk) + 12*var(--u));right:calc(var(--m) + 12*var(--u));top:calc(var(--m) + 12*var(--u))}
 .cab[data-w] .cb-t .logo{--lh:calc(24*var(--u))}
-.cab[data-w][data-b] .cb-o{margin-top:calc(80*var(--u))}
 .cab[data-w] .cb-p{position:absolute;z-index:3;right:var(--m);top:var(--m);bottom:var(--m);width:var(--st);height:auto;padding-top:0;pointer-events:none}
 .cab[data-w] .cb-b>*{pointer-events:auto}
 .cab[data-w] .cb-o{margin-top:calc(26*var(--u))}
@@ -290,6 +286,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .cb-b{display:flex;justify-content:center;gap:var(--gp);padding:0 calc(26*var(--u)) calc(44*var(--u))}
 .cab[data-w] .cb-b>*{width:min(100%,calc(292*var(--u)));flex:0 1 auto}
 .cab[data-w] .cb-b .en-go:only-child{width:min(100%,calc(330*var(--u)))}
+/* two of them share the row: the words keep their width, the second gives way */
+.cab[data-w] .cb-b .en-go>span{min-width:max-content}
 .cab[data-w] .cb-b .en-v{font-size:calc(18*var(--u))}
 .cab[data-w][data-f] .cb-p{width:var(--fr)}
 .cab[data-w][data-f] .cb-o{margin-top:calc(40*var(--u))}
@@ -434,7 +432,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w][data-s=rep] .cb-b{padding:0}
 .cab[data-w][data-s=rep] .cb-m{padding-bottom:calc(var(--bh) + var(--m) + 20*var(--u))}
 .cab[data-w][data-s=rep]::after{height:calc(var(--bh) + var(--m) + 74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd) calc(74*var(--u)))}
-.cab[data-w][data-b] .cb-w{margin-top:calc(44*var(--u))}
 
 /* on a phone: the round one under the bar */
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-p{width:var(--dd);height:var(--dd);margin:6px auto 0;padding:0}
@@ -491,6 +488,11 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .pk button{min-height:34px}
 .cab[data-w] .cb-b .en-go{font-size:16px}
 .cab[data-w] .cb-b .en-go:only-child{width:min(100%,280px)}
+/* two in a row have no room for the arrow */
+.cab[data-w] .cb-b:has(>:nth-child(2)){padding-inline:12px}
+.cab[data-w] .cb-b:has(>:nth-child(2))>*{font-size:14.5px}
+.cab[data-w] .cb-b:has(>:nth-child(2))>.en-go{--gl:14px;--gr:14px}
+.cab[data-w] .cb-b:has(>:nth-child(2))>.en-go>i{display:none}
 /* the homework: the round one takes all the height, the tasks stand at its sides, the names of the parts over the left ones */
 .cab[data-w][data-s=work]:not([data-f]),.cab[data-w][data-s=work][data-a=past]{--hd:50px;--dd:min(calc(100dvh - 2*var(--m) - 6px),33vw,268px);--cy:50dvh}
 .cab[data-w][data-s=work]:not([data-f]) .en-h,.cab[data-w][data-s=work][data-a=past] .en-h{font-size:calc(var(--dd)*.092)}

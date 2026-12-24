@@ -11,7 +11,7 @@ const Owner = (() => {
     ['gemini-3.5-flash-lite', '', { ti: 0.3, to: 2.5 }],
     ['gemini-3.8-flash', '', { ti: 0.75, to: 3.75 }], ['gemini-3.8-flash', '2027-01-01', { ti: 1.5, to: 7.5 }]
   ] };
-  const STEPS = [['visit', 'Зашли на сайт'], ['gate', 'Открыли урок'], ['trial', 'Начали говорить'], ['trial-end', 'Закончили первый урок'], ['signup', 'Создали аккаунт'], ['second', 'Пришли на второй урок']];
+  const STEPS = [['visit', 'Зашли на сайт'], ['enter', 'Открыли вход'], ['signup', 'Создали аккаунт'], ['trial', 'Начали первый урок'], ['trial-end', 'Закончили первый урок'], ['second', 'Пришли на второй урок']];
   const BY = { visit: ['Посещения', 'z1', ['посещение', 'посещения', 'посещений']], signup: ['Аккаунты', 'z2', ['новый аккаунт', 'новых аккаунта', 'новых аккаунтов']], less: ['Уроки', 'z3', ['урок', 'урока', 'уроков']], min: ['Минуты', 'z4', ['минута разговора', 'минуты разговора', 'минут разговора']] };
   const WHY = { 'x:cut': 'Google оборвал связь', 'x:gone': 'Страница ученика замолчала', 'x:google': 'Google отказал', 'x:quota': 'Google ограничил запросы', 'x:money': 'Счёт Google пуст', 'x:key': 'Нет ключа Google', 'x:place': 'Google закрыт в этой стране', 'x:day': 'Вышли минуты ученика за\u00a0день', 'x:all': 'Вышли минуты на\u00a0всех', 'x:rate': 'Слишком частые запросы', 'x:form': 'Страница прислала лишнее', 'no:day': 'Не\u00a0начался: вышли минуты ученика', 'no:all': 'Не\u00a0начался: вышли минуты на\u00a0всех', 'no:often': 'Не\u00a0начался: слишком много попыток', 'no:free': 'Не\u00a0начался: бесплатный урок уже был' };
   // A month of the school before the owner has written anything: rough guesses of ours, each marked as one (g) until it is changed. How many
@@ -248,7 +248,7 @@ const Owner = (() => {
     lessHTML() {
       const g = this.sum('on-g'), ge = this.sum('fin-g'), on = this.sum('on'), l = this.sum('less'), e = Math.max(0, l - this.sum('left')), again = this.sum('again'), tests = this.sum('check') + this.sum('exam'), of = (a, b) => `${num(Math.min(a, b))} из\u00a0${num(b)}`;
       return head('Уроки') + say(big(g + on ? pct(Math.min(ge, g) + Math.min(e, on), g + on) : '0'), g + on ? 'доведены до\u00a0конца' : 'уроков ещё не\u00a0было')
-        + rows([['Первые уроки гостей', share(ge, g), of(ge, g)], ['Уроки учеников', share(e, on), of(e, on)]], 'z3')
+        + rows([['Бесплатные', share(ge, g), of(ge, g)], ['Уроки курса', share(e, on), of(e, on)]], 'z3')
         + `<dl class="z-dl"><div><dt>Вернулись после обрыва</dt><dd>${num(again)}</dd></div><div><dt>Проверки и\u00a0экзамены</dt><dd>${num(tests)}</dd></div></dl>`;
     },
     badHTML() {

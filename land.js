@@ -263,10 +263,10 @@ class Laptop {
 // ---------- the parts of the page ----------
 // words beside the device and not over it: a computer, a tablet or a phone on its side. The same line is in land.css
 const roomy = () => window.innerWidth >= 900 || (window.innerWidth >= 560 && window.innerHeight <= 500);
-const homeNow = () => { const L = S.trial ? nextLesson() : TRIAL, trial = L === TRIAL; return { L, trial, lv: trial ? null : courseLevel() || 'A1', wide: roomy(), acc: inside(), go: inside() ? ['cab', 'today', 'Открыть программу', 'Программа'] : trial ? ['start', '', 'Начать бесплатно', 'Начать'] : ['enter', '', 'Продолжить обучение', 'Продолжить'] }; };
+const homeNow = () => { const acc = inside(); return { acc, wide: roomy(), go: acc ? ['cab', 'today', 'Открыть программу', 'Программа'] : ['start', '', 'Начать бесплатно', 'Начать'] }; };
 const goBtn = ({ go }, cls, x, arrow) => `<button class="btn ${cls}" data-act="${go[0]}"${go[1] ? ` data-v="${go[1]}"` : ''}><span>${x || go[2]}</span>${arrow ? IC.arrow : ''}</button>`;
 function navHTML(h) {
-  const links = secs(h, true), { wide } = h, door = h.acc || !h.trial ? '' : 'Войти';
+  const links = secs(h, true), { wide } = h, door = h.acc ? '' : 'Войти';
   return `<header class="ln-nav"><div class="ln-w ln-bar"><i class="ln-glass" aria-hidden="true"></i>
     <button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button>
     <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
@@ -285,11 +285,11 @@ function heroHTML(h) {
   if (!wide) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.']], 'kin')}
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент</p>
-      <div class="cta rv">${goBtn(h, 'big')}${h.trial && !h.acc ? '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>' : ''}</div></div>`;
+      <div class="cta rv">${goBtn(h, 'big')}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
   return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент.<span class="h-2"> 50\u00a0минут живого разговора, объяснения по-русски и\u00a0программа под\u00a0тебя.</span></p>
-      <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : `<small>${h.trial ? 'Первый урок 10\u00a0минут, карта не\u00a0нужна' : S.level === '?' ? 'Твой план сохранён на этом устройстве' : `Твой уровень ${S.level} сохранён на этом устройстве`}</small>`}</div></div>`;
+      <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
 }
 const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${TOUR.length}"><div class="ln-stage">
     <div class="ln-w ln-tx">${heroHTML(h)}${TOUR.map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
@@ -353,7 +353,7 @@ const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-p
 // the open one grows a little, its plus turns into a minus
 const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button></div></div></section>`;
-const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.trial && !h.acc ? 'Начать первый урок' : '', true)}${h.trial && !h.acc ? `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10\u00a0минут, карта не\u00a0нужна'}</small>` : ''}</div></div></section>`;
+const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.acc ? '' : 'Начать первый урок', true)}${h.acc ? '' : `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10\u00a0минут, карта не\u00a0нужна'}</small>`}</div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
 function socHTML(i) {
   const s = SOCIAL[i];
@@ -383,7 +383,7 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { trial: h.trial, wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: TOUR, ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
+    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: TOUR, ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
@@ -441,11 +441,11 @@ const Land = {
   // the bar turns into glass when the page moves under it; its button comes when the first one is out of sight. On a phone
   // the bar goes away while the page moves down, and through the whole walk: nothing is over the lesson then
   nav(y) {
-    const k = (y > 12 ? 1 : 0) + (y > this.vh * 0.6 + (this.trial ? this.y0 : 0) ? 2 : 0), c = $('.ln-nav').classList;
+    const k = (y > 12 ? 1 : 0) + (y > this.vh * 0.6 + this.y0 ? 2 : 0), c = $('.ln-nav').classList;
     if (this.slim) {
       const end = document.documentElement.scrollHeight - this.vh - 4, d = y - this.ny;
       if (Math.abs(d) > 7 && y < end) { this.ny = y; this.hid = d > 0; }
-      const hide = y > 12 && (this.hid || (this.trial && y < this.y0 + this.len + this.vh * 0.5));
+      const hide = y > 12 && (this.hid || y < this.y0 + this.len + this.vh * 0.5);
       if (hide !== c.contains('away')) { c.toggle('away', hide); if (hide) LAND.menu(null, null, null, false); }
     }
     if (k === this.bar) return;
@@ -473,7 +473,7 @@ const Land = {
     this.nav(y);
     this.under(y + this.vh * 1.12 > document.documentElement.scrollHeight);
     // the phone turns to the student, then the parts of the lesson follow each other
-    const p = this.trial ? Math.max(0, Math.min(N, (y - this.y0) / this.len * N)) : 0;
+    const p = Math.max(0, Math.min(N, (y - this.y0) / this.len * N));
     let busy = false;
     const goal = [p, this.lap ? Math.max(0, Math.min(1, (y + this.vh * 0.98 - this.m0) / (this.vh * 0.72))) : 0];
     if (!this.cur || calm) this.cur = goal.slice();
@@ -626,7 +626,7 @@ function renderHome(about = false, first = false) {
     Land.open(h);
     Land.mine();
     Land.who(S.teacher);
-    prepPack(h.L);
+    if (h.acc) prepPack(nextLesson());
   };
   tidy(app);
   Theme.put();

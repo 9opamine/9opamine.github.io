@@ -23,7 +23,7 @@ const Late = {
 (() => {
   let note = '';
   try { note = sessionStorage.getItem('note'); } catch {}
-  const plain = !PREVIEW && !inside() && !S.trial && !note && (!location.hash || SECS.some(([id]) => '#' + id === location.hash)), go = () => Late.load().catch(() => setTimeout(go, 3000));
+  const plain = !PREVIEW && !inside() && !note && (!location.hash || SECS.some(([id]) => '#' + id === location.hash)), go = () => Late.load().catch(() => setTimeout(go, 3000));
   if (!plain) return void go();
   // Until the rest is here a press is answered by what the first page can do itself; what it cannot do waits for the rest
   document.addEventListener('click', e => {

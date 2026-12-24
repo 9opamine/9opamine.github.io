@@ -57,6 +57,7 @@ const Today = {
   // before there is anything to count: where the student stands
   level() {
     const lv = courseLevel() || 'A1', s = standOf(lv, S), k = s.mods.filter(m => m.ok).length;
+    if (!S.trial) return this.tile('stat', 'Уровень', { act: 'start', say: 'Уровень узнаем на первом уроке. Начать урок', html: '<p class="ds-n"><b class="t">Узнаем<br>на\u00a0уроке</b></p>' });
     return this.tile('stat', 'Уровень', { act: 'cab', v: 'plan', say: `Уровень ${lv}: пройдено ${k} из ${s.mods.length} модулей. К плану`, html: this.num(lv, `${k} из\u00a0${s.mods.length}<br>модулей`) + this.foot('', k, s.mods.length) });
   },
   // the words that are due, their names stand in the tile

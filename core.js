@@ -96,7 +96,7 @@ const Nav = {
   },
   route() {
     const h = location.hash;
-    if (h === '#start' && nextLesson() === TRIAL) return Gate.open();
+    if (h === '#start') return inside() ? nextLesson() === TRIAL ? Gate.open() : Cab.open('today') : void openEnter({ mode: 'new' });
     if (h === '#homework') return openHomework();
     if (h === '#report' && S.history.length) return void openReport(S.history[0]);
     // back from Google or Apple: what they have sent stays neither in the address nor in the history

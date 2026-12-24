@@ -30,7 +30,7 @@ const unb64url = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/
 const EC = { name: 'ECDSA', namedCurve: 'P-256' };
 
 const Acc = {
-  // how: the things of this student are still on their way, 1 from a guest to the server, 2 from the server to here
+  // how: the things of this student are still on their way, 1 from a new one to the server, 2 from the server to here
   me: PREVIEW ? null : store.get('acc', null), s: store.get('sess', ''), a: '', until: 0, off: 0, shut: 0, kept: false, how: store.get('join', 0), rev: store.get('rev', 0), sums: store.get('sums', null) || {}, last: 0,
   // the public half of this device's key; the other half never leaves the browser
   async key() {
@@ -96,8 +96,6 @@ const Acc = {
 
   // ---------- in and out ----------
   async took(r) {
-    // the first lesson has been in another tab of this browser: it goes into the account too
-    if (!this.s && !S.trial && store.get('trial', false)) for (const k of KEEP) S[k] = store.get(k, S[k]);
     this.s = r.s; this.a = r.a; this.until = Date.now() + 600000; this.rev = 0; this.sums = {};
     store.set('sess', r.s);
     this.kept = store.get('sess', '') === r.s;
@@ -106,11 +104,9 @@ const Acc = {
     store.set('join', this.how = r.fresh ? 1 : 2);
     return r;
   },
-  // the first lesson, the words and the level of a guest become part of the account. Until the server has taken them nothing else is sent, so they never write over an older account
+  // what is here already becomes part of a new account. Until the server has taken it nothing else is sent, so it never writes over an older one
   join() { return this.how ? this.due || (this.due = this.meld().catch(() => false).finally(() => { this.due = null; })) : Promise.resolve(true); },
   async meld() {
-    // the first lesson has to be written down before the account asks for it
-    await Wire.flush();
     const all = () => { const l = this.things(true); return [l, new Map(l.map(([k, id, v]) => [k + '|' + id, this.sum(v)]))]; }, [list, was] = all(), j = await this.call('adopt', { list });
     if (!j.items) return false;
     // what a new student has said here while the answer was on its way is newer than the answer
@@ -146,15 +142,14 @@ const Acc = {
     if (PREVIEW || S.L || (!s && this.s && !this.kept)) return false;
     // the same student has come in once more over there: the new session is good for this tab as well
     if (this.s && s && s !== this.s && who(s) === who(this.s)) { this.s = s; this.a = ''; return false; }
-    // or a guest has had the first lesson in the other tab
-    if (s === this.s && (s || S.screen !== 'home' || store.get('trial', S.trial) === S.trial)) return false;
+    if (s === this.s) return false;
     location.replace(location.pathname);
     return true;
   },
   async leave() { await Promise.race([Wire.flush().then(() => this.sync()), new Promise(r => setTimeout(r, 2500))]); try { if (this.s) await Promise.race([this.call('leave', {}), new Promise(r => setTimeout(r, 2500))]); } catch {} this.gone(true); },
 
   // ---------- the same things on every device ----------
-  // each thing by its name: [kind, name, value]; whole: with the reports and marks of a guest
+  // each thing by its name: [kind, name, value]; whole: with the reports and marks, which only the server gives later on
   things(whole) {
     const out = [], at = new Set();
     for (const k of ['teacher', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'mix', 'wish', 'parked', 'ava', 'set']) if (S[k] !== undefined) out.push(['pref', k, S[k]]);
@@ -239,7 +234,7 @@ const Acc = {
 };
 if (!PREVIEW) {
   Acc.kept = !!Acc.s;
-  // The storage belongs to whoever is in now. A tab that was left open by a guest or by another student writes nothing into it:
+  // The storage belongs to whoever is in now. A tab that was left open by a visitor or by another student writes nothing into it:
   // the next visit would take these things for theirs, and what is missing among them would be deleted from their account
   const put = store.set;
   store.set = (k, v) => { if (k === 'sess' || store.get('sess', '') === Acc.s) put(k, v); };

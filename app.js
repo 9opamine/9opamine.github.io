@@ -96,15 +96,14 @@ const ACT = {
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
-  // the first lesson has a page of its own before it and needs no account; every next one belongs to a student
+  // every lesson belongs to a student. The first one has a page of its own before it, for the microphone
   start(b) {
+    if (!inside()) return void openEnter({ mode: 'new' });
     if (nextLesson() === TRIAL) return Gate.open();
-    if (!inside()) return void openEnter();
     const fly = b && $('.cab') && (S.answer === 'type' ? canHear() : canTalk()) && Cab.leave(b);
     startLesson();
     if (fly) fly();
   },
-  'gate-who'(b, v) { Gate.who(v); },
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
   'gate-text'() { Gate.leave(true); },
