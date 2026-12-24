@@ -308,7 +308,9 @@ void main(){
       this.warp = new Float32Array(MARKS * 4);
       this.geo = new Float32Array(STEPS * 6);
     }
+    // the page may ask for a lighter picture before the card is ready: begin() comes here again
     size() {
+      if (!this.revs) return;
       const gl = this.gl, w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight), small = window.innerWidth < 900;
       // letters need sharp edges, hills do not: the land is a smaller picture. It moves all the time, so it must be light
       const k = Math.min(small ? 1.6 : 2, window.devicePixelRatio || 1, Math.sqrt((small ? 1e6 : 1.7e6) / (w * h))) * (this.lean ? 0.7 : 1), cw = Math.round(w * k), ch = Math.round(h * k), lk = Math.min(1, Math.sqrt((small ? 0.36e6 : 0.72e6) * (this.lean ? 0.6 : 1) / (cw * ch)));
