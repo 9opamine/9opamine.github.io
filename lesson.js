@@ -1492,10 +1492,10 @@ function runTool(L, name, a) {
       };
       if (!L.ending && !L.timeUp && !L.finishing) {
         // a lesson never stops because the teacher thinks it is over: only its last step ends it, or the student's own wish, asked about once
-        if (!last) {
+        if (!last && left > 90000) {
           if (!L.stopAsked && !L.log.filter(e => e.r === 's').slice(-2).some(e => WANT_STOP.test(e.x))) return no(`Not yet: the student has not asked to stop. ${notOver(L)}`);
           if (!L.stopAsked) { L.stopAsked = Date.now(); return no('Not yet: ask in one short sentence whether they really want to stop now, and wait. If they do, call stop_lesson again; if not, go on with the lesson.'); }
-        } else if (L.trial ? !n && left > 60000 : n < 2 && left > 150000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(2, n + 1)).say)}`}`);
+        } else if (!last) { /* the last minute: a goodbye is in place whatever the step */ } else if (L.trial ? !n && left > 60000 : n < 2 && left > 150000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(2, n + 1)).say)}`}`);
       }
       L.summary = str(a.summary, 700);
       L.homework = str(a.homework, 400);

@@ -147,7 +147,7 @@ const Stats = (() => {
       h: 'Пять навыков', wide: 1,
       of: skillNow,
       say: d => { const l = d.list.filter(x => x.v != null); return l.length ? [big([Math.round(sum(l.map(x => x.v)) / l.length * 100), '%']), d.all ? 'верно в\u00a0среднем' : 'верно в\u00a0среднем за\u00a030\u00a0дней'] : ['', '']; },
-      draw: d => `<ol class="ss-s">${d.list.map((x, i) => `<li class="ss-i" data-i="${i}" style="--i:${i}"><b>${x.name}</b><span>${x.v == null ? 'пока мало ответов' : pct(x.v)}</span>${ticks(x.v, x.v == null ? null : x.was)}</li>`).join('')}</ol>`,
+      draw: d => `<ol class="ss-s">${d.list.map((x, i) => `<li class="ss-i" data-i="${i}" style="--i:${i}"><b>${x.name}</b><span${x.v == null ? ' aria-label="мало ответов">–' : '>' + pct(x.v)}</span>${ticks(x.v, x.v == null ? null : x.was)}</li>`).join('')}</ol>`,
       key: d => d.list.some(x => x.v != null && x.was != null) ? [['line', 'месяцем раньше']] : null,
       tip: (d, i) => { const x = d.list[i]; return [x.what, x.v == null ? [[`${x.n} из\u00a0${ENOUGH}`, 'нужных ответов']] : [[pct(x.v), `${x.n} ${nWord(x.n, 'ответ', 'ответа', 'ответов')}`], ...(x.was != null ? [[pct(x.was), 'месяцем раньше']] : [])]]; },
       table: d => [['Навык', 'Верно', 'Раньше', 'Ответов'], d.list.map(x => [x.name, x.v == null ? '–' : pct(x.v), x.was == null ? '–' : pct(x.was), num(x.n)])]
