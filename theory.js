@@ -57,9 +57,8 @@ const FIG_SAY = {
   vs: 'columns side by side', parts: 'the sentence taken apart, under each part its name', talk: 'a short dialogue', not: 'the mistake crossed out, under it the right version'
 };
 const partHolds = (T, n) => { const p = T.parts[n - 1]; return `Part ${n} of ${T.parts.length}: «${bare(p.t)}».${p.f ? ` The drawing, ${FIG_SAY[p.f.k]}: ${p.f.k === 'place' ? p.f.s : bare(p.f.s)}.${p.ru ? ` In Russian: ${p.ru}` : ''}` : ''}${p.x.length ? ` The text under it: ${p.x.map(bare).join(' ')}` : ''}${p.note ? ` For you: ${p.note}` : ''}`; };
-function partText(T, n, nums) {
-  const p = T.parts[n - 1];
-  return `${partHolds(T, n)} Explain it in your own words, two or three short sentences; do not read the text out, point to the drawing. Then one short question that can be answered from the drawing, not «понятно?», and wait. ${p.say ? `Then the student speaks: ${p.say} Do not say it for them; listen to whole sentences and correct them.` : 'Then the student says two sentences of their own with it.'}${nums.length ? ` Then task${nums.length > 1 ? 's' : ''} ${nums.join(' and ')} of this part: show_task, read, wait, check.` : ''}`;
+function partText(T, n) {
+  return `${partHolds(T, n)} Explain it in your own words, two or three short sentences; do not read the text out, point to the drawing. Then one short question that can be answered from the drawing, not «понятно?», and wait.`;
 }
 // the step in which it is taught, as the teacher reads it
 function theoryStep(L) {

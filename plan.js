@@ -173,7 +173,7 @@ function planAfter(L, rep, full) {
   S.wish = null;
   if (ls.talk && !ls.g) return;
   const lv = courseLevel(), mod = standOf(lv, S).mods.find(m => m.list.some(x => x.key === ls.key));
-  const list = L.taskLog.filter(it => it.k === 'task' && !it.open && !it.review && answered(it));
+  const list = L.taskLog.filter(it => it.k === 'task' && !it.open && !it.review && !it.mix && answered(it));
   rep.v = gradeOf({ say: L.mastery, right: list.filter(it => it.state === 'ok' && !it.tries).length, all: list.length });
   S.know[ls.key] = { ...learnt(S.know[ls.key], rep.v, at), ...(ls.gap ? { g: lv } : {}) };
   // a topic of the student's own may come back too

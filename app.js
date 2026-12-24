@@ -146,7 +146,7 @@ const CALL = {
     // the app does not know the answer: the teacher judges
     if (!it.answer) { paintBoard(); return void say(L, `[The student tapped the answer «${o}» on the screen. Judge it and call check first.]`); }
     verdict(L, it, ok, 'tap');
-    const go = () => say(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
+    const go = () => say(L, () => withWords(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`));
     // in the test the next question takes the place of this one: the student sees first what they have chosen
     if (it.k === 'q') setTimeout(() => { if (S.L === L && !L.ended && !L.paused && answered(it) && L.on === it) go(); }, 520); else go();
   },
@@ -159,7 +159,7 @@ const CALL = {
     L.confused = 0;
     seen(L);
     verdict(L, it, ok, 'tap');
-    say(L, () => `[The student chose «${x}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
+    say(L, () => withWords(L, () => `[The student chose «${x}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`));
   },
   confused(L) {
     if (!Live.ready) return;
@@ -186,6 +186,16 @@ const CALL = {
   resume() { resumeLesson(); },
   clock() { openClock($('#menu').hidden); },
   change() { openClock(false); openChange(); },
+  // the plan of the lesson, whenever the student wants to see it; the same tap puts it away
+  plan(L) {
+    const m = mapCard(L), away = frontOf(L) === m;
+    seen(L);
+    openClock(false);
+    m.just = '';
+    if (away) { L.peek = null; if (L.front === m) L.front = L.on === m ? null : L.on; }
+    else if (L.view.includes(m)) { L.peek = null; L.front = m; } else L.peek = m;
+    paintBoard();
+  },
   chg(L, b, v) { askChange(v); },
   tab(L, b, v) { const it = L.view.find(x => String(x.uid) === v); seen(L); if (!it) return; L.peek = null; L.front = it; paintBoard(); },
   pin(L, b, v) { pinBoard(v); },
@@ -233,7 +243,7 @@ const CALL = {
     L.ending = Date.now();
     if (L.paused) return resumeLesson();
     if (!Live.ready) return endLesson('quit');
-    say(L, MSG.end);
+    say(L, MSG.end(L));
     paintStatus();
   },
   'end-no'(L) { if (L.paused) showPause(); else hideVeil(); },

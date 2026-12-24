@@ -154,7 +154,8 @@ const holdWords = el => { for (const x of el.querySelectorAll('.sx:not(.go)')) x
 // The light is round here, with a ring that has a part for every task of the last lesson. On a computer the tasks stand on both sides of
 // it, each beside its part, on a phone under it; a tap begins the one that is touched. The homeworks of earlier lessons have a list
 // of their own, the light steps aside for it
-const workSum = r => r && r.hwk && r.hwk.sum || null;
+// a record without its list of parts (cut off on the way) is as good as none
+const workSum = r => r && r.hwk && r.hwk.sum && r.hwk.sum.list ? r.hwk.sum : null;
 // of one task: [id, done, answers given, answers in all, right at once, minutes]; an older one knows only the first two
 const workRow = ([id, done, n = 0, all = 0, ok = 0, min = 0]) => ({ id, name: HWK[id] || '', done: !!done, n, all, ok, one: id === 'text' || id === 'talk', min });
 const percent = (a, b) => `${Math.round(b ? a / b * 100 : 0)}\u00a0%`;

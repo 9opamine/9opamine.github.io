@@ -62,8 +62,10 @@ const slipOf = (() => {
 })();
 
 // ---------- the journal ----------
-// S.past, the newest first: { at, key, t, lv, tr, sec, r, n: right and all answers, k: { kind of a task: [right at once, all] }, e, u: English and
-// Russian words of the student, w: words of the teacher, s: phrases of three English words and more, b: marked mistakes, m: { their kind: how many },
+// S.past, the newest first: { at, key, t, lv, tr, sec, r, n: right and all answers, k: { kind of a task: [right at once, all], chat: [typed phrases
+// without a mistake, all] }, e, u: English and Russian words the student said aloud, x: English words they typed (the lessons before did not tell the
+// two apart, there is no x in them), w: words of the teacher, s: spoken phrases of three English words and more, b: mistakes marked in them, m: { the
+// kind of a mistake: how many },
 // d: new words, v, trial, h: { l: [[part of the homework, done, right at once, answers]], s: seconds, end } }
 // S.days: { 20261223: [seconds of lessons, of homework, of practice: words and tests, words that were right, words that were asked, answers of tests that
 // were right, all of them] }
@@ -74,21 +76,28 @@ const Diary = {
     const p = { at: h.at, key: h.key, t: h.title, lv: h.level || '', tr: h.teacher, sec, r: h.right || 0, n: h.total || 0, e: 0, u: 0, w: 0, s: 0, b: 0, m: {}, d: arrOf(h.words).length };
     if (h.trial) p.trial = 1;
     if (h.v != null) p.v = h.v;
+    const typed = arrOf(log).some(x => x.w), chat = [0, 0];
+    if (typed) p.x = 0;
     for (const x of arrOf(log)) {
       const e = (String(x.x).match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || []).length, u = (String(x.x).match(/[А-Яа-яЁё]+(?:-[а-яё]+)*/g) || []).length;
-      if (x.r === 't') p.w += e + u; else { p.e += e; p.u += u; if (e > 2) p.s++; }
+      if (x.r === 't') p.w += e + u; else if (x.w) { p.x += e; if (e > 2) chat[1]++; } else { p.e += e; p.u += u; if (e > 2) p.s++; }
     }
-    for (const x of arrOf(h.mistakes)) { const k = slipOf(x.said, x.correct); p.m[k] = (p.m[k] || 0) + 1; p.b++; }
+    for (const x of arrOf(h.mistakes)) { const k = slipOf(x.said, x.correct); p.m[k] = (p.m[k] || 0) + 1; if (x.w) chat[0]++; else p.b++; }
+    if (chat[1]) p.k = { chat: [Math.max(0, chat[1] - chat[0]), chat[1]] };
     return p;
   },
   put(p) { S.past = [p, ...S.past.filter(x => x.at !== p.at)].sort((a, b) => b.at - a.at).slice(0, 400); return p; },
   // a lesson has ended
   lesson(L, rep) {
-    const p = this.from(rep, L.log, Math.round(L.elapsed / 1000)), k = p.k = {};
-    for (const it of L.taskLog) if (it.k === 'task' && tried(it)) { const id = it.kind === 'turn' ? 'fix' : it.kind, c = k[id] || (k[id] = [0, 0]); c[1]++; if (it.state === 'ok' && !it.tries) c[0]++; }
+    const p = this.from(rep, L.log, Math.round(L.elapsed / 1000)), k = p.k = p.k || {};
+    p.x = p.x || 0;
+    // the questions of the level test count as well; its last one is a talk, there is nothing right or wrong in it
+    for (const it of L.taskLog) if (tried(it) && !it.talk) { const id = it.k === 'q' ? it.options.length ? 'choose' : 'translate' : it.kind === 'turn' ? 'fix' : it.kind, c = k[id] || (k[id] = [0, 0]); c[1]++; if (it.state === 'ok' && !it.tries && !it.late) c[0]++; }
     this.put(p);
     this.day(rep.at)[0] += p.sec;
   },
+  // right at the first try in the tasks of a lesson, and all of them
+  first(p) { const l = Object.entries(p.k || {}).filter(([k]) => k !== 'chat').map(x => x[1]); return l.length ? l.reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]) : [p.r, p.n]; },
   of(rep) { return S.past.find(p => p.at === rep.at) || this.put(this.from(rep)); },
   // the homework has gone on
   work(rep) {

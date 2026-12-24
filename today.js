@@ -43,7 +43,7 @@ const Today = {
   },
   // the last lessons: what was right at the first try
   stat() {
-    const L = S.past.filter(p => !p.trial).map(p => { const k = Object.values(p.k || {}); return k.length ? k.reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]) : [p.r, p.n]; }).filter(x => x[1] > 0).slice(0, 10).reverse();
+    const L = S.past.filter(p => !p.trial).map(Diary.first).filter(x => x[1] > 0).slice(0, 10).reverse();
     if (L.length < 2) return this.level();
     const v = Math.round(L.reduce((a, x) => a + x[0], 0) / L.reduce((a, x) => a + x[1], 0) * 100);
     return this.tile('stat', 'Статистика', { act: 'cab', v: 'stat', say: `Верных ответов ${v} %. Вся статистика`, html: this.num(v, 'верных<br>ответов', '%') + this.line(L.map(x => x[0] / x[1])) });

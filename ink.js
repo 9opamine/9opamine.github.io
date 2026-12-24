@@ -208,7 +208,7 @@ function showInk() {
   seen(L, true);
   acted(L);
   L.saidAt = Date.now();
-  Object.assign(addLog('s', 'Мой рисунок'), { img: it.img, q: it.k === 'ink' ? '' : dots(it.prompt), card: true });
+  Object.assign(addLog('s', 'Мой рисунок', true), { img: it.img, q: it.k === 'ink' ? '' : dots(it.prompt), card: true });
   if (L.utt) L.utt.done = true;
   const it0 = it.k === 'ink' ? 'The student has drawn something for you, you see the picture. Say in simple English what you see, in one or two sentences, name the main thing in it and ask one question about it. Do not call check.'
     : `The student has drawn the task «${dots(it.prompt)}», you see the picture.${it.answer ? ` It has to show: ${it.answer}.` : ''} Look carefully and judge only the meaning, never how well it is drawn. Call check first. Then say in simple English what you see, one or two sentences, and ask one question about the drawing that needs today's grammar.`;

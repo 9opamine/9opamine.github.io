@@ -88,21 +88,21 @@ const LV_NAME = { A0: 'С нуля', A1: 'Начальный', A2: 'Элемен
 const TRIAL = { key: 'TRIAL', level: '?', n: 0, t: 'Пробный урок', g: 'знакомство, тест и мини-урок', v: '' };
 const STAGES = {
   trial: [['hello', 'Знакомство'], ['test', 'Тест'], ['level', 'Уровень'], ['demo', 'Урок'], ['questions', 'Вопросы']],
-  lesson: [['warmup', 'Разминка'], ['review', 'Повторение'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
+  lesson: [['warmup', 'Начало'], ['review', 'Повторение'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
   // the first regular lesson: there is nothing to review yet, so it begins with getting to know each other
   first: [['warmup', 'Знакомство'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
   // only a talk: no new rule, and the mistakes are looked at after it
-  talk: [['warmup', 'Разминка'], ['speaking', 'Разговор'], ['mend', 'Разбор'], ['wrapup', 'Итоги']]
+  talk: [['warmup', 'Начало'], ['speaking', 'Разговор'], ['mend', 'Разбор'], ['wrapup', 'Итоги']]
 };
 // a lesson lasts 50 minutes, this is how they are shared between the steps
 const LESSON = 50;
 const STEP_LEN = {
-  lesson: { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 },
-  first: { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 },
+  lesson: { warmup: 3, review: 8, new: 12, practice: 13, speaking: 9, wrapup: 5 },
+  first: { warmup: 5, new: 14, practice: 14, speaking: 12, wrapup: 5 },
   // a rule is taught part by part, each with its drawing, a sentence of the student's own and its tasks: that takes longer
-  lessonRule: { warmup: 4, review: 6, new: 19, practice: 10, speaking: 7, wrapup: 4 },
-  firstRule: { warmup: 7, new: 20, practice: 11, speaking: 8, wrapup: 4 },
-  talk: { warmup: 5, speaking: 33, mend: 7, wrapup: 5 }
+  lessonRule: { warmup: 3, review: 6, new: 19, practice: 11, speaking: 7, wrapup: 4 },
+  firstRule: { warmup: 5, new: 20, practice: 12, speaking: 9, wrapup: 4 },
+  talk: { warmup: 4, speaking: 37, mend: 4, wrapup: 5 }
 };
 const lessonKind = L => L.trial ? 'trial' : L.lesson.talk ? 'talk' : L.first ? 'first' : 'lesson';
 const stepMin = (L, id) => { const k = lessonKind(L); return (STEP_LEN[L.th && L.th.parts.length > 3 && STEP_LEN[k + 'Rule'] ? k + 'Rule' : k] || {})[id] || 0; };
@@ -230,7 +230,7 @@ function prepPack(ls) {
   }).catch(() => old || null).finally(() => { delete packing[key]; });
   return packing[key];
 }
-// what was hard in the homework and the mistakes of the last lessons come back as tasks in the review step
+// what was hard in the homework, the mistakes of the last lessons and words of the student's own dictionary come back as tasks in the review step
 function reviewTasks() {
   const seen = new Set(), out = [];
   const last = S.history.find(h => !h.trial), w = last && last.hwk;
@@ -247,10 +247,11 @@ function reviewTasks() {
     const said = String(m.said || '').trim(), right = String(m.correct || '').trim(), k = norm(right);
     if (!said || !right || said.length > 90 || right.length > 90 || norm(said) === k || seen.has(k)) continue;
     seen.add(k);
-    out.push({ k: 'fix', p: said, o: [], a: right, h: String(m.note || '').slice(0, 160), review: true });
-    if (out.length >= 3) return out;
+    if (out.length < 3) out.push({ k: 'fix', p: said, o: [], a: right, h: String(m.note || '').slice(0, 160), review: true });
   }
-  return out;
+  // the words that sit least firmly, those not seen for longest first
+  const words = S.dict.filter(d => (d.box || 0) < 3 && d.ru && d.en.length < 40 && !seen.has(norm(d.en))).sort((a, b) => (a.seen || a.at) - (b.seen || b.at)).slice(0, 4);
+  return [...out, ...words.map(d => ({ k: 'translate', p: capital(d.ru), o: [], a: d.en, h: '', review: true, word: true }))];
 }
 // the material as the teacher reads it
 const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', turn: 'change the sentence', answer: 'answer' };

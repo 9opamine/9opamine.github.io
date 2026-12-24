@@ -13,7 +13,7 @@ function renderCall() {
   app.innerHTML = `<div class="call${L.hold ? ' hold' : ''}" style="${tv(t)}" data-type="false" data-card="false" data-pins="false">
     <canvas class="c-light" id="c-light" aria-hidden="true"></canvas>
     <header class="c-top">
-      ${progHTML('c-prog', 'Ход урока')}
+      <button class="c-way" data-act="plan" aria-label="План урока" title="План урока">${progHTML('c-prog', 'Ход урока')}</button>
       ${LOGO}
       <div class="c-acts">
         <button class="ib" id="c-notes" data-act="drawer" data-v="notes" aria-label="Конспект, задания и весь разговор">${IC.notes}</button>
@@ -321,7 +321,7 @@ function paintHint() {
 const paintStatus = () => paintHint();
 
 // ---------- the board: the card the teacher speaks about ----------
-const CARD_KIND = { ink: 'Рисунок', theory: 'Теория', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', fixes: 'Разбор ошибок', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
+const CARD_KIND = { map: 'План урока', ink: 'Рисунок', theory: 'Теория', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', fixes: 'Разбор ошибок', level: 'Уровень', goal: 'Цель', role: 'Диалог', talk: 'Разговор', sum: 'Итоги', scene: 'Сценка' };
 const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', turn: 'Перестрой фразу', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
 const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'theory' ? `Теория, часть ${it.part}` : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
@@ -347,7 +347,11 @@ const hookHTML = h => h ? `<p class="note">${marked(h)}</p>` : '';
 // "She ___ to work." with a line for the gap; after the answer the gap holds the right words
 const gapHTML = (p, fill, ok) => txt(p).replace(/_{2,}/g, () => fill ? `<b class="fill${ok ? ' ok' : ''}">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
 // a Russian sentence is a task to translate, so its words are not taken for English ones
-const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.kind === 'choose' || it.kind === 'fill' ? '' : it.kick || TASK_KIND[it.kind] || '';
+const kickOf = it => {
+  if (it.k !== 'task') return '';
+  const old = it.review ? 'Повторим' : it.mix ? 'Из\u00a0прошлых тем' : '', what = it.kind === 'choose' || it.kind === 'fill' ? '' : it.kick || TASK_KIND[it.kind] || '';
+  return old && what ? `${old}: ${lowFirst(what)}` : old || what;
+};
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
@@ -368,10 +372,12 @@ function boardHTML(it, copy) {
     case 'ink': return `${padHTML}<button class="ib sm pd-x" data-act="ink-close" aria-label="Убрать лист" title="Убрать лист">${IC.x}</button>`;
     case 'level': return `<p class="lv" style="${airOf(it.level)}">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
     case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : `<span>${txt(w.ru)}</span>${waddHTML(w.en, w.ru)}`]), ' ax wd');
+    case 'map': return mapHTML(S.L, it);
     case 'fix': return `<p class="was">${esc(it.said)}</p><p class="tp">${esc(it.correct)}</p>${it.note ? `<p class="note">${txt(it.note)}</p>` : ''}`;
     case 'fixes': return rowsHTML(it.list.slice(-4).map(m => [`<s>${esc(m.said)}</s>`, esc(m.correct)]), ' ax');
     case 'goal': return `<p class="can big">${txt(it.goal)}</p>`;
     case 'role': return `<p class="can big">${txt(it.scene)}</p>${it.start ? `<p class="ex">«${txt(it.start)}»</p>` : ''}${it.phrases.length ? `<ul class="ls">${it.phrases.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+    case 'talk': return `<p class="can big">${txt(it.title)}</p><p class="can">${txt(it.x)}</p>${it.en.length ? `<ul class="ls tk-s">${it.en.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
     case 'sum': {
       const L = S.L;
       if (!L) return '';
@@ -380,6 +386,16 @@ function boardHTML(it, copy) {
     }
     default: return '';
   }
+}
+// The plan: a way from step to step. What is behind is ticked off, the step of now is lit. it.just: the step that is done this very moment,
+// its tick is drawn before the eyes of the student and the light goes on to the next one
+function mapHTML(L, it) {
+  if (!L) return '';
+  const ids = stageList(L).map(x => x[0]), at = L.finishing ? ids.length : ids.indexOf(L.stage);
+  return `<h3>План урока</h3><ol class="mp${it.just ? ' go' : ''}">${mapRows(L).map(([id, t, x, m], i) => {
+    const k = ids.indexOf(id), st = k < at ? 'was' : k === at ? 'on' : '';
+    return `<li class="${st}${id === it.just ? ' just' : ''}" style="--i:${i}"${st === 'on' ? ' aria-current="step"' : ''}><i>${st === 'was' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12.6l3.7 3.7 7.3-8" pathLength="1"/></svg>' : ''}</i><b>${t}</b>${m ? `<em>${m}\u00a0мин</em>` : ''}<span>${marked(x)}</span></li>`;
+  }).join('')}</ol>`;
 }
 const flipKey = n => n.className.split(' ')[0] || n.tagName;
 // new content in the same card: what stays glides to its new place, what is new appears, and the right word flies from
@@ -408,7 +424,7 @@ function paintBoard() {
   $('#board').inert = !it;
   paintDots(L, it);
   paintStages();
-  pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || it.k === 'ink' || !!it.own;
+  pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || it.k === 'map' || it.k === 'talk' || it.k === 'ink' || !!it.own;
   $('#b-play').hidden = !it || it.k !== 'theory' || !it.f || calmMotion();
   if (it) { const on = L.wins.some(w => sameIt(w.it, it)); pin.dataset.v = String(it.uid); pin.setAttribute('aria-pressed', String(on)); pin.title = on ? 'Открепить' : 'Закрепить, чтобы оставалось на виду'; pin.setAttribute('aria-label', pin.title); }
   const html = it ? boardHTML(it) : '';

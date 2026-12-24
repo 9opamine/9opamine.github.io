@@ -130,7 +130,9 @@ padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,
 @keyframes come{from{opacity:0}}
 
 .c-top{grid-area:top;position:relative;z-index:6;display:grid;grid-template:"bar bar" 3px "logo acts" 44px/minmax(0,1fr) auto;row-gap:8px;align-items:center}
-.c-top .prog{grid-area:bar}
+.c-way{grid-area:bar;display:block;padding:12px 0;margin:-12px 0}
+.c-way .prog{pointer-events:none;transition:transform .4s var(--spring)}
+@media (hover:hover){.c-way:hover .prog{transform:scaleY(1.8)}}
 .c-top .logo{grid-area:logo;justify-self:start}
 .c-acts{grid-area:acts;justify-self:end;display:flex;margin-right:-9px}
 .c-acts .ib{width:40px}
@@ -316,6 +318,29 @@ mark{color:var(--acc);background:none}
 .can{font-size:clamp(18px,min(5.2cqi,6.4cqh),26px);line-height:1.38;font-weight:390;letter-spacing:-.024em;color:var(--ink2);max-width:24em;text-wrap:pretty}
 .can.big{font-size:clamp(25px,min(7.6cqi,9cqh),44px);line-height:1.18;font-weight:470;letter-spacing:-.04em;color:var(--ink);max-width:18em}
 .lv{font-size:clamp(110px,min(44cqi,50cqh),270px);line-height:.8;font-weight:560;letter-spacing:-.075em;padding-bottom:.06em}
+/* the plan of the lesson: a way from sign to sign. What is behind is filled, the step of now has the teacher's light */
+.k-map .bd{width:min(100%,calc(var(--f)*27));margin:auto;justify-items:start;text-align:left}
+.mp{--d:1.3em;display:grid;width:100%;font-size:var(--f);line-height:1.3;text-align:left}
+.mp li{position:relative;display:grid;grid-template-columns:var(--d) minmax(0,1fr) auto;column-gap:.85em;align-items:center;padding-bottom:clamp(11px,3.6cqh,24px);animation:rise .8s calc(var(--i)*90ms + .2s) var(--ease) backwards}
+.mp li:last-child{padding-bottom:0}
+.mp i{position:relative;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:var(--fill3)}
+.mp i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,var(--o1),var(--o2) 45%,var(--o3));box-shadow:0 0 0 .28em rgb(var(--c2)/.2),0 0 1.5em rgb(var(--c2)/.5);opacity:0}
+.mp svg{position:relative;width:.86em;height:.86em}
+.mp path{stroke-dasharray:1.03}
+.mp b{font-weight:500;letter-spacing:-.022em}
+.mp em{font-size:.78em;color:var(--ink3);letter-spacing:0;white-space:nowrap}
+.mp span{grid-column:2/-1;margin-top:.1em;font-size:.84em;line-height:1.4;color:var(--ink2);text-wrap:pretty}
+.mp li:not(:last-child)::before,.mp .was:not(:last-child)::after{content:"";position:absolute;left:calc(var(--d)/2 - 1px);top:calc(var(--d) + 5px);bottom:5px;width:2px;border-radius:1px;background:var(--fill3)}
+.mp .was::after{background:var(--ink2)!important}
+.mp .was i{color:var(--on);background:var(--ink2)}
+.mp .was :is(b,span){color:var(--ink3)}
+.mp .on i::before{opacity:1}
+/* a step is done: its sign is ticked, the line runs on, the next one lights up */
+.mp.go li{animation:none}
+.mp .just path{animation:pen .5s .5s var(--ease) backwards}
+.mp .just::after{transform-origin:0 0;animation:mpl .55s .8s var(--ease) backwards}
+.mp.go .on i::before{animation:come .7s 1.15s var(--ease) backwards}
+@keyframes mpl{from{transform:scaleY(0)}}
 .wadd{display:inline-grid;place-items:center;width:34px;height:34px;margin:-6px 0;border-radius:50%;color:var(--ink3);transition:transform .4s var(--spring),color .2s}
 .wadd svg{width:17px;height:17px}
 .wadd[aria-pressed=true]{color:var(--ok)}
@@ -532,6 +557,15 @@ mark{color:var(--acc);background:none}
 .logo{--lh:29px}
 .c-hint{font-size:13px}
 .bd{--f:clamp(17px,min(2.9cqi,5cqh),22px)}
+/* all of the plan is seen at once, however low the window is */
+.k-map .bd{--f:clamp(14.5px,min(3.7cqh,3.4cqi),40px);gap:clamp(12px,4cqh,30px)}
+/* a low window: what a step is about stands beside its name */
+@container (max-height:500px){
+.k-map .bd{--f:clamp(14.5px,3.9cqh,19px);width:min(100%,calc(var(--f)*37))}
+.mp li{grid-template-columns:var(--d) 7.4em minmax(0,1fr) auto;align-items:start;padding-bottom:clamp(12px,5.2cqh,26px)}
+.mp span{grid-area:1/3;margin-top:.12em}
+.mp em{grid-column:4;line-height:1.66}
+}
 .bd h3{font-size:clamp(25px,min(5cqi,8cqh),40px)}
 .bd .kick{margin-bottom:-14px}
 .b-view{inset:10px 0 calc(var(--top) + 12px)}

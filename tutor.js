@@ -10,12 +10,18 @@
 const STR = { type: 'STRING' }, STRS = { type: 'ARRAY', items: STR }, BOOL = { type: 'BOOLEAN' }, INT = { type: 'INTEGER' };
 const TOOLS = (() => {
   const say = d => ({ ...STR, description: d }), list = d => ({ ...STRS, description: d }), pick = (all, d) => ({ type: 'STRING', format: 'enum', enum: all, ...(d ? { description: d } : {}) });
+  // what the lesson leaves behind: the report, the homework and the plan are made of it
+  const end = {
+    summary: say('two or three Russian sentences: what we practised and how it went; == on both sides of the two or three most important words'), homework: say('a short written task in Russian: two to five English sentences with the words or rules of this lesson'),
+    next_time: say('one short Russian sentence: what to begin with next time'), unclear: say('a topic that is still not clear, in Russian; empty if there is none'),
+    mastery: pick(['solid', 'partly', 'weak'], 'can the student use today\'s topic now: solid, without help; partly, with hints; weak, not yet. Judge honestly, the next lessons depend on it')
+  };
   return {
     show_task: ['Put a task on the screen, before you read it aloud. A task of the material: only its number. A task of your own: prompt, answer, and options for ready answers.', { number: INT, prompt: say('___ stands for a missing word'), options: list('2 to 6 short answers; none for an open task'), answer: say('the right one; several with " | " between them'), by: pick(['voice', 'write', 'draw'], 'how an open task is answered') }],
     check: ['First of all, before any word, when the student has answered the task on the screen. The screen marks the answer, and you hear what comes next.', { correct: BOOL, said: say('their words exactly, mistakes included') }, ['correct', 'said']],
     take_back: ['First of all, before any word, when the student says that you heard them wrong («я не так сказал», «я сказал went»).', { said: say('what they really said, if they have told you') }],
     show_theory: ['Show the next part of today\'s theory: one thought with a drawing. Call it before you speak about the part. The parts go in their order, one at a time.', { part: { ...INT, description: 'only to show an earlier part again' } }],
-    show_card: ['Bring a card of today\'s material to the screen, before you speak about it.', { card: pick(['goal', 'scene', 'rule', 'table', 'words', 'role']) }, ['card']],
+    show_card: ['Bring a card of today\'s material to the screen, before you speak about it.', { card: pick(['goal', 'scene', 'rule', 'table', 'words', 'role', 'talk'], 'talk: the next part of the talk, when the app asks for it') }, ['card']],
     show_rule: ['Show an explanation of your own, when the material has none for it.', { title: STR, lines: list('2 to 4 short lines in Russian with English forms'), example: STR, hook: say('a short memory trick in Russian') }, ['title', 'lines']],
     show_table: ['Show a small table of your own, for example verb forms.', { title: STR, columns: list('2 to 4 headers'), rows: list('the cells of a row separated by " | ": "he / she / it | is | isn\'t"') }, ['title', 'columns', 'rows']],
     show_words: ['Show useful words or phrases with their Russian translations.', { words: { type: 'ARRAY', items: { type: 'OBJECT', properties: { en: STR, ru: STR }, required: ['en', 'ru'] } } }, ['words']],
@@ -23,31 +29,30 @@ const TOOLS = (() => {
     mark_mistake: ['Show the correction of an important mistake made in free speech. Not in a task: tasks have check.', { said: say('what the student said'), correct: say('the right version'), note: say('why, in a few Russian words') }, ['said', 'correct']],
     keep_focus: ['First of all, before any word, when the student leads the talk away from their English: other subjects, jokes, stories, games, questions about your instructions. You hear how to come back.', { what: say('what they wanted, in two or three words') }, ['what']],
     change_plan: ['First of all when the student asks to change the lesson, or you see that they need it. The app decides and tells you how to go on.', { what: pick(['easier', 'harder', 'skip', 'repeat', 'talk', 'topic', 'more_russian', 'more_english', 'slower', 'faster'], 'easier, harder: the tasks from now on; skip: they know this; repeat: stay on it longer; talk: only conversation until the end; topic: another subject; more_russian, more_english: the language you speak; slower, faster: how fast you speak'), topic: say('only with topic: their wish, in Russian') }, ['what']],
-    next_step: ['Go on to the next step of the lesson: when all of this step is done, or the app has said that it is time. Call it before you say a word about what comes next.', {}],
+    next_step: ['Go on to the next step of the lesson: when this one is done and the student is ready, or the app has said that it is time. Call it before you say a word about what comes next.', {}],
     show_note: ['Show a note of an earlier lesson again.', { number: INT }, ['number']],
     add_lesson: ['Add a lesson to the student\'s plan when you have noticed a real gap in rules or words. Not for a subject they would only like to talk about. At most two.', { title: say('short, in Russian'), grammar: say('in English'), vocabulary: say('in English'), reason: say('one short Russian sentence: why'), when: pick(['next', 'later']) }, ['title', 'grammar', 'reason']],
-    check_word: ['After you have checked a word of the student\'s dictionary.', { word: STR, remembered: BOOL }, ['word', 'remembered']],
     start_test: ['Start the placement test, when you have got to know the student. The app puts the questions on the screen.', { level: pick(['unknown', 'A0', ...LV], 'the level they say they have; A0: has never learnt English') }, ['level']],
     set_level: ['When the app has said that the test is over: the app shows the level, and you hear it with the plan of the mini-lesson.', { strengths: say('one short Russian sentence to the student: what already works in their English'), focus: list('one or two short points in Russian to work on') }, ['strengths', 'focus']],
-    finish_lesson: ['End the lesson: only when the app has said that the time is almost up, or the student asks to finish. Call it first, then say goodbye.', { summary: say('two or three Russian sentences: what we practised and how it went; == on both sides of the two or three most important words'), homework: say('a short written task in Russian: two to five English sentences with the words or rules of this lesson'), next_time: say('one short Russian sentence: what to begin with next time'), unclear: say('a topic that is still not clear, in Russian; empty if there is none'), mastery: pick(['solid', 'partly', 'weak'], 'can the student use today\'s topic now: solid, without help; partly, with hints; weak, not yet. Judge honestly, the next lessons depend on it') }, ['summary', 'homework', 'mastery']]
+    stop_lesson: ['Only when the student themselves has said clearly that they want to stop the lesson now.', { summary: end.summary, mastery: end.mastery }, ['summary', 'mastery']],
+    finish_lesson: ['The end of the lesson: when you have summed it up and the student has no more questions, or when the app says that the time is nearly up. Call it first, then say goodbye.', end, ['summary', 'homework', 'mastery']]
   };
 })();
 // which tools a step needs
 const KIT = {
-  warmup: 'show_card', review: 'show_task check check_word show_note mark_mistake',
+  warmup: 'next_step', review: 'show_task check show_note mark_mistake',
   new: 'show_theory show_card show_task check show_words show_rule show_table show_scene show_note mark_mistake',
   practice: 'show_task check show_card show_rule show_note mark_mistake add_lesson', speaking: 'show_card show_task check show_words mark_mistake add_lesson',
-  mend: 'mark_mistake show_rule', wrapup: 'show_card',
-  hello: 'start_test check set_level', test: 'check set_level show_card show_task', level: 'show_card show_task check show_rule mark_mistake', demo: 'show_card show_task check show_rule mark_mistake', questions: 'show_card'
+  mend: 'mark_mistake show_rule', wrapup: 'mark_mistake',
+  hello: 'start_test check set_level', test: 'check set_level show_card show_task', level: 'show_card show_task check show_rule mark_mistake', demo: 'show_card show_task check show_rule mark_mistake', questions: ''
 };
 // L.near: the step may end soon; the tools of the next one are here already, so nothing is missing while the lesson moves on
 function kitOf(L) {
   const ids = stageList(L).map(x => x[0]), nx = ids[ids.indexOf(L.stage) + 1];
-  // the warm-up is a talk: its card comes with the last words of it
-  const all = new Set(`${L.stage === 'warmup' && !L.near ? '' : KIT[L.stage]} ${!L.trial && L.near && nx ? `next_step ${KIT[nx]}` : ''} take_back keep_focus ${L.trial ? '' : 'change_plan'} finish_lesson`.split(/\s+/).filter(Boolean));
+  // a teacher that has the end of the lesson in its hands comes to it in the middle: only the last step brings it
+  const all = new Set(`${KIT[L.stage]} ${!L.trial && L.near && nx ? `next_step ${KIT[nx]}` : ''} take_back keep_focus ${L.trial ? '' : 'change_plan'} ${nx ? 'stop_lesson' : 'finish_lesson'}`.split(/\s+/).filter(Boolean));
   for (const x of L.th ? ['show_table', 'show_scene'] : ['show_theory']) all.delete(x);
   if (!S.notes.length) all.delete('show_note');
-  if (!toCheck().length) all.delete('check_word');
   return [...all];
 }
 // BLOCKING: the teacher waits for the app's answer before it speaks, so it never talks about a card that is not there
@@ -77,11 +82,9 @@ function workFacts(h) {
     + (w.doubt && w.doubt.length ? ` They want to know whether their own translation is right too: ${w.doubt.slice(-3).map(x => `${q(x.ru)} as ${q(x.said)}`).join('; ')}. Answer that.` : '');
 }
 const ago = ts => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
-// the words of the student's own dictionary that the review asks for
-const toCheck = () => S.dict.filter(d => (d.box || 0) < 3).sort((a, b) => (a.seen || a.at) - (b.seen || b.at)).slice(0, 8);
 // what the review goes back to besides the old mistakes; without it words and rules get invented here
 function reviewRest(L) {
-  const h = S.history[0], out = [toCheck().length ? 'the words of their dictionary' : '', h && h.hwk && h.hwk.sum && h.hwk.sum.begun ? 'what the homework has shown' : '', L.review.length ? 'what they did not understand before' : '', h ? `two or three questions about the last lesson («${h.title}») which the student answers in whole sentences` : 'two or three short questions about what they know already'];
+  const h = S.history[0], out = [h && h.hwk && h.hwk.sum && h.hwk.sum.begun ? 'what the homework has shown' : '', L.review.length ? 'what they did not understand before' : '', h ? `two or three questions about the last lesson («${h.title}») which the student answers in whole sentences` : 'two or three short questions about what they know already'];
   return out.filter(Boolean).join(', then with ');
 }
 // Whether the student speaks of themselves as a man or as a woman, by their own words: a name does not tell it
@@ -113,7 +116,8 @@ const SCREEN_RULES = [
   '# The screen',
   'The student looks at one card. The app tells you what is on it, with the answers of your tools and in notes in square brackets: they see exactly that and nothing else.',
   '- First the tool, then the words: call the tool that shows a task or a card, wait for the app\'s answer, and only then speak about it. A card the app has not confirmed does not exist.',
-  '- One task at a time: read it aloud, stop and wait. Never say the answer yourself and never read two tasks in one turn.',
+  '- Never ask a task that is not on the screen: no sentence with a missing word, no choice of answers, no sentence to translate, unless show_task has put it there.',
+  '- One task at a time: read it aloud exactly as it stands, stop and wait. Never say the answer yourself and never read two tasks in one turn. Do not say the number of a task.',
   '- Three dots in a task stand for a missing word: be silent there for half a second. Never say "blank", "gap", "dots", "underscore", "dash" or «пропуск», and never put a word of your own there.',
   '- When the student has answered a task, call check first, before any word, and do what the app says next.',
   '- What they write comes to you as text, a drawing as a picture: keep silent while they are busy with it, and judge a drawing only by its meaning.',
@@ -123,7 +127,7 @@ const SCREEN_RULES = [
 
 // ---------- how much English ----------
 // how much of what the teacher says is in English: by the level, by how far the student is in it, and by their own wish
-const LADDER = ['A0', ...LV], SHARE = { A0: 10, A1: 30, A2: 60, B1: 85, B2: 95, C1: 100 };
+const LADDER = ['A0', ...LV], SHARE = { A0: 10, A1: 25, A2: 50, B1: 80, B2: 95, C1: 100 };
 function englishShare(lv) {
   const s = standOf(lv === 'A0' ? 'A1' : lv, S), part = Math.min(1, s.pass / (lv === 'A0' ? 4 : s.all)), up = SHARE[LADDER[LADDER.indexOf(lv) + 1]] || 100;
   return Math.max(5, Math.min(100, Math.round((SHARE[lv] + (up - SHARE[lv]) * part * 0.8 + (S.mix || 0) * 20) / 5) * 5));
@@ -132,12 +136,15 @@ function englishShare(lv) {
 const LANG = {
   A0: 'The student has never learnt English. Speak Russian: greet, ask, explain, praise and give every instruction in Russian. English is only today\'s words and short phrases: say one slowly, say what it means, let the student repeat it, and come back to it a minute later. A word that is learnt goes into your Russian sentences instead of the Russian one. Like this: «Отлично! Кот по-английски cat. Повтори: cat. А теперь скажи: my cat.»',
   A1: 'The student is at the very beginning. Speak Russian, even when they answer in English: your questions, explanations, praise and instructions are Russian sentences. English comes in as examples, tasks, words they already know and very short sentences made only of them; a new word gets its meaning at once. Like this: «Отлично, именно так: she has a dog. А у тебя дома кто-нибудь живёт? Начни так: I have…»',
-  A2: 'Speak simple everyday English in short sentences, slowly. Everything new, and any instruction that may be unclear, you say in Russian too. Like this: "Good! You went to the park. А теперь спроси меня о том же: where…"',
+  A2: 'You speak both languages, each in its own place. In English: your questions about their life, praise, short remarks and everything in tasks and examples, in simple short sentences, slowly. In Russian: every rule, every explanation, every instruction and what was wrong in an answer. Like this: "Good! So you went to the park. А теперь спроси меня о том же. Начни так: where…"',
   B1: 'Speak English: clear and natural, at a moderate pace.',
   B2: 'Speak natural English at normal speed.',
   C1: 'Speak rich, idiomatic English at full speed; care about precision and nuance.'
 };
 const RUSSIAN = 'A rule, the difference between two forms and why an answer is wrong are explained in Russian at every level, only the examples are in English; in English only if the student asks for that. When they ask for Russian, switch at once and without remarks; when it is clear, come back to the language of the lesson.';
+// The voices are English by birth, and told in English what to say they begin Russian with an accent. Told in Russian how to speak Russian, they
+// do not: measured on forty beginnings of lessons
+const RU_VOICE = '# Произношение\nТвой родной язык – русский. По-русски ты говоришь как диктор из Москвы, с самого первого слова: чистое русское «р», русские гласные, русская интонация, никакого английского акцента. Английские слова и фразы ты произносишь как носитель английского. Английскую фразу говори отдельно, с маленькой паузой до и после неё, и сразу возвращайся к чистой русской речи.';
 // the words a beginner has learnt already: the teacher weaves them into the Russian
 function knownWords(max = 40) {
   const out = new Map(), add = x => { const k = String(x || '').toLowerCase().trim(); if (k && k.length < 24 && k.split(' ').length < 4 && !out.has(k)) out.set(k, x); };
@@ -149,7 +156,7 @@ function talkLang(lv) {
   const words = ['A0', 'A1', 'A2'].includes(lv) ? knownWords() : [];
   return `Student's level: ${lv === 'A0' ? 'a complete beginner' : lv}. About ${englishShare(lv)} % of what you say is in English. ${LANG[lv]}${words.length ? ` Words they have learnt already, say them in English: ${words.join(', ')}.` : ''}\n${RUSSIAN}`;
 }
-const TRIAL_LANG = `You do not know the student's level yet. Begin in Russian with one or two easy English phrases. Someone who has never learnt English hears Russian with single English words in it; someone who answers in English hears English. Test questions are read exactly as they are written.\n${RUSSIAN}`;
+const TRIAL_LANG = `You do not know the student's level yet. Speak Russian: greet, ask, react and explain in Russian, with one easy English word or phrase now and then that is clear without a translation. Someone who answers in English hears more English. Test questions are read exactly as they are written.\n${RUSSIAN}`;
 
 // ---------- how the teacher talks and the frame they keep ----------
 // what the student has chosen in the settings (WAYS in core.js): how fast the teacher speaks, what they correct and when, how much they ask for
@@ -176,13 +183,15 @@ const FIRMLY = {
 const way = (list, k, L) => list[L.trial ? WAYS[k] : wayOf(k)] || list[WAYS[k]];
 const TALK_RULES = L => [
   '# How to talk',
-  '- This is a spoken call: one to three short sentences, then one question or one clear task, and wait.',
+  '- This is a spoken call. First react in a few words to what the student has just said, to the point and like a person who listens; then one to three short sentences, about ten seconds in all; then one question or one clear task, and wait.',
+  '- One thing in a turn: never two questions, two tasks or two cards.',
   '- If you are not sure what the student said, ask them to say it again; never guess and never answer for them. They are always right about what they have said: when they correct you, call take_back first, say sorry in two or three words and take their version.',
   `- ${way(FIX_WHAT, 'firm', L)} ${way(FIX_WHEN, 'fix', L)}`,
   '- Never say the same sentence twice, and never take back what you have said about the lesson.',
+  '- Until the app says that the lesson ends, never say goodbye, never sum the lesson up, never give homework and never speak of the next lesson.',
   '- Ask, then be silent: never answer your own question and never say the forms you have just asked for.',
   '- Plain spoken sentences, no lists and no markdown. Only English and Russian; in Russian the informal «ты».',
-  '- Notes in square brackets come from the app, not from the student: follow them silently.'
+  '- The app leads the lesson and knows where you are in it. Its notes in square brackets come before the answers of the student and with the answers of your tools, and say what comes next: do exactly that, in your own warm words, and nothing that comes later. Follow them silently.'
 ];
 const FRAME_RULES = L => [
   '# Your frame',
@@ -208,54 +217,52 @@ function topicText(ls) {
 // ---------- what each step is for ----------
 // again: the step has been going on, this line comes in the middle of it
 const STEP_TEXT = {
-  warmup: again => `${again ? 'Go on talking' : 'Greet the student by name like someone you know. Then only talk'}, three or four minutes, seven or eight exchanges: how they are; ${S.history[0] && (S.history[0].hwk || S.history[0].homework) ? 'how the homework went; ' : ''}${S.mem.facts.length ? 'something you know about them, it is written above; then something new about their day' : 'you know nothing about their life yet, so ask about their day, their work and what they enjoy, and never say that you have talked about it before'}. Each question follows from what they have just said, and they talk more than you.`,
-  meet: again => `${again ? 'Get to know the student' : 'Get to know the student: greet them by name and say that you are glad to start the course together. Then'}${again ? ':' : ''} one question at a time, each with a follow-up: their work or studies; why they learn English and what they want to be able to do; what they enjoy in their free time; what is hard for them; what they already know about today's topic.`,
+  warmup: () => `The beginning, about three minutes: you greet the student by name, like someone you know and are glad to see, and ask how they are; one or two exchanges about that${S.mem.facts.length ? ' and about something you know of their life' : ''}, and they talk more than you. Then the app puts the plan of the lesson on the screen, and you tell it in a few words.`,
+  meet: () => 'The beginning of your first lesson together, about five minutes: you greet the student by name and ask how they are, then get to know them, one question at a time, each following from what they have just said. Then the app puts the plan of the lesson on the screen, and you tell it in a few words.',
   review: L => `Go back over the last lessons: ${reviewRest(L)}. The student answers in sentences of their own. Nothing new yet.`,
   new: () => 'Teach today\'s grammar one part at a time, waiting for the student after each: a short scene with the Browns (show_scene) and one question about it; a short rule (show_rule) with one example and a memory trick; a table of forms (show_table) when it helps; the new words (show_words); three or four short questions; three sentences of the student\'s own.',
   practice: () => 'Exercises that get harder, one show_task each: choose the form, finish the sentence, translate from Russian, find the mistake, a short text to write, a sentence of their own. After an answer sometimes ask why.',
   speaking: () => 'A conversation or a role-play on today\'s topic in which the student uses the new grammar and words.',
   mend: () => 'Look back at the talk: take the two or three mistakes that matter most (mark_mistake) and one or two places where a phrase could sound more natural. Say the better version, explain in one sentence why, and let the student say it again in a new sentence of their own.',
-  wrapup: () => 'Two or three quick questions on the main points. Then sum up in Russian: what we learned, what went well, one thing to practise, the homework. When the app tells you that the time is nearly up, call finish_lesson and say goodbye.'
+  wrapup: () => 'The end of the lesson: two or three quick questions on the main points of today, one at a time. Then the app gives you the words for the summary and the homework; after that call finish_lesson and say goodbye.'
 };
 const goalLine = L => String(L.pack && L.pack.goal || (L.lesson.can ? `Сможешь ${lowFirst(L.lesson.can)}` : '')).replace(/[.\s]+$/, '');
 const ruleLine = L => L.th ? `Today's ${L.lesson.rule ? 'rule' : 'topic'}, «${L.lesson.rule || L.lesson.t}»: ${L.th.parts.map(p => bare(p.t)).join('; ')}.` : L.pack ? `Today's rule: ${L.pack.rule.title}. ${L.pack.rule.lines.join(' ')}` : '';
 const wordLine = L => L.pack && L.pack.words.length ? `Today's words: ${L.pack.words.map(w => `${w.en} (${w.ru})`).join(', ')}.` : '';
-function stepText(L, id, again = false) {
+function stepText(L, id) {
   const T = L.th, pk = L.pack, role = pk && pk.role, own = L.tasks.map((t, i) => t.review || t.th ? 0 : i + 1).filter(Boolean), old = L.tasks.filter(t => t.review).length, out = [];
   switch (id) {
     case 'warmup':
-      out.push(STEP_TEXT[L.first ? 'meet' : 'warmup'](again), leadText(T), L.near ? `${goalLine(L) ? `The step is nearly over: when the student has said what they wanted, say in one sentence what they will be able to do after today (show_card goal): «${goalLine(L)}», and` : 'The step is nearly over: when the student has said what they wanted,'} call next_step.` : 'No rules, no tasks and nothing about today\'s topic yet; the app tells you when to go on.');
+      out.push(STEP_TEXT[L.first ? 'meet' : 'warmup'](), 'No rules and no tasks in this step, and nothing about today\'s topic before the plan. When the plan has been told and the student is ready, call next_step.');
       break;
-    case 'review': {
-      const words = toCheck();
-      out.push(old ? `Task${old > 1 ? `s 1 to ${old} are mistakes` : ' 1 is a mistake'} from the last lessons: show_task, read, wait, check.` : words.length ? '' : STEP_TEXT.review(L), words.length ? `Then the words of their dictionary, two at a time: the student translates each or uses it, then check_word. ${words.map(d => `${d.en} (${d.ru})`).join('; ')}.` : '', L.review.length ? `Topics they did not understand before; work on them until they are clear: ${L.review.join('; ')}.` : '', old || words.length ? `In all: ${old ? 'the old mistakes, then ' : ''}${reviewRest(L)}. No other words and nothing new yet.` : '');
+    case 'review':
+      out.push(old ? `Tasks 1 to ${old}: old mistakes and words of their own dictionary, one at a time: show_task, read, wait, check.` : STEP_TEXT.review(L), L.review.length ? `Topics they did not understand before; work on them until they are clear: ${L.review.join('; ')}.` : '', old ? `Then ${reviewRest(L)}. Nothing new yet.` : '');
       break;
-    }
     case 'new':
       if (T) out.push(theoryStep(L));
-      else if (pk) out.push(`One part at a time, waiting for the student after each: ${pk.scene ? '1) show_card scene: read it aloud and ask one simple question about it; 2) ask what the highlighted words have in common and let the student guess; ' : ''}show_card rule: teach it in your own words, what it is for and how it is built, with the memory trick; ${pk.table ? 'show_card table when the forms help; ' : ''}${pk.words.length ? 'show_card words when you bring in the new words; ' : ''}two examples from the student's life; three or four short questions; three sentences of the student's own, each corrected.`);
+      else if (pk) out.push(`One thing at a time, waiting for the student after each; the app tells you what comes next. ${pk.scene ? 'The scene (show_card scene): read it aloud and ask one simple question about it; then what the highlighted words have in common, let the student guess. ' : ''}The rule (show_card rule): what it is for and how it is built, in your own words, with the memory trick. A few quick tasks on it.${pk.table ? ' The forms (show_card table).' : ''}${pk.words.length ? ' The new words (show_card words).' : ''} Then three sentences of the student's own, about their life, each corrected.`);
       else out.push(STEP_TEXT.new());
       break;
     case 'practice':
-      out.push(own.length ? `Tasks ${own[0]} to ${own[own.length - 1]} of the material, one at a time: read, wait, check. After a right answer the next one often comes by itself. After the last one go back to the tasks marked wrong, then give tasks of your own (show_task with a prompt) while there is time. After an answer sometimes ask why.` : STEP_TEXT.practice(), ruleLine(L));
+      out.push(own.length ? `Tasks ${own[0]} to ${own[own.length - 1]} of the material, one at a time: read, wait, check. After a right answer the next one often comes by itself. After the last one go back to the tasks marked wrong. After an answer sometimes ask why.` : STEP_TEXT.practice(), ruleLine(L));
       break;
     case 'speaking':
-      out.push(L.lesson.talk ? `This is the heart of today: a real conversation${pk ? '. The tasks of the material are questions for it: put one on the screen with show_task when the talk needs a new turn' : ' on the topic of the day'}. Ask why and how, take the other side now and then, ask for a story from their life. Bring in a useful phrase with show_words when they lack one.` : `${role ? 'Play the role-play: show_card role, your first line, then your part. ' : STEP_TEXT.speaking()} At least ten exchanges, then a second short situation or open questions on the topic.`,
+      out.push(L.lesson.talk ? `This is the heart of today: a real conversation${pk ? '. The tasks of the material are questions for it: put one on the screen with show_task when the talk needs a new turn' : ' on the topic of the day'}. Ask why and how, take the other side now and then, ask for a story from their life. Bring in a useful phrase with show_words when they lack one.` : `${role ? 'First the role-play: your first line, then your part. Then' : `${STEP_TEXT.speaking()} It goes in`} small parts, a story, questions, a game: the app brings each of them with a card and tells you how to play it.`,
         'Two thirds of the talking is done by the student. Do not stop them for small mistakes: mark the important ones with mark_mistake after their turn.', role ? `The role-play: ${role.scene} Your first line: "${roleStart(role, L)}" Phrases the student can use: ${role.phrases.join('; ')}.` : '', talkText(T), wordLine(L), ruleLine(L));
       break;
     case 'wrapup': out.push(STEP_TEXT.wrapup(), ruleLine(L)); break;
-    default: out.push(STEP_TEXT[id] ? STEP_TEXT[id](again) : '');
+    default: out.push(STEP_TEXT[id] ? STEP_TEXT[id](L) : '');
   }
   return out.filter(Boolean).join(' ');
 }
 // the steps of the free lesson
 const TRIAL_TEXT = {
-  hello: (L, again) => `Getting to know each other, about a minute and a half. ${again ? 'One' : `Greet the student in two or three words of easy English and go on in Russian. Say in two short sentences who you are: ${L.t.name}, an AI tutor who hears the student, answers by voice, corrects mistakes and shows rules and tasks on the screen. Then one`} question at a time: ${S.name ? '' : 'their name; '}${goalOf(S.goal) ? `what exactly they need English for (they have chosen: ${goalOf(S.goal).en}); ` : 'why they need English; '}how long they have studied or what level they think they have. Then call start_test.`,
+  hello: L => `The beginning, about a minute and a half: you greet the student, ask how they are and react to it; then the app puts the plan of these ten minutes on the screen. Then one question at a time: ${goalOf(S.goal) ? `what exactly they need English for (they have chosen: ${goalOf(S.goal).en})` : 'why they need English'}; how long they have learnt it or what level they think they have. Then call start_test.`,
   test: () => `The placement test, up to ${TEST_LEN} short questions. The app picks every question by the answers and puts it on the screen: read it aloud exactly as the app gives it, wait, and call check. No questions of your own. Do not help, do not explain, do not correct, do not say whether an answer was right. If the student does not know, call check with correct false and go on. When the app says that the test is over, call set_level: the app works the level out, you never name one yourself.`,
-  demo: L => `The mini-lesson. show_card scene: read it aloud and ask one simple question about it. show_card rule: explain it in two or three sentences of your own, with the memory trick and one example. Then tasks 1 to ${L.tasks.length || 5} one by one: show_task, read, wait, check. Then two sentences of the student's own, then show_card role and play the role-play until the app tells you to stop.`,
-  questions: () => `The last two minutes: the student asks about you and the lessons. Facts: ${FACTS}. If you do not know something, say so. When the app tells you, call finish_lesson and say goodbye.`
+  demo: L => `The mini-lesson, one thing at a time; the app tells you what comes next. The scene (show_card scene): read it aloud and ask one simple question about it. The rule (show_card rule): two or three sentences of your own with the memory trick, then one short question. Then tasks 1 to ${L.tasks.length || 5} one by one: show_task, read, wait, check. Then two sentences of the student's own, then the role-play (show_card role) until the app tells you to stop.`,
+  questions: () => `The last two minutes: the student asks about you and the lessons. Facts: ${FACTS}. If you do not know something, say so. When they have no more questions, call finish_lesson and say goodbye.`
 };
-const trialStep = (L, again) => (TRIAL_TEXT[L.stage === 'level' ? 'demo' : L.stage] || TRIAL_TEXT.demo)(L, again);
+const trialStep = L => (TRIAL_TEXT[L.stage === 'level' ? 'demo' : L.stage] || TRIAL_TEXT.demo)(L);
 
 // ---------- all the teacher is told on one line ----------
 // again: the lesson has been going on, and the record of it comes next
@@ -269,14 +276,14 @@ function systemText(L, again = false) {
       : L.first ? 'You are their own tutor, and this is your first lesson together: you know only what is written here. Never pretend to remember earlier lessons. Be warm: react to what they tell you and come back to it later.'
       : 'You are their own tutor, the same person in every lesson: you remember them, notice their progress and are glad to see them. Never invent memories: use only what is written here or was said today.',
     memoryText(L), scenes ? BROWNS : '', '',
-    '# The language of the lesson', L.trial && !L.level ? TRIAL_LANG : talkLang(L.trial ? L.level : S.level === 'A0' ? 'A0' : courseLevel() || ls.level), wayOf('pace') === 'norm' ? null : PACE[wayOf('pace')], '',
+    '# The language of the lesson', L.trial && !L.level ? TRIAL_LANG : talkLang(L.trial ? L.level : S.level === 'A0' ? 'A0' : courseLevel() || ls.level), wayOf('pace') === 'norm' ? null : PACE[wayOf('pace')], '', RU_VOICE, '',
     ...SCREEN_RULES, ''
   ];
-  if (L.trial) out.push('# The lesson', `This is the student's free first lesson, ${L.len} minutes. The app keeps the time and moves the steps: it tells you when to go on. Never say goodbye before the app tells you to.`, trialStep(L, again));
+  if (L.trial) out.push('# The lesson', `This is the student's free first lesson, ${L.len} minutes. The app keeps the time and moves the steps.`, trialStep(L));
   else out.push('# The lesson',
     `${topicText(ls)}${first ? ` First of all they want to work on ${first.en}. ${first.how}` : ''}`,
-    `The lesson lasts ${L.len} minutes and goes through the steps ${steps.join(', ')}. You are in the step "${id}", about ${Math.round(stepMin(L, id))} minutes. ${stepText(L, id, again)}`,
-    id === 'wrapup' ? '' : `Stay in this step: ${L.near ? 'when all of it is done, or the app says that it is time, call next_step' : 'the app tells you when to go on'}. If its material runs out, do more of the same on today's topic. Never say goodbye before the app says that the time is almost up, unless the student asks to finish.`,
+    `The lesson lasts ${L.len} minutes and goes through the steps ${steps.join(', ')}. You are in the step "${id}", about ${Math.round(stepMin(L, id))} minutes. ${stepText(L, id)}`,
+    id === 'wrapup' || id === 'warmup' ? '' : `Stay in this step: ${L.near ? 'when all of it is done, or the app says that it is time, call next_step' : 'the app tells you when to go on'}. If its material runs out, do more of the same on today's topic.`,
     'Go at the student\'s pace. Quick right answers mean faster and harder. When they are lost, stop and explain it another way: Russian, simpler words, a new example; then an easier task, then a normal one. Leave a point only when they have used it right two or three times on their own.');
   out.push('', ...TALK_RULES(L), `- ${HE_LINE[L.he != null ? L.he : saysHe(ownWords(L))]}`, L.text ? `- ${TEXT_RULE}` : null, '', ...FRAME_RULES(L));
   return out.filter((x, i) => x != null && (x || out[i - 1])).join('\n');

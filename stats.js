@@ -17,8 +17,9 @@ const Stats = (() => {
 
   // ---------- what is counted ----------
   const past = () => S.past, real = () => S.past.filter(p => !p.trial), last = (l, n) => l.slice(0, n).reverse();
-  // right at the first try in the tasks of a lesson
-  const first = p => { const k = Object.values(p.k || {}); return k.length ? [sum(k.map(x => x[0])), sum(k.map(x => x[1]))] : [p.r, p.n]; };
+  const first = Diary.first;
+  // it is known which words were said and which were typed
+  const voiced = p => p.x != null;
   const works = () => S.past.filter(p => p.h && p.h.l.length);
   const home = p => p.h.l.reduce((a, [id, , ok, n]) => id === 'text' || id === 'talk' ? a : [a[0] + ok, a[1] + n], [0, 0]);
   // The five skills: right answers of all answers from one day to another. A phrase counts as right when no mistake was marked in it
@@ -26,7 +27,7 @@ const Stats = (() => {
   const DAT = { talk: 'речи', hear: 'слуху', gram: 'грамматике', word: 'словам', write: 'письму' };
   function skills(from, to) {
     const o = { talk: [0, 0], hear: [0, 0], gram: [0, 0], word: [0, 0], write: [0, 0] }, add = (k, ok, n) => { o[k][0] += ok; o[k][1] += n; };
-    const KIND = { choose: 'gram', pick: 'gram', fill: 'gram', fix: 'gram', translate: 'write', write: 'write' }, PART = { words: 'word', pairs: 'word', gap: 'gram', form: 'gram', build: 'gram', story: 'gram', spot: 'gram', fix: 'gram', ear: 'hear', tf: 'hear', trans: 'write' };
+    const KIND = { choose: 'gram', pick: 'gram', fill: 'gram', fix: 'gram', translate: 'write', write: 'write', chat: 'write' }, PART = { words: 'word', pairs: 'word', gap: 'gram', form: 'gram', build: 'gram', story: 'gram', spot: 'gram', fix: 'gram', ear: 'hear', tf: 'hear', trans: 'write' };
     for (const p of S.past) {
       if (p.at < from || p.at >= to) continue;
       add('talk', Math.max(0, p.s - p.b), p.s);
@@ -81,12 +82,12 @@ const Stats = (() => {
   // ---------- the tiles ----------
   // fig: a small one, its figure is all of it; of: what is counted; few: said in place of the drawing when there is too little; say: the figure and the line beside it; draw; key: the names of the
   // colours; tip: what a place of the drawing says; table: the same as a table
-  const TASK = { choose: 'Выбор ответа', pick: 'Выбор ответа', fill: 'Пропуск', translate: 'Перевод', fix: 'Исправить фразу', answer: 'Ответ на\u00a0вопрос', write: 'Письмо', draw: 'Запись от\u00a0руки' };
+  const TASK = { choose: 'Выбор ответа', pick: 'Выбор ответа', fill: 'Пропуск', translate: 'Перевод', fix: 'Исправить фразу', answer: 'Ответ на\u00a0вопрос', write: 'Письмо', draw: 'Запись от\u00a0руки', chat: 'Фразы в\u00a0чате' };
   const HOLD = ['новые', '1\u00a0день', '3\u00a0дня', 'неделя', '2\u00a0недели', 'месяц'];
   const by = p => [p.t, dm(p.at)].join(', ');
   const TILE = {
     less: { h: 'Уроков всего', fig: 1, of: () => ({ n: S.past.length, s: sum(S.past.map(p => p.sec)) }), say: d => [big([d.n, '']), `вместе это ${span(d.s)}`] },
-    loud: { h: 'Сказано вслух', fig: 1, of: () => ({ n: sum(S.past.map(p => p.e)) }), say: d => [big([d.n, '']), `${nWord(d.n, 'английское слово', 'английских слова', 'английских слов')} за\u00a0все уроки`] },
+    loud: { h: 'Сказано вслух', fig: 1, of: () => ({ n: sum(S.past.filter(voiced).map(p => p.e)), x: sum(S.past.map(p => p.x || 0)) }), say: d => [big([d.n, '']), `${nWord(d.n, 'английское слово', 'английских слова', 'английских слов')}${d.x ? `, ещё\u00a0${num(d.x)}\u00a0– письменно` : ' за\u00a0все уроки'}`] },
     gave: { h: 'Ответов дома', fig: 1, of: () => ({ n: sum(works().flatMap(p => p.h.l.map(x => x[3]))), t: works().flatMap(p => p.h.l).filter(x => x[1] && (x[0] === 'text' || x[0] === 'talk')).length }), say: d => [big([d.n, '']), d.t ? `и\u00a0${d.t} ${nWord(d.t, 'свой текст', 'своих текста', 'своих текстов')}` : 'за\u00a0всё время'] },
     sure: { h: 'Верно при повторении', fig: 1, of() { const l = Object.entries(S.days).filter(([k]) => dayAt(k) > back(30)).map(x => x[1]); return { a: sum(l.map(x => x[3])), n: sum(l.map(x => x[4])) }; }, few: d => !d.n && 'Появится после первого повторения', say: d => [big([pc(d.a, d.n), '%']), 'за\u00a030\u00a0дней'] },
     time: {
@@ -161,8 +162,8 @@ const Stats = (() => {
     },
     said: {
       h: 'Слов вслух за\u00a0урок',
-      of() { const list = last(real().filter(p => p.sec > 600), 12), l5 = list.slice(-5); return { list, v: l5.length ? Math.round(sum(l5.map(p => p.e)) / l5.length) : 0, n: l5.length }; },
-      few: d => !d.list.length && 'Появится после первого урока',
+      of() { const list = last(real().filter(p => p.sec > 600 && voiced(p) && p.e), 12), l5 = list.slice(-5); return { list, v: l5.length ? Math.round(sum(l5.map(p => p.e)) / l5.length) : 0, n: l5.length }; },
+      few: d => !d.list.length && 'Появится после первого урока вслух',
       say: d => [big([d.v, nWord(d.v, 'слово', 'слова', 'слов')]), d.n < 2 ? 'по-английски' : 'по-английски в\u00a0среднем'],
       draw(d) { return cols(d.list.map((p, i) => ({ v: [p.e], x: !i || i === d.list.length - 1 && i > 3 ? dm(p.at) : '' })), ['sc'], steps(Math.max(5, ...d.list.map(p => p.e)), CNT), num); },
       tip: (d, i) => [by(d.list[i]), [[wordsN(d.list[i].e), 'по-английски']]],
@@ -170,7 +171,7 @@ const Stats = (() => {
     },
     share: {
       h: 'Кто говорит на\u00a0уроке',
-      of() { const list = last(real().filter(p => p.e + p.u + p.w > 50), 12), l5 = list.slice(-5), me = p => p.e + p.u; return { list, v: pc(sum(l5.map(me)), sum(l5.map(p => me(p) + p.w))) }; },
+      of() { const list = last(real().filter(p => p.e + p.u > 20), 12), l5 = list.slice(-5), me = p => p.e + p.u; return { list, v: pc(sum(l5.map(me)), sum(l5.map(p => me(p) + p.w))) }; },
       few: d => !d.list.length && 'Появится после первого урока',
       say: d => [big([d.v, '%']), 'слов говоришь\u00a0ты'],
       draw: d => cols(d.list.map((p, i) => { const k = (p.e + p.u) / (p.e + p.u + p.w); return { v: [k, 1 - k], x: !i || i === d.list.length - 1 && i > 3 ? dm(p.at) : '' }; }), ['sc', 's6'], { top: 1, at: [0.5, 1] }, pct),
@@ -204,12 +205,12 @@ const Stats = (() => {
       h: 'Верно сразу', opt: [['h', 'Дома'], ['l', 'На\u00a0уроке']],
       of(o) {
         const m = {}, add = (k, a, n) => { if (!n) return; m[k] = m[k] || [0, 0]; m[k][0] += a; m[k][1] += n; };
-        if (o === 'h') for (const p of S.past) { if (p.h) for (const [id, , a, n] of p.h.l) if (id !== 'text' && id !== 'talk') add(HWK[id], a, n); } else for (const p of S.past) for (const [k, [a, n]] of Object.entries(p.k || {})) add(TASK[k], a, n);
+        if (o === 'h') for (const p of S.past) { if (p.h) for (const [id, , a, n] of p.h.l) if (id !== 'text' && id !== 'talk') add(HWK[id], a, n); } else for (const p of S.past) { for (const [k, [a, n]] of Object.entries(p.k || {})) add(TASK[k], a, n); add('Живая речь', Math.max(0, p.s - p.b), p.s); }
         const list = Object.entries(m).map(([k, [a, n]]) => ({ k, a, n })).sort((x, y) => y.a / y.n - x.a / x.n);
         return { list, v: pc(sum(list.map(x => x.a)), sum(list.map(x => x.n))) };
       },
       few: d => !d.list.length && 'Пока нет ответов',
-      say: d => [big([d.v, '%']), 'ответов с\u00a0первой попытки'],
+      say: (d, o) => [big([d.v, '%']), o === 'l' ? 'ответов и\u00a0фраз без ошибки' : 'ответов с\u00a0первой попытки'],
       draw: d => `<ol class="ss-s">${d.list.map((x, i) => `<li class="ss-i" data-i="${i}" style="--i:${i}"><b>${x.k}</b><span>${pct(x.a / x.n)}</span>${bar(x.a / x.n)}</li>`).join('')}</ol>`,
       tip: (d, i) => [d.list[i].k, [[`${d.list[i].a} из\u00a0${d.list[i].n}`, 'верно сразу']]],
       table: d => [['Задание', 'Верно сразу', 'Ответов'], d.list.map(x => [x.k, pct(x.a / x.n), num(x.n)])]

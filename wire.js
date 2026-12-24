@@ -125,7 +125,7 @@ const Wire = {
   // ---------- how it went ----------
   // rep: the report of the page. The words of the teacher, the minutes and the marks are known to the server itself
   how(L, rep) {
-    const list = L.taskLog.filter(it => it.k === 'task' && !it.open && !it.review && answered(it)), ls = L.lesson;
+    const list = L.taskLog.filter(it => it.k === 'task' && !it.open && !it.review && !it.mix && answered(it)), ls = L.lesson;
     return { id: L.wire, rep, tested: L.tested.filter(x => !x.talk).map(({ id, ok }) => ({ id, ok })), tasks: [list.filter(it => it.state === 'ok' && !it.tries).length, list.length], key: ls.key, talk: !!ls.talk, ask: ls.ask };
   },
   done(L, rep) {

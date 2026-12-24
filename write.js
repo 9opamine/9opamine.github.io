@@ -193,11 +193,11 @@ function sendType() {
   L.confused = 0;
   L.saidAt = Date.now();
   if (mode === 'fix') return sayFixed(L, x, fixing);
-  const e = addLog('s', x), m = misheard(x), c = m && m.sure ? lastDone(L, e) : null, it = L.on;
+  const e = addLog('s', x, true), m = misheard(x), c = m && m.sure ? lastDone(L, e) : null, it = L.on;
   if (L.utt) L.utt.done = true;
   if (c) say(L, () => `[${takeBack(L, m.rest, c)}]`);
   else if (isTask(it) && it.kind === 'write' && !answered(it)) { it.said = x; e.card = true; acted(L); say(L, `[The student has written this for the task on the screen. Call check first, then ${it.answer ? `compare it with the model «${it.answer}», ` : ''}praise one thing and correct at most two important mistakes with mark_mistake, one at a time.]\n${x}`); paintBoard(); }
-  else say(L, () => { autoCheck(L, x); return x; });
+  else say(L, () => { autoCheck(L, x); return x; }, null, true);
   paintCaps();
 }
 // the words the student is said to have said were heard wrong: they write what it really was
@@ -206,7 +206,7 @@ function sayFixed(L, x, line) {
   if (old === x) return;
   // a task that was marked by these words is marked again, by the right ones
   const c = L.lastCheck && L.lastCheck.log === was ? lastDone(L, null) : null;
-  if (was) was.x = x; else addLog('s', x);
+  if (was) was.x = x; else addLog('s', x, true);
   if (L.utt && L.utt.log === was) { L.utt.text = L.utt.full = x; L.utt.redo = true; }
   say(L, () => `[You misheard the student: they did not say «${old}» but «${x}». ${takeBack(L, x, c)}]`);
   paintCaps();
