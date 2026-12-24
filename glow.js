@@ -206,12 +206,13 @@ void main(){
       if (!gl) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
       this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I'], ['p']]]);
       this.ok = true;
+      canvas.style.visibility = 'hidden';
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
-      this.vis = () => { if (!document.hidden) this.start(); };
+      this.vis = () => { if (!Cover.rests(canvas)) this.start(); };
       this.lit = () => { this.col = this.want = this.now(); if (this.ready && this.at) this.draw(); };
       // on a computer the lights of the studio follow the hand a little
       this.hand = e => { if (e.pointerType === 'mouse') this.sunTo = [(e.clientX / window.innerWidth - 0.5) * 0.7, (0.5 - e.clientY / window.innerHeight) * 0.6]; };
-      document.addEventListener('visibilitychange', this.vis);
+      for (const n of ['visibilitychange', 'cover']) document.addEventListener(n, this.vis);
       document.addEventListener('theme', this.lit);
       window.addEventListener('pointermove', this.hand, { passive: true });
       this.start();
@@ -232,10 +233,7 @@ void main(){
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, small, 0);
       gl.useProgram(this.card.p);
       gl.uniform1i(this.card.u.sd, 0); gl.uniform1i(this.card.u.fd, 1); gl.uniform1i(this.card.u.wd, 2);
-      this.ready = true;
-      softly(this.c);
-      setTimeout(() => { const b = this.ok && this.box(); if (b) b.classList.add('gl'); }, 420);
-      return true;
+      return this.ready = true;
     }
     // the page is told that the light is drawn, wherever in it the canvas stands now
     box() { return this.c.closest('.cab') || this.c.parentElement; }
@@ -283,20 +281,26 @@ void main(){
     }
     // out of sight it rests
     rest(on) { this.off = on; if (on) this.stop(); else this.start(); }
-    start() { if (!this.ok || this.on || this.off || document.hidden) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); }; this.id = requestAnimationFrame(step); }
+    start() { if (!this.ok || this.on || this.off || Cover.rests(this.c)) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); this.frame(now); }; this.id = requestAnimationFrame(step); }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
     end() {
       this.stop();
       if (!this.ok) return;
       this.ok = false;
-      document.removeEventListener('visibilitychange', this.vis); document.removeEventListener('theme', this.lit); window.removeEventListener('pointermove', this.hand);
+      for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); window.removeEventListener('pointermove', this.hand);
       const x = this.gl.getExtension('WEBGL_lose_context'); if (x) setTimeout(() => x.loseContext(), 60);
     }
     frame(now) {
       if (!this.c.isConnected) return this.end();
       if (!this.at) return;
-      if (!this.ready) { if (!this.prepare()) return; this.last = 0; }
-      if (document.hidden) return this.stop();
+      if (!this.ready) {
+        if (!this.prepare()) return;
+        // the first picture is made behind the scenes
+        this.draw(); this.veil = true;
+        unveil(this.gl, this.c, () => { this.veil = false; this.last = 0; if (!this.ok) return; this.draw(); setTimeout(() => { const b = this.ok && this.box(); if (b) b.classList.add('gl'); }, 420); });
+      }
+      if (Cover.rests(this.c)) return this.stop();
+      if (this.veil) return;
       const dt = this.last ? Math.min(this.easy-- > 0 ? 0.02 : 0.3, (now - this.last) / 1000) : 0.016;
       // a weak graphics card gets fewer pixels
       if (this.last && dt < 0.09) { this.slow += ((now - this.last > 24 ? 1 : 0) - this.slow) * 0.05; if (this.slow > 0.6 && ++this.n > 40) { this.n = this.slow = 0; if (this.most > 2e5) this.most *= 0.6; } }

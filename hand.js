@@ -145,7 +145,7 @@ gl_FragColor=vec4(vec3(g),g+s*(1.-g));}`;
     // names: the steps in their order; img: where the pictures of the light are
     constructor(c, { names, src, ball }) {
       Object.assign(this, { c, names, src, D: HAND3D, tex: {}, ok: false, was: '' });
-      const g = this.g = c.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+      const how = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }, g = this.g = c.getContext('webgl2', how) || c.getContext('webgl', how);
       if (!g) return;
       c.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ok = false; });
       this.sh = new Shaders(g, [[VSH, FSH, ['B', 'Q', 'R', 'S', 'A', 'C', 'k'], ['p', 'u', 'b', 'w']], [VSP, FSP, ['R', 'S', 'k', 'T', 'glow', 'A', 'C'], ['p', 'n', 'a', 'm']]]);

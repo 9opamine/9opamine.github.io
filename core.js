@@ -39,6 +39,8 @@ const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)
 let calmNow = calmAsk.matches;
 if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => { calmNow = calmAsk.matches; });
 const calmMotion = () => calmNow;
+// A layer as large as the screen lies over the page: what draws under it rests until the layer is gone. rests(c): is it so for this canvas
+const Cover = { on: false, set(v) { if (v !== this.on) { this.on = v; document.dispatchEvent(new Event('cover')); } }, rests: c => document.hidden || (Cover.on && !(c && c.closest('.lg'))) };
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const SPRING = window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0,1)') ? 'linear(0,.0105,.0399 2.2%,.1501,.3021 7.6%,.6413 14.9%,.7717 18.5%,.8743 22.3%,.9477 26.3%,.9955 30.6%,1.0213 35.3%,1.0294 41.3%,1.0246 48.6%,1.0052 69.3%,1)' : EASE;
 const move = (el, frames, o) => { if (!el || !el.animate || calmMotion()) return null; try { return el.animate(frames, { easing: EASE, duration: 420, ...o }); } catch { return null; } };
@@ -71,6 +73,18 @@ class Shaders {
 }
 // what a card has drawn for the first time comes softly, unless something else moves it already
 const softly = c => { if (!c.getAnimations || !c.getAnimations().length) move(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: 'ease-out' }); };
+// The first picture of a program takes the card long, and a canvas that is seen makes the whole page wait for it. So a canvas stays
+// hidden until the card has done its work. whenDrawn: calls back then; unveil: shows a canvas that was hidden for this reason
+const whenDrawn = (gl, done) => {
+  const f = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null, t = performance.now(), look = () => {
+    if (f && !gl.isContextLost() && gl.getSyncParameter(f, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - t < 5000) return void setTimeout(look, 20);
+    if (f) gl.deleteSync(f);
+    done();
+  };
+  gl.flush();
+  setTimeout(look, 20);
+};
+const unveil = (gl, c, done) => whenDrawn(gl, () => { c.style.visibility = ''; softly(c); if (done) done(); });
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
@@ -90,7 +104,7 @@ const Nav = {
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#owner' && inside()) return void openOwner();
-    if (h === '#privacy' || h === '#terms') return void openLegal(h.slice(1));
+    if (/^#(?:privacy|terms|contact)$/.test(h)) return void openLegal(h.slice(1));
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score|theory)$/.test(h) && inside()) return Cab.open('plan');

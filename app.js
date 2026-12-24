@@ -68,8 +68,9 @@ function openOwner() {
   if (!mine) renderHome();
   openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
 }
-// what is kept and how the school works: a layer over the page that is open. The links to it are plain ones: #privacy, #terms
-const openLegal = k => Promise.all([loadStyle('legal.css'), loadScript('legal.js')]).then(() => Legal.open(k), () => { if (!S.screen) renderHome(); noNet(); });
+// what is kept, how the school works, a letter to it: a layer over the page that is open. The links to it are plain ones: #privacy,
+// #terms, #contact. The letter takes its field and its words about errors from the way in
+const openLegal = k => Promise.all([loadStyle('legal.css'), loadEnter().then(() => loadScript('legal.js'))]).then(() => Legal.open(k), () => { if (!S.screen) renderHome(); noNet(); });
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
@@ -351,7 +352,7 @@ window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) Live.close();
 const Keyb = {
   ios: CSS.supports('-webkit-touch-callout', 'none'), h: 0, top: 0, want: '', t: 0, k: 0, from: null, own: false,
   typed: x => !!x && (x.tagName === 'TEXTAREA' || (x.tagName === 'INPUT' && !/^(?:button|checkbox|radio|range|file)$/.test(x.type))),
-  page: x => x && x.closest && x.closest('.ent,.hs,.call'),
+  page: x => x && x.closest && x.closest('.ent,.hs,.call,.lg'),
   id: () => window.innerWidth > window.innerHeight ? 'kbl' : 'kbp',
   // mid: what is to be done when everything has its new place and nothing moves yet
   put(h, top = 0, mid = null) {

@@ -409,7 +409,7 @@ function paintBoard() {
       tails(el);
       move(el, [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: cur ? 120 : 200, fill: 'backwards' });
       // the first time a drawing comes to life on its own, later when the student asks for it
-      if (it.k === 'theory' && !it.seen) { it.seen = true; Fig.play(el, cur ? 460 : 540); }
+      if (it.k === 'theory') { if (it.seen) Fig.free(el); else { it.seen = true; Fig.play(el, cur ? 460 : 540); } }
     }
   }
   // a task to write brings the field with it, and the field leaves with the task

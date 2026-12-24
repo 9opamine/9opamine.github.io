@@ -106,11 +106,56 @@
     if (b) b.click();
   }
 
+  // ---------- the words ----------
+  // the words of one topic; [the word, its translation, how its letters lie when it is taken apart]
+  const WORDS = [['beach', 'пляж', [3, 1, 4, 0, 2]], ['plane', 'самолёт', [2, 4, 0, 3, 1]], ['hotel', 'гостиница', [4, 2, 0, 1, 3]], ['ocean', 'океан', [1, 3, 4, 0, 2]]];
+  const pw = document.createElement('div');
+  pw.className = 'pw';
+  pw.innerHTML = `<div class="pw-l"><i class="en-p"></i><div class="pw-t"><b>Путешествия</b><span></span></div><div class="pw-w"><div class="pw-v">${'<i></i>'.repeat(5)}</div><b lang="en"></b><p></p></div><div class="pw-k">${'<i></i>'.repeat(7)}</div></div><div class="pw-b" lang="en"></div><div class="pw-g">Дальше</div>`;
+  const words = () => { if (!pw.isConnected) document.body.append(pw); pw.classList.add('on'); return pw; };
+  async function word(w, i) {
+    const [en, ru, mix] = WORDS[i], q = s => w.querySelector(s), b = q('.pw-w b'), k = q('.pw-b'), n = en.length, dots = q('.pw-k').children;
+    q('.pw-t span').textContent = `${i + 1}\u00a0из\u00a07`;
+    q('.pw-g').classList.remove('on');
+    b.innerHTML = [...en].map(c => `<i><u>${c}</u></i>`).join('');
+    q('.pw-w p').textContent = ru;
+    k.style.setProperty('--n', n);
+    k.innerHTML = mix.map(j => `<i class="no"><u>${en[j]}</u></i>`).join('');
+    // it falls into its place and is said aloud
+    [...b.children].forEach((x, j) => move(x, [{ opacity: 0, transform: `translate3d(0,-78px,0) rotate(${(j % 2 ? 1 : -1) * 16}deg)` }, { opacity: 1, offset: 0.24 }, { opacity: 1, transform: 'none' }], { duration: 820, delay: j * 55, easing: SPRING, fill: 'backwards' }));
+    move(q('.pw-w p'), [{ opacity: 0, transform: 'translate3d(0,9px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 420, fill: 'backwards' });
+    await wait(0.55);
+    [...q('.pw-v').children].forEach((x, j) => move(x, [0.2, 0.9, 0.35, 1, 0.45, 0.8, 0.2].map((v, m) => ({ transform: `scaleY(${Math.max(0.2, v * (0.6 + 0.4 * Math.sin(j * 1.7 + m)))})` })), { duration: 900, easing: 'ease-in-out' }));
+    await wait(1.35);
+    // from its place to that of the same letter: b above, k below
+    const fly = (from, to, ms, up) => {
+      const a = from.getBoundingClientRect(), z = to.getBoundingClientRect(), u = to.firstElementChild, s = parseFloat(getComputedStyle(from).fontSize) / parseFloat(getComputedStyle(to).fontSize);
+      from.classList.add('no'); to.classList.remove('no');
+      move(u, [{ transform: `translate3d(${a.left + a.width / 2 - z.left - z.width / 2}px,${a.top + a.height / 2 - z.top - z.height / 2}px,0) scale(${s})` }, { transform: 'none' }], { duration: ms, easing: up ? SPRING : EASE });
+    };
+    mix.forEach((j, m) => setTimeout(() => { if (name === 'words') fly(b.children[j], k.children[m], 620); }, m * 50));
+    await wait(1.15);
+    for (let j = 0; j < n; j++) {
+      const t = k.children[mix.indexOf(j)];
+      press(t);
+      await wait(0.1);
+      fly(t, b.children[j], 520, true);
+      await wait(0.2);
+    }
+    await wait(0.3);
+    dots[i].classList.add('on');
+    q('.pw-g').classList.add('on');
+    await wait(0.75);
+    press(q('.pw-g'));
+    await wait(0.3);
+  }
+
   // ---------- the parts of the lesson ----------
   const L0 = () => S.L;
   // from any place to the beginning of a part, without a jump: cards leave, the light comes back
   function clean(keep) {
     const L = S.L;
+    pw.classList.remove('on');
     mouth = null;
     if (L.turn && !L.turn.done) { if (Snd.at(L.turn) > 1) stopTurn(L, L.turn); else dropTurn(L, L.turn); }
     L.fx = [];
@@ -122,8 +167,13 @@
     if (!keep) { L.view = []; L.desk = []; L.front = L.on = null; L.wins = []; }
     paintBoard(); paintCaps(); paintTasks();
   }
-  // a rule short enough for the phone in the hand
-  const table = tableCard(PACK.table), rule = ruleCard({ title: 'Past Simple: о прошлом', lines: ['Обычные глаголы: work → worked', 'Неправильные: go → went, see → saw'], example: 'Last weekend I went to the cinema and saw a new film.', hook: '' });
+  // the parts of a theory: their drawings are made before the eyes of the student, see figure.js
+  const TH = [
+    ['Past Simple – это вчера', 'time', '.-2.4 We *went* to the park; .-1 We *saw* a film', ''],
+    ['Вопрос начинается с\u00a0did', 'order', 'They *went* home. > [Did] they *go* home?', 'Они ушли домой?'],
+    ['Неправильные глаголы меняются целиком', 'turn', 'go > *went*; see > *saw*; buy > *bought*', '']
+  ], drawn = Promise.all([loadStyle('figure.css'), loadScript('figure.js')]);
+  const part = (i, off) => { const [title, k, f, ru] = TH[i]; show(S.L, { k: 'theory', part: i + 1, of: TH.length, title, f: { k, s: f }, ru, x: [] }, off); };
   const newLesson = () => { const L = S.L; L.taskLog = []; L.right = L.wrong = 0; L.lastCheck = null; };
   const PARTS = {
     // only a talk: the light of the teacher and the captions
@@ -146,59 +196,53 @@
         await says('Lovely! So, how was your weekend? Tell me one more thing.');
       }
     },
-    // the rule and the table come with the words about them
-    async rule() {
+    // the theory: a drawing comes with the words about it
+    async theory() {
       clean();
       setStage(L0(), 'demo');
       paintStages();
+      await drawn;
       for (;;) {
-        await says('Правило: о прошлом говорим went, saw, bought.', { 'правило': () => card(rule, 0) });
-        await wait(0.5);
-        await says('А вот таблица. Go, went. See, saw.', { 'таблица': s => card(table, s) });
-        await wait(0.35); await answers('I went, I saw.');
-        await says('Perfect! And what is buy in the past?');
-        await wait(0.45); await answers('Bought.');
-        await says('Yes! I bought, you bought, she bought. Очень хорошо.');
-        await wait(2);
+        await says('Всё это было вчера. We went, we saw.', { 'всё': s => part(0, s) });
+        await wait(0.6); await answers('We went to the park.');
+        await says('Отлично! А\u00a0в вопросе вперёд выходит did.', { 'а': s => part(1, s) });
+        await wait(0.8); await answers('Did they go home?');
+        await says('Yes, they did! И\u00a0ещё три глагола: go, see, buy.', { 'и': s => part(2, s) });
+        await wait(0.6); await answers('Went, saw, bought.');
+        await says('Perfect!');
+        await wait(1.6);
       }
     },
-    // an answer said aloud goes into the gap by itself
+    // a mistake is put right at once, and a task on it follows: the answer said aloud goes into the gap by itself
     async task() {
       clean();
       setStage(L0(), 'demo');
       for (;;) {
         newLesson();
-        await says('Last Sunday I ___ to the park.', { last: () => task(0, 0) });
-        await wait(0.3); await answers('Went.');
-        await says('Exactly! Last Sunday, so it is went.');
-        await wait(0.4);
+        await says('And on Sunday?');
+        await answers('I goed to the park.');
+        await wait(0.35);
+        await says('Почти! Go, went: так меняется этот глагол.', { 'почти': s => show(L0(), { k: 'fix', said: 'I goed to the park.', correct: 'I went to the park.', note: 'Неправильный глагол: go → went' }, s) });
+        await wait(1);
+        await says('Проверим. Last Sunday I ___ to the park.', { last: s => task(0, s) });
+        await wait(0.4); await answers('I went to the park.');
+        await says('Exactly! Went.');
+        await wait(0.5);
         await says('We ___ a great film last night.', { we: s => task(1, s) });
         await wait(0.3); await answers('We saw a great film.');
         await says('Yes, saw! You are doing really well.');
-        await wait(2.4);
+        await wait(2.2);
+        clean();
       }
     },
-    // the notebook is open, and the lesson writes in it: a rule, the words, a mistake that was put right
-    async notes() {
-      clean('notes');
-      const L = L0();
-      setStage(L, 'demo');
-      paintStages();
-      const words = wordsCard(PACK.words), wrong = { k: 'fixes', title: KIND.fixes, list: [{ said: 'I goed to the park', correct: 'I went to the park.', note: 'Неправильный глагол: go → went' }, { said: 'We see a film yesterday', correct: 'We saw a film yesterday.', note: 'Вчера уже прошло: see → saw' }] };
-      const add = async (it, sec) => { note(it); await wait(sec); };
+    // new words: a word comes, falls apart into letters, and the student puts it together again
+    async words() {
+      if (mouth) mouth = null;
+      const w = words();
       for (;;) {
-        L.notes = []; S.notes = []; L.nopen = undefined;
-        note({ ...table });
-        paintBoard(); paintNotes();
-        if (drawerTab() !== 'notes') openDrawer('notes');
-        await wait(1.1);
-        await add({ ...rule }, 2.6);
-        await add({ ...words }, 2.6);
-        await add({ ...wrong }, 3.4);
-        await tap('#drawer .nc:nth-child(3) h3 button');
-        await wait(3.2);
-        closeDrawer();
-        await wait(0.7);
+        for (const x of w.querySelectorAll('.on')) x.classList.remove('on');
+        for (let i = 0; i < WORDS.length; i++) await word(w, i);
+        await wait(1.6);
       }
     }
   };
@@ -228,6 +272,5 @@
   document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" aria-hidden="true"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3H1zM5.4 5.700h2.400V11H5.400zM9.8 3.300h2.400V11H9.800zM14.2.8h2.400V11h-2.400z"/></svg><svg viewBox="0 0 17 12"><path d="M1.3 4.500a10.2 10.2 0 0 1 14.4 0M3.9 7.200a6.5 6.5 0 0 1 9.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="9.9" r="1.3"/></svg><svg viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.5"/><path d="M24 4.300v4.400c.9-.4 1.5-1.2 1.5-2.200s-.6-1.8-1.5-2.200z" opacity=".5"/></svg></span></div><i class="pv-home"></i>');
   begin();
   Theme.put();
-  if (window.parent !== window) window.parent.postMessage({ preview: PREVIEW }, location.origin);
-  else { window.Preview.run(true); window.Preview.go('talk'); }
+  loadStyle('preview.css').then(() => { if (window.parent !== window) window.parent.postMessage({ preview: PREVIEW }, location.origin); else { window.Preview.run(true); window.Preview.go('talk'); } });
 })();

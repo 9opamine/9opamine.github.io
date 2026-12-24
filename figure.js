@@ -102,9 +102,12 @@ const Fig = {
   html(f, ru = '') { if (!f || !FIG[f.k]) return ''; const [l, h, cls = ''] = FIG[f.k](f.s); return `<div class="fg-v"><div class="fg fg-${f.k}${cls ? ' ' + cls : ''}" style="--l:${+l.toFixed(1)}">${h}</div>${ru ? `<p class="fg-ru">${txt(ru)}</p>` : ''}</div>`; },
   // ---------- the motion ----------
   stop(el) { for (const a of el._fg || []) a.cancel(); el._fg = []; },
+  // words that do not reach the dashed line of a moment need no ground of their own over it
+  free(el) { const m = [...el.querySelectorAll('.fg-m')].map(x => x.getBoundingClientRect().left); if (m.length) for (const s of el.querySelectorAll('.fg-l>p>span')) { const r = s.getBoundingClientRect(); s.classList.toggle('off', !m.some(x => x > r.left - 9 && x < r.right + 9)); } },
   // the drawing begins at once or after a while; ms: how long it takes
   play(box, wait = 0) {
     const v = box && (box.classList.contains('fg-v') ? box : box.querySelector('.fg-v')), el = v && v.querySelector('.fg');
+    if (v) this.free(v);
     if (!el || calmMotion() || !el.animate) return 0;
     this.stop(v);
     const run = v._fg, k = (el.className.match(/fg-(\w+)/) || [])[1], go = (n, f, t, ms, ease = EASE) => { if (n) run.push(n.animate(f, { duration: ms, delay: wait + t, easing: ease, fill: 'backwards' })); };
@@ -139,6 +142,7 @@ const Fig = {
         const d = $$('.d', l), s = $('.b,.v', l);
         d.forEach((n, i) => pop(n, t + i * 90));
         if (s) grow(s, t, 720);
+        go($('p>span', l), [{ opacity: 0 }, { opacity: 1 }], t + (s ? 260 : 120), 160);
         enter($('p', l), t + (s ? 260 : 120));
         t += s ? 880 : 520 + d.length * 60;
       }

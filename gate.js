@@ -55,6 +55,7 @@ void main(){
   setup() {
     const gl = this.gl = this.c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return false;
+    this.c.style.visibility = 'hidden';
     this.sh = new Shaders(gl, [[Dither.VERT, Dither.FIELD, ['V', 'S', 'C', 'Q', 'T', 'LV', 'BL', 'Y']], [Dither.VERT, Dither.DOTS, ['F', 'V', 'P', 'I']]]);
     this.tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
@@ -69,7 +70,6 @@ void main(){
     if (!made) return false;
     [this.field, this.dots] = made;
     this.sh = null;
-    softly(this.c);
     return this.ready = true;
   }
   // four colours with their strength, from the faintest dots to the brightest
@@ -94,7 +94,7 @@ void main(){
     requestAnimationFrame(step);
   }
   frame(now) {
-    if (!this.ready && !this.prepare()) return;
+    if (this.veil || (!this.ready && !this.prepare())) return;
     const { gl, c } = this, cw = c.clientWidth, ch = c.clientHeight, dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.033;
     this.last = now;
     if (!cw || !ch || !this.ok) return;
@@ -138,6 +138,7 @@ void main(){
     gl.uniform4fv(d.u.P, this.pal.flat());
     gl.uniform1f(d.u.I, 0.8);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (this.c.style.visibility) { this.veil = true; unveil(gl, this.c, () => { this.veil = false; this.last = 0; }); }
   }
   end() { this.on = false; if (!this.ok) return; this.ok = false; document.removeEventListener('visibilitychange', this.vis); const x = this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
 }

@@ -50,6 +50,16 @@ const Acc = {
   },
   // a request of anybody
   async ask(name, body = {}) { try { return await this.send(name, body); } catch { return { err: 'net' }; } },
+  // a request that costs the sender a little work first: about whom it is, and what is asked
+  async toil(name, mail, body) {
+    for (let i = 0; i < 2; i++) {
+      const h = await this.ask('hello');
+      if (h.err) return h;
+      const r = await this.ask(name, { mail, work: { c: h.work.c, n: await Wire.count(`${h.work.c}:${mail}:`, h.work.bits) }, ...body });
+      if (r.err !== 'work') return r;
+    }
+    return { err: 'server' };
+  },
   // a request of this student
   async call(name, body = {}, last = false) {
     if (!this.s) return { err: 'out' };

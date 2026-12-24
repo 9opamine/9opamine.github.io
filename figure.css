@@ -33,6 +33,7 @@
 .fg-l>p{display:grid;line-height:1.3}
 /* the words cover the dashed line of a moment that runs behind them */
 .fg-l>p>span{position:relative;left:var(--x);transform:translateX(calc(var(--x)*-1));justify-self:start;max-width:100%;background:var(--fbg,var(--bg));box-shadow:0 0 .3em .3em var(--fbg,var(--bg))}
+.fg-l>p>.off{background:none;box-shadow:none}
 .fg-l>div{position:relative;height:.62em;margin-top:.34em}
 .fg-l i{position:absolute;top:0;height:.62em;border-radius:.31em;background:var(--fa,var(--acc))}
 .fg-l .d{width:.62em;margin-left:-.31em}
