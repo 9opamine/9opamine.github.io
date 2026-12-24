@@ -352,7 +352,7 @@ window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) Live.close();
 const Keyb = {
   ios: CSS.supports('-webkit-touch-callout', 'none'), h: 0, top: 0, want: '', t: 0, k: 0, from: null, own: false,
   typed: x => !!x && (x.tagName === 'TEXTAREA' || (x.tagName === 'INPUT' && !/^(?:button|checkbox|radio|range|file)$/.test(x.type))),
-  page: x => x && x.closest && x.closest('.ent,.hs,.call,.lg'),
+  page: x => x && x.closest && x.closest('.ent,.hs,.hw,.call,.lg'),
   id: () => window.innerWidth > window.innerHeight ? 'kbl' : 'kbp',
   // mid: what is to be done when everything has its new place and nothing moves yet
   put(h, top = 0, mid = null) {

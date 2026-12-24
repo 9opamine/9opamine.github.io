@@ -14,7 +14,7 @@ function swapText(el, x, still = false, z = null) {
   // «|» ends a line, and what stands after it is strong
   const words = (x, calm) => { const s = document.createElement('span'); let n = 0; s.className = 'sx' + (calm ? ' still' : ''); s.innerHTML = hang(x).split('|').map((l, k) => l && l.split(' ').map(w => `<i${k ? ' class="b"' : ''} style="--w:${n++}">${esc(w)}</i>`).join(' ')).filter(Boolean).join(' <br>'); return s; };
   // the words that have come with the page go in the same way
-  if (el._x == null && el.firstChild && !el.querySelector('.sx')) { el._x = el.textContent; if (el._x === x) return; el.replaceChildren(words(el._x, true)); }
+  if (el.firstChild && !el.querySelector('.sx')) { el._x = el.textContent; if (el._x === x) return; el.replaceChildren(words(el._x, true)); }
   const was = el.querySelector('.sx:not(.go)'), calm = still || el._x == null || calmMotion(), s = words(x, calm);
   el._x = x;
   for (const o of el.querySelectorAll('.sx.go')) o.remove();
@@ -82,7 +82,7 @@ const SECT = [
 const whenOf = at => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Сегодня' : d === 1 ? 'Вчера' : fmtDate(at); };
 const minOf = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`;
 // the parts of a homework, as every screen calls them
-const HWK = { words: 'Слова', build: 'Порядок слов', story: 'История', ear: 'Диктант', fix: 'Свои ошибки', trans: 'Перевод', text: 'Свой текст', talk: 'Рассказ вслух' };
+const HWK = { gap: 'Верное слово', pairs: 'Пары', words: 'Слова', tf: 'Верно или нет', ear: 'Диктант', story: 'История', form: 'Нужная форма', spot: 'Найди ошибку', fix: 'Свои ошибки', build: 'Порядок слов', trans: 'Перевод', text: 'Свой текст', talk: 'Рассказ вслух' };
 
 // ---------- parts ----------
 // Every page is made of the same rows: the name on the left, how it stands on the right, both on one line down the whole page.

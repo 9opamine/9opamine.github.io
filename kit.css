@@ -1,8 +1,8 @@
 /* The common pieces of the sign-in, the first talk and the pages of a student. On a grey ground lie panels and capsules of a few
    fixed sizes with the same gap between them; one of them is alive with light. Everything that is pressed is one of these. */
-.ent,.cab{--gd:#efeff3;--k1:#fff;--k2:rgba(11,11,13,.055);--k3:rgba(11,11,13,.1);--u:1px;--m:10px;--gp:8px;--h:62px;--hh:46px;--rad:44px;--fc:var(--k1);--t1:clamp(37px,11.6vw,50px);--t2:clamp(33px,10.4vw,44px);--t3:clamp(29px,8.8vw,37px);--t4:clamp(25px,7.4vw,31px);
+.ent,.cab,.hw{--gd:#efeff3;--k1:#fff;--k2:rgba(11,11,13,.055);--k3:rgba(11,11,13,.1);--u:1px;--m:10px;--gp:8px;--h:62px;--hh:46px;--rad:44px;--fc:var(--k1);--t1:clamp(37px,11.6vw,50px);--t2:clamp(33px,10.4vw,44px);--t3:clamp(29px,8.8vw,37px);--t4:clamp(25px,7.4vw,31px);
 --eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.07),0 6px 16px -8px rgba(11,11,13,.25)}
-[data-theme=dark] :is(.ent,.cab){--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--k3:rgba(255,255,255,.15);--eb:rgba(16,14,24,.42);--es:inset 0 1px .5px rgba(255,255,255,.5),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(255,255,255,.09),0 0 0 .75px rgba(0,0,0,.4)}
+[data-theme=dark] :is(.ent,.cab,.hw){--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--k3:rgba(255,255,255,.15);--eb:rgba(16,14,24,.42);--es:inset 0 1px .5px rgba(255,255,255,.5),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(255,255,255,.09),0 0 0 .75px rgba(0,0,0,.4)}
 
 /* the panel of light before the graphics card draws it, or instead of it */
 .en-p{border-radius:var(--rad);transition:opacity .4s;background:radial-gradient(70% 60% at 10% 6%,#8fd4ff 0,transparent 70%),radial-gradient(70% 60% at 94% 10%,#6f86ff 0,transparent 70%),radial-gradient(80% 60% at 86% 98%,#70dbf7 0,transparent 70%),radial-gradient(70% 60% at 8% 94%,#cda2ff 0,transparent 70%),#92b0ff}
@@ -105,10 +105,10 @@
 .qa-age.set{color:var(--ink)}
 
 /* a small phone */
-@media (max-width:374px){.ent,.cab{--h:56px;--hh:42px;--gp:7px}.en-s button{font-size:13px}.en-i input{font-size:16px}.en-v{height:48px}}
+@media (max-width:374px){.ent,.cab,.hw{--h:56px;--hh:42px;--gp:7px}.en-s button{font-size:13px}.en-i input{font-size:16px}.en-v{height:48px}}
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
-.ent,.cab{--m:14px;--gp:10px;--h:66px;--hh:48px;--rad:48px;--t1:72px;--t2:64px;--t3:54px;--t4:44px}
+.ent,.cab,.hw{--m:14px;--gp:10px;--h:66px;--hh:48px;--rad:48px;--t1:72px;--t2:64px;--t3:54px;--t4:44px}
 .en-h{font-size:clamp(48px,8.4vw,66px)}
 .en-a{margin-top:14px;font-size:18px}
 .qa-l button{font-size:19px}
@@ -117,7 +117,7 @@
 }
 /* a computer: every size follows the window */
 @media (min-width:900px) and (min-height:520px){
-.ent,.cab{--u:clamp(.9px,min(100vw/1440,100vh/860),1.9px);--m:calc(12*var(--u));--gp:calc(9*var(--u));--h:calc(64*var(--u));--hh:calc(48*var(--u));--rad:calc(44*var(--u));--pad:calc(38*var(--u));--t1:calc(84*var(--u));--t2:calc(74*var(--u));--t3:calc(62*var(--u));--t4:calc(50*var(--u))}
+.ent,.cab,.hw{--u:clamp(.9px,min(100vw/1440,100vh/860),1.9px);--m:calc(12*var(--u));--gp:calc(9*var(--u));--h:calc(64*var(--u));--hh:calc(48*var(--u));--rad:calc(44*var(--u));--pad:calc(38*var(--u));--t1:calc(84*var(--u));--t2:calc(74*var(--u));--t3:calc(62*var(--u));--t4:calc(50*var(--u))}
 .en-b{width:calc(50*var(--u));height:calc(50*var(--u))}
 .en-b svg{width:calc(21*var(--u));height:calc(21*var(--u))}
 .en-s{width:100%;height:calc(50*var(--u));border-radius:calc(25*var(--u))}
@@ -146,7 +146,7 @@
 }
 /* a phone on its side */
 @media (min-width:560px) and (max-height:519px){
-.ent,.cab{--m:8px;--h:50px;--hh:38px;--gp:6px;--rad:32px}
+.ent,.cab,.hw{--m:8px;--h:50px;--hh:38px;--gp:6px;--rad:32px}
 .en-b{width:44px;height:44px}
 .en-s{width:100%;height:44px}
 .en-h{font-size:27px}
