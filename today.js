@@ -19,7 +19,7 @@ const Today = {
   // ---------- the tiles ----------
   // o: { act, v, sub: where it leads, say: the same in words, html, cls, x: other buttons }
   tile: (id, name, o) => `<section class="ds-t${o.cls ? ' ' + o.cls : ''}" data-c="${id}"${o.css ? ` style="${o.css}"` : ''}><h2>${name}</h2>${o.act ? `<button class="ds-b" type="button" data-act="${o.act}" data-v="${esc(o.v || '')}"${o.sub ? ` data-sub="${o.sub}"` : ''} aria-label="${o.say}"><i>${IC.arrow}</i></button>` : o.x || ''}${o.html}</section>`,
-  num: (n, words, unit = '') => `<p class="ds-n"><b>${n}${unit ? `<i>${unit}</i>` : ''}</b><span>${words}</span></p>`,
+  num: (n, words, unit = '') => `<p class="ds-n"><b style="${airOf(n)}">${n}${unit ? `<i>${unit}</i>` : ''}</b><span>${words}</span></p>`,
   foot: (name, k, n, hue) => `<div class="ds-f"${hue == null ? '' : ` data-hue="${hue}"`}>${name ? `<p class="ds-s">${name}</p>` : ''}<i class="ds-k" style="--n:${n};--k:${k}"></i></div>`,
   wait: (id, name) => `<section class="ds-t wait" data-c="${id}" aria-hidden="true"><h2>${name}</h2></section>`,
   // days in a row, over this week. The day that is touched says how long it was

@@ -336,8 +336,8 @@ function boardHTML(it, copy) {
         + (show && fin && !fill && !opts ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
     }
     case 'ink': return `${padHTML}<button class="ib sm pd-x" data-act="ink-close" aria-label="Убрать лист" title="Убрать лист">${IC.x}</button>`;
-    case 'level': return `<p class="lv">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
-    case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : txt(w.ru).replace(/\S*$/, x => `<span class="nw">${x}${waddHTML(w.en, w.ru)}</span>`)]), ' ax wd');
+    case 'level': return `<p class="lv" style="${airOf(it.level)}">${esc(it.level)}</p>${it.strengths ? `<p class="can">${txt(it.strengths)}</p>` : `<p class="can">${LV_NAME[it.level] || ''}</p>`}`;
+    case 'words': return rowsHTML(it.words.map(w => [esc(w.en), copy ? txt(w.ru) : `<span>${txt(w.ru)}</span>${waddHTML(w.en, w.ru)}`]), ' ax wd');
     case 'fix': return `<p class="was">${esc(it.said)}</p><p class="tp">${esc(it.correct)}</p>${it.note ? `<p class="note">${txt(it.note)}</p>` : ''}`;
     case 'fixes': return rowsHTML(it.list.slice(-4).map(m => [`<s>${esc(m.said)}</s>`, esc(m.correct)]), ' ax');
     case 'goal': return `<p class="can big">${txt(it.goal)}</p>`;

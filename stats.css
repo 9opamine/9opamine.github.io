@@ -13,7 +13,7 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 .ss-h h2{font-size:calc(17*var(--z));line-height:1.25;font-weight:520;letter-spacing:-.034em}
 .ss-o{display:flex;gap:calc(14*var(--z))}
-.ss-o button{position:relative;font-size:calc(15*var(--z));line-height:1.3;font-weight:500;letter-spacing:-.024em;white-space:nowrap;color:rgb(from var(--ink) r g b/.34);transition:color .3s}
+.ss-o button{position:relative;font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;font-weight:500;letter-spacing:-.024em;white-space:nowrap;color:rgb(from var(--ink) r g b/.34);transition:color .3s}
 .ss-o button::after{content:"";position:absolute;inset:-12px -7px}
 .ss-o [aria-pressed=true]{color:var(--ink)}
 /* the figure and what it means */
@@ -22,7 +22,7 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss-v i{margin:0 .42em 0 .3em;font-style:normal;font-size:.5em;font-weight:420;letter-spacing:-.045em}
 .ss-v .p{margin-left:.12em}
 .ss-v i:last-child{margin-right:0}
-.ss-v span{font-size:calc(15*var(--z));line-height:1.3;letter-spacing:-.018em;color:var(--ink2)}
+.ss-v span{font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;letter-spacing:-.018em;color:var(--ink2)}
 .ss-e{max-width:23em;margin-top:calc(9*var(--z));font-size:calc(16*var(--z));line-height:1.4;letter-spacing:-.018em;color:var(--ink2);text-wrap:pretty}
 .ss-c{position:relative;flex:1 1 auto;display:flex;flex-direction:column;margin-top:calc(17*var(--z));border-radius:10px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .ss-c:focus{outline:0}
@@ -39,7 +39,7 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss-g{position:relative;flex:1 1 auto;min-height:calc(148*var(--z))}
 .ss-g::after{content:"";position:absolute;left:0;right:var(--gr);bottom:0;height:1px;background:rgb(from var(--ink) r g b/.16)}
 .ss-g>i{position:absolute;left:0;right:var(--gr);bottom:calc(var(--y)*100%);height:1px;background:rgb(from var(--ink) r g b/.08)}
-.ss-g u{position:absolute;right:calc(0px - var(--gr));top:0;font-style:normal;text-decoration:none;font-size:calc(12*var(--z));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3);transform:translate3d(0,-50%,0);font-variant-numeric:tabular-nums}
+.ss-g u{position:absolute;right:calc(0px - var(--gr));top:0;font-style:normal;text-decoration:none;font-size:max(11.2px,calc(12*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3);transform:translate3d(0,-50%,0);font-variant-numeric:tabular-nums}
 .ss-b{position:absolute;inset:0 var(--gr) 0 0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
 .ss-b .ss-i{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0}
 /* a column, its parts lie one over another */
@@ -47,10 +47,10 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss-a b{flex:var(--p) 1 0;min-height:2px;border-radius:1px;background:var(--c)}
 .ss-a .e{border-radius:4px 4px 1px 1px}
 .in .ss-a{transform:none;transition:transform .9s calc(var(--i)*14ms) cubic-bezier(.2,.85,.2,1),opacity .2s}
-.ss-b em{position:absolute;left:50%;bottom:calc(var(--h)*100% + 5px);font-style:normal;font-size:calc(14*var(--z));line-height:1;font-weight:500;letter-spacing:-.02em;transform:translate3d(-50%,0,0);opacity:0;transition:opacity .4s calc(.35s + var(--i)*14ms);font-variant-numeric:tabular-nums}
+.ss-b em{position:absolute;left:50%;bottom:calc(var(--h)*100% + 5px);font-style:normal;font-size:max(11.2px,calc(14*var(--z)));line-height:1;font-weight:500;letter-spacing:-.02em;transform:translate3d(-50%,0,0);opacity:0;transition:opacity .4s calc(.35s + var(--i)*14ms);font-variant-numeric:tabular-nums}
 .in .ss-b em{opacity:1}
 .ss-c[data-on] .ss-b .ss-i:not(.me) .ss-a{opacity:.36}
-.ss-x{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));margin:calc(9*var(--z)) var(--gr) 0 0;font-size:calc(12*var(--z));line-height:1.2;letter-spacing:-.01em;color:var(--ink3)}
+.ss-x{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));margin:calc(9*var(--z)) var(--gr) 0 0;font-size:max(11.2px,calc(12*var(--z)));line-height:1.2;letter-spacing:-.01em;color:var(--ink3)}
 .ss-x span{justify-self:center;white-space:nowrap}
 .ss-x .l{justify-self:start}
 .ss-x .r{justify-self:end}
@@ -77,15 +77,15 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 /* days of the calendar, topics by levels, parts of the homeworks: cells, the more the deeper */
 :is(.ss-d,.ss-n,.ss-f){display:grid;gap:calc(3*var(--z));clip-path:inset(-6px 100% -6px -6px)}
 .in :is(.ss-d,.ss-n,.ss-f){clip-path:inset(-6px);transition:clip-path 1.1s cubic-bezier(.4,0,.1,1)}
-:is(.ss-d,.ss-n,.ss-f) u{align-self:center;text-decoration:none;font-size:calc(12*var(--z));line-height:1;letter-spacing:-.01em;color:var(--ink3);white-space:nowrap}
+:is(.ss-d,.ss-n,.ss-f) u{align-self:center;text-decoration:none;font-size:max(11.2px,calc(12*var(--z)));line-height:1;letter-spacing:-.01em;color:var(--ink3);white-space:nowrap}
 :is(.ss-d,.ss-n) i{aspect-ratio:1;border-radius:29%}
 .ss-d{grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:calc(24*var(--z)) repeat(var(--n),minmax(0,1fr))}
 .ss-n{gap:calc(4*var(--z));grid-template-columns:calc(23*var(--z)) repeat(12,minmax(0,1fr)) calc(22*var(--z))}
-.ss-n b{align-self:center;text-align:right;font-size:calc(14*var(--z));line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ss-n b{align-self:center;text-align:right;font-size:max(11.2px,calc(14*var(--z)));line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ss-f{gap:calc(4*var(--z));justify-content:start;grid-template-columns:max-content repeat(var(--n),minmax(0,calc(58*var(--z))))}
 .ss-f i{height:calc(23*var(--z));border-radius:calc(7*var(--z))}
-.ss-f u{padding-right:calc(12*var(--z));font-size:calc(14*var(--z));letter-spacing:-.018em;color:var(--ink)}
-.ss-f small{justify-self:center;margin-top:3px;font-size:calc(12*var(--z));line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3)}
+.ss-f u{padding-right:calc(12*var(--z));font-size:max(11.2px,calc(14*var(--z)));letter-spacing:-.018em;color:var(--ink)}
+.ss-f small{justify-self:center;margin-top:3px;font-size:max(11.2px,calc(12*var(--z)));line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3)}
 .ss-f small:first-of-type{justify-self:start}
 .ss-f small:last-of-type{justify-self:end}
 .ss .q0{background:var(--s0)}
@@ -122,7 +122,7 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 
 /* the names of the colours */
 .ss-k{display:flex;flex-wrap:wrap;gap:6px calc(18*var(--z));margin:calc(16*var(--z)) 0 0;padding:0;list-style:none}
-.ss-k li{display:flex;align-items:center;gap:7px;font-size:calc(14*var(--z));line-height:1.3;letter-spacing:-.016em;color:var(--ink2);white-space:nowrap}
+.ss-k li{display:flex;align-items:center;gap:7px;font-size:max(11.2px,calc(14*var(--z)));line-height:1.3;letter-spacing:-.016em;color:var(--ink2);white-space:nowrap}
 .ss-k i{width:10px;height:10px;border-radius:3.5px}
 .ss-k .l{width:2px;height:14px;border-radius:1px;background:var(--ink)}
 .ss-k.v{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 10px}
@@ -132,15 +132,15 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 .ss-u{display:grid;margin:0;padding:0;list-style:none}
 .ss-u li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1px 14px;padding:calc(9*var(--z)) 0;border-top:1px solid rgb(from var(--ink) r g b/.08);letter-spacing:-.02em;line-height:1.3}
 .ss-u b{font-size:calc(17*var(--z));font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
-.ss-u span{grid-row:2;font-size:calc(15*var(--z));color:var(--ink2)}
-.ss-u em{font-style:normal;font-size:calc(15*var(--z));color:var(--ink2);white-space:nowrap}
+.ss-u span{grid-row:2;font-size:max(11.2px,calc(15*var(--z)));color:var(--ink2)}
+.ss-u em{font-style:normal;font-size:max(11.2px,calc(15*var(--z)));color:var(--ink2);white-space:nowrap}
 .ss .en-v{--fc:var(--k2);width:100%;margin-top:calc(12*var(--z))}
 /* the same as a table */
 .ss-y{max-height:calc(330*var(--z));margin-top:calc(12*var(--z));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.ss-y table{width:100%;border-collapse:collapse;font-size:calc(15*var(--z));line-height:1.3;letter-spacing:-.018em}
+.ss-y table{width:100%;border-collapse:collapse;font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;letter-spacing:-.018em}
 .ss-y :is(th,td){padding:calc(10*var(--z)) 0 calc(10*var(--z)) 14px;border-top:1px solid rgb(from var(--ink) r g b/.08);font-weight:400;text-align:right;vertical-align:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ss-y :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal;text-wrap:pretty}
-.ss-y thead th{position:sticky;top:0;border:0;color:var(--ink3);font-size:calc(13.5*var(--z));background:var(--sg)}
+.ss-y thead th{position:sticky;top:0;border:0;color:var(--ink3);font-size:max(11.2px,calc(13.5*var(--z)));background:var(--sg)}
 .ss-j{justify-self:center;height:52px;margin-top:4px;padding:0 24px;border-radius:26px;font-size:16px;font-weight:480;letter-spacing:-.022em;color:var(--ink2);transition:color .25s,background-color .25s}
 /* what the place under the hand says */
 .ss-q{position:absolute;z-index:6;left:0;top:0;width:max-content;max-width:264px;padding:9px 15px 10px;border-radius:17px;background:var(--solid);color:var(--on);pointer-events:none;opacity:0;font-size:15px;line-height:1.35;letter-spacing:-.018em;transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .16s}
@@ -160,9 +160,9 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 .cab[data-s=stat]:not([data-f]) .cb-o{margin:0}
 .cab[data-s=stat]:not([data-f]) .cb-q{justify-items:start;padding:0 calc(18*var(--z)) calc(12*var(--z));text-align:left}
 .cab[data-s=stat]:not([data-f]) .en-h{max-width:none;font-size:calc(21*var(--z));line-height:1.12;letter-spacing:-.042em}
-.cab[data-s=stat]:not([data-f]) .en-a{margin-top:calc(5*var(--z));font-size:calc(15*var(--z));line-height:1.3}
+.cab[data-s=stat]:not([data-f]) .en-a{margin-top:calc(5*var(--z));font-size:max(11.2px,calc(15*var(--z)));line-height:1.3}
 .cab[data-s=stat]:not([data-f]) .cb-b{padding:0 calc(8*var(--z)) calc(8*var(--z))}
-.cab[data-s=stat]:not([data-f]) .cb-b .en-go{--h:calc(48*var(--z));--hh:calc(34*var(--z));font-size:calc(15.5*var(--z))}
+.cab[data-s=stat]:not([data-f]) .cb-b .en-go{--h:calc(48*var(--z));--hh:calc(34*var(--z));font-size:max(11.2px,calc(15.5*var(--z)))}
 .cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b{grid-template-columns:minmax(0,1fr)}
 .cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b .en-go{--gl:calc(16*var(--z));--gr:calc(48*var(--z))}
 .cab[data-s=stat]:not([data-f]) .qa-age{font-size:min(112cqh,46cqw)}

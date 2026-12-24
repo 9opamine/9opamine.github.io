@@ -183,6 +183,8 @@ const courseLevel = () => S.level === '?' ? null : S.level === 'A0' ? 'A1' : S.l
 const lastWork = () => S.history.find(h => !h.trial && (h.homework || h.hwk || h.min >= 5));
 // there is room for two columns: the same words as in the styles
 const broad = () => window.matchMedia('(min-width:900px) and (min-height:520px)').matches;
+// every large figure has some air on its left: without it the figure stands exactly under the first letter of the line above
+const AIR = { 1: 78, 2: 47, 3: 16, 8: 47, A: 16, B: 78, C: 47, f: 24 }, airOf = x => `margin-left:-${((AIR[String(x)[0]] ?? 31) / 1000).toFixed(3)}em`;
 const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
 // a few words in the voice of a teacher, one voice at a time. see(0…1): how loud it is now; done: it is over or was stopped
 const Voices = {
