@@ -17,7 +17,7 @@
 //     after = there may be several answers that are right, with | between them: the first one is shown
 //   ^ …                         why it is so, for the task over it, when the words under the drawing do not say it
 //   & …? | …?                   questions for the talk at the end
-const THEORY = {}, FIGS = ['order', 'turn', 'time', 'scale', 'place', 'nest', 'count', 'one', 'vs', 'parts', 'talk', 'not'];
+const THEORY = {}, FIGS = ['order', 'turn', 'when', 'time', 'scale', 'place', 'nest', 'count', 'one', 'vs', 'parts', 'talk', 'not'];
 const bare = x => String(x || '').replace(/[*[\]{}]/g, '').replace(/\s+/g, ' ').trim();
 function theory(lv, text) {
   const all = THEORY[lv] = {}, list = x => x.split('|').map(y => y.trim()).filter(Boolean), ways = x => { const [a, ...also] = list(x); return also.length ? { a, also } : { a }; };
@@ -52,7 +52,7 @@ const theoryRule = (T, title, n = T.parts.length) => ({ title, lines: T.parts.sl
 
 // ---------- what the teacher hears ----------
 const FIG_SAY = {
-  order: 'the words of the first line fly into their places in the next one', turn: 'one form turns into the other', time: 'a time line with a mark «сейчас» (now)', scale: 'bars, the longer the more',
+  order: 'the words of the first line fly into their places in the next one', turn: 'one form turns into the other', when: 'the same sentence at different times, the changed word turns over', time: 'a time line with a mark «сейчас» (now)', scale: 'bars, the longer the more',
   place: 'a ball and a box', nest: 'boxes one inside the other, the inner one is the more exact', count: 'on the left what can be counted, on the right what cannot', one: 'a row of dots: first any one of them, then exactly that one',
   vs: 'columns side by side', parts: 'the sentence taken apart, under each part its name', talk: 'a short dialogue', not: 'the mistake crossed out, under it the right version'
 };

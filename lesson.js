@@ -1778,28 +1778,30 @@ function newAudio() {
   try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch {}
   return ctx;
 }
+// everything a lesson knows, at its beginning. The show on the main page (preview.js) begins with the same
+const blankLesson = (lesson, trial, text) => ({
+  t: teacher(), lesson, len: trial ? 10 : LESSON, trial, first: !trial && !S.history.some(h => h.min >= 3), review: trial ? [] : S.parked.slice(0, 4),
+  level: null, strengths: '', focus: [], summary: '', homework: '', next: '',
+  // the screen: desk and on are what the teacher has put up, view and front what the student sees
+  desk: [], on: null, view: [], front: null, peek: null, fx: [], told: '', boards: [], wins: [],
+  pack: null, near: false, whyAt: 0, th: trial ? null : theoryOf(lesson.key), thAt: 0, thCards: {}, tasks: [], taskCards: {}, taskLog: [], asked: [], qCards: {}, tested: [], own: '', skipTest: false, q: 0, right: 0, wrong: 0, lastCheck: null, lastFix: null, redoT: 0,
+  mistakes: [], words: [], parked: [], notes: [], facts: [], added: [],
+  // how the lesson has changed with the student: run of right (+) or wrong (-) answers, what is asked of them, time added
+  run: 0, row: 0, ease: 0, extra: 0, swaps: 0, scenes: 0, astray: 0, proofs: [], mastery: '', wished: false,
+  // what the app has told the teacher to do next, and whether the plan has been told
+  beat: '', beats: 0, stepOk: '', deck: null, bit: null, bits: [], coming: false, leading: false, ahead: [], lastCard: null, map: null, planAt: 0, planDue: false, putNext: null, roleAt: 0, roleDone: 0, steerAt: 0, stopAsked: 0, byeOk: null,
+  // the talk
+  turn: null, fresh: true, utt: null, log: [], seq: 0, holdUntil: 0, mute: false, dropping: 0, notesTo: [], sum: '', summing: false, sumAt: 0, langAt: 0, soft: [], softAt: 0, lastSaid: '', saidAt: 0, heardAt: 0, soon: [], soonAt: 0, dueAt: 0,
+  stage: trial ? 'hello' : 'warmup', stageAt: 0, stepAt: Date.now(), nudged: [], live: false, elapsed: 0, t0: 0, tick: null, warned: trial, timeUp: false, ending: 0, finishing: 0, confused: 0,
+  lastOut: 0, lastEnd: 0, lastIn: 0, actAt: Date.now(), toolAt: 0, waitSince: 0, kicks: 0, kickAt: 0, pokes: 0, pokeAt: 0, watchAt: 0,
+  mic: !text, text, hold: !text && S.answer === 'hold', ear: null, typedAt: 0, typeOnce: false, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0
+});
 // early: what the page before the first lesson has already asked the server for
 function startLesson(early, text = S.answer === 'type') {
   if (!(text ? canHear() : canTalk())) return openVeil(sheet('dialog', 'Нужен другой браузер', NO_VOICE, '<button class="btn wide" data-act="sheet-close">Понятно</button>'));
   if (!Snd.warm) { Snd.stop(); Snd.init(newAudio()); }
   const lesson = nextLesson(), trial = lesson === TRIAL;
-  const L = S.L = {
-    t: teacher(), lesson, len: trial ? 10 : LESSON, trial, first: !trial && !S.history.some(h => h.min >= 3), review: trial ? [] : S.parked.slice(0, 4),
-    level: null, strengths: '', focus: [], summary: '', homework: '', next: '',
-    // the screen: desk and on are what the teacher has put up, view and front what the student sees
-    desk: [], on: null, view: [], front: null, peek: null, fx: [], told: '', boards: [], wins: [],
-    pack: null, near: false, whyAt: 0, th: trial ? null : theoryOf(lesson.key), thAt: 0, thCards: {}, tasks: [], taskCards: {}, taskLog: [], asked: [], qCards: {}, tested: [], own: '', skipTest: false, q: 0, right: 0, wrong: 0, lastCheck: null, lastFix: null, redoT: 0,
-    mistakes: [], words: [], parked: [], notes: [], facts: [], added: [],
-    // how the lesson has changed with the student: run of right (+) or wrong (-) answers, what is asked of them, time added
-    run: 0, row: 0, ease: 0, extra: 0, swaps: 0, scenes: 0, astray: 0, proofs: [], mastery: '', wished: false,
-    // what the app has told the teacher to do next, and whether the plan has been told
-    beat: '', beats: 0, stepOk: '', deck: null, bit: null, bits: [], coming: false, leading: false, ahead: [], lastCard: null, map: null, planAt: 0, planDue: false, putNext: null, roleAt: 0, roleDone: 0, steerAt: 0, stopAsked: 0, byeOk: null,
-    // the talk
-    turn: null, fresh: true, utt: null, log: [], seq: 0, holdUntil: 0, mute: false, dropping: 0, notesTo: [], sum: '', summing: false, sumAt: 0, langAt: 0, soft: [], softAt: 0, lastSaid: '', saidAt: 0, heardAt: 0, soon: [], soonAt: 0, dueAt: 0,
-    stage: trial ? 'hello' : 'warmup', stageAt: 0, stepAt: Date.now(), nudged: [], live: false, elapsed: 0, t0: 0, tick: null, warned: trial, timeUp: false, ending: 0, finishing: 0, confused: 0,
-    lastOut: 0, lastEnd: 0, lastIn: 0, actAt: Date.now(), toolAt: 0, waitSince: 0, kicks: 0, kickAt: 0, pokes: 0, pokeAt: 0, watchAt: 0,
-    mic: !text, text, hold: !text && S.answer === 'hold', ear: null, typedAt: 0, typeOnce: false, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0
-  };
+  const L = S.L = blankLesson(lesson, trial, text);
   if (!trial && (L.th || S.packs[packKey(lesson)])) setPack(L, S.packs[packKey(lesson)] || null);
   Live.reset();
   document.body.classList.add('in-call');

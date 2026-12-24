@@ -7,6 +7,7 @@
 //   order  He like[s] it. > Do[es] he like it?        one line under the other
 //   turn   work > work[s]; have > *has*               a row for each pair; the first row may be a head: ^ I > he, she
 //   time   * every day; .-2 we *met*; _-3..-1 a process; >-3..0 up to now; ?-2 some day; |-1 в шесть
+//   when   каждый день: We *go* home.; вчера: We *went* home.       one sentence, its verb turns over
 //   scale  always 100; never 0        place  in, on, under        nest   in: May; on: Monday; at: six
 //   count  one apple, two apples; water, money                    one    a dog {какая-то}; the dog {та самая}
 //   vs     some: I have some milk. | …; any: …                    parts  I: кто; have: помощник; *seen*: 3-я форма
@@ -51,13 +52,19 @@ const FIG = {
   time: s => {
     const it = splitBy(s, ';').map(x => { const m = /^([*._>?|])\s*(-?\d+(?:\.\d+)?)?(?:\.\.(-?\d+(?:\.\d+)?))?\s*(.*)$/.exec(x), k = m[1], a = m[2] == null ? (k === '*' ? -3 : 0) : +m[2], b = m[3] == null ? (k === '*' && m[2] == null ? 3 : a) : +m[3]; return { k, a, b, x: m[4] }; });
     const lo = Math.min(-0.7, Math.min(...it.map(i => i.a)) - 0.45), hi = Math.max(0.7, Math.max(...it.map(i => i.b)) + 0.45), at = v => +((v - lo) / (hi - lo) * 100).toFixed(2);
-    const lane = i => {
-      const x = at((i.a + i.b) / 2), l = at(i.a), r = at(i.b);
-      if (i.k === '|') return '';
-      const shape = i.k === '*' ? [...Array(Math.floor(i.b - i.a) + 1)].map((_, k) => `<i class="d" style="left:${at(i.a + k)}%"></i>`).join('') : i.k === '.' ? `<i class="d" style="left:${l}%"></i>` : i.k === '?' ? `<i class="d o" style="left:${l}%"></i>` : `<i class="${i.k === '>' ? 'v' : 'b'}" style="left:${l}%;right:${+(100 - r).toFixed(2)}%"></i>`;
-      return `<div class="fg-l"><p style="--x:${x}%"><span>${wordsOf(i.x)}</span></p><div>${shape}</div></div>`;
+    // everything lies on the line itself, and a stem leads from it to its words: whose dot it is needs no guessing
+    const ev = it.filter(i => i.k !== '|'), marks = it.filter(i => i.k === '|'), now = at(0), lane = (i, j) => {
+      // a moment in the middle of something long: the stem of the long one stands aside
+      const under = ev.some(o => o !== i && o.k === '.' && o.a >= i.a && o.a <= i.b), x = at(under ? i.a + (i.b - i.a) * 0.14 : (i.a + i.b) / 2), l = at(i.a), r = at(i.b);
+      const shape = i.k === '*' ? [...Array(Math.floor(i.b - i.a) + 1)].map((_, k) => `<i class="d" style="left:${at(i.a + k)}%"></i>`).join('') : i.k === '.' ? `<i class="d" style="left:${l}%"></i>` : i.k === '?' ? `<i class="d o" style="left:${l}%"></i>` : `<i class="${i.k === '>' ? 'v' : 'b'}${under ? ' q' : ''}" style="left:${l}%;right:${+(100 - r).toFixed(2)}%"></i>`;
+      return `<div class="fg-l" style="--r:${j + 1};--x:${x}%"><p><span>${wordsOf(i.x)}</span></p><s aria-hidden="true"></s><div>${shape}</div></div>`;
     };
-    return [30, `<div class="fg-m" style="left:${at(0)}%" aria-hidden="true"></div>${it.filter(i => i.k === '|').map(i => `<div class="fg-m u" style="left:${at(i.a)}%"></div>`).join('')}${it.map(lane).join('')}<div class="fg-ax"><i></i><b style="left:${at(0)}%;--x:${at(0)}%">сейчас</b>${it.filter(i => i.k === '|').map(i => `<b class="u" style="left:${at(i.a)}%;--x:${at(i.a)}%">${esc(i.x)}</b>`).join('')}</div>`];
+    return [30, `<div class="fg-ax" aria-hidden="true"><i style="right:${+(100 - now).toFixed(2)}%"></i><i class="n" style="left:${now}%"></i>${marks.map(i => `<u class="q" style="left:${at(i.a)}%"></u>`).join('')}<u style="left:${now}%"></u></div><div class="fg-ft">${now > 55 && !marks.some(i => at(i.a) < 45) ? '<b class="q" style="left:0;--x:0%">раньше</b>' : ''}<b style="left:${now}%;--x:${now}%">сейчас</b>${now < 45 && !marks.some(i => at(i.a) > 55) ? '<b class="q" style="left:100%;--x:100%">потом</b>' : ''}${marks.map(i => `<b class="u" style="left:${at(i.a)}%;--x:${at(i.a)}%">${esc(i.x)}</b>`).join('')}</div>${ev.map(lane).join('')}`, '', `--n:${ev.length}`];
+  },
+  // the same sentence at another time
+  when: s => {
+    const r = splitBy(s, ';').map(x => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; });
+    return [Math.max(...r.map(x => lenOf(x[1]))), r.map(([a, b], i) => `<div class="fg-r${i === r.length - 1 ? ' is' : ''}"><b>${esc(a)}</b><p>${wordsOf(b)}</p></div>`).join('')];
   },
   scale: s => {
     const r = splitBy(s, ';').map(x => { const m = /^(.*?)\s+(\d+)\s*(.*)$/.exec(x); return [`${m[1]} ${m[3]}`.trim(), +m[2]]; });
@@ -99,11 +106,11 @@ function placeSVG(k) {
 }
 
 const Fig = {
-  html(f, ru = '') { if (!f || !FIG[f.k]) return ''; const [l, h, cls = ''] = FIG[f.k](f.s); return `<div class="fg-v"><div class="fg fg-${f.k}${cls ? ' ' + cls : ''}" style="--l:${+l.toFixed(1)}">${h}</div>${ru ? `<p class="fg-ru">${txt(ru)}</p>` : ''}</div>`; },
+  html(f, ru = '') { if (!f || !FIG[f.k]) return ''; const [l, h, cls = '', more = ''] = FIG[f.k](f.s); return `<div class="fg-v"><div class="fg fg-${f.k}${cls ? ' ' + cls : ''}" style="--l:${+l.toFixed(1)}${more ? ';' + more : ''}">${h}</div>${ru ? `<p class="fg-ru">${txt(ru)}</p>` : ''}</div>`; },
   // ---------- the motion ----------
-  stop(el) { for (const a of el._fg || []) a.cancel(); el._fg = []; },
-  // words that do not reach the dashed line of a moment need no ground of their own over it
-  free(el) { const m = [...el.querySelectorAll('.fg-m')].map(x => x.getBoundingClientRect().left); if (m.length) for (const s of el.querySelectorAll('.fg-l>p>span')) { const r = s.getBoundingClientRect(); s.classList.toggle('off', !m.some(x => x > r.left - 9 && x < r.right + 9)); } },
+  stop(el) { for (const a of el._fg || []) a.cancel(); el._fg = []; for (const x of el.querySelectorAll('.fg-o')) x.remove(); },
+  // words that no stem goes behind need no ground of their own
+  free(el) { const m = [...el.querySelectorAll('.fg-l>s')].map(x => x.getBoundingClientRect().left); if (m.length) [...el.querySelectorAll('.fg-l>p>span')].forEach((s, i) => { const r = s.getBoundingClientRect(); s.classList.toggle('off', !m.slice(0, i).some(x => x > r.left - 9 && x < r.right + 9)); }); },
   // the drawing begins at once or after a while; ms: how long it takes
   play(box, wait = 0) {
     const v = box && (box.classList.contains('fg-v') ? box : box.querySelector('.fg-v')), el = v && v.querySelector('.fg');
@@ -114,6 +121,18 @@ const Fig = {
     const fade = (n, t, y = 7, ms = 420) => go(n, [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], t, ms), pop = (n, t, ms = 520) => go(n, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], t, ms, SPRING), grow = (n, t, ms = 520, o = 'left') => { if (n) { n.style.transformOrigin = o; go(n, [{ transform: 'scaleX(0)' }, { transform: 'none' }], t, ms); } };
     const fly = (n, from, t, ms = 680) => { const dx = from.offsetLeft - n.offsetLeft, dy = from.offsetTop - n.offsetTop; go(n, [{ opacity: 0, transform: `translate(${dx}px,${dy}px)` }, { opacity: 1, offset: 0.18 }, { opacity: 1, transform: 'none' }], t, ms); };
     const $$ = (q, n = el) => [...n.querySelectorAll(q)], atoms = n => $$('.fg-w,.fg-p', n);
+    // a word that changes: the old one comes down to the place of the new one and turns over into it
+    const turn = (n, old, t) => {
+      const g = document.createElement('span');
+      g.className = 'fg-o'; g.textContent = old.textContent; g.setAttribute('aria-hidden', 'true');
+      g.style.cssText = `left:${n.offsetLeft}px;top:${n.offsetTop}px`;
+      el.append(g);
+      const flat = 'perspective(9em) rotateX(0deg)', a = g.animate([{ opacity: 0, transform: `translate(${old.offsetLeft - n.offsetLeft}px,${old.offsetTop - n.offsetTop}px) ${flat}` }, { opacity: 1, offset: 0.12 }, { opacity: 1, transform: `translate(0px,0px) ${flat}`, offset: 0.62 }, { opacity: 1, transform: `translate(0px,0px) ${flat}`, offset: 0.82, easing: 'ease-in' }, { opacity: 1, transform: 'translate(0px,0px) perspective(9em) rotateX(90deg)' }], { duration: 1150, delay: wait + t, easing: EASE, fill: 'backwards' });
+      a.onfinish = () => g.remove();
+      run.push(a);
+      go(n, [{ opacity: 0, transform: 'perspective(9em) rotateX(-90deg)' }, { opacity: 1, offset: 0.02 }, { opacity: 1, transform: flat }], t + 1140, 620, SPRING);
+      return t + 1760;
+    };
     // the words of b come from the same words of a; what is new in b drops in after them. Gives back when it is over
     const pass = (a, b, t) => {
       const left = atoms(a).map(n => ({ n, p: n.classList.contains('fg-p'), k: keyOfWord(n.textContent) }));
@@ -135,18 +154,31 @@ const Fig = {
     } else if (k === 'not') {
       $$('.fg-x').forEach((x, i) => { const [a, b] = x.children, t = i * 900; const e = enter(a, t); a.style.setProperty('--on', '1'); go(a.firstChild, [{ backgroundSize: '0 1.5px' }, { backgroundSize: '100% 1.5px' }], e - 60, 420); end = pass(a, b, e + 260); });
     } else if (k === 'time') {
-      grow($('.fg-ax>i', el), 0, 700);
-      $$('.fg-ax>b,.fg-m').forEach(n => fade(n, 420, 0));
-      let t = 640;
+      $$('.fg-ax>i').forEach((n, i) => grow(n, i * 480, i ? 380 : 620));
+      $$('.fg-ax>u,.fg-ft>b').forEach(n => fade(n, 460, 0));
+      let t = 780;
       for (const l of $$('.fg-l')) {
-        const d = $$('.d', l), s = $('.b,.v', l);
-        d.forEach((n, i) => pop(n, t + i * 90));
+        const d = $$('.d', l), s = $('.b,.v', l), w = s ? 460 : 90 + d.length * 60, up = $('s', l);
+        d.forEach((n, i) => pop(n, t + i * 60));
         if (s) grow(s, t, 720);
-        go($('p>span', l), [{ opacity: 0 }, { opacity: 1 }], t + (s ? 260 : 120), 160);
-        enter($('p', l), t + (s ? 260 : 120));
-        t += s ? 880 : 520 + d.length * 60;
+        up.style.transformOrigin = 'bottom';
+        go(up, [{ transform: 'scaleY(0)' }, { transform: 'none' }], t + w, 340);
+        go($('p>span', l), [{ opacity: 0 }, { opacity: 1 }], t + w + 180, 160);
+        enter($('p', l), t + w + 180);
+        t += w + 700;
       }
       end = t;
+    } else if (k === 'when') {
+      $$('.fg-r').forEach((r, i, all) => {
+        const t = i ? end + 520 : 0, p = r.lastChild, was = i && all[i - 1].lastChild;
+        pop(r.firstChild, t);
+        if (!i) { end = enter(p, t + 160); return; }
+        // the words that stay come down, those that change turn over
+        const a = $$('.a', was), b = $$('.a', p), left = atoms(was).filter(n => !a.includes(n));
+        atoms(p).filter(n => !b.includes(n)).forEach((n, j) => { const x = left.findIndex(y => keyOfWord(y.textContent) === keyOfWord(n.textContent)); if (x >= 0) { fly(n, left[x], t + 120 + j * 26, 720); left.splice(x, 1); } else pop(n, t + 620); });
+        end = t + 900;
+        b.forEach((n, j) => { if (a[j] && a[j].textContent !== n.textContent) end = Math.max(end, turn(n, a[j], t + 120)); else pop(n, t + 620); });
+      });
     } else if (k === 'scale') $$('.fg-r').forEach((r, i) => { fade(r.children[0], i * 110, 5); grow($('u>i', r), i * 110 + 120, 760); end = i * 110 + 900; });
     else if (k === 'place') $$('.fg-c').forEach((c, i) => { const t = i * 240; fade($('span', c), t, 4); go($('svg', c), [{ opacity: 0 }, { opacity: 1 }], t, 300); for (const y of $$('.y', c)) go(y, [{ strokeDashoffset: 60 }, { strokeDashoffset: 0 }], t + 200, 620); go($('.o', c), [{ transform: 'translate(0,-14px)', opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], t + 120, 640, SPRING); end = t + 760; });
     else if (k === 'nest') $$('.fg-n').forEach((n, i) => { go(n, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], i * 420, 560); enter($('p', n), i * 420 + 160); end = i * 420 + 800; });

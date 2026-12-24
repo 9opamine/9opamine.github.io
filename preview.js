@@ -37,16 +37,8 @@
 
   // ---------- the lesson ----------
   function begin() {
-    const L = S.L = {
-      t: teacher(), lesson: TRIAL, len: 10, trial: true, first: false, review: [], level: null, strengths: '', focus: [], summary: '', homework: '', next: '',
-      desk: [], on: null, view: [], front: null, peek: null, fx: [], told: '', boards: [], wins: [],
-      pack: PACK, near: false, row: 0, tasks: [], taskCards: {}, taskLog: [], asked: [], qCards: {}, tested: [], own: '', skipTest: false, q: 0, right: 0, wrong: 0, lastCheck: null, lastFix: null, redoT: 0,
-      mistakes: [], words: [], parked: [], notes: [], facts: [], added: [],
-      turn: null, fresh: false, utt: null, log: [], seq: 0, holdUntil: 0, mute: false, dropping: 0, notesTo: [], soft: [], softAt: 0, lastSaid: '', saidAt: 0, heardAt: 0,
-      stage: 'demo', stageAt: 0, nudged: [], live: true, elapsed: 0, t0: 0, tick: null, warned: true, timeUp: false, ending: 0, finishing: 0, confused: 0,
-      lastOut: 0, lastEnd: 0, lastIn: 0, actAt: 0, toolAt: 0, waitSince: 0, kicks: 0, kickAt: 0, pokes: 0, pokeAt: 0, watchAt: Infinity,
-      mic: true, hold: false, ear, ended: false, paused: false, failed: false, typing: '', fixing: null, lv: 0
-    };
+    // the demo of the first lesson: no test before it, nothing is sent and nobody is waited for
+    S.L = Object.assign(blankLesson(TRIAL, true, false), { pack: PACK, stage: 'demo', live: true, warned: true, fresh: false, watchAt: Infinity, ear, mic: true, hold: false, actAt: 0, stepAt: 0 });
     S.notes = [];
     S.trSeen = true;
     document.body.classList.add('in-call');
@@ -107,45 +99,49 @@
   }
 
   // ---------- the words ----------
-  // the words of one topic; [the word, its translation, how its letters lie when it is taken apart]
+  // the words of one topic; [the word, its translation, how its letters lie]. The word is not shown before it is put together: only what it
+  // means and how it sounds is known
   const WORDS = [['beach', 'пляж', [3, 1, 4, 0, 2]], ['plane', 'самолёт', [2, 4, 0, 3, 1]], ['hotel', 'гостиница', [4, 2, 0, 1, 3]], ['ocean', 'океан', [1, 3, 4, 0, 2]]];
   const pw = document.createElement('div');
   pw.className = 'pw';
-  pw.innerHTML = `<div class="pw-l"><i class="en-p"></i><div class="pw-t"><b>Путешествия</b><span></span></div><div class="pw-w"><div class="pw-v">${'<i></i>'.repeat(5)}</div><b lang="en"></b><p></p></div><div class="pw-k">${'<i></i>'.repeat(7)}</div></div><div class="pw-b" lang="en"></div><div class="pw-g">Дальше</div>`;
+  pw.innerHTML = `<div class="pw-l"><i class="en-p"></i><div class="pw-t"><b>Путешествия</b><span></span></div><div class="pw-w"><div class="pw-v">${'<i></i>'.repeat(5)}</div><p></p><b lang="en"></b></div><div class="pw-k">${'<i></i>'.repeat(7)}</div></div><div class="pw-b" lang="en"></div><div class="pw-g">Дальше</div>`;
   const words = () => { if (!pw.isConnected) document.body.append(pw); over(pw); return pw; };
   async function word(w, i) {
     const [en, ru, mix] = WORDS[i], q = s => w.querySelector(s), b = q('.pw-w b'), k = q('.pw-b'), n = en.length, dots = q('.pw-k').children;
+    const sound = () => [...q('.pw-v').children].forEach((x, j) => move(x, [0.2, 0.9, 0.35, 1, 0.45, 0.8, 0.2].map((v, m) => ({ transform: `scaleY(${Math.max(0.2, v * (0.6 + 0.4 * Math.sin(j * 1.7 + m)))})` })), { duration: 900, easing: 'ease-in-out' }));
     q('.pw-t span').textContent = `${i + 1}\u00a0из\u00a07`;
     q('.pw-g').classList.remove('on');
-    b.innerHTML = [...en].map(c => `<i><u>${c}</u></i>`).join('');
+    b.innerHTML = [...en].map(c => `<i class="no"><u>${c}</u></i>`).join('');
     q('.pw-w p').textContent = ru;
     k.style.setProperty('--n', n);
-    k.innerHTML = mix.map(j => `<i class="no"><u>${en[j]}</u></i>`).join('');
-    // it falls into its place and is said aloud
-    [...b.children].forEach((x, j) => move(x, [{ opacity: 0, transform: `translate3d(0,-78px,0) rotate(${(j % 2 ? 1 : -1) * 16}deg)` }, { opacity: 1, offset: 0.24 }, { opacity: 1, transform: 'none' }], { duration: 820, delay: j * 55, easing: SPRING, fill: 'backwards' }));
-    move(q('.pw-w p'), [{ opacity: 0, transform: 'translate3d(0,9px,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 420, fill: 'backwards' });
-    await wait(0.55);
-    [...q('.pw-v').children].forEach((x, j) => move(x, [0.2, 0.9, 0.35, 1, 0.45, 0.8, 0.2].map((v, m) => ({ transform: `scaleY(${Math.max(0.2, v * (0.6 + 0.4 * Math.sin(j * 1.7 + m)))})` })), { duration: 900, easing: 'ease-in-out' }));
-    await wait(1.35);
-    // from its place to that of the same letter: b above, k below
-    const fly = (from, to, ms, up) => {
+    k.innerHTML = mix.map(j => `<i><u>${en[j]}</u></i>`).join('');
+    // the meaning comes, the empty places draw themselves, the letters fall into their boxes
+    move(q('.pw-w p'), [{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, fill: 'backwards' });
+    [...b.children].forEach((x, j) => move(x, [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 160 + j * 45, fill: 'backwards' }));
+    [...k.children].forEach((x, j) => move(x.firstElementChild, [{ opacity: 0, transform: `translate3d(0,-54px,0) rotate(${(j % 2 ? 1 : -1) * 22}deg)` }, { opacity: 1, offset: 0.3 }, { opacity: 1, transform: 'none' }], { duration: 780, delay: 260 + j * 70, easing: SPRING, fill: 'backwards' }));
+    await wait(0.7);
+    sound();
+    await wait(1.15);
+    // a letter goes from its box to its place in the word
+    const fly = (from, to) => {
       const a = from.getBoundingClientRect(), z = to.getBoundingClientRect(), u = to.firstElementChild, s = parseFloat(getComputedStyle(from).fontSize) / parseFloat(getComputedStyle(to).fontSize);
       from.classList.add('no'); to.classList.remove('no');
-      move(u, [{ transform: `translate3d(${a.left + a.width / 2 - z.left - z.width / 2}px,${a.top + a.height / 2 - z.top - z.height / 2}px,0) scale(${s})` }, { transform: 'none' }], { duration: ms, easing: up ? SPRING : EASE });
+      move(u, [{ transform: `translate3d(${a.left + a.width / 2 - z.left - z.width / 2}px,${a.top + a.height / 2 - z.top - z.height / 2}px,0) scale(${s})` }, { transform: 'none' }], { duration: 520, easing: SPRING });
     };
-    mix.forEach((j, m) => setTimeout(() => { if (name === 'words') fly(b.children[j], k.children[m], 620); }, m * 50));
-    await wait(1.15);
     for (let j = 0; j < n; j++) {
       const t = k.children[mix.indexOf(j)];
       press(t);
-      await wait(0.1);
-      fly(t, b.children[j], 520, true);
-      await wait(0.2);
+      await wait(0.12);
+      fly(t, b.children[j]);
+      await wait(j ? 0.26 : 0.42);
     }
-    await wait(0.3);
+    await wait(0.32);
+    // the word is whole: a wave runs through it, and it is said aloud
+    [...b.children].forEach((x, j) => move(x, [{ transform: 'none' }, { transform: 'translate3d(0,-13px,0)', offset: 0.35 }, { transform: 'none' }], { duration: 520, delay: j * 45, easing: 'ease-out' }));
+    sound();
     dots[i].classList.add('on');
     q('.pw-g').classList.add('on');
-    await wait(0.75);
+    await wait(1.25);
     press(q('.pw-g'));
     await wait(0.3);
   }
@@ -182,9 +178,9 @@
   }
   // the parts of a theory: their drawings are made before the eyes of the student, see figure.js
   const TH = [
-    ['Past Simple – это вчера', 'time', '.-2.4 We *went* to the park; .-1 We *saw* a film', ''],
-    ['Вопрос начинается с\u00a0did', 'order', 'They *went* home. > [Did] they *go* home?', 'Они ушли домой?'],
-    ['Неправильные глаголы меняются целиком', 'turn', 'go > *went*; see > *saw*; buy > *bought*', '']
+    ['В\u00a0прошлом глагол меняется', 'when', 'каждый день: We *go* to the park.; вчера: We *went* to the park.', ''],
+    ['Так меняются многие глаголы', 'turn', 'see > *saw*; buy > *bought*; have > *had*', ''],
+    ['Вопрос начинается с\u00a0did', 'order', 'They *went* home. > [Did] they *go* home?', '']
   ], drawn = Promise.all([loadStyle('figure.css'), loadScript('figure.js')]);
   const part = (i, off) => { const [title, k, f, ru] = TH[i]; show(S.L, { k: 'theory', part: i + 1, of: TH.length, title, f: { k, s: f }, ru, x: [] }, off); };
   const newLesson = () => { const L = S.L; L.taskLog = []; L.right = L.wrong = 0; L.lastCheck = null; };
@@ -216,12 +212,12 @@
       paintStages();
       await drawn;
       for (;;) {
-        await says('Всё это было вчера. We went, we saw.', { 'всё': s => part(0, s) });
-        await wait(0.6); await answers('We went to the park.');
-        await says('Отлично! А\u00a0в вопросе вперёд выходит did.', { 'а': s => part(1, s) });
-        await wait(0.8); await answers('Did they go home?');
-        await says('Yes, they did! И\u00a0ещё три глагола: go, see, buy.', { 'и': s => part(2, s) });
-        await wait(0.6); await answers('Went, saw, bought.');
+        await says('Каждый день we go. А\u00a0вчера уже не\u00a0go, а\u00a0went.', { 'каждый': s => part(0, s) });
+        await wait(0.9); await answers('Yesterday we went to the park.');
+        await says('Отлично! Смотри, ещё три: saw, bought, had.', { 'смотри': s => part(1, s) });
+        await wait(0.9); await answers('We saw a film.');
+        await says('Yes! А\u00a0в вопросе вперёд выходит did.', { 'а': s => part(2, s) });
+        await wait(1); await answers('Did they go home?');
         await says('Perfect!');
         await wait(1.6);
       }
