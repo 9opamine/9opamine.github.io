@@ -14,7 +14,7 @@ const page = (cls, body, t = teacher()) => `<div class="screen" style="${tv(t)}"
 const wishTo = o => { const w = { ...(S.wish || {}), ...o }; for (const k in w) if (!w[k]) delete w[k]; S.wish = Object.keys(w).length ? w : null; save(); prepSoon(); };
 // the material of the lesson that is chosen is written ahead, when the choice has settled
 let prepT = 0;
-const prepSoon = () => { clearTimeout(prepT); prepT = setTimeout(() => { if (!S.L) { theoryFor(nextLesson()); prepPack(nextLesson()); } }, 5000); };
+const prepSoon = () => { clearTimeout(prepT); prepT = setTimeout(() => { if (!S.L && !Pay.shut) { theoryFor(nextLesson()); prepPack(nextLesson()); } }, 5000); };
 
 function toggleAcc(b, now) {
   const it = b.closest('.ac'), on = !it.classList.contains('open');
@@ -37,7 +37,7 @@ async function openPart(load, put, name, label, ms = 160) {
   put();
 }
 const openStudy = (put, name, label) => study.on ? put() : openPart(loadStudy, put, name, label);
-const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
+const openHomework = (rep = lastWork(), part = '') => Pay.bar() ? 0 : rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
 // the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
 const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
@@ -50,6 +50,7 @@ const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => load
 const quizStop = () => { if (typeof Quiz !== 'undefined') Quiz.stop(); };
 function openQuiz(v) {
   if (!inside()) return void openEnter();
+  if (Pay.bar()) return;
   const keys = v[0] === '=' ? trainKeys(v) : [], lvs = keys.length ? [...new Set(keys.map(k => k.slice(0, 2)))] : [v.slice(0, 2)], put = () => Quiz.open(v, keys);
   if (wired()) return Wire.test(v, keys, lvs);
   if (typeof Quiz !== 'undefined' && lvs.every(l => BANK[l])) put(); else openPart(() => loadQuiz(lvs), put, 'test', 'Готовлю задания');
@@ -57,11 +58,12 @@ function openQuiz(v) {
 // the theory of a lesson by its parts, without a teacher
 function openTheory(key) {
   if (!inside()) return void openEnter();
+  if (Pay.bar()) return;
   wakeVoice();
   const lv = key.slice(0, 2), put = () => { if (theoryOf(key)) Primer.open(key); else Cab.open('plan', lv); };
   if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
-const openReport = (rep, fresh = false) => openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
+const openReport = (rep, fresh = false) => !fresh && Pay.bar(rep) ? 0 : openPart(loadReport, () => Recap.show(rep, fresh), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
 // the numbers of the owner. Whose page this is, the server knows: for everybody else the address is the main page, and nothing more is loaded
 function openOwner() {
@@ -101,6 +103,7 @@ const ACT = {
   start(b) {
     if (!inside()) return void openEnter({ mode: 'new' });
     if (nextLesson() === TRIAL) return Gate.open();
+    if (Pay.need()) return;
     const fly = b && $('.cab') && (S.answer === 'type' ? canHear() : canTalk()) && Cab.leave(b);
     startLesson();
     if (fly) fly();

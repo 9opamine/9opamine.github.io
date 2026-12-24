@@ -111,6 +111,7 @@ const Wire = {
     if (r.err === 'off' && OLD_HOME) { this.heard(false, true); return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
     if (r.err === 'over') return endLesson('ended');
     if (r.err === 'closed') return this.sheet('Этот урок сейчас закрыт', 'План изменился. Выбери в\u00a0нём урок ещё раз.', 'wire-plan', 'К плану');
+    if (r.err === 'pay') { Acc.sync(); return this.sheet('Оплаченные уроки закончились', 'Выбери следующие, и\u00a0можно начинать.', 'pay-out', 'Выбрать уроки'); }
     // the first lesson costs nothing, so there is one for a person: the server counts accounts on a device and from an address. The test of
     // the level is free as well, and it is not for every day
     if (r.err === 'free') return r.why === 'level' ? this.sheet('Уровень определяли недавно', 'Через месяц проверку можно пройти снова. Уровень растёт и\u00a0без неё: после модулей и\u00a0экзаменов.', 'wire-plan', 'К\u00a0плану') : r.why === 'ip' ? this.sheet('Попробуй завтра', 'Сегодня из\u00a0этой сети начали много первых уроков. Через мобильный интернет урок начнётся сразу.', 'wire-plan', 'К\u00a0плану') : this.sheet('Бесплатный урок уже был', 'На\u00a0этом устройстве его прошли с\u00a0других аккаунтов. Войди в\u00a0тот, где он был, и\u00a0продолжай с\u00a0него.', 'wire-plan', 'К\u00a0плану');

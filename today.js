@@ -10,7 +10,7 @@ const Today = {
     const next = upNext(), x = next.lesson, one = x === TRIAL, test = next.check ? next.check.key : next.exam ? next.exam + '!' : '', m = Cab.wide && !lying() && this.mod(next), top = m ? { hero: `mod${m.key}${m.pass}`, html: this.scale(m), set() {} } : {};
     // the lessons of the module are passed: its check comes next, a lesson on what was the hardest stands beside it
     if (test) return { ...top, h: next.check ? `Проверка|${next.check.t}` : `Экзамен|уровня ${next.exam}`, a: halfTest(test) ? PlanPage.left(halfTest(test)) : `${testLen(test)}\u00a0${nWord(testLen(test), 'задание', 'задания', 'заданий')}, ${testTime(test)}`, show: 'ball', b: [{ x: halfTest(test) ? 'Продолжить' : 'Начать', act: 'test', v: test }, { x: 'Урок на\u00a0закрепление', act: 'start' }] };
-    return { ...top, h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${nameOf(x)}`, a: `${x.no ? `Урок\u00a0${x.no}, ` : ''}${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`, show: 'ball', b: [{ x: 'Начать урок', act: 'start' }] };
+    return { ...top, h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${nameOf(x)}`, a: Pay.note(`${x.no ? `Урок\u00a0${x.no}, ` : ''}${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`), show: 'ball', b: [{ x: one ? 'Начать урок' : Pay.word('Начать урок'), act: 'start' }] };
   },
   // the module the next step belongs to, and how much of it is done
   mod(next = upNext()) { const x = next.lesson, s = standOf(courseLevel() || 'A1', S); return next.check ? s.mods.find(m => m.key === next.check.key) : x && x !== TRIAL && s.mods.find(m => m.list.some(y => y.key === x.key)) || null; },
@@ -18,7 +18,7 @@ const Today = {
 
   // ---------- the tiles ----------
   // o: { act, v, sub: where it leads, say: the same in words, html, cls, x: other buttons }
-  tile: (id, name, o) => `<section class="ds-t${o.cls ? ' ' + o.cls : ''}" data-c="${id}"${o.css ? ` style="${o.css}"` : ''}><h2>${name}</h2>${o.act ? `<button class="ds-b" type="button" data-act="${o.act}" data-v="${esc(o.v || '')}"${o.sub ? ` data-sub="${o.sub}"` : ''} aria-label="${o.say}"><i>${IC.arrow}</i></button>` : o.x || ''}${o.html}</section>`,
+  tile: (id, name, o) => Pay.tile(id, name, o) || `<section class="ds-t${o.cls ? ' ' + o.cls : ''}" data-c="${id}"${o.css ? ` style="${o.css}"` : ''}><h2>${name}</h2>${o.act ? `<button class="ds-b" type="button" data-act="${o.act}" data-v="${esc(o.v || '')}"${o.sub ? ` data-sub="${o.sub}"` : ''} aria-label="${o.say}"><i>${IC.arrow}</i></button>` : o.x || ''}${o.html}</section>`,
   num: (n, words, unit = '') => `<p class="ds-n"><b style="${airOf(n)}">${n}${unit ? `<i>${unit}</i>` : ''}</b><span>${words}</span></p>`,
   foot: (name, k, n, hue) => `<div class="ds-f"${hue == null ? '' : ` data-hue="${hue}"`}>${name ? `<p class="ds-s">${name}</p>` : ''}<i class="ds-k" style="--n:${n};--k:${k}"></i></div>`,
   wait: (id, name) => `<section class="ds-t wait" data-c="${id}" aria-hidden="true"><h2>${name}</h2></section>`,

@@ -67,7 +67,7 @@ const Me = (() => {
 
     // these are drawn by the file of the protection, until then their rows are only outlined
     way: { h: 'Вход', html: wait }, dev: { h: 'Устройства', html: wait }, guard: { h: 'Дополнительная защита', html: wait }, log: { h: 'Последние события', html: wait }, data: { h: 'Твои данные', html: wait },
-    info: { h: '', html: () => `<ul class="mt-u">${[['about', `О\u00a0${BRAND}`], ['me-mail', 'Написать нам'], ['leave', 'Выйти']].map(([a, x]) => `<li><button type="button" data-act="${a}"><b>${x}</b>${IC.arrow}</button></li>`).join('')}</ul>` }
+    info: { h: '', html: () => `<ul class="mt-u">${[...(Pay.me ? [['pay-see', 'Уроки и\u00a0оплата']] : []), ['about', `О\u00a0${BRAND}`], ['me-mail', 'Написать нам'], ['leave', 'Выйти']].map(([a, x]) => `<li><button type="button" data-act="${a}"><b>${x}</b>${IC.arrow}</button></li>`).join('')}</ul>` }
   };
   const likeN = () => { const n = likesOf(S.likes).length; return n ? `${n} из\u00a012` : 'до\u00a012'; };
   const body = k => `<div class="mt-b">${TILE[k].html()}</div>`;
