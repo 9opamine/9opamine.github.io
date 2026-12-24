@@ -678,10 +678,11 @@ const Enter = {
   async hand(t) {
     this.busyLook('Входим');
     let r = { err: 'none' };
-    if (t !== 'no') for (let i = 0; i < 3; i++) { r = await Acc.ask('handoff', { t, key: await Acc.key() }); if (r.err !== 'net' || !this.run) break; await new Promise(ok => setTimeout(ok, 1500)); }
+    const not = { no: 'Вход отменён. Попробуй ещё раз или выбери другой способ.', off: 'Этот вход сейчас не работает. Войди по\u00a0почте или выбери другой способ.' }[t];
+    if (!not) for (let i = 0; i < 3; i++) { r = await Acc.ask('handoff', { t, key: await Acc.key() }); if (r.err !== 'net' || !this.run) break; await new Promise(ok => setTimeout(ok, 1500)); }
     if (this.orb) this.orb.wait(false);
     if (!this.run) return;
-    if (r.err) return this.in('in', t === 'no' ? 'Вход отменён. Попробуй ещё раз или выбери другой способ.' : wrongText(r.err === 'old' ? {} : r));
+    if (r.err) return this.in('in', not || wrongText(r.err === 'old' ? {} : r));
     const x = await this.second(r);
     if (x && !x.note) this.came(x); else this.in('in', x ? x.note : '');
   },
