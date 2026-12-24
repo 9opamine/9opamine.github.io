@@ -1,7 +1,7 @@
 /* The page of the owner: the same tiles on the bare ground as in the statistics of a student. --z is one unit of size, --gr the
    place of the figures at the right end of the lines */
-.z-o{--z:1px;--gr:44px;--sg:var(--tile);--s0:#cfd1da;--z1:#2f86ee;--z2:#6d28c9;--z3:#19b894;--z4:#e8641f;min-height:100dvh;padding:calc(var(--sat) + 10px) 10px calc(var(--sab) + 34px);background:var(--bg)}
-[data-theme=dark] .z-o{--s0:#2b2b30;--z1:#3d95f5;--z2:#7c4fe8;--z3:#00a888;--z4:#e8762b}
+.z-o{--z:1px;--gr:44px;--sg:var(--tile);--s0:#cfd1da;--z1:#2b66ee;--z2:#35aee6;--z3:#0f9f7a;--z4:#e8641f;min-height:100dvh;padding:calc(var(--sat) + 10px) 10px calc(var(--sab) + 34px);background:var(--bg)}
+[data-theme=dark] .z-o{--s0:#2b2b30;--z1:#3068f0;--z2:#3fa4d6;--z3:#0f9a6a;--z4:#e8762b}
 .z-hd{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px 10px;padding:6px 8px 18px}
 .z-lg .logo{--lh:22px}
 .z-ac{grid-column:-2;grid-row:1;display:flex;gap:8px}

@@ -880,6 +880,7 @@ class Paper {
     this.over = o.short || 'Готово';
     this.el.style.setProperty('--lh', this.p.clientHeight - 2 * this.head.offsetTop + 'px');
     this.el.setAttribute('data-end', '');
+    Lit.over(this.p, true);
     this.light();
     for (const x of [this.m, this.f, this.a]) x.inert = true;
     const e = document.createElement('section');
@@ -901,7 +902,7 @@ class Paper {
     r.style.height = h + 'px';
     r.style.top = y - a.top - h / 2 + 'px';
   }
-  unend() { this.over = ''; this.unlight(); this.el.removeAttribute('data-end'); const e = $('.hw-e', this.p); if (e) e.remove(); for (const x of [this.m, this.f, this.a]) x.inert = false; }
+  unend() { this.over = ''; this.unlight(); Lit.over(this.p, false); this.el.removeAttribute('data-end'); const e = $('.hw-e', this.p); if (e) e.remove(); for (const x of [this.m, this.f, this.a]) x.inert = false; }
 }
 // Strokes round the words, long and short in turn: they shoot out and then breathe one after another. On a narrow screen there is no room for them
 // at the sides, so they stand over the words and under them. W, H: the sheet, w, h: the words, u: a unit

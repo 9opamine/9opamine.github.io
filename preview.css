@@ -14,7 +14,7 @@
 .pv-bar svg{height:10.3px;width:auto;fill:currentColor}
 .pv-home{position:fixed;z-index:60;left:50%;bottom:7px;width:113px;height:4px;margin-left:-56px;border-radius:4px;background:var(--ink)}
 .pv-phone .k-theory .bd{--fz:26px;--fk:1.62;--f:17px;gap:24px}
-.pv-phone .fg-turn{font-size:40px}
+.pv-phone .fg-turn{font-size:38px}
 /* a sheet of the homework */
 .ph{position:fixed;inset:0;z-index:30;background:var(--bg);opacity:0;visibility:hidden;transform:translate3d(0,26px,0);transition:opacity .34s,transform .5s cubic-bezier(.22,1,.36,1),visibility .34s}
 .ph.on{opacity:1;visibility:visible;transform:none}

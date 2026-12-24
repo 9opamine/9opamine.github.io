@@ -1,7 +1,8 @@
 'use strict';
 // The living panel of the sign-in: a card of light on the screen, drawn by the graphics card on one canvas under the words.
-// It is blue, and other colours keep running through it; it takes other colours when something happens, and a teacher brings
-// colours of their own. In it
+// It is a silk with slow folds: deep in the hollows, blue on the slopes, white on the crests. The student may choose another colour of
+// it, or the light as it was at first, where all the colours run into one another (Lit in core.js). It takes other colours when something
+// happens, and a teacher brings colours of their own. In it
 // floats the sign of the school as a piece of glass, and it can melt into the ball of a teacher. The light answers: it
 // brightens with every letter, runs round the card while the server thinks, turns green when the way is open. Without WebGL2
 // the styles paint a still picture and nothing is missing.
@@ -9,18 +10,30 @@
 // and the large one only takes the colours from there and draws the edges and the glass.
 (() => {
   const VERT = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  // the small picture: the colours in their round, folded by a slow stream. They are mixed as the eye sees them (OKLab), so
-  // nothing turns grey on the way from one to another
+  // the small picture. Of the silk (NW 1 and 2) it holds how high every point lies and which way its colour leans; of the light of many
+  // colours the colours themselves, in their round, folded by a slow stream. They are mixed as the eye sees them (OKLab), so nothing turns
+  // grey on the way from one to another
   const FLOW = `#version 300 es
 precision highp float;
-uniform vec3 K[8];uniform vec2 N,G;uniform float W;out vec4 o;
+uniform vec3 K[8];uniform vec2 N,G;uniform float W,NW;out vec4 o;
 vec3 h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx)*2.-1.;}
 float gn(vec3 p){vec3 i=floor(p),f=p-i,u=f*f*f*(f*(f*6.-15.)+10.);
 return mix(mix(mix(dot(h3(i),f),dot(h3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),mix(dot(h3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
 mix(mix(dot(h3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),mix(dot(h3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h3(i+vec3(1)),f-vec3(1)),u.x),u.y),u.z);}
 vec3 round_(float x){x=fract(x)*8.;float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(K[int(i)],K[int(mod(i+1.,8.))],f);}
+// the silk before it is folded: two streams bend a third one
+float cloth(vec2 u,float t,out float lean){
+ vec2 a=vec2(gn(vec3(u*.74,t)),gn(vec3(u*.74+vec2(5.2,1.3),t+4.))),
+ b=vec2(gn(vec3(u*.60+a*1.25+vec2(1.7,9.2),t*.8)),gn(vec3(u*.60+a*1.25+vec2(8.3,2.8),t*.8+7.)));lean=b.y;
+ return gn(vec3(u*.46+b*1.45,t*.6+2.))*.84+b.x*.46+a.y*.20+dot(u,vec2(.050,.066));}
 void main(){
  vec2 u=(gl_FragCoord.xy/G-.5)*N;float t=W*.13;
+ if(NW>.5){
+  float h,q,e=.03,s=cloth(u,t,h);vec2 g=(vec2(cloth(u+vec2(e,0.),t,q),cloth(u+vec2(0.,e),t,q))-s)/e;
+  // how high a fold is, and how the light of one lamp lies on its slope
+  float v=pow(.5-.5*cos(6.2831853*(s*1.1+W*.020)),2.)*.86+(dot(normalize(vec3(-g*1.3,1.)),vec3(-.528,.624,.576))-.52)*.35;
+  o=vec4(clamp(v*.7+.15,0.,1.),clamp(h*.9+.5,0.,1.),0.,1.);return;
+ }
  vec2 a=vec2(gn(vec3(u*.74,t)),gn(vec3(u*.74+vec2(5.2,1.3),t+4.))),
  b=vec2(gn(vec3(u*.60+a*1.25+vec2(1.7,9.2),t*.8)),gn(vec3(u*.60+a*1.25+vec2(8.3,2.8),t*.8+7.)));
  float s=gn(vec3(u*.46+b*1.45,t*.6+2.))*.84+b.x*.46+a.y*.20+dot(u,vec2(.050,.066))+W*.022;
@@ -41,6 +54,10 @@ uniform vec4 J;uniform vec3 I;
 // N: a round place cut out of the upper right corner, the picture of the student lies in it: its middle, how far from it the middles of the
 // two shoulders beside it stand, and how much of all this is there; M: how round the shoulders are, and where they stand
 uniform vec4 N;uniform vec3 M;
+// NW: 0 the light of many colours, 1 the silk, deep in the middle, 2 a pale silk, for dark words; K: its colours from the hollow to the
+// crest; E: how much of the light comes in over the left side, the lower, the right and the upper one; H: how far the colours lean, and
+// how deep it stays under the upper edge, where a line of words may stand
+uniform float NW;uniform vec3 K[8];uniform vec4 E;uniform vec2 H;
 float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
 float box(vec2 p){float a=rb(p,P.zw*.5,Q);
  if(N.w>.001){vec2 q=p-N.xy;if(q.x>q.y)q=q.yx;vec2 v=q+vec2(M.y,-M.z);a=mix(a,(v.x>0.&&v.y*M.y+v.x*M.z>=0.?length(v):max(a+M.x,N.z-length(q)))-M.x,N.w);}
@@ -53,7 +70,20 @@ float fall(vec2 p,float k){
  if(J.z>1.)a=min(a,side(p-J.xy,J.zw*.5,k));
  if(N.w>.001)a=1.-(1.-a)*exp(-exp(-max(length(p-N.xy)-N.z+M.x,0.)/k)*1.55*N.w);
  return a;}
-vec3 mesh(vec2 p){return texture(fd,p/(P.zw*1.5)+.5).rgb;}
+vec3 hue(float x,float h){x=clamp(x,0.,1.)*7.;float i=min(floor(x),6.),w=h*H.x,s=sin(w),k=cos(w);vec3 c=mix(K[int(i)],K[int(i)+1],x-i);c.yz=vec2(c.y*k-c.z*s,c.y*s+c.z*k);
+ vec3 l=vec3(c.x+.3963377774*c.y+.2158037573*c.z,c.x-.1055613458*c.y-.0638541728*c.z,c.x-.0894841775*c.y-1.2914855480*c.z);l=l*l*l;
+ c=clamp(vec3(dot(l,vec3(4.0767416621,-3.3077115913,.2309699292)),dot(l,vec3(-1.2684380046,2.6097574011,-.3413193965)),dot(l,vec3(-.0041960863,-.7034186147,1.7076147010))),0.,1.);
+ return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+// the silk at a point; m: how much of its height is taken away, more: how much is given to it
+vec3 silk(vec2 p,float m,float more){vec2 t=texture(fd,p/(P.zw*1.5)+.5).rg;float v=(t.r-.15)/.7;v=NW<1.5?v*mix(1.,.34,m):1.-(1.-v)*mix(1.,.40,m);return hue(v+more,smoothstep(.36,.76,t.g));}
+// how far a point is from the light that comes in over the sides: the reach goes with the size of the card, so it is the same picture in
+// any form. A round card has it all along its edge, the tongue and the card are one
+float deep(vec2 p,vec2 b){vec2 k=vec2(clamp(P.z*.17,34.,230.),clamp(P.w*.19,24.,170.));vec4 h=exp(min(-vec4(b+p,b-p)/k.xyxy,vec4(2.)));return exp(-dot(h,E))+(1.-exp(-dot(h,E)))*H.y*exp(-max(b.y-p.y-26.,0.)/22.);}
+float hollow(vec2 p){float a=deep(p,P.zw*.5);
+ if(I.z>.001){float r=min(P.z,P.w)*.5;a=mix(a,exp(-exp((dot(p,p)-r*r)/(r*r*.52))*(1.05+.55*dot(p,vec2(.8,.6))/r)),I.z);}
+ if(J.z>1.)a=max(a,deep(p-J.xy,J.zw*.5));
+ return a;}
+vec3 mesh(vec2 p){return NW>.5?silk(p,.25,0.):texture(fd,p/(P.zw*1.5)+.5).rgb;}
 // how much of a letter is at a point. Y: the top of the first line, the height of a line, how many, how strong; G: the panel in front
 float pen(vec2 p){
  float j=(Y.x-p.y)/Y.y;int i=int(floor(j));
@@ -69,6 +99,11 @@ vec3 lit(vec2 p,float z){
  float n=sin(u.x*2.1+W*.33+sin(u.y*2.3-W*.27)*1.3)*.5,m=sin(u.y*1.5-W*.21+sin(u.x*1.7+W*.19)*1.2)*.5,run=1.;
  // it runs round the card while the server thinks
  if(RUN>.001)run=mix(1.,.40+1.6*pow(.5+.5*cos(atan(p.y/P.w,p.x/P.z)-T*2.6),3.),RUN);
+ if(NW>.5){
+  float w=pen(p)*Z.z,m=hollow(p);
+  vec3 y=silk(p,m,NW<1.5?(run-1.)*.28+HIT*.07+w*.34:(1.-run)*.10-HIT*.05-w*.5);
+  return mix(y,mix(y,vec3(1.),.6),exp(-max(0.,-box(p))/1.2)*(NW<1.5?.34:.75));
+ }
  vec3 c=mesh(p);
  if(DK>.5){
   float k=(1.+.42*n+.35*HIT)*z,g=(fall(p,13.*k)*.36+fall(p,44.*k)*.56+fall(p,112.*k)*.36*(1.+.6*m))*run*(1.+.35*HIT+.25*FL);
@@ -110,17 +145,15 @@ void main(){
   vec3 m=mesh(p*1.2+b*1.25),y=lit(p+b,z);
   if(DK>.5)x=mix(y*1.1,m*.86,.56)+m*fr*.85+mix(m,vec3(1.),.5)*lo*.30;
   else{x=mix(y,m,.60+.35*fr);x=mix(x,x*x*1.04,.36*(1.-lo));x+=(1.-x)*lo*.34;}
-  if(L.w>.01){ // the ball: the colours of the teacher, drawn by the same stream and bent by the roundness
-   vec2 d=q/52.;float r2=dot(d,d);vec3 f1=mesh(d*P.zw*.30*(1.+.9*r2)+vec2(sin(W*.23),cos(W*.19))*P.zw*.10),f2=mesh(d.yx*P.zw*.26*(1.+.7*r2)+vec2(cos(W*.17),sin(W*.21))*P.zw*.12);
-   float i=dot(d,vec2(-.30,.62))+(f1.r-f1.b)*.80+HIT*.18-.03,j=dot(d,vec2(.50,-.46))+(f2.b-f2.g)*1.5;
-   vec3 l=mix(C*(DK>.5?.45:.80),C,smoothstep(-.95,-.30,i));
-   l=mix(l,B,smoothstep(-.38,.30,i));l=mix(l,D,smoothstep(.05,.90,j)*.85);l=mix(l,A,smoothstep(.30,1.15,i)*.92);
-   l=mix(l,F,FL*.45);l+=pow(1.-h,3.)*mix(B,A,.75)*.42;
+  if(L.w>.01){ // the ball: one soft fall of the colours of the teacher from above, it hardly moves
+   vec2 d=q/52.;float i=.52+.46*(d.y+.10*cos(W*.17+d.x*1.9))+.10*sin(d.x*2.3+W*.24)+HIT*.12;
+   vec3 l=mix(mix(C,B,smoothstep(.02,.56,i)),A,smoothstep(.46,1.05,i));
+   l=mix(l,l*l,.20*smoothstep(.5,1.,dot(d,d))*(1.-i));l=mix(l,F,FL*.45);
    x=mix(x,l,L.w);
   }
-  x+=(1.-x*.5)*env(normalize(vec3(n.xy*1.25,n.z)))*(DK>.5?.80:.95)*smoothstep(0.,.16,1.-n.z)*(1.-.55*L.w);
+  x+=(1.-x*.5)*env(normalize(vec3(n.xy*1.25,n.z)))*(DK>.5?.80:.95)*smoothstep(0.,.16,1.-n.z)*(1.-L.w);
   // a hair of light along the edge
-  x+=exp(-s.x*s.x/.9)*(.22+.40*smoothstep(-.3,1.,-g.y))*(DK>.5?.9:.8);
+  x+=exp(-s.x*s.x/.9)*(.22+.40*smoothstep(-.3,1.,-g.y))*(DK>.5?.9:.8)*(1.-.7*L.w);
   c=mix(c,x,in_);
  }
  // no bands in the soft light
@@ -137,9 +170,23 @@ void main(){
   // with. In the dark there are no pale and yellow ones, they would turn brown there
   const two = x => x.map(l => l.map(lab));
   const ALL = two([['#76c1ff', '#4c9bff', '#3c69ff', '#7086ff', '#cda2ff', '#7192ff', '#38a6ff', '#70dbf7'], ['#1f8cff', '#2c5cff', '#2534e6', '#4447ff', '#8d4cf2', '#3550ff', '#0d84ff', '#17aef0']]);
-  // other colours for other moments. hello: a new student is greeted, a green morning. work: the homework. done: all of it is made
+  // The silk, from its hollow to its crest, by day and by night; lean: to which side the hue goes in the folds, blue to the sky, green to the
+  // sea, amber to the gold. By day the page is white, so the silk is dark there: graphite instead of
+  // black, and it ends before white. steel is pale by day, dark words stand on it
+  const SILK = Object.fromEntries(Object.entries({
+    blue: ['#0b0f18 #182033 #213a80 #1f55ff #4a9dff #8fceff #c8e5fb #e6f2fc', '#00030b #041038 #0927ab #1650ff #3b97ff #83ceff #d2f0ff #ffffff'],
+    steel: ['#7f9fd6 #86b0ee #9dc4f4 #b3cdec #bcc6d4 #ccd3dd #dbe0e8 #eceff4', '#030406 #0f131a #252d3b #46556d #7489a6 #a9bacf #dbe4ee #ffffff'],
+    green: ['#08110f #12241f #0f5140 #0a9468 #35c78f #86e3bb #c3f2da #e4faee', '#000504 #04201a #06533f #0a9468 #2fce94 #83ecc0 #cffae5 #ffffff'],
+    amber: ['#120c09 #2a1a13 #7a2c0e #e0561a #ff8f3a #ffbf70 #ffe0b0 #fff1da', '#050201 #240d05 #7a2408 #e24d12 #ff8a30 #ffbe68 #ffe6bd #ffffff'],
+    // other moments. work: the homework, deeper and calmer. done: all of it is made. no: it is not right
+    work: ['#0a0f1a #141e36 #1b3f86 #1c70d8 #45a6e8 #93d3f2 #c8e9f6 #e6f5fb', '#00040a #03152e #06438c #0b78dc #38aef0 #8adcf7 #d3f4fd #ffffff'],
+    done: ['#07120e #10281f #0c5c41 #08a267 #3bd28e #92ecbd #c9f7dd #e8fcf1', '#000503 #03231a #045c40 #06a566 #2cda90 #88f3c1 #d3fde8 #ffffff'],
+    no: ['#160a0b #331418 #841a2a #e0323f #ff6f63 #ffaa98 #ffd6c9 #ffeee8', '#060102 #2a080c #86121f #e42a36 #ff6a5a #ffac96 #ffdccf #ffffff']
+  }).map(([k, v]) => [k, v.map(x => Object.assign(x.split(' ').map(lab), { lean: { green: 0.3, done: 0.3, amber: 0.16, no: 0.2 }[k] || -0.32 }))]));
+  // the silk of four colours of somebody: pale, bright, deep and one more
+  const weave = (o, day) => { const [a, b, c] = o.map(lab), to = (x, l, k) => [l, x[1] * k, x[2] * k], half = (x, y) => over(x, y, 0.5); return [to(c, day ? 0.17 : 0.09, 0.14), to(c, day ? 0.25 : 0.19, 0.42), to(c, Math.min(c[0], 0.42), 0.86), to(c, Math.min(c[0], 0.6), 1), half(c, b), b, half(b, a), day ? a : to(a, 0.97, 0.4)]; };
+  // other colours for other moments. work: the homework. done: all of it is made
   const MOOD = {
-    hello: two([['#ffffff', '#dcf8e4', '#a9efc2', '#7fe5ae', '#f3fff6', '#bdf4e6', '#e8fff0', '#97ecbb'], ['#34e08f', '#12b56f', '#0d8f6d', '#6df0b0', '#1cc47e', '#0b7f63', '#2fe0a6', '#17a873']]),
     work: two([['#c4b4ff', '#9a7eff', '#7b62ff', '#a57bff', '#f59fd8', '#a98bff', '#8590ff', '#93c0ff'], ['#6f4bff', '#4d36ef', '#7a3dff', '#a43ce8', '#d545ab', '#6d3af2', '#4650ff', '#2f7dff']])
   };
   // with a teacher every colour leans to the nearest one of theirs, and the far ones stay: all of them are always there
@@ -202,7 +249,9 @@ void main(){
       this.own = colors || null;
       this.is = '';
       this.ball = this.ballTo = (colors || teacher().o).map(rgb);
-      this.col = this.want = roundOf(colors);
+      this.look();
+      this.col = this.want = this.now();
+      this.lean = this.want.lean || 0;
       this.at = this.to = null;
       this.v = {};
       // it begins where the still picture of it was taken (--lt and --lw in kit.css), so the one goes over into the other
@@ -220,7 +269,8 @@ void main(){
       if (!this.take(canvas)) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
       this.ok = true;
       this.vis = () => { if (!Cover.rests(canvas)) this.start(); };
-      this.lit = () => { this.col = this.want = this.now(); if (this.ready && this.at) this.draw(); };
+      // another theme is there at once, from silk to silk the colours flow over
+      this.lit = () => { const { way, day } = this; this.look(); this.want = this.now(); if (way !== this.way || day !== this.day) { this.col = this.want; this.lean = this.want.lean || 0; } if (this.ready && this.at) { this.draw(); this.start(); } };
       window.addEventListener('resize', this.fresh = () => { this.cw = 0; }, { passive: true });
       this.touch = !mouse();
       // on a computer the lights of the studio follow the hand a little
@@ -236,7 +286,7 @@ void main(){
       this.gl = null;
       try { this.gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       if (!this.gl) return false;
-      this.sh = new Shaders(this.gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I', 'N', 'M'], ['p']]]);
+      this.sh = new Shaders(this.gl, [[VERT, FLOW, ['K', 'N', 'G', 'W', 'NW'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I', 'N', 'M', 'NW', 'K', 'E', 'H'], ['p']]]);
       Object.assign(this, { ready: false, veil: false, gone: false, type: null, wd: null, fw: 0, fh: 0, cw: 0 });
       c.style.visibility = 'hidden';
       keepCard(c, () => { if (!this.ok) return false; this.stop(); this.gone = true; const b = this.box(); if (b) b.classList.remove('gl'); }, n => { if (this.ok) { if (this.take(n)) this.start(); else this.fail(); } });
@@ -294,9 +344,16 @@ void main(){
     // a voice is heard: the ball moves with it
     voice(v) { this.loud = v; if (v) { this.hot = Math.max(this.hot, v * 0.55); this.start(); } }
     // ok: the way is open; bad: it is not
-    flash(bad) { this.f = bad ? [1, 0.25, 0.22] : [0.16, 0.84, 0.48]; this.wish.fl = 1; this.hold = bad ? 0.45 : 1.3; this.want = (bad ? NO : YES)[Theme.now === 'dark' ? 1 : 0]; this.start(); }
+    flash(bad) { this.f = bad ? [1, 0.25, 0.22] : [0.16, 0.84, 0.48]; this.wish.fl = 1; this.hold = bad ? 0.45 : 1.3; this.want = this.way ? SILK[bad ? 'no' : 'done'][this.day ? 0 : 1] : (bad ? NO : YES)[Theme.now === 'dark' ? 1 : 0]; this.start(); }
+    // which light it is: the one the student has chosen, or the one that is shown for a choice
+    look() { const x = this.as || Lit.now; this.day = Theme.now !== 'dark'; this.way = x === 'aura' ? 0 : x === 'steel' && this.day ? 2 : 1; this.name = x; }
     // what the light looks like while nothing happens
-    now() { return Array.isArray(this.is) ? ring(this.is) : MOOD[this.is] ? MOOD[this.is][Theme.now === 'dark' ? 1 : 0] : roundOf(this.own); }
+    now() {
+      const { is, day } = this, k = day ? 0 : 1;
+      if (this.way) return Array.isArray(is) ? this.way > 1 ? SILK.steel[k] : weave(is, day) : this.way > 1 ? SILK.steel[k] : (is !== 'work' || this.name === 'blue' ? SILK[is] || SILK[this.name] : SILK[this.name])[k];
+      return this.round();
+    }
+    round() { return Array.isArray(this.is) ? ring(this.is) : MOOD[this.is] ? MOOD[this.is][Theme.now === 'dark' ? 1 : 0] : roundOf(this.own); }
     colors(list) { this.own = list || null; if (list) this.ballTo = list.map(rgb); this.want = this.now(); this.start(); }
     // the ball alone takes the colours of a teacher, the light stays
     dye(list) { this.ballTo = list.map(rgb); this.start(); }
@@ -362,7 +419,7 @@ void main(){
       this.fl += (this.wish.fl - this.fl) * ease(this.wish.fl ? 9 : 3);
       if (this.wish.fl && (this.hold -= q) < 0) { this.wish.fl = 0; this.want = this.now(); }
       this.sun = this.sun.map((x, i) => x + (this.sunTo[i] - x) * ease(4));
-      if (this.col !== this.want) { const k = ease(this.wish.fl ? 9 : 3.6); this.col = this.col.map((c, i) => over(c, this.want[i], k)); if (this.col.every((c, i) => c.every((x, j) => Math.abs(x - this.want[i][j]) < 0.003))) this.col = this.want; }
+      if (this.col !== this.want) { const k = ease(this.wish.fl ? 9 : 3.6); this.lean += ((this.want.lean || 0) - this.lean) * k; this.col = this.col.map((c, i) => over(c, this.want[i], k)); if (this.col.every((c, i) => c.every((x, j) => Math.abs(x - this.want[i][j]) < 0.003))) this.col = this.want; }
       if (this.ball !== this.ballTo) { const k = ease(6); this.ball = this.ball.map((c, i) => c.map((x, j) => x + (this.ballTo[i][j] - x) * k)); if (this.ball.every((c, i) => c.every((x, j) => Math.abs(x - this.ballTo[i][j]) < 0.003))) this.ball = this.ballTo; }
       const busy = this.lines(q), even = !this.wish.run && !this.wish.fl && !busy && !this.next && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k]);
       this.draw();
@@ -470,11 +527,12 @@ void main(){
       const th = at.tb - at.ta, soft = Math.max(1, th * 0.95), out = at.tl > 0.5 && th > 1, deep = Math.min(at.w / 2, at.r + soft), pad = 2, x0 = Math.floor((at.x - at.w / 2 - (out ? at.tl : 0) - pad) * S), y0 = Math.floor(h - (at.y + at.h / 2 + pad) * S), x1 = Math.ceil((at.x + at.w / 2 + pad) * S), y1 = Math.ceil(h - (at.y - at.h / 2 - pad) * S);
       gl.disable(gl.SCISSOR_TEST);
       // the flow, a little wider than the card: the glass bends the light from beside it
-      const unit = c => Math.max(0.62, Math.min(2.3, Math.min(c.w, c.h) / 360)) * 160 * this.zoom, z = unit(at), [fw, fh] = this.grain(this.to.w / unit(this.to), this.to.h / unit(this.to));
+      // the folds of the silk go with the whole card, so a long low one has a few large ones and not many small
+      const unit = c => Math.max(0.62, Math.min(2.3, (this.way ? Math.sqrt(c.w * c.h) * 0.9 : Math.min(c.w, c.h)) / 360)) * 160 * this.zoom, z = unit(at), [fw, fh] = this.grain(this.to.w / unit(this.to), this.to.h / unit(this.to));
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       gl.viewport(0, 0, fw, fh);
       gl.useProgram(flow.p);
-      gl.uniform2f(flow.u.G, fw, fh); gl.uniform2f(flow.u.N, at.w / z, at.h / z); gl.uniform1f(flow.u.W, this.w); gl.uniform3fv(flow.u.K, this.col.flat());
+      gl.uniform2f(flow.u.G, fw, fh); gl.uniform2f(flow.u.N, at.w / z, at.h / z); gl.uniform1f(flow.u.W, this.w); gl.uniform1f(flow.u.NW, this.way); gl.uniform3fv(flow.u.K, this.col.flat());
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, w, h);
@@ -491,7 +549,7 @@ void main(){
       gl.uniform3f(u.I, th / 2, soft, one((Math.min(at.r * 2, less) / less - 0.7) / 0.3) * one(1 - Math.abs(at.w - at.h) / less * 1.5));
       const k = this.cut || { r: 0, gap: 0, turn: 0 }, on = k.r ? one(at.n) : 0, far = k.r + k.gap + k.turn, up = k.r - k.turn;
       gl.uniform4f(u.N, at.w / 2 - k.r, at.h / 2 - k.r, far, on > 0.001 ? on : 0); gl.uniform3f(u.M, k.turn, Math.sqrt(Math.max(0, far * far - up * up)), up);
-      gl.uniform1f(u.W, this.w); gl.uniform1f(u.T, this.t); gl.uniform1f(u.DK, Theme.now === 'dark' ? 1 : 0); gl.uniform1f(u.HIT, Math.min(1.1, this.hot)); gl.uniform1f(u.RUN, this.run); gl.uniform1f(u.FL, this.fl);
+      gl.uniform1f(u.W, this.w); gl.uniform1f(u.T, this.t); gl.uniform1f(u.DK, this.way === 1 || !this.day ? 1 : 0); gl.uniform1f(u.NW, this.way); gl.uniform3fv(u.K, this.col.flat()); gl.uniform4f(u.E, 0.8, 0.42, 1.3, 0.75); gl.uniform2f(u.H, this.lean, this.way === 1 ? 0.85 : 0); gl.uniform1f(u.HIT, Math.min(1.1, this.hot)); gl.uniform1f(u.RUN, this.run); gl.uniform1f(u.FL, this.fl);
       gl.uniform3f(u.F, ...this.f);
       const T = this.type;
       gl.uniform4f(u.Y, T ? -T.y + T.h * T.rows.length / 2 : 0, T ? T.h : 1, T ? T.rows.length : 0, T ? T.on : 0);

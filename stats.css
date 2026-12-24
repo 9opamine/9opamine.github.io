@@ -1,9 +1,9 @@
 /* The page of statistics: tiles on the bare ground. In each stand a name, one large figure, a drawing and the names of its colours.
    Every part has a colour of its own, the empty places are grey. --z is one unit of size, --gr the place of the figures at the right
    end of the lines */
-.ss{--z:1px;--gr:46px;--sg:var(--tile);--s0:#cfd1da;--s1:#2f86ee;--s2:#6d28c9;--s3:#19b894;--s4:#e8641f;--s5:#8b8b95;--s6:#b4b6c2;--sc:var(--s1);--sl:color-mix(in oklab,var(--sc) 44%,var(--sg));
+.ss{--z:1px;--gr:46px;--sg:var(--tile);--s0:#cfd1da;--s1:#2b66ee;--s2:#35aee6;--s3:#0f9f7a;--s4:#e8641f;--s5:#8b8b95;--s6:#b4b6c2;--sc:var(--s1);--sl:color-mix(in oklab,var(--sc) 44%,var(--sg));
 position:relative;display:grid;gap:var(--gp);padding-top:4px}
-[data-theme=dark] .ss{--s0:#2b2b30;--s1:#3d95f5;--s2:#7c4fe8;--s3:#00a888;--s4:#e8762b;--s5:#92929c;--s6:#4b4b53}
+[data-theme=dark] .ss{--s0:#2b2b30;--s1:#3068f0;--s2:#3fa4d6;--s3:#0f9a6a;--s4:#e8762b;--s5:#92929c;--s6:#4b4b53}
 .ss[data-t=skill]{--sc:var(--s4)}
 .ss[data-t=task]{--sc:var(--s2)}
 .ss[data-t=word]{--sc:var(--s3)}
@@ -157,9 +157,9 @@ i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px
 /* ---------- where the page stands ----------
    The light (#cb-p) is one of the tiles: on every part it stands elsewhere and has another form. On a phone it is a half of the first
    line, now the left one, now the right one, beside it stands the small tile */
-.cab[data-s=stat]:not([data-f]) .cb-p{position:relative;inset:auto;grid-area:light;width:auto;height:auto;min-height:calc(196*var(--z));margin:0;padding:0;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}
+.cab[data-s=stat]:not([data-f]) .cb-p{position:relative;inset:auto;grid-area:light;width:auto;height:auto;min-height:calc(204*var(--z));margin:0;padding:0;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}
 .cab[data-s=stat]:not([data-f]) .cb-p>.en-p{border-radius:30px}
-.cab[data-s=stat]:not([data-f]) .cb-o{margin:0}
+.cab[data-s=stat]:not([data-f]) .cb-o{margin:calc(14*var(--z)) 0 0}
 .cab[data-s=stat]:not([data-f]) .cb-q{justify-items:start;padding:0 calc(18*var(--z)) calc(12*var(--z));text-align:left}
 .cab[data-s=stat]:not([data-f]) .en-h{max-width:none;font-size:calc(21*var(--z));line-height:1.12;letter-spacing:-.042em}
 .cab[data-s=stat]:not([data-f]) .en-a{margin-top:calc(5*var(--z));font-size:max(11.2px,calc(15*var(--z)));line-height:1.3}

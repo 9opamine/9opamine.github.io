@@ -26,8 +26,11 @@ void main(){
 }`;
   const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 R;uniform vec4 K;uniform vec2 G;uniform float T,W,LV,RG,HR,TH,DK,FL,U;uniform vec3 A,B,C,D;uniform highp sampler2D N;out vec4 o_;
+uniform vec2 R;uniform vec4 K;uniform vec2 G;uniform float T,W,LV,RG,HR,TH,DK,U;uniform vec3 A,B,C,D,F,Q[4];uniform highp sampler2D N;out vec4 o_;
 vec3 flow(vec2 k,float i){k=clamp(k,0.,1.)*${SIDE - 1}.+.5;return texture(N,vec2(k.x+i*${SIDE}.,k.y)/vec2(${SIDE * 3}.,${SIDE}.)).rgb*2.-1.;}
+float top(vec3 c){return max(c.r,max(c.g,c.b));}
+// on a light page the horizon has deeper colours: it is thin, and white swallows it
+vec3 hue(vec3 a,vec3 b,vec3 c,vec3 e,vec3 m){vec3 h=mix(mix(mix(c,b,m.x),e,m.y),a,m.z);return DK<.5?mix(h,h*h*1.05,.55*G.y):h;}
 void main(){
  // K: the middle, the radius and how much of the ball itself is seen; G: how far the light reaches, and 1 when it is a horizon
  vec2 f=gl_FragCoord.xy,p=f-K.xy;
@@ -37,7 +40,10 @@ void main(){
  // the way round the ball, or along the horizon: a direction and not an angle, so there is no seam while one becomes the other
  vec2 dv=mix(p/max(r,1.),vec2(sin(hx*4.4),cos(hx*4.4)),G.y);
  float run=TH<.001?1.:mix(1.,.14+1.25*pow(max(0.,.5+.5*dot(dv,vec2(sin(T*2.5),cos(T*2.5)))),2.2),TH);
- vec3 a_=mix(A,vec3(.86,1.,.91),FL),b_=mix(B,vec3(.27,.93,.57),FL),c_=mix(C,vec3(.05,.62,.34),FL),e_=mix(D,vec3(.30,.85,.75),FL);
+ // F: the mark of an answer: how strong, how far it has gone out from the middle, how much it lifts the light
+ float fl=F.x*mix(1.,1.-smoothstep(F.y-.34,F.y,abs(hx)-.05*clamp(y,0.,2.)),G.y),up_=F.z*fl;
+ run=mix(run,1.,.85*fl);
+ vec3 a_=mix(A,Q[0],fl),b_=mix(B,Q[1],fl),c_=mix(C,Q[2],fl),e_=mix(D,Q[3],fl);
  vec3 col=vec3(0.);float al=0.;
  // under a full ball nobody sees the light round it, and far away there is none
  if(in_<.999&&(y<9.||G.y>.001)){
@@ -47,30 +53,27 @@ void main(){
   if(o<6.){
   // the border of the light is not a circle: it breathes
   float w=o*(1.+(.9+.5*G.y)*nm.x*smoothstep(0.,.9,o)),e1=exp(-w*7.),e2=exp(-w*2.1),e3=exp(-w*.80);
-  float br=mix(.62+.62*LV,.30+.75*HR,RG)*mix(.55+.45*up,1.,G.y)+.40*FL;
+  float br=mix(.62+.62*LV,.30+.75*HR,RG)*mix(.55+.45*up,1.,G.y)+.40*up_;
   float g=mix(e1*.36+e2*.30+e3*.16,e1*.44+e2*.30+e3*.13,G.y)*br*mix(1.,run,.35+.65*RG)*sd;
   // the line itself: as thin as a hair, so the eye sees where the card ends
-  if(G.y>.001){float ln=y*G.x/(U*.0062);g+=G.y*exp(-ln*ln)*(.34+.30*LV+.34*HR+.3*FL)*sd*mix(1.,run,.6*RG);}
+  if(G.y>.001){float ln=y*G.x/(U*.0062);g+=G.y*exp(-ln*ln)*(.34+.30*LV+.34*HR+.3*up_)*sd*mix(1.,run,.6*RG);}
   // from the edge outwards: the light of the teacher, then its depth, and the second colour drifts through it
-  vec3 h=mix(c_,b_,clamp(e2*1.25,0.,1.));
-  h=mix(h,e_,clamp(smoothstep(-.16,.30,nm.y+.16*dot(dv,vec2(cos(W*.12),sin(W*.12))))*smoothstep(.05,1.2,w)*.9,0.,1.));
-  h=mix(h,a_,e1*.36);
-  // on a light page the horizon has deeper colours: it is thin, and white swallows it
-  if(G.y>.001&&DK<.5)h=mix(h,h*h*1.05,.55*G.y);
-  col=h*g*(DK>.5?1.:mix(.6,.92,G.y));al=max(col.r,max(col.g,col.b));
+  vec3 m=clamp(vec3(e2*1.25,smoothstep(-.16,.30,nm.y+.16*dot(dv,vec2(cos(W*.12),sin(W*.12))))*smoothstep(.05,1.2,w)*.9,e1*.36),0.,1.),h=hue(A,B,C,D,m);
+  float t=top(h);
+  // the mark is laid over the light and not stirred into it: blue and yellow would give a white hole in the line on a light page
+  if(fl>.002){vec3 z=hue(Q[0],Q[1],Q[2],Q[3],m);t=mix(t,top(z),fl);h=mix(h,z,fl);}
+  // no more light than white can carry: above that the line would turn pale in its middle
+  if(DK<.5)g=min(g*mix(.6,.92,G.y),.97/max(t,.01));
+  col=h*g;al=t*g;
   }
  }
  if(in_>.001){
   float z=sqrt(max(0.,1.-min(d,1.)*min(d,1.)));vec2 s=p/rad,v=s*mix(1.05,.72,z);vec3 n=flow(v/2.2+.5,1.);
-  // liquid light: a soft fall from the brightest side to the depth, folded slowly by the flow
-  float l=dot(s,vec2(-.26,.56))+n.z*1.05+.10+LV*.12;
-  vec3 x=mix(c_*(DK>.5?.46:.8),c_,smoothstep(-.78,-.22,l));
-  x=mix(x,b_,smoothstep(-.34,.26,l));
-  x=mix(x,e_,smoothstep(.02,.95,dot(s,vec2(.52,-.50))+n.y*1.0+.12)*.86);
-  x=mix(x,a_,smoothstep(.16,.92,l+n.x*.35)*.94);
-  float rim=pow(1.-z,3.);
-  x*=mix(.86,1.,smoothstep(0.,.5,z));
-  x+=rim*mix(b_,a_,.75)*(.10+.46*smoothstep(.3,1.,up));
+  // a quiet ball: one soft fall of the colours of the teacher from above, the flow only bends it a little and the voice lifts it
+  float l=.52+.46*(s.y+n.x*.30)+n.z*.16+LV*.20;
+  vec3 x=mix(mix(c_,b_,smoothstep(.02,.56,l)),a_,smoothstep(.46,1.05,l));
+  x=mix(x,x*x,.20*smoothstep(.5,1.,dot(s,s))*(1.-l));
+  x+=pow(1.-z,4.)*a_*(.04+.20*smoothstep(.3,1.,up));
   if(RG>.001){
   // listening: the light goes to the edge and moves there with the voice
   float wob=flow(s*.5+.5,2.).x*HR*.9,e=pow(clamp(1.-z+wob*.35*(1.-z),0.,1.),2.2);
@@ -87,6 +90,13 @@ void main(){
 }`;
   const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   const dark = () => document.documentElement.dataset.theme !== 'light';
+  // What an answer does to the light: right, nearly right, wrong. How much of the mark is seen, how much brighter the light gets, and four
+  // colours; on a light page they are deeper, white swallows the bright ones
+  const MARK = {
+    ok: [[0.9, 1, [0.86, 1, 0.91], [0.27, 0.93, 0.57], [0.05, 0.62, 0.34], [0.3, 0.85, 0.75]], [0.92, 0.7, [0.78, 0.96, 0.87], [0.2, 0.76, 0.52], [0.04, 0.56, 0.37], [0.2, 0.74, 0.66]]],
+    near: [[0.9, 0.8, [1, 0.95, 0.83], [1, 0.75, 0.34], [0.9, 0.5, 0.1], [1, 0.66, 0.42]], [0.92, 0.9, [1, 0.94, 0.74], [0.98, 0.79, 0.16], [0.9, 0.6, 0.04], [1, 0.7, 0.28]]],
+    no: [[0.86, 0.36, [1, 0.89, 0.87], [0.97, 0.42, 0.39], [0.72, 0.15, 0.2], [0.95, 0.45, 0.5]], [0.86, 0.6, [1, 0.86, 0.84], [0.93, 0.43, 0.4], [0.78, 0.22, 0.27], [0.92, 0.46, 0.52]]]
+  }, SEEN = 2.4;
   const calm = calmMotion, GLASS = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' };
   // what each state looks like: speed of the light inside, ring instead of a full ball, light running round, lit edge
   const MOOD = { idle: [0.34, 1, 0, 0.22], wait: [0.4, 1, 1, 0.3], think: [0.5, 1, 1, 0.5], talk: [0.62, 0, 0, 0], hear: [0.42, 1, 0, 0.3], off: [0.08, 1, 0, 0], ball: [0.34, 0, 0, 0] };
@@ -96,9 +106,11 @@ void main(){
       this.c = canvas;
       this.mode = o.mode || 'idle';
       this.level = 0;
-      this.v = { speed: 0.34, rg: (MOOD[this.mode] || MOOD.idle)[1], th: 0, hr: 0, lv: 0, fl: 0 };
+      this.v = { speed: 0.34, rg: (MOOD[this.mode] || MOOD.idle)[1], th: 0, hr: 0, lv: 0, fl: 0, sp: 0.1, up: 0 };
       this.dark = o.dark == null ? null : o.dark;
-      this.glad = 0;
+      // how long ago an answer was marked, and the colours of its mark
+      this.age = SEEN;
+      this.hue = MARK.ok[0].slice(2);
       this.t = Math.random() * 40;
       this.w = Math.random() * 40;
       // the light is soft, so it needs fewer pixels than the text over it: max is their number, half is every second frame
@@ -131,7 +143,7 @@ void main(){
       this.c.style.visibility = 'hidden';
       const box = this.c.parentElement;
       keepCard(this.c, () => { if (!this.ok) return false; this.stop(); this.gone = true; if (box) box.classList.remove('gl'); }, n => { if (!this.ok) return; this.c = n; if (!this.setup()) return this.fail(); if (this.io) { this.io.disconnect(); this.io.observe(n); } if (box) box.classList.add('gl'); this.start(); });
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['R', 'X', 'U', 'T', 'W']], [VERT, FRAG, ['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'FL', 'A', 'B', 'C', 'D', 'N']]]);
+      this.sh = new Shaders(gl, [[VERT, FLOW, ['R', 'X', 'U', 'T', 'W']], [VERT, FRAG, ['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'F', 'A', 'B', 'C', 'D', 'Q', 'N']]]);
       return true;
     }
     // true when the card is ready to draw
@@ -154,8 +166,12 @@ void main(){
     // without the card the light is a drawing made by the styles
     fail() { this.stop(); this.ok = false; if (this.c.parentElement) this.c.parentElement.classList.remove('gl'); }
     set(mode, level = 0) { if (mode !== this.mode) this.quiet = false; this.mode = mode; this.level = level; if (!this.on) this.start(); }
-    // a right answer: the light turns green for a moment
-    flash() { this.glad = 1; this.start(); }
+    // an answer has been marked: ok, near or no. The colour comes up in the middle, runs out to both ends of the line and melts away
+    flash(k) {
+      this.mark = (MARK[k] || MARK.ok)[(this.dark == null ? dark() : this.dark) ? 0 : 1]; this.age = 0;
+      if (this.v.fl < 0.04) { this.hue = this.mark.slice(2); this.v.sp = calm() ? 1 : 0.16; }
+      this.start();
+    }
     // another teacher: the colours flow over
     colors(list) { this.want = list.slice(0, 4).map(rgb); this.start(); }
     // where the light is, in CSS pixels of the canvas: the middle, the radius, how far it reaches, how much of the ball
@@ -201,8 +217,14 @@ void main(){
       v.rg += (m[1] - v.rg) * (1 - Math.exp(-d * 7));
       v.th += (m[2] - v.th) * k;
       v.hr += (m[3] + (this.mode === 'hear' ? 0.7 * Math.min(1, this.level * 1.5) : 0) - v.hr) * (1 - Math.exp(-d * 11));
-      this.glad = Math.max(0, this.glad - d / 1.5);
-      v.fl += (Math.min(1, this.glad * 1.7) - v.fl) * (1 - Math.exp(-d * 9));
+      this.age = Math.min(SEEN, this.age + d);
+      if (this.mark) {
+        const q = Math.max(0, Math.min(1, (this.age - 0.7) / (SEEN - 0.7))), s = 1 - q * q * (3 - 2 * q), kf = 1 - Math.exp(-d * 9);
+        v.fl += (this.mark[0] * s - v.fl) * kf;
+        v.up += (this.mark[1] * s - v.up) * kf;
+        v.sp += (1 - v.sp) * (1 - Math.exp(-d * 3.4));
+        this.hue = this.hue.map((c, i) => c.map((x, j) => x + (this.mark[i + 2][j] - x) * kf));
+      }
       v.lv += ((this.mode === 'talk' ? Math.min(1, this.level) : 0) - v.lv) * kl;
       if (this.from) {
         const a = this.from, b = this.to, q = Math.min(1, this.go += d / this.dur), e = 1 - Math.pow(1 - Math.pow(q, b.h > a.h ? 1.4 : 1), 3.3), at = this.at;
@@ -221,7 +243,7 @@ void main(){
       this.t += d * slowly;
       this.w += d * (v.speed + v.lv * 0.9) * slowly;
       this.draw();
-      this.quiet = !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl + this.glad < 0.01 && Math.abs(m[1] - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
+      this.quiet = !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl < 0.01 && this.age >= SEEN && Math.abs(m[1] - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
     }
     draw() {
       const { gl, v, c, flow, look } = this, u = look.u;
@@ -247,7 +269,8 @@ void main(){
       gl.uniform1f(u.W, this.w);
       gl.uniform1f(u.LV, v.lv);
       gl.uniform1f(u.RG, v.rg);
-      gl.uniform1f(u.FL, v.fl);
+      gl.uniform3f(u.F, v.fl, v.sp, v.up);
+      gl.uniform3fv(u.Q, this.hue.flat());
       gl.uniform1f(u.HR, v.hr);
       gl.uniform1f(u.TH, v.th);
       gl.uniform1f(u.DK, (this.dark == null ? dark() : this.dark) ? 1 : 0);

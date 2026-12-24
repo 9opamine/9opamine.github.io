@@ -4,10 +4,9 @@
 body.doing{overflow:hidden}
 .hw{--gd:#fff;--zb:var(--tile);--pad:20px;--z:1;--k:0;--fs:calc(23px*var(--z));--fr:15.5px;--fx:17.5px;--hx:48px;--gq:calc(34px*var(--z));--ac:27 66 255;--acc:rgb(var(--ac));--yes:#0b8f4d;--not:#d3263c;--fc:var(--k1);--hb:var(--zb);
 position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);z-index:3;overflow:hidden;background:var(--gd);color:var(--ink);letter-spacing:-.022em}
-[data-theme=dark] .hw{--gd:#000;--fc:rgba(255,255,255,.1);--yes:#3fe08c;--not:#ff7d72}
-[data-k=pairs]{--ac:0 128 122}:is([data-k=tf],[data-k=mean]){--ac:104 52 235}[data-k=build]{--ac:0 132 86}[data-k=spot],[data-k=fix]{--ac:208 20 92}:is([data-k=form],[data-k=fit],[data-k=verbs]){--ac:216 66 8}:is([data-k=trans],[data-k=turn]){--ac:0 108 172}[data-k=ear]{--ac:78 54 240}[data-k=story]{--ac:206 62 24}:is([data-k=text],[data-k=rule],[data-k=sum]){--ac:66 58 226}[data-k=talk]{--ac:206 24 128}
+[data-theme=dark] .hw,.hw-p.dark{--gd:#000;--fc:rgba(255,255,255,.1);--yes:#3fe08c;--not:#ff7d72}
+.hw-p.dark{--ac:132 164 255}
 [data-theme=dark] .hw{--ac:132 164 255}
-[data-theme=dark] :is([data-k=pairs]){--ac:76 222 204}[data-theme=dark] :is([data-k=tf],[data-k=mean]){--ac:186 158 255}[data-theme=dark] :is([data-k=build]){--ac:86 224 160}[data-theme=dark] :is([data-k=spot],[data-k=fix]){--ac:255 128 172}[data-theme=dark] :is([data-k=form],[data-k=fit],[data-k=verbs]){--ac:255 154 92}[data-theme=dark] :is([data-k=trans],[data-k=turn]){--ac:96 204 246}[data-theme=dark] :is([data-k=ear]){--ac:164 156 255}[data-theme=dark] :is([data-k=story]){--ac:255 152 104}[data-theme=dark] :is([data-k=text],[data-k=rule],[data-k=sum]){--ac:160 164 255}[data-theme=dark] :is([data-k=talk]){--ac:255 134 194}
 .hw :is(.en-b,.en-v){color:var(--ink)}
 
 /* ---------- the sheet: its head, the sentences, the button ---------- */

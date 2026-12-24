@@ -120,9 +120,9 @@ const Enter = {
   mail: '', pw: '',
   html() {
     return `<div class="screen ent" style="${tv(teacher())}"><i class="en-p" id="ent-pn"></i><canvas class="en-l" id="ent-l" aria-hidden="true"></canvas><i class="en-k" id="ent-k"></i>
-      <button class="en-b en-x" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
+      <button class="en-b en-x ${Lit.on}" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
       <header class="en-t"><button class="en-b en-w" id="ent-w" type="button" data-act="ent-go" aria-label="Назад" hidden>${IC.chevL}</button><div class="en-c" id="ent-c"></div>${themeBtn('en-b')}</header>
-      <div class="en-o" id="ent-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="en-y" id="ent-y" aria-hidden="true">${LOGO}</div>
+      <div class="en-o ${Lit.on}" id="ent-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="en-y ${Lit.on}" id="ent-y" aria-hidden="true">${LOGO}</div>
       <div class="en-q" id="ent-q"><h1 class="en-h" id="ent-h"></h1><p class="en-a" id="ent-s" role="status"></p><p class="en-tip" id="ent-tp" hidden><i>${MARKS.mail}</i><span>Письма нет? Проверь «Спам»</span></p></div>
       <form class="en-f" id="ent-m" novalidate><div class="en-g" id="ent-f"></div><div class="en-d" id="ent-b"></div></form>
       <p class="en-n" id="ent-nt"></p>
@@ -168,12 +168,16 @@ const Enter = {
     if (this.wk) this.wk.stop.abort();
     this.orb = this.ro = this.end = this.keys = this.step = this.field = this.wk = this.otp = null;
   },
+  // what lies over the light has its white words: everything while the light is the whole window, else the head and the question where they
+  // stand in the panel
+  over() { const box = $('.ent'), c = getComputedStyle(box), full = !!box.dataset.full; Lit.over(box, full); Lit.over($('.en-t', box), !full && c.getPropertyValue('--to') > 0); Lit.over($('#ent-q'), !full && c.getPropertyValue('--qo') > 0); },
   // the light fills the panel, the glass stands in the free place over the words
   size() {
     const box = $('.ent'), H = box ? box.clientHeight : 0, g = this.orb;
     if (!H) return;
     box.dataset.low = box.clientWidth > 559 ? (H < 210 ? 3 : 0) : H < 340 ? 2 : H < 480 ? 1 : 0;
     $('#ent-o').dataset.m = this.show;
+    this.over();
     if (!g || !g.ok) return;
     const a = box.getBoundingClientRect(), p = $('#ent-pn').getBoundingClientRect(), o = $('#ent-o').getBoundingClientRect(), full = !!box.dataset.full, wide = !full && p.height > a.height * 0.9;
     const m = box.dataset.full === 'low' ? this.room() : null, k = m ? Math.min(m.h * 0.7 / 116, p.width * 0.4 / 126, 3.6) : Math.min((o.height - (wide ? 0 : 30)) / (wide ? 290 : 116), p.width * (wide ? 0.42 : 0.46) / 126, wide ? 4.4 : 1.75);
@@ -227,7 +231,7 @@ const Enter = {
       // the page has been left while the answer of the server was on its way
       if (!run || !$('.ent')) return;
       const back = !!this.step, box = $('.ent'), was = back ? this.places() : null, full = o.full || '';
-      this.old = was && { ...was, f: box.dataset.f, full: box.dataset.full || '', ask: box.classList.contains('en-ask'), low: box.dataset.low };
+      this.old = was && { ...was, f: box.dataset.f, full: box.dataset.full || '', lit: box.classList.contains('lit'), ask: box.classList.contains('en-ask'), low: box.dataset.low };
       const far = this.far = !!was && this.old.full !== full, q0 = (far || (was && this.old.f === 'hi')) && $('#ent-q').cloneNode(true);
       this.step = { o, ok: x => { if (this.run === run && run) ok(x); }, n: (this.step ? this.step.n : 0) + 1 };
       this.busy = false;
@@ -319,11 +323,11 @@ const Enter = {
   leave(e, r, cls, ms = 170) {
     const o = this.old, g = document.createElement('div'), h = document.createElement('div');
     if (!o || !r || !r.width || calmMotion()) return e.remove();
-    g.className = `ent en-old${o.ask ? ' en-ask' : ''}`;
+    g.className = `ent en-old${o.ask ? ' en-ask' : ''}${o.lit ? ' ' + Lit.on : ''}`;
     g.dataset.f = o.f || ''; g.dataset.low = o.low || 0;
     if (o.full) g.dataset.full = o.full;
     g.inert = true;
-    h.className = cls;
+    h.className = cls === 'en-o' ? `${cls} ${Lit.on}` : cls;
     h.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0`;
     g.style.cssText = $('.ent').style.cssText;
     h.append(e); g.append(h); app.append(g);

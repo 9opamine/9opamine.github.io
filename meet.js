@@ -215,7 +215,7 @@ const Meet = {
   async hello() {
     const run = Enter.run, n = this.list.filter(k => k !== 'name').length;
     const p = Enter.ask({ f: 'hi', at: [0, this.list.length], h: 'Соберём|твой план', sub: `${['Один вопрос', 'Два вопроса', 'Три вопроса', 'Четыре вопроса', 'Пять вопросов', 'Шесть вопросов'][n - 1] || n + ' вопросов'}, и\u00a0всё готово`, b: 'Начать', show: 'none' });
-    if (Enter.orb) Enter.orb.mood('hello');
+    if (Enter.orb) Enter.orb.mood('');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     try { await loadScript('meadow.js'); } catch {}
     if (Enter.run !== run) return new Promise(() => {});

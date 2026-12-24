@@ -10,7 +10,7 @@ const store = {
 const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
 // how the student wants the teacher and the app to be, and how they are as long as nothing is said
-const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20 }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
+const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue' }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
 const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'jake'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 // Jake is the one to begin with now. A browser that has only looked around still holds the former one, whom nobody has chosen
@@ -50,11 +50,34 @@ const Calm = { put() { calmNow = calmAsk.matches || wayOf('calm') === 1; documen
 Calm.put();
 if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => Calm.put());
 const calmMotion = () => calmNow;
+// The living light (glow.js): which one the student has chosen. The silk is dark also by day, so the words on it are white: its panels
+// (.lit) take the colours of the night. on: the class for a new panel; put: for those that are on the page
+const Lit = {
+  all: ['blue', 'steel', 'green', 'amber', 'aura'],
+  get now() { const x = wayOf('lit'); return this.all.includes(x) ? x : 'blue'; },
+  get deep() { return Theme.now !== 'dark' && !['aura', 'steel'].includes(this.now); },
+  get on() { return this.deep ? 'lit dark' : 'lit'; },
+  // whether this element lies over the light now
+  over(e, on) { e.classList.toggle('lit', on); e.classList.toggle('dark', on && this.deep); },
+  put() {
+    const r = document.documentElement, x = this.now, turned = r.dataset.lit !== x;
+    r.dataset.lit = x; r.toggleAttribute('data-deep', this.deep);
+    for (const e of document.querySelectorAll('.lit')) e.classList.toggle('dark', this.deep);
+    // what is drawn on canvases asks for its colours anew
+    if (turned) document.dispatchEvent(new Event('theme'));
+  },
+  // Another one is chosen. From silk to silk the colours flow over; a light of another kind opens as a circle from the button, as a theme does
+  to(v, btn, also) {
+    const go = () => { S.set = { ...S.set, lit: v }; save(); this.put(); if (also) also(); }, kind = x => x === 'aura' ? 0 : x === 'steel' && Theme.now !== 'dark' ? 2 : 1;
+    if (v !== this.now) kind(v) === kind(this.now) ? go() : Theme.wipe(btn, go);
+  }
+};
+document.addEventListener('theme', () => Lit.put());
 // everything larger, on a phone and a tablet: viewSize in index.html does it, before the first picture. A phone of 320 has no room for it
 const Sizer = { can: !PREVIEW && !mouse() && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) > 340, put() { if (this.can) viewSize(S.set || {}); } };
 if (Sizer.can) matchMedia('(orientation:landscape)').addEventListener('change', () => Sizer.put());
 // the settings may have come from another device
-document.addEventListener('news', () => { Calm.put(); Sizer.put(); });
+document.addEventListener('news', () => { Calm.put(); Sizer.put(); Lit.put(); });
 // A layer as large as the screen lies over the page: what draws under it rests until the layer is gone. rests(c): is it so for this canvas
 const Cover = { on: false, set(v) { if (v !== this.on) { this.on = v; document.dispatchEvent(new Event('cover')); } }, rests: c => document.hidden || (Cover.on && !(c && c.closest('.lg'))) };
 const EASE = 'cubic-bezier(.22,1,.36,1)';
@@ -179,10 +202,16 @@ const Theme = {
   flip(btn) { this.to(this.now === 'dark' ? 'light' : 'dark', btn); },
   // v: what has been chosen, '' for «as the device has it». also: what changes on the page together with it
   to(v, btn, also) {
-    const r = document.documentElement, W = window.innerWidth, H = window.innerHeight;
     const done = () => { S.theme = v; save(); this.put(); if (also) also(); };
     if (this.busy) return;
-    if ((v || (deviceDark.matches ? 'dark' : 'light')) === this.now || calmMotion() || !document.startViewTransition || !W || !H) return done();
+    if ((v || (deviceDark.matches ? 'dark' : 'light')) === this.now) return done();
+    this.wipe(btn, done);
+  },
+  // the page changes at once, and the new one opens as a circle from the button
+  wipe(btn, done) {
+    const r = document.documentElement, W = window.innerWidth, H = window.innerHeight;
+    if (this.busy) return;
+    if (calmMotion() || !document.startViewTransition || !W || !H) return done();
     const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
     // in percents: Chrome puts pixels in the wrong place here on screens with a fractional scale
     const at = `${x / W * 100}% ${y / H * 100}%`, clip = [`circle(0% at ${at})`, `circle(${R / Math.hypot(W, H) * Math.SQRT2 * 100}% at ${at})`];

@@ -153,9 +153,12 @@ const Flow = (() => {
   const read = (els, box, q) => {
     const out = [], r = document.createRange();
     for (const el of els) {
+      // a rule that is already gone from the page has no letters to read
+      if (!el || !el.isConnected) continue;
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let n; (n = w.nextNode());) {
         const { em, font, col } = look(n.parentElement, q);
+        if (!(em > 0)) continue;
         pen.font = font;
         const up = pen.measureText('x').fontBoundingBoxAscent;
         for (let i = 0; i < n.data.length; i++) {
@@ -192,7 +195,7 @@ const Flow = (() => {
       return o.end;
     }
     // the letters are made ready while nothing moves yet, a word at a time
-    warm() { const el = this.todo.shift(); if (el) { const q = this.q || (this.q = this.fine()), { em, font } = look(el, q); for (const c of el.textContent) if (c.trim()) letter(c, font, em); } }
+    warm() { const el = this.todo.shift(); if (el && el.isConnected) { const q = this.q || (this.q = this.fine()), { em, font } = look(el, q); for (const c of el.textContent) if (c.trim()) letter(c, font, em); } }
     fine() { const b = this.host.getBoundingClientRect(); return Math.min(2, window.devicePixelRatio || 1, Math.sqrt(9e5 / Math.max(1, b.width * b.height))); }
     open() {
       const { host } = this, q = this.q || (this.q = this.fine()), box = host.getBoundingClientRect(), P = this.p = [];

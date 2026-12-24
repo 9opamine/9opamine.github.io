@@ -3,7 +3,7 @@
 // today and the statistics. A choice shows what it changes: a phrase at the chosen pace, a mistake that is corrected at once or at the end,
 // the words of two languages in their share. All of it is chosen in its place, only the name and the picture have a sheet
 const Me = (() => {
-  const NB = '\u00a0', PART = { you: ['lv', 'day', 'goal', 'aim', 'mem', 'like'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
+  const NB = '\u00a0', PART = { you: ['lv', 'day', 'goal', 'aim', 'mem', 'like'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['lit', 'theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
   const WAY = { set: 'less', who: 'less', less: 'less', look: 'look', acc: 'acc', safe: 'acc' };
   let at = 'you', eye = null, tint = 0, pic = '', all = false;
 
@@ -62,7 +62,8 @@ const Me = (() => {
     tr: { h: 'Перевод', seg: () => tune('tr'), html: () => `<div class="mt-r${tuneOf('tr')[0] ? ' on' : ''}"><p class="mt-s" lang="en"><span>Could you help me?</span><i aria-hidden="true">${IC.tr}</i></p><p>Можешь помочь мне?</p></div>` },
     ans: { h: 'Твои ответы', seg: () => seg('me-ans', 'Ответы', ANSWERS, S.answer || 'auto'), html: () => `<div class="mt-o"><i aria-hidden="true">${{ type: IC.kb, hold: IC.paw }[S.answer] || IC.mic}</i><p>${ansAbout()}</p></div>` },
 
-    theme: { h: 'Оформление', html: () => `<div class="mt-m" role="group" aria-label="Оформление">${[['light', 'Светлое'], ['dark', 'Тёмное'], ['', 'Авто']].map(([v, x]) => `<button type="button" data-act="me-look" data-v="${v}" aria-pressed="${(S.theme || '') === v}"><i class="mt-mw" aria-hidden="true">${(v ? [v] : ['light', 'dark half']).map(c => `<s class="${c}"><b></b><b></b><b></b></s>`).join('')}<u></u></i><span>${x}</span></button>`).join('')}</div>` },
+    theme: { h: 'Оформление', html: () => `<div class="mt-m" role="group" aria-label="Оформление">${[['light', 'Светлое'], ['dark', 'Тёмное'], ['', 'Авто']].map(([v, x]) => `<button type="button" data-act="me-look" data-v="${v}" aria-pressed="${(S.theme || '') === v}"><i class="mt-mw" aria-hidden="true">${(v ? [v] : ['light', 'dark half']).map(c => `<s class="${c}"><b></b><b></b><b></b></s>`).join('')}<u class="${Lit.on}"></u></i><span>${x}</span></button>`).join('')}</div>` },
+    lit: { h: 'Свет', top: () => `<span id="me-lit">${tuneOf('lit')[1]}</span>`, html: () => `<div class="mt-g" role="group" aria-label="Свет">${TUNES.lit[1].map(([v, x], i) => `<button type="button" data-act="me-lit" data-v="${v}" style="--i:${i}" aria-label="${x}" aria-pressed="${Lit.now === v}"><i aria-hidden="true"></i><span aria-hidden="true">${x}</span></button>`).join('')}</div>` },
     size: { h: 'Размер текста', html: () => `<div class="mt-z" role="group" aria-label="Размер текста">${TUNES.size[1].map(x => `<button type="button" data-act="me-set" data-v="${x[0]}" class="${x[0]}" aria-pressed="${tuneOf('size')[0] === x[0]}"><b lang="en">Aa</b><span>${x[1]}</span></button>`).join('')}</div>` },
 
     // these are drawn by the file of the protection, until then their rows are only outlined
@@ -80,7 +81,8 @@ const Me = (() => {
     move(t.querySelector('.mt-b'), [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
   }
   // the colours of a picture may be too dark for the words on the light, or too bright for the white ones at night
-  const calmer = l => { const dark = Theme.now === 'dark'; return l.map(h => { let c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const lum = () => c.map(x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0); for (let n = 0; n < 24 && (dark ? lum() > 0.16 : lum() < 0.3); n++) c = c.map(x => dark ? x * 0.92 : x + (255 - x) * 0.08); return '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); }); };
+  // on the silk the words are always white, there the colours stay as they are
+  const calmer = l => { if (Lit.now !== 'aura') return l; const dark = Theme.now === 'dark'; return l.map(h => { let c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const lum = () => c.map(x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0); for (let n = 0; n < 24 && (dark ? lum() > 0.16 : lum() < 0.3); n++) c = c.map(x => dark ? x * 0.92 : x + (255 - x) * 0.08); return '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); }); };
   const LOCK = ['lock', c => { c.scale(7, 7); c.translate(-12, -12); c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.roundRect(5.6, 10.6, 12.8, 9.2, 2.6); c.fill(); c.lineWidth = 2.5; c.beginPath(); c.moveTo(8.3, 11); c.lineTo(8.3, 8.4); c.arc(12, 8.4, 3.7, Math.PI, 0); c.lineTo(15.7, 11); c.stroke(); }, ''];
 
   // the signs, the colours and a photo of one's own
@@ -99,9 +101,9 @@ const Me = (() => {
     light() {
       if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: t.about, show: 'ball' }; }
       if (at === 'look') { const still = wayOf('calm'); return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
-      if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK, mood: calmer(['#e8edf5', '#b7c3d5', '#8c9cb5', '#d6dde9']) };
+      if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
       const n = S.history.length, k = S.dict.length, a = Ava.of(), pics = { show: 'none', hero: 'pic', html: '<button class="me-p" type="button" data-act="me-edit" aria-label="Изменить фото"><img alt="" draggable="false"></button>', set: el => { el.querySelector('img').src = a.pic; } };
-      const own = { show: 'glass', fit: 1.12, glass: !a.pic && Ava.glass(a), mood: !a.pic && calmer(TINTS[a.c].slice(1)), hero: 'me', html: '<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар"></button>', set: el => { el.firstElementChild.innerHTML = Ava.sign(a.s); } };
+      const own = { show: 'glass', fit: 1.12, glass: !a.pic && Ava.glass(a), mood: !a.pic && a.c > 0 && calmer(TINTS[a.c].slice(1)), hero: 'me', html: '<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар"></button>', set: el => { el.firstElementChild.innerHTML = Ava.sign(a.s); } };
       return { h: `|${S.name || 'Как тебя зовут?'}`, a: [n ? `${n}${NB}${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k}${NB}${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), b: [{ x: 'Изменить', act: 'me-edit' }], ...(a.pic ? pics : own) };
     },
     html() {
@@ -183,5 +185,6 @@ Object.assign(ACT, {
   'me-ans'(b, v) { S.answer = v; save(); Me.segSet(b.parentElement, v); Me.redo('ans'); },
   'me-calm'() { S.set = { ...S.set, calm: wayOf('calm') ? 0 : 1 }; save(); Calm.put(); Cab.paint(); },
   'me-who'(b, v) { const o = b.querySelector('.orb'); if (S.teacher !== v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Cab.paint(); } if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, x => { o.style.scale = 1 + x * 0.2; }, () => { o.style.scale = ''; }); },
+  'me-lit'(b, v) { Lit.to(v, b, () => { pickSet(b.parentElement, v); $('#me-lit').textContent = tuneOf('lit')[1]; }); },
   'me-look'(b, v) { Theme.to(v, b, () => { pickSet(b.parentElement, v); Cab.paint(); }); }
 });

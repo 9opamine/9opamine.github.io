@@ -451,8 +451,9 @@ function verdict(L, it, ok, by, talk) {
   if (by === 'teacher') hold(L, it, mark); else { it.v = null; mark(); paintBoard(); paintTasks(); }
   // a test is not a place for praise: the student sees the answer that was heard, not the mark
   if (it.k === 'q') return;
-  if (by !== 'teacher') cheer(ok);
-  else later(L, () => cheer(ok));
+  const k = ok ? 'ok' : nearly(it) ? 'near' : 'no';
+  if (by !== 'teacher') cheer(k);
+  else later(L, () => cheer(k));
 }
 // The teacher put a wrong answer right in words, without a mark, and then came the right one: it was not right at once
 function cameLate(L, it) {
@@ -564,6 +565,8 @@ function goOnTask(L) {
 // a clear right answer is marked the moment it is written down; anything else waits for the teacher
 function autoCheck(L, x) {
   const it = L.on;
+  // a correction that is repeated right
+  if (it && it.k === 'fix' && x && !it.again && sameAnswer(x, it.correct)) { it.again = true; cheer('ok'); }
   if (!isTask(it) || !x || answered(it) || it.open || !it.answer || x.split(/\s+/).length > 16) return;
   if (it.answers) { const set = saidOptions(it, x); if (allGood(it, set)) { it.sel = set; verdict(L, it, true, 'app'); } return; }
   const o = it.options.length ? saidOption(it, x) : null;
@@ -1471,6 +1474,7 @@ function runTool(L, name, a) {
       if (isTask(L.on) && !answered(L.on)) return 'Saved for the summary; the task stays on the screen.';
       if (justPut(L)) return 'Saved for the summary. One correction at a time: the student says the first one right.';
       show(L, card);
+      later(L, () => cheer('near'));
       return 'The correction is on the screen. Say the right version and ask the student to repeat it.';
     }
     case 'next_step': return justPut(L) || nextStep(L);
@@ -1521,8 +1525,9 @@ function runTool(L, name, a) {
 // ---------- the steps of the lesson: the app moves them ----------
 function setStage(L, st) {
   if (L.stage === st || !stageList(L).some(x => x[0] === st)) return;
-  const was = { stage: L.stage, stageAt: L.stageAt, stepAt: L.stepAt, extra: L.extra };
-  Object.assign(L, { stage: st, stageAt: L.elapsed, stepAt: Date.now(), extra: 0, stepOk: '' });
+  // a plan that was not told in its step is not due any more: a word like «today» in a question must not bring it over the task
+  const was = { stage: L.stage, stageAt: L.stageAt, stepAt: L.stepAt, extra: L.extra, planDue: L.planDue };
+  Object.assign(L, { stage: st, stageAt: L.elapsed, stepAt: Date.now(), extra: 0, stepOk: '', planDue: false });
   undoable(L, () => { Object.assign(L, was); });
   later(L, paintStages);
 }

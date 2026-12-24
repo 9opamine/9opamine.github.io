@@ -110,7 +110,7 @@ const Owner = (() => {
       app.innerHTML = `<div class="z-o">
         <header class="z-hd"><div class="z-lg">${LOGO}</div>${pick('own-d', [['7', '7 дней'], ['30', '30 дней'], ['90', '90 дней']], this.span, 'За какой срок')}<div class="z-ac">${themeBtn('z-rb')}<button class="z-rb" type="button" data-act="home" aria-label="Закрыть">${IC.x}</button></div></header>
         <h1 class="vh">Цифры Studella</h1>
-        <main class="z-m" id="z-m">${[...TILES, 'who'].map((k, i) => `<section class="z-t z-${k}" id="z-${k}" style="--i:${i}"></section>`).join('')}</main>
+        <main class="z-m" id="z-m">${[...TILES, 'who'].map((k, i) => `<section class="z-t z-${k}${k === 'hero' ? ' ' + Lit.on : ''}" id="z-${k}" style="--i:${i}"></section>`).join('')}</main>
         <div class="veil fix" id="veil" hidden></div></div>`;
       Theme.tone = null; Theme.put(); toTop();
       this.draw(); this.people(true); this.light();

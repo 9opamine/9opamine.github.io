@@ -13,7 +13,7 @@
 --solid:#0b0b0d;--on:#fff;--dim:rgba(20,20,26,.3);--ok:#0b7f3f;--okb:rgba(30,180,95,.14);--bad:#c0382c;--red:#ff3b30;
 --pg:var(--tile);--cd:#fff;--chip:#fff;--chip1:#fff;--chs:0 0 0 1px rgba(11,11,13,.14),0 3px 10px -4px rgba(11,11,13,.16);
 --blue:#2f5bff;--sky:#dfeaff;--foot:#a9c3ee;
---o1:#ffd9b8;--o2:#ff7d6b;--o3:#f2497e;--o4:#b89cff;--acc-l:#b8375f;--acc-d:#ff7d6b;--acc:var(--acc-l)}
+--o1:#c4f1ff;--o2:#45a8ff;--o3:#2a5df0;--o4:#5fd0ff;--acc-l:#2047b6;--acc-d:#45a8ff;--acc:var(--acc-l)}
 @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.0105,.0399 2.2%,.1501,.3021 7.6%,.6413 14.9%,.7717 18.5%,.8743 22.3%,.9477 26.3%,.9955 30.6%,1.0213 35.3%,1.0294 41.3%,1.0246 48.6%,1.0052 69.3%,1)}}
 :root[data-theme=dark],.dark{color-scheme:dark;--bg:#000;--ink:#fff;--ink2:rgba(255,255,255,.68);--ink3:rgba(255,255,255,.54);--card:#121214;
 --tile:#161618;--edge:transparent;--lk:1;--line:rgba(255,255,255,.14);--fill:rgba(255,255,255,.1);--fill2:rgba(255,255,255,.14);--fill3:rgba(255,255,255,.22);--thumb:rgba(255,255,255,.18);--shade:none;
@@ -65,7 +65,7 @@ i,em{font-style:normal}
 
 /* the teacher's ball without WebGL, and the small ones beside names */
 .orb{position:relative;display:inline-block;width:40px;height:40px;flex:none;border-radius:50%}
-.orb .sph{position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,var(--o1),var(--o2) 42%,var(--o3) 70%,var(--o4))}
+.orb .sph{position:absolute;inset:0;border-radius:50%;background:linear-gradient(178deg,var(--o1),var(--o2) 46%,var(--o3) 92%)}
 .orb .sph i,.orb .halo{display:none}
 .orb.xs{width:22px;height:22px}
 .call.gl .c-orb,.gl>.orb{visibility:hidden}
@@ -762,9 +762,10 @@ mark{color:var(--acc);background:none}
 .waits>*{animation:come .5s .25s backwards}
 @media (min-width:760px){.page{padding-top:calc(18px + var(--sat))}.ac button{min-height:80px;font-size:21px;padding:18px 30px}.ac-b{padding:2px 30px 32px}.lead{font-size:17px}}
 
-/* whoever asks for less motion gets none */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-[data-calm] :is(*,::before,::after){animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+/* Whoever asks for less motion gets none. The changes of the styles take no time at all: with the shortest one every element of the page
+   would stand at its old place for one more frame, and what is measured in it is wrong */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important}}
+[data-calm] :is(*,::before,::after){animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important}
 
 /* the next lesson as the student wants it; the same frame for a change during the lesson */
 /* the lesson as the student wants it: two rulers, and lines on hairlines */

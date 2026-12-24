@@ -471,12 +471,12 @@ function paintDots(L, it) {
   if (bar._h !== h) { bar._h = h; bar.innerHTML = h; }
   for (const b of bar.children) b.setAttribute('aria-selected', String(!!it && b.dataset.v === String(it.uid)));
 }
-// a right answer: the teacher's light turns green for a moment
-function cheer(ok) {
+// the teacher's light answers too: green for a right answer, warm yellow for one that is nearly right, a quiet red for a wrong one
+function cheer(k) {
   const L = S.L;
   if (!L) return;
-  if (ok && L.orb && L.orb.flash) L.orb.flash();
-  $('#c-say').textContent = ok ? 'Верно' : 'Неверно';
+  if (L.orb && L.orb.flash) L.orb.flash(k);
+  $('#c-say').textContent = { ok: 'Верно', near: 'Почти верно' }[k] || 'Неверно';
 }
 
 // ---------- the top: one line that fills as the lesson goes on, the time behind the clock ----------

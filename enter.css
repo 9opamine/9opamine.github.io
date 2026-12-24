@@ -2,6 +2,9 @@
    a phone and beside it on a computer is the answer, and one large button is always at the same place. Everything is a panel or
    a capsule with the same gap between them. */
 .ent{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);min-height:0;display:grid;grid-template:"t" auto "o" minmax(0,1fr) "q" auto "f" auto/minmax(0,1fr);padding:calc(var(--m) + var(--sat)) var(--m) calc(14px + var(--sab));overflow:hidden;background:var(--gd)}
+/* --to, --qo: do the head and the question lie over the light here (over() in enter.js) */
+.ent{--to:1;--qo:1}
+[data-deep] .ent{--gd:#e6e7ec}
 .ent>*{position:relative}
 .ent.en-mv{overflow:visible}
 /* the light is as large as the screen without its keyboard, so the keyboard does not disturb it */
@@ -151,7 +154,7 @@
 
 /* a computer: the light has two thirds of the window, the card with the question and the answer has the rest */
 @media (min-width:900px) and (min-height:520px){
-.ent{--fc:var(--k2);
+.ent{--fc:var(--k2);--to:0;--qo:0;
 grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(0,1fr) "o n" auto/minmax(0,65fr) minmax(calc(410*var(--u)),35fr);column-gap:calc(10*var(--u));padding:var(--m)}
 :where(.ent) .en-l{height:100%}
 :where(.ent) .en-p{grid-area:1/1/-1/2}
@@ -199,7 +202,7 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 
 /* a phone on its side: the question stands in the light, the answer beside it */
 @media (min-width:560px) and (max-height:519px){
-.ent{grid-template:"o t" auto "o f" minmax(0,1fr) "q f" auto/minmax(0,.82fr) minmax(0,1fr);column-gap:12px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
+.ent{--to:0;grid-template:"o t" auto "o f" minmax(0,1fr) "q f" auto/minmax(0,.82fr) minmax(0,1fr);column-gap:12px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
 :where(.ent) .en-l{height:100%}
 :where(.ent) .en-p{grid-area:1/1/-1/2}
 :where(.ent) .en-t{margin:0;grid-template-columns:minmax(0,1fr) auto}
@@ -243,7 +246,7 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 /* ---------- the whole window is the light: the question stands in it, the answers lie on one panel of glass, at the foot or in the
    very middle ---------- */
 .ent{--kg:rgba(255,255,255,.5);--tg:rgba(255,255,255,.58)}
-[data-theme=dark] .ent{--kg:rgba(13,12,24,.5);--tg:rgba(255,255,255,.1)}
+[data-theme=dark] .ent,.ent.dark{--kg:rgba(13,12,24,.5);--tg:rgba(255,255,255,.1)}
 :where(.ent) .en-k{transition:background-color .7s,box-shadow .7s}
 .ent[data-full]{--pi:8px;--lo:10px;--pw:calc(100% - 2*(var(--pi) + var(--lo)));--fc:var(--tg);--pr:calc(var(--rad) - var(--lo));column-gap:0;
 grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b ." auto ". . ." calc(var(--pi) + var(--lo))/minmax(0,1fr) minmax(0,var(--pw)) minmax(0,1fr);padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--m) + var(--sab))}

@@ -65,7 +65,7 @@ const Legal = (() => {
       Object.assign(this, { over: !!S.screen, from: a && a !== document.body ? a : null, title: document.title, tone: Theme.tone, k: '' });
       e.className = 'lg'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-labelledby', 'lg-h');
       e.innerHTML = `<header class="lg-t"><button class="en-b" type="button" data-act="lg-x" aria-label="Закрыть">${IC.x}</button><div class="en-s" style="--n:${Object.keys(PAGES).length}" role="group" aria-label="О чём рассказать"><b></b>${Object.entries(PAGES).map(([v, p]) => `<button type="button" data-act="lg" data-v="${v}">${p.name}</button>`).join('')}</div>${themeBtn('en-b')}</header>
-        <div class="lg-l"><i class="en-p"></i><canvas aria-hidden="true"></canvas><div class="lg-o" aria-hidden="true"><div class="lg-w">${wave()}</div></div><div class="lg-q"><h1 class="en-h" id="lg-h"></h1><p class="en-a" id="lg-s"></p></div></div>
+        <div class="lg-l ${Lit.on}"><i class="en-p"></i><canvas aria-hidden="true"></canvas><div class="lg-o" aria-hidden="true"><div class="lg-w">${wave()}</div></div><div class="lg-q"><h1 class="en-h" id="lg-h"></h1><p class="en-a" id="lg-s"></p></div></div>
         <div class="lg-r" tabindex="0"><div></div></div>`;
       document.body.append(e);
       app.inert = true;

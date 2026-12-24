@@ -71,6 +71,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-r::before{content:"";position:absolute;z-index:1;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/calc(.09*var(--lk)));transition:opacity .3s;pointer-events:none}
 .ro>.ro-r:first-of-type::before,.on::before,.on+.ro-r::before{opacity:0}
 .ro-b{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;width:100%;height:var(--rw);padding:0 var(--pd);text-align:left;font-size:var(--fs);line-height:1.2;letter-spacing:-.034em;color:var(--ink)}
+.ro-r:not(.on)>.ro-b,.on>.ro-b{transition:color .3s}
+/* the chosen row of the plan lies on the silk: its words are white by day as well */
+[data-deep] :is(.cab.gl[data-w][data-s=plan]:not([data-f]) .ro-p .on,.ro-r:has(>.cb-p))>.ro-b{--ink:#fff}
 .ro-b:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:calc(var(--rw)/2)}
 .ro-b b{position:relative;display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ro-b>span{position:relative;display:block;text-align:right;color:rgb(from var(--ink) r g b/.52);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
