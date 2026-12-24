@@ -1,9 +1,9 @@
 'use strict';
-// The lesson as it looks, for the phone and the computer on the main page. It is this same page with this same code,
-// opened in a frame with ?preview=phone or ?preview=mac: no microphone, no network, and nothing is saved. The words and
+// The lesson as it looks, for the phone on the main page. It is this same page with this same code, opened in a frame with
+// ?preview=phone: no microphone, no network, and nothing is saved. The words and
 // the tasks are those of the trial lesson. The main page says which part of the lesson to show.
 (() => {
-  const PACK = DEMO.A2, MAC = PREVIEW === 'mac';
+  const PACK = DEMO.A2;
   let clock = 0, last = 0, on = false, run = 0, timers = [], turn = null, mouth = null, name = '';
 
   // ---------- time: it stands still while nobody looks ----------
@@ -92,28 +92,17 @@
   // a note as the lesson keeps it
   const note = it => pinNote(S.L, it);
 
-  // ---------- a finger on the phone, a pointer on the computer ----------
-  // on the phone only the button itself answers to the finger: a mark on the screen would be one more thing to look at
-  let hand = null;
+  // ---------- a finger on the phone ----------
+  // only the button itself answers to the finger: a mark on the screen would be one more thing to look at
   const press = el => { if (el.animate) el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.86)', opacity: 0.55, offset: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'ease-out' }); };
-  async function tap(sel, hold = 0.12) {
-    const el = $(sel);
-    if (!el) return;
-    if (MAC) {
-      if (!hand || !hand.isConnected) { hand = document.createElement('i'); hand.className = 'pv-cursor'; hand.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5.2 3.1 19 13.3l-6.3.7 3.5 6.6-2.7 1.4-3.4-6.6-4.5 4.4z"/></svg>'; document.body.append(hand); }
-      const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, put = (a, b, k = 1) => `translate(${a}px,${b}px) scale(${k})`, a = hand._at || { x: window.innerWidth * 0.62, y: window.innerHeight * 0.86 };
-      hand._at = { x, y };
-      move(hand, [{ transform: put(a.x, a.y), opacity: hand._on ? 1 : 0 }, { opacity: 1, offset: 0.25 }, { transform: put(x, y), opacity: 1 }], { duration: 900, fill: 'forwards', easing: 'cubic-bezier(.5,0,.15,1)' });
-      hand._on = true;
-      await wait(0.98);
-      move(hand, [{ transform: put(x, y) }, { transform: put(x, y, 0.84) }, { transform: put(x, y) }], { duration: 260, fill: 'forwards' });
-      await wait(hold);
-    } else { await wait(0.3); const b = $(sel); if (b) press(b); await wait(hold + 0.08); }
+  async function tap(sel) {
+    if (!$(sel)) return;
+    await wait(0.3);
+    if ($(sel)) press($(sel));
+    await wait(0.2);
     const b = $(sel);
     if (b) b.click();
   }
-  // nothing of it stays when another part of the lesson begins
-  const away = () => { if (hand && hand._on) { hand._on = false; const h = hand, o = getComputedStyle(h).opacity, a = move(h, [{ opacity: o }, { opacity: 0 }], { duration: 220, fill: 'forwards' }); hand = null; if (a) a.onfinish = () => h.remove(); else h.remove(); } };
 
   // ---------- the parts of the lesson ----------
   const L0 = () => S.L;
@@ -129,11 +118,10 @@
     if (keep !== 'notes' && drawerTab()) closeDrawer();
     L.peek = null;
     if (!keep) { L.view = []; L.desk = []; L.front = L.on = null; L.wins = []; }
-    away();
     paintBoard(); paintCaps(); paintTasks();
   }
   // a rule short enough for the phone in the hand
-  const table = tableCard(PACK.table), rule = MAC ? ruleCard(PACK.rule) : ruleCard({ title: 'Past Simple: о прошлом', lines: ['Обычные глаголы: work → worked', 'Неправильные: go → went, see → saw'], example: 'Last weekend I went to the cinema and saw a new film.', hook: '' });
+  const table = tableCard(PACK.table), rule = ruleCard({ title: 'Past Simple: о прошлом', lines: ['Обычные глаголы: work → worked', 'Неправильные: go → went, see → saw'], example: 'Last weekend I went to the cinema and saw a new film.', hook: '' });
   const newLesson = () => { const L = S.L; L.taskLog = []; L.right = L.wrong = 0; L.lastCheck = null; };
   const PARTS = {
     // only a talk: the light of the teacher and the captions
@@ -188,29 +176,6 @@
         await wait(2.4);
       }
     },
-    // heard wrong: one tap, and the answer is said again
-    async fix() {
-      clean();
-      setStage(L0(), 'demo');
-      for (;;) {
-        newLesson();
-        const L = L0();
-        await says('We ___ a great film last night.', { we: () => task(1, 0) });
-        await wait(0.3); await answers('Saw.', 'See.');
-        const it = L.front;
-        it.picked = it.options.indexOf('see');
-        verdict(L, it, false, 'app');
-        paintCaps();
-        await wait(1.3);
-        await tap('#c-hint [data-act=redo]', 0.16);
-        L.utt.done = true;
-        await wait(0.35);
-        await says('Sorry! Say it once more, please.');
-        await wait(0.35); await answers('Saw.');
-        await says('Saw, of course! Теперь слышу правильно.');
-        await wait(2.8);
-      }
-    },
     // the notebook is open, and the lesson writes in it: a rule, the words, a mistake that was put right
     async notes() {
       clean('notes');
@@ -232,30 +197,6 @@
         await wait(3.2);
         closeDrawer();
         await wait(0.7);
-      }
-    },
-    // the computer: a rule is pinned at the side and stays there while the student answers
-    async pin() {
-      clean();
-      setStage(L0(), 'demo');
-      paintStages();
-      await wait(0.3);
-      for (;;) {
-        const L = L0();
-        newLesson();
-        L.wins = []; L.view = []; L.desk = []; L.front = L.on = null;
-        paintBoard();
-        await says('Посмотри на таблицу. Go, went. See, saw. Эти глаголы просто запоминаем.', { 'таблицу': s => card(table, s) });
-        await tap('#b-pin');
-        await wait(0.8);
-        away();
-        await says('Last Sunday I ___ to the park. Which word is right?', { last: s => task(0, s) });
-        await wait(0.5); await answers('Went.');
-        await says('Exactly! Last Sunday, so it is went.');
-        await says('We ___ a great film last night. What do you think?', { we: s => task(1, s) });
-        await wait(0.5); await answers('We saw a great film.');
-        await says('Yes, saw! You are doing really well.');
-        await wait(2.6);
       }
     }
   };
@@ -281,10 +222,10 @@
     who(id) { S.teacher = id; const L = S.L; L.t = teacher(); $('.call').style.cssText = tv(L.t); if (L.orb) L.orb.colors(L.t.o); }
   };
 
-  document.documentElement.classList.add('pv', MAC ? 'pv-mac' : 'pv-phone');
-  if (!MAC) document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" aria-hidden="true"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3H1zM5.4 5.700h2.400V11H5.400zM9.8 3.300h2.400V11H9.800zM14.2.8h2.400V11h-2.400z"/></svg><svg viewBox="0 0 17 12"><path d="M1.3 4.500a10.2 10.2 0 0 1 14.4 0M3.9 7.200a6.5 6.5 0 0 1 9.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="9.9" r="1.3"/></svg><svg viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.5"/><path d="M24 4.300v4.400c.9-.4 1.5-1.2 1.5-2.200s-.6-1.8-1.5-2.200z" opacity=".5"/></svg></span></div><i class="pv-home"></i>');
+  document.documentElement.classList.add('pv', 'pv-phone');
+  document.body.insertAdjacentHTML('beforeend', '<div class="pv-bar" aria-hidden="true"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3H1zM5.4 5.700h2.400V11H5.400zM9.8 3.300h2.400V11H9.800zM14.2.8h2.400V11h-2.400z"/></svg><svg viewBox="0 0 17 12"><path d="M1.3 4.500a10.2 10.2 0 0 1 14.4 0M3.9 7.200a6.5 6.5 0 0 1 9.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="9.9" r="1.3"/></svg><svg viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.5"/><path d="M24 4.300v4.400c.9-.4 1.5-1.2 1.5-2.200s-.6-1.8-1.5-2.200z" opacity=".5"/></svg></span></div><i class="pv-home"></i>');
   begin();
   Theme.put();
   if (window.parent !== window) window.parent.postMessage({ preview: PREVIEW }, location.origin);
-  else { window.Preview.run(true); window.Preview.go(MAC ? 'pin' : 'talk'); }
+  else { window.Preview.run(true); window.Preview.go('talk'); }
 })();

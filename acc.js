@@ -2,8 +2,8 @@
 // The account on this device. What is known here is a copy: the server decides who this is and what is theirs.
 // The page holds a key that cannot be taken out of the browser. With it the page asks for a pass that lives ten minutes and
 // is never written down, so a copy of the storage of this browser opens nothing.
-// The site asks the server of the accounts, a preview brings a server of its own along.
-const API = location.hostname === '9opamine.github.io' ? 'https://studella-api.nazarpodvusochkui.workers.dev' : location.origin;
+// studella.net is the page and the server in one, and so is a preview. Only the old address of the site has its server elsewhere.
+const OLD_HOME = location.hostname === '9opamine.github.io', API = OLD_HOME ? 'https://studella-api.nazarpodvusochkui.workers.dev' : location.origin;
 
 // a small safe of the browser for the key; without one (some private windows) the key lives as long as the page
 const Vault = {

@@ -1,15 +1,14 @@
 'use strict';
-// The main page. The lesson is explained by the lesson itself: inside the phone and the computer runs the real page of the
-// call (preview.js), only without a sound. A student who has had the first lesson sees the next one here.
-const SECS = [['how', 'Как это работает'], ['vs', 'Сравнение'], ['price', 'Стоимость'], ['faq', 'Вопросы']];
+// The main page. The lesson is explained by the lesson itself: inside the phone runs the real page of the call (preview.js),
+// only without a sound. A student who has had the first lesson sees the next one here.
+const SECS = [['how', 'Как проходит урок'], ['vs', 'Сравнение'], ['road', 'Программа'], ['price', 'Стоимость'], ['faq', 'Вопросы']];
 // what the phone shows while the page is scrolled: a part of the lesson, a line about it, what it means, and the same in a
 // few words for a phone. A part without them is only for wide screens
 const TOUR = [
   ['talk', 'Живой диалог.', 'Преподаватель отвечает сразу, поддерживает тему и даёт время подумать.', 'Преподаватель отвечает сразу'],
   ['rule', 'Теория в\u00a0нужный момент.', 'Правило, таблица и пример появляются на экране, когда о\u00a0них заходит речь.', 'Правило всегда перед глазами'],
   ['task', 'Практика в\u00a0полный голос.', 'Отвечай вслух или письменно: слово само встаёт на\u00a0своё место.', 'Твой ответ сразу на\u00a0экране'],
-  ['fix', 'Последнее слово за\u00a0тобой.', 'Фраза распознана неверно? Исправь её одним касанием, ошибка не\u00a0засчитается.', ''],
-  ['notes', 'Конспект пишется сам.', 'Правила, слова и разбор ошибок сохраняются по\u00a0ходу урока.', 'Правила, слова и разбор ошибок']
+  ['notes', 'Конспект пишется сам.', 'Правила, слова и разбор ошибок сохраняются по\u00a0ходу урока.', '']
 ];
 const walk = wide => wide ? TOUR : TOUR.filter(x => x[3]);
 const FIRST = [
@@ -21,6 +20,15 @@ const FIRST = [
 // who we are, in one breath, and three figures about it
 const WE = `${BRAND} – это ИИ-преподаватель английского. Звони, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
 const THREE = [['50', 'минут разговора один\u00a0на\u00a0один'], ['24/7', 'без записи и\u00a0переносов'], ['$8', 'за\u00a0урок с\u00a0домашним заданием']];
+const WE_S = `${BRAND} – это ИИ-преподаватель английского. Звони, когда удобно: он услышит ошибку, объяснит её по-русски и\u00a0построит на\u00a0ней следующий урок.`;
+// the programme: what each level is about
+const ROAD = { A1: 'О себе, семье и\u00a0своём дне', A2: 'О\u00a0прошлом, планах и\u00a0поездках', B1: 'О\u00a0работе, новостях и\u00a0своём мнении', B2: 'Споры, переговоры и\u00a0юмор', C1: 'Тонкости, стиль и\u00a0беглая речь' };
+// between the lessons: a page of the student, its name here, what it is for
+const REST = [
+  ['tasks', 'Задания', 'Домашнее задание из\u00a0твоих ошибок: слова, диктант, перевод, рассказ и\u00a0письмо с\u00a0проверкой.'],
+  ['words', 'Словарь', 'Новые слова собираются по\u00a0темам, а\u00a0словарь сам напоминает, что повторить сегодня.'],
+  ['stats', 'Статистика', 'Время практики, навыки и\u00a0карта программы: видно, что уже получается.']
+];
 // what becomes of one mistake: where it is now, the words over and under it, what happens there
 const WAY = [
   ['Урок', 'Last night I', 'to the cinema.', 'Преподаватель слышит ошибку, поправляет и\u00a0объясняет правило.'],
@@ -47,7 +55,7 @@ const FAQ = [
   ['С какого уровня можно начать?', 'С любого. Тем, кто начинает с нуля, преподаватель объясняет всё по-русски и вводит английский постепенно, слово за словом. С уровня B1 урок идёт в основном на английском. Правила всегда объясняются на русском, если не попросить иначе.'],
   ['Чем это отличается от обычного ИИ-чата?', 'Чат отвечает на вопросы, а вести занятие приходится самому. Здесь урок ведёт преподаватель: держит план, проверяет каждый ответ, возвращается к ошибкам и помнит прошлые занятия.'],
   ['Сколько стоит обучение?', 'Первый урок бесплатный. Дальше $8 за урок на 50 минут, домашнее задание входит. Оплата появится позже.'],
-  ['Нужна ли регистрация?', 'Для первого урока нет, он начинается сразу. Потом понадобятся почта и пароль: так уровень, план и словарь сохранятся и откроются на любом устройстве.'],
+  ['Нужна ли регистрация?', 'Да, это почта с паролем или вход через Google. Преподаватель сразу знает твоё имя и цель, а уровень, план и словарь открываются на любом устройстве. Карта не нужна.'],
   ['Как программа подстраивается под меня?', 'Уровень разбит на модули. В модуле сначала правила, потом темы из жизни, где они нужны, и первыми идут те, что полезны для твоей цели. В конце короткая проверка: она открывает следующий модуль, и сдать её можно сразу, без уроков, если тема знакома. Понятное проходим быстрее, к сложному возвращаемся.'],
   ['Можно ли заниматься без микрофона?', 'Да. Отвечай письменно, а преподаватель продолжит говорить вслух. Письмо и рисунок тоже входят в программу: в уроке есть задания, где нужно написать сообщение или нарисовать услышанное.'],
   ['Как быстро я заговорю?', 'Говорить ты начнёшь на первом же уроке. Обещать уровень к определённой дате было бы нечестно: у каждого свой темп. После каждого занятия видно, что уже получается и что осталось закрепить.'],
@@ -143,23 +151,14 @@ const Glass = {
 };
 
 // ---------- the devices ----------
-// the living lesson inside a device: the real page of the call that plays itself, see preview.js. Until it is there (and on
-// a phone also while the device turns) its place is taken by a picture of the lesson, so the screen is never empty
-class Screen {
-  constructor(el, o) { Object.assign(this, { el, f: el.querySelector('iframe'), shot: el.querySelector('.dv-i'), at: -1, ready: false, part: '', on: false, dead: false }, o); this.look(); }
-  look() { this.shot.src = `img/look-${this.kind}-${Theme.now}.webp?v=${VERSION}`; }
-  api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
-  open() { if (this.f.isConnected && !this.f.src) this.f.src = `${location.pathname}?preview=${this.kind}`; }
-  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.lean) a.lean(); if (this.part) a.go(this.part); a.run(this.on); } }
-  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (on && a && a.part !== part) a.go(part); }
-  theme() { this.look(); const a = this.api(); if (a) a.theme(); }
-  end() { this.dead = true; this.play(this.part, false); }
-}
-// the phone in a hand: a live model (hand.js) with a hole where the screen is, and the page lies under the hole. Before the
-// model has come, and where there is none, its first view stands there as a picture. w, h: the size of the page inside
-class Device extends Screen {
+// the phone in a hand: a live model (hand.js) with a hole where the screen is, and under the hole lies the living lesson: the real
+// page of the call that plays itself, see preview.js. Until the lesson is there its place is taken by a picture of it, so the
+// screen is never empty; before the model has come, and where there is none, its first view stands there as a picture too.
+// w, h: the size of the page inside
+class Device {
   constructor(el, o) {
-    super(el, { ...o, c: el.querySelector('canvas'), view: null, own: false, args: null, q: STILL[o.lite ? 's' : 'a'] });
+    Object.assign(this, { el, f: el.querySelector('iframe'), shot: el.querySelector('.dv-i'), c: el.querySelector('canvas'), ready: false, part: 'talk', on: false, dead: false, view: null, own: false, args: null, q: STILL[o.lite ? 's' : 'a'] }, o);
+    this.look();
     const h = el.querySelector('.dv-h'), has = () => el.classList.add('has');
     h.decode().then(has, has);
     // a browser may take the memory of the model away, for example in the background
@@ -167,6 +166,12 @@ class Device extends Screen {
     this.c.addEventListener('webglcontextrestored', () => this.load());
     this.size();
   }
+  look() { this.shot.src = `img/look-phone-${Theme.now}.webp?v=${VERSION}`; }
+  api() { try { return this.ready && this.f.contentWindow.Preview; } catch { return null; } }
+  open() { if (this.f.isConnected && !this.f.src) this.f.src = `${location.pathname}?preview=phone`; }
+  loaded() { this.ready = true; this.el.classList.add('live'); const a = this.api(); if (a) { a.theme(); if (this.lean) a.lean(); if (this.part) a.go(this.part); a.run(this.on); } }
+  play(part, on) { this.part = part; const a = this.api(); if (on !== this.on) { this.on = on; if (a) a.run(on); } if (on && a && a.part !== part) a.go(part); }
+  theme() { this.look(); const a = this.api(); if (a) a.theme(); }
   mine(on) { this.own = on; this.el.classList.toggle('own', on); if (!on) { this.q = STILL[this.lite ? 's' : 'a']; this.pin(); } }
   size() {
     const el = this.el, W = el.clientWidth, H = el.clientHeight, s = el.parentElement, part = x => Math.max(0, Math.min(1, x));
@@ -210,7 +215,7 @@ class Device extends Screen {
     const k = Math.max(1, this.W * 0.303 / w) / Math.max(Math.hypot(a, b), Math.hypot(c, d));
     this.shot.style.transform = this.f.style.transform = `matrix3d(${[a * k, b * k, 0, g / w * k, c * k, d * k, 0, h / l * k, 0, 0, 1, 0, x0 * k, y0 * k, 0, k].map(v => +v.toFixed(8)).join()})`;
   }
-  end() { super.end(); if (this.view) this.view.end(); }
+  end() { this.dead = true; this.play(this.part, false); if (this.view) this.view.end(); }
 }
 // the computer: its lower half is a few pictures in the light of the lid at different angles, and the lid is real: flat
 // sheets in the same space, seen by the same camera as in the pictures. So it opens without steps, and its screen is sharp
@@ -222,14 +227,15 @@ const LID = {
   // what is laid on what: how far from the hinge plane, and how much smaller than the lid
   sheets: [[-0.0035, 0.0015], [-0.0031, 0.0006], [-0.0022, 0], [-0.0011, 0], [0.0008, 0]]
 };
-class Laptop extends Screen {
-  constructor(el, o) {
-    super(el, { ...o, pics: [...el.querySelectorAll('.mb img')], sheets: [...el.querySelectorAll('.ml')], shine: el.querySelector('.mr') });
-    if (this.lite) this.f.remove();
+class Laptop {
+  constructor(el) {
+    Object.assign(this, { el, at: -1, near: false, pics: [...el.querySelectorAll('.mb img')], sheets: [...el.querySelectorAll('.ml')], rooms: [...el.querySelectorAll('.mf .dv-i')], shine: el.querySelector('.mr') });
     this.size();
   }
+  // the pages of the student on its screen, by day and by night
+  theme() { if (this.near) for (const x of this.rooms) x.src = `img/room-${x.dataset.n}-${Theme.now}.webp?v=${VERSION}`; }
   size() { const t = Math.max(0, this.at); this.W = this.el.clientWidth; this.H = this.W / LID.asp; this.at = -1; this.draw(t); }
-  load() { for (const x of this.pics) { x.srcset = x.dataset.set; x.src = x.dataset.set.split(' ')[0]; } this.pics[0].decode().catch(() => {}).then(() => this.el.classList.add('has')); }
+  load() { this.near = true; this.theme(); for (const x of this.pics) { x.srcset = x.dataset.set; x.src = x.dataset.set.split(' ')[0]; } this.pics[0].decode().catch(() => {}).then(() => this.el.classList.add('has')); }
   // the place of a sheet on the picture: a plane that turns around the hinge, seen by the camera
   plane(a, z, inset) {
     const C = LID, e = C.el * Math.PI / 180, ce = Math.cos(e), se = Math.sin(e), c = Math.cos(a), s = Math.sin(a), F = C.far / C.wide * this.W, m = C.px;
@@ -273,64 +279,80 @@ function navHTML(h) {
 const PH = [330, 717];
 // a phone and a narrow window: lighter pictures, and no living page where it would be too heavy
 const small = () => window.innerWidth < 900 || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600);
-const deviceHTML = (kind, w, h) => `<div class="dv dv-${kind}" aria-hidden="true"><div class="dv-s"><img class="dv-i" alt="" style="width:${w}px;height:${h}px"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas><img class="dv-h" alt="" src="img/hand-${small() ? 's' : 'a'}.webp?v=${VERSION}"></div>`;
+const deviceHTML = (w, h) => `<div class="dv dv-phone" aria-hidden="true"><div class="dv-s"><img class="dv-i" alt="" style="width:${w}px;height:${h}px"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe></div><canvas></canvas><img class="dv-h" alt="" src="img/hand-${small() ? 's' : 'a'}.webp?v=${VERSION}"></div>`;
 function heroHTML(h) {
   const { wide } = h;
   if (!wide) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.']], 'kin')}
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент</p>
-      <div class="cta rv">${goBtn(h, 'big')}</div></div>`;
+      <div class="cta rv">${goBtn(h, 'big')}${h.trial && !h.acc ? '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>' : ''}</div></div>`;
   return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент. 50\u00a0минут живого разговора, объяснения по-русски и\u00a0программа под\u00a0тебя.</p>
-      <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : `<small>${h.trial ? 'Первый урок: 10 минут, без регистрации и карты' : S.level === '?' ? 'Твой план сохранён на этом устройстве' : `Твой уровень ${S.level} сохранён на этом устройстве`}</small>`}</div></div>`;
+      <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : `<small>${h.trial ? 'Первый урок 10\u00a0минут, карта не\u00a0нужна' : S.level === '?' ? 'Твой план сохранён на этом устройстве' : `Твой уровень ${S.level} сохранён на этом устройстве`}</small>`}</div></div>`;
 }
 const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${walk(h.wide).length}"><div class="ln-stage">
     <div class="ln-w ln-tx">${heroHTML(h)}${walk(h.wide).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
       <div class="ln-prog" data-act="tour">${progHTML('ln-p', 'Знакомство с уроком')}</div></div>
-    ${deviceHTML('phone', ...PH)}<i class="ln-fade"></i></div></section>`;
-// who we are: the words light up one after another while the page moves ("Scroll Reveal Paragraph" of smoothui, MIT)
-const weHTML = () => `<section class="ln-us" id="us"><div class="us-s"><div class="us-p lp"><i class="en-p"></i>
-    <p class="us-t"><span class="vh">${esc(WE)}</span><span aria-hidden="true">${hang(WE).split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</span></p>
-    <ul class="us-f">${THREE.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div></div></section>`;
+    ${deviceHTML(...PH)}<i class="ln-fade"></i></div></section>`;
+// who we are: the words light up one after another while the page moves. Not right after the walk through the lesson, which
+// moves with the page as well: between them stands a block that keeps still ("Scroll Reveal Paragraph" of smoothui, MIT)
+const weHTML = ({ wide }) => { const we = wide ? WE : WE_S; return `<section class="ln-us" id="us"><div class="us-s"><div class="us-p lp"><i class="en-p"></i>
+    <p class="us-t"><span class="vh">${esc(we)}</span><span aria-hidden="true">${hang(we).split(' ').map(w => `<i>${esc(w)}</i>`).join(' ')}</span></p>
+    <ul class="us-f">${THREE.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div></div></section>`; };
 // the way of one mistake: the word stays where it is, everything round it changes
 const wayHTML = ({ wide }) => `<section class="ln-sec ln-way" id="way"><div class="ln-w"><header class="sh mid">${edges('h2', [['Каждая ошибка'], ['идёт в\u00a0дело.', true]])}</header>
     <div class="wy rv" id="wy" aria-hidden="true"><div class="wy-a" lang="en">${WAY.map(x => `<p>${x[1]}</p>`).join('')}</div>
       <div class="wy-m" lang="en"><s>goed</s>${WAY.map(() => `<b>${[...'went'].map((c, i) => `<i style="--k:${i}">${c}</i>`).join('')}</b>`).join('')}<u></u></div>
       <div class="wy-b" lang="en">${WAY.map(x => `<p>${x[2]}</p>`).join('')}</div></div>
     <ol class="wy-l rv">${WAY.map(([a, , , b], i) => `<li><button data-act="way" data-v="${i}"><i></i><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
-// the first lesson in four layers ("Step Layers" of smoothui, MIT)
-function firstHTML({ wide }) {
-  const t = teacher(), d = DEMO.A2;
-  const inside = [
+// the programme as a voice: a lesson is a bar, a module is a word, and on the way from A1 to C1 the voice grows stronger
+function wave(l, n0, m0) {
+  const all = LV.reduce((n, x) => n + COURSE[x].length, 0), hue = k => { const S3 = [[86, 196, 255], [47, 98, 255], [150, 84, 255]], t = k * 2, i = Math.min(1, Math.floor(t)), f = t - i; return `rgb(${S3[i].map((v, j) => Math.round(v + (S3[i + 1][j] - v) * f)).join()})`; };
+  let x = 0;
+  return `<svg viewBox="0 0 ${COURSE[l].length} 100" preserveAspectRatio="none" aria-hidden="true">${MODS[l].map((m, i) => {
+    const n = m.list.length, d = m.list.map((_, j) => {
+      const g = n0 + x, loud = 0.14 + 0.86 * Math.pow(g / all, 1.05), word = Math.pow(Math.sin(Math.PI * (j + 0.62) / (n + 0.24)), 0.9), noise = 0.5 + 0.5 * Math.abs(Math.sin(g * 2.399 + 0.7)), a = Math.max(1.6, 49 * loud * (0.12 + 0.88 * word * noise));
+      x++;
+      return `M${x - 0.5} ${(50 - a).toFixed(1)}V${(50 + a).toFixed(1)}`;
+    }).join('');
+    return `<path d="${d}" style="--k:${m0 + i};stroke:${hue((n0 + x) / all)}"/>`;
+  }).join('')}</svg>`;
+}
+const roadHTML = ({ wide }) => {
+  let n = 0, m = 0;
+  const of = LV.map(l => { const w = wave(l, n, m), a = MODS[l].length, b = COURSE[l].length; n += b; m += a; return `<li style="--n:${b}">${w}<b>${l}</b><span>${ROAD[l]}</span><small>${a}\u00a0модулей, ${b}\u00a0${plural(b, 'урок', 'урока', 'уроков')}</small></li>`; }).join('');
+  return `<section class="ln-sec ln-road" id="road"><div class="ln-w"><header class="sh">${edges('h2', [[`${n}\u00a0${plural(n, 'урок', 'урока', 'уроков')}.`], ['От\u00a0нуля до\u00a0C1.', true]])}<p class="rv">${wide ? `${m}\u00a0модулей: сначала правила, потом темы из\u00a0жизни, в\u00a0конце проверка. Знакомую тему можно сдать сразу и\u00a0идти дальше.` : 'Сначала правила, потом темы из\u00a0жизни, в\u00a0конце проверка'}</p></header><ol class="rd rv">${of}</ol></div></section>`;
+};
+// the price: what the first lesson gives, in four layers ("Step Layers" of smoothui, MIT), and beside it the lesson of the course
+function layers() {
+  const t = teacher(), d = DEMO.A2, inside = [
     `<b>Hi! I’m ${t.name}.</b><span>And what’s your name?</span>`,
     `<b>She <u></u> in Paris.</b><span class="o"><i>live</i><i class="on">lives</i><i>living</i></span>`,
     `<b>${d.rule.title.split(':')[0]}</b><span class="g">${d.table.rows.slice(0, 3).map(r => `<i>${r[0]}</i><i>${r[1]}</i>`).join('')}</span>`,
     `<b class="xl">A2</b><span>Твой уровень</span>`
   ];
-  return `<section class="ln-sec ln-first"><div class="ln-w">
-    <header class="sh">${edges('h2', wide ? [['Уровень и\u00a0личный план.'], ['После первого\u00a0же урока.', true]] : [['Уровень и\u00a0план'], ['после первого урока.', true]])}</header>
-    <figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
-    <ol class="ly-l rv">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
+  return `<figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
+    <ol class="ly-l">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol>`;
 }
-const macHTML = () => `<section class="ln-sec ln-mac"><div class="ln-w"><header class="sh mid">${edges('h2', [['На\u00a0большом экране'], ['всё под\u00a0рукой.', true]])}<p class="rv">Закрепи правило или таблицу рядом с\u00a0уроком, выбери удобное место и\u00a0размер.</p></header></div>
-    <div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="(min-width:1240px) 1240px, 100vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><img class="dv-i" alt=""><iframe title="" tabindex="-1" inert scrolling="no"></iframe><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div></section>`;
+const macHTML = () => `<section class="ln-sec ln-mac" id="rest"><div class="ln-w"><div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="70vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}">${REST.map((x, i) => `<img class="dv-i${i ? '' : ' on'}" alt="" data-n="${x[0]}">`).join('')}<i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div>
+    <div class="rs"><header class="sh">${edges('h2', [['Между уроками'], ['всё уже собрано.', true]])}</header><ol class="rs-l rv">${REST.map(([, a, b], i) => `<li${i ? '' : ' class="on"'}><button data-act="rest" data-v="${i}" aria-pressed="${!i}"><b>${a}</b></button><div><p>${b}</p></div></li>`).join('')}</ol></div></div></section>`;
 // teachers: a row opens under the pointer ("Hover Expand" of Unlumen UI, MIT), and the light of the teacher rises in it
 const whoHTML = ({ wide }) => `<section class="ln-sec ln-who" id="who"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Четыре преподавателя.'], ['Четыре характера.', true]] : [['Выбери'], ['преподавателя.']])}${wide ? '<p class="rv">Преподаватель помнит твой уровень, ошибки и интересы: каждый урок продолжает предыдущий.</p>' : ''}</header>
     <ul class="hx rv">${TEACHERS.map(t => `<li class="hx-r" data-t="${t.id}" style="${tv(t)}"><button class="hx-h" data-act="hx" data-v="${t.id}" aria-expanded="false"><b>${t.ru}</b>${wide ? `<span>${t.tag}</span>` : ''}</button><canvas aria-hidden="true"></canvas><div class="hx-p" inert><p>${wide ? esc(t.about) : t.tag}</p><div class="hx-b"><button class="btn hx-c" data-act="mine" data-v="${t.id}"></button>${VOICE[t.id] ? `<button class="btn glass" data-act="hear" data-v="${t.id}">${IC.vol}<span>Послушать</span></button>` : ''}</div></div></li>`).join('')}</ul></div></section>`;
 // we and the others, line by line. On a phone one of the others at a time stands beside us
 const whole = x => x.replace(/[а-яё]+-[а-яё]+|\$?\d+–\d+/gi, m => `<span class="nb">${m}</span>`);
-const vsHTML = ({ wide }) => { const cell = x => x[0] === '*' ? [x.slice(1), ' ok'] : [x, '']; return `<section class="ln-sec ln-vs" id="vs"><div class="ln-w"><header class="sh${wide ? '' : ' mid'}">${edges('h2', [['Честное сравнение.'], wide ? ['С\u00a0репетитором, Duolingo и\u00a0группой.', true] : ['']].filter(x => x[0]))}</header>
+const vsHTML = h => { const { wide } = h; const cell = x => x[0] === '*' ? [x.slice(1), ' ok'] : [x, '']; return `<section class="ln-sec ln-vs" id="vs"><div class="ln-w"><header class="sh${wide ? '' : ' mid'}">${edges('h2', [['Честное сравнение.'], wide ? ['С\u00a0репетитором, Duolingo и\u00a0группой.', true] : ['']].filter(x => x[0]))}</header>
     ${wide ? '' : `<div class="en-s vs-s rv" style="--n:${RIVALS.length}" role="group" aria-label="С чем сравнить"><b aria-hidden="true"></b>${RIVALS.map(([, x], i) => `<button data-act="vs" data-v="${i}" aria-pressed="${!i}">${x}</button>`).join('')}</div>`}
     <div class="vs rv" id="vs-t" role="table" aria-label="Сравнение" data-on="0"><div class="vs-p lp"><i class="en-p"></i></div>
       <div class="vs-r vs-h" role="row"><span role="columnheader"></span><b role="columnheader" aria-label="${BRAND}">${LOGO}</b>${RIVALS.map(([, x], i) => `<span role="columnheader" data-i="${i}">${x}</span>`).join('')}</div>
-      ${DUEL.map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
-    <p class="vs-n rv">Условия и цены сервисов на декабрь 2026: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p></div></section>`; };
-const priceHTML = ({ wide }) => wide ? `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок бесплатно.'], ['Дальше $8 за\u00a0урок.', true]])}</header>
-    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут: знакомство, диагностика голосом и <span class="nb">мини-урок</span> твоего уровня.</p></dd></div><div><dt>Урок курса</dt><dd><b>$8</b><p>50 минут с преподавателем, конспект и домашнее задание. Оплата появится позже.</p></dd></div></dl></div></section>` : `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', [['Первый урок'], ['бесплатно.']])}</header>
-    <dl class="pr2 rv"><div><dt>Первый урок</dt><dd><b>$0</b><p>10 минут</p></dd></div><div><dt>Дальше</dt><dd><b>$8</b><p>50 минут</p></dd></div></dl><p class="pr-n rv">Оплата появится позже.</p></div></section>`;
-const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}</div>${wide ? '' : `<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button>`}</div></section>`;
-const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.trial && !h.acc ? 'Начать первый урок' : '', true)}${h.trial && !h.acc ? `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10 минут, без регистрации и\u00a0карты'}</small>` : ''}</div></div></section>`;
+      ${DUEL.filter(x => wide || x[0] !== 'Между уроками').map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
+    <p class="vs-n rv">Условия и цены сервисов на декабрь 2026: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p>${wide ? '' : `<div class="cta rv vs-go">${goBtn(h, 'big')}</div>`}</div></section>`; };
+const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Первый урок бесплатно.'], ['Дальше $8 за\u00a0урок.', true]] : [['Первый урок'], ['бесплатно.']])}</header>
+    <div class="pc rv"><div class="pc-a lp"><i class="en-p"></i><div class="pc-n"><small>Первый урок</small><b>$0</b><p>10\u00a0минут, карта не\u00a0нужна</p></div>${layers()}${goBtn(h, 'big', '', true)}</div>
+      <div class="pc-b"><div class="pc-n"><small>Урок курса</small><b>$8</b><p>50 минут один на\u00a0один</p></div>${wide ? `<ul>${['Конспект и\u00a0новые слова', 'Домашнее задание с\u00a0проверкой', 'Программа под\u00a0тебя'].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<small>Оплата появится позже</small></div></div></div></section>`; };
+const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button></div></div></section>`;
+const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.trial && !h.acc ? 'Начать первый урок' : '', true)}${h.trial && !h.acc ? `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10\u00a0минут, карта не\u00a0нужна'}</small>` : ''}</div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
 function socHTML(i) {
   const s = SOCIAL[i];
@@ -353,11 +375,10 @@ const Land = {
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
-    this.phone = this.tour && new Device($('.dv-phone'), { kind: 'phone', w: PH[0], h: PH[1], lite, names: ['hero', ...this.steps.map(x => x[0])], wake });
-    this.lap = this.mac && new Laptop($('.dv-mac'), { kind: 'mac', lite });
+    this.phone = this.tour && new Device($('.dv-phone'), { w: PH[0], h: PH[1], lite, names: ['hero', ...this.steps.map(x => x[0])], wake });
+    this.lap = this.mac && new Laptop($('.dv-mac'));
     this.prog = $('#ln-p'); this.hero = $('.tx.hero');
     this.words = [...document.querySelectorAll('.us-t i'), $('.us-f')];
-    if (this.phone) this.phone.part = 'talk';
     // on a computer the phone turns a little after the pointer
     if (this.phone && !lite && mouse()) on(window, 'pointermove', e => { this.aim = [(e.clientX / window.innerWidth - 0.5) * 7, (e.clientY / window.innerHeight - 0.5) * 4]; if (window.scrollY < this.y0 + this.len + this.vh) wake(); }, { passive: true });
     on(window, 'scroll', () => { this.rest(); this.wake(); }, { passive: true });
@@ -365,7 +386,7 @@ const Land = {
     on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(true); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
     on(document, 'visibilitychange', () => { this.rest(); this.wake(); });
     on(document, 'theme', () => { for (const d of [this.phone, this.lap]) if (d) d.theme(); this.under(this.low, true); });
-    on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = e.data.preview === 'phone' ? this.phone : e.data.preview === 'mac' ? this.lap : null; if (d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
+    on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = this.phone; if (e.data.preview && d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
     const hx = $('.hx');
     if (hx) on(hx, 'pointerover', e => { const r = e.pointerType === 'mouse' && e.target.closest('.hx-r'); if (r && !r.classList.contains('open')) { clearTimeout(this.hxT); this.hxT = setTimeout(() => this.who(r.dataset.t), 70); } });
     // what comes into sight appears once; what is far away is not even loaded
@@ -419,13 +440,13 @@ const Land = {
     c.toggle('on', !!(k & 1)); c.toggle('past', k > 1);
   },
   // the page goes in jerks: it gives up what is not needed to understand it
-  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.soc-r')) el.style.backdropFilter = ''; for (const d of [this.phone, this.lap]) if (d) { d.lean = true; d.size(); const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
+  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.soc-r')) el.style.backdropFilter = ''; const d = this.phone; if (d) { d.lean = true; d.size(); const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
   // ---------- heavy parts: the computer, the light of a teacher, the hills ----------
   rest() { clearTimeout(this.restT); if (this.up && this.todo.size) this.restT = setTimeout(() => { if (!this.up || document.hidden) return; const [el] = this.todo; if (el) { this.make(el); this.rest(); } }, 280); },
   make(el) {
     this.todo.delete(el);
     this.far.unobserve(el); this.soon.unobserve(el);
-    if (el === this.mac) { this.lap.load(); this.lap.part = 'pin'; this.lap.open(); } else if (el.id === 'who') { this.near = true; this.glow(); } else if (el.classList.contains('lp')) this.shine(el, false); else this.bottom(el);
+    if (el === this.mac) this.lap.load(); else if (el.id === 'who') { this.near = true; this.glow(); } else if (el.classList.contains('lp')) this.shine(el, false); else this.bottom(el);
   },
   wake() { if (this.up && !this.id) { this.last = 0; this.id = requestAnimationFrame(n => this.tick(n)); } },
   tick(now) {
@@ -456,11 +477,7 @@ const Land = {
     }
     if (this.phone) this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen);
     this.tell(y, calm);
-    if (this.lap) {
-      const b = !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh;
-      if (b) this.lap.draw(ease(this.cur[1]));
-      this.lap.play('pin', b);
-    }
+    if (this.lap && !document.hidden && y + this.vh > this.m0 && y < this.m0 + this.mh) this.lap.draw(ease(this.cur[1]));
     if (busy) this.id = requestAnimationFrame(n => this.tick(n)); else this.last = 0;
   },
   // another line about the lesson takes the place of the last one
@@ -522,6 +539,8 @@ const Land = {
     $('.wy-l').classList.toggle('kept', this.kept);
     if (!this.kept && !calmMotion()) this.wayT = setTimeout(() => { if (this.up) this.path(); }, 4600);
   },
+  // another page of the student on the screen of the laptop
+  room(i) { document.querySelectorAll('.rs-l button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); for (const q of ['.rs-l li', '.mf .dv-i']) document.querySelectorAll(q).forEach((x, k) => x.classList.toggle('on', k === i)); },
   // the layers change by themselves until the student touches them
   layers(i, hand) {
     const n = FIRST.length;
@@ -534,7 +553,7 @@ const Land = {
   },
   // ---------- teachers ----------
   who(id) {
-    if (id === this.hx) return;
+    if (id === this.hx || !$('.hx')) return;
     this.hx = id;
     Voices.stop();
     for (const r of document.querySelectorAll('.hx-r')) {
@@ -554,12 +573,13 @@ const Land = {
     const b = this.orbs[id] = new Orb($(`.hx-r[data-t=${id}] canvas`), TEACHERS.find(x => x.id === id).o, { mode: 'idle', max: this.lite ? 2.2e5 : 4.5e5 });
     if (b.ok) this.light(b, true);
   },
-  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, r = (roomy() ? 190 : 142) * h / 330; o.place({ x: w / 2, y: h + r * 0.32, r, g: r * 0.62, b: 1, h: 0 }, now); },
+  light(o, now) { const w = o.c.clientWidth, h = o.c.clientHeight, r = 190 * h / 330; o.place({ x: w / 2, y: h + r * 0.32, r, g: r * 0.62, b: 1, h: 0 }, now); },
   mine() { for (const b of document.querySelectorAll('.hx-c')) { const me = b.dataset.v === S.teacher; b.disabled = me; b.textContent = me ? 'Твой преподаватель' : 'Выбрать'; } },
-  // the student has chosen: the lesson on the screens goes on with this teacher
+  // the student has chosen: the lesson in the phone goes on with this teacher
   choose(id) {
     this.mine();
-    for (const d of [this.phone, this.lap]) { const a = d && d.api(); if (a) a.who(id); }
+    const a = this.phone && this.phone.api();
+    if (a) a.who(id);
   },
   // a few words in the voice of the teacher; the light moves with them
   hear(id) {
@@ -584,7 +604,7 @@ const Land = {
     for (const f of this.off) f();
     this.see.disconnect(); this.far.disconnect(); this.soon.disconnect(); this.eye.disconnect();
     if (this.sun && this.sun.g) this.sun.g.end();
-    for (const d of [this.phone, this.lap]) if (d) d.end();
+    if (this.phone) this.phone.end();
     for (const o of Object.values(this.orbs)) o.end();
     if (this.hills && this.hills.ok) this.hills.end();
     const s = document.getElementById('lenses');
@@ -599,7 +619,7 @@ function renderHome(about = false) {
   screenIn(inside() ? 'about' : 'home');
   document.title = `${BRAND} — персональные уроки английского голосом`;
   const h = homeNow();
-  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${weHTML()}${wayHTML(h)}${h.wide ? macHTML() : ''}${whoHTML(h)}${vsHTML(h)}${firstHTML(h)}${priceHTML(h)}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${vsHTML(h)}${weHTML(h)}${wayHTML(h)}${roadHTML(h)}${h.wide ? macHTML() + whoHTML(h) : ''}${priceHTML(h)}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
   tidy(app);
   Theme.put();
   Land.open(h);
@@ -631,6 +651,7 @@ const LAND = {
     if (a) a.onfinish = () => { m.hidden = true; }; else m.hidden = true;
   },
   layer(b, v) { Land.layers(Number(v), true); },
+  rest(b, v) { Land.room(Number(v)); },
   way(b, v) { Land.path(Number(v), true); },
   // another one stands beside us
   vs(b, v) {
