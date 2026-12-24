@@ -51,7 +51,7 @@ const Wire = {
   // one of them by its name (see ask.js): only what it is about goes out, what the model has to do is written there
   async text(name, x) {
     // before there is an account the server helps with words only: the material of the next lesson waits for it
-    if (!Acc.s && !/^(?:lines|forms|word)$/.test(name)) throw new Error('guest');
+    if (!Acc.s && !/^(?:lines|forms|word|sum)$/.test(name)) throw new Error('guest');
     if (name === 'work') await this.flush();
     const b = name === 'pack' ? { key: x.key, talk: !!x.talk, ask: x.ask, tz: this.tz() } : name === 'work' ? { at: x.at } : Acc.s ? { x } : { x, id: this.id };
     let r = await this.ask('text/' + name, b);
