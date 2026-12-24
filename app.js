@@ -284,9 +284,22 @@ document.addEventListener('pointerup', pttRelease);
 document.addEventListener('pointercancel', pttRelease);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-act=ptt]')) e.preventDefault(); });
 const inField = e => !!(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'));
+// what lies behind an open window is out of reach: for a finger, for the keys and for a screen reader
+const shaded = new Set();
+let shadeFrom = null;
+function shade() {
+  const v = $('#veil'), d = $('#drawer'), top = v && !v.hidden ? v : d && drawerTab() && !pc() ? d : null;
+  for (const x of shaded) if (!x.isConnected || !top || x === top) { x.inert = false; shaded.delete(x); }
+  if (!top) { const f = shadeFrom; shadeFrom = null; if (f && f.isConnected && document.activeElement === document.body) f.focus({ preventScroll: true }); return; }
+  for (const x of top.parentElement.children) if (x !== top && !x.inert && !(top === d && x.id === 'dim')) { x.inert = true; shaded.add(x); }
+  if (!top.contains(document.activeElement)) { shadeFrom ||= document.activeElement; top.tabIndex = -1; top.focus({ preventScroll: true }); }
+}
+new MutationObserver(shade).observe($('#app'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+matchMedia('(min-width:760px)').addEventListener('change', shade);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (pop) return closePop();
+    if (S.L && !$('#veil').hidden) { const x = $('#veil').querySelector('[data-act=veil-close],[data-act=end-no]'); return void (x && x.click()); }
     if (S.L && S.L.typing) return S.L.text ? $('#c-text').blur() : closeType();
     if (S.L && !$('#menu').hidden) return openClock(false);
     if (S.L && drawerTab()) return closeDrawer();

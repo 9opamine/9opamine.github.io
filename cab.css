@@ -344,8 +344,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .vb span{grid-column:auto;font-size:calc(17*var(--u))}
 .cab[data-w] .ro-o>.en-go{width:calc(280*var(--u));height:calc(56*var(--u));--h:calc(56*var(--u));--hh:calc(42*var(--u))}
 .cab[data-w] .ro-o>.en-v{justify-self:start;padding:0 calc(26*var(--u))}
-.cab[data-w] .und{font-size:calc(19*var(--u))}
-.cab[data-w] .und button{height:calc(42*var(--u));border-radius:calc(21*var(--u));padding:0 calc(20*var(--u));font-size:calc(16.5*var(--u))}
+.cab[data-w] .und{font-size:max(15px,calc(19*var(--u)))}
+.cab[data-w] .und button{height:max(34px,calc(42*var(--u)));border-radius:max(17px,calc(21*var(--u)));padding:0 calc(20*var(--u));font-size:max(13.5px,calc(16.5*var(--u)))}
 .cab[data-w] .cb-cut{left:0}
 
 /* ---------- where the light stands ----------
@@ -408,6 +408,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w][data-s=words]:not([data-f]) .cb-b{padding:0;margin-right:min(calc(24*var(--u)),9.6cqh)}
 .cab[data-w][data-s=words]:not([data-f]) .cb-b .en-go:only-child{width:calc(270*var(--u))}
 .cab[data-w][data-s=words]:not([data-f]) .cb-w{margin-top:calc(var(--m) + var(--bh));top:calc(var(--m) + var(--bl))}
+.cab[data-w][data-s=words]:not([data-f]) .cb-w::before{top:calc(-.55*var(--bl))}
 .cab[data-w][data-s=words]:not([data-f]) #cb-main{min-height:calc(100dvh - var(--m) - var(--bl) - 80*var(--u))}
 .cab[data-w][data-s=words]:not([data-f])::before{content:"";position:absolute;z-index:2;left:var(--dk);right:0;top:0;height:calc(var(--m) + var(--bl)/2);background:var(--gd)}
 /* the profile: a small round one with the letter, the name stands under it */
@@ -485,8 +486,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* a phone on its side */
 @media (min-width:560px) and (max-height:519px){
 .cab[data-w]{--u:.7px;--h:44px;--hh:34px;--rad:28px;--rw:42px}
-.cab[data-w] .ro-p{--rw:40px}
+.cab[data-w] .ro-p{--rw:40px;--lw:34px}
 .cab[data-w] .ro-b{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.cab[data-w] .pk button{min-height:34px}
 .cab[data-w] .cb-b .en-go{font-size:16px}
 .cab[data-w] .cb-b .en-go:only-child{width:min(100%,280px)}
 /* the homework: the round one takes all the height, the tasks stand at its sides, the names of the parts over the left ones */
@@ -516,7 +518,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w][data-s=me] .cb-p{position:absolute;right:var(--m);top:var(--m);bottom:var(--m);width:calc(var(--st)*.82);padding:0;align-content:center}
 .cab[data-w][data-s=me] .cb-q{padding:13px 0 0}
 .cab[data-w][data-s=me] :is(.cb-w,#cb-main){width:calc(100% - 18px)}
-.cab[data-w][data-s=me] .ro-b{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.cab[data-w][data-s=me] .ro-b{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+.cab[data-w] .k-x{width:36px;height:36px}
 /* the results: a low bar */
 .cab[data-w][data-s=rep]{--bh:74px}
 .cab[data-w][data-s=rep] .cb-p{column-gap:15px;padding:0 15px 0 13px}
@@ -580,7 +583,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-t:active{transform:scale(.975)}
 .ws-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ws-t b{grid-column:1/-1;font-size:calc(16.5*var(--z));line-height:1.2;font-weight:540;letter-spacing:-.034em;text-wrap:balance}
-.ws-t small{font-size:calc(12.5*var(--z));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:rgb(from var(--ink) r g b/.42)}
+.ws-t small{font-size:max(11.2px,calc(12.5*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:rgb(from var(--ink) r g b/.6)}
 .ws-t>span:not(.vh){grid-column:1/-1;align-self:end;padding-bottom:calc(10*var(--z));font-size:min(calc(41*var(--z)),calc(100cqw/(var(--l)*.56)));line-height:1.05;font-weight:360;letter-spacing:-.055em;white-space:nowrap;color:var(--c)}
 .ws-k{height:calc(5*var(--z));margin-right:-3px;border-radius:2px;background:linear-gradient(90deg,var(--c) calc(100%*var(--f)/var(--n)),color-mix(in oklab,var(--c) 52%,var(--zb)) 0 calc(100%*var(--g)/var(--n)),rgb(from var(--ink) r g b/.13) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)))}
 .wait .ws-t{animation:roWait 1.4s ease-in-out infinite alternate}
@@ -590,10 +593,10 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ws-n{columns:1;column-gap:var(--gp)}
 .ws-n .nt{break-inside:avoid;margin-bottom:var(--gp);padding:calc(20*var(--z)) calc(21*var(--z)) calc(23*var(--z));border-radius:calc(28*var(--z));background:var(--zb)}
 .ws-n .nt{--f:calc(16.5*var(--z));gap:calc(12*var(--z))}
-.ws-n .nt .kick{font-size:calc(14*var(--z))}
+.ws-n .nt .kick{font-size:max(11.2px,calc(14*var(--z)))}
 .ws-n .nt h3{font-size:calc(21*var(--z))}
 .ws-n .nt :is(.mc,.ls li){font-size:calc(16.5*var(--z))}
-.ws-n .nt .mc-p small{font-size:calc(14*var(--z));line-height:1.4}
+.ws-n .nt .mc-p small{font-size:max(11.2px,calc(14*var(--z)));line-height:1.4}
 /* the words of the student: the same rows, a tap opens the sentence */
 .wd{--rw:calc(56*var(--z))}
 .wd .ro-b,.cab[data-w] .wd .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) calc(24*var(--z));column-gap:calc(13*var(--z));letter-spacing:-.022em}
@@ -607,7 +610,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab:not([data-w]) .ws-k{height:calc(4*var(--z));margin:0;border-radius:2px;-webkit-mask:none;mask:none}
 /* rows of words */
 .wl{display:grid;margin:0;padding:0;list-style:none}
-.wl-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:calc(56*var(--z))}
+.wl-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(35*var(--z) + var(--pd));align-items:center;min-height:calc(56*var(--z))}
 .wl-r::before{content:"";position:absolute;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/.09)}
 .wl-r.t::before{opacity:0}
 .wl-b{display:grid;grid-template-columns:calc(20*var(--z)) minmax(0,1fr) minmax(0,1.06fr);align-items:center;gap:calc(2*var(--z)) calc(13*var(--z));align-self:stretch;padding:calc(9*var(--z)) 0 calc(9*var(--z)) var(--pd);text-align:left}
@@ -615,7 +618,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .wl-b i svg{width:calc(19*var(--z));height:calc(19*var(--z))}
 .wl-b b{font-size:calc(18.5*var(--z));line-height:1.2;font-weight:520;letter-spacing:-.034em;overflow-wrap:anywhere}
 .wl-b span{font-size:calc(17*var(--z));line-height:1.24;letter-spacing:-.022em;overflow-wrap:anywhere;color:var(--ink2)}
-.wl-b small{grid-column:2/-1;font-size:calc(15.5*var(--z));line-height:1.35;letter-spacing:-.014em;color:rgb(from var(--ink) r g b/.5)}
+.wl-b small{grid-column:2/-1;font-size:max(11.2px,calc(15.5*var(--z)));line-height:1.35;letter-spacing:-.014em;color:rgb(from var(--ink) r g b/.5)}
 .wl-b small b{font-size:inherit;font-weight:520;letter-spacing:inherit;color:var(--ink2)}
 .wl-b span{hyphens:auto}
 .wl.x .wl-b{grid-template-columns:calc(20*var(--z)) minmax(0,1fr)}
@@ -629,15 +632,15 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .wl-k svg{box-sizing:content-box;width:calc(13*var(--z));height:calc(13*var(--z));padding:calc(5*var(--z));border-radius:50%;stroke-width:2.6;background:color-mix(in srgb,var(--ok) 15%,transparent)}
 .wl-k.f svg{color:var(--bg);background:var(--ok)}
 .wl-n{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:calc(62*var(--z));margin-top:calc(22*var(--z));padding:calc(11*var(--z)) calc(11*var(--z)) calc(11*var(--z)) calc(24*var(--z));border-radius:calc(31*var(--z));background:var(--zb);text-align:left;font-size:calc(17.5*var(--z));font-weight:500;letter-spacing:-.028em}
-.wl-n small{display:block;margin-bottom:3px;font-size:calc(14.5*var(--z));font-weight:420;letter-spacing:-.012em;color:var(--ink2)}
+.wl-n small{display:block;margin-bottom:3px;font-size:max(11.2px,calc(14.5*var(--z)));font-weight:420;letter-spacing:-.012em;color:var(--ink2)}
 .wl-n i{position:relative;flex:none;display:grid;place-items:center;width:calc(40*var(--z));height:calc(40*var(--z));border-radius:50%;color:var(--on);background:var(--solid)}
 .wl-n i svg{width:calc(19*var(--z));height:calc(19*var(--z))}
 .wl-n.busy i svg{opacity:0}
 .wl-n.busy i::after{content:"";position:absolute;inset:calc(11*var(--z));border-radius:50%;border:2.2px solid rgb(from var(--on) r g b/.3);border-top-color:var(--on);animation:enTurn .8s linear infinite}
 /* what has been found has the name of its topic under it */
-.wl.s .wl-r:has(.wl-s) .wl-b{grid-area:1/1/3/2;padding-bottom:calc(35*var(--z))}
+.wl.s .wl-r:has(.wl-s) .wl-b{grid-area:1/1/3/2;padding-bottom:max(32px,calc(35*var(--z)))}
 .wl.s .wl-r:has(.wl-s) :is(.wadd,.wl-k){grid-area:1/2/3/3}
-.wl-s{position:relative;z-index:1;grid-area:2/1/3/2;justify-self:start;align-self:end;display:flex;align-items:center;gap:calc(3*var(--z));margin-left:calc(var(--pd) + 33*var(--z));padding:calc(5*var(--z)) 0 calc(12*var(--z));font-size:calc(14.5*var(--z));line-height:1.2;letter-spacing:-.012em;color:rgb(from var(--ink) r g b/.5);transition:color .2s}
+.wl-s{position:relative;z-index:1;grid-area:2/1/3/2;justify-self:start;align-self:end;display:flex;align-items:center;gap:calc(3*var(--z));margin-left:calc(var(--pd) + 33*var(--z));padding:max(6px,calc(5*var(--z))) 0 max(12px,calc(12*var(--z)));font-size:max(11.2px,calc(14.5*var(--z)));line-height:1.2;letter-spacing:-.012em;color:rgb(from var(--ink) r g b/.5);transition:color .2s}
 .wl-s svg{width:calc(13*var(--z));height:calc(13*var(--z));opacity:.7}
 /* a new page comes when the one before it has nearly gone */
 .rise :is(.ws-h,.ws-t,.ws-n .nt,.wl-r,.wl-n,.ws-e),.wq.in{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards}
@@ -664,7 +667,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .ws-g{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cab[data-w] .ws-t{height:calc(168*var(--u));padding:calc(20*var(--u)) calc(21*var(--u)) calc(22*var(--u))}
 .cab[data-w] .ws-t b{font-size:calc(18*var(--u))}
-.cab[data-w] .ws-t small{font-size:calc(14*var(--u))}
+.cab[data-w] .ws-t small{font-size:max(11.2px,calc(14*var(--u)))}
 .cab[data-w] .ws-t>span:not(.vh){padding-bottom:calc(13*var(--u));font-size:min(calc(52*var(--u)),calc(100cqw/(var(--l)*.56)))}
 .cab[data-w] .ws-h{padding-inline:calc(20*var(--u))}
 .cab[data-w] .ws-h h2{font-size:calc(24*var(--u))}
@@ -675,3 +678,10 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .wl-s{margin-left:calc(var(--pd) + 37*var(--u))}
 .cab[data-w] .wl-s:hover{color:var(--ink)}
 .cab[data-w] .wl-n{width:min(100%,calc(560*var(--u)))}
+/* a phone on its side: the words are read from the same distance as on a standing one */
+@media (min-width:560px) and (max-height:519px){
+.cab[data-w] .wl-b b{font-size:15px}.cab[data-w] .wl-b span{font-size:14px}.cab[data-w] .wl-b small{font-size:12.6px}
+.cab[data-w] .ws-t b{font-size:13.6px}
+.cab[data-w] .ws-n{columns:2}.cab[data-w] .ws-n .nt{--f:14.4px}.cab[data-w] .ws-n .nt th{font-size:11.6px}
+.cab[data-w] .wl-n{font-size:15px}
+}

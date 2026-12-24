@@ -296,8 +296,8 @@ const Stats = (() => {
     const T = TILE[id], o = opt[id], d = data[id] = T.of(o), few = T.few && T.few(d);
     if (few) return `<p class="ss-e">${txt(few)}</p>`;
     const [v, note] = T.say(d, o), k = !flat && T.key && T.key(d);
-    if (T.fig) return `<p class="ss-v"><b style="--l:${v.replace(/<[^>]+>/g, '').length}">${v}</b><span>${txt(note)}</span></p>`;
-    return `<p class="ss-v"><b>${v}</b><span>${txt(note)}</span></p>${flat ? tableHTML(T.table(d, o)) : `<div class="ss-c" ${T.tip ? `tabindex="0" role="group" aria-roledescription="график"` : 'role="group"'} aria-label="${esc(plain(`${T.h}: ${v} ${note}`))}">${T.draw(d, o)}</div>${k ? keys(k) : ''}`}`;
+    if (T.fig) return `<p class="ss-v"><b style="--l:${v.replace(/<[^>]+>/g, '').length};${airOf(v)}">${v}</b><span>${txt(note)}</span></p>`;
+    return `<p class="ss-v"><b style="${airOf(v)}">${v}</b><span>${txt(note)}</span></p>${flat ? tableHTML(T.table(d, o)) : `<div class="ss-c" ${T.tip ? `tabindex="0" role="group" aria-roledescription="график"` : 'role="group"'} aria-label="${esc(plain(`${T.h}: ${v} ${note}`))}">${T.draw(d, o)}</div>${k ? keys(k) : ''}`}`;
   }
   const tableHTML = ([head, rows]) => `<div class="ss-y"><table><thead><tr>${head.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   // what a drawing grows from is shown when it comes into view

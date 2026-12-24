@@ -707,7 +707,11 @@ const PlanPage = {
     if (!Cab.wide) li.append(holdWords($('#cb-p')));
     // on a computer the list fades at the bottom, the row stands over that
     const low = (Cab.wide ? innerHeight - parseFloat(getComputedStyle($('.cab'), '::after').height) : $('#cb-nav').getBoundingClientRect().top - 14) - li.getBoundingClientRect().bottom - (Cab.wide ? 0 : li.offsetHeight < 200 ? 210 : 0);
-    if (low < 0) Cab.top0(Cab.scrolled() - low);
+    if (low >= 0) return;
+    Cab.top0(Cab.scrolled() - low);
+    // the line over the open module is seen whole or not at all
+    const z = $('#ro .zn'), l = $('#ro .pn'), d = z && l ? z.getBoundingClientRect().top - $('#cb-w').getBoundingClientRect().bottom - 8 : 0;
+    if (d > 0 && d < l.offsetHeight) Cab.top0(Cab.scrolled() + d);
   },
   open() {
     const x = $('#pl-x');
@@ -808,7 +812,7 @@ const Me = {
   },
   // how every row stands now
   val: {
-    like() { const l = likesOf(S.likes).map((k, i) => i ? lowFirst(LIKES[k][0]) : LIKES[k][0]), n = l.length - 2; return l.length ? l.slice(0, 2).join(', ') + (n > 0 ? ` и\u00a0ещё\u00a0${n}` : '') : 'Не выбраны'; },
+    like() { const l = likesOf(S.likes).map((k, i) => { const x = k === 'film' ? 'Кино' : LIKES[k][0]; return i ? lowFirst(x) : x; }), n = l.length - 2; return l.length ? l.slice(0, 2).join(', ') + (n > 0 ? ` и\u00a0ещё\u00a0${n}` : '') : 'Не выбраны'; },
     mem() { const n = S.mem.facts.length; return `${n} ${nWord(n, 'факт', 'факта', 'фактов')}`; },
     level: () => S.level === '?' ? 'Не определён' : S.level === 'A0' ? 'С\u00a0нуля' : `${S.level}, ${LV_NAME[S.level].toLowerCase()}`,
     goal() { const g = goalOf(S.goal); return g ? g.ru : 'Не выбрана'; },
@@ -854,7 +858,10 @@ function inView(li) {
   const step = now => {
     if (stop.signal.aborted) return;
     if (!li.isConnected || !li.classList.contains('open') || now - from > 1100) return end();
-    const r = li.getBoundingClientRect(), low = Cab.wide || Cab.bare ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, d = Math.min(r.bottom - low, r.top - up);
+    const r = li.getBoundingClientRect(), low = Cab.wide || Cab.bare ? innerHeight * 0.93 : $('#cb-nav').getBoundingClientRect().top - 14, up = $('#cb-w').offsetHeight + 8, p = li.previousElementSibling, q = p && p.getBoundingClientRect();
+    let d = Math.min(r.bottom - low, r.top - up);
+    // the line over it does not stay cut in half under the headings
+    if (d <= 0.5 && q && q.top < up - 10 && q.bottom > up + 2) d = r.top - up;
     if (d > 0.5) box.scrollBy({ top: calmMotion() ? d : Math.max(1, d * 0.24), behavior: 'instant' });
     requestAnimationFrame(step);
   };

@@ -45,6 +45,7 @@ svg{flex:none;width:22px;height:22px;display:block}
 i,em{font-style:normal}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 :where(button,a,summary,[tabindex]):focus-visible{border-radius:12px}
+:is(#veil,#drawer):focus{outline:0}
 [hidden]{display:none!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .soft{color:var(--ink2);font-weight:380}
@@ -220,10 +221,10 @@ padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,
 .pr dt{color:var(--ink2);max-width:10.5em}
 .pr dd{font-weight:460;text-wrap:pretty}
 .pr .q{color:var(--ink3);font-weight:380}
+.pr.wd{grid-template-columns:auto minmax(0,max-content) auto;justify-content:start}
 .pr.wd dt{font-weight:480;color:var(--ink)}
-.pr.wd dd{color:var(--ink2);font-weight:390}
-.pr.wd .wadd{margin:-8px 0 -8px 4px;vertical-align:middle}
-.nw{white-space:nowrap}
+.pr.wd dd{grid-column:2/-1;display:grid;grid-template-columns:subgrid;align-items:center;color:var(--ink2);font-weight:390}
+.pr.wd .wadd{margin:-8px 0 -8px -8px}
 .ls{display:grid;gap:.6em;font-size:var(--f,17px);line-height:1.4;font-weight:420;text-wrap:pretty}
 .bd .ex{font-size:var(--f);line-height:1.4;color:var(--ink2);text-wrap:pretty}
 .note{font-size:clamp(14.5px,min(3.9cqi,4.3cqh),18px);line-height:1.46;color:var(--ink2);max-width:34em;text-wrap:pretty}
@@ -297,7 +298,7 @@ mark{color:var(--acc);background:none}
 .k-fix .bd{gap:12px}
 .can{font-size:clamp(18px,min(5.2cqi,6.4cqh),26px);line-height:1.38;font-weight:390;letter-spacing:-.024em;color:var(--ink2);max-width:24em;text-wrap:pretty}
 .can.big{font-size:clamp(25px,min(7.6cqi,9cqh),44px);line-height:1.18;font-weight:470;letter-spacing:-.04em;color:var(--ink);max-width:18em}
-.lv{font-size:clamp(110px,min(44cqi,50cqh),270px);line-height:.8;font-weight:560;letter-spacing:-.075em;margin-left:-.055em;padding-bottom:.06em}
+.lv{font-size:clamp(110px,min(44cqi,50cqh),270px);line-height:.8;font-weight:560;letter-spacing:-.075em;padding-bottom:.06em}
 .wadd{display:inline-grid;place-items:center;width:34px;height:34px;margin:-6px 0;border-radius:50%;color:var(--ink3);transition:transform .4s var(--spring),color .2s}
 .wadd svg{width:17px;height:17px}
 .wadd[aria-pressed=true]{color:var(--ok)}
@@ -505,7 +506,7 @@ mark{color:var(--acc);background:none}
 .call[data-card=true]{--cn:3}
 .c-top{row-gap:2px;grid-template-rows:3px 38px}.c-talk{display:contents}.c-mid{grid-area:mid}.caps{grid-area:caps;position:relative;align-self:end;height:var(--capH);max-height:100%}.c-hint{grid-area:hint;z-index:2;margin-top:5px}.caps-v{bottom:0;--cut:0px}.c-foot{justify-items:start}.btns{justify-content:start}
 #c-write{grid-area:hint;position:relative;right:auto;bottom:auto;justify-self:end;align-self:end;margin-bottom:-9px}.c-hint{text-align:left;margin-left:0}.heard{justify-content:flex-start}
-.c-talk.open .c-mid{opacity:1}.b-view{inset:0 0 30px}.b-bar{height:30px}.c-mid,.caps{z-index:2}.pins{right:auto;left:180px;top:14px}.call[data-pins=true] .b-view{top:0}}
+.c-talk.open .c-mid{opacity:1}.b-view{inset:0 0 32px}.b-bar{bottom:0;height:30px}.c-mid,.caps{z-index:2}.pins{right:calc(var(--m) + 136px);left:180px;top:14px}.call[data-pins=true] .b-view{top:0}}
 
 /* ---------- a tablet and a computer: the same on one axis in the middle ---------- */
 @media (min-width:760px) and (min-height:520px){
@@ -535,7 +536,7 @@ mark{color:var(--acc);background:none}
 .was{font-size:clamp(17px,min(3.4cqi,6cqh),27px)}
 .can{font-size:clamp(18px,min(3.4cqi,6.4cqh),26px);text-wrap:balance}
 .can.big{font-size:clamp(25px,min(5.4cqi,9cqh),44px)}
-.lv{font-size:clamp(120px,min(36cqi,52cqh),270px);margin-left:-.02em}
+.lv{font-size:clamp(120px,min(36cqi,52cqh),270px)}
 .btns{column-gap:34px}
 .veil{place-items:center}
 }
@@ -573,6 +574,19 @@ mark{color:var(--acc);background:none}
 }
 @media (min-width:760px){.d-grab{display:none}.d-top{padding-top:22px;touch-action:auto}.drawer{left:auto;right:16px;top:16px;bottom:16px;height:auto;width:min(390px,calc(100% - 32px));border-radius:32px}}
 @media (min-width:1240px){.drawer{width:clamp(312px,calc((100vw - var(--col))/2 - 34px),420px)}}
+/* a phone on its side: the name of the lesson gives its place to the notes, the answers stand in a row */
+@media (max-height:519px) and (min-width:560px){
+.drawer{left:auto;right:8px;top:8px;bottom:8px;height:auto;width:min(400px,calc(50% - 2px));border-radius:26px;padding-bottom:0}
+.d-grab{display:none}
+.d-top{align-items:center;gap:8px;padding:9px 9px 8px;touch-action:auto}
+.d-top .d-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.d-top .seg{grid-area:1/1;margin:0}
+.d-top .d-x{grid-area:1/2;position:static}
+.opts.mid{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.opts.mid:has(.opt:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.mid .opt{padding-inline:8px;text-align:center}
+.opts:not(.ln,.two,.mid) .opt{min-height:44px;padding-block:7px;font-size:16px;border-radius:17px}
+}
 /* a computer: a pinned card is a window beside the lesson */
 @media (min-width:900px) and (min-height:520px){
 .call{--col:clamp(760px,44vw,1120px)}
