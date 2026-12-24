@@ -41,6 +41,7 @@ const IC = {
   undo: sv('<path d="M8.5 14.5L4 10l4.5-4.5"/><path d="M4 10h10.2a5 5 0 0 1 0 10H11"/>'),
   pen: sv('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>'),
   plus: sv('<path d="M12 5.5v13M5.5 12h13"/>', 'stroke-width="2.4"'),
+  tasks: sv('<path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/>'),
   notes: sv('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>'),
   chat: sv('<path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.4-4.3A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 10h7M9 13.2h4.5"/>'),
   book: sv('<path d="M5 19V6a2.5 2.5 0 0 1 2.5-2.5H19v13H7.5A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5H19"/><path d="M9 8h6"/>'),
@@ -97,10 +98,13 @@ const LESSON = 50;
 const STEP_LEN = {
   lesson: { warmup: 4, review: 8, new: 12, practice: 12, speaking: 9, wrapup: 5 },
   first: { warmup: 7, new: 14, practice: 13, speaking: 11, wrapup: 5 },
+  // a rule is taught part by part, each with its drawing, a sentence of the student's own and its tasks: that takes longer
+  lessonRule: { warmup: 4, review: 6, new: 19, practice: 10, speaking: 7, wrapup: 4 },
+  firstRule: { warmup: 7, new: 20, practice: 11, speaking: 8, wrapup: 4 },
   talk: { warmup: 5, speaking: 33, mend: 7, wrapup: 5 }
 };
 const lessonKind = L => L.trial ? 'trial' : L.lesson.talk ? 'talk' : L.first ? 'first' : 'lesson';
-const stepMin = (L, id) => (STEP_LEN[lessonKind(L)] || {})[id] || 0;
+const stepMin = (L, id) => { const k = lessonKind(L); return (STEP_LEN[L.th && L.th.parts.length > 3 && STEP_LEN[k + 'Rule'] ? k + 'Rule' : k] || {})[id] || 0; };
 const stageList = L => STAGES[lessonKind(L)];
 
 // ---------- lesson material ----------
@@ -214,7 +218,7 @@ function prepPack(ls) {
   if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
   const key = packKey(ls), old = S.packs[key], taste = tasteOf();
   if (old && (old.v || 1) >= PACK_V && (old.for || '') === taste) return Promise.resolve(old);
-  if (!packing[key]) packing[key] = makePack(ls).then(pk => {
+  if (!packing[key]) packing[key] = theoryFor(ls).then(() => makePack(ls)).then(pk => {
     S.packs[key] = { ...pk, v: PACK_V, at: Date.now(), ...(taste ? { for: taste } : {}) };
     // a topic of the student's own learns its grammar from the material
     if (ls.ask && !ls.talk) for (const x of [ls, S.wish && S.wish.own, ...S.own]) if (x && x.key === ls.key) x.g = pk.rule.title;
@@ -248,13 +252,14 @@ function reviewTasks() {
   return out;
 }
 // the material as the teacher reads it
-const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', answer: 'answer' };
-const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review === 'home' ? ' (was hard in the homework)' : t.review ? ' (a mistake from an earlier lesson)' : ''}`;
+const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', turn: 'change the sentence', answer: 'answer' };
+const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}${t.kick ? `: ${t.kick}` : ''}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review === 'home' ? ' (was hard in the homework)' : t.review ? ' (a mistake from an earlier lesson)' : t.th ? ` (goes with part ${t.th} of the theory)` : ''}`;
 function packText(pk, L) {
   const out = [];
+  if (!pk) return ['Tasks:', ...L.tasks.map((t, i) => taskLine(t, i + 1))].join('\n');
   if (pk.goal) out.push(`Goal: ${pk.goal}`);
   if (pk.scene) out.push(`Scene with the Browns, «${pk.scene.title}»: ${pk.scene.lines.map(x => x.replace(/\*\*/g, '')).join(' / ')}`);
-  out.push(`Rule: ${pk.rule.title}. ${pk.rule.lines.join(' ')}${pk.rule.example ? ` Example: ${pk.rule.example}` : ''}${pk.rule.hook ? ` Memory trick: ${pk.rule.hook}` : ''}`);
+  out.push(`Rule: ${pk.rule.title}. ${L.th ? `You teach it part by part with show_theory: ${L.th.parts.map((p, i) => `${i + 1}) ${bare(p.t)}`).join('; ')}.` : pk.rule.lines.join(' ')}${pk.rule.example ? ` Example: ${pk.rule.example}` : ''}${pk.rule.hook ? ` Memory trick: ${pk.rule.hook}` : ''}`);
   if (pk.table) out.push(`Table "${pk.table.title}": ${[pk.table.cols, ...pk.table.rows].map(r => r.join(' | ')).join('; ')}`);
   if (pk.words.length) out.push(`Words: ${pk.words.map(w => `${w.en} (${w.ru})`).join(', ')}`);
   out.push('Tasks:', ...L.tasks.map((t, i) => taskLine(t, i + 1)));

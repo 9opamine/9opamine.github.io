@@ -85,7 +85,7 @@ const Diary = {
   // a lesson has ended
   lesson(L, rep) {
     const p = this.from(rep, L.log, Math.round(L.elapsed / 1000)), k = p.k = {};
-    for (const it of L.taskLog) if (it.k === 'task' && tried(it)) { const c = k[it.kind] || (k[it.kind] = [0, 0]); c[1]++; if (it.state === 'ok' && !it.tries) c[0]++; }
+    for (const it of L.taskLog) if (it.k === 'task' && tried(it)) { const id = it.kind === 'turn' ? 'fix' : it.kind, c = k[id] || (k[id] = [0, 0]); c[1]++; if (it.state === 'ok' && !it.tries) c[0]++; }
     this.put(p);
     this.day(rep.at)[0] += p.sec;
   },
@@ -103,7 +103,7 @@ const Diary = {
   quiz(ok) { const d = this.day(); d[6]++; if (ok) d[5]++; },
   // The time of the homework and of the words goes from one touch to the next; a longer pause counts as a minute
   tick() {
-    const now = Date.now(), on = S.screen === 'homework' ? 1 : /^(?:again|test)$/.test(S.screen) ? 2 : 0, sec = on && on === this.on ? Math.min(60, (now - this.t) / 1000) : 0;
+    const now = Date.now(), on = S.screen === 'homework' ? 1 : /^(?:again|test|theory)$/.test(S.screen) ? 2 : 0, sec = on && on === this.on ? Math.min(60, (now - this.t) / 1000) : 0;
     this.on = on; this.t = now;
     if (!sec) return;
     const d = this.day(), p = on === 1 && typeof Work !== 'undefined' && Work ? this.of(Work.rep) : null;

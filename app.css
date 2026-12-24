@@ -44,6 +44,7 @@ b,strong{font-weight:560}
 svg{flex:none;width:22px;height:22px;display:block}
 i,em{font-style:normal}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+:where(button,a,summary,[tabindex]):focus-visible{border-radius:12px}
 [hidden]{display:none!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .soft{color:var(--ink2);font-weight:380}
@@ -189,14 +190,28 @@ padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,
 .b-dots button{position:relative;width:20px;height:32px}
 .b-dots button::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);opacity:.26;transition:opacity .4s,transform .4s var(--spring)}
 .b-dots button[aria-selected=true]::before{opacity:1;transform:scale(1.15)}
-#b-pin{margin:0 -9px 0 auto}
 #b-pin[aria-pressed=true]{color:var(--ink)}
+.b-act{display:flex;gap:2px;margin:0 -9px 0 auto}
 .slide{position:absolute;inset:0 -8px;padding:0 8px;display:flex;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
 .slide.tail{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
 .slide.head{-webkit-mask-image:linear-gradient(transparent,#000 28px);mask-image:linear-gradient(transparent,#000 28px)}
 .slide.head.tail{-webkit-mask-image:linear-gradient(transparent,#000 28px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(transparent,#000 28px,#000 calc(100% - 44px),transparent)}
 .bd{margin:auto 0;width:100%;padding:8px 0;display:grid;gap:clamp(16px,5.4cqh,26px);justify-items:var(--ji);text-align:var(--al);--f:clamp(16px,min(4.4cqi,5.2cqh),21px)}
 .bd>*{max-width:100%}
+.k-theory .bd{--fz:clamp(17px,min(5.9cqi,5.2cqh),30px)}
+@container (max-height:340px){.k-theory .bd{gap:clamp(9px,3.4cqh,12px);padding:2px 0}}
+/* a phone held sideways: the drawing at the left, the words beside it */
+@container (max-height:250px) and (min-width:360px){
+.k-theory .bd{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:9px 16px;--f:14.5px;--fz:16px}
+.k-theory .bd h3{grid-column:1/-1;font-size:20px}
+.k-theory .fg-v{align-self:start}
+.k-theory :is(.fg-order,.fg-not){font-size:16px}
+.k-theory .fg-not{gap:.5em}
+.k-theory .fg-turn>.fg-g{column-gap:2.6em;row-gap:.36em}
+.k-theory .fg-v:has(>:is(.fg-time,.fg-scale,.fg-place,.fg-nest,.fg-count,.fg-vs,.fg-parts,.fg-talk)){grid-column:1/-1}
+}
+.win-c .fg-v{--fz:clamp(15px,5.4cqi,20px)}
+.mc .fg-v{justify-items:start}
 .bd .kick{font-size:14.5px;color:var(--ink3);margin-bottom:-10px}
 .bd h3{font-size:clamp(25px,min(7.6cqi,8.6cqh),38px);line-height:1.12;font-weight:500;letter-spacing:-.04em;text-wrap:balance}
 .bd h3 .soft{display:block;font-size:.58em;line-height:1.3;letter-spacing:-.015em;margin-top:6px}
@@ -215,6 +230,7 @@ padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,
 mark{color:var(--acc);background:none}
 .tp{font-size:clamp(28px,min(9.6cqi,13cqh),60px);line-height:1.12;font-weight:480;letter-spacing:-.045em;text-wrap:balance}
 .tp.long{font-size:clamp(21px,min(6.2cqi,8cqh),38px);line-height:1.24;letter-spacing:-.034em}
+.t-ru{font-size:clamp(16px,min(4.4cqi,5.2cqh),21px);line-height:1.4;color:var(--ink2);margin-top:calc(var(--gp,8px)*-1);text-wrap:balance}
 .blank{display:inline-block;width:1.6em;height:.085em;min-height:3px;margin:0 .06em;vertical-align:-.06em;border-radius:2px;background:var(--acc)}
 .fill{display:inline-block;font-weight:inherit}
 .fill.ok,.ans.ok{color:var(--ok)}
@@ -343,7 +359,7 @@ mark{color:var(--acc);background:none}
 .wins{position:absolute;inset:0;pointer-events:none;z-index:15}
 /* everything in a window is measured in its letters, so it can be of any size */
 .wins .win{position:absolute;display:flex;flex-direction:column;border-radius:24px;font-size:15.5px;pointer-events:auto}
-.wins .win.tab{overflow:hidden;left:var(--m);right:var(--m);top:calc(114px + var(--sat));max-height:min(70%,540px);transform-origin:20% 0}
+.wins .win.tab{overflow:hidden;left:var(--m);right:var(--m);top:calc(114px + var(--sat));max-height:min(100% - 150px - var(--sat) - var(--sab),70%,540px);transform-origin:20% 0}
 .win-h{display:flex;align-items:flex-start;gap:6px;padding:.84em 8px .7em 1.16em}
 .win-t{flex:1;min-width:0;display:grid;gap:.06em}
 .win-t small{font-size:.8em;line-height:1.36;color:var(--ink3);letter-spacing:0}
@@ -483,6 +499,8 @@ mark{color:var(--acc);background:none}
 /* the keyboard of a phone is open: every line counts */
 @media (max-width:759px){.call[data-kb=true][data-type=true]{--cn:2;padding-bottom:10px}.call[data-kb=true][data-type=true] .c-foot{padding-top:8px}.call[data-kb=true][data-type=true] .btns{height:78px;overflow:hidden}}
 /* a phone on its side: the light and the cards on the left, the words and the buttons on the right */
+/* a phone held sideways: the window lies over the card, the words and the buttons stay in sight */
+@media (max-height:519px) and (min-width:560px){.wins .win.tab{left:max(var(--m),env(safe-area-inset-left,0px));right:auto;width:calc((100% - 2*max(var(--m),env(safe-area-inset-left,0px)) - 36px)*.524);top:calc(60px + var(--sat));max-height:calc(100% - 70px - var(--sat) - var(--sab))}}
 @media (max-height:519px) and (min-width:560px){.call{--col:none;--cn:3;--hint:26px;padding-top:8px;padding-bottom:calc(10px + var(--sab));grid-template:"top top" auto "mid caps" minmax(0,1fr) "mid hint" auto "mid foot" auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:36px}
 .call[data-card=true]{--cn:3}
 .c-top{row-gap:2px;grid-template-rows:3px 38px}.c-talk{display:contents}.c-mid{grid-area:mid}.caps{grid-area:caps;position:relative;align-self:end;height:var(--capH);max-height:100%}.c-hint{grid-area:hint;z-index:2;margin-top:5px}.caps-v{bottom:0;--cut:0px}.c-foot{justify-items:start}.btns{justify-content:start}
@@ -503,7 +521,7 @@ mark{color:var(--acc);background:none}
 .b-view{inset:10px 0 calc(var(--top) + 12px)}
 .b-bar{justify-content:center}
 .b-dots{margin:0}
-#b-pin{position:absolute;right:0;margin:0}
+.b-act{position:absolute;right:0;margin:0}
 .pr dt{text-align:right}
 .pr.ax{width:100%;grid-template-columns:1fr 1fr}
 .pr.ax dt{max-width:none}
@@ -520,6 +538,38 @@ mark{color:var(--acc);background:none}
 .lv{font-size:clamp(120px,min(36cqi,52cqh),270px);margin-left:-.02em}
 .btns{column-gap:34px}
 .veil{place-items:center}
+}
+/* a large monitor: the same, larger */
+@media (min-width:1700px) and (min-height:1040px){
+.call{--cf:42px;--cl:53px;--hint:54px;padding-bottom:calc(38px + var(--sab))}
+.call[data-card=true]{--cf:30px;--cl:40px}
+.c-top{grid-template:"bar bar" 4px "logo acts" 58px/minmax(0,1fr) auto}
+.c-top .logo{--lh:37px}
+.c-acts .ib{width:52px;height:52px}
+.c-acts .ib svg{width:28px;height:28px}
+.c-hint{font-size:16px}
+.c-orb{--s:min(58cqi,60cqh,440px)}
+.bd{--f:clamp(22px,min(2.6cqi,3cqh),32px);gap:clamp(26px,3.2cqh,38px)}
+.bd h3{font-size:clamp(40px,min(5.2cqi,6cqh),62px)}
+.bd .kick{font-size:19px;margin-bottom:-20px}
+.k-theory .bd{--fz:clamp(30px,min(4.2cqi,4.1cqh),42px)}
+.note{font-size:clamp(18px,min(2cqi,2.6cqh),26px)}
+.tp{font-size:clamp(60px,min(8cqi,9.4cqh),96px)}
+.tp.long{font-size:clamp(38px,min(4.8cqi,6cqh),58px)}
+.t-ru{font-size:clamp(21px,min(2.6cqi,3cqh),32px)}
+.ans{font-size:clamp(36px,min(4.2cqi,5.2cqh),54px)}
+.opts{gap:14px}
+.opt,.opts:is(.ln,.two) .opt{min-width:160px;min-height:84px;padding-inline:36px;border-radius:28px;font-size:clamp(21px,min(2.6cqi,3.2cqh),31px)}
+.was{font-size:clamp(27px,min(3.4cqi,4cqh),40px)}
+.can{font-size:clamp(26px,min(3.2cqi,3.8cqh),38px)}
+.can.big{font-size:clamp(44px,min(5.4cqi,6.4cqh),66px)}
+.lv{font-size:clamp(270px,min(36cqi,40cqh),400px)}
+.btns{grid-template-columns:118px 112px 118px;column-gap:44px}
+.cb{height:112px;font-size:16px;line-height:20px}
+.cb>i{width:80px;height:80px}
+.cb>i svg{width:33px;height:33px}
+.cb.mic>i{width:112px;height:112px}
+.cb.mic>i svg{width:41px;height:41px}
 }
 @media (min-width:760px){.d-grab{display:none}.d-top{padding-top:22px;touch-action:auto}.drawer{left:auto;right:16px;top:16px;bottom:16px;height:auto;width:min(390px,calc(100% - 32px));border-radius:32px}}
 @media (min-width:1240px){.drawer{width:clamp(312px,calc((100vw - var(--col))/2 - 34px),420px)}}

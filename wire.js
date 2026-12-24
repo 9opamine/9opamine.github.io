@@ -69,7 +69,7 @@ const Wire = {
   },
   // Every line needs a pass that lives a minute. Live.connect asks for it here and goes on when there is a line to go on with
   async dial() {
-    const L = S.L, n = ++this.n, ls = L.lesson, o = { text: L.text, tz: this.tz() };
+    const L = S.L, n = ++this.n, ls = L.lesson, o = { text: L.text, tz: this.tz(), line: lineState(L) };
     Live.ws = null;
     const r = await (L.wire ? this.lesson.again(L.wire, Acc.s ? { ...o, key: ls.key, talk: !!ls.talk, ask: ls.ask } : { ...o, me: this.me(L) }) : Acc.s ? this.first(L, o) : this.trial(L, o));
     // a later call has its own answer
@@ -82,9 +82,12 @@ const Wire = {
     // before the first word the server says which beginning Google has taken, and whether the talk of before is remembered
     ws.addEventListener('message', ev => {
       const m = typeof ev.data === 'string' && ev.data.startsWith('{"studella":') ? JSON.parse(ev.data).studella : null;
-      if (m && ws === Live.ws) { Live.compat = m.compat; Live.usedHandle = m.back; }
+      if (!m || ws !== Live.ws) return;
+      // the next line to Google is open there, or could not be opened: see prepare and swap in voice.js
+      if ('next' in m) Live.far(m.next); else Live.compat = m.compat;
     });
     Live.connect(ws);
+    if (L.packOut) Live.tag = '';
   },
   async first(L, o) {
     const ls = L.lesson, ask = { ...o, key: ls.key, talk: !!ls.talk };
@@ -111,8 +114,8 @@ const Wire = {
     // the teacher and the screen have one material, and it is the server's
     const of = p => JSON.stringify([p.rule, p.tasks]), old = store.get('wl', null);
     if (r.pack && (!L.pack || of(L.pack) !== of(r.pack))) { S.packs[packKey(L.lesson)] = r.pack; setPack(L, r.pack); if (!L.on) stageCards(L, L.stage); }
-    L.packIn = !!r.has;
-    if (L.pack && !r.has) { L.packIn = true; appSay(L, MSG.pack(packText(L.pack, L))); }
+    // written here and unknown there: it goes along with the next line (lineState in lesson.js)
+    L.packOut = !!L.pack && !r.has;
     if (L.wire) return void (L.wire = r.id);
     L.wire = r.id;
     // a lesson that was cut off here before this one
@@ -132,7 +135,7 @@ const Wire = {
   },
   // why there is no line, in the words the page has for it already: a refusal looks like a line that was shut with this reason
   no(L, r) {
-    if (r.err === 'off' && OLD_HOME) { this.heard(false, true); Live.handle = null; return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
+    if (r.err === 'off' && OLD_HOME) { this.heard(false, true); return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
     if (r.err === 'over') return endLesson('ended');
     if (r.err === 'closed') return this.sheet('Этот урок сейчас закрыт', 'План изменился. Выбери в\u00a0нём урок ещё раз.', 'wire-plan', 'К плану');
     if (!Acc.s && (r.err === 'day' || r.wait > 3600)) return this.sheet('Первый урок уже был', 'Сегодня его здесь начинали несколько раз. Создай аккаунт, и\u00a0урок начнётся сначала.', 'wire-in', 'Создать аккаунт');

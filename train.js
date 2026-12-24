@@ -604,7 +604,7 @@ class Trainer {
   get kind() { return ASK[this.q.k]; }
   counts(q) { return !!this.o.whole || (q.k !== 'pairs' && q.k !== 'card'); }
   // there is nothing more to do here: it is right, or in a test wrong
-  get fin() { return this.st === 'ok' || this.st === 'no'; }
+  get fin() { return this.st === 'ok' || this.st === 'no' || this.st === 'read'; }
   // the answer is typed
   get field() { return !this.kind || !!this.kind.field; }
   forms() { const q = this.q; return this.kind && this.kind.forms ? this.kind.forms(this, q) : q.word ? [...wordForms(q.en), ...(q.also || [])] : [q.en, ...(q.also || [])]; }
@@ -760,7 +760,7 @@ class Trainer {
     this.go_.disabled = !can;
     // a question that is answered by a tap shows its button only when it is done
     this.go_.classList.toggle('no', own && !fin);
-    goPut(this.go_, fin ? 'next' : 'ask', this.asking ? 'Спросить' : q.k === 'card' ? 'Понятно' : fin ? (this.list.length > 1 || this.willCome ? 'Дальше' : this.o.last || 'Дальше') : 'Проверить');
+    goPut(this.go_, fin ? 'next' : 'ask', this.asking ? 'Спросить' : q.k === 'card' || (q.k === 'rule' && !q.all) ? 'Понятно' : fin ? (this.list.length > 1 || this.willCome ? 'Дальше' : this.o.last || 'Дальше') : 'Проверить');
     const off = own || fin || this.st === 'copy' || !!this.o.test;
     this.b.inert = off;
     this.b.classList.toggle('no', off);

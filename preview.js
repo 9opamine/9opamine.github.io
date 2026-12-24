@@ -38,7 +38,7 @@
     const L = S.L = {
       t: teacher(), lesson: TRIAL, len: 10, trial: true, first: false, review: [], level: null, strengths: '', focus: [], summary: '', homework: '', next: '',
       desk: [], on: null, view: [], front: null, peek: null, fx: [], told: '', boards: [], wins: [],
-      pack: PACK, packIn: true, prep: false, tasks: [], taskCards: {}, taskLog: [], asked: [], qCards: {}, tested: [], own: '', skipTest: false, q: 0, right: 0, wrong: 0, lastCheck: null, lastFix: null, redoT: 0,
+      pack: PACK, near: false, row: 0, tasks: [], taskCards: {}, taskLog: [], asked: [], qCards: {}, tested: [], own: '', skipTest: false, q: 0, right: 0, wrong: 0, lastCheck: null, lastFix: null, redoT: 0,
       mistakes: [], words: [], parked: [], notes: [], facts: [], added: [],
       turn: null, fresh: false, utt: null, log: [], seq: 0, holdUntil: 0, mute: false, dropping: 0, notesTo: [], soft: [], softAt: 0, lastSaid: '', saidAt: 0, heardAt: 0,
       stage: 'demo', stageAt: 0, nudged: [], live: true, elapsed: 0, t0: 0, tick: null, warned: true, timeUp: false, ending: 0, finishing: 0, confused: 0,

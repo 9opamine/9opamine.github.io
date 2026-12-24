@@ -28,7 +28,7 @@ function renderCall() {
         <div class="c-orb">${orbHTML(t, 'xl')}</div>
         <section class="board" id="board" aria-label="Доска">
           <div class="b-view" id="b-view"></div>
-          <div class="b-bar"><div class="b-dots" id="b-dots" role="tablist" aria-label="Карточки на доске"></div><button class="ib sm" id="b-pin" data-act="pin" hidden>${IC.pin}</button></div>
+          <div class="b-bar"><div class="b-dots" id="b-dots" role="tablist" aria-label="Карточки на доске"></div><div class="b-act"><button class="ib sm" id="b-play" data-act="replay" hidden aria-label="Показать ещё раз" title="Показать ещё раз">${IC.replay}</button><button class="ib sm" id="b-pin" data-act="pin" hidden>${IC.pin}</button></div></div>
         </section>
       </div>
       <div class="caps" id="caps" aria-label="${t.ru}"><div class="caps-v" id="caps-v"><div class="caps-l" id="caps-l"></div></div></div>
@@ -270,7 +270,7 @@ function paintHint() {
   if (!L || !el) return;
   const it = L.front, open = isTask(it) && !answered(it), said = L.log.length, was = redoLine(L);
   const h = L.failed || L.paused ? ''
-    : !Live.ready ? (Live.everReady ? 'Связь прервалась, переподключаюсь…' : L.prep ? 'Готовлю урок…' : 'Соединяю…')
+    : !Live.ready ? (Live.everReady ? 'Связь прервалась, переподключаюсь…' : 'Соединяю…')
     : tip ? esc(tip.x)
     : L.finishing || L.ending ? 'Подводим итоги…'
     : !L.hold && !L.mic ? 'Микрофон выключен. <button class="tlink" data-act="type">Написать ответ</button>'
@@ -291,9 +291,9 @@ function paintHint() {
 const paintStatus = () => paintHint();
 
 // ---------- the board: the card the teacher speaks about ----------
-const CARD_KIND = { ink: 'Рисунок', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', fixes: 'Разбор ошибок', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
-const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
-const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
+const CARD_KIND = { ink: 'Рисунок', theory: 'Теория', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', fixes: 'Разбор ошибок', level: 'Уровень', goal: 'Цель', role: 'Диалог', sum: 'Итоги', scene: 'Сценка' };
+const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', turn: 'Перестрой фразу', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
+const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'theory' ? `Теория, часть ${it.part}` : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
 // a word between two stars is the one that matters: the model writes so everywhere, the board marks it in sentences only
 const unstar = x => String(x ?? '').replace(/\*+/g, '');
@@ -315,12 +315,14 @@ function sceneRow(x) {
 }
 const hookHTML = h => h ? `<p class="note">${marked(h)}</p>` : '';
 // "She ___ to work." with a line for the gap; after the answer the gap holds the right words
-const gapHTML = (p, fill, ok) => esc(p).replace(/_{2,}/g, () => fill ? `<b class="fill${ok ? ' ok' : ''}">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
+const gapHTML = (p, fill, ok) => txt(p).replace(/_{2,}/g, () => fill ? `<b class="fill${ok ? ' ok' : ''}">${esc(fill)}</b>` : '<span class="blank" role="img" aria-label="пропуск"></span>');
 // a Russian sentence is a task to translate, so its words are not taken for English ones
-const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.kind === 'choose' || it.kind === 'fill' ? '' : TASK_KIND[it.kind] || '';
+const kickOf = it => it.k !== 'task' ? '' : it.review ? 'Повторим' : it.kind === 'choose' || it.kind === 'fill' ? '' : it.kick || TASK_KIND[it.kind] || '';
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
+    // the drawing can be seen in motion once more by a touch
+    case 'theory': return `<h3>${marked(it.title)}</h3>${theoryHTML(it).replace('class="fg-v"', 'class="fg-v" data-act="replay"')}`;
     case 'rule': return `<h3>${titleHTML(it.title)}</h3>${linesHTML(it.lines)}${it.example ? `<p class="ex">${marked(it.example)}</p>` : ''}${hookHTML(it.hook)}`;
     case 'scene': return `${it.title ? `<h3>${txt(it.title)}</h3>` : ''}${rowsHTML((it.lines || []).map(sceneRow), ' sc')}`;
     case 'table': return `<h3>${titleHTML(it.title)}</h3><div class="tw"><table><thead><tr>${it.cols.map(x => `<th>${txt(unstar(x))}</th>`).join('')}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map(x => `<td>${esc(unstar(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -329,7 +331,7 @@ function boardHTML(it, copy) {
       const opts = it.options.length ? optsHTML(it, s, copy) : '';
       if (it.kind === 'draw') return `${head}<p class="tp long">${esc(it.prompt)}</p>${padHTML}`;
       if (it.kind === 'write') return `${head}<p class="tp long">${esc(it.prompt)}</p>${it.said ? `<p class="wrote${ok ? ' ok' : ''}">${esc(it.said)}</p>` : it.hint ? `<p class="note">${txt(it.hint)}</p>` : ''}`;
-      return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${opts}`
+      return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${it.ru ? `<p class="t-ru">${txt(it.ru)}</p>` : ''}${opts}`
         + (s.state === 'try' && it.hint ? `<p class="note">${txt(it.hint)}</p>` : '')
         + (show && fin && !fill && !opts ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
     }
@@ -377,6 +379,7 @@ function paintBoard() {
   paintDots(L, it);
   paintStages();
   pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || it.k === 'ink' || !!it.own;
+  $('#b-play').hidden = !it || it.k !== 'theory' || !it.f || calmMotion();
   if (it) { const on = L.wins.some(w => sameIt(w.it, it)); pin.dataset.v = String(it.uid); pin.setAttribute('aria-pressed', String(on)); pin.title = on ? 'Открепить' : 'Закрепить, чтобы оставалось на виду'; pin.setAttribute('aria-label', pin.title); }
   const html = it ? boardHTML(it) : '';
   if (cur && cur._it === it) {
@@ -405,6 +408,8 @@ function paintBoard() {
       mountPad(el, it);
       tails(el);
       move(el, [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: cur ? 120 : 200, fill: 'backwards' });
+      // the first time a drawing comes to life on its own, later when the student asks for it
+      if (it.k === 'theory' && !it.seen) { it.seen = true; Fig.play(el, cur ? 460 : 540); }
     }
   }
   // a task to write brings the field with it, and the field leaves with the task
@@ -522,7 +527,7 @@ function loop() {
       }
     }
     if (u && u.over && !u.done && at > 0.3) u.done = true;
-    if (t.over && !t.held && Snd.left() < 0.03) settle(L, t);
+    if (t.over && !t.held && Snd.left() < 0.03) { settle(L, t); freshen(L, true); }
   }
   if (Caps.key !== capsKey(L)) paintCaps();
   // the light shows whose turn it is, the ring around the microphone shows that it hears

@@ -1,0 +1,67 @@
+'use strict';
+// The theory of the lessons: how the files theory/<level>.js are read and what the teacher hears about each part.
+// No page in here: the drawings are made in figure.js.
+//
+//   @be                         a lesson of course.js
+//   ~ …? | …?                   questions that lead to the topic before it is named
+//   # …                         a part: one thought, said as a whole sentence
+//   order … / time … / turn …   its drawing, the first word says which one: see figure.js
+//   = …                         the translation of the drawing
+//   …                           one or two sentences under it, **English** in bold
+//   > …                         what the student says aloud
+//   ! …                         only for the teacher
+//   ? I [am|is|are] here.=…     a question with options, the right one first; with one option it is filled in
+//   x He like it.=He likes it.  find the mistake
+//   t Она врач.=She is a doctor.
+//   q Задай вопрос: She is here.=Is she here?
+//   & …? | …?                   questions for the talk at the end
+const THEORY = {}, FIGS = ['order', 'turn', 'time', 'scale', 'place', 'nest', 'count', 'one', 'vs', 'parts', 'talk', 'not'];
+const bare = x => String(x || '').replace(/[*[\]{}]/g, '').replace(/\s+/g, ' ').trim();
+function theory(lv, text) {
+  const all = THEORY[lv] = {}, list = x => x.split('|').map(y => y.trim()).filter(Boolean);
+  let T = null, p = null;
+  for (const raw of text.split('\n')) {
+    const l = raw.trim(), c = l[0], x = l.slice(1).trim(), eq = x.lastIndexOf('='), a = x.slice(0, eq).trim(), b = x.slice(eq + 1).trim(), w = l.split(' ', 1)[0];
+    if (!l) continue;
+    if (c === '@') { T = all[`${lv}.${x}`] = { key: `${lv}.${x}`, ask: [], parts: [], talk: [] }; p = null; }
+    else if (c === '~') T.ask.push(...list(x));
+    else if (c === '&') T.talk.push(...list(x));
+    else if (c === '#') T.parts.push(p = { t: x, x: [], f: null, ru: '', say: '', note: '', c: [] });
+    else if (c === '=') p.ru = x;
+    else if (c === '>') p.say = x;
+    else if (c === '!') p.note = x;
+    else if (c === '?') { const m = /^(.*?)\[([^\]]*)\](.*)$/.exec(a), o = m[2].split('|'); p.c.push({ k: o.length > 1 ? 'choose' : 'fill', p: `${m[1]}___${m[3]}`, o: o.length > 1 ? o : [], a: o[0], ru: b }); }
+    else if (w === 'x') p.c.push({ k: 'fix', p: a, o: [], a: b });
+    else if (w === 't') p.c.push({ k: 'translate', p: a, o: [], a: b });
+    else if (w === 'q') { const m = /^([^:]+):\s*(.+)$/.exec(a); p.c.push({ k: 'turn', kick: m[1], p: m[2], o: [], a: b }); }
+    else if (FIGS.includes(w)) p.f = { k: w, s: l.slice(w.length).trim() };
+    else p.x.push(l);
+  }
+}
+// the levels whose theory is written
+const WRITTEN = ['A1'], hasTheory = x => !!topicOf(x.key) && WRITTEN.includes(x.level);
+const theoryOf = key => (THEORY[String(key || '').split('.')[0]] || {})[key] || null;
+// the small tasks of the parts, in the shape of the tasks of the material; the right option does not always stand first
+const mixed = o => o.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const theoryTasks = T => T ? T.parts.flatMap((p, i) => p.c.map(c => ({ ...c, o: mixed(c.o), h: bare(p.t), th: i + 1 }))) : [];
+// everything on one card: the thoughts of the parts one under the other
+const theoryRule = (T, title, n = T.parts.length) => ({ title, lines: T.parts.slice(0, n).map(p => p.t), example: '', hook: '' });
+
+// ---------- what the teacher hears ----------
+const FIG_SAY = {
+  order: 'the words of the first line fly into their places in the next one', turn: 'one form turns into the other', time: 'a time line with a mark «сейчас» (now)', scale: 'bars, the longer the more',
+  place: 'a ball and a box', nest: 'boxes one inside the other, the inner one is the more exact', count: 'on the left what can be counted, on the right what cannot', one: 'a row of dots: first any one of them, then exactly that one',
+  vs: 'columns side by side', parts: 'the sentence taken apart, under each part its name', talk: 'a short dialogue', not: 'the mistake crossed out, under it the right version'
+};
+const partHolds = (T, n) => { const p = T.parts[n - 1]; return `Part ${n} of ${T.parts.length}: «${bare(p.t)}».${p.f ? ` The drawing, ${FIG_SAY[p.f.k]}: ${p.f.k === 'place' ? p.f.s : bare(p.f.s)}.${p.ru ? ` In Russian: ${p.ru}` : ''}` : ''}${p.x.length ? ` The text under it: ${p.x.map(bare).join(' ')}` : ''}${p.note ? ` For you: ${p.note}` : ''}`; };
+function partText(T, n, nums) {
+  const p = T.parts[n - 1];
+  return `${partHolds(T, n)} Explain it in your own words, two or three short sentences; do not read the text out, point to the drawing. Then one short question that can be answered from the drawing, not «понятно?», and wait. ${p.say ? `Then the student speaks: ${p.say} Do not say it for them; listen to whole sentences and correct them.` : 'Then the student says two sentences of their own with it.'}${nums.length ? ` Then task${nums.length > 1 ? 's' : ''} ${nums.join(' and ')} of this part: show_task, read, wait, check.` : ''}`;
+}
+// the step in which it is taught, as the teacher reads it
+function theoryStep(L) {
+  const T = L.th, pk = L.pack, n = T.parts.length;
+  return `Teach today's ${L.lesson.rule ? 'rule' : 'topic'} in ${n} parts. The app holds the text, the drawing and the tasks of each part. ${pk && pk.scene ? 'Begin with show_card scene: read it aloud, ask one simple question about it, then ask what the highlighted words have in common and let the student guess. ' : ''}Then part after part: call show_theory; explain the thought in two or three short sentences of your own; the student says something with it; its tasks one by one with show_task and check; only then the next show_theory. Ask on the way: what they notice, why it is so, how they would say it about themselves. A question of the student comes first. When a part is hard, stay on it: the simplest example, another way, an easier task of your own; when it is easy, go faster. ${pk && pk.words.length ? 'After the last part show_card words: a sentence of the student\'s own with three of them. ' : ''}At the end three sentences of the student's own with the whole ${L.lesson.rule ? 'rule' : 'topic'}, each corrected. The parts: ${T.parts.map((p, i) => `${i + 1}) ${bare(p.t)}`).join('; ')}.`;
+}
+const leadText = T => T && T.ask.length ? ` Then lead in to the topic without naming it: ask two or three of these questions one at a time, listen to how the student says it, and do not correct yet: ${T.ask.join(' ')}` : '';
+const talkText = T => T && T.talk.length ? ` Questions for the talk: ${T.talk.join(' ')}` : '';
