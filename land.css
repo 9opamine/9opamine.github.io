@@ -382,7 +382,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .ln-faq .sh{margin-bottom:26px}
 }
 @media (max-width:899px) and (min-width:600px) and (min-height:501px){.sh .st{font-size:60px}.land .btn.big{min-height:62px;padding-inline:30px;font-size:19px}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.sw i{opacity:1}}
+[data-calm] .rv{opacity:1;transform:none}[data-calm] .sw i{opacity:1}
 .nb{white-space:nowrap}
 
 /* ==================== the programme as a voice, the pages between the lessons, the price ==================== */

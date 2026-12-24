@@ -84,12 +84,56 @@ const minOf = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут'
 // the parts of a homework, as every screen calls them
 const HWK = { gap: 'Верное слово', pairs: 'Пары', words: 'Слова', tf: 'Верно или нет', ear: 'Диктант', story: 'История', form: 'Нужная форма', spot: 'Найди ошибку', fix: 'Свои ошибки', build: 'Порядок слов', trans: 'Перевод', text: 'Свой текст', talk: 'Рассказ вслух' };
 
+// ---------- the picture of a student ----------
+// Their own photo, or one of ours: a sign on a colour, c1…c99, nine colours with eleven signs each. The first sign is the first letter of the
+// name. On the page of the profile the light takes these colours, and the sign floats in it, made of glass
+const TINTS = [
+  ['Синий', '#a6dcff', '#5b9dff', '#3a5fff', '#8a6bff'], ['Лазурный', '#a8f5e6', '#3fd0d8', '#1c9fe6', '#2f74ff'], ['Зелёный', '#d0f7ac', '#5edb8c', '#16b57a', '#0c9aa6'],
+  ['Янтарный', '#ffeda6', '#ffc64f', '#ff9a3c', '#ff6d62'], ['Коралловый', '#ffd9b3', '#ff9a68', '#ff5f5c', '#f7448f'], ['Розовый', '#ffd1e8', '#ff8dbd', '#f0559f', '#a95cff'],
+  ['Фиолетовый', '#e2cfff', '#a983ff', '#7a53f2', '#4a5cff'], ['Вишнёвый', '#ffbfae', '#f7626f', '#c92a63', '#7a2ba8'], ['Графитовый', '#d4d9e4', '#8d97ab', '#555e74', '#323a4e']
+];
+// [name, what is filled, how thick its edge is, what is a line, how thick the line is]
+const HEADS = [
+  ['Буква', 'M12 4.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 1 0 0-7.4ZM5 19c0-3.4 3-5.2 7-5.2s7 1.8 7 5.2Z', 1.2],
+  ['Звезда', 'M12 4.7 14.41 9.38 19.61 10.23 15.9 13.97 16.7 19.17 12 16.8 7.3 19.17 8.1 13.97 4.39 10.23 9.59 9.38Z', 2.6],
+  ['Сердце', 'M12 18.9C7.4 15.6 4.9 12.7 4.9 9.7c0-2.2 1.6-3.8 3.6-3.8 1.5 0 2.8.9 3.5 2.5.7-1.6 2-2.5 3.5-2.5 2 0 3.6 1.6 3.6 3.8 0 3-2.5 5.9-7.1 9.2Z', 1.8],
+  ['Луна', 'M19.3 14.6A8 8 0 1 1 9.9 4.5a6.6 6.6 0 0 0 9.4 10.1Z', 1.6],
+  ['Солнце', 'M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 1 0 0-9.2Z', 0, Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, at = r => `${(12 + Math.cos(a) * r).toFixed(2)} ${(12 + Math.sin(a) * r).toFixed(2)}`; return `M${at(7.6)}L${at(9.5)}`; }).join(''), 2.3],
+  ['Цветок', Array.from({ length: 5 }, (_, i) => { const a = i * 72, r = a * Math.PI / 180, at = d => `${(12 + Math.sin(r) * d).toFixed(2)} ${(12 - Math.cos(r) * d).toFixed(2)}`; return `M${at(1.7)}A2.95 3.95 ${a} 1 1 ${at(9.6)}A2.95 3.95 ${a} 1 1 ${at(1.7)}Z`; }).join(''), 0],
+  ['Молния', 'M13 4 6.4 13.2h4.9L10.6 20l6.9-9.6h-5z', 1.9],
+  ['Лист', 'M5 19C3.4 9.9 9.3 4.7 19.3 5 19.6 14.6 14.4 20.4 5 19ZM7.2 17.7l8-8-.9-.9-8 8z', 1],
+  ['Волна', '', 0, 'M4 7.9c1.9-2.5 3.8-2.5 5.4-.9s3.4 1.6 5.2 0 3.6-1.5 5.4.6M4 12.9c1.9-2.5 3.8-2.5 5.4-.9s3.4 1.6 5.2 0 3.6-1.5 5.4.6M4 17.9c1.9-2.5 3.8-2.5 5.4-.9s3.4 1.6 5.2 0 3.6-1.5 5.4.6', 2.4],
+  ['Нота', 'M7 14.6a3.1 2.6 0 1 0 0 5.2 3.1 2.6 0 1 0 0-5.2ZM16 12.7a3.1 2.6 0 1 0 0 5.2 3.1 2.6 0 1 0 0-5.2Z', 0, 'M9.3 17V6.6l9-1.9v10.4', 2.2],
+  ['Кот', 'M5.3 5.2 9 7.6a11 11 0 0 1 6 0l3.7-2.4v8.3c0 3.5-2.9 5.8-6.7 5.8s-6.7-2.3-6.7-5.8ZM8.1 12.6a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 1 0-2.5 0ZM13.4 12.6a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 1 0-2.5 0Z', 1.2]
+];
+const Ava = {
+  // what is chosen: { pic } or { c, s } the colour and the sign
+  of(v = S.ava) { if (/^data:image\/(?:webp|jpeg|png);base64,[\w+/=]+$/.test(v)) return { pic: v }; const m = /^c([1-9]\d?)$/.exec(v), n = m ? m[1] - 1 : 0; return { c: Math.floor(n / HEADS.length), s: n % HEADS.length }; },
+  id: (c, s) => 'c' + (c * HEADS.length + s + 1),
+  letter: () => S.name ? [...S.name][0].toUpperCase() : '',
+  tint: c => TINTS[c].slice(1).map((x, i) => `--${'abcd'[i]}:${x}`).join(';'),
+  sign(s) { const [, f, w, l, z] = HEADS[s]; return !s && S.name ? `<b>${esc(this.letter())}</b>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${f ? `<path fill-rule="evenodd" stroke-width="${w}" d="${f}"/>` : ''}${l ? `<path class="l" stroke-width="${z}" d="${l}"/>` : ''}</svg>`; },
+  html(v) { const a = this.of(v); return a.pic ? `<i class="av"><img src="${a.pic}" alt="" draggable="false"></i>` : `<i class="av" style="${this.tint(a.c)}">${this.sign(a.s)}</i>`; },
+  // the same sign for the light: its name, and what draws it round the middle
+  glass(a) {
+    const { s } = a, [, f, w, l, z] = HEADS[s], x = s ? '' : this.letter();
+    return ['c' + s + x, c => {
+      if (x) { c.font = '640 128px Studella, system-ui, sans-serif'; c.textAlign = 'center'; const m = c.measureText(x); return c.fillText(x, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); }
+      c.scale(7, 7); c.translate(-12, -12); c.lineJoin = c.lineCap = 'round';
+      if (f) { const p = new Path2D(f); c.fill(p, 'evenodd'); if (w) { c.lineWidth = w; c.stroke(p); } }
+      if (l) { c.lineWidth = z; c.stroke(new Path2D(l)); }
+    }, x];
+  }
+};
+
 // ---------- parts ----------
 // Every page is made of the same rows: the name on the left, how it stands on the right, both on one line down the whole page.
 // A row opens in its place, or holds a field, or leads on
 const rowHTML = (k, name, val, body, cls = '') => `<li class="ro-r ${cls}" data-k="${k}"><button class="ro-b" type="button" data-act="row" aria-expanded="false"><b>${name}</b><span>${val}</span></button><div class="pr-o" data-shut="1" inert><div><div class="ro-o">${body}</div></div></div></li>`;
 const fieldHTML = (k, name, input) => `<li class="ro-r" data-k="${k}"><label class="ro-b"><b>${name}</b>${input}</label></li>`;
 const leadHTML = (k, name, val, act, v = '') => `<li class="ro-r" data-k="${k}"><button class="ro-b" type="button" data-act="${act}"${v ? ` data-v="${v}"` : ''}><b>${name}</b><span>${val}</span></button></li>`;
+// the name of a part of the list
+const partHTML = x => `<li class="ro-g"><h2>${x}</h2></li>`;
 // a choice is a line of words: what is chosen is dark, the rest is pale
 const pickHTML = (act, name, items, on) => `<div class="pk" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${x}</button>`).join('')}</div>`;
 const pickSet = (el, on) => { if (el) for (const b of el.children) b.setAttribute('aria-pressed', String([].concat(on || '').includes(b.dataset.v))); };
@@ -157,14 +201,12 @@ const Cab = {
     const wide = this.wide = broad() || lying();
     this.flat = lying();
     return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
-      ${wide ? '' : `<header class="cb-t">${themeBtn('en-b')}<button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="en-b cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${this.face()}</button></header>`}
+      ${wide ? '' : `<header class="cb-t"><button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${Ava.html()}</button></header>`}
       <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
       <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
       ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.filter(x => x[0] !== 'me').map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
       <div class="veil fix" id="veil" hidden></div></div>`;
   },
-  // on a phone the profile is a round button on top: the first letter of the name
-  face: () => S.name ? `<b>${esc([...S.name][0].toUpperCase())}</b>` : SIGNS.user,
   // live: the page comes with movement although nothing was here before it
   open(s = 'today', sub = '', live = false) {
     // the statistics are a file of their own: it is asked for ahead, and if it is not here yet, the open page waits for it
@@ -214,7 +256,7 @@ const Cab = {
     this.top = 0;
     const c = $('#cb-light'), m = $('#cb-m');
     if (lit) { lit.c.id = 'cb-light'; lit.c.className = 'cb-i'; lit.c.style.cssText = ''; c.replaceWith(lit.c); $('.cab').classList.add('gl'); this.glow = lit.orb; }
-    else loadScript('glow.js').then(() => { if (this.glow || !window.Glow || !c.isConnected) return; this.glow = new Glow(c); this.glow.mood(this.mood); this.size(true); }, () => { const b = $('.cab'); if (b) b.classList.add('nogl'); });
+    else loadScript('glow.js').then(() => { if (this.glow || !window.Glow || !c.isConnected) return; this.glow = new Glow(c); this.dress(); this.size(true); }, () => { const b = $('.cab'); if (b) b.classList.add('nogl'); });
     this.eye = new IntersectionObserver(es => { if (this.glow) this.glow.rest(!es[es.length - 1].isIntersecting); });
     this.eye.observe($('#cb-p'));
     // the head of a list stays over what goes under it
@@ -414,8 +456,18 @@ const Cab = {
     this.hero(l, now);
     this.btns(l.b || [], now);
     this.mood = l.mood || '';
-    if (this.glow) this.glow.mood(this.mood);
+    this.glass = l.glass || null;
+    this.dress();
     if (!more) this.size(now);
+  },
+  // the colours of the light and the sign in it. A letter waits for its font
+  dress() {
+    const g = this.glow, x = this.glass;
+    if (!g) return;
+    g.mood(this.mood);
+    if (!x) return g.sign();
+    const f = `640 40px Studella`, put = () => { if (this.glow === g && this.glass === x) g.sign(x[0], x[1]); };
+    if (x[2] && document.fonts && !document.fonts.check(f, x[2])) document.fonts.load(f, x[2]).then(put, put); else put();
   },
   hero(l, now) {
     const w = $('#cb-o'), old = w.querySelector('.en-u:not(.go)'), k = l.hero || '';
@@ -472,7 +524,11 @@ const Cab = {
   // the light fills its panel, the ball or the glass stands in the free place over the words
   size(now) {
     const g = this.glow, box = $('.cab'), c = $('#cb-light'), m = $('#cb-m');
-    if (!g || !g.ok || !box || !c) return;
+    if (!box || !c) return;
+    // on a phone the card on top makes room for the picture of the student in its corner. Not a round one, and not one that stands in the list
+    const cut = !this.wide && $('#cb-p').parentElement === box && this.s !== 'me' && !(this.s === 'work' && !this.full);
+    box.toggleAttribute('data-cut', cut);
+    if (!g || !g.ok) return;
     const card = this.panel(), p = card.getBoundingClientRect(), o = $('#cb-o'), ball = this.show === 'ball', big = p.height > 560 && this.wide, still = now && !this.soft;
     if (!p.width) return;
     // on a phone the canvas is as high as the screen: it goes along to the card
@@ -488,7 +544,7 @@ const Cab = {
     const r = c.getBoundingClientRect(), q = o.getBoundingClientRect(), free = o.offsetHeight, R = getComputedStyle(card).borderTopLeftRadius;
     // half the height of the ball and of the glass in their own units
     const k = this.wide && this.s === 'today' ? Math.min(free / (lying() ? 134 : 172), p.width * 0.34 / 126, 3.4) : Math.min((free - (big ? 0 : 24)) / (big ? 236 : ball ? 118 : 110), p.width * (big ? 0.36 : 0.44) / 126, big ? 4.6 : 1.9);
-    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: Math.min(p.width / 2, p.height / 2, /%/.test(R) ? p.width * parseFloat(R) / 100 : parseFloat(R) || 0), lx: free ? q.left + q.width / 2 - p.left - p.width / 2 : 0, ly: free ? p.top + p.height / 2 - q.top - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0, ...this.tongue() }, still);
+    g.place({ x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height / 2, w: p.width, h: p.height, r: Math.min(p.width / 2, p.height / 2, /%/.test(R) ? p.width * parseFloat(R) / 100 : parseFloat(R) || 0), lx: free ? q.left + q.width / 2 - p.left - p.width / 2 : 0, ly: free ? p.top + p.height / 2 - q.top - free / 2 : 0, k: this.show === 'none' || this.late || k < 0.22 ? 0 : k * (ball ? 1.12 : 1) * this.fit, mo: this.show === 'none' ? g.to ? g.to.mo : 0 : ball ? 1 : 0, ...this.tongue(), ...(cut ? { n: 1, c: { r: $('#cb-me').offsetWidth / 2, gap: 7, turn: 20 } } : {}) }, still);
     // it stands on the one who needs it: on the frame it would make every element of the page be counted anew
     const b = `${(k * 1.12 * 104).toFixed(1)}px`;
     if (o._b !== b) { o._b = b; o.style.setProperty('--ball', b); }
@@ -809,18 +865,37 @@ Cab.flow = function (li, change) {
   setTimeout(() => { const on = $('#ro .on'); if (!on) return; const r = on.getBoundingClientRect(), low = $('#cb-nav').getBoundingClientRect().top - 12, up = $('#cb-w').offsetHeight + 6, d = r.bottom > low ? r.bottom - low : r.top < up ? r.top - up : 0; if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: 'smooth' }); }, 60);
 };
 
+// ---------- the settings ----------
+// Each one is a row: its name, what can be chosen, and one line about what the choice does. The first two parts are heard by the teacher in
+// the very next lesson (tutor.js), the third one is about the app
+const TUNES = {
+  pace: ['Темп речи', [['slow', 'Медленнее', 'Преподаватель говорит медленнее, с\u00a0паузами между фразами.'], ['norm', 'Обычный', 'Темп подстраивается под твой уровень.'], ['fast', 'Быстрее', 'Живая речь, как с\u00a0приятелем за\u00a0границей.']]],
+  fix: ['Исправления', [['now', 'Сразу', 'Преподаватель поправит на\u00a0месте и\u00a0попросит повторить.'], ['after', 'После мысли', 'Преподаватель дослушает до\u00a0конца, а\u00a0потом разберёт главные ошибки.']]],
+  firm: ['Требовательность', [['soft', 'Мягкая', 'Преподаватель поправит только то, что мешает тебя понять.'], ['even', 'Обычная', 'Преподаватель поправит важное, а\u00a0мелочи пропустит.'], ['firm', 'Высокая', 'Преподаватель поправит каждую неточность и\u00a0будет ждать полных предложений.']]],
+  cap: ['Субтитры', [[1, 'Сразу', 'Слова появляются вместе с\u00a0голосом.'], [2, 'После фразы', 'Сначала слушаешь, потом читаешь и\u00a0проверяешь себя.'], [0, 'Скрыты', 'Только на\u00a0слух. Нажми на\u00a0фразу, чтобы прочитать её.']]],
+  tr: ['Перевод', [[0, 'По\u00a0нажатию', 'Нажми на\u00a0слово или фразу, чтобы увидеть перевод.'], [1, 'Всегда', 'Перевод стоит под каждой фразой преподавателя.']]],
+  size: ['Размер', [['norm', 'Обычный', 'Текст и\u00a0кнопки обычного размера.'], ['big', 'Крупный', 'Весь текст и\u00a0кнопки крупнее.']]],
+  calm: ['Движение', [[0, 'Обычное', 'Свет переливается, страницы плавно сменяют друг друга.'], [1, 'Меньше', 'Свет стоит на\u00a0месте, страницы открываются сразу.']]],
+  day: ['Минут в\u00a0день', [10, 15, 20, 30, 45, 60].map(n => [n, String(n), `Кольцо на\u00a0странице «Сегодня» закроется за\u00a0${n} минут.`])]
+};
+const tuneOf = k => TUNES[k][1].find(x => String(x[0]) === String(wayOf(k))) || TUNES[k][1][0];
+const tuneHTML = k => rowHTML(k, TUNES[k][0], tuneOf(k)[1], `${pickHTML('me-set', TUNES[k][0], TUNES[k][1], String(tuneOf(k)[0]))}<p>${tuneOf(k)[2]}</p>`);
+
 // ---------- the profile ----------
 const Me = {
-  s: 'you',
-  subs: () => [['you', 'О\u00a0тебе'], ['study', 'Обучение'], ['acc', 'Аккаунт']],
+  s: 'you', tint: 0,
+  subs: () => [['you', 'О\u00a0тебе'], ['set', 'Настройки'], ['acc', 'Аккаунт']],
   get at() { return this.s; },
-  start(sub) { this.s = { study: 'study', who: 'study', acc: 'acc', safe: 'acc', look: 'acc' }[sub] || 'you'; },
+  start(sub) { this.s = { set: 'set', who: 'set', look: 'set', acc: 'acc', safe: 'acc' }[sub] || 'you'; },
   light() {
-    const n = S.history.length, k = S.dict.length;
-    return { h: `|${S.name || 'Профиль'}`, a: [n ? `${n} ${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k} ${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), show: 'none', hero: 'me', html: '<b class="me-0"></b>', set: (el, now) => swapText(el.firstElementChild, S.name ? [...S.name][0].toUpperCase() : '', now) };
+    const n = S.history.length, k = S.dict.length, a = Ava.of(), pic = { show: 'none', hero: 'pic', html: '<button class="me-p" type="button" data-act="me-ava" aria-label="Изменить фото"><img alt="" draggable="false"></button>', set: el => { el.querySelector('img').src = a.pic; } };
+    const own = { show: 'glass', fit: 1.32, glass: !a.pic && Ava.glass(a), mood: !a.pic && TINTS[a.c].slice(1), hero: 'me', html: '<button class="me-0" type="button" data-act="me-ava" aria-label="Изменить аватар"></button>', set: el => { el.firstElementChild.innerHTML = Ava.sign(a.s); } };
+    return { h: `|${S.name || 'Профиль'}`, a: [n ? `${n} ${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k} ${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), ...(a.pic ? pic : own) };
   },
   // how every row stands now
   val: {
+    ava() { const a = Ava.of(); return a.pic ? 'Своё фото' : HEADS[a.s][0]; },
+    mix: () => mixAbout().replace(/^\S+\s/, ''),
     like() { const l = likesOf(S.likes).map((k, i) => { const x = k === 'film' ? 'Кино' : LIKES[k][0]; return i ? lowFirst(x) : x; }), n = l.length - 2; return l.length ? l.slice(0, 2).join(', ') + (n > 0 ? ` и\u00a0ещё\u00a0${n}` : '') : 'Не выбраны'; },
     mem() { const n = S.mem.facts.length; return `${n} ${nWord(n, 'факт', 'факта', 'фактов')}`; },
     level: () => S.level === '?' ? 'Не определён' : S.level === 'A0' ? 'С\u00a0нуля' : `${S.level}, ${LV_NAME[S.level].toLowerCase()}`,
@@ -832,17 +907,24 @@ const Me = {
   },
   html() {
     const v = k => esc(this.val[k]()), rows = {
-      you: () => fieldHTML('name', 'Имя', `<input data-input="name" value="${esc(S.name)}" placeholder="Не указано" autocomplete="given-name" maxlength="40" enterkeyhint="done">`)
+      you: () => rowHTML('ava', 'Аватар', v('ava'), this.heads())
+        + fieldHTML('name', 'Имя', `<input data-input="name" value="${esc(S.name)}" placeholder="Не указано" autocomplete="given-name" maxlength="40" enterkeyhint="done">`)
         + fieldHTML('age', 'Возраст', `<input data-input="age" value="${S.age || ''}" placeholder="Не указан" inputmode="numeric" autocomplete="off" maxlength="2" enterkeyhint="done">`)
         + rowHTML('like', 'Интересы', v('like'), pickHTML('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, x[0]]), likesOf(S.likes)))
-        + (S.mem.facts.length ? rowHTML('mem', 'Преподаватель помнит', v('mem'), `<ul class="ro-f">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul>`) : ''),
-      study: () => rowHTML('level', 'Уровень', v('level'), `${pickHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.slice(0, LV.indexOf(topLevel()) + 1).map(l => [l, l])], S.level)}<button class="en-v" type="button" data-act="retrial"><span>Определить заново</span></button>`)
+        + rowHTML('level', 'Уровень', v('level'), `${pickHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.slice(0, LV.indexOf(topLevel()) + 1).map(l => [l, l])], S.level)}<button class="en-v" type="button" data-act="retrial"><span>Определить заново</span></button>`)
         + rowHTML('goal', 'Цель', v('goal'), pickHTML('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal))
         + rowHTML('aim', 'Упор', v('aim'), pickHTML('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim))
-        + rowHTML('who', 'Преподаватель', v('who'), `<div class="tc" role="group" aria-label="Преподаватель">${TEACHERS.map(t => `<button type="button" aria-pressed="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t, 'big')}<b>${t.ru}</b></button>`).join('')}</div>`)
-        + rowHTML('ans', 'Ответы', v('ans'), `${pickHTML('me-ans', 'Ответы', ANSWERS, S.answer || 'auto')}<p id="me-an">${ansAbout()}</p>`),
-      acc: () => rowHTML('look', 'Оформление', v('look'), pickHTML('me-look', 'Оформление', [['', 'Как на\u00a0устройстве'], ['light', 'Светлое'], ['dark', 'Тёмное']], S.theme || ''))
-        + `<li id="me-safe">${PREVIEW ? '' : '<div class="ro-s" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'}</li>`
+        + tuneHTML('day')
+        + (S.mem.facts.length ? rowHTML('mem', 'Преподаватель помнит', v('mem'), `<ul class="ro-f">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul>`) : ''),
+      set: () => partHTML('Преподаватель') + rowHTML('who', 'Кто ведёт уроки', v('who'), `<div class="tc" role="group" aria-label="Преподаватель">${TEACHERS.map(t => `<button type="button" aria-pressed="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t, 'big')}<b>${t.ru}</b></button>`).join('')}</div>`)
+        + tuneHTML('pace')
+        + rowHTML('mix', 'Язык', v('mix'), rulerHTML('me-mix', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский'))
+        + tuneHTML('fix') + tuneHTML('firm')
+        + partHTML('Урок') + rowHTML('ans', 'Ответы', v('ans'), `${pickHTML('me-ans', 'Ответы', ANSWERS, S.answer || 'auto')}<p id="me-an">${ansAbout()}</p>`)
+        + tuneHTML('cap') + tuneHTML('tr')
+        + partHTML('Приложение') + rowHTML('look', 'Оформление', v('look'), pickHTML('me-look', 'Оформление', [['', 'Как на\u00a0устройстве'], ['light', 'Светлое'], ['dark', 'Тёмное']], S.theme || ''))
+        + (Sizer.can ? tuneHTML('size') : '') + tuneHTML('calm'),
+      acc: () => `<li id="me-safe">${PREVIEW ? '' : '<div class="ro-s" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'}</li>`
         + leadHTML('about', `О\u00a0${BRAND}`, '', 'about') + leadHTML('out', 'Выйти', '', 'leave')
     };
     return `<ol class="ro me" id="ro">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${rows[this.s]()}</ol>`;
@@ -850,14 +932,40 @@ const Me = {
   // on a computer the round light goes along with the page
   laid() { const p = $('#cb-p'), m = $('#cb-m'); if (broad() && p.parentElement !== m) m.prepend(holdWords(p)); },
   // the protection is a file of its own: it is asked for ahead
-  open() { if (!PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {}); },
+  open() { const r = $('#me-mix'); if (r) new Ruler(r, mixAbout, v => { S.mix = v - 2; save(); prepSoon(); this.names(); }); if (this.s === 'acc' && !PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {}); },
   safe() { const r = $('#me-safe'); if (!r || typeof Safe === 'undefined') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
   close() { undoAll(); },
   names() {
     if (Cab.s !== 'me') return;
     for (const r of document.querySelectorAll('#ro > .ro-r')) { const f = this.val[r.dataset.k], s = f && r.querySelector('.ro-b > span'); if (s) swapText(s, f()); }
-    if ($('#cb-me')) $('#cb-me').innerHTML = Cab.face();
+    this.face();
     Cab.paint();
+  },
+  // the signs, the colours and a photo of one's own
+  heads() {
+    const a = Ava.of(), on = x => ` aria-pressed="${x}"`;
+    if (!a.pic) this.tint = a.c;
+    return `<div class="av-c" role="group" aria-label="Цвет">${TINTS.map((t, i) => `<button type="button" data-act="me-tint" data-v="${i}"${on(!a.pic && i === a.c)} aria-label="${t[0]}"><i class="av" style="${Ava.tint(i)}"></i></button>`).join('')}</div>
+      <div class="av-s" role="group" aria-label="Знак" style="${Ava.tint(this.tint)}">${HEADS.map((h, i) => `<button type="button" data-act="me-sign" data-v="${i}"${on(!a.pic && i === a.s)} aria-label="${h[0]}">${Ava.sign(i)}</button>`).join('')}<button class="av-f" type="button" data-act="me-pic"${on(!!a.pic)} aria-label="Своё фото">${a.pic || this.pic ? `<img src="${a.pic || this.pic}" alt="" draggable="false">` : IC.camera}</button></div>`;
+  },
+  // the picture has changed: everywhere it is seen, and in the row itself
+  face() { const b = $('#cb-me'), h = Ava.html(); if (b && b._x !== h) { b._x = h; b.innerHTML = h; } if (Cab.wide) Dock.face(); },
+  wear(v) {
+    const a = Ava.of(v), was = Ava.of();
+    if (v === S.ava) return;
+    if (was.pic) this.pic = was.pic;
+    if (!a.pic) this.tint = a.c;
+    S.ava = v; save();
+    const li = document.querySelector('#ro [data-k=ava]');
+    if (li) {
+      const [c, s] = li.querySelectorAll('.av-c,.av-s');
+      pickSet(c, a.pic ? '-' : String(a.c)); pickSet(s, a.pic ? '-' : String(a.s));
+      s.style.cssText = Ava.tint(this.tint);
+      const f = s.lastElementChild;
+      f.setAttribute('aria-pressed', String(!!a.pic));
+      if (a.pic || this.pic) f.innerHTML = `<img src="${a.pic || this.pic}" alt="" draggable="false">`;
+    }
+    this.names();
   }
 };
 // a row that opens is seen whole: the page goes along with it as it grows, until a hand takes the page
@@ -927,9 +1035,24 @@ Object.assign(LAND, {
   'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickSet(b.parentElement, S.goal); prepSoon(); Me.names(); },
   'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); pickSet(b.parentElement, S.aim); prepSoon(); Me.names(); },
   'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return; S.likes = on ? [...l, v] : l; save(); pickSet(b.parentElement, S.likes); prepSoon(); Me.names(); },
+  // the picture on top opens its row, wherever in the profile one is
+  'me-ava'() { if (Me.s !== 'you') Cab.to('you'); const li = document.querySelector('#ro [data-k=ava]'); if (li) openRow(li); },
+  'me-tint'(b, v) { const a = Ava.of(); Me.wear(Ava.id(+v, a.pic ? 0 : a.s)); },
+  'me-sign'(b, v) { Me.wear(Ava.id(Me.tint, +v)); },
+  // the photo that was there a moment ago comes back; the one that is there is changed for another
+  'me-pic'() { if (Me.pic && !Ava.of().pic) return Me.wear(Me.pic); const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = () => { const x = f.files && f.files[0]; if (x) loadScript('ava.js').then(() => Crop.open(x), noNet); }; f.click(); },
+  'me-set'(b, v) {
+    const k = b.closest('.ro-r').dataset.k, x = TUNES[k][1].find(x => String(x[0]) === v);
+    if (!x) return;
+    S.set = { ...S.set, [k]: x[0] }; save();
+    pickSet(b.parentElement, v);
+    swapText(b.closest('.ro-o').querySelector('p'), x[2]);
+    swapText(b.closest('.ro-r').querySelector('.ro-b > span'), x[1]);
+    if (k === 'calm') Calm.put(); else if (k === 'size') Sizer.put();
+  },
   'me-ans'(b, v) { S.answer = v; save(); pickSet(b.parentElement, v); swapText($('#me-an'), ansAbout()); Me.names(); },
   'me-who'(b, v) { const o = b.querySelector('.orb'); if (S.teacher !== v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Me.names(); } if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, x => { o.style.scale = 1 + x * 0.2; }, () => { o.style.scale = ''; }); },
-  'me-look'(b, v) { S.theme = v; save(); Theme.put(); pickSet(b.parentElement, v); Me.names(); }
+  'me-look'(b, v) { Theme.to(v, b, () => { pickSet(b.parentElement, v); Me.names(); }); }
 });
 
 // ---------- a ruler: a value between two ends ----------

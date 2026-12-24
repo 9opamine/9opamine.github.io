@@ -113,4 +113,4 @@
 .cab[data-w] .rc-p{grid-template-columns:repeat(auto-fill,minmax(calc(210*var(--u)),1fr))}
 .cab[data-w] .rc-p figcaption{font-size:calc(16*var(--u))}
 @media (hover:hover){.rc-e .ro-b:hover u,.rc-w .ro-b:hover u{color:var(--ink)}}
-@media (prefers-reduced-motion:reduce){.ro-n .rc-t>p{animation:none}}
+[data-calm] .ro-n .rc-t>p{animation:none}

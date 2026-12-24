@@ -22,7 +22,11 @@
 <title>Studella — английский голосом</title>
 <link rel="preload" href="fonts/studella-cyr.woff2?2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/studella-lat.woff2?2" as="font" type="font/woff2" crossorigin>
-<script>(function(d,t){try{t=JSON.parse(localStorage.getItem("live.theme"))}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})(document.documentElement)</script>
+<script>(function(d,t){try{t=JSON.parse(localStorage.getItem("live.theme"))}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})(document.documentElement);
+/* Everything larger, if the student has asked for it: the window is told to be narrower, so the page is laid as on a smaller phone and all of it
+   grows together. Not narrower than 320, and not when the phone lies on its side: there the height is short as it is */
+function viewSize(s){var m=document.querySelector("meta[name=viewport]"),w=Math.min(screen.width,screen.height),k=1,x;try{s=s||JSON.parse(localStorage.getItem("live.set"));if(s&&s.size=="big"&&navigator.maxTouchPoints&&!matchMedia("(hover:hover) and (pointer:fine)").matches&&!(matchMedia("(orientation:landscape)").matches&&w<600))k=Math.min(1.15,w/320)}catch(e){}x=(k>1.02?"width=320, initial-scale="+k.toFixed(3):"width=device-width, initial-scale=1")+", viewport-fit=cover, interactive-widget=resizes-content";if(m.content!=x)m.content=x}
+viewSize()</script>
 <link rel="stylesheet" href="app.css?v=31">
 <link rel="stylesheet" href="land.css?v=31">
 <link rel="stylesheet" href="kit.css?v=31">

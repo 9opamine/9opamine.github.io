@@ -544,10 +544,10 @@ const stepAfter = L => { const ids = stageList(L).map(x => x[0]); return ids[ids
 function lineTag(L) {
   L.near = nextOpen(L);
   // the warm-up is only a talk: material that comes during it is told with the next step
-  return [L.stage, L.near, L.lesson.key, !!L.lesson.talk, L.stage === 'warmup' || !!L.pack, L.level, S.level, S.mix, L.text].join('|');
+  return [L.stage, L.near, L.lesson.key, !!L.lesson.talk, L.stage === 'warmup' || !!L.pack, L.level, S.level, S.mix, wayOf('pace'), wayOf('fix'), wayOf('firm'), L.text].join('|');
 }
 // the same for our own server, which writes the setup there. old, th: what the numbers of the tasks begin with
-const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, text: L.text, part: L.thAt, th: !!L.th, old: L.tasks.filter(t => t.review).length, he: saysHe(ownWords(L)), key: L.lesson.key, talk: !!L.lesson.talk, ...(L.lesson.ask ? { ask: L.lesson.ask } : {}), ...(L.packOut ? { pack: L.pack } : {}) });
+const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, set: { pace: wayOf('pace'), fix: wayOf('fix'), firm: wayOf('firm') }, text: L.text, part: L.thAt, th: !!L.th, old: L.tasks.filter(t => t.review).length, he: saysHe(ownWords(L)), key: L.lesson.key, talk: !!L.lesson.talk, ...(L.lesson.ask ? { ask: L.lesson.ask } : {}), ...(L.packOut ? { pack: L.pack } : {}) });
 function buildSetup(compat, again) {
   const L = S.L, gen = { responseModalities: ['AUDIO'] };
   if (compat < 3) gen.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: L.t.voice } } };
@@ -749,7 +749,7 @@ function settle(L, t) {
   runFx(L, t, Infinity);
   const cut = t.state === 'cut', x = (cut ? t.upTo(t.stopAt - 0.05) : t.text).trim(), show = x && cut && t.text.length > x.length + 1 ? x.replace(/[,.;:–—-]+$/, '') + '…' : x;
   if (x.length > 760 && !(L.on && L.on.k === 'scene') && !L.finishing) L.longAt = Date.now();
-  if (show) { if (!t.log) t.log = addLog('t', show); else t.log.x = show; t.log.turn = t; t.log.el = t.el || null; t.log.done = true; if (t.log.wantTr) translateEntry(t.log); }
+  if (show) { if (!t.log) t.log = addLog('t', show); else t.log.x = show; t.log.turn = t; t.log.el = t.el || null; t.log.done = true; if (t.open) t.log.open = true; if (t.log.wantTr) translateEntry(t.log); else if (wayOf('tr') === 1) ownTr(L, t.log); }
   t.done = true;
   t.undo = [];
   L.lastEnd = Date.now();
@@ -938,10 +938,12 @@ const TRUE = v => v === true || v === 'true';
 // what: see change_plan in tutor.js. The teacher calls it, or the student does it in the menu of the lesson
 const HARDER = 'From now on ask for more: whole sentences of the student\'s own, less help, "why" after an answer. The simplest tasks are left out.';
 const EASIER = 'From now on take smaller steps: shorter sentences, more help and more Russian, one new thing at a time. The hardest tasks are left out.';
+const setPace = n => { S.set = { ...S.set, pace: PACES[Math.max(0, Math.min(2, PACES.indexOf(wayOf('pace')) + n))] }; save(); };
 function changePlan(L, what, topic = '') {
   const left = L.len - L.elapsed / 60000, list = stageList(L), i = list.findIndex(x => x[0] === L.stage), mixed = n => { S.mix = Math.max(-2, Math.min(2, (S.mix || 0) + n)); save(); return `Do it from the next sentence on, without a word about it. ${talkLang(S.level === 'A0' ? 'A0' : courseLevel() || L.lesson.level)}`; };
   if (what === 'more_russian') return mixed(-1);
   if (what === 'more_english') return mixed(1);
+  if (what === 'slower' || what === 'faster') { setPace(what === 'faster' ? 1 : -1); return `Do it from the next sentence on, without a word about it. ${PACE[wayOf('pace')]}`; }
   if (L.trial) return 'The trial goes by its own plan. Say in one sentence that the next lessons can be changed in any way, and go on.';
   if (L.ending || L.timeUp || L.finishing) return 'The lesson is ending. Say that it will be so next time.';
   switch (what) {
@@ -1372,6 +1374,19 @@ function addLog(r, x) {
   return e;
 }
 const lastS = L => { for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].r === 's') return L.log[i]; return null; };
+// The student has asked for a translation under every phrase: it comes by itself, where there is something to translate. When it fails, nothing is said
+async function ownTr(L, e) {
+  const en = (e.x.match(/[a-z']{2,}/gi) || []).length, ru = (e.x.match(/[а-яё]{2,}/gi) || []).length;
+  if (en < 3 || en < ru * 0.4 || e.tr || e.trBusy || L.noTr > 2) return;
+  e.trBusy = true;
+  paintCaps();
+  let out = '';
+  try { out = await trText(e.x.slice(0, 1500)); } catch {}
+  e.trBusy = false;
+  if (out) e.tr = out;
+  L.noTr = out ? 0 : (L.noTr || 0) + 1;
+  if (S.L === L) paintCaps();
+}
 async function translateEntry(e) {
   const L = S.L;
   if (!L) return;

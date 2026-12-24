@@ -595,4 +595,4 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw[data-end] .hw-h{grid-column:1/3}
 .hw[data-end] .hw-z{visibility:hidden}
 }
-@media (prefers-reduced-motion:reduce){.hw-r path{animation:none}.mv :is(.tick,.hw-ln,.hw-ln b,.hw-g b,.hw-n circle,.hw-n path){transition:none}}
+[data-calm] .hw-r path{animation:none}[data-calm] .mv :is(.tick,.hw-ln,.hw-ln b,.hw-g b,.hw-n circle,.hw-n path){transition:none}

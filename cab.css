@@ -1,16 +1,28 @@
 /* The pages of a student after signing in. On every page the living light says one thing and has one button; beside it on a
    computer, or under it on a phone, stands one plain list on the bare ground. The common pieces are in kit.css. */
-.cab{--gd:#fff;--zb:#f4f4f6;--nb:calc(var(--m) + var(--sab));--pd:18px;--rw:55px;--fs:19px;--fh:clamp(20px,6.5vw,27px);--ph:min(47svh,352px);
+.cab{--av:48px;--gd:#fff;--zb:#f4f4f6;--nb:calc(var(--m) + var(--sab));--pd:18px;--rw:55px;--fs:19px;--fh:clamp(20px,6.5vw,27px);--ph:min(47svh,352px);
 position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--nb) + var(--h) + 36px);background:var(--gd)}
 [data-theme=dark] .cab{--gd:#000;--zb:#161618}
 .cb-i{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
-/* the line on top of a phone: the theme, the logo and the profile. A guest after the first lesson has the way out and the theme there,
-   and no menu */
-.cb-z{display:grid;place-items:center;justify-self:center;height:48px;padding:0 14px}
-.cb-me b{font-size:17.5px;line-height:1;font-weight:560;letter-spacing:-.02em}
-.cb-me[aria-current]{background:var(--solid);color:var(--on);box-shadow:none}
-.cb-t{position:absolute;z-index:4;left:calc(var(--m) + 10px);right:calc(var(--m) + 10px);top:calc(var(--m) + var(--sat) + 10px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
-.cb-t .logo{--lh:21px;justify-self:center}
+/* the line on top of a phone: the logo, and the picture of the student right in the corner. The card of light goes round it: the graphics
+   card cuts the place out with soft shoulders (N in glow.js), without it a plain round one is cut out here */
+.cb-t{position:absolute;z-index:4;left:calc(var(--m) + 9px);right:var(--m);top:calc(var(--m) + var(--sat));display:flex;align-items:center;justify-content:space-between}
+.cb-z{display:grid;place-items:center;height:var(--av);padding:5px 12px 0}
+.cb-t .logo{--lh:21px}
+.cb-me{position:relative;flex:none;width:var(--av);height:var(--av);border-radius:50%;transition:transform .62s var(--ease),opacity .3s,visibility 0s}
+.cb-me::before{content:"";position:absolute;inset:-6px}
+.cb-me:active{transform:scale(.92);transition-duration:.2s}
+/* on the page of the profile it is the large one in the middle: it goes there, and comes back from there */
+.cab[data-s=me] .cb-me{transform:translate3d(calc(var(--m) + var(--av)/2 - 50vw),94px,0) scale(2.1);opacity:0;visibility:hidden;transition:transform .62s var(--ease),opacity .3s .1s,visibility 0s .62s}
+.cab[data-cut] .cb-p>.en-p{-webkit-mask:radial-gradient(circle calc(var(--av)/2 + 7px) at calc(100% - var(--av)/2) calc(var(--av)/2),#0000 calc(100% - .6px),#000);mask:radial-gradient(circle calc(var(--av)/2 + 7px) at calc(100% - var(--av)/2) calc(var(--av)/2),#0000 calc(100% - .6px),#000)}
+/* the picture itself: a sign on a colour, or a photo */
+.av{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#fff;container-type:size;background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
+.av::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.24)}
+.av svg{width:58%;height:58%}
+.av b{font-size:45cqh;line-height:1;font-weight:600;letter-spacing:-.02em}
+.av img,.me-p img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+:is(.av,.av-s,.me-0) svg{fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+:is(.av,.av-s,.me-0) .l{fill:none}
 
 /* the light, with what stands in it, its words and its buttons */
 .cb-p{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:var(--ph);padding-top:52px}
@@ -33,7 +45,15 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .td-o{position:relative;width:min(96cqh,66cqw);height:auto;aspect-ratio:1;overflow:visible}
 .td-o path{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;opacity:.15;transition:opacity .5s calc(var(--n)*60ms)}
 .td-o .on{opacity:1}
-.me-0{font-size:calc(var(--ball,120px)*.42);line-height:1;font-weight:480;letter-spacing:-.04em;color:#fff;text-shadow:0 1px 14px rgb(0 0 0/.22)}
+/* the large picture of the profile. The sign in it is made of glass by the graphics card, here it stands only until then; a photo has a rim
+   of living light */
+.me-0,.me-p{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:#fff;transition:transform .45s var(--spring)}
+:is(.me-0,.me-p):active{transform:scale(.96)}
+.me-0 svg{width:58%;height:58%;transition:opacity .4s}
+.me-0 b{font-size:calc(var(--dd)*.46);line-height:1;font-weight:600;letter-spacing:-.02em;transition:opacity .4s}
+.gl .me-0>*{opacity:0}
+.nogl .me-0{background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
+.me-p{padding:calc(var(--dd)*.042)}
 
 /* today, and a page that has nothing to list yet: all of it is the light */
 .cab[data-f]{--ph:calc(100svh - 2*var(--m) - var(--sat) - var(--sab) - var(--h) - var(--gp));padding-bottom:0}
@@ -103,6 +123,38 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .tc b{font-size:16px;line-height:1.2;font-weight:500;letter-spacing:-.03em;color:rgb(from var(--ink) r g b/.34);transition:color .3s}
 .tc [aria-pressed=true] .orb{transform:none}
 .tc [aria-pressed=true] b{color:var(--ink)}
+/* the picture of the student: nine colours, eleven signs and a photo of one's own */
+.av-c{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));justify-items:center;margin-inline:-3px}
+.av-c button{position:relative;display:grid;place-items:center;width:min(100%,38px);aspect-ratio:1;border-radius:50%}
+.av-c .av{width:74%;height:74%;transition:transform .45s var(--spring)}
+.av-c button::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;transform:scale(.8);transition:opacity .25s,transform .45s var(--spring)}
+.av-c [aria-pressed=true]::after{opacity:1;transform:none}
+.av-c [aria-pressed=true] .av{transform:scale(.94)}
+.av-s{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.av-s button{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;overflow:hidden;color:var(--ink);background:var(--k2);transition:color .25s,transform .45s var(--spring)}
+.av-s button::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
+.av-s [aria-pressed=true]{color:#fff}
+.av-s [aria-pressed=true]::before{opacity:1}
+.av-s button:active{transform:scale(.9)}
+.av-s svg{position:relative;width:52%;height:52%}
+.av-s b{position:relative;font-size:21px;line-height:1;font-weight:600}
+.av-s .av-f svg{width:44%;height:44%;fill:none;stroke-width:2}
+.av-f img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.av-f[aria-pressed=true] img{inset:3.5px;width:calc(100% - 7px);height:calc(100% - 7px)}
+.av-f[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink)}
+.av-f:has(img)::before{display:none}
+/* the photo under its round window */
+.sheet.cr{max-width:384px;gap:18px;padding:20px 22px 22px;text-align:left}
+.cr .chg-t{margin:0}
+.cr-w{width:100%;height:min(100vw - 76px,340px,52svh);border-radius:26px;background:var(--k2);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.cr-w:active{cursor:grabbing}
+.cr .rul-m{height:34px}.cr .rul-m i{height:28px}
+@media (min-width:560px) and (max-height:480px){.sheet.cr{max-width:620px;grid-template:auto 1fr auto/auto minmax(0,1fr);column-gap:28px}.cr-w{grid-area:1/1/4/2;width:calc(100svh - 76px);height:calc(100svh - 76px)}.sheet.cr .chg-t{grid-area:1/2}.cr .rul{grid-area:2/2;align-self:end}.cr>.btn{grid-area:3/2}}
+/* the name of a part of a list */
+.ro-g{padding:30px var(--pd) 7px}
+.ro-g:first-of-type{padding-top:8px}
+.ro-g h2{margin:0;font-size:15.5px;line-height:1.3;font-weight:460;letter-spacing:-.012em;color:rgb(from var(--ink) r g b/.48)}
+.ro-g+.ro-r::before{opacity:0}
 .orb.big .sph{background:radial-gradient(34% 24% at 35% 22%,rgb(255 255 255/.8),rgb(255 255 255/0)),radial-gradient(48% 44% at 72% 74%,rgb(from var(--o4) r g b/.95),rgb(from var(--o4) r g b/0)),linear-gradient(155deg,var(--o1),var(--o2) 38%,var(--o3) 78%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 0 2px 7px rgb(255 255 255/.5),inset 0 -9px 16px -5px rgb(from var(--o3) r g b/.8),0 14px 24px -12px rgb(from var(--o3) r g b/.75)}
 /* a list inside a row: what the teacher remembers, the devices */
 .ro-f{display:grid;margin:0;padding:0;list-style:none}
@@ -246,8 +298,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 @media (max-width:374px){.cab{--pd:14px;--fs:17.5px;--rw:51px}.cb-n button{font-size:10.5px;letter-spacing:-.02em}.pk{gap:2px 16px}.cb-b .en-v{font-size:16px}}
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
-.cab{--pd:26px;--rw:66px;--fs:23px;--fh:34px;--ph:min(46svh,500px)}
-.cb-t{top:calc(var(--m) + var(--sat) + 14px);left:calc(var(--m) + 14px);right:calc(var(--m) + 14px)}.cb-t .logo{--lh:25px}
+.cab{--av:58px;--pd:26px;--rw:66px;--fs:23px;--fh:34px;--ph:min(46svh,500px)}
+.cb-t{left:calc(var(--m) + 12px)}.cb-t .logo{--lh:25px}
+.av-c{justify-content:start;grid-template-columns:repeat(9,54px);margin-inline:-7px}.av-c button{width:50px}.av-s{grid-template-columns:repeat(12,minmax(0,1fr))}.av-s b{font-size:22px}.ro-g h2{font-size:18px}
 .cb-p{padding-top:66px}
 .cb-q{padding-bottom:34px}
 .cb-b{grid-template-columns:repeat(auto-fit,minmax(0,300px));justify-content:center;padding-bottom:22px}
@@ -272,8 +325,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w]::after{position:absolute;z-index:2;left:var(--l0);right:var(--r0);height:calc(74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd));opacity:0;transition:opacity .25s}
 .cab[data-w].cb-mr:not([data-f])::after{display:block;opacity:1}
 .cab[data-w] .cb-i{height:100%}
-.cab[data-w] .cb-t{left:calc(var(--dk) + 12*var(--u));right:calc(var(--m) + 12*var(--u));top:calc(var(--m) + 12*var(--u))}
-.cab[data-w] .cb-t .logo{--lh:calc(24*var(--u))}
 .cab[data-w] .cb-p{position:absolute;z-index:3;right:var(--m);top:var(--m);bottom:var(--m);width:var(--st);height:auto;padding-top:0;pointer-events:none}
 .cab[data-w] .cb-b>*{pointer-events:auto}
 .cab[data-w] .cb-o{margin-top:calc(26*var(--u))}
@@ -325,6 +376,13 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .ro-e{padding:calc(20*var(--u)) var(--pd);font-size:calc(18*var(--u))}
 .cab[data-w] .pk{gap:calc(4*var(--u)) calc(26*var(--u))}
 .cab[data-w] .pk button{min-height:calc(40*var(--u))}
+.cab[data-w] .av-c{justify-content:start;grid-template-columns:repeat(9,calc(46*var(--u)));margin-inline:calc(-6*var(--u))}
+.cab[data-w] .av-c button{width:calc(40*var(--u))}
+.cab[data-w] .av-s{grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(9*var(--u))}
+.cab[data-w] .av-s b{font-size:calc(21*var(--u))}
+.cab[data-w] .ro-g{padding:calc(34*var(--u)) var(--pd) calc(8*var(--u))}
+.cab[data-w] .ro-g:first-of-type{padding-top:calc(10*var(--u))}
+.cab[data-w] .ro-g h2{font-size:calc(16.5*var(--u))}
 .cab[data-w] .tc .orb{width:calc(92*var(--u))}
 .cab[data-w] .tc b{font-size:calc(18.5*var(--u))}
 .cab[data-w] .tc button{gap:calc(13*var(--u));padding:calc(12*var(--u)) 0 calc(4*var(--u))}
@@ -414,7 +472,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-s=me] .cb-p>.en-p{position:relative;inset:auto;grid-area:1/1;width:var(--dd);height:var(--dd);border-radius:50%}
 .cab[data-s=me] .cb-o{grid-area:1/1;width:var(--dd);height:var(--dd);margin:0}
 .cab[data-s=me] .cb-b{display:none}
-.cab[data-s=me] .me-0{font-size:calc(var(--dd)*.5);font-weight:340;color:var(--ink);text-shadow:none}
+.cab[data-s=me] .en-m{display:none}
 .cab[data-s=me]{--dd:112px}
 .cab:not([data-w])[data-s=me] .cb-p{padding-top:62px}
 .cab[data-s=me] .cb-q{padding:16px 18px 6px}
@@ -435,7 +493,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 
 /* on a phone: the round one under the bar */
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-p{width:var(--dd);height:var(--dd);margin:6px auto 0;padding:0}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-z{visibility:hidden}
+/* beside the circle there is room for the sign, not for the word */
+@media (max-width:600px){.cab:not([data-w])[data-s=work]:not([data-f]) .cb-z .wm{display:none}}
 .cab:not([data-w])[data-s=work]:not([data-f]) .en-h{font-size:calc(var(--dd)*.088);max-width:8em}
 .cab:not([data-w])[data-s=work]:not([data-f]) .en-a{margin-top:7px}
 .cab:not([data-w])[data-s=work]:not([data-f]) .cb-q{padding:0 30px 14px}
@@ -542,7 +601,10 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .dk-z:active{transform:scale(.92)}
 .dk-n{position:relative;display:grid;padding-left:env(safe-area-inset-left,0px);touch-action:none;-webkit-user-select:none;user-select:none}
 .dk-i{position:relative;z-index:1;display:grid;place-items:center;height:calc(62*var(--u));color:var(--ink);outline:0}
-.dk-i svg,.dk-l svg{width:calc(24*var(--u));height:calc(24*var(--u));will-change:transform}
+.dk-i>svg,.dk-l i>svg{width:calc(24*var(--u));height:calc(24*var(--u));will-change:transform}
+/* the student: a small round picture in the channel, a large one in the drop, which is then a rim round it */
+.dk-i>.av{width:calc(31*var(--u));height:calc(31*var(--u))}
+.dk-l>i>.av{width:calc(46*var(--u));height:calc(46*var(--u))}
 .dk-r,.dk-g{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .dk-r{fill:rgb(from var(--ink) r g b/.07)}
 [data-theme=dark] .dk-r{fill:rgb(from var(--ink) r g b/.15)}
@@ -558,7 +620,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 
 @media (hover:hover){.cb-w button:hover,.pk button:hover,.tc button:hover b{color:rgb(from var(--ink) r g b/.7)}.cb-w [aria-current]:hover,.pk [aria-pressed=true]:hover,.tc [aria-pressed=true]:hover b{color:var(--ink)}
 .cb-n button:hover{color:var(--ink)}.k-x:hover{color:var(--ink);background:var(--k2)}.k-s:hover{background:var(--k3)}.cb-b .en-v:hover{background:var(--eb);transform:scale(1.015)}}
-@media (prefers-reduced-motion:reduce){.ro-n .ro-b>*,.ro-n .ro-r::before,.ro-n>.ro-l{animation:none}.ro-h,.ro-l,.pr-o,.ro-o{transition:none}}
+[data-calm] .ro-n .ro-b>*,[data-calm] .ro-n .ro-r::before,[data-calm] .ro-n>.ro-l{animation:none}[data-calm] .ro-h,[data-calm] .ro-l,[data-calm] .pr-o,[data-calm] .ro-o{transition:none}
 
 /* ---------- the words by topics ---------- */
 /* A topic is a tile: its name, a word of it in large thin letters and a line of ticks, one for each word; a tick is filled when the

@@ -9,6 +9,8 @@ const store = {
 };
 const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
+// how the student wants the teacher and the app to be, and how they are as long as nothing is said
+const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20 }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
 const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'emma'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.cols) && Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
@@ -39,9 +41,17 @@ const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only
 const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-let calmNow = calmAsk.matches;
-if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => { calmNow = calmAsk.matches; });
+// less of it: as the device asks, or as the student has said in the settings
+let calmNow = false;
+const Calm = { put() { calmNow = calmAsk.matches || wayOf('calm') === 1; document.documentElement.toggleAttribute('data-calm', calmNow); document.dispatchEvent(new Event('cover')); } };
+Calm.put();
+if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => Calm.put());
 const calmMotion = () => calmNow;
+// everything larger, on a phone and a tablet: viewSize in index.html does it, before the first picture. A phone of 320 has no room for it
+const Sizer = { can: !PREVIEW && !mouse() && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) > 340, put() { if (this.can) viewSize(S.set || {}); } };
+if (Sizer.can) matchMedia('(orientation:landscape)').addEventListener('change', () => Sizer.put());
+// the settings may have come from another device
+document.addEventListener('news', () => { Calm.put(); Sizer.put(); });
 // A layer as large as the screen lies over the page: what draws under it rests until the layer is gone. rests(c): is it so for this canvas
 const Cover = { on: false, set(v) { if (v !== this.on) { this.on = v; document.dispatchEvent(new Event('cover')); } }, rests: c => document.hidden || (Cover.on && !(c && c.closest('.lg'))) };
 const EASE = 'cubic-bezier(.22,1,.36,1)';
@@ -151,11 +161,13 @@ const Theme = {
     this.last = tone;
   },
   // the new colours open as a circle from the button (after the animated theme toggler of Magic UI, MIT)
-  flip(btn) {
-    const r = document.documentElement, v = this.now === 'dark' ? 'light' : 'dark', W = window.innerWidth, H = window.innerHeight;
-    const done = () => { S.theme = v; save(); this.put(v); };
+  flip(btn) { this.to(this.now === 'dark' ? 'light' : 'dark', btn); },
+  // v: what has been chosen, '' for «as the device has it». also: what changes on the page together with it
+  to(v, btn, also) {
+    const r = document.documentElement, W = window.innerWidth, H = window.innerHeight;
+    const done = () => { S.theme = v; save(); this.put(); if (also) also(); };
     if (this.busy) return;
-    if (calmMotion() || !document.startViewTransition || !W || !H) return done();
+    if ((v || (deviceDark.matches ? 'dark' : 'light')) === this.now || calmMotion() || !document.startViewTransition || !W || !H) return done();
     const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
     // in percents: Chrome puts pixels in the wrong place here on screens with a fractional scale
     const at = `${x / W * 100}% ${y / H * 100}%`, clip = [`circle(0% at ${at})`, `circle(${R / Math.hypot(W, H) * Math.SQRT2 * 100}% at ${at})`];
@@ -514,6 +526,9 @@ async function openPhrase(txt, rect) {
 }
 // a tap on a word in the subtitles, on the board or in the summary
 function tapWord(e) {
+  // a line that is only heard shows its words first
+  const mute = e.target.closest && e.target.closest('.hush');
+  if (mute) return unhush(mute);
   const zone = e.target.closest && e.target.closest('[data-tr]');
   if (!zone || e.target.closest('button,a,input,select,[role=button]')) return;
   const sel = window.getSelection && window.getSelection();

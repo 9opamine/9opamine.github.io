@@ -181,4 +181,4 @@
 .rise .ds-t:is([data-c=work],[data-c=new]){--t:50ms}.rise .ds-t[data-c=day]{--t:80ms}.rise .ds-t:is([data-c=stat],[data-c=weak],[data-c=mod]){--t:110ms}
 .rise>.ds-t.wait{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards,roWait 1.4s .9s ease-in-out infinite alternate}
 @media (hover:hover){.ds-t:has(>.ds-b:hover){background:color-mix(in oklab,var(--ink) 3.5%,var(--zb))}.ds-t:has(>.ds-b:hover) .ds-b i{background:var(--solid);color:var(--on)}}
-@media (prefers-reduced-motion:reduce){.rise .ds-t{animation:none}}
+[data-calm] .rise .ds-t{animation:none}

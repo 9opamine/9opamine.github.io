@@ -25,7 +25,8 @@ const Say = {
       const over = ok => { clearTimeout(t); if (!on) done(ok); on = true; }, t = setTimeout(() => { if (speechSynthesis.speaking) return over(true); if (tap && !this.was && ++this.fail > 1) this.no = true; this.stop(); over(false); }, 1600);
       if (v) u.voice = v;
       u.lang = v ? v.lang.replace('_', '-') : 'en-GB';
-      u.rate = rate;
+      // as fast as the student wants to be spoken to
+      u.rate = rate * ({ slow: 0.86, fast: 1.1 }[wayOf('pace')] || 1);
       u.onstart = () => { this.was = true; over(true); };
       u.onend = () => { over(true); if (this.u === u) this.u = null; if (end) end(); };
       u.onerror = e => { over(/interrupted|canceled/.test(e.error)); if (end) end(); };

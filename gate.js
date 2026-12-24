@@ -162,7 +162,7 @@ const Gate = {
     const t = teacher();
     app.innerHTML = `<div class="gate" style="${tv(t)}">
       <canvas class="g-sun" aria-hidden="true"></canvas>
-      <header class="g-top">${LOGO}<div class="c-acts">${themeBtn()}<button class="ib" data-act="home" aria-label="На главную">${IC.x}</button></div></header>
+      <header class="g-top">${LOGO}<div class="c-acts"><button class="ib" data-act="home" aria-label="На главную">${IC.x}</button></div></header>
       <main class="g-mid" id="g-mid"></main>
     </div>`;
     this.show('ask');

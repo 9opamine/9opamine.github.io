@@ -38,14 +38,20 @@ uniform vec4 U[14],O[14],Y,G;uniform vec3 Z;
 // J: a tongue of the card that lies over the chosen row of a list, both are one drop; I: its corners, how softly they flow together, and
 // how round the card is
 uniform vec4 J;uniform vec3 I;
+// N: a round place cut out of the upper right corner, the picture of the student lies in it: its middle, how far from it the middles of the
+// two shoulders beside it stand, and how much of all this is there; M: how round the shoulders are, and where they stand
+uniform vec4 N;uniform vec3 M;
 float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
-float box(vec2 p){float a=rb(p,P.zw*.5,Q);if(J.z<1.)return a;float b=rb(p-J.xy,J.zw*.5,I.x),h=max(I.y-abs(a-b),0.)/I.y;return min(a,b)-h*h*I.y*.25;}
+float box(vec2 p){float a=rb(p,P.zw*.5,Q);
+ if(N.w>.001){vec2 q=p-N.xy;if(q.x>q.y)q=q.yx;vec2 v=q+vec2(M.y,-M.z);a=mix(a,(v.x>0.&&v.y*M.y+v.x*M.z>=0.?length(v):max(a+M.x,N.z-length(q)))-M.x,N.w);}
+ if(J.z<1.)return a;float b=rb(p-J.xy,J.zw*.5,I.x),h=max(I.y-abs(a-b),0.)/I.y;return min(a,b)-h*h*I.y*.25;}
 // the light that falls in over the four sides and dies out after k: no folds on the diagonals, a little more in the corners
 float side(vec2 p,vec2 b,float k){vec2 h=max(b-abs(p),-3.*k);return 1.-exp(-(exp(-h.x/k)+exp(-h.y/k))*1.55);}
 float fall(vec2 p,float k){
  float a=side(p,P.zw*.5,k);
  if(I.z>.001){float r=min(P.z,P.w)*.5;a=mix(a,1.-exp(-exp((dot(p,p)-r*r)/(2.*r*k))*1.7),I.z);}
  if(J.z>1.)a=min(a,side(p-J.xy,J.zw*.5,k));
+ if(N.w>.001)a=1.-(1.-a)*exp(-exp(-max(length(p-N.xy)-N.z+M.x,0.)/k)*1.55*N.w);
  return a;}
 vec3 mesh(vec2 p){return texture(fd,p/(P.zw*1.5)+.5).rgb;}
 // how much of a letter is at a point. Y: the top of the first line, the height of a line, how many, how strong; G: the panel in front
@@ -151,11 +157,12 @@ void main(){
   const over = (a, b, k) => { const p = Math.hypot(a[1], a[2]), c = p + (Math.hypot(b[1], b[2]) - p) * k, h = turn(a) + (turn(b) - turn(a)) * k + CUT; return [a[0] + (b[0] - a[0]) * k, c * Math.cos(h), c * Math.sin(h)]; };
   const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => v / 255); };
   // how far each point of the sign is from its edge ("TinySDF" of Mapbox, BSD): exact, and softened for the slope of the glass
-  function* relief() {
+  // put: draws the sign round the middle
+  function* relief(put) {
     const k = 1.5, w = 208 * k, h = 192 * k, c = document.createElement('canvas'), line = new Float64Array(1024), knot = new Float64Array(1025), low = new Uint16Array(1024), a = new Float64Array(w * h), b = new Float64Array(w * h);
     c.width = w; c.height = h;
     const x = c.getContext('2d', { willReadFrequently: true });
-    x.setTransform(k, 0, 0, k, (104 - 96.2) * k, (96 - 85) * k); x.fill(new Path2D(MARK));
+    x.setTransform(k, 0, 0, k, 104 * k, 96 * k); put(x);
     const px = x.getImageData(0, 0, w, h).data;
     yield;
     for (let i = 0; i < w * h; i++) { if (i % 9e3 === 0) yield; const v = px[i * 4 + 3] / 255; a[i] = v === 1 ? 0 : v === 0 ? 1e20 : Math.max(0, 0.5 - v) ** 2; b[i] = v === 0 ? 0 : v === 1 ? 1e20 : Math.max(0, v - 0.5) ** 2; }
@@ -178,16 +185,16 @@ void main(){
   }
   // it is counted in small pieces, one in a frame: all at once a slow phone would stand still for a tenth of a second, and people see
   // that, because they scroll the page just then. True when it is ready
-  let made = null, work = null;
-  const cook = ms => {
-    if (made) return true;
-    work = work || relief();
-    for (const by = performance.now() + ms; ;) { const x = work.next(); if (x.done) { made = x.value; work = null; return true; } if (performance.now() > by) return false; }
+  const made = {}, work = {}, school = x => { x.translate(-96.2, -85); x.fill(new Path2D(MARK)); };
+  const cook = (ms, key = '', put = school) => {
+    if (made[key]) return made[key];
+    const w = work[key] = work[key] || relief(put);
+    for (const by = performance.now() + ms; ;) { const x = w.next(); if (x.done) { delete work[key]; return made[key] = x.value; } if (performance.now() > by) return null; }
   };
 
   const SMALL = 176;
   // the card and the glass move as weights on springs: [how strong, how much it is held]
-  const HOLD = { k: [190, 19], mo: [120, 20], tl: [130, 21] }, FIRM = [210, 27], LAZY = [46, 13.4], LEAD = [420, 35], TAIL = [190, 25], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo', 'tl', 'ta', 'tb'];
+  const HOLD = { k: [190, 19], mo: [120, 20], tl: [130, 21], n: [150, 22] }, FIRM = [210, 27], LAZY = [46, 13.4], LEAD = [420, 35], TAIL = [190, 25], KEYS = ['x', 'y', 'w', 'h', 'r', 'lx', 'ly', 'k', 'mo', 'tl', 'ta', 'tb', 'n'];
   class Glow {
     // colors: four of a teacher, or nothing for all of them
     constructor(canvas, colors) {
@@ -207,10 +214,12 @@ void main(){
       this.most = 3e6;
       // how large the folds of the stream are
       this.zoom = 1;
+      // the sign that is made of glass now, and the one that comes after it
+      this.key = ''; this.next = null;
       try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       const { gl } = this;
       if (!gl) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I'], ['p']]]);
+      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I', 'N', 'M'], ['p']]]);
       this.ok = true;
       canvas.style.visibility = 'hidden';
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
@@ -226,7 +235,8 @@ void main(){
       this.start();
     }
     prepare() {
-      if (!cook(6)) return false;
+      const q = this.next, m = q ? cook(6, q.key, q.put) : cook(6);
+      if (!m) return false;
       const { gl } = this, done = this.sh.get();
       if (!done) { if (done === false) this.fail(); return false; }
       [this.flow, this.card] = done; this.sh = null;
@@ -234,8 +244,9 @@ void main(){
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       gl.enableVertexAttribArray(0);
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      const m = made, tex = (n, ...a) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ...a); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+      const tex = (n, ...a) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, ...a); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, n === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
       tex(0, gl.RG16F, m.w, m.h, 0, gl.RG, gl.FLOAT, m.two);
+      if (q) { this.key = q.key; this.next = null; }
       const small = tex(1, gl.RGB10_A2, SMALL, SMALL, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null);
       this.fb = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
@@ -249,9 +260,11 @@ void main(){
     fail() { this.stop(); this.ok = false; const b = this.box(); if (b) { b.classList.remove('gl'); b.classList.add('nogl'); } }
     // x, y: the middle of the card, w, h, r: its size and corners; lx, ly: the middle of the glass from the middle of the card,
     // k: its size (0 hides it), mo: 1 when it is a ball; tl: how far a tongue of the card reaches out to the left, ta, tb: where it begins
-    // and ends from above. All in CSS pixels
-    place(o, now) {
-      const to = { ta: o.y, tb: o.y, ...this.to, tl: 0, ...o };
+    // and ends from above; n: 1 when the upper right corner makes room for a round thing, c: { r, gap, turn } the radius of the thing, how far
+    // the light stays away from it, how round it turns into the edges. All in CSS pixels
+    place({ c, ...o }, now) {
+      const to = { ta: o.y, tb: o.y, ...this.to, tl: 0, n: 0, ...o };
+      if (c) this.cut = c;
       this.cw = 0;
       if (this.at && this.at.tl < 1 && to.tl) { this.at.ta = to.ta; this.at.tb = to.tb; }
       if (this.to && KEYS.every(k => Math.abs(to[k] - this.to[k]) < 0.01)) return;
@@ -279,6 +292,9 @@ void main(){
     colors(list) { this.own = list || null; if (list) this.ballTo = list.map(rgb); this.want = this.now(); this.start(); }
     // the ball alone takes the colours of a teacher, the light stays
     dye(list) { this.ballTo = list.map(rgb); this.start(); }
+    // Another sign of glass: its name, and what draws it round the middle, about 120 wide. The one that is there melts away first. No name:
+    // the mark of the school
+    sign(key = '', put) { if (key === (this.next ? this.next.key : this.key)) return; this.next = key === this.key ? null : { key, put }; this.start(); }
     // another moment, another light: a name of MOOD, or the colours of a teacher, or nothing for the usual blue
     mood(x = '') { if (String(x) === String(this.is)) return; this.is = x; this.want = this.now(); this.start(); }
     // Words written in the light itself. list: what is written, one after another; at: { y, h } the place for them, from the middle of
@@ -322,8 +338,9 @@ void main(){
       if (this.last && dt < 0.09) { this.slow += ((now - this.last > (this.quiet ? 48 : 24) ? 1 : 0) - this.slow) * 0.05; if (this.slow > 0.6 && ++this.n > 40) { this.n = this.slow = 0; if (this.most > 2e5) this.most *= 0.6; } }
       this.last = now;
       const { at, to, v } = this;
+      if (this.next) this.turn();
       for (const k of KEYS) {
-        const goal = k === 'k' && this.loud ? to.k * (1 + this.loud * 0.17) : to[k];
+        const goal = k !== 'k' ? to[k] : this.next && to.mo < 0.5 && !calmMotion() ? 0 : this.loud ? to.k * (1 + this.loud * 0.17) : to.k;
         if (at[k] === goal && !v[k]) continue;
         const [s, d] = k === 'ta' ? goal < at[k] ? LEAD : TAIL : k === 'tb' ? goal > at[k] ? LEAD : TAIL : HOLD[k] || (this.lazy > now ? LAZY : FIRM), n = Math.max(2, Math.ceil(dt / 0.01)), e = k === 'k' || k === 'mo' ? 0.0008 : 0.05;
         for (let i = 0; i < n; i++) { v[k] = (v[k] || 0) + ((goal - at[k]) * s - (v[k] || 0) * d) * dt / n; at[k] += v[k] * dt / n; }
@@ -339,12 +356,20 @@ void main(){
       this.sun = this.sun.map((x, i) => x + (this.sunTo[i] - x) * ease(4));
       if (this.col !== this.want) { const k = ease(this.wish.fl ? 9 : 3.6); this.col = this.col.map((c, i) => over(c, this.want[i], k)); if (this.col.every((c, i) => c.every((x, j) => Math.abs(x - this.want[i][j]) < 0.003))) this.col = this.want; }
       if (this.ball !== this.ballTo) { const k = ease(6); this.ball = this.ball.map((c, i) => c.map((x, j) => x + (this.ballTo[i][j] - x) * k)); if (this.ball.every((c, i) => c.every((x, j) => Math.abs(x - this.ballTo[i][j]) < 0.003))) this.ball = this.ballTo; }
-      const busy = this.lines(q), even = !this.wish.run && !this.wish.fl && !busy && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k]);
+      const busy = this.lines(q), even = !this.wish.run && !this.wish.fl && !busy && !this.next && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k]);
       this.draw();
       this.due = false;
       this.quiet = even && this.touch && !(this.type && this.page.run);
       // whoever asked for less movement gets a still picture
       if (calmMotion() && even) this.stop();
+    }
+    // the glass takes its next form while nobody sees it: it has melted away, or it is a ball
+    turn() {
+      const { gl, at, next: x } = this, m = cook(5, x.key, x.put);
+      if (!m || (at.k > 0.05 && at.mo < 0.99 && !calmMotion())) return;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, m.w, m.h, 0, gl.RG, gl.FLOAT, m.two);
+      this.key = x.key; this.next = null;
     }
     // the lines of words: each is written from left to right over what was there, and all the time it runs a little
     lines(dt) {
@@ -456,6 +481,8 @@ void main(){
       const less = Math.min(at.w, at.h), one = x => Math.max(0, Math.min(1, x));
       gl.uniform4f(u.J, (deep - at.tl - at.w) / 2, at.y - (at.ta + at.tb) / 2, out ? at.tl + deep : 0, th);
       gl.uniform3f(u.I, th / 2, soft, one((Math.min(at.r * 2, less) / less - 0.7) / 0.3) * one(1 - Math.abs(at.w - at.h) / less * 1.5));
+      const k = this.cut || { r: 0, gap: 0, turn: 0 }, on = k.r ? one(at.n) : 0, far = k.r + k.gap + k.turn, up = k.r - k.turn;
+      gl.uniform4f(u.N, at.w / 2 - k.r, at.h / 2 - k.r, far, on > 0.001 ? on : 0); gl.uniform3f(u.M, k.turn, Math.sqrt(Math.max(0, far * far - up * up)), up);
       gl.uniform1f(u.W, this.w); gl.uniform1f(u.T, this.t); gl.uniform1f(u.DK, Theme.now === 'dark' ? 1 : 0); gl.uniform1f(u.HIT, Math.min(1.1, this.hot)); gl.uniform1f(u.RUN, this.run); gl.uniform1f(u.FL, this.fl);
       gl.uniform3f(u.F, ...this.f);
       const T = this.type;

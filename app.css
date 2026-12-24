@@ -163,7 +163,14 @@ padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,
 /* at rest only what is being said now is seen, with the words it answers; the whole talk opens with the captions */
 .old,.cut{opacity:0}
 .c-talk.open :is(.old,.cut){opacity:.72}
-.w{display:inline-block;opacity:0;transition:opacity .5s ease-out}
+.w{position:relative;display:inline-block;opacity:0;transition:opacity .5s ease-out,color .45s}
+/* a line that is only heard: a soft strip in the place of every word, until a tap or the end of the phrase */
+.hush{cursor:pointer;-webkit-user-select:none;user-select:none}
+.hush .w{color:transparent}
+.hush .w::after{content:"";position:absolute;left:0;right:0;top:50%;height:.58em;margin-top:-.25em;border-radius:.29em;background:var(--ink);opacity:.17}
+[data-theme=dark] .hush .w::after{opacity:.25}
+.hush .w.past{opacity:.6}
+.hush .bl{border-color:transparent}
 .w.on{opacity:1}
 .w.past{opacity:.42}
 .old .w.past{opacity:1}
@@ -717,6 +724,7 @@ mark{color:var(--acc);background:none}
 
 /* whoever asks for less motion gets none */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+[data-calm] :is(*,::before,::after){animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 
 /* the next lesson as the student wants it; the same frame for a change during the lesson */
 /* the lesson as the student wants it: two rulers, and lines on hairlines */
@@ -734,8 +742,10 @@ mark{color:var(--acc);background:none}
 .chg-f input::placeholder{color:var(--ink3)}
 .chg-l .chg-f button{flex:none;width:40px;min-height:40px;height:40px;text-align:center;border-radius:50%;color:var(--on);background:var(--solid);transition:opacity .25s,transform .4s var(--spring)}
 .chg-f input:placeholder-shown+button{opacity:0;transform:scale(.6);pointer-events:none}
-@media (max-height:640px){.sheet.chg{padding:14px 22px 8px}.chg-t{margin-bottom:12px}.chg section{margin-bottom:16px}.chg h4{margin-bottom:8px}.chg-l button,.chg-f input{min-height:48px;font-size:18px}}
-@media (min-width:640px) and (max-height:480px){.sheet.chg{max-width:660px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.chg-t{grid-column:1/-1}.chg section{grid-column:1}.chg-l{grid-column:2;grid-row:2/4}}
+@media (max-height:780px){.sheet.chg{gap:0;padding:14px 22px 8px}.chg .chg-t{margin-bottom:12px}.chg section{margin-bottom:18px}.chg h4{margin-bottom:8px}.chg-l button,.chg-f input{min-height:50px;font-size:18px}}
+@media (max-height:640px){.chg .chg-t{margin-bottom:6px}.chg-t h3{font-size:25px}.chg section{margin-bottom:13px}.chg h4{margin-bottom:5px;font-size:14px}.chg .rul-m{height:34px}.chg .rul-m i{height:30px}.chg .rul p{margin-top:7px;font-size:14px}.chg-l button,.chg-f input{min-height:44px;font-size:17px}}
+/* a phone on its side: the rulers stand in one line, what can be asked for in the next one */
+@media (min-width:560px) and (max-height:480px){.sheet.chg{max-width:780px;display:flex;flex-wrap:wrap;gap:0 34px;padding:16px 26px 10px}.sheet.chg .chg-t{flex:0 0 100%;margin-bottom:14px}.chg section{flex:1 1 0;min-width:0;margin-bottom:18px}.chg h4{margin-bottom:10px}.chg-l{flex:0 0 100%;display:flex;gap:34px}.chg-l>li{flex:1 1 0;min-width:0}}
 /* a ruler: the marks near the hand rise */
 .rul{position:relative;outline:0;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .rul:active{cursor:grabbing}
