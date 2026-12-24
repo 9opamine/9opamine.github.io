@@ -209,7 +209,7 @@ function explain(msg, status) {
   if (m) console.warn('Сервер урока:', m);
   if (status === 402 || /credits|prepay|billing/i.test(m)) return 'Уроки сейчас приостановлены. Попробуй чуть позже.';
   if (/NO_KEY/.test(m)) return 'Урок пока недоступен: сервер урока ещё не настроен. Попробуй чуть позже.';
-  if (/FORBIDDEN_ORIGIN/.test(m)) return 'Урок работает только на сайте 9opamine.github.io.';
+  if (/FORBIDDEN_ORIGIN/.test(m)) return 'Урок работает только на сайте studella.net.';
   if (/api[ _-]?key|API_KEY/i.test(m)) return 'У сервера урока проблема с ключом Google. Попробуй чуть позже.';
   if (/location|region|country/i.test(m)) return 'Google не пускает к живому голосу из этого региона, поэтому урок здесь пока не работает.';
   if (status === 429 || /quota|exhausted|rate.?limit/i.test(m)) return 'Сейчас идёт слишком много уроков сразу. Подожди минуту и попробуй снова.';
@@ -252,8 +252,9 @@ async function loadModels() {
 // the server closed the call without a word: ask it whether it is set up
 async function serverDown() {
   let h = null;
-  try { const r = await fetch(`${SERVER}/health`, { cache: 'no-store', referrerPolicy: 'no-referrer' }); h = await r.json(); } catch {}
-  fatal(h && h.key === false ? explain('NO_KEY') : h ? 'Преподаватель не ответил. Попробуй ещё раз через минуту.' : 'Нет связи с сервером урока. Проверь интернет и попробуй ещё раз.');
+  try { const r = Wire.on ? null : await fetch(`${SERVER}/health`, { cache: 'no-store', referrerPolicy: 'no-referrer' }); h = r ? await r.json() : await Acc.ask('hello'); } catch {}
+  if (h && h.err === 'net') h = null;
+  fatal(h && (h.key === false || h.live === false) ? explain('NO_KEY') : h ? 'Преподаватель не ответил. Попробуй ещё раз через минуту.' : 'Нет связи с сервером урока. Проверь интернет и попробуй ещё раз.');
 }
 function pickModel(list) {
   if (!list.length) return S.model || DEFAULT_MODEL;

@@ -1,9 +1,10 @@
 'use strict';
 // What the page asks of our own server besides the account: the lessons, the tests and the texts of the model. There the teacher is
 // told what to do, the minutes are counted and the marks are given. The page carries the voice, shows, and says how it went.
-// Until the server says that it does all this (on), everything goes the old way, straight to the lesson server.
+// Until the server says that it does all this (on), everything goes the old way, straight to the lesson server. That way is open
+// from the old address of the site only: everywhere else there is no other server than ours.
 const Wire = {
-  on: !PREVIEW && store.get('wire', false) === true, known: PREVIEW, n: 0, t: 0, w: 0, out: null, job: null, id: store.get('wid', ''), mem: [],
+  on: !PREVIEW && (!OLD_HOME || store.get('wire', false) === true), known: PREVIEW, n: 0, t: 0, w: 0, out: null, job: null, id: store.get('wid', ''), mem: [],
 
   // The way of a guest, for the numbers of the school: has seen the page, opened the first lesson, begun it, got its results,
   // come to the way in. One word goes out, each of them once from a page; who it is nobody asks
@@ -14,7 +15,7 @@ const Wire = {
   // Every answer of the server may say it (see send in acc.js). A lesson that is on stays on its way
   heard(live, now) {
     this.known = true;
-    if (live === this.on || (!now && S.L && (S.L.wire || Live.everReady))) return;
+    if (!OLD_HOME || live === this.on || (!now && S.L && (S.L.wire || Live.everReady))) return;
     store.set('wire', this.on = live);
     // the material of a lesson has one author: what the other one has written is unknown there
     S.packs = {};
@@ -22,7 +23,8 @@ const Wire = {
   },
   // asked before the first line, when nothing has told it yet; a server that does not answer soon leaves everything as it was
   async ready() {
-    if (!this.known) await Promise.race([Acc.ask('hello'), new Promise(r => setTimeout(r, 4000))]);
+    const said = this.known ? null : Acc.ask('hello');
+    if (said && OLD_HOME) await Promise.race([said, new Promise(r => setTimeout(r, 4000))]);
     if (this.on && !Acc.s && !PREVIEW) this.toil().catch(() => {});
     return this.on;
   },
@@ -54,7 +56,7 @@ const Wire = {
     const b = name === 'pack' ? { key: x.key, talk: !!x.talk, ask: x.ask, tz: this.tz() } : name === 'work' ? { at: x.at } : Acc.s ? { x } : { x, id: this.id };
     let r = await this.ask('text/' + name, b);
     if (r.err === 'closed') { await Acc.sync(); r = await this.ask('text/' + name, b); }
-    if (r.err === 'off') { this.heard(false, true); return askText(name, x); }
+    if (r.err === 'off' && OLD_HOME) { this.heard(false, true); return askText(name, x); }
     if (!r.text) throw new Error(r.err || 'failed');
     return r.text;
   },
@@ -130,11 +132,11 @@ const Wire = {
   },
   // why there is no line, in the words the page has for it already: a refusal looks like a line that was shut with this reason
   no(L, r) {
-    if (r.err === 'off') { this.heard(false, true); Live.handle = null; return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
+    if (r.err === 'off' && OLD_HOME) { this.heard(false, true); Live.handle = null; return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
     if (r.err === 'over') return endLesson('ended');
     if (r.err === 'closed') return this.sheet('Этот урок сейчас закрыт', 'План изменился. Выбери в\u00a0нём урок ещё раз.', 'wire-plan', 'К плану');
     if (!Acc.s && (r.err === 'day' || r.wait > 3600)) return this.sheet('Первый урок уже был', 'Сегодня его здесь начинали несколько раз. Создай аккаунт, и\u00a0урок начнётся сначала.', 'wire-in', 'Создать аккаунт');
-    const [code, reason] = { day: [4430, `LIMIT_DAY ${r.left || 0}`], all: [4431, ''], often: [4429, ''] }[r.err] || [1006, ''], ws = Live.ws = {};
+    const [code, reason] = { day: [4430, `LIMIT_DAY ${r.left || 0}`], all: [4431, ''], often: [4429, ''], off: [4503, ''] }[r.err] || [1006, ''], ws = Live.ws = {};
     Live.onClose({ code, reason }, ws);
   },
 
