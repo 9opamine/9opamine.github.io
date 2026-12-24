@@ -113,6 +113,8 @@ const writeIt = {
   best(L, en, r) { L.el.querySelector('.hq-n').insertAdjacentHTML('beforebegin', `<p class="hq-b" lang="en">${hqBest(en, r)}${sayBtn(en)}</p>`); }
 };
 
+// A slip does not count as a mistake. Where the form of the word is the task (exact), only two letters in each other's place are one
+const slipped = (K, r) => !!r && !!r.slip && (!K.exact || !!r.swap);
 const PAPER = {
   gap: {
     ...pickOne, name: HWK.gap, ask: 'Выбери верное слово', min: 2,
@@ -132,10 +134,10 @@ const PAPER = {
     hints: L => [{ x: 'Послушай ещё раз, медленнее.', run: P => P.say(L.q.say ? $('.hv', L.el) : $('.hv', P.head), 0.62) }]
   },
   form: {
-    ...writeIt, name: HWK.form, ask: 'Поставь слово в\u00a0нужную форму', min: 2, big: 1.42,
+    ...writeIt, exact: true, name: HWK.form, ask: 'Поставь слово в\u00a0нужную форму', min: 2, big: 1.42,
     html: q => `${hqEn(holeIn(q, `${hfHTML({ max: 60 })}${q.b ? ` <em>(${esc(q.b)})</em>` : ''}`))}${hqRu(q.ru)}`,
     // one may write the whole sentence too: then only its place counts
-    test(L) { const q = L.q, v = Hf.val(L.F[0]), r = nearest(v, [q.en, ...arrOf(q.also)]); if (r.ok) return { ok: true, r, said: r.right, v }; const w = nWords(v) > nWords(q.en) + 1 && weigh(v, q.a + q.en + q.z); return w && w.ok ? { ok: true, r: w, said: q.en, v } : { ok: false, r, v }; },
+    test(L) { const q = L.q, v = Hf.val(L.F[0]), a = nearest(v, [q.en, ...arrOf(q.also)]), r = a.ok ? a : inPlace(v, q, [q.b || '']) || a; return { ok: r.ok, r, said: r.right, v }; },
     mine: () => true,
     bad(L) { const v = Hf.val(L.F[0]); Hf.end(L.F[0], `${v ? `<s>${esc(v)}</s> ` : ''}<b>${esc(L.q.en)}</b>`, 'was'); },
     why: L => tipGap(L.q, L.q.en),
@@ -344,7 +346,7 @@ const PAPER = {
   },
   // a story with places to fill: all of it stands on one sheet, a place is a field in the line
   story: {
-    name: HWK.story, ask: T => T.title || 'Заполни пропуски', min: 3, whole: true, sub: 'Впиши слова',
+    exact: true, name: HWK.story, ask: T => T.title || 'Заполни пропуски', min: 3, whole: true, sub: 'Впиши слова',
     page(T) { let n = 0; return `<div class="hq hq-y">${T.lines.map(l => `<p lang="en">${esc(l).replace(/\{([^{}|]+)(?:\|([^{}]*))?\}/g, (m, a, c) => `${hfHTML({ max: 40, cls: 'g' + n++ })}${c ? ` <em>(${c})</em>` : ''}`)}</p>`).join('')}<div class="hq-n" role="status"></div></div>`; },
     lay(P, T, D) { D.F = [...P.w.querySelectorAll('.hf')]; D.box = $('.hq-y', P.w); D.lines = T.q.map((q, i) => ({ q, i, F: [D.F[i]], el: D.F[i], tries: 0, help: 0, st: 'ask' })); D.F.forEach((f, i) => { const x = Hf.of(f); writeIt.wire(f, D, P); x.addEventListener('focus', () => { D.now = i; }); }); },
     full: D => D.F.every(f => f.classList.contains('end') || Hf.val(f)),
@@ -616,7 +618,7 @@ class Paper {
         if (D.st[i]) continue;
         const r = R[i], ok = r === true || !!r.ok;
         if (ok) { D.st[i] = D.tries[i] || arrOf(D.helped).includes(i) ? 2 : 1; K.ok(D, i, T, r); }
-        else if (++D.tries[i] < tries) { left++; K.no(D, i, T, r); }
+        else if (slipped(K, r) || ++D.tries[i] < tries) { left++; K.no(D, i, T, r); }
         else { D.st[i] = 3; bad++; K.bad(D, i, T, r); }
         if (D.st[i]) this.o.step(T, i, D.st[i], '', this.again);
         await wait(gap); if (!here()) return;
@@ -627,7 +629,8 @@ class Paper {
       const x = K.test(L, T);
       L.said = x.v || x.said || '';
       if (x.ok) this.right(L, x);
-      else if (++L.tries < tries) { const y = K.first ? K.first(L, x) : K.why(L, x); left++; L.st = 'no'; L.el.dataset.st = 'no'; K.no(L, this, x); this.note(L, (told.has(y) ? '' : txt(y)) + this.mineBtn(L), 'no'); told.add(y); }
+      // a slip of the finger is no mistake: it is put right and does not count
+      else if (slipped(K, x.r) || ++L.tries < tries) { const y = slipped(K, x.r) || x.r && x.r.swap ? faultText(x.r) : K.first ? K.first(L, x) : K.why(L, x); left++; L.st = 'no'; L.el.dataset.st = 'no'; K.no(L, this, x); this.note(L, (told.has(y) ? '' : txt(y)) + (slipped(K, x.r) ? '' : this.mineBtn(L)), 'no'); told.add(y); }
       else { bad++; this.wrong(L, x); }
       await wait(gap); if (!here()) return;
     }

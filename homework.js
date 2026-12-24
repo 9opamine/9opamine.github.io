@@ -49,10 +49,10 @@ function ownWork(rep) {
   let n = 0;
   const lines = sc.map(x => x.replace(/\*\*([^*]+)\*\*/g, (m, y) => n++ < 7 ? `{${y}}` : y));
   const un = x => String(x || '').replace(/==/g, '').trim(), free = tasks.find(t => (t.k === 'write' || t.k === 'answer') && t.p);
-  const topic = un(rep.homework) || (free ? free.p : 'Напиши, что ты делал вчера и что собираешься делать завтра.');
+  const topic = un(rep.homework) || (free ? free.p : 'Расскажи о вчерашнем дне и о планах на завтра.');
   return { words, gap, build, spot, fix, trans, ear, back: [], listen: null, story: n > 2 ? { title: pk.scene.title || 'Брауны', lines } : null,
     text: { topic, plan: [], use: words.slice(0, 4).map(w => w.en), min: MIN_WORDS[rep.level] || 60 },
-    talk: { topic: `Расскажи вслух, о чём был урок «${nameOf(rep)}», и приведи примеры из своей жизни.`, plan: ['Что нового ты узнал', 'Где это пригодится', 'Два примера о себе', 'Что пока трудно'] }, life: null };
+    talk: { topic: `Расскажи вслух, о чём был урок «${nameOf(rep)}», и приведи примеры из своей жизни.`, plan: ['Что нового было на уроке', 'Где это пригодится', 'Два примера о себе', 'Что пока трудно'] }, life: null };
 }
 // what can be written by ear in one way only: no addresses, numbers of phones, names letter by letter
 const heardWell = x => !/[@\d]|\b(?:dot|at)\s+(?:com|example)\b|\b[b-hj-z]\b(?!['’])/i.test(x) && !/(?:\b[A-Za-z]-){2}/.test(x);
@@ -73,13 +73,11 @@ function layWork(rep, m, before = null) {
   // the sentences of the bank: of this lesson, then of the ones before it in its module
   const mod = ls && typeof BANK !== 'undefined' && BANK[lv] ? MODS[lv].find(x => x.list.some(y => y.key === rep.key)) : null, had = mod ? mod.list.slice(0, mod.list.findIndex(y => y.key === rep.key)).filter(y => S.know[y.key]).reverse() : [];
   const pool = mod ? [...drawn(rep.key, 99), ...had.slice(0, 3).flatMap(y => mixUp(drawn(y.key, 99)).slice(0, 3))].map(([key, i]) => ({ key, x: bankOf(key).list[i] })) : [], used = new Set(), tipHere = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
-  // a wrong form that is only another way to write the right one is no mistake
-  const wrongOf = x => slipsOf(x).filter(w => !weigh(saidWith(x, w), saidWith(x)).ok);
-  const take = (k, n) => { const out = []; for (const y of pool) { if (out.length === n) break; if (used.has(y) || !kindsOf(y.x, voice).includes(k) || (k === 'spot' && !wrongOf(y.x).length)) continue; used.add(y); out.push(y); } return out; };
+  const take = (k, n) => { const out = []; for (const y of pool) { if (out.length === n) break; if (used.has(y) || !kindsOf(y.x, voice).includes(k)) continue; used.add(y); out.push(y); } return out; };
   const line = (x, right, wrong, ru, tip) => { const o = mixUp([right, ...wrong]); return { a: x.a, z: x.z, o, r: o.indexOf(right), ru, ...(tip ? { tip } : {}) }; };
   const pieces = (en, extra = []) => { let w; const W = bitsOf(en).map((x, i) => i || /^(?:I|I['’]\w+)$/.test(x) || NAMES_IN.test(x) ? x : x[0].toLowerCase() + x.slice(1)); do w = mixUp([...W, ...extra]); while (W.length > 1 && w.slice(0, W.length).join(' ') === W.join(' ')); return w; };
   // a sentence of the bank with one of its wrong words in it, and where they stand
-  const two = (key, x) => { const bad = mixUp(wrongOf(x))[0], said = saidWith(x, bad), en = saidWith(x), from = said.slice(0, said.length - x.z.length - bad.length).split(' ').length - 1; return { said, en, at: [from, from + bad.split(' ').length, en.split(' ').slice(from, from + x.o[0].split(' ').length).join(' ')], ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) }; };
+  const two = (key, x) => { const bad = mixUp(slipsOf(x))[0], said = saidWith(x, bad), en = saidWith(x), from = said.slice(0, said.length - x.z.length - bad.length).split(' ').length - 1; return { said, en, at: [from, from + bad.split(' ').length, en.split(' ').slice(from, from + x.o[0].split(' ').length).join(' ')], ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) }; };
   const MAKE = {
     gap: () => { const b = take('pick', 3).map(({ key, x }) => line(x, x.o[0], x.o.slice(1, 3), x.ru, tipHere(key))); return { q: [...b, ...m.gap.map(x => line(x, x.right, x.wrong, x.ru, x.tip))].slice(0, mod ? 3 : 4) }; },
     form: () => ({ q: take('type', 3).map(({ key, x }) => ({ a: x.a, z: x.z, en: x.o[0], b: baseOf(x), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })) }),

@@ -40,8 +40,8 @@ function baseOf(x) {
   return w || all.flatMap(stemsOf).filter(w => s.includes(w)).sort((a, b) => a.length - b.length)[0] || '';
 }
 const ARTS = /^(?:an?|the)$/i, LOOSE = /\b(?:sometimes|usually|often|really|also|too|only|even|still|again|now|soon|here|there|together|probably|maybe|perhaps|recently|actually|already|just|today|tomorrow|yesterday|tonight|and|or|but)\b|ly\b/i;
-// a wrong form that can be seen in the sentence: an article in the place of another one is no clear mistake
-const slipsOf = x => x.o.slice(1).filter(w => w !== '–' && w.split(' ').length < 4 && !(ARTS.test(w) && ARTS.test(x.o[0]) && /^the$/i.test(w + x.o[0].replace(/^an?$/i, ''))) && !(ARTS.test(x.o[0]) && /^the$/i.test(x.o[0])));
+// a wrong form that can be seen in the sentence: an article in the place of another one is no clear mistake, another way to write the right one is none
+const slipsOf = x => x.o.slice(1).filter(w => w !== '–' && w.split(' ').length < 4 && !(ARTS.test(w) && ARTS.test(x.o[0]) && /^the$/i.test(w + x.o[0].replace(/^an?$/i, ''))) && !(ARTS.test(x.o[0]) && /^the$/i.test(x.o[0])) && !weigh(saidWith(x, w), saidWith(x)).ok);
 function kindsOf(x, voice) {
   const en = saidWith(x), n = en.split(' ').length, plain = !/^–|[«»“”():;/]/.test(en), names = en.split(/[^A-Za-z]+/).some(w => NAMES.has(w)), b = baseOf(x);
   return ['pick', b && b !== x.o[0].toLowerCase() ? 'type' : '',

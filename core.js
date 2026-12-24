@@ -31,7 +31,7 @@ const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { cons
 const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 // what is done between the lessons: the homework, the repetition of words. The files come together and run one after another
 const study = { on: false };
-const loadStudy = () => { const f = ['pen.js', 'train.js', 'hw.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('study.css'), loadStyle('hw.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
+const loadStudy = () => { const f = ['pen.js', 'right.js', 'train.js', 'hw.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('study.css'), loadStyle('hw.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
 const mouse = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const app = $('#app');
 // movement: everything on the page moves with the same two curves, by transforms and opacity only

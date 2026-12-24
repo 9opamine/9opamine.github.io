@@ -84,6 +84,8 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss-n b{align-self:center;text-align:right;font-size:max(11.2px,calc(14*var(--z)));line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ss-f{gap:calc(4*var(--z));justify-content:start;grid-template-columns:max-content repeat(var(--n),minmax(0,calc(58*var(--z))))}
 .ss-f i{height:calc(23*var(--z));border-radius:calc(7*var(--z))}
+/* there was no such task that time */
+.ss-f i.no{background:radial-gradient(circle,var(--s0) calc(2.5*var(--z)),transparent calc(3*var(--z)))}
 .ss-f u{padding-right:calc(12*var(--z));font-size:max(11.2px,calc(14*var(--z)));letter-spacing:-.018em;color:var(--ink)}
 .ss-f small{justify-self:center;margin-top:3px;font-size:max(11.2px,calc(12*var(--z)));line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3)}
 .ss-f small:first-of-type{justify-self:start}
