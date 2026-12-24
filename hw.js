@@ -431,18 +431,18 @@ let paperNow = null;
 class Paper {
   // how(T): what has come out of the lines of a task before; step(T, i, how, said, again): a line is finished, 1 right at once, 2 with help or at the second
   // try, 3 it had to be shown; said: what stood there when it was wrong for the first time; draft(T), keep(T, x): what has been begun; tries: how many there are;
-  // close, end, review; last: the last button; dock: the section in the menu; long: the names in the list are sentences. final: a finished sheet stays as it came out; strict: a test, one try and no help
+  // close, end, review; last: the last button; dock: the section in the menu; long: the names in the list are sentences; into: another place than the page (preview.js). final: a finished sheet stays as it came out; strict: a test, one try and no help
   constructor(o) {
     Object.assign(this, { o, tasks: [], at: -1, L: [], T: null, K: null, kb: false, wide: broad(), over: '', part: 0, okNow: false });
     paperNow = this;
-    app.innerHTML = this.html();
-    app.classList.remove('in');
+    (o.into || app).innerHTML = this.html();
+    if (!o.into) app.classList.remove('in');
     this.el = $('.hw'); this.p = $('.hw-p'); this.head = $('.hw-h'); this.bg = $('.hw-bg'); this.a = $('.hw-a'); this.m = $('.hw-m'); this.w = $('.hw-w'); this.f = $('.hw-f'); this.list = $('.hw-l');
     this.list.inert = !this.wide;
     Theme.tone = o.look === 'a' && !this.wide ? ['#f4f4f6', '#161618'] : ['#ffffff', '#000000'];
     Theme.put();
     if (this.wide) { Dock.put(); Dock.sync(o.dock || 'work', true); }
-    if (o.look === 'b') this.light();
+    if (o.look === 'b' && !o.into) this.light();
     this.H = this.el.clientHeight; this.W0 = this.el.clientWidth;
     this.ro = new ResizeObserver(() => { if (!this.el.isConnected) return this.ro.disconnect(); if (broad() !== this.wide) return this.turn(); this.settle(); });
     for (const x of [this.el, this.head, this.w]) this.ro.observe(x);

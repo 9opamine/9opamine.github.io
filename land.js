@@ -10,10 +10,13 @@ const TOUR = [
   ['talk', 'Живой разговор.', 'Преподаватель отвечает сразу, поддерживает тему и\u00a0даёт время подумать.', 'Преподаватель отвечает сразу'],
   ['theory', 'Теория оживает.', 'Правило рисуется на\u00a0экране, пока преподаватель его объясняет, и\u00a0сразу звучит в\u00a0разговоре.', 'Правило рисуется, пока его объясняют'],
   ['task', 'Разбор ошибок.', 'Преподаватель поправляет, объясняет почему и\u00a0тут же даёт задание: ответ сам встаёт на\u00a0место.', 'Поправит, объяснит и\u00a0проверит'],
+  ['home', 'Задание после урока.', '', 'Из\u00a0твоих ошибок, каждый раз новое'],
   ['words', 'Слово по\u00a0буквам.', 'Увидеть, услышать, собрать самому. Словарь вернёт каждое слово в\u00a0тот день, когда его пора повторить.', 'Увидеть, услышать, собрать самому']
 ];
 // how the hand holds the phone at each of them (the poses of hand.js)
-const HOLD = { theory: 'rule', words: 'notes' };
+const HOLD = { theory: 'rule', home: 'talk', words: 'notes' };
+// on a computer the homework stands on the laptop further down
+const tourOf = h => h.wide ? TOUR.filter(x => x[2]) : TOUR;
 const FIRST = [
   ['Знакомство', 'Расскажи, зачем тебе английский и что тебе интересно: это станет основой программы.'],
   ['Диагностика', 'Тест голосом: каждый вопрос подбирается по предыдущему ответу.'],
@@ -29,7 +32,7 @@ const ROAD = { A1: 'О себе, семье и\u00a0своём дне', A2: 'О\
 // between the lessons: a page of the student, its name here, what it is for
 const REST = [
   ['today', 'Сегодня', 'Урок, задания и\u00a0слова на\u00a0сегодня собраны на\u00a0одной странице: остаётся начать.'],
-  ['tasks', 'Задания', 'Домашнее задание из\u00a0твоих ошибок: слова, диктант, перевод, рассказ и\u00a0письмо с\u00a0проверкой.'],
+  ['tasks', 'Задания', 'Домашнее задание из\u00a0твоих ошибок и\u00a0слов урока. Каждый раз другое, с\u00a0подсказками и\u00a0разбором.'],
   ['stats', 'Статистика', 'Время практики, навыки и\u00a0карта программы: видно, что уже получается.']
 ];
 // The comparison. What is said about the others is what they say about themselves, see the links under it (December 2026).
@@ -291,8 +294,8 @@ function heroHTML(h) {
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент.<span class="h-2"> 50\u00a0минут живого разговора, объяснения по-русски и\u00a0программа под\u00a0тебя.</span></p>
       <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
 }
-const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${TOUR.length}"><div class="ln-stage">
-    <div class="ln-w ln-tx">${heroHTML(h)}${TOUR.map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
+const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${tourOf(h).length}"><div class="ln-stage">
+    <div class="ln-w ln-tx">${heroHTML(h)}${tourOf(h).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
       <div class="ln-prog" data-act="tour">${progHTML('ln-p', 'Знакомство с уроком')}</div></div>
     ${deviceHTML(...PH)}<i class="ln-fade"></i></div></section>`;
 // who we are: the words light up one after another while the page moves. Not right after the walk through the lesson, which
@@ -383,7 +386,7 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: TOUR, ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
+    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: tourOf(h), ny: 0, id: 0, last: 0, cur: null, step: 0, turn: -1, hx: '', near: false, bar: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], orbs: {}, layer: -1, layT: 0, held: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');

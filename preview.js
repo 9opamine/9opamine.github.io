@@ -112,7 +112,7 @@
   const pw = document.createElement('div');
   pw.className = 'pw';
   pw.innerHTML = `<div class="pw-l"><i class="en-p"></i><div class="pw-t"><b>Путешествия</b><span></span></div><div class="pw-w"><div class="pw-v">${'<i></i>'.repeat(5)}</div><b lang="en"></b><p></p></div><div class="pw-k">${'<i></i>'.repeat(7)}</div></div><div class="pw-b" lang="en"></div><div class="pw-g">Дальше</div>`;
-  const words = () => { if (!pw.isConnected) document.body.append(pw); pw.classList.add('on'); return pw; };
+  const words = () => { if (!pw.isConnected) document.body.append(pw); over(pw); return pw; };
   async function word(w, i) {
     const [en, ru, mix] = WORDS[i], q = s => w.querySelector(s), b = q('.pw-w b'), k = q('.pw-b'), n = en.length, dots = q('.pw-k').children;
     q('.pw-t span').textContent = `${i + 1}\u00a0из\u00a07`;
@@ -150,12 +150,25 @@
     await wait(0.3);
   }
 
+  // ---------- the homework ----------
+  // a real sheet (hw.js) that lies over the call; the same finger answers on it
+  const HOME = [
+    { k: 'gap', q: [{ a: 'We ', z: ' to the park on\u00a0Sunday.', o: ['go', 'went', 'goed'], r: 1, ru: 'В\u00a0воскресенье мы ходили в\u00a0парк.' }, { a: '', z: ' they go home?', o: ['Did', 'Are', 'Went'], r: 0, ru: 'Они ушли домой?' }] },
+    { k: 'build', ask: 'Собери фразу', q: [{ en: 'We saw a great film.', ru: 'Мы посмотрели отличный фильм.', w: ['film', 'saw', 'a', 'We', 'great'] }] },
+    { k: 'trans', q: [0] }, { k: 'words', q: [0] }, { k: 'ear', q: [0] }
+  ], ph = document.createElement('div');
+  ph.className = 'ph';
+  let sheet = null, tools = null;
+  const loadSheet = () => tools || (tools = Promise.all([loadStyle('hw.css'), ['pen.js', 'right.js', 'train.js', 'hw.js'].reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]));
+  // the layers over the call: one of them is seen, or none
+  const over = el => { for (const x of [pw, ph]) x.classList.toggle('on', x === el); };
+
   // ---------- the parts of the lesson ----------
   const L0 = () => S.L;
   // from any place to the beginning of a part, without a jump: cards leave, the light comes back
   function clean(keep) {
     const L = S.L;
-    pw.classList.remove('on');
+    over(null);
     mouth = null;
     if (L.turn && !L.turn.done) { if (Snd.at(L.turn) > 1) stopTurn(L, L.turn); else dropTurn(L, L.turn); }
     L.fx = [];
@@ -216,6 +229,8 @@
     // a mistake is put right at once, and a task on it follows: the answer said aloud goes into the gap by itself
     async task() {
       clean();
+      // the sheet of the next step is brought meanwhile
+      loadSheet().catch(() => { tools = null; });
       setStage(L0(), 'demo');
       for (;;) {
         newLesson();
@@ -233,6 +248,36 @@
         await says('Yes, saw! You are doing really well.');
         await wait(2.2);
         clean();
+      }
+    },
+    // the homework: its answers are given, checked, and the next sheet comes
+    async home() {
+      if (mouth) mouth = null;
+      const me = run;
+      await loadSheet();
+      if (me !== run) return;
+      if (!ph.isConnected) document.body.append(ph);
+      for (;;) {
+        if (sheet) sheet.stop();
+        const how = new Map();
+        sheet = new Paper({ into: ph, title: 'Домашнее задание', sub: '', look: 'b', t: S.L.t, how: T => how.get(T) || [], draft: () => null, keep() {}, step: (T, i, k) => { const h = how.get(T) || []; h[i] = k; how.set(T, h); }, close() {}, end() {} });
+        sheet.fill(HOME);
+        sheet.open(0, true);
+        void ph.offsetWidth;
+        over(ph);
+        await wait(1.1);
+        await tap('.hq[data-i="0"] .hq-x[data-i="1"]');
+        await wait(0.7);
+        await tap('.hq[data-i="1"] .hq-x[data-i="0"]');
+        await wait(0.6);
+        await tap('.hw-f .en-go');
+        await wait(1.7);
+        await tap('.hw-f .en-go');
+        await wait(1);
+        for (const i of [3, 1, 2, 4, 0]) { await tap(`.hq-k .hq-x[data-i="${i}"]`); await wait(0.12); }
+        await wait(0.4);
+        await tap('.hw-f .en-go');
+        await wait(2.4);
       }
     },
     // new words: a word comes, falls apart into letters, and the student puts it together again
