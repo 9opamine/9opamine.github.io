@@ -31,6 +31,8 @@
   Snd.cut = t => { if (t.state === 'play') { t.state = 'cut'; t.stopAt = Snd.at(t); } };
   Snd.stop = Snd.duck = Snd.release = () => {};
   Object.assign(Live, { ready: true, everReady: true, sendText: () => true, audio() {}, begin() {}, end() {}, close() {}, connect() {} });
+  // no line is opened ahead here and nothing is asked of a model: otherwise every visitor of the main page would do it
+  freshen = () => {};
   const ear = { get speaking() { return !!mouth; }, get level() { return mouth ? 0.02 + speech(clock - mouth.from, 0.13) : 0.002; }, drop() {}, push() {}, stop() {}, end() {} };
 
   // ---------- the lesson ----------

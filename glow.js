@@ -166,11 +166,13 @@ void main(){
       for (let q = 0, j = 0; q < n; q++) { while (knot[j + 1] < q) j++; const r = low[j]; g[from + q * step] = line[r] + (q - r) * (q - r); }
     };
     for (const g of [a, b]) { for (let i = 0; i < w; i++) sweep(g, i, w, h); for (let j = 0; j < h; j++) sweep(g, j * w, 1, w); }
-    let q = Float32Array.from(a, (_, i) => (Math.sqrt(b[i]) - Math.sqrt(a[i])) / k), z = new Float32Array(w * h);
+    let q = new Float32Array(w * h), z = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) q[i] = (Math.sqrt(b[i]) - Math.sqrt(a[i])) / k;
     const two = new Float32Array(w * h * 2);
     q.forEach((v, i) => { two[i * 2] = v; });
-    for (let t = 0; t < 3; t++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
-      for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { let v = 0; for (let j = -2; j <= 2; j++) v += q[Math.min(h - 1, Math.max(0, y + j * dy)) * w + Math.min(w - 1, Math.max(0, i + j * dx))]; z[y * w + i] = v / 5; }
+    // five neighbours together, along the lines and then across them: the sum goes along, so it is counted once
+    for (let t = 0; t < 3; t++) for (const [n, m, s, u] of [[w, h, 1, w], [h, w, w, 1]]) {
+      for (let l = 0; l < m; l++) { const o = l * u, at = i => q[o + Math.min(n - 1, Math.max(0, i)) * s]; let v = 3 * at(0) + at(1) + at(2); for (let i = 0; i < n; i++) { z[o + i * s] = v / 5; v += at(i + 3) - at(i - 2); } }
       [q, z] = [z, q];
     }
     q.forEach((v, i) => { two[i * 2 + 1] = v; });

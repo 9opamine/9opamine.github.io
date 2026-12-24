@@ -9,9 +9,6 @@ const nUrok = n => nWord(n, 'урок', 'урока', 'уроков');
 const topBar = left => `<header class="bar">${left}<div class="c-acts">${themeBtn()}${left === LOGO ? `<button class="ib" data-act="home" aria-label="На главную">${IC.x}</button>` : ''}</div></header>`;
 const back = title => `${topBar(`<button class="ib" data-act="home" aria-label="Назад">${IC.chevL}</button>`)}<h1>${title}</h1>`;
 const page = (cls, body, t = teacher()) => `<div class="screen" style="${tv(t)}"><main class="page ${cls}">${body}</main><div class="veil fix" id="veil" hidden></div></div>`;
-// rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
-// the open one grows a little, its plus turns into a minus
-const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 
 // what the student has chosen for the next lesson
 const wishTo = o => { const w = { ...(S.wish || {}), ...o }; for (const k in w) if (!w[k]) delete w[k]; S.wish = Object.keys(w).length ? w : null; save(); prepSoon(); };
@@ -358,7 +355,8 @@ function fitViewport() {
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 fitViewport();
 if (PREVIEW) loadScript('preview.js');
-else {
+// the first page may stand already: first.js has put it there
+else if (!S.screen) {
   // why the student is outside, when it was not their own wish
   let note = '';
   try { note = sessionStorage.getItem('note') || ''; sessionStorage.removeItem('note'); } catch {}

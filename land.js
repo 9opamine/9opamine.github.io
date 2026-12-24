@@ -263,7 +263,7 @@ class Laptop {
 // ---------- the parts of the page ----------
 // words beside the device and not over it: a computer, a tablet or a phone on its side. The same line is in land.css
 const roomy = () => window.innerWidth >= 900 || (window.innerWidth >= 560 && window.innerHeight <= 500);
-const homeNow = () => { const L = nextLesson(), trial = L === TRIAL; return { L, trial, lv: trial ? null : courseLevel() || 'A1', wide: roomy(), acc: inside(), go: inside() ? ['cab', 'today', 'Открыть программу', 'Программа'] : trial ? ['start', '', 'Начать бесплатно', 'Начать'] : ['enter', '', 'Продолжить обучение', 'Продолжить'] }; };
+const homeNow = () => { const L = S.trial ? nextLesson() : TRIAL, trial = L === TRIAL; return { L, trial, lv: trial ? null : courseLevel() || 'A1', wide: roomy(), acc: inside(), go: inside() ? ['cab', 'today', 'Открыть программу', 'Программа'] : trial ? ['start', '', 'Начать бесплатно', 'Начать'] : ['enter', '', 'Продолжить обучение', 'Продолжить'] }; };
 const goBtn = ({ go }, cls, x, arrow) => `<button class="btn ${cls}" data-act="${go[0]}"${go[1] ? ` data-v="${go[1]}"` : ''}><span>${x || go[2]}</span>${arrow ? IC.arrow : ''}</button>`;
 function navHTML(h) {
   const links = SECS, { wide } = h, door = h.acc || !h.trial ? '' : 'Войти';
@@ -306,12 +306,16 @@ const wayHTML = ({ wide }) => `<section class="ln-sec ln-way" id="way"><div clas
       <div class="wy-m" lang="en"><s>goed</s>${WAY.map(() => `<b>${[...'went'].map((c, i) => `<i style="--k:${i}">${c}</i>`).join('')}</b>`).join('')}<u></u></div>
       <div class="wy-b" lang="en">${WAY.map(x => `<p>${x[2]}</p>`).join('')}</div></div>
     <ol class="wy-l rv">${WAY.map(([a, , , b], i) => `<li><button data-act="way" data-v="${i}"><i></i><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></section>`;
-// the programme as a voice: a lesson is a bar, a module is a word, and on the way from A1 to C1 the voice grows stronger
+// the programme as a voice: a lesson is a bar, a module is a word, and on the way from A1 to C1 the voice grows stronger.
+// How many lessons every module has: the first page does not wait for the course itself (course.js), and a release is not made
+// when these numbers are not the same as there
+const ROADS = { A1: '678667676', A2: '6666667666', B1: '666666666666', B2: '666666666666', C1: '666666666666' };
+const roadOf = l => [...ROADS[l]].map(Number), sumOf = l => roadOf(l).reduce((a, x) => a + x, 0), few = (n, a, b, c) => { const x = n % 100 > 10 && n % 100 < 20 ? 0 : n % 10; return `${n}\u00a0${x === 1 ? a : x > 1 && x < 5 ? b : c}`; };
 function wave(l, n0, m0) {
-  const all = LV.reduce((n, x) => n + COURSE[x].length, 0), hue = k => { const S3 = [[86, 196, 255], [47, 98, 255], [150, 84, 255]], t = k * 2, i = Math.min(1, Math.floor(t)), f = t - i; return `rgb(${S3[i].map((v, j) => Math.round(v + (S3[i + 1][j] - v) * f)).join()})`; };
+  const all = LV.reduce((n, x) => n + sumOf(x), 0), hue = k => { const S3 = [[86, 196, 255], [47, 98, 255], [150, 84, 255]], t = k * 2, i = Math.min(1, Math.floor(t)), f = t - i; return `rgb(${S3[i].map((v, j) => Math.round(v + (S3[i + 1][j] - v) * f)).join()})`; };
   let x = 0;
-  return `<svg viewBox="0 0 ${COURSE[l].length} 100" preserveAspectRatio="none" aria-hidden="true">${MODS[l].map((m, i) => {
-    const n = m.list.length, d = m.list.map((_, j) => {
+  return `<svg viewBox="0 0 ${sumOf(l)} 100" preserveAspectRatio="none" aria-hidden="true">${roadOf(l).map((n, i) => {
+    const d = Array.from({ length: n }, (_, j) => {
       const g = n0 + x, loud = 0.14 + 0.86 * Math.pow(g / all, 1.05), word = Math.pow(Math.sin(Math.PI * (j + 0.62) / (n + 0.24)), 0.9), noise = 0.5 + 0.5 * Math.abs(Math.sin(g * 2.399 + 0.7)), a = Math.max(1.6, 49 * loud * (0.12 + 0.88 * word * noise));
       x++;
       return `M${x - 0.5} ${(50 - a).toFixed(1)}V${(50 + a).toFixed(1)}`;
@@ -321,8 +325,8 @@ function wave(l, n0, m0) {
 }
 const roadHTML = ({ wide }) => {
   let n = 0, m = 0;
-  const of = LV.map(l => { const w = wave(l, n, m), a = MODS[l].length, b = COURSE[l].length; n += b; m += a; return `<li style="--n:${b}">${w}<b>${l}</b><span>${ROAD[l]}</span><small>${a}\u00a0модулей, ${b}\u00a0${plural(b, 'урок', 'урока', 'уроков')}</small></li>`; }).join('');
-  return `<section class="ln-sec ln-road" id="road"><div class="ln-w"><header class="sh">${edges('h2', [[`${n}\u00a0${plural(n, 'урок', 'урока', 'уроков')}.`], ['От\u00a0нуля до\u00a0C1.', true]])}<p class="rv">${wide ? `${m}\u00a0модулей: сначала правила, потом темы из\u00a0жизни, в\u00a0конце проверка. Знакомую тему можно сдать сразу и\u00a0идти дальше.` : 'Сначала правила, потом темы из\u00a0жизни, в\u00a0конце проверка'}</p></header><ol class="rd rv">${of}</ol></div></section>`;
+  const of = LV.map(l => { const w = wave(l, n, m), a = ROADS[l].length, b = sumOf(l); n += b; m += a; return `<li style="--n:${b}">${w}<b>${l}</b><span>${ROAD[l]}</span><small>${few(a, 'модуль', 'модуля', 'модулей')}, ${few(b, 'урок', 'урока', 'уроков')}</small></li>`; }).join('');
+  return `<section class="ln-sec ln-road" id="road"><div class="ln-w"><header class="sh">${edges('h2', [[few(n, 'урок', 'урока', 'уроков') + '.'], ['От\u00a0нуля до\u00a0C1.', true]])}<p class="rv">${wide ? `${few(m, 'модуль', 'модуля', 'модулей')}: сначала правила, потом темы из\u00a0жизни, в\u00a0конце проверка. Знакомую тему можно сдать сразу и\u00a0идти дальше.` : 'Сначала правила, потом темы из\u00a0жизни, в\u00a0конце проверка'}</p></header><ol class="rd rv">${of}</ol></div></section>`;
 };
 // the price: what the first lesson gives, in four layers ("Step Layers" of smoothui, MIT), and beside it the lesson of the course
 function layers() {
@@ -351,6 +355,9 @@ const vsHTML = h => { const { wide } = h; const cell = x => x[0] === '*' ? [x.sl
 const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Первый урок бесплатно.'], ['Дальше $8 за\u00a0урок.', true]] : [['Первый урок'], ['бесплатно.']])}</header>
     <div class="pc rv"><div class="pc-a lp"><i class="en-p"></i><div class="pc-n"><small>Первый урок</small><b>$0</b><p>10\u00a0минут, карта не\u00a0нужна</p></div>${layers()}${goBtn(h, 'big', '', true)}</div>
       <div class="pc-b"><div class="pc-n"><small>Урок курса</small><b>$8</b><p>50 минут один на\u00a0один</p></div>${wide ? `<ul>${['Конспект и\u00a0новые слова', 'Домашнее задание с\u00a0проверкой', 'Программа под\u00a0тебя'].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<small>Оплата появится позже</small></div></div></div></section>`; };
+// rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
+// the open one grows a little, its plus turns into a minus
+const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button></div></div></section>`;
 const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.trial && !h.acc ? 'Начать первый урок' : '', true)}${h.trial && !h.acc ? `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10\u00a0минут, карта не\u00a0нужна'}</small>` : ''}</div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
@@ -403,7 +410,8 @@ const Land = {
     this.eye = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) this.shine(e.target, true); else if (this.sun && this.sun.at === e.target) { this.sun.seen = false; if (this.sun.g) this.sun.g.rest(true); } }, { rootMargin: '160px 0px' });
     for (const p of document.querySelectorAll('.lp')) this.eye.observe(p);
     // the lesson in the phone and the hand come to life after the page itself is drawn
-    if (this.phone) setTimeout(() => { if (this.up) { this.phone.open(); this.phone.load(); } }, 350);
+    // and the rest of the site is here: the page in the phone is made of the same files
+    Late.all.then(() => { this.rest(); if (this.phone) setTimeout(() => { if (this.up) { this.phone.open(); this.phone.load(); } }, 350); });
   },
   size() {
     const top = el => el ? el.getBoundingClientRect().top + window.scrollY : 0;
@@ -442,7 +450,7 @@ const Land = {
   // the page goes in jerks: it gives up what is not needed to understand it
   weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.soc-r')) el.style.backdropFilter = ''; const d = this.phone; if (d) { d.lean = true; d.size(); const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
   // ---------- heavy parts: the computer, the light of a teacher, the hills ----------
-  rest() { clearTimeout(this.restT); if (this.up && this.todo.size) this.restT = setTimeout(() => { if (!this.up || document.hidden) return; const [el] = this.todo; if (el) { this.make(el); this.rest(); } }, 280); },
+  rest() { clearTimeout(this.restT); if (this.up && Late.here && this.todo.size) this.restT = setTimeout(() => { if (!this.up || document.hidden) return; const [el] = this.todo; if (el) { this.make(el); this.rest(); } }, 280); },
   make(el) {
     this.todo.delete(el);
     this.far.unobserve(el); this.soon.unobserve(el);
@@ -611,25 +619,30 @@ const Land = {
     if (s) s.remove();
   }
 };
-const landStop = () => { Land.close(); Cab.close(); };
-// about: a student who is in looks at the page of the school
-function renderHome(about = false) {
+const landStop = () => { Land.close(); if (typeof Cab !== 'undefined') Cab.close(); };
+// about: a student who is in looks at the page of the school. first: the first screen is drawn at once, the rest of the page a frame later
+function renderHome(about = false, first = false) {
   if (inside() && about !== true) return Cab.open();
   landStop();
   screenIn(inside() ? 'about' : 'home');
   document.title = `${BRAND} — персональные уроки английского голосом`;
-  const h = homeNow();
-  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${vsHTML(h)}${weHTML(h)}${wayHTML(h)}${roadHTML(h)}${h.wide ? macHTML() + whoHTML(h) : ''}${priceHTML(h)}${faqHTML(h)}${lastHTML(h)}</main>${footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  const h = homeNow(), more = () => vsHTML(h) + weHTML(h) + wayHTML(h) + roadHTML(h) + (h.wide ? macHTML() + whoHTML(h) : '') + priceHTML(h) + faqHTML(h) + lastHTML(h);
+  app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${first ? '' : more()}</main>${first ? '' : footHTML()}<div class="veil fix" id="veil" hidden></div></div>`;
+  const live = () => {
+    Land.open(h);
+    Land.mine();
+    Land.who(S.teacher);
+    prepPack(h.L);
+  };
   tidy(app);
   Theme.put();
-  Land.open(h);
-  Land.mine();
-  Land.who(S.teacher);
-  prepPack(h.L);
+  if (!first) return live();
+  const m = $('.land main'), b = document.createElement('div'), f = document.createElement('div');
+  requestAnimationFrame(() => setTimeout(() => { if (!m.isConnected) return; b.innerHTML = more(); f.innerHTML = footHTML(); tidy(b); tidy(f); m.append(...b.childNodes); m.after(...f.childNodes); live(); }));
 }
 // what a click on the page does
 const LAND = {
-  top() { toTop(true); },
+  top() { window.scrollTo({ top: 0, behavior: calmMotion() ? 'auto' : 'smooth' }); },
   go(b, v) {
     const el = document.getElementById(v), m = $('#ln-menu');
     if (m) LAND.menu(null, null, null, false);

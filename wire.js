@@ -233,8 +233,8 @@ const Wire = {
     };
   }
 };
-// when every file of the page is here
-if (!PREVIEW) document.addEventListener('DOMContentLoaded', () => {
+// when every file of the page is here (first.js)
+if (!PREVIEW) document.addEventListener('DOMContentLoaded', () => (typeof Late === 'undefined' ? Promise.resolve() : Late.all).then(() => {
   // whoever has only passed by is not a visitor
   setTimeout(() => { if (!inside()) Wire.seen('visit'); }, 1500);
   setTimeout(() => { Wire.flush(); Wire.lost(); }, 2500);
@@ -244,4 +244,4 @@ if (!PREVIEW) document.addEventListener('DOMContentLoaded', () => {
     'wire-in'() { endLesson('quit'); openEnter({ mode: 'new' }); },
     'wire-plan'() { endLesson('quit'); ACT.cab(null, 'plan'); }
   });
-});
+}));
