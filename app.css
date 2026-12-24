@@ -30,6 +30,8 @@
 [data-vt] *{transition:none!important}
 @property --cut{syntax:"<length-percentage>";inherits:true;initial-value:0px}
 @property --snap{syntax:"<length>";inherits:true;initial-value:0px}
+@property --fade{syntax:"<length-percentage>";inherits:true;initial-value:8px}
+@property --mf{syntax:"<length-percentage>";inherits:true;initial-value:0px}
 
 *{box-sizing:border-box;min-width:0}
 html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -114,7 +116,7 @@ i,em{font-style:normal}
 
 /* ---------- the call: the light, the words, three buttons. On a phone everything stands on the left edge of one column ---------- */
 .call{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);display:grid;overflow:hidden;background:var(--bg);color:var(--ink);z-index:5;
---col:760px;--m:22px;--al:left;--ji:start;--ox:0%;--hint:32px;
+--col:760px;--capW:none;--m:22px;--al:left;--ji:start;--ox:0%;--hint:32px;
 /* the words: large while you only talk, smaller beside a card */
 --cf:26px;--cl:33px;--cn:4;--capH:calc(var(--cl)*var(--cn) + 7px);
 grid-template:"top" auto "talk" minmax(0,1fr) "foot" auto/minmax(0,var(--col));justify-content:center;
@@ -147,23 +149,29 @@ padding:calc(12px + var(--sat)) var(--pr,max(var(--m),env(safe-area-inset-right,
 
 .c-talk{grid-area:talk;position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) var(--capH) var(--hint)}
 .call{--top:62px}
-.c-mid{position:relative;container-type:size;transition:opacity .45s}
+.c-mid{position:relative;container-type:size}
 .c-orb{position:absolute;left:50%;top:50%;--s:min(58cqi,66cqh,300px);width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5)}
 .c-orb .orb{width:100%;height:100%}
 
 /* the captions: always in one place; what has been said goes grey, what is being said is white */
-.caps-v{--cut:calc(100% - var(--capH));position:absolute;left:0;right:0;top:0;bottom:var(--hint);z-index:2;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none;clip-path:inset(var(--cut) 0 0 0);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--cut) + var(--snap)),#000 calc(var(--cut) + var(--snap) + 7px));mask-image:linear-gradient(180deg,transparent calc(var(--cut) + var(--snap)),#000 calc(var(--cut) + var(--snap) + 7px));transition:--cut .7s var(--ease),--snap .6s var(--ease)}
+.caps-v{--cut:calc(100% - var(--capH));--fade:8px;position:absolute;left:0;right:0;top:0;bottom:var(--hint);z-index:2;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none;clip-path:inset(var(--cut) 0 0 0);-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--cut) + var(--snap)),#000 calc(var(--cut) + var(--snap) + var(--fade)));mask-image:linear-gradient(180deg,transparent calc(var(--cut) + var(--snap)),#000 calc(var(--cut) + var(--snap) + var(--fade)));transition:--cut .7s var(--ease),--snap .7s var(--ease),--fade .7s var(--ease)}
 .caps-v::-webkit-scrollbar,.slide::-webkit-scrollbar,.win-c::-webkit-scrollbar{display:none}
-.caps-l{position:relative;display:grid;justify-items:var(--ji);text-align:var(--al);font-size:var(--cf);line-height:var(--cl);font-weight:400;letter-spacing:-.026em;transform-origin:var(--ox) 100%}
-.c-talk.open .caps-v{--cut:0px;overflow-y:auto}
+.caps-l{position:relative;display:grid;width:100%;max-width:var(--capW);margin:0 auto;justify-items:start;text-align:left;font-size:var(--cf);line-height:var(--cl);font-weight:400;letter-spacing:-.026em;transform-origin:var(--ox) 100%}
+/* the mouse over the words: two lines of what was said before show through, and what stands above gives way at its lower edge only */
+.c-talk.peek .caps-v{--cut:calc(100% - var(--capH) - var(--cl)*2.5);--fade:calc(var(--cl)*2.3)}
+.c-mid{--mf:0px;transition:opacity .45s,--mf .6s var(--ease)}
+.c-talk.soft .c-mid{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--mf)*1.35),transparent calc(100% - var(--mf)*.5));mask-image:linear-gradient(180deg,#000 calc(100% - var(--mf)*1.35),transparent calc(100% - var(--mf)*.5))}
+.c-talk.peek .c-mid{--mf:calc(var(--cl)*2.5)}
+.c-talk.open .caps-v{--cut:0px;--fade:44px;overflow-y:auto}
 .c-talk.open .c-mid{opacity:0;pointer-events:none}
 .t-line{overflow-wrap:anywhere}
 .m-t,.m-s{max-width:100%;padding-bottom:calc(var(--cl)*.3);transition:opacity .5s}
 .m-t:last-child,.m-s:last-child{padding-bottom:0}
 /* at rest only what is being said now is seen, with the words it answers; the whole talk opens with the captions */
 .old,.cut{opacity:0}
+.c-talk.peek :is(.old,.cut){opacity:.6}
 .c-talk.open :is(.old,.cut){opacity:.72}
-.w{position:relative;display:inline-block;opacity:0;transition:opacity .5s ease-out,color .45s}
+.w{position:relative;display:inline-block;opacity:0;transition:opacity .5s ease-out,color .5s}
 /* a line that is only heard: a soft strip in the place of every word, until a tap or the end of the phrase */
 .hush{cursor:pointer;-webkit-user-select:none;user-select:none}
 .hush .w{color:transparent}
@@ -519,12 +527,10 @@ mark{color:var(--acc);background:none}
 
 /* ---------- a tablet and a computer: the same on one axis in the middle ---------- */
 @media (min-width:760px) and (min-height:520px){
-.call{--al:center;--ji:center;--ox:50%;--m:32px;--hint:42px;--cf:32px;--cl:41px;--cn:3;padding-top:calc(18px + var(--sat));padding-bottom:calc(30px + var(--sab))}
+.call{--al:center;--ji:center;--ox:50%;--capW:596px;--m:32px;--hint:42px;--cf:28px;--cl:37px;--cn:4;padding-top:calc(18px + var(--sat));padding-bottom:calc(30px + var(--sab))}
 .call[data-card=true]{--cf:24px;--cl:32px;--cn:2}
 .logo{--lh:29px}
 .c-hint{font-size:13px}
-.m-s{justify-self:center}
-.bub{text-align:center}
 .bd{--f:clamp(17px,min(2.9cqi,5cqh),22px)}
 .bd h3{font-size:clamp(25px,min(5cqi,8cqh),40px)}
 .bd .kick{margin-bottom:-14px}

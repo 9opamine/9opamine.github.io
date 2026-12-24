@@ -74,20 +74,21 @@ function placeLight(now) {
 }
 
 // ---------- the captions ----------
-// The words of the teacher stand in their places before they are heard and light up with the voice, so a line never
-// jumps. What is being said now is bright, what has been said is grey. The newest line stays at the bottom; what was
-// said before slides up. With the mouse over them the captions open upwards and show the whole talk.
+// Google brings the words two or three at a time, hardly a second before they are heard. So they all stand on one left edge: a line in the
+// middle would jump aside with every new word. A word rises into its place when it is heard; what is being said now is bright, what has been
+// said is grey. A phrase begins at the top of its place, and only when the place is full does the text slide up, a line at a time.
+// With the mouse over them a little of what was said before shows through; a turn of the wheel opens nearly the whole talk.
 const Caps = {
-  v: null, l: null, box: null, open: false, away: false, over: false, t: 0, y: -1, key: '', pad: 0, tail: 0,
+  v: null, l: null, box: null, open: false, peek: false, away: false, over: false, t: 0, soft: 0, y: -1, key: '', pad: 0, tail: 0,
   start() {
     const box = this.box = $('#caps'), v = this.v = $('#caps-v');
     this.l = $('#caps-l');
-    Object.assign(this, { open: false, away: false, over: false, y: -1, key: '', pad: 0, tail: 0, snap: 0 });
+    Object.assign(this, { open: false, peek: false, away: false, over: false, y: -1, key: '', pad: 0, tail: 0, snap: 0 });
     clearTimeout(this.t);
     this.size();
     const wait = (ms, run) => { clearTimeout(this.t); this.t = setTimeout(run, ms); };
-    box.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; this.over = true; wait(450, () => this.show()); });
-    box.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; this.over = false; wait(420, () => { if (!pop) this.hide(); }); });
+    box.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; this.over = true; wait(140, () => this.look(true)); });
+    box.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; this.over = false; wait(420, () => { if (!pop) { this.hide(); this.look(false); } }); });
     v.addEventListener('wheel', e => { if (e.deltaY < 0 && !this.open) { clearTimeout(this.t); this.show(); } }, { passive: true });
     v.addEventListener('scroll', () => { if (this.open) this.away = v.scrollHeight - v.scrollTop - v.clientHeight > 30 + this.below(); }, { passive: true });
     // on a phone: pulling the captions down opens the talk
@@ -95,15 +96,15 @@ const Caps = {
     box.addEventListener('touchstart', e => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
     box.addEventListener('touchmove', e => { if (y0 != null && e.touches[0].clientY - y0 > 26) { y0 = null; openDrawer('talk'); } }, { passive: true });
   },
-  // under a card the words begin at the top of their place, right below the arc; without a card they stand at its bottom
-  get high() { return !this.open && $('.call').dataset.card === 'true'; },
+  // is anything hidden above the place
+  get more() { return this.end() + this.v.clientHeight - this.box.clientHeight > this.pad + 6; },
   // room above the first line and below the last one, so that even one line can stand where it should
   size() {
     const { v, l, box } = this;
     if (!v || !v.isConnected) return;
     const inner = l.scrollHeight - this.pad - this.tail;
     this.pad = this.open ? Math.max(0, v.clientHeight - inner) : v.clientHeight;
-    this.tail = this.high ? box.clientHeight : 0;
+    this.tail = this.open ? 0 : box.clientHeight;
     l.style.paddingTop = this.pad + 'px';
     l.style.paddingBottom = this.tail + 'px';
     if (!this.away) v.scrollTop = this.end();
@@ -113,8 +114,11 @@ const Caps = {
     const L = S.L, t = L && L.turn, l = this.l, el = t && !t.done && t.el && t.el.isConnected ? t.el : null;
     let b = l.scrollHeight - this.tail;
     if (el) { const s = el._w[el._on - 1]; b = s ? s.offsetTop + s.offsetHeight : el.offsetTop; }
-    const last = el || l.lastElementChild;
-    return this.tail && last ? Math.max(b, last.offsetTop + this.box.clientHeight - 3) : b;
+    // the student's words that are being answered stay above the answer; beside a card there is no room for them
+    let top = el || l.lastElementChild;
+    const was = top && top.previousElementSibling;
+    if (was && was.className.includes('m-s') && $('.call').dataset.card !== 'true') top = was;
+    return this.tail && top ? Math.max(b, top.offsetTop + this.box.clientHeight - 3) : b;
   },
   end() { return Math.max(0, this.bottom() - this.v.clientHeight); },
   below() { return Math.max(0, this.l.scrollHeight - this.tail - this.bottom()); },
@@ -125,23 +129,33 @@ const Caps = {
     if (!this.away) v.scrollTop = this.end();
     this.trim();
     const on = ref && ref.isConnected ? ref : null, d = on ? a - (on.offsetTop - v.scrollTop) : 0;
-    if (Math.abs(d) > 1 && Math.abs(d) < 600) move(l, [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: 620, composite: 'add' });
+    if (Math.abs(d) > 1 && Math.abs(d) < 600) move(l, [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: Math.min(980, 640 + Math.abs(d) * 1.6), easing: 'cubic-bezier(.3,0,.1,1)', composite: 'add' });
   },
   // the top edge never cuts a line in half: it moves down to a whole line. When the student has answered, what does not
   // fit above the answer is not shown at all
   trim() {
     const { v, l, box } = this, top = v.scrollTop + v.clientHeight - box.clientHeight, lh = parseFloat(getComputedStyle(l).lineHeight) || 30, last = l.lastElementChild;
     let snap = 0;
-    for (const el of this.open ? [] : l.children) {
+    for (const el of this.open || this.peek ? [] : l.children) {
       const y = el.offsetTop, h = el.offsetHeight, part = y < top - 1 && y + h > top;
       el.classList.toggle('cut', el !== last && y < top - 1);
       if (part && el === last) snap = Math.max(0, Math.min(box.clientHeight, y + Math.ceil((top - y - 1) / lh) * lh - top));
     }
     if (this.snap !== snap) { this.snap = snap; v.style.setProperty('--snap', Math.round(snap) + 'px'); }
   },
+  // a little of what was said before
+  look(on) {
+    const { v } = this, c = $('#c-talk');
+    if (this.peek === on || !v || !v.isConnected || on && (this.open || !this.more)) return;
+    this.peek = on;
+    clearTimeout(this.soft);
+    if (on) c.classList.add('soft'); else this.soft = setTimeout(() => c.classList.remove('soft'), 700);
+    c.classList.toggle('peek', on);
+    this.trim();
+  },
   show() {
     const { v } = this;
-    if (this.open || !v || !v.isConnected || this.end() + v.clientHeight - this.box.clientHeight <= this.pad + 6) return;
+    if (this.open || !v || !v.isConnected || !this.more) return;
     this.open = true;
     this.trim();
     $('#c-talk').classList.add('open');
@@ -179,9 +193,11 @@ function capItem(r) {
   el._on = 0;
   return el;
 }
-// the first n words are heard
+// The first n words are heard. Those that have come late do not flash up together: they follow one another
+const RISE = [{ opacity: 0, transform: 'translate3d(0,.3em,0)', filter: 'blur(5px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
 function light(el, n) {
-  for (let k = 0; el._on < n && el._on < el._w.length; k++) { const s = el._w[el._on++]; if (k) s.style.transitionDelay = k * 34 + 'ms'; s.classList.add('on'); }
+  const all = n - el._on;
+  for (let k = 0; el._on < n && el._on < el._w.length; k++) { const s = el._w[el._on++]; s.classList.add('on'); if (all < 12) move(s, RISE, { duration: 640, delay: k * 60, fill: 'backwards' }); }
   // the thought that is being said stays bright, the ones before it go grey
   const q = el._on ? el._w[el._on - 1]._q : 0;
   if (el._q !== q) { el._q = q; for (const s of el._w) s.classList.toggle('past', s._q < q); }
@@ -259,7 +275,7 @@ function paintCaps() {
     let prev = null;
     for (const el of els) {
       const want = prev ? prev.nextElementSibling : l.firstElementChild;
-      if (want !== el) { const fresh = !el.isConnected; l.insertBefore(el, want); if (fresh && el.className.includes('m-s')) move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 }); }
+      if (want !== el) { const fresh = !el.isConnected; l.insertBefore(el, want); if (fresh && el.className.includes('m-s')) move(el, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 }); }
       prev = el;
     }
     while (prev ? prev.nextElementSibling : l.firstElementChild) (prev ? prev.nextElementSibling : l.firstElementChild).remove();
@@ -535,7 +551,7 @@ function loop() {
     if (!t.held) runFx(L, t, at + 0.05);
     if (t.el && t.el._on < t.el._w.length && at > 0) {
       let n = t.el._on;
-      while (n < t.words.length && t.words[n].t <= at + 0.05) n++;
+      while (n < t.words.length && t.words[n].t <= at + 0.12) n++;
       if (n > t.el._on) {
         light(t.el, n);
         const s = t.el._w[t.el._on - 1], y = s ? s.offsetTop : -1;
