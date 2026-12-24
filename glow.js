@@ -72,8 +72,9 @@ vec3 lit(vec2 p,float z){
  vec3 c=mesh(p);
  if(DK>.5){
   float k=(1.+.42*n+.35*HIT)*z,g=(fall(p,13.*k)*.36+fall(p,44.*k)*.56+fall(p,112.*k)*.36*(1.+.6*m))*run*(1.+.35*HIT+.25*FL);
-  // where the light grows weak it gets deeper, not dirtier: orange goes to ember, not to brown
-  vec3 y=pow(c,vec3(3.))*vec3(.13,.10,.15)+pow(c,vec3(1.1+1.5*exp(-g*2.4)))*g*1.06+mix(c,vec3(1.),.5)*exp(-max(0.,-box(p))/1.5)*.34*run;
+  // where the light grows weak it gets deeper, not dirtier: orange goes to ember, not to brown. It never goes out: the middle of a large
+  // card stays a deep blue, not a black hole
+  vec3 y=pow(c,vec3(2.2))*vec3(.42,.29,.47)*(1.-.5*min(g,1.))+pow(c,vec3(1.1+1.5*exp(-g*2.4)))*g*1.06+mix(c,vec3(1.),.5)*exp(-max(0.,-box(p))/1.5)*.34*run;
   return mix(y,c*(.62+.55*g)+.04,pen(p)*Z.z);
  }
  // on paper: the strongest behind the glass, paler at the edges
@@ -198,14 +199,14 @@ void main(){
   class Glow {
     // colors: four of a teacher, or nothing for all of them
     constructor(canvas, colors) {
-      this.c = canvas;
       this.own = colors || null;
       this.is = '';
       this.ball = this.ballTo = (colors || teacher().o).map(rgb);
       this.col = this.want = roundOf(colors);
       this.at = this.to = null;
       this.v = {};
-      this.w = 8 + Math.random() * 30;
+      // it begins where the still picture of it was taken (--lt and --lw in kit.css), so the one goes over into the other
+      this.w = 21;
       this.t = 0;
       this.hot = this.run = this.fl = this.slow = this.n = 0;
       this.wish = { run: 0, fl: 0 };
@@ -216,13 +217,8 @@ void main(){
       this.zoom = 1;
       // the sign that is made of glass now, and the one that comes after it
       this.key = ''; this.next = null;
-      try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
-      const { gl } = this;
-      if (!gl) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I', 'N', 'M'], ['p']]]);
+      if (!this.take(canvas)) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
       this.ok = true;
-      canvas.style.visibility = 'hidden';
-      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
       this.vis = () => { if (!Cover.rests(canvas)) this.start(); };
       this.lit = () => { this.col = this.want = this.now(); if (this.ready && this.at) this.draw(); };
       window.addEventListener('resize', this.fresh = () => { this.cw = 0; }, { passive: true });
@@ -234,11 +230,23 @@ void main(){
       window.addEventListener('pointermove', this.hand, { passive: true });
       this.start();
     }
+    // the canvas and the card that draws on it
+    take(c) {
+      this.c = c;
+      this.gl = null;
+      try { this.gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
+      if (!this.gl) return false;
+      this.sh = new Shaders(this.gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I', 'N', 'M'], ['p']]]);
+      Object.assign(this, { ready: false, veil: false, gone: false, type: null, wd: null, fw: 0, fh: 0, cw: 0 });
+      c.style.visibility = 'hidden';
+      keepCard(c, () => { if (!this.ok) return false; this.stop(); this.gone = true; const b = this.box(); if (b) b.classList.remove('gl'); }, n => { if (this.ok) { if (this.take(n)) this.start(); else this.fail(); } });
+      return true;
+    }
     prepare() {
-      const q = this.next, m = q ? cook(6, q.key, q.put) : cook(6);
+      const q = this.next, m = q ? cook(6, q.key, q.put) : cook(6, this.key);
       if (!m) return false;
       const { gl } = this, done = this.sh.get();
-      if (!done) { if (done === false) this.fail(); return false; }
+      if (!done) { if (done === false && !gl.isContextLost()) this.fail(); return false; }
       [this.flow, this.card] = done; this.sh = null;
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -307,11 +315,11 @@ void main(){
     }
     // out of sight it rests
     rest(on) { this.off = on; if (on) this.stop(); else this.start(); }
-    start() { this.due = true; if (!this.ok || this.on || this.off || Cover.rests(this.c)) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); if (!this.early(now)) this.frame(now); }; this.id = requestAnimationFrame(step); }
+    start() { this.due = true; if (!this.ok || this.on || this.off || this.gone || Cover.rests(this.c)) return; this.on = true; this.last = 0; const step = now => { if (!this.on) return; this.id = requestAnimationFrame(step); if (!this.early(now)) this.frame(now); }; this.id = requestAnimationFrame(step); }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
-    // Not every frame of the screen is needed: sixty a second are enough on any of them, and on a phone, while the light only flows,
-    // half of that. It is as smooth to the eye, and the phone stays cool and has its strength for the page. due: something has just
-    // been asked of the light, this frame counts
+    // Not every frame of the screen is needed: sixty a second are enough on any of them, and while the light only flows, half of that. It
+    // is as smooth to the eye, and the device stays cool and has its strength for the page. due: something has just been asked of the
+    // light, this frame counts
     early(now) { const d = now - this.last; return !this.due && !!this.last && d >= 0 && d < (this.quiet ? 29 : 10); }
     end() {
       this.stop();
@@ -328,7 +336,7 @@ void main(){
         if (!this.prepare()) return;
         // the first picture is made behind the scenes
         this.draw(); this.veil = true;
-        unveil(this.gl, this.c, () => { this.veil = false; this.last = 0; if (!this.ok) return; this.draw(); setTimeout(() => { const b = this.ok && this.box(); if (b) b.classList.add('gl'); }, 420); });
+        const { gl } = this; unveil(gl, this.c, () => { this.veil = false; this.last = 0; if (!this.ok || this.gone || gl !== this.gl) return; this.draw(); setTimeout(() => { const b = this.ok && !this.gone && this.box(); if (b) b.classList.add('gl'); }, 420); });
       }
       if (Cover.rests(this.c)) return this.stop();
       if (this.veil) return;
@@ -359,7 +367,7 @@ void main(){
       const busy = this.lines(q), even = !this.wish.run && !this.wish.fl && !busy && !this.next && this.run + this.fl + this.hot < 0.01 && this.col === this.want && this.ball === this.ballTo && KEYS.every(k => at[k] === to[k]);
       this.draw();
       this.due = false;
-      this.quiet = even && this.touch && !(this.type && this.page.run);
+      this.quiet = even && (this.touch || at.k < 0.01) && !(this.type && this.page.run);
       // whoever asked for less movement gets a still picture
       if (calmMotion() && even) this.stop();
     }

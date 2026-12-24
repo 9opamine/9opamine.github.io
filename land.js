@@ -410,7 +410,7 @@ const Land = {
     // a phone is turned, a window gets narrow: the page is made anew for the other shape and stays at the same place
     on(window, 'resize', () => { if (roomy() === this.wide && (!roomy() || window.innerHeight <= 500) === this.slim) return this.size(); const e = document.documentElement, k = window.scrollY / Math.max(1, e.scrollHeight - window.innerHeight); renderHome(true); window.scrollTo({ top: k * (e.scrollHeight - window.innerHeight), behavior: 'instant' }); });
     for (const n of ['visibilitychange', 'cover']) on(document, n, () => { this.rest(); this.wake(); });
-    on(document, 'theme', () => { for (const d of [this.phone, this.lap]) if (d) d.theme(); this.under(this.low, true); });
+    on(document, 'theme', () => { for (const d of [this.phone, this.lap]) if (d) d.theme(); this.under(this.low, true); for (const p of this.lps) if (p.pic) { p.pic.remove(); p.pic = null; } });
     on(window, 'message', e => { if (e.origin !== location.origin || !e.data) return; const d = this.phone; if (e.data.preview && d && e.source === d.f.contentWindow) { d.loaded(); this.wake(); } });
     if (this.lap) on($('.rs-l'), 'animationend', e => { if (e.animationName === 'rsRun') this.room(this.roomAt + 1); });
     const hx = $('.hx');
@@ -422,12 +422,10 @@ const Land = {
     const watch = (gap, run) => new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) run(e.target); }, { rootMargin: `${gap}px 0px` });
     this.far = watch(3200, el => { this.far.unobserve(el); this.todo.add(el); this.rest(); });
     this.soon = watch(500, el => this.make(el));
-    for (const el of [this.mac, $('#who'), $('#foot'), ...document.querySelectorAll('.lp')]) if (el) { this.far.observe(el); this.soon.observe(el); }
+    this.lps = [...document.querySelectorAll('.lp')].map(el => ({ el, a: 0, b: 0, pic: null }));
+    for (const el of [this.mac, $('#who'), $('#foot'), ...this.lps.map(p => p.el)]) if (el) { this.far.observe(el); this.soon.observe(el); }
     this.size();
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (this.up) { kern(app); this.size(); } });
-    // the light moves only while its panel is seen
-    this.eye = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) this.shine(e.target, true); else if (this.sun && this.sun.at === e.target) { this.sun.seen = false; if (this.sun.g) this.sun.g.rest(true); } }, { rootMargin: '160px 0px' });
-    for (const p of document.querySelectorAll('.lp')) this.eye.observe(p);
     // the lesson in the phone and the hand come to life after the page itself is drawn
     // and the rest of the site is here: the page in the phone is made of the same files
     Late.all.then(() => { this.rest(); if (this.phone) setTimeout(() => { if (this.up) { this.phone.open(); this.phone.load(); } }, 350); });
@@ -442,6 +440,8 @@ const Land = {
     if (this.phone && !this.wide) { const h = $('.tx.hero'), d = this.phone.el; this.stage.style.setProperty('--drop', Math.max(30, Math.round(h.offsetTop + h.offsetHeight + 34 - d.offsetTop - d.offsetHeight * 0.036)) + 'px'); }
     if (this.lap) { const b = this.lap.el.getBoundingClientRect(); this.m0 = b.top + window.scrollY; this.mh = b.height; }
     this.u0 = top(this.us); this.ul = Math.max(1, this.us.offsetHeight - this.us.firstElementChild.offsetHeight);
+    // where the panels of light can be seen from: the one that stands still while the page moves is seen as long as its part is there
+    for (const p of this.lps) { const x = p.el.closest('.ln-us') || p.el; p.a = top(x); p.b = p.a + x.offsetHeight; }
     this.lay();
     if (!this.lean) {
       Glass.on($('.ln-glass'), { d: 18, s: 54, b: 8 });
@@ -467,7 +467,7 @@ const Land = {
     c.toggle('on', !!(k & 1)); c.toggle('past', k > 1);
   },
   // the page goes in jerks: it gives up what is not needed to understand it
-  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.5 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.soc-r')) el.style.backdropFilter = ''; const d = this.phone; if (d) { d.lean = true; d.size(); const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
+  weigh(late) { this.slow += ((late ? 1 : 0) - this.slow) * 0.04; if (this.slow < 0.35 || this.lean) return; this.lean = true; $('.land').classList.add('lean'); for (const el of document.querySelectorAll('.ln-glass,.soc-r')) el.style.backdropFilter = ''; const d = this.phone; if (d) { d.lean = true; d.size(); const a = d.api(); if (a) a.lean(); } if (this.hills && this.hills.ok) { this.hills.lean = true; this.hills.size(); } },
   // ---------- heavy parts: the computer, the light of a teacher, the hills ----------
   rest() { clearTimeout(this.restT); if (this.up && Late.here && (this.todo.size || this.due)) this.restT = setTimeout(() => { if (!this.up || Cover.rests()) return; const [el] = this.todo; if (this.due) this.now(); else if (el) this.make(el); this.rest(); }, 280); },
   // the first picture of the hills: when the page stands still, or when they are about to be seen
@@ -475,14 +475,14 @@ const Land = {
   make(el) {
     this.todo.delete(el);
     this.far.unobserve(el); this.soon.unobserve(el);
-    if (el === this.mac) this.lap.load(); else if (el.id === 'who') { this.near = true; this.glow(); } else if (el.classList.contains('lp')) this.shine(el, false); else this.bottom(el);
+    if (el === this.mac) this.lap.load(); else if (el.id === 'who') { this.near = true; this.glow(); } else if (el.classList.contains('lp')) this.rise(); else this.bottom(el);
   },
   wake() { if (this.up && !this.id) { this.last = 0; this.id = requestAnimationFrame(n => this.tick(n)); } },
   tick(now) {
     this.id = 0;
     if (!this.up) return;
     const real = this.last ? (now - this.last) / 1000 : 0, dt = real ? Math.min(0.05, real) : 1 / 60, y = window.scrollY, calm = calmMotion(), N = this.steps.length;
-    if (real && real < 0.4) this.weigh(real > 0.034);
+    if (real && real < 0.4) this.weigh(real > 0.024);
     this.last = now;
     this.nav(y);
     this.under(y + this.vh * 1.12 > document.documentElement.scrollHeight);
@@ -506,6 +506,7 @@ const Land = {
     }
     if (this.phone) this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen);
     this.tell(y, calm);
+    this.shine(y);
     if (this.lap && !Cover.rests() && y + this.vh > this.m0 && y < this.m0 + this.mh) this.lap.draw(ease(this.cur[1]));
     if (this.lap) { const run = !calm && !Cover.rests() && this.cur[1] > 0.97 && y + this.vh > this.m0 + this.mh * 0.6 && y < this.m0 + this.mh * 0.7; if (run !== this.runs) { this.runs = run; $('.rs-l').classList.toggle('run', run); } }
     if (busy) this.id = requestAnimationFrame(n => this.tick(n)); else this.last = 0;
@@ -524,35 +525,62 @@ const Land = {
   tell(y, calm) {
     const from = this.u0 - this.vh * 0.42, k = calm ? 1 : Math.max(0, Math.min(1, (y - from) / (this.ul + this.vh * 0.3))), all = this.words.length, n = Math.round(k * all), near = Math.max(0, Math.min(1, (y - this.u0) / this.vh + 1));
     if (n !== this.read) { this.words.forEach((x, i) => { if ((i < n) !== (i < this.read)) x.classList.toggle('on', i < n); }); this.read = n; }
-    if (near !== this.near2) { this.near2 = near; this.us.firstElementChild.firstElementChild.style.transform = calm || near === 1 ? '' : `scale(${(0.9 + 0.1 * near * (2 - near)).toFixed(4)})`; }
+    if (near !== this.near2) { this.near2 = near; const s = this.us.firstElementChild.firstElementChild.style, k = calm || near === 0 || near === 1; s.willChange = k ? '' : 'transform'; s.transform = calm || near === 1 ? '' : `scale(${(0.9 + 0.1 * near * (2 - near)).toFixed(4)})`; }
   },
   // ---------- the living light of the panels: one for all of them ----------
-  // it is made while the page stands still, and it goes only to a panel that is seen
-  async shine(p, seen) {
-    const { sun } = this;
-    if (!sun) {
-      const c = document.createElement('canvas'), one = this.sun = { c, g: null, at: p, seen };
-      c.setAttribute('aria-hidden', 'true');
-      try { await loadScript('glow.js'); } catch { this.sun = null; return; }
-      if (!this.up || !window.Glow) return;
-      one.at.firstElementChild.after(c);
-      one.g = new Glow(c);
-      one.g.most = this.lite ? 2.2e5 : 8e5;
-      one.g.zoom = 1.7;
-      this.lay();
-      setTimeout(() => { if (!one.seen) one.g.rest(true); }, 1600);
-      return;
-    }
-    if (!seen) return;
-    sun.seen = true;
-    if (sun.at !== p) {
-      sun.at.classList.remove('gl');
-      sun.at = p;
-      if (sun.g) { p.firstElementChild.after(sun.c); this.lay(); if (sun.g.ready) requestAnimationFrame(() => requestAnimationFrame(() => { if (sun.at === p) p.classList.add('gl'); })); }
-    }
-    if (sun.g) sun.g.rest(false);
+  // It is made while the page stands still and goes to the panel of which most is seen. Where it leaves, its last picture stays, and where
+  // it has not been yet there is a picture of it too (kit.css): a panel is never without its colours
+  async rise() {
+    if (this.sun) return;
+    const s = this.sun = { g: null, at: null };
+    try { await loadScript('glow.js'); } catch { this.sun = null; return; }
+    if (!this.up || !window.Glow) return;
+    const c = document.createElement('canvas');
+    c.setAttribute('aria-hidden', 'true');
+    s.at = this.best(window.scrollY) || this.lps[0];
+    s.at.el.firstElementChild.after(c);
+    s.g = new Glow(c);
+    s.g.most = this.lite ? 2.2e5 : 8e5;
+    s.g.zoom = 1.7;
+    this.lay();
+    // the first picture is drawn also when nobody sees it yet
+    setTimeout(() => { s.on = true; if (this.up) this.shine(window.scrollY); }, 1600);
   },
-  lay() { const s = this.sun; if (!s || !s.g) return; const w = s.at.clientWidth, h = s.at.clientHeight; if (w && h) s.g.place({ x: w / 2, y: h / 2, w, h, r: 0, lx: 0, ly: 0, k: 0, mo: 0 }, true); },
+  // how much of a panel is seen, or will be in a moment, and the panel of which most is seen; the one that has the light keeps it a little longer
+  part(p, y, more = 0) { return Math.min(y + this.vh, p.b) - Math.max(y, p.a) + more; },
+  best(y) { let p = null, most = 0; for (const x of this.lps) { const v = this.part(x, y, 160) * (this.sun && this.sun.at === x ? 1.25 : 1); if (v > most) { most = v; p = x; } } return p; },
+  // From a panel that is still in sight the light goes away only while the page stands still: to leave its picture there takes the card a moment
+  shine(y) {
+    const s = this.sun;
+    if (!s || !s.g || !s.g.ok) return;
+    const p = this.best(y);
+    clearTimeout(s.t);
+    if (p && p !== s.at) {
+      const here = this.part(s.at, y) > 0, wait = 170 - (performance.now() - this.moved);
+      if (here && wait > 0) s.t = setTimeout(() => { if (this.up) this.shine(window.scrollY); }, wait);
+      else {
+        const c = s.g.c;
+        if (here) this.keep(s.at);
+        s.at.el.classList.remove('gl');
+        s.at = p;
+        (p.pic || p.el.firstElementChild).after(c);
+        this.lay();
+        if (s.g.ready) { softly(c); p.el.classList.add('gl'); }
+      }
+    }
+    if ((s.on || p) && s.off !== !p) s.g.rest(s.off = !p);
+  },
+  // the last picture of the light
+  keep(p) {
+    const { g } = this.sun;
+    if (!g.ready || g.gone || !g.at) return;
+    const c = p.pic || document.createElement('canvas');
+    c.width = g.c.width; c.height = g.c.height;
+    try { g.draw(); c.getContext('2d').drawImage(g.c, 0, 0); } catch { return; }
+    c.setAttribute('aria-hidden', 'true');
+    if (!p.pic) { p.el.firstElementChild.after(c); p.pic = c; }
+  },
+  lay() { const s = this.sun; if (!s || !s.g || !s.at) return; const w = s.at.el.clientWidth, h = s.at.el.clientHeight; if (w && h) s.g.place({ x: w / 2, y: h / 2, w, h, r: 0, lx: 0, ly: 0, k: 0, mo: 0 }, true); },
   // another page of the student on the screen of the laptop. They follow one another by themselves while it is looked at: the line under
   // the open one runs (land.css), and its end calls the next. The pointer over the list makes it wait, a press stops it for good
   room(i, hand) { this.roomAt = i % REST.length; i = this.roomAt; if (hand) $('.rs-l').classList.add('held'); document.querySelectorAll('.rs-l button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); for (const q of ['.rs-l li', '.mf .dv-i']) document.querySelectorAll(q).forEach((x, k) => x.classList.toggle('on', k === i)); },
@@ -607,7 +635,8 @@ const Land = {
   async bottom(el) {
     try { await loadScript('hills.js'); } catch { return; }
     if (!this.up) return;
-    this.hills = new Hills.Scene(el, el.querySelector('canvas'), el.querySelector('.gel'), ['#2f5bff', '#6d9cff', '#2450f0', '#9bbcff'], ['#2f5bff', '#8db4ff', '#3f74ff', '#dfe9ff'], MIST, run => { const b = el.getBoundingClientRect(); this.due = run; if (b.top < this.vh * 1.4) this.now(); else this.rest(); });
+    const hills = this.hills = new Hills.Scene(el, el.querySelector('canvas'), el.querySelector('.gel'), ['#2f5bff', '#6d9cff', '#2450f0', '#9bbcff'], ['#2f5bff', '#8db4ff', '#3f74ff', '#dfe9ff'], MIST, run => { const b = el.getBoundingClientRect(); this.due = run; if (b.top < this.vh * 1.4) this.now(); else this.rest(); });
+    hills.again = () => { if (this.up && this.hills === hills) this.bottom(el); };
     new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); this.now(); } }, { rootMargin: '300px 0px' }).observe(el);
   },
   close() {
@@ -618,7 +647,7 @@ const Land = {
     clearTimeout(this.layT); clearTimeout(this.hxT); clearTimeout(this.restT);
     Voices.stop();
     for (const f of this.off) f();
-    this.see.disconnect(); this.far.disconnect(); this.soon.disconnect(); this.eye.disconnect();
+    this.see.disconnect(); this.far.disconnect(); this.soon.disconnect();
     if (this.sun && this.sun.g) this.sun.g.end();
     if (this.phone) this.phone.end();
     for (const o of Object.values(this.orbs)) o.end();

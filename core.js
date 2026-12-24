@@ -100,6 +100,16 @@ const whenDrawn = (gl, done) => {
   setTimeout(look, 20);
 };
 const unveil = (gl, c, done) => whenDrawn(gl, () => { c.style.visibility = ''; softly(c); if (done) done(); });
+// A phone takes the graphics card away from a page that was out of sight. It gives it back, or it does not: then a clean canvas takes the
+// place of the old one. gone() puts what the styles draw in its place, false: nobody needs the canvas any more; back(canvas) begins anew
+const keepCard = (c, gone, back) => {
+  if (c._kept) return;
+  c._kept = (c._kept0 || 0) + 1;
+  let t = 0;
+  const look = () => { t = setTimeout(() => { if (!c.isConnected || c._kept > 4) return; if (document.hidden) return look(); const n = c.cloneNode(false); n._kept0 = c._kept; c.replaceWith(n); back(n); }, 1500); };
+  c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (gone() === false) return; c.style.visibility = 'hidden'; look(); });
+  c.addEventListener('webglcontextrestored', () => { clearTimeout(t); back(c); });
+};
 // every screen has its place in the history of the browser, so its "back" goes to the screen before. The first lesson and
 // its report take the place of the page that led to them: "back" never returns into a lesson that is over
 const Nav = {
@@ -124,6 +134,8 @@ const Nav = {
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score|theory)$/.test(h) && inside()) return Cab.open('plan');
     if (h === '#about' && inside()) return renderHome(true);
+    // how fast the main page is on this device, for a picture of the screen (fps.js)
+    if (h === '#fps') { renderHome(true); return void loadScript('fps.js').catch(() => {}); }
     const m = inside() && /^#(plan|tasks|words|again|stats|profile|settings)(?:\/([\w-]+))?$/.exec(h);
     if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words', stats: 'stat' }[m[1]] || 'me', m[2] || (m[1] === 'words' && Cab.s === 'words' ? 'topics' : ''));
     else renderHome();

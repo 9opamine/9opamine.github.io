@@ -13,27 +13,33 @@ precision highp float;uniform vec2 size,pointer;uniform float time,N,zone;unifor
 void main(){
  vec2 uv=gl_FragCoord.xy/size;uv.y/=zone;
  float up=clamp((uv.y-.46)/(1./zone-.46),0.,1.),there=1.-up*up*up*(up*(up*6.-15.)+10.);
- vec3 sky=mix(paper,mist,there),c=sky;
- float t=time*.21,x=(uv.x-.5)*clamp(size.x/size.y/zone,.68,2.1);
- for(int i=0;i<6;i++){
-  float k=float(i),phase=k*1.74+t*(.62+k*.13),u=x+pointer.x*(.022+k*.055);
-  float crest=.775-k*.135+.68*(.165*sin(u*3.4+phase)+.05*cos(u*5.7-phase*1.35))+.04*u+.012*sin(t*1.9+k*2.1)+pointer.y*k*.045;
-  float d=crest-uv.y,slope=.68*(.561*cos(u*3.4+phase)-.285*sin(u*5.7-phase*1.35))+.04;
-  float rib=114.*(u*.59+uv.y*.46+.079*sin(phase+u*3.1)+d*.31);
-  float tooth=pow(.5+.5*cos(rib*3.14),3.)*(1.-smoothstep(.24,1.4,fwidth(rib)));
-  float sun=smoothstep(-.52,.62,slope+.23*cos(phase+u*3.));
-  c*=1.-min(1.,.28+k*.3)*mix(vec3(.33,.25,.12),vec3(.5,.45,.35),N)*exp(-max(0.,-d)*24.);
-  float q=.35+.55*exp(-max(d,0.)*6.),far=smoothstep(0.,.26,d);
-  vec3 cool=mix(mix(vec3(.18,.33,.62),vec3(.56,.71,.88),q),mix(vec3(.010,.022,.085),vec3(.045,.085,.25),q),N);
-  vec3 lit=mix(mix(vec3(1.,.97,.885),vec3(.8,.87,.96),far),mix(vec3(.42,.54,.92),vec3(.13,.21,.52),far),N);
-  vec3 face=mix(cool,lit,.18+.82*sun);
-  face+=.1*(tooth-.28)*(.45+.55*sun)*mix(1.,.5,N);
-  face+=mix(vec3(.26,.205,.135),vec3(.10,.15,.30),N)*exp(-max(0.,d)*48.);
-  face=mix(face,mix(vec3(.97,.963,.944),vec3(.085,.13,.31),N),.4*(1.-k*.19));
-  // what is far stands in the haze, and the higher it rises the less of it is seen
-  face=mix(face,sky,max(0.,.42-k*.17)+(1.-there)*.8);
-  c=mix(c,face,smoothstep(-.0012,.0012,d));
+ vec3 sky=mix(paper,mist,there),c=vec3(0.),left=vec3(1.);
+ float wide=clamp(size.x/size.y/zone,.68,2.1),t=time*.21,x=(uv.x-.5)*wide;
+ // from the nearest hill to the farthest: what stands behind a hill is not counted at all. left: how much of what is behind is still seen
+ for(int i=5;i>=0;i--){
+  float k=float(i),phase=k*1.74+t*(.62+k*.13),u=x+pointer.x*(.022+k*.055),a=u*3.4+phase,b=u*5.7-phase*1.35;
+  float crest=.775-k*.135+.68*(.165*sin(a)+.05*cos(b))+.04*u+.012*sin(t*1.9+k*2.1)+pointer.y*k*.045;
+  float d=crest-uv.y,over=smoothstep(-.0012,.0012,d);
+  if(over>0.){
+   float slope=.68*(.561*cos(a)-.285*sin(b))+.04;
+   float rib=114.*(u*.59+uv.y*.46+.079*sin(phase+u*3.1)+d*.31),fine=114.*(abs(.59+.2449*cos(phase+u*3.1)+.31*slope)*wide/size.x+.15/(size.y*zone));
+   float tooth=pow(.5+.5*cos(rib*3.14),3.)*(1.-smoothstep(.24,1.4,fine));
+   float sun=smoothstep(-.52,.62,slope+.23*cos(phase+u*3.));
+   float q=.35+.55*exp(-max(d,0.)*6.),far=smoothstep(0.,.26,d);
+   vec3 cool=mix(mix(vec3(.18,.33,.62),vec3(.56,.71,.88),q),mix(vec3(.010,.022,.085),vec3(.045,.085,.25),q),N);
+   vec3 lit=mix(mix(vec3(1.,.97,.885),vec3(.8,.87,.96),far),mix(vec3(.42,.54,.92),vec3(.13,.21,.52),far),N);
+   vec3 face=mix(cool,lit,.18+.82*sun);
+   face+=.1*(tooth-.28)*(.45+.55*sun)*mix(1.,.5,N);
+   face+=mix(vec3(.26,.205,.135),vec3(.10,.15,.30),N)*exp(-max(0.,d)*48.);
+   face=mix(face,mix(vec3(.97,.963,.944),vec3(.085,.13,.31),N),.4*(1.-k*.19));
+   // what is far stands in the haze, and the higher it rises the less of it is seen
+   face=mix(face,sky,max(0.,.42-k*.17)+(1.-there)*.8);
+   c+=left*face*over;
+   if(over>=1.){left=vec3(0.);break;}
+  }
+  left*=(1.-over)*(1.-min(1.,.28+k*.3)*mix(vec3(.33,.25,.12),vec3(.5,.45,.35),N)*exp(-max(0.,-d)*24.));
  }
+ c+=left*sky;
  // the picture ends in one colour, the same that lies below the page
  float low=smoothstep(0.,.26,uv.y);
  c=mix(mist,c,low);
@@ -257,6 +263,8 @@ void main(){
       const gl = this.gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
       if (!gl) return;
       this.ok = true;
+      // again(): the page makes the hills anew when the card has come back
+      keepCard(canvas, () => { if (!this.ok) return false; this.end(); }, () => { if (this.again) this.again(); });
       const sh = new Shaders(gl, [[FULL, LAND, ['size', 'pointer', 'time', 'N', 'zone', 'paper', 'mist']], [FULL, SHOW, ['land', 'size']], [FIELD_V, FIELD_F, ['world']], [FULL, GEL, ['fields', 'land', 'size', 'world', 'fill', 'box', 'ink[0]', 'beads[0]', 'area[0]', 'warp[0]', 'count', 'clear']]]);
       canvas.style.visibility = 'hidden';
       const poll = () => { if (!this.ok) return; const made = sh.get(); if (made == null) this.poll = setTimeout(poll, 50); else if (made) still(() => { if (this.ok) this.begin(made); }); else this.end(); };
@@ -276,7 +284,6 @@ void main(){
       on(box, 'pointerleave', () => { this.hover = null; box.classList.remove('hot'); this.lampTo = LAMP; });
       for (const n of ['visibilitychange', 'cover']) on(document, n, () => this.go());
       on(document, 'theme', () => { if (this.ok && this.seen) this.draw(); });
-      on(canvas, 'webglcontextlost', e => { e.preventDefault(); this.end(); });
       this.io = new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.go(); }, { rootMargin: '60px' });
       this.ro = new ResizeObserver(() => { this.size(); if (this.seen) this.draw(); });
       // the letters greet the student once, when they come into sight
@@ -317,7 +324,7 @@ void main(){
       // letters need sharp edges, hills do not: the land is a smaller picture. It moves all the time, so it must be light
       const k = Math.min(small ? 1.6 : 2, window.devicePixelRatio || 1, Math.sqrt((small ? 1e6 : 1.7e6) / (w * h))) * (this.lean ? 0.7 : 1), cw = Math.round(w * k), ch = Math.round(h * k), lk = Math.min(1, Math.sqrt((small ? 0.36e6 : 0.72e6) * (this.lean ? 0.6 : 1) / (cw * ch)));
       this.zone = 1 - (parseFloat(getComputedStyle(this.host).paddingTop) || 0) / h;
-      if (this.c.width !== cw || this.c.height !== ch) {
+      if (!this.lw || this.c.width !== cw || this.c.height !== ch) {
         this.c.width = cw; this.c.height = ch;
         this.lw = Math.round(cw * lk); this.lh = Math.round(ch * lk);
         gl.bindTexture(gl.TEXTURE_2D, this.tl);

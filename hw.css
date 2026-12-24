@@ -16,6 +16,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-h{position:relative;z-index:2;border-radius:var(--rad);padding:12px 12px 24px}
 .hw-bg{position:absolute;z-index:-1;inset:0 0 auto;height:100%;border-radius:var(--rad)}
 .hw:not([data-end]) .hw-bg{background:none}
+.hw:not([data-end]) .hw-bg::before{content:none}
 .hw-t{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}
 .hw-z{display:grid;place-items:center;min-width:0}
 .hw-z .logo{display:none}

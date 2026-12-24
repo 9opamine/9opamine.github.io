@@ -20,11 +20,7 @@
 .sw i{display:inline-block;opacity:0}
 .st.in .sw i{opacity:1;animation:edge .62s calc(var(--k)*22ms) var(--ease) backwards}
 .land .st.fin .sw i{animation:none}
-@keyframes edge{from{opacity:0;filter:blur(3px);transform:translate3d(0,.22em,0)}}
-/* a phone: the same, only without the blur of every letter */
-@keyframes edge1{from{opacity:0;transform:translate3d(0,.26em,0)}}
-@media (max-width:899px),(max-height:500px){.st.in .sw i{animation-name:edge1}}
-.lean .st.in .sw i{animation-name:edge1}
+@keyframes edge{from{opacity:0;transform:translate3d(0,.26em,0)}}
 /* the first line answers to the pointer ("Kinetic Text" of Magic UI, MIT, see LICENSES.md) */
 @media (hover:hover){.kin .sw i{transition:font-weight .4s var(--ease)}
 .kin .sw i:hover{font-weight:700}

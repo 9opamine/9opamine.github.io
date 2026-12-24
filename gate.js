@@ -47,7 +47,6 @@ void main(){
     if (!this.setup()) return;
     this.ok = true;
     this.paint(colors, true);
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ok = false; });
     this.vis = () => { if (!document.hidden) this.start(); };
     document.addEventListener('visibilitychange', this.vis);
     this.start();
@@ -55,7 +54,9 @@ void main(){
   setup() {
     const gl = this.gl = this.c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return false;
+    this.ready = this.veil = false; this.fw = this.fh = 0;
     this.c.style.visibility = 'hidden';
+    keepCard(this.c, () => { if (!this.ok) return false; this.ok = this.on = false; this.gone = true; }, n => { if (!this.gone) return; this.gone = false; this.c = n; if (this.setup()) { this.ok = true; this.start(); } });
     this.sh = new Shaders(gl, [[Dither.VERT, Dither.FIELD, ['V', 'S', 'C', 'Q', 'T', 'LV', 'BL', 'Y']], [Dither.VERT, Dither.DOTS, ['F', 'V', 'P', 'I']]]);
     this.tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
