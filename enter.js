@@ -147,6 +147,7 @@ const Enter = {
     this.end = new AbortController();
     if (lit) { this.orb = lit.orb; this.orb.shift(-y); this.orb.mood(''); this.sized = true; }
     else this.orb = window.Glow ? new Glow($('#ent-l')) : null;
+    if (!this.orb) $('.ent').classList.add('nogl');
     const f = $('#ent-m'), s = { signal: this.end.signal };
     f.addEventListener('submit', () => this.send());
     // a tap on a button keeps the keyboard of the phone open
@@ -214,6 +215,8 @@ const Enter = {
   ask(o) {
     const run = this.run;
     return new Promise(ok => {
+      // the page has been left while the answer of the server was on its way
+      if (!run || !$('.ent')) return;
       const back = !!this.step, box = $('.ent'), was = back ? this.places() : null, full = o.full || '';
       this.old = was && { ...was, f: box.dataset.f, full: box.dataset.full || '', ask: box.classList.contains('en-ask'), low: box.dataset.low };
       const far = this.far = !!was && this.old.full !== full, q0 = (far || (was && this.old.f === 'hi')) && $('#ent-q').cloneNode(true);

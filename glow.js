@@ -201,7 +201,7 @@ void main(){
       this.zoom = 1;
       try { this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch {}
       const { gl } = this;
-      if (!gl) return;
+      if (!gl) { const b = this.box(); if (b) b.classList.add('nogl'); return; }
       this.sh = new Shaders(gl, [[VERT, FLOW, ['K', 'N', 'G', 'W'], ['p']], [VERT, FRAG, ['R', 'V', 'S', 'Q', 'W', 'T', 'DK', 'HIT', 'RUN', 'FL', 'P', 'L', 'F', 'A', 'B', 'C', 'D', 'sd', 'fd', 'wd', 'U', 'O', 'Y', 'G', 'Z', 'J', 'I'], ['p']]]);
       this.ok = true;
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.fail(); });
@@ -237,7 +237,7 @@ void main(){
     }
     // the page is told that the light is drawn, wherever in it the canvas stands now
     box() { return this.c.closest('.cab') || this.c.parentElement; }
-    fail() { this.stop(); this.ok = false; const b = this.box(); if (b) b.classList.remove('gl'); }
+    fail() { this.stop(); this.ok = false; const b = this.box(); if (b) { b.classList.remove('gl'); b.classList.add('nogl'); } }
     // x, y: the middle of the card, w, h, r: its size and corners; lx, ly: the middle of the glass from the middle of the card,
     // k: its size (0 hides it), mo: 1 when it is a ball; tl: how far a tongue of the card reaches out to the left, ta, tb: where it begins
     // and ends from above. All in CSS pixels

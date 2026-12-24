@@ -149,7 +149,10 @@ const Gate = {
   colours: t => Theme.now === 'dark' ? [[t.o[3], 0.42], [t.o[2], 0.85], [t.o[1], 1], [t.o[0], 1]] : [[t.o[3], 0.5], [t.o[1], 0.8], [t.o[2], 1], [t.o[2], 1]],
   // the sun takes the room that the words leave
   place() {
-    const W = window.innerWidth, H = window.innerHeight, m = $('#g-mid'), last = m && m.lastElementChild, top = Math.max(90, H - (last ? last.offsetTop + last.offsetHeight + m.offsetTop : H * 0.6) - 18), r = Math.min(W * 0.62, H * 0.42, top * 1.02);
+    const W = window.innerWidth, H = window.innerHeight;
+    // held sideways a phone has only a strip for it
+    if (lying()) return { x: W / 2, y: H + 8, w: W * 0.42, h: Math.max(46, H * 0.17), top: Math.max(46, H * 0.2), ball: 0 };
+    const m = $('#g-mid'), last = m && m.lastElementChild, top = Math.max(90, H - (last ? last.offsetTop + last.offsetHeight + m.offsetTop : H * 0.6) - 18), r = Math.min(W * 0.62, H * 0.42, top * 1.02);
     return { x: W / 2, y: H + r * 0.15, w: Math.max(r * 1.2, W * 0.4), h: r, top, ball: 0 };
   },
   open() {

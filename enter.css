@@ -220,7 +220,7 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 .en-ask .en-g{align-content:center}
 .otp i{height:60px;border-radius:18px;font-size:28px}
 .en-n:has(.en-n2){display:block;grid-area:f;align-self:end;margin:0;font-size:12.5px;line-height:1.35;letter-spacing:-.012em;text-align:center;color:var(--ink3)}
-.en-n1{display:none}
+.en-n .en-n1{display:none}
 .ent:has(.en-n2) .en-f{padding-bottom:14px}
 }
 @media (min-width:560px) and (max-height:259px){.ent .en-n{display:none!important}.ent:has(.en-n2) .en-f{padding-bottom:0}}
@@ -279,6 +279,9 @@ grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b 
 .ent[data-full] .en-x{margin:8px 0 0 8px}
 .ent[data-full] .en-q{padding-top:8px}
 .ent[data-full=mid] .en-q{padding:6px 10px 10px}
+/* the panel in the middle leaves the line of the buttons free; the last scene keeps more room for its title than for its button */
+.ent[data-full=mid]{grid-template-rows:minmax(58px,1fr) auto auto auto minmax(0,1fr)}
+.ent[data-full=end]{grid-template-rows:minmax(0,1fr) auto 73px}
 .ent[data-full=end] .en-q{padding:0 24px}
 .ent[data-full=end] .en-d{--h:44.8px;justify-self:center;width:231px;padding:0 0 12px}
 .ent[data-full=end] .en-go{font-size:14.5px}

@@ -94,7 +94,9 @@ const Today = {
     if (!dailyHere()) return this.wait('rep', '\u00a0');
     const lv = courseLevel() || 'A1', x = dailyOf(lv), d = Math.floor(day0(Date.now()) / DAY) + 180;
     let y = x;
-    for (let i = 1; i < 9 && (y.k === x.k || y.k === 't' || y.en === x.en); i++) y = dailyOf(lv, d + i);
+    // a low screen has a small tile: only what is short stands in it
+    const long = z => lying() && (z.k === 'f' || z.en.length > 18 || z.ru.length + z.line.length > 50);
+    for (let i = 1; i < 60 && (y.k === x.k || y.k === 't' || y.en === x.en || long(y)); i++) y = dailyOf(lv, d + i);
     return `<section class="ds-t" data-c="rep" data-k="${y.k}"><h2>${DAILY_KIND[y.k]}</h2>${this.tools(y)}${this.words(y)}</section>`;
   },
 
