@@ -143,11 +143,11 @@ const nearest = (said, all) => all.map(x => weigh(said, x)).reduce((a, b) => b.n
 // before it, the word, what is after it; no: the forms that are wrong there. null: it is not the whole sentence
 function inPlace(said, q, no = []) {
   const lo = q.a.length, hi = lo + q.en.length, B = wordsIn(q.a + q.en + q.z), A = wordsIn(said, B), at = B.map(x => x.b > lo && x.a < hi), n = at.filter(Boolean).length, from = at.indexOf(true), to = from + n;
-  if (A.length < n + 2 || !n) return null;
+  if (A.length < Math.min(n + 2, B.length) || !n) return null;
   const P = common(A, B, (x, y) => sameKey(x.k, y.k)), was = P.filter(p => p[1] < from).pop(), next = P.find(p => p[1] >= to);
   if (!was && !next) return null;
   const i = was ? was[0] + 1 : 0, j = next ? next[0] : A.length, held = P.filter(p => p[1] >= from && p[1] < to), rest = A.slice(i, j).filter((_, k) => !held.some(p => p[0] === i + k)), bad = new Set(no.flatMap(w => wordsIn(w).map(x => x.k)));
-  const ok = held.length === n && !rest.some(x => bad.has(x.k)) && rest.length <= (next ? next[1] : B.length) - (was ? was[1] + 1 : 0) - n + 1, x = A[i] && i < j ? A[i] : A[j], end = said.trimEnd().length;
+  const ok = held.length === n && !rest.some(x => bad.has(x.k)) && rest.length <= (next ? next[1] : B.length) - (was ? was[1] + 1 : 0) - n, x = A[i] && i < j ? A[i] : A[j], end = said.trimEnd().length;
   return { right: q.en, ok, n: ok ? 0 : 1, slips: 0, less: 0, more: 0, lost: [], order: false, slip: !ok && n === 1 && rest.length === 1 && slip(rest[0].k, B[from].k), marks: ok ? [] : i < j ? rest.map(y => ({ a: y.a, b: y.b, m: 'wave' })) : [x ? { a: Math.max(0, x.a - 1), b: x.a || 1, m: x.a ? 'gap' : 'ins' } : { a: end, b: end + 1, m: 'end' }] };
 }
 const isWord = x => !/\s/.test(String(x).trim());
@@ -160,3 +160,17 @@ function faultText(r, word) {
   if (r.more && r.more === r.n) return r.n > 1 ? 'Есть лишние слова. Они отмечены.' : 'Одно слово лишнее. Оно отмечено.';
   return r.n > 3 ? 'Пока не так. Проверь отмеченные места.' : 'Почти. Проверь отмеченное место.';
 }
+// what can be written by ear in one way only: no addresses, numbers of phones, names letter by letter
+const heardWell = x => !/[@\d]|\b(?:dot|at)\s+(?:com|example)\b|\b[b-hj-z]\b(?!['’])/i.test(x) && !/(?:\b[A-Za-z]-){2}/.test(x);
+// «In the morning I drink tea» and «I drink tea in the morning» are the same: words of time may stand at either end of a sentence, and so may
+// its smaller part: «If it rains, we'll stay» and «We'll stay if it rains»
+const WHEN = "(?:yesterday|today|tomorrow|tonight|now|one day|(?:yesterday|tomorrow|this|last|next|every|on) (?:morning|afternoon|evening|night|day|week|weekend|month|year|summer|winter|spring|autumn|(?:mon|tues|wednes|thurs|fri|satur|sun)days?)|at (?:night|noon|midnight|the weekend|weekends|\\w+ o['’]clock|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve))|in (?:the (?:morning|afternoon|evening|summer|winter|spring|autumn)|summer|winter|spring|autumn|january|february|march|april|may|june|july|august|september|october|november|december)|(?:after|before) (?:lunch|dinner|breakfast|work|school)|(?:an?|two|three|five|ten|many|\\w+) (?:minutes?|hours?|days?|weeks?|months?|years?) ago)";
+const WHEN_A = new RegExp(`^(${WHEN}),? (.+)$`, 'i'), WHEN_Z = new RegExp(`^(.+?),? (${WHEN})$`, 'i'), PART = '(?:if|when|because|unless|although|though|while|as soon as|before|after|until)', PART_A = new RegExp(`^(${PART} [^,]+), ([^,]+)$`, 'i'), PART_Z = new RegExp(`^([^,]+?),? ((?:if|when|because|unless|although|though|while|as soon as) .+)$`, 'i');
+// one order only: «The meeting is on Monday», «It is late now», «I don't know if he is here», «He talks as if he owned the place», «Now is the time»
+const FIXED = /^(?:it|today|tomorrow|yesterday)\b|^(?:is|are|was|were|has|have|will|can|does|do|did)\b|\b(?:is|are|was|were|am|be|know|knows|knew|ask|asks|asked|wonder|wondered|sure|tell|told|say|said|see|remember|doubt|like|love|hate|means|goal)(?: \w+)?$|\b(?:goal is|means) |\b(?:as|the|an?|even|only|just|that's|and|or|but|of|to|for|with|day|days|time|moment|year|reason|see if)$/i;
+function turnedOf(en) {
+  const x = en.replace(/[.!…]+$/, ''), a = PART_A.exec(x) || WHEN_A.exec(x), b = a ? null : WHEN_Z.exec(x) || PART_Z.exec(x), [first, rest] = a ? [a[2], a[1]] : b ? [b[2], b[1]] : [];
+  return !first || /[?–]/.test(en) || (a ? /^(?:is|are|was|were)\b/i.test(first) : FIXED.test(rest) || /,/.test(rest)) ? [] : [`${first} ${rest}`];
+}
+// every way a sentence may be said: its own, the ones known to be right too, the same with its time at the other end
+const waysOf = q => { const L = [q.en, ...arrOf(q.also)]; return [...L, ...L.flatMap(turnedOf)]; };

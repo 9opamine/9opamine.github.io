@@ -662,7 +662,7 @@ const PlanPage = {
     return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [go, ...(hasTheory(x) ? [{ x: 'Теория', act: 'theory', v: x.key }] : []), ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Практика', act: 'test', v: '=' + x.key }] : [])] };
   },
   // a check that has been left
-  left(h) { const n = h.qs.length - h.list.length; return `Осталось ${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')} из\u00a0${h.qs.length}`; },
+  left(h) { const n = h.qs.length - halfDone(h); return `Осталось ${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')} из\u00a0${h.qs.length}`; },
   // when what is closed opens
   when(x) {
     const s = this.st, m = this.groups.find(m => m.key === this.mod);

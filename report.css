@@ -1,6 +1,6 @@
 /* The results of a lesson: a page in the frame of a student (cab.css). In the light stands the score or the level, beside it or
    under it the list: what the teacher says, the mistakes, the new words. */
-.cab:is([data-s=rep],[data-s=test]){--ph:min(56svh,440px)}
+.cab:is([data-s=rep],[data-s=test]){--ph:clamp(376px,56svh,440px)}
 /* the score: a ring of as many parts as there were tasks, the right ones are dark, and how many of them in the middle */
 .rc-o{display:grid;place-items:center;width:100%;height:100%;min-height:0}
 .rc-o>*{grid-area:1/1}

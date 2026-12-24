@@ -58,7 +58,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw[data-kb] .hw-p{padding-bottom:8px}
 
 /* ---------- the list: on a phone it lies in the light ---------- */
-.hw-l{position:absolute;z-index:4;left:var(--m);right:var(--m);top:calc(var(--m) + var(--sat) + 84px);max-height:calc(100% - 2*var(--m) - var(--sat) - var(--sab) - 98px);padding:0 12px;overflow:hidden auto;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+.hw-l{position:absolute;z-index:4;left:var(--m);right:var(--m);top:calc(var(--m) + var(--sat) + 84px);max-height:calc(100% - 2*var(--m) - var(--sat) - var(--sab) - 98px);padding:0 12px;overflow:hidden auto;-webkit-mask:linear-gradient(#0000,#000 12px calc(100% - 12px),#0000);mask:linear-gradient(#0000,#000 12px calc(100% - 12px),#0000);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
 .hw-l header{display:none}
 .hw-l ol{position:relative;list-style:none;margin:0;padding:0}
 .hw-l li[data-i]{position:relative}
@@ -92,6 +92,8 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 :is(.hw-a,.hw-g,.hw-m,.hw-f){transition:opacity .22s}
 .hw[data-look=a][data-list] .hw-bg{background:var(--zb)}
 .hw[data-list] [data-act=hw-hint],.hw[data-full] [data-act=hw-hint],.hw[data-end] [data-act=hw-hint]{opacity:0;pointer-events:none}
+.hw[data-strict] [data-act=hw-hint]{visibility:hidden}
+.hq[data-skip]>:not(.hq-n){opacity:.38}
 
 /* the first look on a phone: the sheet is the whole page */
 @media not all and (min-width:900px) and (min-height:520px){.hw[data-look=a]{background:var(--zb)}.hw[data-look=a][data-list] .hw-bg{background:var(--k1)}}
@@ -170,7 +172,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hf.end .hf-m{color:var(--yes)}
 .hf.end .hf-u{opacity:0}
 .hf.end.no .hf-m{color:rgb(from var(--ink) r g b/.4)}
-.hf.end.was .hf-m{color:rgb(from var(--ink) r g b/.4)}
+.hf.end.mend .hf-m{color:rgb(from var(--ink) r g b/.4)}
 .hf.end b{font-weight:600;color:var(--yes)}
 .hf.end s,.hq-e s{text-decoration-color:var(--not);text-decoration-thickness:.07em;color:rgb(from var(--ink) r g b/.4)}
 .hf-w.end .hf-m{min-width:0!important;padding:0}
@@ -315,7 +317,9 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hk-l{display:grid;gap:calc(13px*var(--z));list-style:none;margin:0;padding:0}
 .hk-l li{font-size:calc(24px*var(--z));line-height:1.24;font-weight:480;letter-spacing:-.036em;text-wrap:balance;transition:color .45s,opacity .45s}
 .hk-l .far{opacity:.3}
-.hk-l .was{opacity:.45}
+.hk-l .past{opacity:.45}
+/* nothing was written there */
+.hf-l.end.no:has(.hf-m:empty){display:none}
 .hk .hq-n p{margin-top:22px}
 .hw:has([data-st=on]) .hk .hq-n p{font-size:24px;font-weight:480;color:var(--ink);font-variant-numeric:tabular-nums}
 
@@ -436,12 +440,12 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-a.long h2{font-size:calc(38*var(--u))}
 .hw-a.xl h2{font-size:calc(28*var(--u))}
 /* the list of the tasks */
-.hw-l{left:var(--dk);right:auto;top:0;bottom:0;width:var(--cl);max-height:none;padding:calc(38*var(--u)) calc(22*var(--u)) calc(26*var(--u)) calc(10*var(--u));display:grid;grid-template-rows:auto minmax(0,1fr) auto;visibility:visible;opacity:1;pointer-events:auto;overflow:hidden}
+.hw-l{left:var(--dk);right:auto;top:0;bottom:0;width:var(--cl);max-height:none;-webkit-mask:none;mask:none;padding:calc(38*var(--u)) calc(22*var(--u)) calc(26*var(--u)) calc(10*var(--u));display:grid;grid-template-rows:auto minmax(0,1fr) auto;visibility:visible;opacity:1;pointer-events:auto;overflow:hidden}
 .hw-l header{display:block;padding:0 calc(10*var(--u)) calc(30*var(--u))}
 .hw-l h1{font-size:calc(25*var(--u));line-height:1.1;font-weight:600;letter-spacing:-.045em}
 .hw-l header p{margin-top:calc(9*var(--u));font-size:calc(16*var(--u));line-height:1.3;letter-spacing:-.02em;color:rgb(from var(--ink) r g b/.54);text-wrap:balance}
-.hw-l ol{align-self:start}
-.hw-l button{grid-template-columns:calc(24*var(--u)) minmax(0,1fr) calc(20*var(--u));column-gap:calc(6*var(--u));height:min(calc(54*var(--u)),(100vh - 260*var(--u))/9);padding:0 calc(10*var(--u))}
+.hw-l ol{align-self:stretch;align-content:start;overflow:hidden auto;scrollbar-width:none}
+.hw-l button{grid-template-columns:calc(24*var(--u)) minmax(0,1fr) calc(20*var(--u));column-gap:calc(6*var(--u));height:clamp(32*var(--u),(100vh - 252*var(--u))/max(9,var(--n,9)),54*var(--u));padding:0 calc(10*var(--u))}
 .hw-l li i{font-size:calc(14*var(--u))}
 .hw-l li b{font-size:calc(19*var(--u))}
 .hw-l li:not(.ok) button:not([aria-current]) b{color:rgb(from var(--ink) r g b/.5);transition:color .25s}

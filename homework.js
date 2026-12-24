@@ -86,8 +86,6 @@ function ownWork(rep) {
     text: { topic, plan: [], use: words.slice(0, 4).map(w => w.en), min: MIN_WORDS[rep.level] || 60 },
     talk: { topic: `Расскажи вслух, о чём был урок «${nameOf(rep)}», и приведи примеры из своей жизни.`, plan: ['Что нового было на уроке', 'Где это пригодится', 'Два примера о себе', 'Что пока трудно'] }, life: null };
 }
-// what can be written by ear in one way only: no addresses, numbers of phones, names letter by letter
-const heardWell = x => !/[@\d]|\b(?:dot|at)\s+(?:com|example)\b|\b[b-hj-z]\b(?!['’])/i.test(x) && !/(?:\b[A-Za-z]-){2}/.test(x);
 
 // ---------- which tasks, and in which order ----------
 // The sets follow each other from one homework to the next, two tasks of a kind of work do not stand side by side. 'fix' is one's own mistakes; when
@@ -108,16 +106,13 @@ function layWork(rep, m, before = null) {
   const mod = ls && typeof BANK !== 'undefined' && BANK[lv] ? MODS[lv].find(x => x.list.some(y => y.key === rep.key)) : null, had = mod ? mod.list.slice(0, mod.list.findIndex(y => y.key === rep.key)).filter(y => S.know[y.key]).reverse() : [];
   const pool = mod ? [...drawn(rep.key, 99), ...had.slice(0, 3).flatMap(y => mixUp(drawn(y.key, 99)).slice(0, 3))].map(([key, i]) => ({ key, x: bankOf(key).list[i] })) : [], used = new Set(), tipHere = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
   const take = (k, n) => { const out = []; for (const y of pool) { if (out.length === n) break; if (used.has(y) || !kindsOf(y.x, voice).includes(k)) continue; used.add(y); out.push(y); } return out; };
-  const line = (x, right, wrong, ru, tip) => { const o = mixUp([right, ...wrong]); return { a: x.a, z: x.z, o, r: o.indexOf(right), ru, ...(tip ? { tip } : {}) }; };
-  const pieces = (en, extra = []) => { let w; const W = bitsOf(en).map((x, i) => i || /^(?:I|I['’]\w+)$/.test(x) || NAMES_IN.test(x) ? x : x[0].toLowerCase() + x.slice(1)); do w = mixUp([...W, ...extra]); while (W.length > 1 && w.slice(0, W.length).join(' ') === W.join(' ')); return w; };
-  // a sentence of the bank with one of its wrong words in it, and where they stand
-  const two = (key, x) => { const bad = mixUp(slipsOf(x))[0], said = saidWith(x, bad), en = saidWith(x), from = said.slice(0, said.length - x.z.length - bad.length).split(' ').length - 1; return { said, en, at: [from, from + bad.split(' ').length, en.split(' ').slice(from, from + x.o[0].split(' ').length).join(' ')], ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) }; };
+  const line = (x, right, wrong, ru, tip) => ({ ...pickLine(x, right, wrong), ru, ...(tip ? { tip } : {}) });
   const MAKE = {
     gap: () => { const b = take('pick', 3).map(({ key, x }) => line(x, x.o[0], x.o.slice(1, 3), x.ru, tipHere(key))); return { q: [...b, ...m.gap.map(x => ({ ...line(x, x.right, x.wrong, x.ru, x.tip), m: 1 }))].slice(0, mod ? 3 : 4) }; },
     form: () => ({ q: take('type', 3).map(({ key, x }) => ({ a: x.a, z: x.z, en: x.o[0], b: baseOf(x), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })) }),
-    spot: () => ({ q: [...take('spot', 3).map(({ key, x }) => two(key, x)), ...m.spot].slice(0, 3) }),
+    spot: () => ({ q: [...take('spot', 3).map(({ key, x }) => ({ ...faultLine(x, mixUp(slipsOf(x))[0]), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })), ...m.spot].slice(0, 3) }),
     fix: () => ({ q: m.fix.map(x => ({ ...x, w: oneWrong(x.said, x.en) ? 1 : 0 })) }),
-    build: () => ({ q: [...m.build, ...take('build', 2).map(({ x }) => ({ en: saidWith(x), ru: x.ru, extra: [] }))].slice(0, 2).map(x => ({ en: x.en, ru: x.ru, w: pieces(x.en, x.extra), ...(x.tip ? { tip: x.tip } : {}) })) }),
+    build: () => ({ q: [...m.build, ...take('build', 2).map(({ x }) => ({ en: saidWith(x), ru: x.ru, extra: [] }))].slice(0, 2).map(x => ({ en: x.en, ru: x.ru, w: piecesOf(x.en, x.extra), ...(x.tip ? { tip: x.tip } : {}) })) }),
     // both ways: two are written in English, one is understood
     trans: () => { const a = [...m.trans, ...take('build', 2).map(({ x }) => ({ ru: x.ru, en: saidWith(x), also: [] }))], b = m.back.map(x => { const o = mixUp([x.ru, ...x.wrong]); return { en: x.en, o, r: o.indexOf(x.ru) }; }); return { q: b.length ? [a[0], b[0], a[1]].filter(Boolean) : a.slice(0, 3) }; },
     tf: () => {
@@ -163,7 +158,6 @@ function apart(L) {
   }
   return [...out, ...end];
 }
-const NAMES_IN = /^(?:Tom|Anna|Mia|Max|Joe|Nina|Grandpa|English|Russian|Russia|Moscow|London|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|June|July|August|September|October|November|December|[A-Z]{2,}|I)(?:['’]s)?$/;
 const holesOf = lines => [...lines.join(' ').matchAll(HOLE)].map(m => ({ en: m[1].trim(), ...(m[2] ? { c: m[2].trim() } : {}) }));
 // how many words two sentences have in common: the nearer, the harder to tell them apart
 const near = (a, b) => { const A = new Set(norm(a).split(/\s+/)); return norm(b).split(/\s+/).filter(x => A.has(x)).length; };
@@ -265,7 +259,7 @@ function workPaper(rep) {
       kept();
     },
     ask: (T, L, x) => { const q = L.q || T.q[0], h = hardOf(T, L.q ? L.i : L.now || 0) || {}; return askText('help', { level: rep.level, task: PAPER[T.k].ask instanceof Function ? 'Fill the gaps of a story' : PAPER[T.k].ask, ru: h.ru || '', said: q.said || '', answer: h.en || '', mine: '', ask: x }).then(r => String(r || '').trim().slice(0, 400)); },
-    mine: (P, L) => mineOk(P, L, rep),
+    mine: (P, L) => mineOk(P, L, x => rep.hwk.doubt.push(x)),
     close: () => { if (inside()) Cab.open('work'); else renderHome(); },
     end: P => workEnd(P),
     review: P => P.open('cap'),
@@ -304,7 +298,8 @@ function wordMet(en, ru, ex, how, rep) {
   stepBox(d, how === 1);
 }
 // the student is sure that another translation is right too: the text model decides, or later the teacher
-async function mineOk(P, L, rep) {
+// doubt: what is written down when nobody could answer; without it the line stays as it is. → the sentence that is right too
+async function mineOk(P, L, doubt) {
   // a word in a sentence is judged together with it
   const q = L.q, said = L.said, me = P.at, one = P.T.k === 'gap', right = one ? q.o[q.r] : q.en, all = one || P.T.k === 'form' ? x => inPlace(x, { a: q.a, z: q.z, en: right }) ? x : saidOf(q, x) : x => x;
   if (!said) return;
@@ -313,8 +308,11 @@ async function mineOk(P, L, rep) {
   try { r = JSON.parse(await askText('own', { ru: q.ru || 'The student corrects a sentence', en: all(right), said: all(said) })); } catch {}
   if (paperNow !== P || P.at !== me) return;
   if (r && r.right === false) return P.note(L, txt(String(r.why || 'Здесь всё-таки есть ошибка.').slice(0, 240)), 'no');
-  if (!r || r.right !== true) rep.hwk.doubt.push({ ru: q.ru || all(right), said: all(said) }); else if (one) q.r = q.o.indexOf(said); else q.also = [...arrOf(q.also), said];
-  P.pardon(L, said, r ? '' : 'Оставим этот вариант преподавателю: он ответит на уроке.');
+  const sure = !!r && r.right === true;
+  if (!sure && !doubt) return P.note(L, `Сейчас не получилось проверить. Попробуй ещё раз.${P.mineBtn(L)}`, 'no');
+  if (!sure) doubt({ ru: q.ru || all(right), said: all(said) }); else if (one) q.r = q.o.indexOf(said); else q.also = [...arrOf(q.also), said];
+  P.pardon(L, said, sure ? 'Да, так тоже верно.' : 'Оставим этот вариант преподавателю: он ответит на уроке.');
+  return sure ? all(said) : '';
 }
 
 // ---------- a text about oneself ----------
@@ -408,7 +406,7 @@ PAPER.text = {
       x.t = (x.t || 0) + 1;
       if (r.ok) { x.st = x.t > 1 ? 2 : 1; Hf.end(f, esc(c.now), 'ok'); }
       else if (x.t < 2) { left++; f.dataset.was = Hf.val(f); Hf.mark(f, r.marks.length ? r.marks : [{ a: 0, b: Hf.val(f).length, m: 'wave' }]); shakeIt(f); }
-      else { x.st = 3; Hf.end(f, `<b>${esc(c.now)}</b>`, 'was'); }
+      else { x.st = 3; Hf.end(f, `<b>${esc(c.now)}</b>`, 'mend'); }
       if (li && x.st) li.classList.add('ok');
     }
     if (st.fixes.every(f => f.st)) st.ok = true;
@@ -518,7 +516,7 @@ PAPER.talk = {
     P.paint();
   },
   ring(P, x) { const c = $('.hw-br circle+circle', P.a); if (c) c.style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, x))); },
-  line(P, i) { [...P.w.querySelectorAll('.hk-l li')].forEach((x, n) => { x.className = n === i ? 'on' : n < i ? 'was' : 'far'; if (n === i) P.see(x); }); },
+  line(P, i) { [...P.w.querySelectorAll('.hk-l li')].forEach((x, n) => { x.className = n === i ? 'on' : n < i ? 'past' : 'far'; if (n === i) P.see(x); }); },
   go(P) { const s = this.k.st; if (s === 'done' || s === 'free') return this.end(P); this.press(P); },
   hint(P) { this.tell(P, 'Говори просто: по две-три фразы на каждый пункт. Ошибаться можно.'); },
   async press(P, again) {
