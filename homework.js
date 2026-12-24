@@ -270,7 +270,7 @@ function wordMet(en, ru, ex, how, rep) {
 // the student is sure that another translation is right too: the text model decides, or later the teacher
 async function mineOk(P, L, rep) {
   // a word in a sentence is judged together with it
-  const q = L.q, said = L.said, me = P.at, all = P.T.k === 'form' ? x => saidOf(q, x) : x => x;
+  const q = L.q, said = L.said, me = P.at, all = P.T.k === 'form' ? x => inPlace(x, q) ? x : saidOf(q, x) : x => x;
   if (!said) return;
   P.note(L, thinkHTML('Проверяю твой вариант'));
   let r = null;
@@ -557,7 +557,7 @@ PAPER.talk = {
 // one sheet to read: the result, the phrases that were hard, the text, a phrase for life
 PAPER.cap = {
   name: 'Разбор', own: true, min: 0, flat: () => true,
-  title(P) { const w = P.o.rep.hwk, s = w.sum; return [s.all ? `С\u00a0первого раза ${s.ok}\u00a0из\u00a0${s.all}` : 'Всё готово', s.ok === s.all ? 'Каждый ответ был верным сразу' : s.ok >= s.all * 0.8 ? 'Тема усвоена, осталось закрепить несколько мест' : 'Основа есть, трудные места разберём на\u00a0уроке']; },
+  title(P) { const w = P.o.rep.hwk, s = w.sum; return [s.all ? `С\u00a0первого\u00a0раза ${s.ok}\u00a0из\u00a0${s.all}` : 'Всё готово', s.ok === s.all ? 'Каждый ответ был верным сразу' : s.ok >= s.all * 0.8 ? 'Тема усвоена, осталось закрепить несколько мест' : 'Основа есть, трудные места разберём на\u00a0уроке']; },
   open(P) {
     const { rep } = P.o, w = rep.hwk, st = w.st.text || {}, hard = arrOf(w.hard).slice(0, 8), t = teacherOf(rep);
     w.read = true;

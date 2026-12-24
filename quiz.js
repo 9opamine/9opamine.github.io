@@ -5,7 +5,8 @@
 // practice the question comes back at the end.
 
 // ---------- the bank ----------
-// @lesson, ! its rule in a sentence or two, then sentences: before [right|wrong|wrong] after=in Russian. A dash among the options: no word at all
+// @lesson, ! its rule in a sentence or two, then sentences: before [right|wrong|wrong] after=in Russian. A dash among the options: no word at all.
+// ~wrong: the sentence with it is English too, only not the best one or not what the Russian line says. It stands among the options and makes no «mistake to find»
 const BANK = {}, NAMES = new Set();
 function bank(lv, text) {
   const L = BANK[lv] = {};
@@ -15,7 +16,7 @@ function bank(lv, text) {
     else if (l[0] === '!') x.tip = l.slice(1).trim();
     else if (l.trim()) {
       const at = l.lastIndexOf('='), m = /^(.*?)\[([^\]]*)\](.*)$/.exec(l.slice(0, at));
-      x.list.push({ a: m[1], o: m[2].split('|'), z: m[3], ru: l.slice(at + 1).trim() });
+      x.list.push({ a: m[1], o: m[2].split('|').map(w => w.replace('~', '')), z: m[3], ru: l.slice(at + 1).trim(), soft: m[2].split('|').filter(w => w[0] === '~').map(w => w.slice(1)) });
       for (const w of l.slice(0, at).matchAll(/[a-z,]\s([A-Z][a-z]+)/g)) NAMES.add(w[1]);
     }
   }
@@ -41,7 +42,7 @@ function baseOf(x) {
 }
 const ARTS = /^(?:an?|the)$/i, LOOSE = /\b(?:sometimes|usually|often|really|also|too|only|even|still|again|now|soon|here|there|together|probably|maybe|perhaps|recently|actually|already|just|today|tomorrow|yesterday|tonight|and|or|but)\b|ly\b/i;
 // a wrong form that can be seen in the sentence: an article in the place of another one is no clear mistake, another way to write the right one is none
-const slipsOf = x => x.o.slice(1).filter(w => w !== '–' && w.split(' ').length < 4 && !(ARTS.test(w) && ARTS.test(x.o[0]) && /^the$/i.test(w + x.o[0].replace(/^an?$/i, ''))) && !(ARTS.test(x.o[0]) && /^the$/i.test(x.o[0])) && !weigh(saidWith(x, w), saidWith(x)).ok);
+const slipsOf = x => x.o.slice(1).filter(w => w !== '–' && !x.soft.includes(w) && w.split(' ').length < 4 && !(ARTS.test(w) && ARTS.test(x.o[0]) && /^the$/i.test(w + x.o[0].replace(/^an?$/i, ''))) && !(ARTS.test(x.o[0]) && /^the$/i.test(x.o[0])) && !weigh(saidWith(x, w), saidWith(x)).ok);
 function kindsOf(x, voice) {
   const en = saidWith(x), n = en.split(' ').length, plain = !/^–|[«»“”():;/]/.test(en), names = en.split(/[^A-Za-z]+/).some(w => NAMES.has(w)), b = baseOf(x);
   return ['pick', b && b !== x.o[0].toLowerCase() ? 'type' : '',

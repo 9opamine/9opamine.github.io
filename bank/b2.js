@@ -37,7 +37,7 @@ My first impression [turned out|turned off|turned in] to be wrong.=Моё пер
 He made a good impression [on|to|at] everyone.=Он произвёл на всех хорошее впечатление.
 @mystery
 ! Something odd about – что-то странное в чём-то.
-There's something odd [about|with of|in] this story.=В этой истории есть что-то странное.
+There's something odd [about|with of|at] this story.=В этой истории есть что-то странное.
 It can't just be a [coincidence|coincide|chance of].=Это не может быть просто совпадением.
 Nobody has ever been able to [explain|explaining|explained] it.=Никто так и не смог это объяснить.
 The ship vanished without a [trace|track of|step].=Корабль исчез без следа.
@@ -47,7 +47,7 @@ It doesn't [make|do|have] any sense.=В этом нет никакого смы�
 Could you tell me about a time [when|which|what] you failed?=Расскажите о случае, когда у вас что-то не получилось.
 I had to [deal with|deal|deal on] a difficult client.=Мне пришлось работать со сложным клиентом.
 As a [result|resulting|reason], we kept the contract.=В результате мы сохранили контракт.
-What would you have done [differently|different|in difference]?=Что бы вы сделали иначе?
+What would you have done [differently|~different|in difference]?=Что бы вы сделали иначе?
 I took [responsibility|responsible|the response] for the mistake.=Я взял на себя ответственность за ошибку.
 @narr
 ! Фон – was doing, событие – did, раньше – had done, долго до этого – had been doing.
@@ -96,7 +96,7 @@ We were stuck in [traffic|a traffic|the traffics] for hours.=Мы часами �
 ! Вот тогда-то – And that's when…
 And that's [when|then|which] she realised who he was.=И тут она поняла, кто он.
 Little by [little|a little|few], the truth came out.=Понемногу правда вышла наружу.
-There was no [sign|sight|signal] of him anywhere.=Его нигде не было видно.
+There was no [sign|mark|signal] of him anywhere.=Его нигде не было видно.
 It was [not until|until not|only not] midnight that he came back.=Он вернулся только в полночь.
 I didn't see that [coming|come|to come]!=Такого я не ожидал!
 @fut-perf
@@ -120,9 +120,9 @@ In an hour he'll have been [sleeping|slept|sleep] for twelve hours!=Через �
 @about-to
 ! About to – вот-вот, due to – по расписанию, bound to – наверняка, likely to – скорее всего.
 The meeting is about [to start|starting|start].=Совещание вот-вот начнётся.
-The plane is [due|about|bound] to land at 5.40.=Самолёт должен приземлиться в 5.40.
+The plane is [due|~about|~bound] to land at 5.40.=Самолёт должен приземлиться в 5.40.
 He's [bound|due of|about] to find out sooner or later.=Рано или поздно он точно узнает.
-I was just [about to|due to|bound to] call you!=Я как раз собирался тебе позвонить!
+I was just [about to|~due to|~bound to] call you!=Я как раз собирался тебе позвонить!
 Prices are likely [to go|going|go] up.=Цены, скорее всего, вырастут.
 The baby is due [in|on|at] March.=Ребёнок должен родиться в марте.
 She's [unlikely|not probably|improbable] to change her mind.=Вряд ли она передумает.
@@ -132,12 +132,12 @@ Floods are becoming more [frequent|frequently|often].=Наводнения ст�
 Temperatures have risen [by|on|at] two degrees.=Температура выросла на два градуса.
 We must cut carbon [emissions|emission of|emits].=Мы должны сократить выбросы углерода.
 The storm caused serious [damage|damages|damaging].=Буря причинила серьёзный ущерб.
-Solar energy is a good alternative [to|for|of] coal.=Солнечная энергия – хорошая альтернатива углю.
+Solar energy is a good alternative [to|from|of] coal.=Солнечная энергия – хорошая альтернатива углю.
 @risk
 ! Стоит риска – worth the risk, worth taking.
 It's a risk worth [taking|to take|take].=На этот риск стоит пойти.
 I'd rather play it [safe|safely|sure].=Я бы лучше не рисковал.
-Don't take any [chances|chance of|risk].=Не рискуй.
+Don't take any [chances|chance of|luck].=Не рискуй.
 What's the worst that could [happen|happened|to happen]?=Что в худшем случае может случиться?
 We took everything [into account|in count|on account].=Мы всё учли.
 @goals
@@ -187,7 +187,7 @@ If only I [had|have|would have] listened to you!=Если бы только я �
 ! Большинство запаниковало бы – Most people would have panicked.
 Most people would have [panicked|panic|panicking].=Большинство людей запаниковало бы.
 They managed to [survive|surviving|survived] for a week in the jungle.=Они сумели продержаться неделю в джунглях.
-I was scared to [death|die|dead].=Я испугался до смерти.
+I was scared to [death|dying|dead].=Я испугался до смерти.
 He was [devastated|devastating|devastate] when he heard the news.=Он был раздавлен, когда услышал эту новость.
 Whatever you do, don't [panic|panicking|to panic].=Что бы ни случилось, не паникуй.
 @regret
@@ -217,7 +217,7 @@ You could at least have [said|say|saying] sorry!=Ты мог бы хотя бы 
 I [ought to have|ought have|ought to has] called you.=Мне следовало тебе позвонить.
 @rather
 ! Would rather do – сам предпочитаю, would rather you did – хочу от другого. Had better do – лучше бы.
-I'd rather you [didn't smoke|don't smoke|not smoke] here.=Я бы предпочёл, чтобы ты здесь не курил.
+I'd rather you [didn't smoke|don't smoke|won't smoke] here.=Я бы предпочёл, чтобы ты здесь не курил.
 I'd rather [stay|to stay|staying] at home tonight.=Сегодня вечером я бы лучше остался дома.
 You'd better [not tell|don't tell|not to tell] her.=Лучше ей не говори.
 We'd prefer [to pay|pay|paid] by card.=Мы бы предпочли заплатить картой.
@@ -242,7 +242,7 @@ I didn't mean to [upset|be upset|upsetting] you.=Я не хотел тебя р�
 He lost his [temper|temperature|nerve of] and left.=Он вышел из себя и ушёл.
 @body
 ! Скрестить руки – fold your arms, смотреть в глаза – make eye contact.
-He folded his [arms|hands|elbows] and said nothing.=Он скрестил руки на груди и промолчал.
+He folded his [arms|shoulders|elbows] and said nothing.=Он скрестил руки на груди и промолчал.
 She avoided [eye contact|eyes contact|contact of eye].=Она избегала смотреть в глаза.
 Just nod your [head|face|neck] if you agree.=Просто кивни, если согласен.
 He shrugged his [shoulders|arms|chest].=Он пожал плечами.
@@ -324,8 +324,8 @@ Learning a language means [practising|to practise|practise] every day.=Учит�
 I didn't mean [to hurt|hurting|hurt] you.=Я не хотел тебя обидеть.
 @deal
 ! Условие: We could lower the price if you ordered more.
-We could lower the price if you [ordered|order|would order] more.=Мы могли бы снизить цену, если бы вы заказали больше.
-We're not in a [position|place|situation of] to pay more.=Мы не можем платить больше.
+We could lower the price if you [ordered|will order|would order] more.=Мы могли бы снизить цену, если бы вы заказали больше.
+We're not in a [position|state of|situation of] to pay more.=Мы не можем платить больше.
 Let's meet [halfway|in half|on the half].=Давайте пойдём друг другу навстречу.
 That's our final [offer|offering|propose].=Это наше последнее предложение.
 We have a [deal|dealing|do]!=Договорились!
@@ -334,12 +334,12 @@ We have a [deal|dealing|do]!=Договорились!
 This song takes me [back|again|behind] to my childhood.=Эта песня возвращает меня в детство.
 I can't get this tune out of my [head|ear|mind's].=Эта мелодия никак не выходит у меня из головы.
 The concert was [sold|sell|selling] out.=Все билеты на концерт раскупили.
-She's really [into|in to|onto] jazz.=Она очень любит джаз.
+She's really [into|inside|onto] jazz.=Она очень любит джаз.
 Turn it up, it's my [favourite|favour|favoured of]!=Сделай погромче, это моя любимая!
 @sleep
 ! Не выспаться – not get enough sleep.
 I can't function without eight hours' [sleep|sleeping|asleep].=Я не человек, если не посплю восемь часов.
-I slept like a [log|dog|rock of].=Я спал как убитый.
+I slept like a [log|clock|rock of].=Я спал как убитый.
 He finds it hard [to fall|falling|fall] asleep.=Ему трудно заснуть.
 I was wide [awake|wake|waking] at three in the morning.=В три часа ночи у меня сна не было ни в одном глазу.
 Let's take a short [nap|sleepy|nod] after lunch.=Давай немного вздремнём после обеда.
@@ -348,7 +348,7 @@ Let's take a short [nap|sleepy|nod] after lunch.=Давай немного вз�
 He took the job [despite|although|even though] the low pay.=Он согласился на эту работу, несмотря на низкую зарплату.
 [Even though|In spite of|Despite] I was tired, I kept working.=Хотя я устал, я продолжал работать.
 In spite [of|from|to] the noise, she slept well.=Несмотря на шум, она хорошо спала.
-I spoke quietly so as [not to|to not|don't] wake him.=Я говорил тихо, чтобы его не разбудить.
+I spoke quietly so as [not to|not|don't] wake him.=Я говорил тихо, чтобы его не разбудить.
 My brother is very tidy, [whereas|despite|so that] I'm always in a mess.=Мой брат очень аккуратный, а у меня вечный беспорядок.
 Despite [feeling|felt|he felt] ill, he came.=Он пришёл, несмотря на плохое самочувствие.
 We left early so [that we|as we|to] could avoid the traffic.=Мы выехали рано, чтобы избежать пробок.
@@ -384,7 +384,7 @@ The reason I'm calling is [to thank|for thank|thank] you.=Я звоню, что�
 It claims [to work|working|work] in ten minutes.=Утверждают, что оно действует за десять минут.
 The advert is aimed [at|to|for] teenagers.=Реклама рассчитана на подростков.
 Don't be taken [in|on|over] by the photo.=Не дай этой фотографии тебя обмануть.
-There's always a [catch|hook|trick of].=Всегда есть подвох.
+There's always a [catch|caught|trick of].=Всегда есть подвох.
 It's a complete waste [of|for|in] money.=Это пустая трата денег.
 @startup
 ! Для кого продукт – be aimed at: We're aimed at people who hate cooking.
@@ -407,7 +407,7 @@ These [trousers are|trousers is|trouser are] too long.=Эти брюки сли�
 [None|No|Neither one] of the answers is correct.=Ни один из ответов не верен.
 We spent the [whole|all|every] day at the beach.=Мы провели на пляже целый день.
 [Any|Every of|All] colour is fine, I don't mind.=Подойдёт любой цвет, мне всё равно.
-[Each|Every|All] of them got a prize.=Каждый из них получил приз.
+[Each|Every|Everybody] of them got a prize.=Каждый из них получил приз.
 [Most of|Most|The most of] my friends are married.=Большинство моих друзей женаты.
 There's [no|none|not] milk left.=Молока не осталось.
 [Every|All|Each of] student has a laptop.=У каждого студента есть ноутбук.
@@ -439,7 +439,7 @@ The gap [between|among|from] rich and poor is growing.=Разрыв между �
 @science
 ! Мягко говоря – to say the least.
 The results were surprising, to [say|tell|speak] the least.=Результаты были, мягко говоря, удивительными.
-They carried [out|on|over] an experiment.=Они провели эксперимент.
+They carried [out|up|over] an experiment.=Они провели эксперимент.
 There's no scientific [proof|prove|approve] of that.=Научных доказательств этому нет.
 The theory was [proved|proof|proving] wrong.=Теорию опровергли.
 What does the study [suggest|suggesting|to suggest]?=О чём говорит это исследование?
@@ -481,14 +481,14 @@ I am writing with [regard|regards|look] to your advert.=Пишу по повод
 Could you [let me know|let me to know|let know me] by Friday?=Дай мне знать до пятницы, хорошо?
 @fashion
 ! Идёт по стилю – suit, по размеру – fit.
-That colour really [suits|fits|goes] you.=Тебе очень идёт этот цвет.
+That colour really [suits|~fits|goes] you.=Тебе очень идёт этот цвет.
 These jeans don't [fit|suit|match] me any more, they're too small.=Эти джинсы мне уже малы.
 That tie doesn't go [with|to|by] your shirt.=Этот галстук не подходит к твоей рубашке.
 Long coats are back in [fashion|mode|style of].=Длинные пальто снова в моде.
 I like buying second-[hand|hands|handed] clothes.=Я люблю покупать одежду с рук.
 @review
 ! Рекомендую любому, кто экономит: I'd recommend it to anyone on a budget.
-I'd recommend it [to|for|at] anyone on a budget.=Рекомендую всем, кто экономит.
+I'd recommend it [to|by|at] anyone on a budget.=Рекомендую всем, кто экономит.
 It didn't live up [to|with|for] our expectations.=Это не оправдало наших ожиданий.
 It's good [value|cost|price] for money.=Это стоит своих денег.
 My only [complaint|complain|complaining] is the noise.=Единственное, что мне не понравилось, – шум.
@@ -539,7 +539,7 @@ The number rose [from|since|by] 200 to 350.=Число выросло с 200 д�
 It affects young people [most|more|the mostly] of all.=Больше всего это касается молодёжи.
 Everyone should have [access|an access|excess] to healthcare.=У всех должен быть доступ к медицине.
 Not [everyone|anyone|none] can afford a university degree.=Не каждый может позволить себе высшее образование.
-Women are still [paid|paying|pay] less than men.=Женщинам всё ещё платят меньше, чем мужчинам.
+Women are still [paid|~paying|pay] less than men.=Женщинам всё ещё платят меньше, чем мужчинам.
 The [government|governing|govern] should do more.=Правительство должно делать больше.
 @idioms
 ! Идиому нельзя перевести по словам: under the weather – нездоровится, a piece of cake – проще простого.

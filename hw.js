@@ -216,6 +216,8 @@ const PAPER = {
   // Every word can be touched: the one that is touched opens and is written anew in its place. Wrong words that stand together open together
   spot: {
     name: HWK.spot, ask: 'Найди и исправь ошибку', min: 2, big: 1.42,
+    // the sentence must say what the Russian line says
+    sub: T => T.q.every(q => q.ru) ? 'Сверяйся с\u00a0переводом' : '',
     word: (L, i) => `<button class="hq-w" type="button" data-i="${i}">${esc(L.W[i])}</button>`,
     html(q) { const L = { W: q.said.split(' ') }; return `${hqEn(L.W.map((_, i) => this.word(L, i)).join(' '), 'hq-e')}${hqRu(q.ru)}`; },
     on(L, P) {
@@ -480,7 +482,7 @@ class Paper {
   settle() {
     const H = this.el.clientHeight, was = this.top;
     this.keyb(H);
-    if (H !== this.H || this.el.clientWidth !== this.W0) { this.H = H; this.W0 = this.el.clientWidth; if (!this.kb) this.fit(); }
+    if (H !== this.H || this.el.clientWidth !== this.W0) { this.H = H; this.W0 = this.el.clientWidth; this.heading(); if (!this.kb) this.fit(); }
     this.top = this.m.offsetTop;
     if (was != null && Math.abs(was - this.top) > 2 && !this.fresh) move(this.w, [{ transform: `translate3d(0,${was - this.top}px,0)` }, { transform: 'none' }], { duration: 320 });
     this.fresh = false;
@@ -491,6 +493,15 @@ class Paper {
   }
   // the keyboard of a phone is up: the light becomes a narrow strip, the sheet keeps the place
   keyb(H) { const x = document.activeElement, on = !this.wide && !!x && this.p.contains(x) && Keyb.typed(x) && window.innerHeight - H > 110; if (on === this.kb) return; this.kb = on; this.el.toggleAttribute('data-kb', on); if (on) setTimeout(() => this.see(x), 60); }
+  // on a phone that lies on its side the light has a height of its own: a long task takes smaller letters and stands whole in it
+  heading() {
+    const h = $('h2', this.a);
+    if (!h) return;
+    h.style.fontSize = '';
+    if (!matchMedia('(min-width:560px) and (max-height:519px)').matches) return;
+    const room = this.head.getBoundingClientRect().bottom - $('.hw-g', this.head).getBoundingClientRect().bottom - 26;
+    for (let n = parseFloat(getComputedStyle(h).fontSize); this.a.offsetHeight > room && n > 13; n -= 1) h.style.fontSize = n + 'px';
+  }
   // the largest size at which all of the sheet is seen at once
   fit() {
     if (!this.T) return;
@@ -531,7 +542,7 @@ class Paper {
     this.go('Проверить');
     if (K.own) { const [h, x] = K.title(this); this.title(h, x, !now, K.head ? K.head(T) : ''); K.open(this, T); this.paint(); }
     else {
-      this.title(typeof K.ask === 'function' ? K.ask(T) : K.ask, T.sub || K.sub || '', !now, K.head ? K.head(T) : '');
+      this.title(typeof K.ask === 'function' ? K.ask(T) : K.ask, T.sub || (typeof K.sub === 'function' ? K.sub(T) : K.sub) || '', !now, K.head ? K.head(T) : '');
       if (K.whole) {
         this.w.innerHTML = K.page(T);
         const D = this.whole = { st: T.q.map((_, k) => again ? 0 : how[k] || 0), tries: T.q.map((_, k) => d && d.t ? d.t[k] || 0 : 0), T, i: 0 };
@@ -568,6 +579,8 @@ class Paper {
     h = String(h).replace(/([^.])\.$/, '$1');
     this.a.innerHTML = `<h2>${txt(h)}</h2>${x ? `<p>${txt(x)}</p>` : ''}${more}`;
     this.a.classList.toggle('long', h.length > 34);
+    this.a.classList.toggle('xl', h.length > 90);
+    this.heading();
     this.a.classList.toggle('more', !!more);
     if (soft) [...this.a.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,.3em,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 40 + i * 60, fill: 'backwards' }));
   }

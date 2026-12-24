@@ -7,7 +7,7 @@ What [do you think|are you thinking|you think] of my new haircut?=Как теб�
 This soup [tastes|is tasting|taste] great.=Этот суп очень вкусный.
 She [is having|has|having] lunch at the moment.=Сейчас она обедает.
 I [need|am needing|needing] some fresh air.=Мне нужно на свежий воздух.
-He [is seeing|sees|see] his dentist this afternoon.=Сегодня днём он идёт к стоматологу.
+He [is seeing|~sees|see] his dentist this afternoon.=Сегодня днём он идёт к стоматологу.
 It [seems|is seeming|seem] strange to me.=Мне это кажется странным.
 You [look|are looking like|looks] tired. Are you all right?=Ты выглядишь усталым. Всё хорошо?
 @perf-cont
@@ -49,8 +49,8 @@ I prefer fish [to|than|over than] meat.=Я предпочитаю рыбу мя�
 I [hardly ever|hard ever|hardly never] have time for myself.=У меня почти не бывает времени на себя.
 I've been [too|enough|so much] busy to cook lately.=В последнее время я слишком занят, чтобы готовить.
 You need to learn to say [no|not|none].=Тебе надо научиться говорить «нет».
-I'm trying to [make|do|take] time for reading.=Я стараюсь находить время на чтение.
-She never gets anything done [on|by|in] time.=Она никогда ничего не успевает вовремя.
+I'm trying to [make|do|put] time for reading.=Я стараюсь находить время на чтение.
+She never gets anything done [on|by|at] time.=Она никогда ничего не успевает вовремя.
 @past-perf
 ! Что случилось ещё раньше: had и третья форма: When we arrived, the train had left.
 When we arrived, the train [had left|has left|had leave].=Когда мы приехали, поезд уже ушёл.
@@ -67,7 +67,7 @@ While I was waiting, I [noticed|was noticing|had notice] a strange man.=Пока
 We were lost because we [had taken|have taken|were taken] the wrong road.=Мы заблудились, потому что выбрали не ту дорогу.
 He opened the door and [saw|had seen|was seeing] an empty room.=Он открыл дверь и увидел пустую комнату.
 She was tired: she [had been|has been|is] on her feet all day.=Она устала: весь день была на ногах.
-The phone [rang|was ringing|had rung] just as I was leaving.=Телефон зазвонил, как раз когда я выходил.
+The phone [rang|rings|had rung] just as I was leaving.=Телефон зазвонил, как раз когда я выходил.
 What [were you doing|did you do|had you done] when the lights went out?=Что ты делал, когда погас свет?
 @habit
 ! Used to – прошлые привычки и состояния, would – только повторяющиеся действия.
@@ -98,12 +98,12 @@ We [beat|won|win] them two nil.=Мы обыграли их два ноль.
 They [won|beat|gained] the match in the last minute.=Они выиграли матч на последней минуте.
 We were losing, but we didn't give [up|in to|out].=Мы проигрывали, но не сдались.
 He [scored|made in|hit in] two goals.=Он забил два гола.
-She's been [training|trained|train] for the marathon since May.=Она готовится к марафону с мая.
+She's been [training|to train|train] for the marathon since May.=Она готовится к марафону с мая.
 @future
 ! Расписание – Present Simple, договорённость – Present Continuous, план – going to, решение сейчас – will.
 The train [leaves|is going to leave|leave] at six, look at the timetable.=Поезд отправляется в шесть, посмотри в расписание.
 I'm tired. I think I [will go|go|am go] to bed.=Я устал. Пожалуй, пойду спать.
-We [are getting|will get|get] married in June, everything is booked.=Мы женимся в июне, всё уже забронировано.
+We [are getting|are get|getting] married in June, everything is booked.=Мы женимся в июне, всё уже забронировано.
 [Are you going to|Will you going to|Do you go to] buy that car or not?=Ты собираешься покупать эту машину или нет?
 What time [does the film start|is the film start|starts the film]?=Во сколько начинается фильм?
 Wait, I'll [help|helping|to help] you with those bags.=Подожди, я помогу тебе с сумками.
@@ -137,7 +137,7 @@ Prices are [likely|probably|maybe] to rise.=Цены, скорее всего, �
 [Perhaps|Likely|Probable] she'll change her mind.=Возможно, она передумает.
 @career
 ! Подать заявку на работу – apply for a job.
-I'm hoping to get [promoted|promotion|promoting] next year.=Надеюсь получить повышение в следующем году.
+I'm hoping to get [promoted|promote|promoting] next year.=Надеюсь получить повышение в следующем году.
 She's applied [for|to|on] a job in Berlin.=Она подала заявку на работу в Берлине.
 Where do you see [yourself|you|your] in five years?=Кем ты видишь себя через пять лет?
 I'd like to [gain|win|earn to] more experience first.=Сначала я хотел бы набраться опыта.
@@ -283,7 +283,7 @@ The parts are [put|putting|puts] together by robots.=Детали собираю
 It works [by|with|on] pressing this button.=Он включается нажатием этой кнопки.
 @cinema
 ! Где и когда происходит – It's set in…
-It's [set|put|made] in Paris in the 1920s.=Действие происходит в Париже двадцатых годов.
+It's [set|put|~made] in Paris in the 1920s.=Действие происходит в Париже двадцатых годов.
 It was directed [by|from|of] Christopher Nolan.=Его снял Кристофер Нолан.
 The main [character|person of|hero's] is a lonely detective.=Главный герой – одинокий детектив.
 Would you [recommend|advise me|suggest me] it?=Ты бы его посоветовал?
@@ -297,11 +297,11 @@ Turn the lights off to [save|keep|spare to] energy.=Выключай свет, �
 The planet is getting [warmer|warm more|the warmer].=Планета становится теплее.
 @reported
 ! Время сдвигается на шаг назад: is – was, did – had done, will – would.
-He said he [would|will|is going] call me back.=Он сказал, что перезвонит мне.
-She told me she [had seen|has seen|have seen] the film before.=Она сказала мне, что уже видела этот фильм.
+He said he [would|~will|is going] call me back.=Он сказал, что перезвонит мне.
+She told me she [had seen|~has seen|have seen] the film before.=Она сказала мне, что уже видела этот фильм.
 They said they [were|are|be] leaving the next day.=Они сказали, что уезжают на следующий день.
 He [told|said|said to] us that the shop was closed.=Он сказал нам, что магазин закрыт.
-Anna said she [couldn't|can't|won't] come.=Анна сказала, что не сможет прийти.
+Anna said she [couldn't|~can't|~won't] come.=Анна сказала, что не сможет прийти.
 I said I [had to|must to|have] go.=Я сказал, что мне пора.
 He said he had met her the year [before|ago|last].=Он сказал, что познакомился с ней годом раньше.
 @rep-q
@@ -315,7 +315,7 @@ I asked her how old [she was|was she|is she].=Я спросил, сколько 
 The doctor asked if I [had taken|have taken|had took] any medicine.=Врач спросил, принимал ли я лекарства.
 @rep-to
 ! Просьбы и советы: ask, tell, advise кому-то to do, а с отрицанием – not to do.
-The doctor told me [not to drive|to not drive|don't drive].=Врач велел мне не садиться за руль.
+The doctor told me [not to drive|not drive|don't drive].=Врач велел мне не садиться за руль.
 She asked us [to wait|wait|waiting] outside.=Она попросила нас подождать снаружи.
 He offered [to carry|carry|carrying] my bag.=Он предложил понести мою сумку.
 They warned us [not to swim|don't swim|to not swimming] there.=Нас предупредили, чтобы мы там не купались.
@@ -327,7 +327,7 @@ He advised [me to see|me see|to me see] a lawyer.=Он посоветовал м
 She wants to know [if|that|what] you're coming.=Она хочет знать, придёшь ли ты.
 He mentioned [that|about that|of] he was moving.=Он упомянул, что переезжает.
 Apparently, they had a big [argument|argue|arguing].=Говорят, они сильно поссорились.
-What did she say [about|on|for] the plan?=Что она сказала о плане?
+What did she say [about|to|for] the plan?=Что она сказала о плане?
 He told me to [tell|say|speak] you hello.=Он просил передать тебе привет.
 @interview
 ! Сильная сторона – strength, слабая – weakness.
@@ -340,7 +340,7 @@ When would I be [expected|expecting|expect] to start?=Когда мне нужн
 ! Соединить с кем-то – put through to: Could you put me through to Anna?
 Could you put me [through|over|into] to the sales team?=Соедините меня, пожалуйста, с отделом продаж.
 [Hold|Keep|Stay] on a moment, please.=Подождите минутку, пожалуйста.
-I'm afraid she's [on|in|at] another call.=К сожалению, она говорит по другой линии.
+I'm afraid she's [on|by|at] another call.=К сожалению, она говорит по другой линии.
 You're breaking [up|off|down]. Can you call me back?=Связь прерывается. Перезвонишь мне?
 Could you [spell|spelling|letter] that for me?=Продиктуйте это по буквам, пожалуйста.
 @ger-inf
@@ -381,7 +381,7 @@ She grew [up|on|out] in a small village.=Она выросла в маленьк
 I came [across|over|through] an old photo yesterday.=Вчера я наткнулся на старую фотографию.
 @learn
 ! Учусь на практике – I learn by doing.
-I learn best [by|with|from] doing.=Лучше всего я учусь на практике.
+I learn best [by|with|on] doing.=Лучше всего я учусь на практике.
 She [failed|lost|fell] her driving test twice.=Она дважды провалила экзамен на права.
 You need to [revise|repeat to|return] for the exam.=Тебе нужно повторить материал к экзамену.
 I'm taking a [course|lesson of|curse] in design.=Я прохожу курс дизайна.
@@ -406,11 +406,11 @@ Do you know anyone [who can|can|which can] help?=Знаешь кого-нибу�
 ! -ed – что чувствует человек, -ing – какая сама вещь: a boring film, a bored viewer.
 The film was so [boring|bored|bore] that we left.=Фильм был таким скучным, что мы ушли.
 I'm really [excited|exciting|excite] about the trip.=Я очень жду поездки.
-She was [absolutely|very|a bit] exhausted after the race.=После забега она была совершенно без сил.
+She was [absolutely|~very|~a bit] exhausted after the race.=После забега она была совершенно без сил.
 The instructions are [confusing|confused|confuse].=Инструкция запутанная.
 He looked [surprised|surprising|surprise] to see us.=Он удивился, увидев нас.
 It was a very [tiring|tired|tire] day.=Это был очень утомительный день.
-Close the window, it's [freezing|very freezing|frozen] in here!=Закрой окно, здесь очень холодно!
+Close the window, it's [freezing|~very freezing|frozen] in here!=Закрой окно, здесь очень холодно!
 @so-such
 ! So – перед прилагательным, such – если дальше есть предмет: such a good book.
 It was [such a|so|such] good book that I read it twice.=Книга была такой хорошей, что я прочитал её дважды.
@@ -472,7 +472,7 @@ Do you remember where [we parked|did we park|do we parked]?=Ты помнишь,
 – We went to Mars Café. – [Did you|Were you|Went you]? How was it?=– Мы ходили в Mars Café. – Да? Ну как?
 @both
 ! Both – оба, either – любой из двух, neither – ни один из двух.
-[Neither|None|Both] of them speaks French.=Ни один из них двоих не говорит по-французски.
+[Neither|~None|Both] of them speaks French.=Ни один из них двоих не говорит по-французски.
 [Both|Either|Every] of my parents are doctors.=Оба моих родителя – врачи.
 Tea or coffee? – [Either|Both|Neither] is fine, you choose.=Чай или кофе? – Всё равно, выбирай ты.
 [Every|All|Most] room has a balcony.=В каждом номере есть балкон.
@@ -490,7 +490,7 @@ Actually, I've changed my [mind|opinion of|idea].=Вообще-то я пере�
 ! Начать разговор на встрече: What brings you here?
 What [brings|takes|makes] you here?=Что привело вас сюда?
 I work in marketing. How [about|with|for] you?=Я работаю в маркетинге. А вы?
-Let's [stay|be|keep] in touch.=Давайте оставаться на связи.
+Let's [stay|stand|hold] in touch.=Давайте оставаться на связи.
 Can I add you [on|at|to] LinkedIn?=Можно добавить вас в LinkedIn?
 It's been great [talking|to talking|talk] to you.=Был рад с вами поговорить.
 @cond3
@@ -523,7 +523,7 @@ She might [not have|haven't|not has] heard you.=Возможно, она теб�
 @fail
 ! Оглядываясь назад – Looking back…
 Looking [back|behind|backwards of], I'm glad it happened.=Оглядываясь назад, я рад, что так вышло.
-I learned a lot [from|of|by] my mistakes.=Я многому научился на своих ошибках.
+I learned a lot [from|of|at] my mistakes.=Я многому научился на своих ошибках.
 It didn't go as [planned|planning|plan].=Всё пошло не по плану.
 It could have [been|be|being] worse.=Могло быть и хуже.
 Better [luck|lucky|chance] next time!=Повезёт в следующий раз!
@@ -531,7 +531,7 @@ Better [luck|lucky|chance] next time!=Повезёт в следующий ра�
 ! Изнутри – from the inside, на месте преступления – at the scene.
 The door was locked [from the inside|by the inside|of inside].=Дверь была заперта изнутри.
 The police [are|is|was] looking for a witness.=Полиция ищет свидетеля.
-The thief got [away|out|over] with the money.=Вор сбежал с деньгами.
+The thief got [away|down|over] with the money.=Вор сбежал с деньгами.
 He was [arrested|arresting|arrest] for robbery.=Его арестовали за грабёж.
 There's no [evidence|evidences|evident] against her.=Против неё нет улик.
 @sorry
@@ -564,7 +564,7 @@ He was ill. As a [result|cause|so], he missed the test.=Он болел. В ре
 Let's [take|do|make] a break and have some tea.=Давай сделаем перерыв и попьём чаю.
 Everyone [makes|does|takes] mistakes.=Все ошибаются.
 I did my [best|better|good] to help.=Я сделал всё, чтобы помочь.
-We need to [make|do|take a] a decision today.=Нам нужно принять решение сегодня.
+We need to [make|do|put] a decision today.=Нам нужно принять решение сегодня.
 Can I [have|make|do] a look?=Можно взглянуть?
 He's getting [ready|prepare|readily] for work.=Он собирается на работу.
 My hair is going [grey|to grey|greying].=У меня седеют волосы.
@@ -578,7 +578,7 @@ I would be [grateful|gratefully|thank] for a quick reply.=Буду благод�
 @present
 ! Начать: Let me start with… Перейти дальше: Moving on to…
 Let me [start|to start|starting] with a quick question.=Позвольте начать с короткого вопроса.
-Moving [on|over|out] to my next point.=Перейдём к следующему пункту.
+Moving [on|up|out] to my next point.=Перейдём к следующему пункту.
 As you can [see|look|watch] from this chart, sales went up.=Как видно на графике, продажи выросли.
 To sum [up|out|over], we need more time.=Подводя итог, нам нужно больше времени.
 Thank you for [listening|listen|hearing to].=Спасибо за внимание.
