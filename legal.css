@@ -1,8 +1,8 @@
 /* What is kept, how the school works, a letter to it: a layer over any page. Two panels of the same family as in the sign-in, one of living light
    with a voice that comes and goes, one with short answers. On a phone they lie one under another and move together, on a computer
    they stand side by side and only the answers move */
-.lg{--gd:#efeff3;--k1:#fff;--k2:rgba(11,11,13,.055);--u:1px;--m:10px;--gp:8px;--rad:44px;--pad:22px;--bm:10px;--fc:var(--k2);
---eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.07),0 6px 16px -8px rgba(11,11,13,.25);
+.lg{--gd:var(--tile);--k1:#fff;--k2:rgba(26,32,66,.108);--u:1px;--m:10px;--gp:8px;--rad:44px;--pad:22px;--bm:10px;--fc:var(--k2);
+--eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.12),0 6px 16px -8px rgba(11,11,13,.25);
 --h:62px;--hh:46px;position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--m) + var(--sab));overflow:hidden auto;overscroll-behavior:contain;background:var(--gd);color:var(--ink);
 /* while the keyboard comes up the layer is lower than the screen: nothing of the page may be seen under it */
 box-shadow:0 0 0 100vmax var(--gd)}

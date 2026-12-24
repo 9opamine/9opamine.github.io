@@ -35,7 +35,7 @@
 .qa-z li>*{opacity:0;transform:translate3d(0,16px,0) scale(.84);transition:opacity .35s,transform .75s var(--spring)}
 .qa-z .on>*{opacity:1;transform:none}
 /* nobody has said it yet: the panel is only a rim. An odd number of panels: the first one is as wide as two */
-.qa-z .open{background:none;box-shadow:inset 0 0 0 1.5px rgb(from var(--ink) r g b/.16)}
+.qa-z .open{background:none;box-shadow:inset 0 0 0 1.5px rgb(from var(--ink) r g b/calc(.16*var(--lk)))}
 .qa-z li:first-child:nth-last-child(odd){grid-column:1/-1}
 .qa-z .on>b{transition-delay:.05s}.qa-z .on>small{transition-delay:.1s}
 .qa-z i{--o:clamp(36px,6.2svh,46px);display:flex;align-items:center;justify-content:center;gap:7px;height:var(--o);margin-bottom:9px;font-style:normal}

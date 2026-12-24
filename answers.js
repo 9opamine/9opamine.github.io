@@ -12,6 +12,19 @@ function sameAnswer(said, right) {
   for (const w of b) { const i = pool.indexOf(w); if (i >= 0) { hit++; pool.splice(i, 1); } }
   return hit / b.length >= 0.85 && hit / a.length >= 0.7;
 }
+// A wrong answer that is nearly right: a sentence of their own with a mistake in it, a part of the right options, one thing wrong in a
+// sentence, a short word one sound off. A wrong option is simply wrong
+function nearly(it) {
+  if (it.open) return true;
+  if (it.answers) return it.sel.some(i => isGood(it, it.options[i]));
+  const a = cmpNorm(it.said).split(' ').filter(Boolean), b = cmpNorm(it.answer).split(' ').filter(Boolean);
+  if (it.picked != null && it.picked >= 0 || !a.length || !b.length || cmpNorm(it.said) === cmpNorm(it.prompt)) return false;
+  if (b.length < 3) return soundGap(soundOf(a.join(' ')), soundOf(b.join(' '))) < 0.34;
+  // how many words stand in the right order
+  let row = Array(b.length + 1).fill(0);
+  for (const w of a) { const next = [0]; b.forEach((x, j) => next.push(w === x ? row[j] + 1 : Math.max(row[j + 1], next[j]))); row = next; }
+  return row[b.length] / Math.max(a.length, b.length) >= 0.6;
+}
 // the options the student has named: the longest first, so "will have" is not also "have"
 function saidOptions(it, x) {
   let s = ` ${cmpNorm(x)} `;

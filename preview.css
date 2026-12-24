@@ -1,4 +1,4 @@
-/* The show inside the phone on the main page, see preview.js: the page of the call on a small screen, and the words */
+/* The show inside the phone on the main page, see preview.js: the page of the call on a small screen */
 .pv{overflow:hidden}
 .pv-phone{--sat:43px;--sab:17px}
 .pv-phone :is(.c-acts,.b-bar,#c-write,.cb>span){display:none}
@@ -13,37 +13,8 @@
 .pv-bar span{display:flex;gap:5px;align-items:center}
 .pv-bar svg{height:10.3px;width:auto;fill:currentColor}
 .pv-home{position:fixed;z-index:60;left:50%;bottom:7px;width:113px;height:4px;margin-left:-56px;border-radius:4px;background:var(--ink)}
-.pv-phone .k-theory .bd{--fz:25px}
+.pv-phone .k-theory .bd{--fz:26px;--fk:1.62;--f:17px;gap:24px}
+.pv-phone .fg-turn{font-size:38px}
 /* a sheet of the homework */
 .ph{position:fixed;inset:0;z-index:30;background:var(--bg);opacity:0;visibility:hidden;transform:translate3d(0,26px,0);transition:opacity .34s,transform .5s cubic-bezier(.22,1,.36,1),visibility .34s}
 .ph.on{opacity:1;visibility:visible;transform:none}
-/* a word is put together from its letters: what it means stands over its empty places */
-.pw{position:fixed;inset:0;z-index:30;display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);gap:18px;padding:48px 8px 30px;background:var(--bg);opacity:0;visibility:hidden;transform:translate3d(0,26px,0);transition:opacity .34s,transform .5s cubic-bezier(.22,1,.36,1),visibility .34s}
-.pw.on{opacity:1;visibility:visible;transform:none}
-.pw-l{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:22px 24px 24px;border-radius:40px;color:#0b0b0d;clip-path:inset(0 round 40px)}
-[data-theme=dark] .pw-l{color:#fff}
-.pw-l>.en-p{position:absolute;inset:-34%;z-index:-1;border-radius:0;animation:pw-drift 13s ease-in-out infinite alternate;background:radial-gradient(34% 30% at 25% 27%,#7fd2ff 0,transparent 78%),radial-gradient(36% 32% at 77% 25%,#6a86ff 0,transparent 78%),radial-gradient(40% 32% at 74% 76%,#69d6ff 0,transparent 78%),radial-gradient(36% 30% at 27% 77%,#cfa6ff 0,transparent 78%),#8fb0ff}
-[data-theme=dark] .pw-l>.en-p{background:radial-gradient(36% 32% at 24% 25%,#1c86ff 0,transparent 80%),radial-gradient(34% 32% at 78% 24%,#4a3dff 0,transparent 80%),radial-gradient(40% 32% at 76% 78%,#12a4ee 0,transparent 78%),radial-gradient(36% 30% at 25% 78%,#8d3fe6 0,transparent 80%),#1219a8}
-@keyframes pw-drift{from{transform:rotate(-14deg) scale(1.02)}to{transform:rotate(16deg) scale(1.2)}}
-.pw-t{display:flex;justify-content:space-between;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.015em}
-.pw-t span{opacity:.62}
-.pw-w{place-self:center;display:grid;justify-items:center;gap:14px;text-align:center}
-.pw-w b{display:flex;margin-top:20px;font-size:69px;line-height:1.1;font-weight:540;letter-spacing:-.05em;height:1.1em}
-.pw-w b i{position:relative;display:grid;place-items:center;font-style:normal;min-width:.2em}
-.pw-w b i::after{content:"";position:absolute;left:50%;width:max(.27em,76%);transform:translateX(-50%);bottom:.02em;height:3px;border-radius:3px;background:currentColor;opacity:0;transition:opacity .3s}
-.pw-w b i.no::after{opacity:.4}
-.pw-w b i>u{text-decoration:none}
-.pw-w b i.no>u{visibility:hidden}
-.pw-w p{margin-top:2px;font-size:36px;line-height:1.15;font-weight:480;letter-spacing:-.04em}
-.pw-v{display:flex;align-items:center;gap:4px;height:22px}
-.pw-v i{width:4px;height:22px;border-radius:4px;background:currentColor;transform:scaleY(.2)}
-.pw-k{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.pw-k i{height:5px;border-radius:5px;background:currentColor;opacity:.2;transition:opacity .4s}
-.pw-k i.on{opacity:1}
-.pw-b{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;padding:0 4px}
-.pw-b i{display:grid;place-items:center;height:66px;border-radius:21px;background:var(--fill,rgba(127,127,137,.13));font-style:normal;font-size:30px;font-weight:520;letter-spacing:-.03em;color:var(--ink);transition:background .25s}
-.pw-b i.no{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fill,rgba(127,127,137,.18))}
-.pw-b i.no>u{visibility:hidden}
-.pw-b u{text-decoration:none}
-.pw-g{display:flex;align-items:center;justify-content:center;height:62px;margin:0 4px;border-radius:31px;background:var(--ink);color:var(--bg);font-size:18px;font-weight:540;letter-spacing:-.02em;opacity:.16;transition:opacity .3s}
-.pw-g.on{opacity:1}

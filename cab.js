@@ -88,7 +88,7 @@ const HWK = { gap: 'Верное слово', pairs: 'Пары', words: 'Сло�
 // Their own photo, or one of ours: a sign on a colour, c1…c99, nine colours with eleven signs each. The first sign is the first letter of the
 // name. On the page of the profile the light takes these colours, and the sign floats in it, made of glass
 const TINTS = [
-  ['Синий', '#a6dcff', '#5b9dff', '#3a5fff', '#8a6bff'], ['Лазурный', '#a8f5e6', '#3fd0d8', '#1c9fe6', '#2f74ff'], ['Зелёный', '#d0f7ac', '#5edb8c', '#16b57a', '#0c9aa6'],
+  ['Синий', '#b4e4ff', '#55a4ff', '#2a5df0', '#6fcbff'], ['Лазурный', '#a8f5e6', '#3fd0d8', '#1c9fe6', '#2f74ff'], ['Зелёный', '#d0f7ac', '#5edb8c', '#16b57a', '#0c9aa6'],
   ['Янтарный', '#ffeda6', '#ffc64f', '#ff9a3c', '#ff6d62'], ['Коралловый', '#ffd9b3', '#ff9a68', '#ff5f5c', '#f7448f'], ['Розовый', '#ffd1e8', '#ff8dbd', '#f0559f', '#a95cff'],
   ['Фиолетовый', '#e2cfff', '#a983ff', '#7a53f2', '#4a5cff'], ['Вишнёвый', '#ffbfae', '#f7626f', '#c92a63', '#7a2ba8'], ['Графитовый', '#d4d9e4', '#8d97ab', '#555e74', '#323a4e']
 ];
@@ -199,8 +199,8 @@ const Cab = {
     const wide = this.wide = broad() || lying();
     this.flat = lying();
     return `<div class="screen cab" style="${tv(teacher())}"${wide ? ' data-w' : ''}><canvas class="cb-i" id="cb-light" aria-hidden="true"></canvas>
-      ${wide ? '' : `<header class="cb-t"><button class="cb-z" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${Ava.html()}</button></header>`}
-      <section class="cb-p" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
+      ${wide ? '' : `<header class="cb-t"><button class="cb-z ${Lit.on}" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${Ava.html()}</button></header>`}
+      <section class="cb-p ${Lit.on}" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
       <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
       ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.filter(x => x[0] !== 'me').map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
       <div class="veil fix" id="veil" hidden></div></div>`;
@@ -526,6 +526,8 @@ const Cab = {
     // on a phone the card on top makes room for the picture of the student in its corner. Not a round one, and not one that stands in the list
     const cut = !this.wide && $('#cb-p').parentElement === box && !(this.s === 'work' && !this.full);
     box.toggleAttribute('data-cut', cut);
+    // the sign over that card is white, on the bare page it is black
+    if (!this.wide) Lit.over($('.cb-z'), cut);
     if (!g || !g.ok) return;
     const card = this.panel(), p = card.getBoundingClientRect(), o = $('#cb-o'), ball = this.show === 'ball', big = p.height > 560 && this.wide, still = now && !this.soft;
     if (!p.width) return;
@@ -701,7 +703,7 @@ const PlanPage = {
   get one() { return this.list.find(x => x.key === this.key) || this.list[0]; },
   // The line of a module: its number, its name, how it stands. The open one is the head of its block
   head(m) {
-    const on = m.key === this.mod, n = m.list.length, how = m.lock ? IC.lock + '<em class="vh">Закрыто</em>' : m.ok ? IC.check + '<em class="vh">Пройдено</em>' : !m.pass && this.st.at < 0 ? '' : `${on && Cab.wide ? `<i class="pn-t" aria-hidden="true">${m.list.map((_, i) => `<i${i < m.pass ? ' class="pn-y"' : ''}></i>`).join('')}</i>` : ''}${on || m.pass ? `${m.pass} из\u00a0${n}` : ''}`;
+    const on = m.key === this.mod, n = m.list.length, how = m.lock ? IC.lock + '<em class="vh">Закрыто</em>' : m.ok ? IC.check + '<em class="vh">Пройдено</em>' : !m.pass && this.st.at < 0 ? '' : `${on && Cab.wide ? `<i class="prog" aria-hidden="true" style="--p:${(m.pass / n).toFixed(3)}"><i></i></i>` : ''}${on || m.pass ? `${m.pass} из\u00a0${n}` : ''}`;
     return `<li class="pn${on ? ' in' : ''}${m.lock ? ' shut' : ''}${m.ok ? ' past' : ''}" data-m="${m.key}"><button class="pn-b" type="button" data-act="pl-mod" aria-expanded="${on}"><i>${m.n || IC.replay}</i><b>${esc(m.t)}</b><span>${how}</span></button></li>`;
   },
   // A row: its number in the module, its name, and at the end how it stands. last: the last one of the block
@@ -738,7 +740,7 @@ const PlanPage = {
       const m = x.check, k = m.k, half = halfTest(m.key), n = testLen(m.key);
       return { h: `${Cab.wide ? 'Проверка' : ''}|${m.t}`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? k.n ? `Сдано на\u00a0${percent(k.v, 1)}` : 'Зачтено экзаменом' : `${n}\u00a0${nWord(n, 'задание', 'задания', 'заданий')}, ${testTime(m.key)}. ${m.list.some(x => !x.ok) ? 'Если тема знакома, сдай сразу, без уроков' : 'Дальше откроется следующий модуль'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить проверку' : x.ok ? 'Сдать ещё раз' : 'Начать проверку', act: 'test', v: m.key, soft: x.ok && !half }] };
     }
-    if (x.exam) { const up = LV[LV.indexOf(x.exam) + 1], half = halfTest(x.key); return { h: Cab.wide ? `Экзамен|уровня ${x.exam}` : `|${EXAM_LEN}\u00a0заданий по\u00a0всему уровню`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? `Сдано на\u00a0${percent(this.st.exam.k.v, 1)}` : `${capital(Cab.wide ? `${EXAM_LEN}\u00a0заданий, ${testTime(x.key)}` : testTime(x.key))}. ${up ? `Дальше откроется ${up}` : 'Последний в\u00a0программе'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить экзамен' : x.ok ? 'Сдать ещё раз' : 'Начать экзамен', act: 'test', v: x.key, soft: x.ok && !half }] }; }
+    if (x.exam) { const up = LV[LV.indexOf(x.exam) + 1], half = halfTest(x.key); return { h: Cab.wide ? `Экзамен|уровня ${x.exam}` : `|${EXAM_LEN}\u00a0заданий по\u00a0всему уровню`, a: x.lock ? this.when(x) : half ? this.left(half) : x.ok ? `Сдано на\u00a0${percent(this.st.exam.k.v, 1)}` : `${capital(Cab.wide ? `${EXAM_LEN}\u00a0заданий, ${testTime(x.key)}` : testTime(x.key))}. ${up ? `Дальше откроется ${up}` : 'Это последний уровень'}`, show: Cab.wide ? 'glass' : 'none', b: [x.lock ? next : { x: half ? 'Продолжить экзамен' : x.ok ? 'Сдать ещё раз' : 'Начать экзамен', act: 'test', v: x.key, soft: x.ok && !half }] }; }
     if (x.lock) return { h: x.say ? `|${x.say[0]}` : `${Cab.wide ? 'Урок' : ''}|${Cab.wide ? 'на' : 'Урок на'}\u00a0твою тему`, en: !!x.say, a: this.when(x), show: ball, b: [next] };
     if (x.key === '+') return { h: this.own ? `|${capital(this.own)}` : 'О\u00a0чём|поговорим?', a: 'Правило, слова и\u00a0задания подберём под\u00a0твою тему', show: ball, b: [{ ...go, off: this.own.length < 3 }] };
     return { h: x.say ? `|${x.say[0]}` : `|${x.t}`, en: !!x.say, a: x.say ? x.say[1] : x.why || 'Правило, слова и\u00a0задания подберём под\u00a0эту тему', show: ball, b: [go, ...(hasTheory(x) ? [{ x: 'Теория', act: 'theory', v: x.key }] : []), ...(x.k && x.k.n && topicOf(x.key) ? [{ x: 'Практика', act: 'test', v: '=' + x.key }] : [])] };
@@ -874,6 +876,8 @@ const TUNES = {
   tr: ['Перевод', [[0, 'По\u00a0нажатию', 'Нажми на\u00a0слово или фразу, чтобы увидеть перевод.'], [1, 'Всегда', 'Перевод виден сразу: под фразами преподавателя и\u00a0в\u00a0заданиях.']]],
   size: ['Размер', [['norm', 'Обычный', 'Текст и\u00a0кнопки обычного размера.'], ['big', 'Крупный', 'Весь текст и\u00a0кнопки крупнее.']]],
   calm: ['Движение', [[0, 'Обычное', 'Свет переливается, страницы плавно сменяют друг друга.'], [1, 'Меньше', 'Свет стоит на\u00a0месте, страницы открываются сразу.']]],
+  // the light on the panels, every one has a sample in img/lits.webp
+  lit: ['Свет', [['blue', 'Синий'], ['steel', 'Стальной'], ['green', 'Зелёный'], ['amber', 'Янтарный'], ['aura', 'Спектр']]],
   day: ['Минут в\u00a0день', [10, 15, 20, 30, 45, 60].map(n => [n, String(n), `Кольцо на\u00a0странице «Сегодня» закроется за\u00a0${n} минут.`])]
 };
 const tuneOf = k => TUNES[k][1].find(x => String(x[0]) === String(wayOf(k))) || TUNES[k][1][0];

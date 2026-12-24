@@ -1,45 +1,45 @@
 'use strict';
-// The drawings of the theory. The page shows the finished drawing; play() only brings it to life: words fly from the
-// first sentence into their places in the next one, an ending comes to its word, time runs along its line. So the drawing
+// The drawings of the theory. The page shows the finished drawing; play() only brings it to life: a word runs together into
+// drops and opens as another one, an ending leaves the verb and comes to the front, time runs along its line. So the drawing
 // is whole without any motion too. Sizes are in em: the same drawing stands on the board, in a small window and on a page.
 //
-// Signs inside a text: *accent*, [the piece that moves or is added], {a quiet word beside}.
-//   order  He like[s] it. > Do[es] he like it?        one line under the other
+// Signs inside a text: *accent*, [the piece that moves or is added], {a quiet word beside}, ~what makes the accent change~.
+//   order  We *go* there ~every day~. > We *went* there ~yesterday~.      one sentence that changes; what it was stays over it
 //   turn   work > work[s]; have > *has*               a row for each pair; the first row may be a head: ^ I > he, she
 //   time   * every day; .-2 we *met*; _-3..-1 a process; >-3..0 up to now; ?-2 some day; |-1 в шесть
-//   when   каждый день: We *go* home.; вчера: We *went* home.       one sentence, its verb turns over
 //   scale  always 100; never 0        place  in, on, under        nest   in: May; on: Monday; at: six
 //   count  one apple, two apples; water, money                    one    a dog {какая-то}; the dog {та самая}
 //   vs     some: I have some milk. | …; any: …                    parts  I: кто; have: помощник; *seen*: 3-я форма
 //   talk   A: Hi! | B: Hello!                                     not    I am agree. > I agree.
 const keyOfWord = x => x.toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']+/gu, '').replace(/^'+|'+$/g, '');
-// [{ t, a: accent, p: a moving piece, q: quiet }] for each word
+// [{ t, a: accent, p: a moving piece, q: quiet, c: the cause }] for each word
 function figWords(x) {
   const out = [];
-  let w = null, a = false, p = false, q = false, cur = null;
+  let w = null, a = false, p = false, q = false, k = false, cur = null;
   for (const c of String(x).trim()) {
     if (c === '*') { a = !a; cur = null; continue; }
+    if (c === '~') { k = !k; cur = null; continue; }
     if (c === '[') { p = true; cur = null; continue; }
     if (c === ']') { p = false; cur = null; continue; }
     if (c === '{') { q = true; cur = null; continue; }
     if (c === '}') { q = false; cur = null; continue; }
     if (c === ' ') { w = null; cur = null; continue; }
     if (!w) out.push(w = []);
-    if (!cur) w.push(cur = { t: '', a, p, q });
+    if (!cur) w.push(cur = { t: '', a, p, q, k });
     cur.t += c;
   }
   return out;
 }
-const lenOf = x => String(x).replace(/\{[^}]*\}/g, y => 'x'.repeat(Math.ceil((y.length - 2) * 0.72))).replace(/[*[\]]/g, '').trim().length;
+const lenOf = x => String(x).replace(/\{[^}]*\}/g, y => 'x'.repeat(Math.ceil((y.length - 2) * 0.72))).replace(/[*[\]~]/g, '').trim().length;
 const wordsOf = x => figWords(x).map(w => {
-  const h = w.map(s => `<span class="${s.q ? 'fg-q' : s.p ? 'fg-p' : 'fg-w'}${s.a ? ' a' : ''}">${esc(s.t)}</span>`).join('');
+  const h = w.map(s => `<span class="${s.q ? 'fg-q' : s.p ? 'fg-p' : 'fg-w'}${s.a ? ' a' : ''}${s.k ? ' k' : ''}">${esc(s.t)}</span>`).join('');
   return w.length > 1 ? `<span class="fg-t">${h}</span>` : h;
 }).join(' ');
 const splitBy = (x, by) => String(x).split(by).map(y => y.trim()).filter(Boolean);
 const FIG = {
   order: s => {
-    const r = splitBy(s, '>'), sign = r.map(x => /\?\W*$/.test(bare(x)) ? '?' : /\b(?:not|never|cannot)\b|n[’']t\b/i.test(bare(x)) ? '–' : '+'), signs = new Set(sign).size > 1;
-    return [Math.max(...r.map(lenOf)) + (signs ? 2.4 : 0), r.map((x, i) => `<p class="fg-r">${signs ? `<i aria-hidden="true">${sign[i]}</i>` : ''}<span>${wordsOf(x)}</span></p>`).join(''), signs ? 'sg' : ''];
+    const r = splitBy(s, '>'), l = Math.max(...r.slice(-2).map(lenOf));
+    return [l, r.map((x, i) => `<p class="fg-r${i < r.length - 1 ? ' fg-z' : ''}"><span>${wordsOf(x)}</span></p>`).join(''), l < 20 ? 'fg-1' : ''];
   },
   turn: s => {
     const rows = splitBy(s, ';').map(r => ({ h: r[0] === '^', c: splitBy(r.replace(/^\^/, ''), '>') })), n = Math.max(...rows.map(r => r.c.length)), w = [...Array(n)].map((_, i) => Math.max(...rows.map(r => lenOf(r.c[i] || '') * (r.h ? 0.72 : 1))));
@@ -47,7 +47,8 @@ const FIG = {
   },
   not: s => {
     const r = splitBy(s, ';').map(x => splitBy(x, '>'));
-    return [Math.max(...r.flat().map(lenOf)), r.map(([a, b]) => `<div class="fg-x"><p class="fg-r no"><span>${wordsOf(a)}</span></p><p class="fg-r"><span>${wordsOf(b)}</span></p></div>`).join('')];
+    const l = Math.max(...r.flat().map(lenOf));
+    return [l, r.map(([a, b]) => `<div class="fg-x"><p class="fg-r fg-z no"><span>${wordsOf(a)}</span></p><p class="fg-r"><span>${wordsOf(b)}</span></p></div>`).join(''), l < 20 ? 'fg-1' : ''];
   },
   time: s => {
     const it = splitBy(s, ';').map(x => { const m = /^([*._>?|])\s*(-?\d+(?:\.\d+)?)?(?:\.\.(-?\d+(?:\.\d+)?))?\s*(.*)$/.exec(x), k = m[1], a = m[2] == null ? (k === '*' ? -3 : 0) : +m[2], b = m[3] == null ? (k === '*' && m[2] == null ? 3 : a) : +m[3]; return { k, a, b, x: m[4] }; });
@@ -60,11 +61,6 @@ const FIG = {
       return `<div class="fg-l" style="--r:${j + 1};--x:${x}%"><p><span>${wordsOf(i.x)}</span></p><s aria-hidden="true"></s><div>${shape}</div></div>`;
     };
     return [30, `<div class="fg-ax" aria-hidden="true"><i style="right:${+(100 - now).toFixed(2)}%"></i><i class="n" style="left:${now}%"></i>${marks.map(i => `<u class="q" style="left:${at(i.a)}%"></u>`).join('')}<u style="left:${now}%"></u></div><div class="fg-ft">${now > 55 && !marks.some(i => at(i.a) < 45) ? '<b class="q" style="left:0;--x:0%">раньше</b>' : ''}<b style="left:${now}%;--x:${now}%">сейчас</b>${now < 45 && !marks.some(i => at(i.a) > 55) ? '<b class="q" style="left:100%;--x:100%">потом</b>' : ''}${marks.map(i => `<b class="u" style="left:${at(i.a)}%;--x:${at(i.a)}%">${esc(i.x)}</b>`).join('')}</div>${ev.map(lane).join('')}`, '', `--n:${ev.length}`];
-  },
-  // the same sentence at another time
-  when: s => {
-    const r = splitBy(s, ';').map(x => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; });
-    return [Math.max(...r.map(x => lenOf(x[1]))), r.map(([a, b], i) => `<div class="fg-r${i === r.length - 1 ? ' is' : ''}"><b>${esc(a)}</b><p>${wordsOf(b)}</p></div>`).join('')];
   },
   scale: s => {
     const r = splitBy(s, ';').map(x => { const m = /^(.*?)\s+(\d+)\s*(.*)$/.exec(x); return [`${m[1]} ${m[3]}`.trim(), +m[2]]; });
@@ -105,10 +101,183 @@ function placeSVG(k) {
   return `<svg viewBox="0 0 56 52" aria-hidden="true">${m === 'back' ? ball + `<rect class="x f" x="14" y="20" width="24" height="22" rx="4"/>` : m === 'two' ? b + ball : b + ball}</svg>`;
 }
 
+// ---------- words that flow ----------
+// A letter is kept as the distance to its edge, less than nought inside. Between two letters it runs together into a drop, the drop goes to
+// its new place and opens there as the new letter. Drops that are near each other join, as water does, so between the old word and the new
+// one there is never an empty place. It is drawn on a small canvas over the words: a filter of the browser would be slow on a phone
+const Flow = (() => {
+  const made = new Map(), inks = new Map(), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  // the exact distances, first along the columns, then along the rows (Felzenszwalb and Huttenlocher)
+  const line = (f, at, step, n, v, z, q) => {
+    for (let i = 0; i < n; i++) q[i] = f[at + i * step];
+    v[0] = 0; z[0] = -1e20; z[1] = 1e20;
+    for (let i = 1, k = 0; i < n; i++) {
+      let s;
+      do { const r = v[k]; s = (q[i] - q[r] + i * i - r * r) / (i - r) / 2; } while (s <= z[k] && --k > -1);
+      v[++k] = i; z[k] = s; z[k + 1] = 1e20;
+    }
+    for (let i = 0, k = 0; i < n; i++) { while (z[k + 1] < i) k++; const r = v[k]; f[at + i * step] = q[r] + (i - r) * (i - r); }
+  };
+  const spread = (f, w, h) => { const n = Math.max(w, h), v = new Uint16Array(n), z = new Float64Array(n + 1), q = new Float64Array(n); for (let x = 0; x < w; x++) line(f, x, w, h, v, z, q); for (let y = 0; y < h; y++) line(f, y * w, 1, w, v, z, q); };
+  // a letter: d its distances, ox, oy where the pen stands, mx, my the middle of its ink
+  const letter = (ch, font, em) => {
+    const key = ch + font;
+    let g = made.get(key);
+    if (g) return g;
+    pen.font = font;
+    const m = pen.measureText(ch), p = Math.ceil(em * 0.3), l = Math.ceil(m.actualBoundingBoxLeft), t = Math.ceil(m.actualBoundingBoxAscent), w = Math.max(3, l + Math.ceil(m.actualBoundingBoxRight) + p * 2), h = Math.max(3, t + Math.ceil(m.actualBoundingBoxDescent) + p * 2), c = pen.canvas;
+    if (c.width < w || c.height < h) { c.width = Math.max(w, c.width); c.height = Math.max(h, c.height); }
+    pen.clearRect(0, 0, c.width, c.height);
+    pen.font = font; pen.fillStyle = '#fff';
+    pen.fillText(ch, p + l, p + t);
+    const a = pen.getImageData(0, 0, w, h).data, d = new Float32Array(w * h), b = new Float32Array(w * h);
+    let sum = 1e-6, mx = 0, my = 0;
+    for (let i = 0; i < d.length; i++) {
+      const v = a[i * 4 + 3] / 255;
+      d[i] = v === 1 ? 0 : v ? Math.max(0, 0.5 - v) ** 2 : 1e20;
+      b[i] = v === 1 ? 1e20 : v ? Math.max(0, v - 0.5) ** 2 : 0;
+      sum += v; mx += v * (i % w); my += v * Math.floor(i / w);
+    }
+    spread(d, w, h); spread(b, w, h);
+    for (let i = 0; i < d.length; i++) d[i] = Math.sqrt(d[i]) - Math.sqrt(b[i]);
+    made.set(key, g = { w, h, d, ox: p + l, oy: p + t, mx: mx / sum, my: my / sum, r: Math.max(0.09, Math.min(0.2, Math.sqrt(sum / Math.PI) / em)) * em });
+    return g;
+  };
+  // a colour of any notation as four numbers
+  const inkOf = x => {
+    if (!inks.has(x)) { pen.clearRect(0, 0, 1, 1); pen.fillStyle = x; pen.fillRect(0, 0, 1, 1); const d = pen.getImageData(0, 0, 1, 1).data; inks.set(x, [d[0], d[1], d[2], d[3] / 255]); }
+    return inks.get(x);
+  };
+  const look = (el, q) => { const s = getComputedStyle(el), em = parseFloat(s.fontSize) * q; return { em, font: `${s.fontWeight} ${em}px ${s.fontFamily}`, col: inkOf(s.color) }; };
+  // the letters of elements where they stand now: x, y the middle of the ink of each in the points of the canvas
+  const read = (els, box, q) => {
+    const out = [], r = document.createRange();
+    for (const el of els) {
+      // a rule that is already gone from the page has no letters to read
+      if (!el || !el.isConnected) continue;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) {
+        const { em, font, col } = look(n.parentElement, q);
+        if (!(em > 0)) continue;
+        pen.font = font;
+        const up = pen.measureText('x').fontBoundingBoxAscent;
+        for (let i = 0; i < n.data.length; i++) {
+          if (!n.data[i].trim()) continue;
+          r.setStart(n, i); r.setEnd(n, i + 1);
+          const b = r.getBoundingClientRect(), g = letter(n.data[i], font, em);
+          out.push({ c: n.data[i], g, em, col, x: (b.left - box.left) * q - g.ox + g.mx, y: (b.top - box.top) * q + up - g.oy + g.my });
+        }
+      }
+    }
+    return out;
+  };
+  // which letter becomes which: what is the same at both ends stays itself, the rest runs together and opens anew
+  const match = (A, B) => {
+    const out = [];
+    let p = 0, s = 0;
+    while (p < A.length && p < B.length && A[p].c === B[p].c) { out.push({ a: A[p], b: B[p], same: true }); p++; }
+    while (s < A.length - p && s < B.length - p && A[A.length - 1 - s].c === B[B.length - 1 - s].c) { out.push({ a: A[A.length - 1 - s], b: B[B.length - 1 - s], same: true }); s++; }
+    const a = A.slice(p, A.length - s), b = B.slice(p, B.length - s), n = Math.max(a.length, b.length), of = (l, i) => l.length ? l[Math.floor(i * l.length / n)] : null;
+    for (let i = 0; i < n; i++) out.push({ a: of(a, i), b: of(b, i), na: A[p - 1] || A[A.length - s], nb: B[p - 1] || B[B.length - s] });
+    return out;
+  };
+  const ease = (u, a, b) => { u = (u - a) / (b - a); return u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u); };
+  const mid = L => ({ ...L[L.length >> 1], x: L.reduce((n, l) => n + l.x, 0) / L.length, y: L.reduce((n, l) => n + l.y, 0) / L.length });
+  return class {
+    constructor(host) { Object.assign(this, { host, list: [], todo: [], c: null, was: null }); }
+    // A becomes B, both are elements. keep: A stays to be seen; from: B comes as a drop out of this element; to: only a drop, it goes into this
+    // element; arc: how high it flies, in em; t0, ms: when, wave: how much later the last letter begins. Gives back when it is over
+    add(o) {
+      o = { A: [], B: [], wave: 0, arc: 0, ...o };
+      o.end = o.t0 + o.ms + o.wave;
+      this.list.push(o);
+      this.todo.push(...o.A, ...o.B);
+      return o.end;
+    }
+    // the letters are made ready while nothing moves yet, a word at a time
+    warm() { const el = this.todo.shift(); if (el && el.isConnected) { const q = this.q || (this.q = this.fine()), { em, font } = look(el, q); for (const c of el.textContent) if (c.trim()) letter(c, font, em); } }
+    fine() { const b = this.host.getBoundingClientRect(); return Math.min(2, window.devicePixelRatio || 1, Math.sqrt(9e5 / Math.max(1, b.width * b.height))); }
+    open() {
+      const { host } = this, q = this.q || (this.q = this.fine()), box = host.getBoundingClientRect(), P = this.p = [];
+      for (const o of this.list) {
+        const A = read(o.A, box, q), B = read(o.B, box, q), F = o.from ? read([o.from], box, q) : null, T = o.to ? read([].concat(o.to), box, q) : null, list = F ? [] : match(A, B);
+        if (T && F.length && T.length) list.push({ a: null, b: null, na: mid(F), nb: { ...mid(T), col: mid(F).col }, drop: true });
+        // it comes out of the nearest end of its word when it opens beside it, and out of the middle when it flies away
+        else if (F && F.length && B.length) { const m = mid(F), e = o.arc ? m : B[0].x > m.x ? F[F.length - 1] : F[0]; for (const b of B) list.push({ a: null, b, na: { ...e, col: o.arc ? m.col : e.col }, nb: b }); }
+        if (!list.length) continue;
+        const X = list.map(x => (x.a || x.b || x.na).x), x0 = Math.min(...X), w = Math.max(...X) - x0 || 1;
+        list.forEach((x, i) => P.push({ ...x, o, t0: o.t0 + (x.same ? o.wave / 2 : o.wave * (X[i] - x0) / w) }));
+      }
+      let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+      for (const p of P) for (const x of [p.a || p.na, p.b || p.nb]) if (x) { l = Math.min(l, x.x - x.em); r = Math.max(r, x.x + x.em); t = Math.min(t, x.y - x.em * (1 + p.o.arc)); b = Math.max(b, x.y + x.em); }
+      if (l > r) return void (this.p = []);
+      l = Math.floor(l); t = Math.floor(t);
+      const W = this.W = Math.ceil(r) - l, H = this.H = Math.ceil(b) - t, c = this.c = document.createElement('canvas');
+      this.l = l; this.t = t;
+      c.width = W; c.height = H; c.className = 'fg-o'; c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = `left:${l / q}px;top:${t / q}px;width:${W / q}px;height:${H / q}px`;
+      host.append(c);
+      this.g = c.getContext('2d'); this.f = new Float32Array(W * H).fill(1e3); this.ink = new Float32Array(W * H * 4); this.img = this.g.createImageData(W, H);
+    }
+    // t: the time of the drawing in ms
+    paint(t) {
+      if (!this.list.length) return;
+      for (const o of this.list) if (!o.keep) { const v = t >= o.t0 ? 'hidden' : ''; for (const el of o.A) if (el.style.visibility !== v) el.style.visibility = v; }
+      if (t < Math.min(...this.list.map(o => o.t0))) return this.warm();
+      if (!this.p) this.open();
+      if (this.p.length) this.draw(t);
+    }
+    draw(t) {
+      const { W, H, f, ink, img, was } = this, px = img.data;
+      let X0 = W, Y0 = H, X1 = 0, Y1 = 0;
+      if (was) for (let y = was[1]; y < was[3]; y++) { f.fill(1e3, y * W + was[0], y * W + was[2]); px.fill(0, (y * W + was[0]) * 4, (y * W + was[2]) * 4); }
+      for (const p of this.p) {
+        const { a, b, o } = p;
+        if (t < o.t0 || t > o.end + 24) continue;
+        const u = Math.max(0, Math.min(1, (t - p.t0) / o.ms)), A = a || p.na || b, B = b || p.nb || a, em = B.em, go = ease(u, 0.08, 0.9);
+        // how much of the old letter is there, and of the new one; the rest is the drop
+        const wa = p.same ? 1 : a ? 1 - ease(u, 0, 0.44) : 0, wb = p.same || !b ? 0 : ease(u, 0.52, 1), wc = 1 - wa - wb;
+        const cx = A.x + (B.x - A.x) * go - this.l, cy = A.y + (B.y - A.y) * go - Math.sin(Math.PI * go) * o.arc * em - this.t;
+        const ra = a ? a.g.r : 0, rb = b ? b.g.r : 0, r = (p.drop ? 0.2 * em : a && b ? ra + (rb - ra) * go : ra || rb) * (p.drop ? ease(u, 0, 0.24) * (1 - ease(u, 0.74, 1)) : a && b ? 1 : a ? 1 - ease(u, 0.4, 0.9) : ease(u, 0, 0.34)), near = 0.2 * em, k = p.same ? 1e-3 : Math.max(1e-3, near * Math.min(1, 6 * u * (1 - u)));
+        if (!a && r < 0.5) continue;
+        let l = r + near, tt = l, rr = l, bb = l;
+        for (const [g, v] of [[a && a.g, wa], [b && b.g, wb]]) if (g && v) { l = Math.max(l, g.mx); rr = Math.max(rr, g.w - g.mx); tt = Math.max(tt, g.my); bb = Math.max(bb, g.h - g.my); }
+        const x0 = Math.max(0, Math.floor(cx - l)), x1 = Math.min(W, Math.ceil(cx + rr)), y0 = Math.max(0, Math.floor(cy - tt)), y1 = Math.min(H, Math.ceil(cy + bb)), m = ease(u, 0.15, 0.6), col = A.col.map((v, i) => v + (B.col[i] - v) * m), out = 0.3 * em;
+        const at = (g, x, y) => {
+          const i = Math.floor(x), j = Math.floor(y);
+          if (i < 0 || j < 0 || i >= g.w - 1 || j >= g.h - 1) return out;
+          const fx = x - i, fy = y - j, n = j * g.w + i, d = g.d;
+          return (d[n] * (1 - fx) + d[n + 1] * fx) * (1 - fy) + (d[n + g.w] * (1 - fx) + d[n + g.w + 1] * fx) * fy;
+        };
+        for (let y = y0; y < y1; y++) for (let x = x0, i = y * W + x0; x < x1; x++, i++) {
+          let d = 0;
+          if (wa) d += wa * at(a.g, x - cx + a.g.mx, y - cy + a.g.my);
+          if (wb) d += wb * at(b.g, x - cx + b.g.mx, y - cy + b.g.my);
+          if (wc) d += wc * (Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) - r);
+          const old = f[i], j = i * 4;
+          if (old > 900) { f[i] = d; ink[j] = col[0]; ink[j + 1] = col[1]; ink[j + 2] = col[2]; ink[j + 3] = col[3]; continue; }
+          // two that are near become one
+          const h = Math.max(0, Math.min(1, 0.5 + 0.5 * (old - d) / k));
+          f[i] = old + (d - old) * h - k * h * (1 - h);
+          for (let n = 0; n < 4; n++) ink[j + n] += (col[n] - ink[j + n]) * h;
+        }
+        X0 = Math.min(X0, x0); Y0 = Math.min(Y0, y0); X1 = Math.max(X1, x1); Y1 = Math.max(Y1, y1);
+      }
+      for (let y = Y0; y < Y1; y++) for (let x = X0, i = y * W + X0, j = i * 4; x < X1; x++, i++, j += 4) {
+        const v = 0.5 - f[i];
+        if (v > 0) { px[j] = ink[j]; px[j + 1] = ink[j + 1]; px[j + 2] = ink[j + 2]; px[j + 3] = Math.min(1, v) * ink[j + 3] * 255; }
+      }
+      const now = X1 > X0 ? [X0, Y0, X1, Y1] : null, a = was || now;
+      if (a) { const n = now || a, x = Math.min(a[0], n[0]), y = Math.min(a[1], n[1]); this.g.putImageData(img, 0, 0, x, y, Math.max(a[2], n[2]) - x, Math.max(a[3], n[3]) - y); }
+      this.was = now;
+    }
+  };
+})();
+
 const Fig = {
-  html(f, ru = '') { if (!f || !FIG[f.k]) return ''; const [l, h, cls = '', more = ''] = FIG[f.k](f.s); return `<div class="fg-v"><div class="fg fg-${f.k}${cls ? ' ' + cls : ''}" style="--l:${+l.toFixed(1)}${more ? ';' + more : ''}">${h}</div>${ru ? `<p class="fg-ru">${txt(ru)}</p>` : ''}</div>`; },
+  html(f, ru = '') { if (!f || !FIG[f.k]) return ''; const [l, h, cls = '', more = ''] = FIG[f.k](f.s); return `<div class="fg-v"><div class="fg fg-${f.k}${cls ? ' ' + cls : ''}" style="--l:${+l.toFixed(1)}${more ? ';' + more : ''}"${f.hold == null ? '' : ` data-hold="${f.hold}"`}>${h}</div>${ru ? `<p class="fg-ru">${txt(ru)}</p>` : ''}</div>`; },
   // ---------- the motion ----------
-  stop(el) { for (const a of el._fg || []) a.cancel(); el._fg = []; for (const x of el.querySelectorAll('.fg-o')) x.remove(); },
+  stop(el) { for (const a of el._fg || []) a.cancel(); el._fg = []; el._flow = null; for (const x of el.querySelectorAll('.fg-o')) x.remove(); },
   // words that no stem goes behind need no ground of their own
   free(el) { const m = [...el.querySelectorAll('.fg-l>s')].map(x => x.getBoundingClientRect().left); if (m.length) [...el.querySelectorAll('.fg-l>p>span')].forEach((s, i) => { const r = s.getBoundingClientRect(); s.classList.toggle('off', !m.slice(0, i).some(x => x > r.left - 9 && x < r.right + 9)); }); },
   // the drawing begins at once or after a while; ms: how long it takes
@@ -119,40 +288,72 @@ const Fig = {
     this.stop(v);
     const run = v._fg, k = (el.className.match(/fg-(\w+)/) || [])[1], go = (n, f, t, ms, ease = EASE) => { if (n) run.push(n.animate(f, { duration: ms, delay: wait + t, easing: ease, fill: 'backwards' })); };
     const fade = (n, t, y = 7, ms = 420) => go(n, [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], t, ms), pop = (n, t, ms = 520) => go(n, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], t, ms, SPRING), grow = (n, t, ms = 520, o = 'left') => { if (n) { n.style.transformOrigin = o; go(n, [{ transform: 'scaleX(0)' }, { transform: 'none' }], t, ms); } };
-    const fly = (n, from, t, ms = 680) => { const dx = from.offsetLeft - n.offsetLeft, dy = from.offsetTop - n.offsetTop; go(n, [{ opacity: 0, transform: `translate(${dx}px,${dy}px)` }, { opacity: 1, offset: 0.18 }, { opacity: 1, transform: 'none' }], t, ms); };
     const $$ = (q, n = el) => [...n.querySelectorAll(q)], atoms = n => $$('.fg-w,.fg-p', n);
-    // a word that changes: the old one comes down to the place of the new one and turns over into it
-    const turn = (n, old, t) => {
-      const g = document.createElement('span');
-      g.className = 'fg-o'; g.textContent = old.textContent; g.setAttribute('aria-hidden', 'true');
-      g.style.cssText = `left:${n.offsetLeft}px;top:${n.offsetTop}px`;
-      el.append(g);
-      const flat = 'perspective(9em) rotateX(0deg)', a = g.animate([{ opacity: 0, transform: `translate(${old.offsetLeft - n.offsetLeft}px,${old.offsetTop - n.offsetTop}px) ${flat}` }, { opacity: 1, offset: 0.12 }, { opacity: 1, transform: `translate(0px,0px) ${flat}`, offset: 0.62 }, { opacity: 1, transform: `translate(0px,0px) ${flat}`, offset: 0.82, easing: 'ease-in' }, { opacity: 1, transform: 'translate(0px,0px) perspective(9em) rotateX(90deg)' }], { duration: 1150, delay: wait + t, easing: EASE, fill: 'backwards' });
-      a.onfinish = () => g.remove();
-      run.push(a);
-      go(n, [{ opacity: 0, transform: 'perspective(9em) rotateX(-90deg)' }, { opacity: 1, offset: 0.02 }, { opacity: 1, transform: flat }], t + 1140, 620, SPRING);
-      return t + 1760;
-    };
-    // the words of b come from the same words of a; what is new in b drops in after them. Gives back when it is over
-    const pass = (a, b, t) => {
-      const left = atoms(a).map(n => ({ n, p: n.classList.contains('fg-p'), k: keyOfWord(n.textContent) }));
-      let late = 0, i = 0;
-      for (const n of atoms(b)) {
-        const p = n.classList.contains('fg-p'), w = keyOfWord(n.textContent), j = left.findIndex(x => p ? x.p : !x.p && x.k && x.k === w);
-        if (j >= 0) { fly(n, left[j].n, t + i++ * 34); left.splice(j, 1); } else pop(n, t + 380 + late++ * 110);
+    const flow = v._flow = new Flow(el);
+    // One sentence becomes another. The old one stands where the new one will be: what is the same in both glides aside, what is not flows.
+    // A word that is the cause (~yesterday~) changes first, and a drop goes from it to the verb. t: when it begins, hold: how long the old one is read
+    const change = (was, is, t, hold) => {
+      const old = document.createElement('p'), marks = n => $$('.fg-w,.fg-p,.fg-q', n).map(e => ({ e, x: e.textContent, w: keyOfWord(e.textContent), m: e.classList.contains('k') ? 'k' : e.classList.contains('fg-p') ? 'p' : e.classList.contains('a') ? 'a' : '' }));
+      old.className = 'fg-r fg-o'; old.innerHTML = was.innerHTML; old.setAttribute('aria-hidden', 'true');
+      old.style.cssText = `left:${is.offsetLeft}px;top:${is.offsetTop}px;width:${is.offsetWidth}px`;
+      is.after(old);
+      const A = marks(old), B = marks(is), stay = [], flows = [], one = (x, y) => { x.to = y; y.of = x; return [x, y]; }, open = (l, m) => l.filter(x => !x.to && !x.of && (m == null || x.m === m));
+      for (const y of B) { const x = A.find(x => !x.to && x.x === y.x); if (x) stay.push(one(x, y)); }
+      for (const y of open(B)) { const x = y.w && A.find(x => !x.to && x.w === y.w); if (x) flows.push({ l: [one(x, y)], m: '' }); }
+      { const x = open(A, 'k'), y = open(B, 'k'); if (x.length && y.length) { flows.push({ A: x, B: y, m: 'k' }); for (const n of x) n.to = y[0]; for (const n of y) n.of = x[0]; } }
+      for (const m of ['p', 'a', '']) { const x = open(A, m), y = open(B, m); for (let i = 0; i < Math.min(x.length, y.length); i++) flows.push({ l: [one(x[i], y[i])], m }); }
+      const cause = flows.find(f => f.m === 'k'), verb = flows.find(f => f.m === 'a') || flows.find(f => f.m === 'p');
+      const tc = t + A.length * 48 + 240 + hold, ta = tc + (cause ? 660 : 0), base = n => { let l = 0, u = 0; for (; n && n !== el; n = n.offsetParent) { l += n.offsetLeft; u += n.offsetTop; } return [l, u]; };
+      let last = ta + 760, by = ta;
+      // the words come in the order they are read
+      A.forEach((x, i) => {
+        // what stands after the cause makes room for it at once
+        if (cause && x.m === 'k') by = tc;
+        const y = stay.some(p => p[0] === x) && x.to, [l, u] = base(x.e), [m, w] = y ? base(y.e) : [l, u];
+        go(y ? y.e : x.e, [{ opacity: 0, translate: '0 .22em' }, { opacity: 1, translate: '0 0' }], t + i * 48, 420);
+        if (y) x.e.style.visibility = 'hidden';
+        if (Math.abs(l - m) > 0.5 || Math.abs(u - w) > 0.5) go(y.e, [{ transform: `translate(${l - m}px,${u - w}px)` }, { transform: 'none' }], by + 60, 700, 'cubic-bezier(.5,0,.2,1)');
+      });
+      const put = o => { const e = flow.add(o); for (const n of o.B) go(n, [{ opacity: 0 }, { opacity: 0 }], 0, e, 'linear'); last = Math.max(last, e); };
+      for (const f of flows) {
+        const a = (f.A || [f.l[0][0]]).map(x => x.e), b = (f.B || [f.l[0][1]]).map(x => x.e), far = f.m && Math.abs(base(a[0])[0] - base(b[0])[0]) > a[0].offsetWidth;
+        put({ A: a, B: b, t0: f === cause ? tc : ta, ms: 780, wave: 150, arc: far ? 0.7 : 0 });
       }
-      for (const n of $$('.fg-q', b)) fade(n, t + 560);
-      return t + 740 + Math.max(i * 34, late * 110);
+      if (cause && verb) flow.add({ from: cause.B[0].e, to: (verb.A || [verb.l[0][0]]).map(x => x.e), t0: ta - 330, ms: 640, arc: 0.5 });
+      // what was not there comes out of the verb that gave it away, or of the word beside it
+      for (const y of open(B)) { const i = B.indexOf(y), v = y.m && verb && verb.m === 'a' ? verb.l[0][0].e : null, by = v || (B[i - 1] || B[i + 1] || y).e; put({ B: [y.e], from: by, t0: ta + (v ? 200 : 60), ms: v ? 900 : 760, wave: 90, arc: v ? 0.8 : 0 }); }
+      for (const x of open(A)) put({ A: [x.e], B: [], t0: ta, ms: 560 });
+      $$('.fg-w,.fg-p,.fg-q', was).forEach((n, i) => fade(n, ta + 80 + i * 22, 14, 460));
+      return last;
     };
     const enter = (row, t) => { const l = $$('.fg-w,.fg-p,.fg-q', row); l.forEach((n, i) => fade(n, t + i * 48)); return t + l.length * 48 + 300; };
     let end = 0;
     if (k === 'order') {
-      const rows = $$('.fg-r');
-      rows.forEach((r, i) => { const t = i ? end + 420 : 0; fade($('i', r), t, 0); end = i ? pass(rows[i - 1], r, t) : enter(r, t); });
-    } else if (k === 'turn') {
-      $$('.fg-r').forEach((r, i) => { const c = [...r.children]; let t = i * 300; enter(c[0], t); for (let j = 1; j < c.length; j++) t = r.classList.contains('h') ? (enter(c[j], t + j * 60), t) : pass(c[j - 1], c[j], t + 200) - 440; end = Math.max(end, t + 500); });
+      const r = $$('.fg-r'), n = r.length;
+      r.slice(0, -2).forEach((x, i) => { end = enter(x, i * 420); });
+      end = n > 1 ? change(r[n - 2], r[n - 1], end, +el.dataset.hold || 700) : enter(r[0], 0);
     } else if (k === 'not') {
-      $$('.fg-x').forEach((x, i) => { const [a, b] = x.children, t = i * 900; const e = enter(a, t); a.style.setProperty('--on', '1'); go(a.firstChild, [{ backgroundSize: '0 1.5px' }, { backgroundSize: '100% 1.5px' }], e - 60, 420); end = pass(a, b, e + 260); });
+      $$('.fg-x').forEach((x, i) => {
+        const [a, b] = x.children, t = i ? end + 260 : 0;
+        end = change(a, b, t, 520);
+        go(a.firstChild, [{ backgroundSize: '0 1.5px' }, { backgroundSize: '100% 1.5px' }], end - 420, 420);
+      });
+    } else if (k === 'turn') {
+      // the words stand first, then each of them flows over into its other form
+      const r = $$('.fg-r'), step = r.length > 4 ? 340 : 480;
+      let t = 0;
+      r.forEach((x, i) => enter(x.children[0], i * 110));
+      t = r.length * 110 + 420;
+      for (const x of r) {
+        const c = [...x.children];
+        if (x.classList.contains('h')) { c.slice(1).forEach((y, j) => enter(y, 60 + j * 60)); continue; }
+        c.slice(1).forEach((y, j) => {
+          const a = c[j], like = !/,/.test(a.textContent) && !/[а-яё]/i.test(y.textContent), B = $$('.fg-w,.fg-p,.fg-q', y), at = t + j * 620, e = flow.add(like ? { A: $$('.fg-w,.fg-p', a), B, keep: true, t0: at, ms: 820, wave: 110 } : { from: a, B, t0: at, ms: 820, wave: 90 });
+          for (const n of B) go(n, [{ opacity: 0 }, { opacity: 0 }], 0, e, 'linear');
+          end = Math.max(end, e);
+        });
+        t += step;
+      }
     } else if (k === 'time') {
       $$('.fg-ax>i').forEach((n, i) => grow(n, i * 480, i ? 380 : 620));
       $$('.fg-ax>u,.fg-ft>b').forEach(n => fade(n, 460, 0));
@@ -168,17 +369,6 @@ const Fig = {
         t += w + 700;
       }
       end = t;
-    } else if (k === 'when') {
-      $$('.fg-r').forEach((r, i, all) => {
-        const t = i ? end + 520 : 0, p = r.lastChild, was = i && all[i - 1].lastChild;
-        pop(r.firstChild, t);
-        if (!i) { end = enter(p, t + 160); return; }
-        // the words that stay come down, those that change turn over
-        const a = $$('.a', was), b = $$('.a', p), left = atoms(was).filter(n => !a.includes(n));
-        atoms(p).filter(n => !b.includes(n)).forEach((n, j) => { const x = left.findIndex(y => keyOfWord(y.textContent) === keyOfWord(n.textContent)); if (x >= 0) { fly(n, left[x], t + 120 + j * 26, 720); left.splice(x, 1); } else pop(n, t + 620); });
-        end = t + 900;
-        b.forEach((n, j) => { if (a[j] && a[j].textContent !== n.textContent) end = Math.max(end, turn(n, a[j], t + 120)); else pop(n, t + 620); });
-      });
     } else if (k === 'scale') $$('.fg-r').forEach((r, i) => { fade(r.children[0], i * 110, 5); grow($('u>i', r), i * 110 + 120, 760); end = i * 110 + 900; });
     else if (k === 'place') $$('.fg-c').forEach((c, i) => { const t = i * 240; fade($('span', c), t, 4); go($('svg', c), [{ opacity: 0 }, { opacity: 1 }], t, 300); for (const y of $$('.y', c)) go(y, [{ strokeDashoffset: 60 }, { strokeDashoffset: 0 }], t + 200, 620); go($('.o', c), [{ transform: 'translate(0,-14px)', opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], t + 120, 640, SPRING); end = t + 760; });
     else if (k === 'nest') $$('.fg-n').forEach((n, i) => { go(n, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], i * 420, 560); enter($('p', n), i * 420 + 160); end = i * 420 + 800; });
@@ -195,8 +385,16 @@ const Fig = {
     else if (k === 'parts') $$('.fg-c').forEach((c, i) => { const t = i * 330; enter($('span', c), t); grow($('i', c), t + 160, 460); fade($('small', c), t + 260, 4); end = t + 700; });
     else if (k === 'talk') $$('.fg-b').forEach((n, i) => { go(n, [{ opacity: 0, transform: 'translateY(12px) scale(.94)' }, { opacity: 1, transform: 'none' }], i * 640, 560, SPRING); end = i * 640 + 560; });
     fade($('.fg-ru', v), end - 120, 5);
+    // the canvas goes by the time of an animation that changes nothing: it stops and is looked at together with all the others
+    if (flow.list.length) {
+      const c = el.animate([{ opacity: 1 }, { opacity: 1 }], { duration: end + 60, delay: wait }), step = () => { const over = c.playState === 'finished'; if (v._flow !== flow || over || c.playState === 'idle') { if (flow.c) flow.c.remove(); if (over && v._flow === flow) for (const x of $$('.fg-o')) x.remove(); return; } if (c.playState !== 'paused') v._paint(c.currentTime); requestAnimationFrame(step); };
+      v._paint = t => flow.paint(t - wait);
+      run.push(c);
+      requestAnimationFrame(step);
+    }
     return wait + end;
   }
 };
 // what stands under the thought of a part: the drawing and a sentence or two
-const theoryHTML = p => `${Fig.html(p.f, p.ru)}${p.x.length ? `<div class="th-x">${p.x.map(x => `<p>${marked(x)}</p>`).join('')}</div>` : ''}`;
+const thoughtHTML = p => p.x.length ? `<div class="th-x">${p.x.map(x => `<p>${marked(x)}</p>`).join('')}</div>` : '';
+const theoryHTML = p => Fig.html(p.f, p.ru) + thoughtHTML(p);

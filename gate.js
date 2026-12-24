@@ -202,10 +202,11 @@ const Gate = {
       await Snd.startMic(f => { if (this.ear) { this.ear.push(f); if (this.sun) this.sun.level = Math.min(1, this.ear.level * 9); } });
       clearTimeout(late);
       if (S.screen !== 'gate') return S.L ? null : Snd.stop();
-      let net = null;
-      try { const buf = await this.early.vad; net = buf ? new Hear.Vad(buf.slice(0)) : null; } catch {}
+      // a slow line is not waited for: a word is heard without the network as well
+      const net = this.early.vad.then(b => b ? new Hear.Vad(b.slice(0)) : null).catch(() => null), own = await Promise.race([net, new Promise(r => setTimeout(r, 1500))]);
+      if (S.screen !== 'gate') return S.L ? null : Snd.stop();
       const no = () => {};
-      this.ear = new Hear.Ear(net, { maybe: no, start: no, audio: no, far: no, end: () => this.heard() });
+      this.ear = new Hear.Ear(own || null, { maybe: no, start: no, audio: no, far: no, end: () => this.heard() });
       this.ear.pause = () => 320;
       this.ear.auto = true;
       this.show('hear');

@@ -3,24 +3,27 @@
 // it has been drawn, in the order in which it stands there. Who is in an account, and who comes to a page with an address of its own,
 // needs all of it: then nothing is drawn before it is here.
 const Late = {
-  p: null, here: false,
+  p: null, here: false, took: 0,
   all: new Promise(ok => { document.addEventListener('late', ok, { once: true }); }),
   // Everything is asked for at once and runs one after another, each in a moment of its own, so the page keeps moving meanwhile.
   // What a bad connection has lost is asked for again, and nothing runs before the ones it stands on
   async load() { return this.p || (this.p = this.bring().catch(e => { this.p = null; throw e; })); },
   async bring() {
-    const l = [...document.querySelectorAll('script[type=late]')];
+    const l = [...document.querySelectorAll('script[type=late]')], again = async (what, x) => { for (let i = 0; ; i++) try { return await what(x); } catch (e) { if (i > 5) throw e; await new Promise(r => setTimeout(r, 500 * 2 ** i)); } };
+    const css = [...document.querySelectorAll('link[rel=late]')].map(x => again(this.dress, x.href).then(() => x.remove()));
     for (const x of l) { const p = document.createElement('link'); p.rel = 'preload'; p.as = 'script'; p.href = x.src; document.head.append(p); }
-    for (const x of l) {
-      for (let i = 0; ; i++) try { await this.run(x.src); break; } catch (e) { if (i > 5) throw e; await new Promise(r => setTimeout(r, 500 * 2 ** i)); }
-      x.remove();
-    }
-    this.here = true;
+    await Promise.all(css);
+    for (const x of l) { await again(this.run, x.src); x.remove(); }
+    this.here = true; this.took = performance.now();
     document.dispatchEvent(new Event('late'));
   },
+  dress: href => new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = href; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(href)); }; app.before(s); }),
   run: src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); })
 };
 (() => {
+  // the sign that a slow line shows goes with the first page that is drawn
+  const sign = $('#boot');
+  if (sign) new MutationObserver((l, o) => { if (app.firstChild) { o.disconnect(); sign.remove(); } }).observe(app, { childList: true });
   let note = '';
   try { note = sessionStorage.getItem('note'); } catch {}
   const plain = !PREVIEW && !inside() && !note && (!location.hash || SECS.some(([id]) => '#' + id === location.hash)), go = () => Late.load().catch(() => setTimeout(go, 3000));

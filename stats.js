@@ -123,10 +123,10 @@ const Stats = (() => {
       table: d => [['День', 'Практика'], d.list.filter(x => x.s > 0).reverse().map(x => [long(x.t), span(x.s)])]
     },
     map: {
-      h: 'Карта программы',
+      h: 'Карта уроков',
       // a level below the student's own was not gone through here: the test has let them past it
       of() { const at = LV.indexOf(courseLevel() || 'A1'), list = LV.flatMap((l, i) => standOf(l, S).mods.map(m => ({ l, t: m.t, n: m.pass, all: m.list.length, s: m.ok ? 4 : m.pass ? Math.max(1, Math.min(3, Math.round(m.pass / m.list.length * 3))) : 0, by: i < at && !m.ok && !m.pass }))); return { list, ok: list.filter(x => x.s === 4).length, n: list.reduce((n, x) => n + x.n, 0) }; },
-      say: d => d.ok ? [big([d.ok, nWord(d.ok, 'модуль', 'модуля', 'модулей')]), `пройдено из\u00a0${d.list.length}`] : [big([d.n, nWord(d.n, 'урок', 'урока', 'уроков')]), 'пройдено в\u00a0программе'],
+      say: d => d.ok ? [big([d.ok, nWord(d.ok, 'модуль', 'модуля', 'модулей')]), `пройдено из\u00a0${d.list.length}`] : [big([d.n, nWord(d.n, 'урок', 'урока', 'уроков')]), 'пройдено по\u00a0плану'],
       draw(d) { let k = 0; return `<div class="ss-n">${LV.map(l => { const row = d.list.filter(x => x.l === l); return `<u>${l}</u>${Array.from({ length: 12 }, (_, i) => row[i] ? `<i class="ss-i q${row[i].s}" data-i="${k++}"></i>` : '<s></s>').join('')}<b>${row.filter(x => x.s === 4).length}</b>`; }).join('')}</div>`; },
       key: () => [[own('sc'), 'пройден'], [mix(52), 'в\u00a0работе'], ['var(--s0)', 'впереди']],
       tip: (d, i) => { const x = d.list[i]; return [x.l, [[x.t, x.s === 4 ? 'пройден' : x.by ? 'зачтён тестом уровня' : `${x.n} из\u00a0${x.all}`]]]; },
@@ -288,7 +288,6 @@ const Stats = (() => {
     }
   };
   const PART = { prog: ['less', 'time', 'days', 'map', 'first'], skill: ['loud', 'skill', 'slips', 'said', 'share', 'eng'], task: ['gave', 'home', 'part', 'long'], word: ['sure', 'grow', 'box', 'next', 'fade', 'hard'] };
-  const MOODS = { skill: ['#ffd2a3', '#ff9a52', '#ff6b4a', '#ffb3cf'], word: ['#c8f7e4', '#43d3a6', '#17b5a6', '#8ed6ff'] };
 
   // ---------- the page ----------
   const data = {}, opt = { time: 'w', part: 'h', grow: 'm' };
@@ -366,10 +365,10 @@ const Stats = (() => {
       if (this.none) return { h: 'Здесь появится|твой прогресс', a: 'Первые цифры будут после урока', show: 'glass', full: true, b: [{ x: 'Начать урок', act: 'start' }] };
       const go = { x: 'Начать урок', act: 'start' };
       if (this.tab === 'skill') {
-        const l = skillNow().list.filter(x => x.v != null).sort((a, b) => b.v - a.v), a = l[0], z = l[l.length - 1], mood = MOODS.skill;
-        if (l.length < 2) return { h: 'Навыки|проявятся скоро', a: `Нужно хотя\u00a0бы ${ENOUGH} ответов в\u00a0каждом`, show: 'glass', mood, b: [go] };
+        const l = skillNow().list.filter(x => x.v != null).sort((a, b) => b.v - a.v), a = l[0], z = l[l.length - 1];
+        if (l.length < 2) return { h: 'Навыки|проявятся скоро', a: `Нужно хотя\u00a0бы ${ENOUGH} ответов в\u00a0каждом`, show: 'glass', b: [go] };
         const on = S.aim === z.aim;
-        return { h: `Сильнее всего|${a.name.toLowerCase()}`, show: 'none', mood, a: on ? `Упор уже на\u00a0${aimOf(z.aim).one.toLowerCase()}` : `Больше практики нужно ${DAT[z.id]}`, b: [on ? go : { x: Cab.wide ? aimOf(z.aim).sum.replace(/^упор/, 'Упор') : 'Сделать упор', act: 'ss-aim', v: z.aim }] };
+        return { h: `Сильнее всего|${a.name.toLowerCase()}`, show: 'none', a: on ? `Упор уже на\u00a0${aimOf(z.aim).one.toLowerCase()}` : `Больше практики нужно ${DAT[z.id]}`, b: [on ? go : { x: Cab.wide ? aimOf(z.aim).sum.replace(/^упор/, 'Упор') : 'Сделать упор', act: 'ss-aim', v: z.aim }] };
       }
       if (this.tab === 'task') {
         const n = works().filter(p => p.h.l.every(x => x[1])).length, due = Tasks.due ? { x: 'К\u00a0заданию', act: 'cab', v: 'work' } : go;
@@ -377,7 +376,7 @@ const Stats = (() => {
       }
       if (this.tab === 'word') {
         const n = S.dict.length, k = WordsPage.due;
-        return n ? { ...WordsPage.num(n, `${nWord(n, 'слово', 'слова', 'слов')}|в\u00a0словаре`, '', k ? { x: `Повторить ${k}`, act: 'wd-go', v: 'words' } : { x: 'Повторить ещё', act: 'wd-go', v: 'more' }), mood: MOODS.word } : { h: 'Словарь|пока пуст', a: '', show: 'glass', mood: MOODS.word, b: [go] };
+        return n ? { ...WordsPage.num(n, `${nWord(n, 'слово', 'слова', 'слов')}|в\u00a0словаре`, '', k ? { x: `Повторить ${k}`, act: 'wd-go', v: 'words' } : { x: 'Повторить ещё', act: 'wd-go', v: 'more' }) } : { h: 'Словарь|пока пуст', a: '', show: 'glass', b: [go] };
       }
       const lv = courseLevel() || 'A1', s = standOf(lv, S), n = s.pass, all = S.past.length;
       return n ? WordsPage.num(n, `${nWord(n, 'урок', 'урока', 'уроков')} из\u00a0${s.all}|уровня ${lv}`, '', go) : WordsPage.num(all, `${nWord(all, 'урок', 'урока', 'уроков')}|за\u00a0всё время`, '', go);

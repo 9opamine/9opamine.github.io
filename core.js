@@ -10,14 +10,15 @@ const store = {
 const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'age', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
 const arrOf = v => Array.isArray(v) ? v : [];
 // how the student wants the teacher and the app to be, and how they are as long as nothing is said
-const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20 }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
+const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue' }, wayOf = k => S.set && S.set[k] != null ? S.set[k] : WAYS[k];
 const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', 'jake'), level: store.get('level', '?'), goal: store.get('goal', ''), age: Number(store.get('age', 0)) || 0, aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 // Jake is the one to begin with now. A browser that has only looked around still holds the former one, whom nobody has chosen
 if (!store.get('jake')) { store.set('jake', 1); if (S.teacher === 'emma' && !S.met && !S.trial) S.teacher = 'jake'; }
 S.notes = S.notes.filter(n => n && n.d && (n.k !== 'table' || (Array.isArray(n.d.cols) && Array.isArray(n.d.rows) && n.d.rows.some(r => Array.isArray(r) && r.some(Boolean)))));
-// an older version kept a Google key and reward counters on this device: neither is used now
-try { ['key', 'xp', 'days', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
+// an older version kept a Google key and reward counters on this device: neither is used now. One of the counters had the name that the journal of days has today
+try { ['key', 'xp', 'pals'].forEach(k => localStorage.removeItem('live.' + k)); } catch {}
+S.days = Object.fromEntries(Object.entries(S.days || {}).filter(([k, v]) => /^\d{8}$/.test(k) && Array.isArray(v)));
 // marks that live only while a page is open are not taken from the last time
 for (const h of S.history) delete h._make;
 const save = () => { for (const k of KEEP) store.set(k, S[k]); if (typeof Acc !== 'undefined') Acc.touch(); };
@@ -29,13 +30,18 @@ const MARK = 'M96.16 29.13C93.11 29.13 90.27 30.08 87.6 31.46L38.27 58.17C30.78 
 const LOGO = `<span class="logo" role="img" aria-label="${BRAND}"><svg viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg><svg class="wm" viewBox="187 28 287 114" aria-hidden="true"><path d="M209.77 115.77Q204.63 115.77 200.54 114.55Q196.46 113.34 193.29 111.03Q190.12 108.72 187.62 105.48L195.24 96.88Q198.9 101.79 202.62 103.51Q206.34 105.22 210.32 105.22Q212.32 105.22 213.93 104.7Q215.54 104.17 216.44 103.17Q217.35 102.18 217.35 100.73Q217.35 99.62 216.8 98.73Q216.25 97.85 215.27 97.17Q214.28 96.48 212.97 95.95Q211.66 95.41 210.18 95.02Q208.71 94.62 207.14 94.31Q202.9 93.37 199.74 91.96Q196.57 90.54 194.45 88.51Q192.34 86.48 191.31 83.87Q190.29 81.26 190.29 78Q190.29 74.52 191.87 71.61Q193.44 68.7 196.14 66.6Q198.83 64.5 202.35 63.36Q205.87 62.23 209.76 62.23Q214.8 62.23 218.46 63.28Q222.12 64.34 224.75 66.35Q227.37 68.35 229.19 71.13L221.47 78.62Q219.91 76.69 218.11 75.41Q216.31 74.13 214.28 73.5Q212.26 72.86 210.13 72.86Q207.93 72.86 206.35 73.38Q204.76 73.91 203.86 74.9Q202.96 75.9 202.96 77.36Q202.96 78.57 203.7 79.48Q204.44 80.39 205.69 81.07Q206.95 81.74 208.57 82.22Q210.2 82.7 211.93 83.04Q215.99 83.84 219.29 85.16Q222.58 86.48 224.99 88.39Q227.39 90.3 228.66 92.94Q229.93 95.59 229.93 99.01Q229.93 104.37 227.33 108.12Q224.72 111.86 220.18 113.81Q215.64 115.77 209.77 115.77ZM239.14 115.03V65.95H250.98V115.03ZM232.2 86.22V75.88H258.53V86.22ZM276.39 115.81Q272.05 115.81 268.97 113.93Q265.88 112.06 264.25 108.53Q262.61 105 262.61 100.03V75.88H274.44V98.43Q274.44 100.81 275.21 102.5Q275.99 104.18 277.44 105.09Q278.9 105.99 280.97 105.99Q282.52 105.99 283.8 105.5Q285.08 105.02 286.02 104.1Q286.95 103.19 287.47 101.94Q288 100.7 288 99.27V75.88H299.83V115.03H288.72L288.21 107L290.39 106.11Q289.54 108.89 287.48 111.08Q285.42 113.27 282.55 114.54Q279.67 115.81 276.39 115.81ZM323.04 115.81Q317.99 115.81 314.03 113.19Q310.08 110.57 307.79 105.99Q305.5 101.41 305.5 95.46Q305.5 89.55 307.79 84.95Q310.09 80.35 314.07 77.71Q318.05 75.07 323.16 75.07Q325.83 75.07 328.29 75.86Q330.75 76.66 332.72 78.07Q334.69 79.49 335.95 81.29Q337.21 83.08 337.46 85.04L334.61 85.7V60.44H346.49V115.03H335.5L334.82 106.1L337.19 106.49Q336.98 108.34 335.75 110.01Q334.53 111.68 332.62 112.99Q330.71 114.29 328.22 115.05Q325.74 115.81 323.04 115.81ZM326.07 106.02Q328.77 106.02 330.77 104.7Q332.77 103.37 333.86 101.01Q334.95 98.65 334.95 95.46Q334.95 92.27 333.86 89.89Q332.77 87.5 330.77 86.2Q328.77 84.89 326.07 84.89Q323.36 84.89 321.39 86.2Q319.41 87.5 318.32 89.89Q317.23 92.27 317.23 95.46Q317.23 98.65 318.32 101.01Q319.41 103.37 321.39 104.7Q323.36 106.02 326.07 106.02ZM372.9 115.77Q366.42 115.77 361.62 113.16Q356.81 110.55 354.17 106.02Q351.53 101.49 351.53 95.61Q351.53 91.12 353.01 87.35Q354.49 83.59 357.15 80.83Q359.81 78.06 363.46 76.55Q367.11 75.04 371.43 75.04Q375.53 75.04 378.97 76.52Q382.4 78 384.91 80.65Q387.41 83.31 388.74 86.93Q390.08 90.55 389.96 94.82L389.89 97.98H358.67L356.97 91.38H380.27L379 92.76V91.25Q378.9 89.4 377.9 87.97Q376.9 86.54 375.27 85.73Q373.64 84.92 371.6 84.92Q368.68 84.92 366.67 86.08Q364.66 87.23 363.62 89.4Q362.57 91.57 362.57 94.71Q362.57 97.96 363.95 100.38Q365.33 102.79 367.94 104.12Q370.55 105.44 374.19 105.44Q376.68 105.44 378.65 104.72Q380.61 103.99 382.85 102.2L388.42 110.05Q386.1 112.03 383.52 113.27Q380.93 114.51 378.26 115.14Q375.59 115.77 372.9 115.77ZM395.35 115.03V60.44H407.18V115.03ZM415.56 115.03V60.44H427.39V115.03ZM449.44 115.72Q444.56 115.72 440.68 113.09Q436.79 110.46 434.52 105.86Q432.24 101.27 432.24 95.39Q432.24 89.43 434.51 84.85Q436.78 80.27 440.75 77.67Q444.72 75.07 449.81 75.07Q452.62 75.07 454.96 75.87Q457.3 76.67 459.07 78.11Q460.85 79.54 462.09 81.42Q463.32 83.29 463.96 85.44L461.5 85.15V75.88H473.19V115.03H461.29V105.55L463.95 105.5Q463.34 107.58 462.01 109.44Q460.69 111.3 458.78 112.69Q456.87 114.08 454.51 114.9Q452.16 115.72 449.44 115.72ZM452.74 105.75Q455.45 105.75 457.45 104.48Q459.45 103.21 460.54 100.87Q461.62 98.54 461.62 95.39Q461.62 92.26 460.54 89.92Q459.45 87.59 457.45 86.31Q455.45 85.04 452.74 85.04Q450.07 85.04 448.11 86.31Q446.15 87.59 445.06 89.92Q443.97 92.26 443.97 95.39Q443.97 98.54 445.06 100.87Q446.15 103.21 448.11 104.48Q450.07 105.75 452.74 105.75Z"/></svg></span>`;
 
 const $ = (s, r = document) => r.querySelector(s);
+// a thin line: the browser says so, or the page has seen how long its own files were on the way. What only decorates is not brought then
+const thin = () => { const c = navigator.connection || {}; return !!c.saveData || /2g|3g/.test(c.effectiveType || '') || Late.took > 7000; };
 // a part of the site that only some screens need
 const loaded = {};
-const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
-const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = `${f}?v=${VERSION}`; s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+// every file has a number of its own, so after a release only what has changed is taken anew (the list is written by release.py)
+const fileAt = f => `${f}?v=${(window.FILES || {})[f] || VERSION}`;
+const loadScript = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = fileAt(f); s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+// a style comes after those that are here already, and they stand right before the page itself (index.html)
+const loadStyle = f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('link'); s.rel = 'stylesheet'; s.href = fileAt(f); s.onload = ok; s.onerror = () => { delete loaded[f]; s.remove(); no(new Error(f)); }; app.before(s); }));
 // what is done between the lessons: the homework, the repetition of words. The files come together and run one after another
 const study = { on: false };
-const loadStudy = () => { const f = ['pen.js', 'right.js', 'train.js', 'hw.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: `${x}?v=${VERSION}` }); document.head.append(l); } return Promise.all([loadStyle('hw.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
+const loadStudy = () => { const f = ['pen.js', 'right.js', 'train.js', 'hw.js', 'homework.js']; if (!study.on) for (const x of f) if (!loaded[x] && !study[x]) { const l = study[x] = document.createElement('link'); Object.assign(l, { rel: 'preload', as: 'script', href: fileAt(x) }); document.head.append(l); } return Promise.all([loadStyle('hw.css'), f.reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]).then(() => { study.on = true; }); };
 // An iPhone lets a voice begin only in the tap itself. An empty phrase in the tap that opens a page opens the way for the phrases that begin by themselves there
 let voiceWoken = false;
 const wakeVoice = () => { if (voiceWoken || !window.speechSynthesis || !/iP(?:hone|ad|od)/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return; voiceWoken = true; try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {} };
@@ -49,11 +55,34 @@ const Calm = { put() { calmNow = calmAsk.matches || wayOf('calm') === 1; documen
 Calm.put();
 if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => Calm.put());
 const calmMotion = () => calmNow;
+// The living light (glow.js): which one the student has chosen. The silk is dark also by day, so the words on it are white: its panels
+// (.lit) take the colours of the night. on: the class for a new panel; put: for those that are on the page
+const Lit = {
+  all: ['blue', 'steel', 'green', 'amber', 'aura'],
+  get now() { const x = wayOf('lit'); return this.all.includes(x) ? x : 'blue'; },
+  get deep() { return Theme.now !== 'dark' && !['aura', 'steel'].includes(this.now); },
+  get on() { return this.deep ? 'lit dark' : 'lit'; },
+  // whether this element lies over the light now
+  over(e, on) { e.classList.toggle('lit', on); e.classList.toggle('dark', on && this.deep); },
+  put() {
+    const r = document.documentElement, x = this.now, turned = r.dataset.lit !== x;
+    r.dataset.lit = x; r.toggleAttribute('data-deep', this.deep);
+    for (const e of document.querySelectorAll('.lit')) e.classList.toggle('dark', this.deep);
+    // what is drawn on canvases asks for its colours anew
+    if (turned) document.dispatchEvent(new Event('theme'));
+  },
+  // Another one is chosen. From silk to silk the colours flow over; a light of another kind opens as a circle from the button, as a theme does
+  to(v, btn, also) {
+    const go = () => { S.set = { ...S.set, lit: v }; save(); this.put(); if (also) also(); }, kind = x => x === 'aura' ? 0 : x === 'steel' && Theme.now !== 'dark' ? 2 : 1;
+    if (v !== this.now) kind(v) === kind(this.now) ? go() : Theme.wipe(btn, go);
+  }
+};
+document.addEventListener('theme', () => Lit.put());
 // everything larger, on a phone and a tablet: viewSize in index.html does it, before the first picture. A phone of 320 has no room for it
 const Sizer = { can: !PREVIEW && !mouse() && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) > 340, put() { if (this.can) viewSize(S.set || {}); } };
 if (Sizer.can) matchMedia('(orientation:landscape)').addEventListener('change', () => Sizer.put());
 // the settings may have come from another device
-document.addEventListener('news', () => { Calm.put(); Sizer.put(); });
+document.addEventListener('news', () => { Calm.put(); Sizer.put(); Lit.put(); });
 // A layer as large as the screen lies over the page: what draws under it rests until the layer is gone. rests(c): is it so for this canvas
 const Cover = { on: false, set(v) { if (v !== this.on) { this.on = v; document.dispatchEvent(new Event('cover')); } }, rests: c => document.hidden || (Cover.on && !(c && c.closest('.lg'))) };
 const EASE = 'cubic-bezier(.22,1,.36,1)';
@@ -179,10 +208,16 @@ const Theme = {
   flip(btn) { this.to(this.now === 'dark' ? 'light' : 'dark', btn); },
   // v: what has been chosen, '' for «as the device has it». also: what changes on the page together with it
   to(v, btn, also) {
-    const r = document.documentElement, W = window.innerWidth, H = window.innerHeight;
     const done = () => { S.theme = v; save(); this.put(); if (also) also(); };
     if (this.busy) return;
-    if ((v || (deviceDark.matches ? 'dark' : 'light')) === this.now || calmMotion() || !document.startViewTransition || !W || !H) return done();
+    if ((v || (deviceDark.matches ? 'dark' : 'light')) === this.now) return done();
+    this.wipe(btn, done);
+  },
+  // the page changes at once, and the new one opens as a circle from the button
+  wipe(btn, done) {
+    const r = document.documentElement, W = window.innerWidth, H = window.innerHeight;
+    if (this.busy) return;
+    if (calmMotion() || !document.startViewTransition || !W || !H) return done();
     const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
     // in percents: Chrome puts pixels in the wrong place here on screens with a fractional scale
     const at = `${x / W * 100}% ${y / H * 100}%`, clip = [`circle(0% at ${at})`, `circle(${R / Math.hypot(W, H) * Math.SQRT2 * 100}% at ${at})`];

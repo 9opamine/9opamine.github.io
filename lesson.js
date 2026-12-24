@@ -451,8 +451,9 @@ function verdict(L, it, ok, by, talk) {
   if (by === 'teacher') hold(L, it, mark); else { it.v = null; mark(); paintBoard(); paintTasks(); }
   // a test is not a place for praise: the student sees the answer that was heard, not the mark
   if (it.k === 'q') return;
-  if (by !== 'teacher') cheer(ok);
-  else later(L, () => cheer(ok));
+  const k = ok ? 'ok' : nearly(it) ? 'near' : 'no';
+  if (by !== 'teacher') cheer(k);
+  else later(L, () => cheer(k));
 }
 // The teacher put a wrong answer right in words, without a mark, and then came the right one: it was not right at once
 function cameLate(L, it) {
@@ -564,6 +565,8 @@ function goOnTask(L) {
 // a clear right answer is marked the moment it is written down; anything else waits for the teacher
 function autoCheck(L, x) {
   const it = L.on;
+  // a correction that is repeated right
+  if (it && it.k === 'fix' && x && !it.again && sameAnswer(x, it.correct)) { it.again = true; cheer('ok'); }
   if (!isTask(it) || !x || answered(it) || it.open || !it.answer || x.split(/\s+/).length > 16) return;
   if (it.answers) { const set = saidOptions(it, x); if (allGood(it, set)) { it.sel = set; verdict(L, it, true, 'app'); } return; }
   const o = it.options.length ? saidOption(it, x) : null;
@@ -932,9 +935,9 @@ function langWatch(L) {
 const notesNow = L => L.notesTo.splice(0).map(x => typeof x === 'function' ? x() : x).filter(Boolean);
 
 // ---------- messages from Google ----------
-function onMessage(txt) {
-  let m;
-  try { m = JSON.parse(txt); } catch { return; }
+function onMessage(x) {
+  let m = x;
+  if (typeof x === 'string') try { m = JSON.parse(x); } catch { return; }
   const L = S.L;
   if (!L || L.ended || L.paused) return;
   if (m.setupComplete) connected(L);
@@ -982,7 +985,7 @@ function onServerContent(L, sc) {
     if (said) { t.shut = again(L, t, said); if (!t.shut) { t.expect(isTask(L.on) && !answered(L.on) && /_{2,}/.test(L.on.prompt) ? L.on.prompt : ''); t.say(said); } }
     // an app note the teacher started to read aloud is not heard
     const open = t.raw.lastIndexOf('[') > t.raw.lastIndexOf(']');
-    for (const d of auds) Live.sec += d.data.length / 64000;
+    for (const d of auds) Live.sec += secOf(d.data);
     if (!t.shut && !open) for (const d of auds) Snd.add(t, d.data, d.mimeType);
     if (said && !t.shut) { spot(L, t); letGo(L, t); paintCaps(); }
   }
@@ -1471,6 +1474,7 @@ function runTool(L, name, a) {
       if (isTask(L.on) && !answered(L.on)) return 'Saved for the summary; the task stays on the screen.';
       if (justPut(L)) return 'Saved for the summary. One correction at a time: the student says the first one right.';
       show(L, card);
+      later(L, () => cheer('near'));
       return 'The correction is on the screen. Say the right version and ask the student to repeat it.';
     }
     case 'next_step': return justPut(L) || nextStep(L);
@@ -1521,8 +1525,9 @@ function runTool(L, name, a) {
 // ---------- the steps of the lesson: the app moves them ----------
 function setStage(L, st) {
   if (L.stage === st || !stageList(L).some(x => x[0] === st)) return;
-  const was = { stage: L.stage, stageAt: L.stageAt, stepAt: L.stepAt, extra: L.extra };
-  Object.assign(L, { stage: st, stageAt: L.elapsed, stepAt: Date.now(), extra: 0, stepOk: '' });
+  // a plan that was not told in its step is not due any more: a word like «today» in a question must not bring it over the task
+  const was = { stage: L.stage, stageAt: L.stageAt, stepAt: L.stepAt, extra: L.extra, planDue: L.planDue };
+  Object.assign(L, { stage: st, stageAt: L.elapsed, stepAt: Date.now(), extra: 0, stepOk: '', planDue: false });
   undoable(L, () => { Object.assign(L, was); });
   later(L, paintStages);
 }
@@ -1767,7 +1772,7 @@ async function translateEntry(e) {
 
 // ---------- the course of the lesson ----------
 let vadBin = null;
-const loadVad = () => vadBin || (vadBin = fetch('vad.bin?v=' + VERSION).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
+const loadVad = () => vadBin || (vadBin = fetch(fileAt('vad.bin')).then(r => { if (!r.ok) throw new Error('vad'); return r.arrayBuffer(); }).catch(() => { vadBin = null; return null; }));
 const canTalk = () => !!((window.AudioContext || window.webkitAudioContext) && window.AudioWorkletNode && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket);
 const canHear = () => !!((window.AudioContext || window.webkitAudioContext) && window.WebSocket);
 const NO_VOICE = 'Этот браузер не умеет живой голос. Открой сайт в Safari или Chrome.';
@@ -1817,9 +1822,9 @@ function startLesson(early, text = S.answer === 'type') {
   const go = async () => {
     if (!L.text) {
       await Snd.startMic(f => { if (S.L === L && L.ear && !L.paused && !L.failed) L.ear.push(f); });
-      let net = null;
-      try { const buf = await vad; net = buf ? new Hear.Vad(buf.slice(0)) : null; } catch {}
-      if (!L.text) L.ear = makeEar(L, net);
+      // the network that tells a voice from a noise is a quarter of a megabyte: on a slow line the lesson begins without it and gets it a little later
+      const net = vad.then(b => b ? new Hear.Vad(b.slice(0)) : null).catch(() => null), own = await Promise.race([net, new Promise(r => setTimeout(r, 1500, 0))]);
+      if (!L.text) { const ear = L.ear = makeEar(L, own || null); if (own === 0) net.then(v => { ear.vad = v; }); }
     }
     const m = await models;
     // the tasks of the theory stand before those of the material

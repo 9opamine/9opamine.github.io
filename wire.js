@@ -63,13 +63,13 @@ const Wire = {
     if (L.paused || L.failed) return;
     if (!r.t) return this.no(L, r);
     let ws;
-    try { ws = new WebSocket(`${API.replace(/^http/, 'ws')}/live?t=${r.t}`); } catch { return this.no(L, r); }
+    try { ws = new WebSocket(`${API.replace(/^http/, 'ws')}/live?t=${r.t}&z=${Live.light ? 1 : 2}`); } catch { return this.no(L, r); }
     // before the first word the server says which beginning Google has taken, and whether the talk of before is remembered
     ws.addEventListener('message', ev => {
       const m = typeof ev.data === 'string' && ev.data.startsWith('{"studella":') ? JSON.parse(ev.data).studella : null;
       if (!m || ws !== Live.ws) return;
       // the next line to Google is open there, or could not be opened: see prepare and swap in voice.js
-      if ('next' in m) Live.far(m.next); else Live.compat = m.compat;
+      if ('next' in m) Live.far(m.next); else { Live.compat = m.compat; Live.slim = !!m.slim; }
     });
     Live.connect(ws);
     if (L.packOut) Live.tag = '';

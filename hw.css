@@ -2,12 +2,11 @@
    large button, the glass) are in kit.css. The sheet is a calm panel; the living light comes in the end, under the congratulations.
    --z: how large the words of this task are, chosen so that all of it is seen at once; --k: how much of the task is done */
 body.doing{overflow:hidden}
-.hw{--gd:#fff;--zb:#f4f4f6;--pad:20px;--z:1;--k:0;--fs:calc(23px*var(--z));--fr:15.5px;--fx:17.5px;--hx:48px;--gq:calc(34px*var(--z));--ac:27 66 255;--acc:rgb(var(--ac));--yes:#0b8f4d;--not:#d3263c;--fc:var(--k1);--hb:var(--zb);
+.hw{--gd:#fff;--zb:var(--tile);--pad:20px;--z:1;--k:0;--fs:calc(23px*var(--z));--fr:15.5px;--fx:17.5px;--hx:48px;--gq:calc(34px*var(--z));--ac:27 66 255;--acc:rgb(var(--ac));--yes:#0b8f4d;--not:#d3263c;--fc:var(--k1);--hb:var(--zb);
 position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);z-index:3;overflow:hidden;background:var(--gd);color:var(--ink);letter-spacing:-.022em}
-[data-theme=dark] .hw{--gd:#000;--zb:#161618;--fc:rgba(255,255,255,.1);--yes:#3fe08c;--not:#ff7d72}
-[data-k=pairs]{--ac:0 128 122}:is([data-k=tf],[data-k=mean]){--ac:104 52 235}[data-k=build]{--ac:0 132 86}[data-k=spot],[data-k=fix]{--ac:208 20 92}:is([data-k=form],[data-k=fit],[data-k=verbs]){--ac:216 66 8}:is([data-k=trans],[data-k=turn]){--ac:0 108 172}[data-k=ear]{--ac:78 54 240}[data-k=story]{--ac:206 62 24}:is([data-k=text],[data-k=rule],[data-k=sum]){--ac:66 58 226}[data-k=talk]{--ac:206 24 128}
+[data-theme=dark] .hw,.hw-p.dark{--gd:#000;--fc:rgba(255,255,255,.1);--yes:#3fe08c;--not:#ff7d72}
+.hw-p.dark{--ac:132 164 255}
 [data-theme=dark] .hw{--ac:132 164 255}
-[data-theme=dark] :is([data-k=pairs]){--ac:76 222 204}[data-theme=dark] :is([data-k=tf],[data-k=mean]){--ac:186 158 255}[data-theme=dark] :is([data-k=build]){--ac:86 224 160}[data-theme=dark] :is([data-k=spot],[data-k=fix]){--ac:255 128 172}[data-theme=dark] :is([data-k=form],[data-k=fit],[data-k=verbs]){--ac:255 154 92}[data-theme=dark] :is([data-k=trans],[data-k=turn]){--ac:96 204 246}[data-theme=dark] :is([data-k=ear]){--ac:164 156 255}[data-theme=dark] :is([data-k=story]){--ac:255 152 104}[data-theme=dark] :is([data-k=text],[data-k=rule],[data-k=sum]){--ac:160 164 255}[data-theme=dark] :is([data-k=talk]){--ac:255 134 194}
 .hw :is(.en-b,.en-v){color:var(--ink)}
 
 /* ---------- the sheet: its head, the sentences, the button ---------- */
@@ -24,12 +23,10 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-i span{position:relative;white-space:nowrap}
 .hw-i>svg{width:18px;height:18px;transition:transform .45s var(--spring)}
 .hw[data-list] .hw-i>svg{transform:rotate(180deg)}
-.hw-g{display:flex;gap:5px;margin:14px 10px 0}
-.hw-g i{position:relative;flex:1 1 0;height:4px;border-radius:2px;background:rgb(from var(--ink) r g b/.15);overflow:hidden}
-.hw-g b{position:absolute;inset:0;border-radius:2px;background:var(--ink);transform:translate3d(-101%,0,0)}
-.hw.mv .hw-g b{transition:transform .5s var(--ease)}
-.hw-g .ok b{transform:none}
-.hw-g .now:not(.ok) b{transform:translate3d(calc(-101% + 101%*var(--k)),0,0)}
+/* how much is done: the line of the lesson in the colours of the teacher */
+.hw-g{margin:14px 10px 0}
+.hw-g .prog i{--acc:var(--acc-l)}[data-theme=dark] .hw-g .prog i{--acc:var(--acc-d)}
+.hw:not(.mv) .hw-g .prog i{transition:none}
 .hw-a{margin-top:22px;padding:0 10px;text-align:center}
 .hw-a h2{font-size:clamp(27px,8.4vw,36px);line-height:1.04;font-weight:600;letter-spacing:-.05em;text-wrap:balance;font-feature-settings:"ss01"}
 .hw-a.long h2{font-size:clamp(23px,6.9vw,30px);line-height:1.1}
@@ -86,7 +83,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .mv .hw-n.all path{transition:stroke-dashoffset .5s .9s var(--ease),stroke-opacity .01s .9s}
 .mv .hw-n.all path:nth-of-type(3){transition-delay:1.15s}
 .hw[data-list] .hw-l{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s .08s}
-.hw[data-list] .hw-ln{background:rgb(from var(--ink) r g b/.16)}
+.hw[data-list] .hw-ln{background:rgb(from var(--ink) r g b/calc(.16*var(--lk)))}
 .hw[data-list] .hw-ln b{background:var(--ink)}
 .hw:is([data-list],[data-end]) .hw-bg{height:var(--lh)}
 .hw:is([data-list],[data-end]) :is(.hw-a,.hw-g,.hw-m,.hw-f){opacity:0;pointer-events:none}
@@ -113,7 +110,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-r .sx i{animation:wIn .5s calc(var(--w)*28ms) cubic-bezier(.16,1,.3,1) backwards}
 .trb{position:relative;transition:color .25s,background-color .25s}
 .trb::before{content:"";position:absolute;inset:-5px}
-.trb[aria-expanded=true]{color:var(--ink)!important;background:rgb(from var(--ink) r g b/.09)}
+.trb[aria-expanded=true]{color:var(--ink)!important;background:rgb(from var(--ink) r g b/calc(.09*var(--lk)))}
 /* the first answer was not right: that is a moment to look */
 [data-st=no] .trb{color:var(--ink)}
 .hq-s em{font-style:normal;color:rgb(from var(--ink) r g b/.45);white-space:nowrap}
@@ -232,20 +229,29 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hv+.hq-s{margin-top:calc(14px*var(--z))}
 
 /* ---------- to put together ---------- */
-.hq-l{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:calc(var(--hx) + 12px);margin-top:calc(8px*var(--z));padding:5px 0 7px;border-bottom:2.5px solid rgb(from var(--ink) r g b/.17);transition:border-color .3s;font-size:var(--fs)}
+.hq-l{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:calc(var(--hx) + 12px);margin-top:calc(8px*var(--z));padding:5px 0 7px;border-bottom:2.5px solid rgb(from var(--ink) r g b/calc(.17*var(--lk)));transition:border-color .3s;font-size:var(--fs)}
 .hq-l.full{border-color:rgb(var(--ac)/.55)}
-.hq-l>span{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-width:0}
-.hq-l>span[data-z]::after{content:attr(data-z);align-self:center;color:rgb(from var(--ink) r g b/.35);transition:opacity .2s}
+/* what is put together stands as a line of text: the words have no boxes there and share one base line */
+.hq-l>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .27em;min-width:0}
+/* the sign at the end holds to the last word, so it never stands on a line of its own; a full stop comes when all is right */
+.hq-l [data-z]>.hq-x:last-child::after{color:rgb(from var(--ink) r g b/.35)}
+.hq-l [data-z="?"]>.hq-x:last-child::after{content:"?"}
+.hq-l [data-z="!"]>.hq-x:last-child::after{content:"!"}
 .hq-l .hq-x:first-child span{display:inline-block}
 .hq-l .hq-x:first-child span::first-letter{text-transform:uppercase}
-.hq-l:not(.full)>span::after{opacity:0}
-.hq-l .hq-x{background:var(--solid);color:var(--on)}
-.hq-l .hq-x.no{background:rgb(from var(--not) r g b/.14);color:var(--not)}
-.hq-l .hq-x.ok{background:rgb(from var(--yes) r g b/.13);color:var(--yes)}
+.hq-l .hq-x{gap:0;min-height:calc(var(--hx)*.8);padding:0;border-radius:0;background:none;font-size:var(--fs);letter-spacing:-.034em}
+.hq-l .hq-x.no{color:var(--not)}
+.hq-l .hq-x.ok{color:var(--yes)}
+.hq-k .hq-x{min-width:calc(var(--hx)*min(1,var(--z)))}
 .hq-k{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:calc(14px*var(--z))}
 .hq-k .gone{background:var(--fc);opacity:.45}
 .hq-k .gone span{visibility:hidden}
-.hq.done .hq-l{border-color:transparent}
+/* put together, it is one line of text with its full stop, and what belongs to it stands under it */
+.hq.done .hq-l{flex-wrap:wrap;padding-inline:0;border-color:transparent}
+.hq.done .hq-l>span{flex:0 0 100%}
+.hq.done .hq-l [data-z="."]>.hq-x:last-child::after{content:"."}
+.hq.done .hq-l [data-z]>.hq-x:last-child::after{color:var(--yes)}
+.hq.done .hq-l>.trb{position:static;order:1;margin:0}
 .hq.done .hq-k{display:none}
 
 /* ---------- to find a mistake ---------- */
@@ -352,7 +358,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .ht-r .hf-l .hf-m{min-height:0}
 .ht-r .hf :is(input,textarea){font-size:inherit}
 .ht-r sup{margin-left:.18em;font-size:.6em;font-weight:560;line-height:0;color:rgb(var(--ac));font-variant-numeric:tabular-nums}
-.ht-w{display:grid;gap:9px;list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1.5px solid rgb(from var(--ink) r g b/.12);font-size:16px;line-height:1.4;color:rgb(from var(--ink) r g b/.66)}
+.ht-w{display:grid;gap:9px;list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1.5px solid rgb(from var(--ink) r g b/calc(.12*var(--lk)));font-size:16px;line-height:1.4;color:rgb(from var(--ink) r g b/.66)}
 .ht-w li{display:grid;grid-template-columns:22px minmax(0,1fr);transition:color .25s,opacity .25s;counter-reset:n attr(value)}
 .ht-w li::before{content:attr(value);font-size:13.5px;font-weight:560;color:rgb(var(--ac));font-variant-numeric:tabular-nums}
 .ht-w li.cur{color:var(--ink)}
@@ -427,11 +433,11 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw[data-end] .hw-i{padding:0 16px}
 
 @media (hover:hover){
-.hq-x:hover:not(:disabled,[aria-pressed=true],.sel,.no,.ok){background:rgb(from var(--ink) r g b/.1)}
+:not(.hq-l>span)>.hq-x:hover:not(:disabled,[aria-pressed=true],.sel,.no,.ok){background:rgb(from var(--ink) r g b/calc(.1*var(--lk)))}
 .hq-l .hq-x:hover:not(:disabled,.no){background:rgb(from var(--solid) r g b/.86)}
 .hq-p .hq-x.on:hover:not(:disabled,.sel){background:rgb(var(--ac)/.2)}
-.hq-w:hover{background:rgb(from var(--ink) r g b/.08)}
-.hq-m:hover,.hv-s:hover,.hm-k:hover{background:rgb(from var(--ink) r g b/.12)}
+.hq-w:hover{background:rgb(from var(--ink) r g b/calc(.08*var(--lk)))}
+.hq-m:hover,.hv-s:hover,.hm-k:hover{background:rgb(from var(--ink) r g b/calc(.12*var(--lk)))}
 .hv-b:hover{transform:scale(1.05)}
 .hw-l button:hover b{color:var(--ink)}
 }
@@ -542,9 +548,8 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hv-s{height:calc(44*var(--u));padding:0 calc(15*var(--u));border-radius:calc(22*var(--u));font-size:calc(16*var(--u))}
 .hw-h .hv{margin-top:calc(22*var(--u))}
 .hq-l{gap:calc(8*var(--u));min-height:calc(var(--hx) + 14*var(--u));padding:calc(6*var(--u)) 0 calc(8*var(--u))}
-.hq-l>span{gap:calc(7*var(--u))}
 .hq-k{gap:calc(8*var(--u));margin-top:calc(16*var(--u)*var(--z))}
-.hq-k .hq-x,.hq-l .hq-x{padding:calc(8*var(--u)) calc(21*var(--u))}
+.hq-k .hq-x{padding:calc(8*var(--u)) calc(21*var(--u))}
 .hq-p{gap:calc(14*var(--u)*var(--z)) 0;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr)}
 .hq-p .hq-x{min-height:calc(64*var(--u)*var(--z));padding:calc(8*var(--u)) calc(22*var(--u));border-radius:calc(32*var(--u)*var(--z));font-size:calc(20.5*var(--u)*var(--z))}
 .hq-p .hq-x::after{width:calc(12*var(--u));height:calc(12*var(--u));margin-top:calc(-6*var(--u))}
@@ -574,7 +579,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-h{grid-row:1/3;padding:10px 10px 16px;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
 .hw-t{grid-template-columns:44px minmax(0,1fr) 44px}
 .hw-i{height:44px;font-size:15.5px;padding:0 6px 0 10px}
-.hw-g{margin:10px 6px 0;gap:4px}
+.hw-g{margin:10px 6px 0}
 .hw-a{align-self:center;margin:0;padding:0 4px}
 .hw-a h2{font-size:26px}
 .hw-a>p{font-size:14.5px}
@@ -606,4 +611,4 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw[data-end] .hw-h{grid-column:1/3}
 .hw[data-end] .hw-z{visibility:hidden}
 }
-[data-calm] .hw-r path{animation:none}[data-calm] .mv :is(.tick,.hw-ln,.hw-ln b,.hw-g b,.hw-n circle,.hw-n path){transition:none}
+[data-calm] .hw-r path{animation:none}[data-calm] .mv :is(.tick,.hw-ln,.hw-ln b,.hw-g .prog i,.hw-n circle,.hw-n path){transition:none}
