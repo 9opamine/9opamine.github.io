@@ -102,40 +102,38 @@ const Safe = {
   m: null,
   // what can only be taken away: another device, a key
   thing: (kind, id, name, about, x) => `<li><span><b>${esc(name)}</b><small>${about}</small></span>${x ? `<button class="k-x" type="button" data-act="${kind}" data-v="${esc(id)}" aria-label="${x}: ${esc(name)}">${IC.x}</button>` : ''}</li>`,
-  // the rows of the account. What few people need lies in the last one
-  html() {
+  // what stands in the tiles of the account: how one comes in, where one is signed in, what guards it besides, what has happened, the data
+  parts() {
     const a = Acc.me;
-    if (!a) return '';
-    const to = (id, name, val) => leadHTML(id, name, val, 'sf', id), rest = a.dev.filter(d => !d.me), act = (id, x) => `<button class="en-v" type="button" data-act="sf" data-v="${id}"><span>${x}</span></button>`;
-    const log = a.log.slice(0, 6).map(e => { const w = (HAPPENED[e.what] || (() => ''))(e.x), [x, y] = Array.isArray(w) ? w : [w, '']; return x ? `<li><span><b>${esc(x)}</b><small>${[`${whenOf(e.at)}, ${hourOf(e.at)}`, y && esc(y)].filter(Boolean).join(', ')}</small></span></li>` : ''; }).join('');
-    return `<ol class="ro-z">${to('mail', 'Почта', a.mail ? esc(a.mail) : 'Не\u00a0указана')}${to('pass', 'Пароль', a.pw ? 'Изменить' : 'Не\u00a0задан')}
-      ${a.totp || !a.pw || !a.mail ? '' : to('ask', 'Код из\u00a0письма', a.ask === 'always' ? 'При каждом входе' : 'На\u00a0новом устройстве')}
-      ${a.ids.map(k => to('un-' + k, WAY_NAME[k] || k, 'Подключён')).join('')}
-      ${rowHTML('dev', 'Устройства', a.dev.length, `<ul class="ro-f">${a.dev.map(d => this.thing('sf-dev', d.id, d.dev, d.me ? 'Это устройство' : [Date.now() - d.seen < 900000 ? 'Сейчас' : whenOf(d.seen), esc(d.place)].filter(Boolean).join(', '), d.me ? '' : 'Завершить сеанс')).join('')}</ul>${rest.length > 1 ? '<button class="en-v" type="button" data-act="sf-others"><span>Выйти на\u00a0остальных</span></button>' : ''}`)}
-      ${rowHTML('more', 'Защита и\u00a0данные', '', `${a.keys.length ? `<ul class="ro-f">${a.keys.map(k => this.thing('sf-key', k.id, k.name, k.seen > k.at + 60000 ? `Последний вход: ${whenOf(k.seen).toLowerCase()}` : `Включено: ${whenOf(k.at).toLowerCase()}`, 'Отключить')).join('')}</ul>` : ''}
-        <div class="ro-j">${canKey() ? act('key', KEY_WORD) : ''}${act('totp', 'Приложение с\u00a0кодами')}${act('all', 'Скачать данные')}${act('wipe', 'Удалить аккаунт')}</div>
-        ${a.totp ? `<p>Приложение с\u00a0кодами подключено, ${a.spare ? `осталось ${a.spare} ${nWord(a.spare, 'запасной код', 'запасных кода', 'запасных кодов')}` : 'запасных кодов не\u00a0осталось'}</p>` : ''}${log ? `<ul class="ro-f sf-l">${log}</ul>` : ''}<nav class="sf-lw" aria-label="О сервисе"><a href="#privacy">Что мы храним</a><a href="#terms">Условия</a></nav>`)}</ol>`;
+    if (!a) return {};
+    const to = (id, name, val = '', on = '') => `<li><button type="button" data-act="sf" data-v="${id}"><b>${name}</b><span${on ? ` class="${on}"` : ''}>${val}</span>${IC.arrow}</button></li>`, list = x => `<ul class="mt-u">${x}</ul>`, rest = a.dev.filter(d => !d.me);
+    const log = a.log.map(e => { const w = (HAPPENED[e.what] || (() => ''))(e.x), [x, y] = Array.isArray(w) ? w : [w, '']; return x && [x, [`${whenOf(e.at)}, ${hourOf(e.at)}`, y && esc(y)].filter(Boolean).join(', ')]; }).filter(Boolean).slice(0, 4);
+    return {
+      way: list(`${to('mail', 'Почта', a.mail ? esc(a.mail) : 'Не\u00a0указана')}${to('pass', 'Пароль', a.pw ? 'Изменить' : 'Не\u00a0задан')}${a.totp || !a.pw || !a.mail ? '' : to('ask', 'Код из\u00a0письма', a.ask === 'always' ? 'При каждом входе' : 'На\u00a0новом устройстве')}${a.ids.map(k => to('un-' + k, WAY_NAME[k] || k, 'Подключён')).join('')}`),
+      dev: `<ul class="mt-f">${a.dev.map(d => this.thing('sf-dev', d.id, d.dev, d.me ? 'Это устройство' : [Date.now() - d.seen < 900000 ? 'Сейчас' : whenOf(d.seen), esc(d.place)].filter(Boolean).join(', '), d.me ? '' : 'Завершить сеанс')).join('')}</ul>${rest.length > 1 ? '<button class="mt-j" type="button" data-act="sf-others">Выйти на\u00a0остальных</button>' : ''}`,
+      guard: `${list(`${canKey() ? to('key', KEY_WORD, a.keys.length ? 'Добавить ещё' : 'Включить') : ''}${to('totp', 'Приложение с\u00a0кодами', a.totp ? a.spare ? `${a.spare} ${nWord(a.spare, 'запасной код', 'запасных кода', 'запасных кодов')}` : 'Нет запасных кодов' : 'Подключить')}`)}${a.keys.length ? `<ul class="mt-f">${a.keys.map(k => this.thing('sf-key', k.id, k.name, k.seen > k.at + 60000 ? `Последний вход: ${whenOf(k.seen).toLowerCase()}` : `Включено: ${whenOf(k.at).toLowerCase()}`, 'Отключить')).join('')}</ul>` : ''}`,
+      log: log.length ? `<ul class="mt-g">${log.map(([x, y]) => `<li><b>${esc(x)}</b><small>${y}</small></li>`).join('')}</ul>` : '<p class="mt-e">Пока тихо</p>',
+      data: list(`${to('all', 'Скачать всё')}${to('wipe', 'Удалить аккаунт')}<li><a href="#privacy"><b>Что мы\u00a0храним</b>${IC.arrow}</a></li><li><a href="#terms"><b>Условия</b>${IC.arrow}</a></li>`)
+    };
   },
   // what the server knows now, and whether it will want a proof
   async news() { const m = await Acc.call('may'); this.m = m.ok ? { ok: true, till: Date.now() + m.left * 1000 } : m.err === 'confirm' ? m : null; },
-  // the section is shown anew without a jump: only what has changed is drawn
+  // only the tiles whose words have changed are drawn anew
   draw() {
-    const r = $('#me-safe');
-    if (!r || r.querySelector('.un')) return;
-    const h = this.html(), open = [...r.querySelectorAll('.ro-r.open')].map(x => x.dataset.k);
-    if (r._h === h) return;
-    r._h = h;
-    const first = !r.querySelector('.ro-z');
-    r.innerHTML = h;
-    tidy(r);
-    // what was open stays open
-    for (const li of r.querySelectorAll('.ro-r')) if (open.includes(li.dataset.k)) { const p = li.querySelector('.pr-o'); p.style.transition = 'none'; li.classList.add('open'); p.inert = false; p.dataset.shut = '0'; li.firstElementChild.setAttribute('aria-expanded', 'true'); p.getBoundingClientRect(); p.style.transition = ''; }
-    if (first) [...r.querySelectorAll('.ro-r')].forEach((x, i) => move(x.firstElementChild, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 34, fill: 'backwards' }));
+    if (!$('#mt[data-t=acc]')) return;
+    const all = this.parts();
+    for (const k in all) {
+      const b = $(`#mt [data-c="${k}"] .mt-b`);
+      if (!b || b._h === all[k] || b.querySelector('.un')) continue;
+      const first = !b._h;
+      b._h = all[k]; b.innerHTML = all[k];
+      if (first) [...b.querySelectorAll('li')].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 34, fill: 'backwards' }));
+    }
     Me.names();
     if (this.due) this.more();
   },
-  // the row where the data can be taken away or deleted: opened from the page about data, at once or as soon as it is drawn
-  more() { const l = $('#me-safe [data-k="more"]'); this.due = !l; if (l && !l.classList.contains('open')) openRow(l); },
+  // where the data can be taken away or deleted: shown from the page about data, at once or as soon as it is drawn
+  more() { const t = $('#mt [data-c="data"]'); this.due = !t; if (!t) return; t.scrollIntoView({ block: 'center', behavior: calmMotion() ? 'auto' : 'smooth' }); move(t, [{ transform: 'none' }, { transform: 'scale(1.025)' }, { transform: 'none' }], { duration: 640, delay: 340 }); },
 
   // ---------- a change ----------
   // f: the questions of this change; it says 'done' when something has changed

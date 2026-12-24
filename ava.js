@@ -21,9 +21,9 @@ const Crop = {
   },
   async open(file) {
     let pic;
-    try { pic = await this.read(file); } catch { return openVeil(sheet('alertdialog', 'Фото не открылось', 'Попробуй другой снимок: подойдут JPEG, PNG и\u00a0WebP.', '<button class="btn wide" data-act="veil-close">Понятно</button>')); }
+    try { pic = await this.read(file); } catch { return openVeil(sheet('alertdialog', 'Фото не открылось', 'Попробуй другой снимок: подойдут JPEG, PNG и\u00a0WebP.', '<button class="btn wide" data-act="sheet-close">Понятно</button>')); }
     if (!$('.cab') || Cab.s !== 'me') return;
-    openVeil(`<div class="sheet cr" role="dialog" aria-modal="true" aria-labelledby="cr-h"><header class="chg-t"><h3 id="cr-h">Фото</h3><button class="ib" type="button" data-act="veil-close" aria-label="Закрыть">${IC.x}</button></header>
+    openVeil(`<div class="sheet cr" role="dialog" aria-modal="true" aria-labelledby="cr-h"><header class="chg-t"><h3 id="cr-h">Фото</h3><button class="ib" type="button" data-act="sheet-close" aria-label="Закрыть">${IC.x}</button></header>
       <canvas class="cr-w" id="cr-w" aria-label="Фото под круглым окном"></canvas>
       <div class="rul" id="cr-z" data-n="61" role="slider" tabindex="0" aria-label="Крупнее" aria-valuemin="1" aria-valuemax="61" aria-valuenow="1"><div class="rul-m" aria-hidden="true">${'<i></i>'.repeat(33)}<b></b></div></div>
       <button class="btn wide" type="button" data-act="cr-ok">Готово</button></div>`);

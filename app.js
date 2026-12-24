@@ -43,7 +43,7 @@ const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
 // the theory of a level and its drawings
 const loadTheory = lv => Promise.all([loadStyle('figure.css'), loadScript('figure.js'), loadScript(`theory/${lv.toLowerCase()}.js`)]);
-const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadSets).catch(() => {}); }, 1600);
+const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), loadMe = () => Promise.all([loadStyle('me.css'), loadScript('me.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadMe).then(loadSets).catch(() => {}); }, 1600);
 // tests and practice: the scene of the homework, and the sentences of the levels they are about
 // a test needs the cards of the homework, its result the page of a lesson's results
 const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => loadScript('quiz.js')).then(() => Promise.all(lvs.map(l => loadScript(`bank/${l.toLowerCase()}.js`))));
@@ -272,7 +272,7 @@ document.addEventListener('input', e => {
   if (k === 'name') S.name = e.target.value.trim().slice(0, 40);
   else if (k === 'age') { const x = e.target.value = e.target.value.replace(/\D/g, ''), n = Number(x); S.age = n >= 18 ? n : 0; } else return;
   save();
-  if ($('.me')) Me.names();
+  if ($('.me-e')) Me.names();
 });
 // selected text gets a "Перевести" button; Escape, scrolling or turning the phone closes the word card
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(paintSelBar, 250); });

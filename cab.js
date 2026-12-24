@@ -130,10 +130,7 @@ const Ava = {
 // Every page is made of the same rows: the name on the left, how it stands on the right, both on one line down the whole page.
 // A row opens in its place, or holds a field, or leads on
 const rowHTML = (k, name, val, body, cls = '') => `<li class="ro-r ${cls}" data-k="${k}"><button class="ro-b" type="button" data-act="row" aria-expanded="false"><b>${name}</b><span>${val}</span></button><div class="pr-o" data-shut="1" inert><div><div class="ro-o">${body}</div></div></div></li>`;
-const fieldHTML = (k, name, input) => `<li class="ro-r" data-k="${k}"><label class="ro-b"><b>${name}</b>${input}</label></li>`;
 const leadHTML = (k, name, val, act, v = '') => `<li class="ro-r" data-k="${k}"><button class="ro-b" type="button" data-act="${act}"${v ? ` data-v="${v}"` : ''}><b>${name}</b><span>${val}</span></button></li>`;
-// the name of a part of the list
-const partHTML = x => `<li class="ro-g"><h2>${x}</h2></li>`;
 // a choice is a line of words: what is chosen is dark, the rest is pale
 const pickHTML = (act, name, items, on) => `<div class="pk" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${x}</button>`).join('')}</div>`;
 const pickSet = (el, on) => { if (el) for (const b of el.children) b.setAttribute('aria-pressed', String([].concat(on || '').includes(b.dataset.v))); };
@@ -210,8 +207,8 @@ const Cab = {
   },
   // live: the page comes with movement although nothing was here before it
   open(s = 'today', sub = '', live = false) {
-    // the statistics are a file of their own: it is asked for ahead, and if it is not here yet, the open page waits for it
-    if (s === 'stat' && typeof Stats === 'undefined') { const go = () => this.open(s, sub, live); return void ($('.cab') ? loadStats().then(go, () => { noNet(); if (!this.wide) this.here(pageOf(this.s).of || this.s); }) : openPart(loadStats, go, 'stats', 'Собираю статистику')); }
+    // the statistics and the profile are files of their own: they are asked for ahead, and if one is not here yet, the open page waits for it
+    if (s === 'stat' ? typeof Stats === 'undefined' : s === 'me' && typeof Me === 'undefined') { const go = () => this.open(s, sub, live), get = s === 'me' ? loadMe : loadStats; return void ($('.cab') ? get().then(go, () => { noNet(); if (!this.wide) this.here(pageOf(this.s).of || this.s); }) : openPart(get, go, s === 'me' ? 'me' : 'stats', s === 'me' ? 'Открываю профиль' : 'Собираю статистику')); }
     const first = !$('.cab'), lit = this.lit;
     if (S.wish && S.wish.trial) S.wish = null;
     if (first) { this.close(); Land.close(); screenIn(this.as[s]); this.put(); }
@@ -527,7 +524,7 @@ const Cab = {
     const g = this.glow, box = $('.cab'), c = $('#cb-light'), m = $('#cb-m');
     if (!box || !c) return;
     // on a phone the card on top makes room for the picture of the student in its corner. Not a round one, and not one that stands in the list
-    const cut = !this.wide && $('#cb-p').parentElement === box && this.s !== 'me' && !(this.s === 'work' && !this.full);
+    const cut = !this.wide && $('#cb-p').parentElement === box && !(this.s === 'work' && !this.full);
     box.toggleAttribute('data-cut', cut);
     if (!g || !g.ok) return;
     const card = this.panel(), p = card.getBoundingClientRect(), o = $('#cb-o'), ball = this.show === 'ball', big = p.height > 560 && this.wide, still = now && !this.soft;
@@ -880,95 +877,7 @@ const TUNES = {
   day: ['Минут в\u00a0день', [10, 15, 20, 30, 45, 60].map(n => [n, String(n), `Кольцо на\u00a0странице «Сегодня» закроется за\u00a0${n} минут.`])]
 };
 const tuneOf = k => TUNES[k][1].find(x => String(x[0]) === String(wayOf(k))) || TUNES[k][1][0];
-const tuneHTML = k => rowHTML(k, TUNES[k][0], tuneOf(k)[1], `${pickHTML('me-set', TUNES[k][0], TUNES[k][1], String(tuneOf(k)[0]))}<p>${tuneOf(k)[2]}</p>`);
 
-// ---------- the profile ----------
-const Me = {
-  s: 'you', tint: 0,
-  subs: () => [['you', 'О\u00a0тебе'], ['set', 'Настройки'], ['acc', 'Аккаунт']],
-  get at() { return this.s; },
-  start(sub) { this.s = { set: 'set', who: 'set', look: 'set', acc: 'acc', safe: 'acc' }[sub] || 'you'; },
-  light() {
-    const n = S.history.length, k = S.dict.length, a = Ava.of(), pic = { show: 'none', hero: 'pic', html: '<button class="me-p" type="button" data-act="me-ava" aria-label="Изменить фото"><img alt="" draggable="false"></button>', set: el => { el.querySelector('img').src = a.pic; } };
-    const own = { show: 'glass', fit: 1.32, glass: !a.pic && Ava.glass(a), mood: !a.pic && TINTS[a.c].slice(1), hero: 'me', html: '<button class="me-0" type="button" data-act="me-ava" aria-label="Изменить аватар"></button>', set: el => { el.firstElementChild.innerHTML = Ava.sign(a.s); } };
-    return { h: `|${S.name || 'Профиль'}`, a: [n ? `${n} ${nWord(n, 'урок', 'урока', 'уроков')}` : '', k ? `${k} ${nWord(k, 'слово', 'слова', 'слов')} в\u00a0словаре` : ''].filter(Boolean).join(', '), ...(a.pic ? pic : own) };
-  },
-  // how every row stands now
-  val: {
-    ava() { const a = Ava.of(); return a.pic ? 'Своё фото' : HEADS[a.s][0]; },
-    mix: () => mixAbout().replace(/^\S+\s/, ''),
-    like() { const l = likesOf(S.likes).map((k, i) => { const x = k === 'film' ? 'Кино' : LIKES[k][0]; return i ? lowFirst(x) : x; }), n = l.length - 2; return l.length ? l.slice(0, 2).join(', ') + (n > 0 ? ` и\u00a0ещё\u00a0${n}` : '') : 'Не выбраны'; },
-    mem() { const n = S.mem.facts.length; return `${n} ${nWord(n, 'факт', 'факта', 'фактов')}`; },
-    level: () => S.level === '?' ? 'Не определён' : S.level === 'A0' ? 'С\u00a0нуля' : `${S.level}, ${LV_NAME[S.level].toLowerCase()}`,
-    goal() { const g = goalOf(S.goal); return g ? g.ru : 'Не выбрана'; },
-    aim() { const a = aimOf(S.aim); return a ? a.one : 'Всё поровну'; },
-    who: () => teacher().ru,
-    ans: () => (ANSWERS.find(a => a[0] === (S.answer || 'auto')) || ANSWERS[0])[1],
-    look: () => S.theme === 'dark' ? 'Тёмное' : S.theme === 'light' ? 'Светлое' : 'Как на\u00a0устройстве'
-  },
-  html() {
-    const v = k => esc(this.val[k]()), rows = {
-      you: () => rowHTML('ava', 'Аватар', v('ava'), this.heads())
-        + fieldHTML('name', 'Имя', `<input data-input="name" value="${esc(S.name)}" placeholder="Не указано" autocomplete="given-name" maxlength="40" enterkeyhint="done">`)
-        + fieldHTML('age', 'Возраст', `<input data-input="age" value="${S.age || ''}" placeholder="Не указан" inputmode="numeric" autocomplete="off" maxlength="2" enterkeyhint="done">`)
-        + rowHTML('like', 'Интересы', v('like'), pickHTML('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, x[0]]), likesOf(S.likes)))
-        + rowHTML('level', 'Уровень', v('level'), `${pickHTML('me-lv', 'Уровень', [['A0', 'С\u00a0нуля'], ...LV.slice(0, LV.indexOf(topLevel()) + 1).map(l => [l, l])], S.level)}<button class="en-v" type="button" data-act="retrial"><span>Определить заново</span></button>`)
-        + rowHTML('goal', 'Цель', v('goal'), pickHTML('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal))
-        + rowHTML('aim', 'Упор', v('aim'), pickHTML('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim))
-        + tuneHTML('day')
-        + (S.mem.facts.length ? rowHTML('mem', 'Преподаватель помнит', v('mem'), `<ul class="ro-f">${S.mem.facts.map(f => `<li><span>${esc(f.x)}</span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).reverse().join('')}</ul>`) : ''),
-      set: () => partHTML('Преподаватель') + rowHTML('who', 'Кто ведёт уроки', v('who'), `<div class="tc" role="group" aria-label="Преподаватель">${TEACHERS.map(t => `<button type="button" aria-pressed="${t.id === S.teacher}" data-act="me-who" data-v="${t.id}">${orbHTML(t, 'big')}<b>${t.ru}</b></button>`).join('')}</div>`)
-        + tuneHTML('pace')
-        + rowHTML('mix', 'Язык', v('mix'), rulerHTML('me-mix', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский'))
-        + tuneHTML('fix') + tuneHTML('firm')
-        + partHTML('Урок') + rowHTML('ans', 'Ответы', v('ans'), `${pickHTML('me-ans', 'Ответы', ANSWERS, S.answer || 'auto')}<p id="me-an">${ansAbout()}</p>`)
-        + tuneHTML('cap') + tuneHTML('tr')
-        + partHTML('Приложение') + rowHTML('look', 'Оформление', v('look'), pickHTML('me-look', 'Оформление', [['', 'Как на\u00a0устройстве'], ['light', 'Светлое'], ['dark', 'Тёмное']], S.theme || ''))
-        + (Sizer.can ? tuneHTML('size') : '') + tuneHTML('calm'),
-      acc: () => `<li id="me-safe">${PREVIEW ? '' : '<div class="ro-s" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'}</li>`
-        + leadHTML('about', `О\u00a0${BRAND}`, '', 'about') + leadHTML('out', 'Выйти', '', 'leave')
-    };
-    return `<ol class="ro me" id="ro">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${rows[this.s]()}</ol>`;
-  },
-  // on a computer the round light goes along with the page
-  laid() { const p = $('#cb-p'), m = $('#cb-m'); if (broad() && p.parentElement !== m) m.prepend(holdWords(p)); },
-  // the protection is a file of its own: it is asked for ahead
-  open() { const r = $('#me-mix'); if (r) new Ruler(r, mixAbout, v => { S.mix = v - 2; save(); prepSoon(); this.names(); }); if (this.s === 'acc' && !PREVIEW) loadSafe().then(() => { if ($('#me-safe')) this.safe(); }, () => {}); },
-  safe() { const r = $('#me-safe'); if (!r || typeof Safe === 'undefined') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
-  close() { undoAll(); },
-  names() {
-    if (Cab.s !== 'me') return;
-    for (const r of document.querySelectorAll('#ro > .ro-r')) { const f = this.val[r.dataset.k], s = f && r.querySelector('.ro-b > span'); if (s) swapText(s, f()); }
-    this.face();
-    Cab.paint();
-  },
-  // the signs, the colours and a photo of one's own
-  heads() {
-    const a = Ava.of(), on = x => ` aria-pressed="${x}"`;
-    if (!a.pic) this.tint = a.c;
-    return `<div class="av-c" role="group" aria-label="Цвет">${TINTS.map((t, i) => `<button type="button" data-act="me-tint" data-v="${i}"${on(!a.pic && i === a.c)} aria-label="${t[0]}"><i class="av" style="${Ava.tint(i)}"></i></button>`).join('')}</div>
-      <div class="av-s" role="group" aria-label="Знак" style="${Ava.tint(this.tint)}">${HEADS.map((h, i) => `<button type="button" data-act="me-sign" data-v="${i}"${on(!a.pic && i === a.s)} aria-label="${h[0]}">${Ava.sign(i)}</button>`).join('')}<button class="av-f" type="button" data-act="me-pic"${on(!!a.pic)} aria-label="Своё фото">${a.pic || this.pic ? `<img src="${a.pic || this.pic}" alt="" draggable="false">` : IC.camera}</button></div>`;
-  },
-  // the picture has changed: everywhere it is seen, and in the row itself
-  face() { const b = $('#cb-me'), h = Ava.html(); if (b && b._x !== h) { b._x = h; b.innerHTML = h; } if (Cab.wide) Dock.face(); },
-  wear(v) {
-    const a = Ava.of(v), was = Ava.of();
-    if (v === S.ava) return;
-    if (was.pic) this.pic = was.pic;
-    if (!a.pic) this.tint = a.c;
-    S.ava = v; save();
-    const li = document.querySelector('#ro [data-k=ava]');
-    if (li) {
-      const [c, s] = li.querySelectorAll('.av-c,.av-s');
-      pickSet(c, a.pic ? '-' : String(a.c)); pickSet(s, a.pic ? '-' : String(a.s));
-      s.style.cssText = Ava.tint(this.tint);
-      const f = s.lastElementChild;
-      f.setAttribute('aria-pressed', String(!!a.pic));
-      if (a.pic || this.pic) f.innerHTML = `<img src="${a.pic || this.pic}" alt="" draggable="false">`;
-    }
-    this.names();
-  }
-};
 // a row that opens is seen whole: the page goes along with it as it grows, until a hand takes the page
 function inView(li) {
   const from = performance.now(), box = Cab.wide ? $('#cb-m') : window, stop = new AbortController(), end = () => stop.abort();
@@ -1000,7 +909,7 @@ function openRow(li, box = li.closest('.ro')) {
   if (on) inView(li);
 }
 // the results of a lesson and of a test are in files of their own (report.js, quiz.js)
-const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : s === 'test' ? Score : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage, me: Me })[s];
+const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : s === 'me' ? Me : s === 'test' ? Score : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage })[s];
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
   clearTimeout(Cab.late);
@@ -1028,32 +937,7 @@ Object.assign(LAND, {
   'pl-mod'(b) { PlanPage.turn(b.closest('.pn').dataset.m); },
   'pl-go'(b) { PlanPage.go(b); },
   'pl-next'() { PlanPage.next(); },
-  'pl-shift'(b, v) { S.level = v; S.wish = null; save(); prepSoon(); Cab.to(v); },
-  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { S.mem.facts = S.mem.facts.filter(f => f.x !== v); save(); Me.names(); }); },
-  // the test once more: it begins like the first lesson, everything else stays
-  retrial() { S.wish = { trial: true }; save(); Gate.open(); },
-  'me-lv'(b, v) { S.level = v; S.wish = null; save(); pickSet(b.parentElement, v); Me.names(); prepSoon(); },
-  'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickSet(b.parentElement, S.goal); prepSoon(); Me.names(); },
-  'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); pickSet(b.parentElement, S.aim); prepSoon(); Me.names(); },
-  'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return; S.likes = on ? [...l, v] : l; save(); pickSet(b.parentElement, S.likes); prepSoon(); Me.names(); },
-  // the picture on top opens its row, wherever in the profile one is
-  'me-ava'() { if (Me.s !== 'you') Cab.to('you'); const li = document.querySelector('#ro [data-k=ava]'); if (li) openRow(li); },
-  'me-tint'(b, v) { const a = Ava.of(); Me.wear(Ava.id(+v, a.pic ? 0 : a.s)); },
-  'me-sign'(b, v) { Me.wear(Ava.id(Me.tint, +v)); },
-  // the photo that was there a moment ago comes back; the one that is there is changed for another
-  'me-pic'() { if (Me.pic && !Ava.of().pic) return Me.wear(Me.pic); const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = () => { const x = f.files && f.files[0]; if (x) loadScript('ava.js').then(() => Crop.open(x), noNet); }; f.click(); },
-  'me-set'(b, v) {
-    const k = b.closest('.ro-r').dataset.k, x = TUNES[k][1].find(x => String(x[0]) === v);
-    if (!x) return;
-    S.set = { ...S.set, [k]: x[0] }; save();
-    pickSet(b.parentElement, v);
-    swapText(b.closest('.ro-o').querySelector('p'), x[2]);
-    swapText(b.closest('.ro-r').querySelector('.ro-b > span'), x[1]);
-    if (k === 'calm') Calm.put(); else if (k === 'size') Sizer.put();
-  },
-  'me-ans'(b, v) { S.answer = v; save(); pickSet(b.parentElement, v); swapText($('#me-an'), ansAbout()); Me.names(); },
-  'me-who'(b, v) { const o = b.querySelector('.orb'); if (S.teacher !== v) { S.teacher = v; save(); pickSet(b.parentElement, v); Cab.who(); Me.names(); } if (Voices.id === v) return Voices.stop(); Voices.stop(); Voices.play(v, x => { o.style.scale = 1 + x * 0.2; }, () => { o.style.scale = ''; }); },
-  'me-look'(b, v) { Theme.to(v, b, () => { pickSet(b.parentElement, v); Me.names(); }); }
+  'pl-shift'(b, v) { S.level = v; S.wish = null; save(); prepSoon(); Cab.to(v); }
 });
 
 // ---------- a ruler: a value between two ends ----------

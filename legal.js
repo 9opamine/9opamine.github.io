@@ -185,7 +185,7 @@ Object.assign(ACT, {
   'lg-x'() { Legal.close(); },
   // to where everything can be taken away or deleted
   'lg-safe'() {
-    if (Legal.over && Cab.s === 'me' && $('#me-safe')) Legal.close();
+    if (Legal.over && Cab.s === 'me' && $('#mt[data-t=acc]')) Legal.close();
     else { try { history.replaceState({ s: 'me' }, '', '#profile/safe'); } catch {} Legal.hide(); Nav.route(); }
     loadSafe().then(() => Safe.more(), () => {});
   }

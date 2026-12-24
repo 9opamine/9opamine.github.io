@@ -380,7 +380,7 @@ const Stats = (() => {
         return n ? { ...WordsPage.num(n, `${nWord(n, 'слово', 'слова', 'слов')}|в\u00a0словаре`, '', k ? { x: `Повторить ${k}`, act: 'wd-go', v: 'words' } : { x: 'Повторить ещё', act: 'wd-go', v: 'more' }), mood: MOODS.word } : { h: 'Словарь|пока пуст', a: '', show: 'glass', mood: MOODS.word, b: [go] };
       }
       const lv = courseLevel() || 'A1', s = standOf(lv, S), n = s.pass, all = S.past.length;
-      return n ? WordsPage.num(n, `${nWord(n, 'урок', 'урока', 'уроков')} из\u00a0${s.all}|уровня ${lv}`, '', go) : WordsPage.num(all, `${nWord(all, 'урок', 'урока', 'уроков')}|с\u00a0преподавателем`, '', go);
+      return n ? WordsPage.num(n, `${nWord(n, 'урок', 'урока', 'уроков')} из\u00a0${s.all}|уровня ${lv}`, '', go) : WordsPage.num(all, `${nWord(all, 'урок', 'урока', 'уроков')}|за\u00a0всё время`, '', go);
     },
     html() { return this.none ? '' : `<div class="ss" id="ss" data-t="${this.tab}">${PART[this.tab].map((id, i) => `<section class="ss-t${TILE[id].wide ? ' wide' : TILE[id].fig ? ' ss-z' : ''}" data-c="${id}" style="--i:${i};grid-area:${id}"><header class="ss-h"><h2>${TILE[id].h}</h2>${optHTML(id, TILE[id])}</header>${bodyHTML(id)}</section>`).join('')}<button class="ss-j" type="button" data-act="ss-flat" aria-pressed="${flat}">${flat ? 'Показать графиками' : 'Показать таблицами'}</button><div class="ss-q" role="status"></div></div>`; },
     // the light has its place among the tiles
