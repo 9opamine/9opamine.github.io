@@ -76,20 +76,20 @@
 .qz-e del{color:rgb(from var(--ink) r g b/.45);text-decoration:line-through 1.5px var(--bad)}
 .qz-e .spk{width:30px;height:30px;margin:-6px 0 -6px 5px;vertical-align:-.36em;color:rgb(from var(--ink) r g b/.5);background:none}
 .qz-e .spk svg{width:19px;height:19px}
-.ro-o .qz-u{margin-top:2px;font-size:16px;line-height:1.36;letter-spacing:-.016em;color:rgb(from var(--ink) r g b/.55)}
-.qz-u+.qz-e{margin-top:15px}
+.ro-o .hq-r{color:rgb(from var(--ink) r g b/.55);margin-top:2px;font-size:16px;line-height:1.36;letter-spacing:-.016em}
+.hq-r+.qz-e{margin-top:15px}
 .ro-o .qz-t{margin-top:14px;padding-top:13px;border-top:1px solid rgb(from var(--ink) r g b/.1);font-size:16px;line-height:1.42;letter-spacing:-.016em;color:var(--ink2);text-wrap:pretty}
 .qz-t+.qz-e{margin-top:26px}
 .cab[data-w] .qz .ro-o{gap:0;padding-bottom:calc(24*var(--u))}
 .cab[data-w] .ro-o .qz-e{font-size:calc(21*var(--u))}
-.cab[data-w] .ro-o .qz-u{margin-top:calc(3*var(--u));font-size:calc(17*var(--u))}
+.cab[data-w] .ro-o .hq-r{margin-top:calc(3*var(--u));font-size:calc(17*var(--u))}
 .cab[data-w] .ro-o .qz-t{margin-top:calc(17*var(--u));padding-top:calc(16*var(--u));font-size:calc(17*var(--u))}
 /* a short list stands beside the ring, not above it */
 .cab[data-w][data-s=test] #cb-main{display:grid;align-content:center;min-height:100dvh;padding-block:calc(24*var(--u))}
 
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
 .cab:is([data-s=rep],[data-s=test]){--ph:min(50svh,560px)}
-.ro-o .qz-e{font-size:23px}.ro-o :is(.qz-u,.qz-t){font-size:19px}
+.ro-o .qz-e{font-size:23px}.ro-o :is(.hq-r,.qz-t){font-size:19px}
 .rc-t{padding-bottom:38px}.rc-t p{font-size:20px}.rc-t .rc-l{font-size:32px}
 .rc :is(.rc-e,.rc-h) .ro-b{grid-template-columns:24px minmax(0,1fr) auto}.ro-o .rc-s p{grid-template-columns:72px minmax(0,1fr);font-size:20px}
 .rc-e .ro-o{padding-left:calc(var(--pd) + 35px)}

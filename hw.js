@@ -26,10 +26,34 @@ const Hf = {
 const TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.8l4.6 4.5L19.2 7.4"/></svg>';
 
 // ---------- the pieces of a sentence ----------
-const hqEn = (x, cls = '') => `<p class="hq-s ${cls}" lang="en">${x}</p>`, hqRu = (x, cls = '') => x ? `<p class="hq-r ${cls}">${twoSaid(txt(x))}</p>` : '';
+const hqEn = (x, cls = '') => `<p class="hq-s ${cls}" lang="en">${x}</p>`;
+// What a sentence means is not told at first: a sign at its end opens the translation under it and takes it away again. Whoever has chosen in
+// the settings to see it always has it at once; what was opened by hand stays so until the page is left
+const ruShown = new Map(), ruIs = x => ruShown.has(x) ? ruShown.get(x) : wayOf('tr') === 1;
+const ruBtn = x => x ? `<button class="ib spk trb" type="button" data-act="hw-tr" data-x="${esc(x)}" aria-expanded="${ruIs(x)}" aria-label="Перевод" title="Перевод">${IC.tr}</button>` : '';
+const hqRu = x => x && ruIs(x) ? `<p class="hq-r">${twoSaid(txt(x))}</p>` : '';
+// What stands under it glides to its new place; flow: so does the rest of the sheet
+function ruTurn(b, flow = f => f()) {
+  const x = b.dataset.x, on = b.getAttribute('aria-expanded') !== 'true', at = b.closest('.hq-l,.hq-lr,p'), box = at.parentElement, was = at.nextElementSibling, L = [...box.children].slice([...box.children].indexOf(at) + 1).filter(y => on || y !== was), a = L.map(y => y.offsetTop);
+  ruShown.set(x, on);
+  b.setAttribute('aria-expanded', String(on));
+  if (on) flow(() => { const p = document.createElement('p'); p.className = 'hq-r'; p._x = ''; at.after(p); swapText(p, /^–/.test(x) ? x.replace(/\s–\s/g, '|– ') : x); });
+  else if (was && was.matches('.hq-r')) {
+    const g = was.cloneNode(true), y = was.offsetTop;
+    g.setAttribute('aria-hidden', 'true');
+    g.style.cssText = `position:absolute;left:${was.offsetLeft}px;top:${y}px;width:${was.offsetWidth}px;margin:0;pointer-events:none`;
+    flow(() => was.remove());
+    box.append(g);
+    const m = move(g, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }), end = () => g.remove();
+    if (m) m.finished.then(end, end); else end();
+  }
+  L.forEach((y, i) => { const d = a[i] - y.offsetTop; if (d) move(y, [{ transform: `translate3d(0,${d}px,0)` }, { transform: 'none' }], { duration: 440 }); });
+  return on;
+}
 // two people talk: each of them has a line
 const twoSaid = h => /^–/.test(h) ? h.replace(/\s–\s/g, '<br>– ') : h;
-const holeIn = (q, hole) => twoSaid(`${esc(q.a)}\u0001${esc(q.z)}`).replace('\u0001', hole);
+const heldBy = (h, x) => { const i = h.lastIndexOf(' ') + 1; return x ? `${h.slice(0, i)}<span class="nb">${h.slice(i)}${x}</span>` : h; };
+const holeIn = (q, hole) => heldBy(twoSaid(`${esc(q.a)}\u0001${esc(q.z)}`), ruBtn(q.ru)).replace('\u0001', hole);
 const hqOpts = (list, ru) => `<div class="hq-o" role="group">${list.map((x, i) => `<button class="hq-x" type="button" data-i="${i}" aria-pressed="false"${ru ? '' : ' lang="en"'}><span>${x === '–' ? 'без артикля' : ru ? txt(x) : esc(x)}</span></button>`).join('')}</div>`;
 // The button and the rhythm of the phrase. The wave is made of the letters, so the same phrase looks the same; it fills in one run beside the
 // voice, moved by the browser itself
@@ -116,6 +140,11 @@ const writeIt = {
   best(L, en, r) { L.el.querySelector('.hq-n').insertAdjacentHTML('beforebegin', `<p class="hq-b" lang="en">${hqBest(en, r)}${sayBtn(en)}</p>`); }
 };
 
+// which time or which form it is may be told by the translation alone
+const inDoubt = T => T.q.every(q => q.ru) && wayOf('tr') !== 1 ? 'Если сомневаешься, открой\u00a0перевод' : '';
+// until the sign has been touched for the first time the sheet says what it is for
+const RU_SIGN = 'Значок в\u00a0конце фразы откроет перевод';
+const ruTold = () => PREVIEW || wayOf('tr') === 1 || !!store.get('rusign', 0);
 // A slip does not count as a mistake. Where the form of the word is the task (exact), only two letters in each other's place are one
 const slipped = (K, r) => !!r && !!r.slip && (!K.exact || !!r.swap);
 const PAPER = {
@@ -141,7 +170,7 @@ const PAPER = {
     hints: L => [{ x: 'Послушай ещё раз, медленнее.', run: P => P.say(L.q.say ? $('.hv', L.el) : $('.hv', P.head), 0.62) }]
   },
   form: {
-    ...writeIt, exact: true, name: HWK.form, ask: 'Поставь слово в\u00a0нужную форму', min: 2, big: 1.42,
+    ...writeIt, exact: true, name: HWK.form, ask: 'Поставь слово в\u00a0нужную форму', sub: T => inDoubt(T), min: 2, big: 1.42,
     html: q => `${hqEn(holeIn(q, `${hfHTML({ max: 60 })}${q.b ? ` <em>(${esc(q.b)})</em>` : ''}`))}${hqRu(q.ru)}`,
     // one may write the whole sentence too: then only its place counts
     test(L) { const q = L.q, v = Hf.val(L.F[0]), a = nearest(v, [q.en, ...arrOf(q.also)]), r = a.ok ? a : inPlace(v, q, [q.b || '']) || a; return { ok: r.ok, r, said: r.right, v }; },
@@ -154,7 +183,7 @@ const PAPER = {
     ...writeIt, name: HWK.ear, ask: 'Запиши на слух', min: 2, big: 1.42,
     html: q => `${hqVoice(q.en)}${hfHTML({ line: true, max: 200 })}`,
     test(L) { const v = Hf.val(L.F[0]), r = weigh(v, L.q.en); return { ok: r.ok, r, said: L.q.en, v }; },
-    bad(L, P, x) { writeIt.bad.call(this, L, P, x); if (L.q.ru) $('.hq-b', L.el).insertAdjacentHTML('afterend', hqRu(L.q.ru)); },
+    bad(L, P, x) { writeIt.bad.call(this, L, P, x); const b = $('.hq-b', L.el); b.insertAdjacentHTML('beforeend', ruBtn(L.q.ru)); b.insertAdjacentHTML('afterend', hqRu(L.q.ru)); },
     why: () => '',
     first: (L, x) => faultText(x.r),
     hints: L => [{ x: `Во фразе ${nWords(L.q.en)} ${nWord(nWords(L.q.en), 'слово', 'слова', 'слов')}. Послушай медленнее.`, run: P => P.say($('.hv', L.el), 0.62) }, { x: `Первые буквы: <span class="hq-z" lang="en">${esc(bones(L.q.en))}</span>` }]
@@ -188,7 +217,8 @@ const PAPER = {
   // The sentence lies in pieces. A piece leaves its shadow in its place, so nothing in the row moves when it is taken
   build: {
     name: HWK.build, ask: 'Собери фразы', min: 2,
-    html: q => `${q.ru ? `<p class="hq-s">${txt(q.ru)}</p>` : ''}<div class="hq-l" lang="en"><span${/[?!]$/.test(q.en) ? ` data-z="${q.en.slice(-1)}"` : ''}></span></div><div class="hq-k" lang="en">${q.w.map((w, i) => `<button class="hq-x" type="button" data-i="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`,
+    // an expression of the dictionary is asked for in Russian; what a sentence means is told when it is asked
+    html: q => `${q.word && q.ru ? `<p class="hq-s">${txt(q.ru)}</p>` : ''}<div class="hq-l" lang="en"><span${/[?!]$/.test(q.en) ? ` data-z="${q.en.slice(-1)}"` : ''}></span>${q.word ? '' : ruBtn(q.ru)}</div>${q.word ? '' : hqRu(q.ru)}<div class="hq-k" lang="en">${q.w.map((w, i) => `<button class="hq-x" type="button" data-i="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`,
     on(L, P) {
       L.X = [...L.el.querySelectorAll('.hq-k .hq-x')];
       L.line = $('.hq-l span', L.el);
@@ -226,10 +256,10 @@ const PAPER = {
   // Every word can be touched: the one that is touched opens and is written anew in its place. Wrong words that stand together open together
   spot: {
     name: HWK.spot, ask: 'Найди и исправь ошибку', min: 2, big: 1.42,
-    // the sentence must say what the Russian line says
-    sub: T => T.q.every(q => q.ru) ? 'Сверяйся с\u00a0переводом' : '',
+    // the sentence must say what its translation says
+    sub: T => inDoubt(T),
     word: (L, i) => `<button class="hq-w" type="button" data-i="${i}">${esc(L.W[i])}</button>`,
-    html(q) { const L = { W: q.said.split(' ') }; return `${hqEn(L.W.map((_, i) => this.word(L, i)).join(' '), 'hq-e')}${hqRu(q.ru)}`; },
+    html(q) { const L = { W: q.said.split(' ') }; return `${hqEn(L.W.map((_, i) => i < L.W.length - 1 ? this.word(L, i) : `<span class="nb">${this.word(L, i)}${ruBtn(q.ru)}</span>`).join(' '), 'hq-e')}${hqRu(q.ru)}`; },
     on(L, P) {
       L.p = $('.hq-e', L.el);
       L.W = L.q.said.split(' ');
@@ -246,7 +276,7 @@ const PAPER = {
       b.insertAdjacentHTML('beforebegin', hfHTML({ max: 60, v: v == null ? L.W.slice(a, z).join(' ') : v, label: 'Исправь это место' }));
       const f = b.previousElementSibling, x = Hf.of(f);
       f.dataset.i = a; f.dataset.n = z - a;
-      for (let k = a; k < z; k++) { const c = $(`.hq-w[data-i="${k}"]`, L.p); if (k > a) c.previousSibling.remove(); c.remove(); }
+      for (let k = a; k < z; k++) { const c = $(`.hq-w[data-i="${k}"]`, L.p); if (k > a) (c.previousSibling || c.parentElement.previousSibling).remove(); c.remove(); }
       writeIt.wire(f, L, P);
       if (v == null) { x.focus({ preventScroll: true }); x.select(); }
     },
@@ -263,13 +293,13 @@ const PAPER = {
     // what was wrong is struck through, beside it stands how it should be
     shut(L) {
       const D = wordDiff(L.q.said, L.q.en);
-      L.p.innerHTML = D ? diffHTML(D) + sayBtn(L.q.en) : `<b>${sayLine(L.q.en)}</b>`;
+      L.p.innerHTML = D ? diffHTML(D) + sayBtn(L.q.en) + ruBtn(L.q.ru) : `<b>${sayLine(L.q.en, ruBtn(L.q.ru))}</b>`;
       L.el.classList.add('done');
       const b = $('b', L.p); if (b) move(b, [{ opacity: 0, transform: 'translate3d(0,-.4em,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 120, fill: 'backwards' });
     },
     // when the place itself is wrong there is nothing to argue about
     mine: L => L.st === 'bad' || !!$('.hf', L.p),
-    good(L, said) { L.el.classList.add('done'); L.p.innerHTML = `<b>${sayLine(said)}</b>`; },
+    good(L, said) { L.el.classList.add('done'); L.p.innerHTML = `<b>${sayLine(said, ruBtn(L.q.ru))}</b>`; },
     why: (L, x, end) => tipSpot(L.q, end),
     hints: L => [{ x: txt(tipSpot(L.q)) }, { x: 'Ошибка отмечена.', run: () => { for (const i of PAPER.spot.where(L).set) { const b = $(`.hq-w[data-i="${i}"]`, L.p); if (b) b.classList.add('here'); } } }]
   },
@@ -378,7 +408,7 @@ const PAPER = {
 PAPER.fix = {
   ...PAPER.spot, name: HWK.fix, ask: 'Так прозвучало на уроке', sub: 'Найди ошибку и исправь',
   kind: q => q.w ? PAPER.spot : writeIt,
-  html: q => q.w ? PAPER.spot.html(q) : `${hfHTML({ line: true, max: 200, v: q.said })}${hqRu(q.ru)}`,
+  html: q => q.w ? PAPER.spot.html(q) : `<div class="hq-lr">${hfHTML({ line: true, max: 200, v: q.said })}${ruBtn(q.ru)}</div>${hqRu(q.ru)}`,
   on(L, P) { const K = this.kind(L.q); K.on.call(L.q.w ? this : K, L, P); },
   full(L) { return L.q.w ? PAPER.spot.full.call(this, L) : writeIt.full(L) && Hf.val(L.F[0]) !== L.q.said; },
   keep(L) { return L.q.w ? PAPER.spot.keep.call(this, L) : writeIt.keep(L); },
@@ -409,23 +439,6 @@ function piecesOf(en, extra = [], mix = mixUp) {
 }
 const pickOneOut = L => [{ x: 'Один лишний вариант убран.', run: () => { const i = L.X.findIndex((b, k) => k !== L.q.r && !b.disabled && k !== L.v); if (i >= 0) { L.X[i].disabled = true; L.X[i].classList.add('off'); } } }];
 
-// the light of a task: four colours for the day and four for the night, the first of the night stays out (ring in glow.js)
-const HUES = {
-  gap: [['#a9d8ff', '#6fb0ff', '#7f9bff', '#c3bcff'], ['#a9d8ff', '#1f86ff', '#2440f2', '#7a3df0']],
-  pairs: [['#b9f3e4', '#74dfd0', '#7fcbff', '#b7c6ff'], ['#b9f3e4', '#0aa88f', '#0b7fd6', '#3a49f0']],
-  tf: [['#d9c6ff', '#ab94ff', '#8f9dff', '#f0b3ff'], ['#d9c6ff', '#7440ff', '#3d3ff0', '#b03be6']],
-  build: [['#bdf4cf', '#7fe3a8', '#6fd8d2', '#b5ecff'], ['#bdf4cf', '#0ea56a', '#0a8a94', '#1f7bff']],
-  spot: [['#ffd0dc', '#ff9db4', '#e39bff', '#ffc3b0'], ['#ffd0dc', '#ea2a63', '#9c2bd6', '#ff5a3d']],
-  form: [['#ffdcb8', '#ffb68a', '#ff9fb0', '#e8c0ff'], ['#ffdcb8', '#f0641c', '#d42a5a', '#7f3df0']],
-  trans: [['#bfeaff', '#7fcdf5', '#86b4ff', '#b7f0e4'], ['#bfeaff', '#0a93cf', '#1f5cf0', '#0aa39a']],
-  ear: [['#d2ccff', '#a59bff', '#86b3ff', '#e7b8ff'], ['#d2ccff', '#5a44ff', '#1f7bff', '#9a3df0']],
-  story: [['#ffd9c2', '#ffb39a', '#ffa3c4', '#ffe0a8'], ['#ffd9c2', '#e8542a', '#c72a78', '#8a3df0']],
-  words: [['#a9d8ff', '#6fb0ff', '#8c94ff', '#b7f0ff'], ['#a9d8ff', '#1f86ff', '#2a3cf0', '#17aef0']],
-  text: [['#cfd6ff', '#9fb0ff', '#b79bff', '#ffc9e6'], ['#cfd6ff', '#3a56ff', '#5a2fe0', '#c23bb0']],
-  talk: [['#ffd0ea', '#ff9fd0', '#c79bff', '#ffcfc0'], ['#ffd0ea', '#e02a94', '#8a3df0', '#ff5a6a']]
-};
-HUES.fix = HUES.spot;
-
 // ---------- the sheet ----------
 let paperNow = null;
 class Paper {
@@ -439,22 +452,18 @@ class Paper {
     if (!o.into) app.classList.remove('in');
     this.el = $('.hw'); this.p = $('.hw-p'); this.head = $('.hw-h'); this.bg = $('.hw-bg'); this.a = $('.hw-a'); this.m = $('.hw-m'); this.w = $('.hw-w'); this.f = $('.hw-f'); this.list = $('.hw-l');
     this.list.inert = !this.wide;
-    Theme.tone = o.look === 'a' && !this.wide ? ['#f4f4f6', '#161618'] : ['#ffffff', '#000000'];
-    Theme.put();
+    if (!o.into) { Theme.tone = this.wide ? ['#ffffff', '#000000'] : ['#f4f4f6', '#161618']; Theme.put(); }
     if (this.wide) { Dock.put(); Dock.sync(o.dock || 'work', true); }
-    if (o.look === 'b' && !o.into) this.light();
     this.H = this.el.clientHeight; this.W0 = this.el.clientWidth;
     this.ro = new ResizeObserver(() => { if (!this.el.isConnected) return this.ro.disconnect(); if (broad() !== this.wide) return this.turn(); this.settle(); });
     for (const x of [this.el, this.head, this.w]) this.ro.observe(x);
     this.m.addEventListener('scroll', () => tails(this.m), { passive: true });
     this.key = e => this.keys(e);
     document.addEventListener('keydown', this.key);
-    this.hue = () => { if (this.glow) this.glow.mood(this.hues()); };
-    document.addEventListener('theme', this.hue);
   }
   html() {
     const { o } = this;
-    return `<div class="hw" data-look="${o.look}"${o.strict ? ' data-strict' : ''}${o.long ? ' data-long' : ''} style="${tv(o.t)}">${this.wide ? Dock.html() : ''}<aside class="hw-l" id="hw-l"><header><h1>${o.title}</h1><p>${txt(o.sub)}</p></header><ol></ol><p class="hw-n"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/><path pathLength="1" d="M17.6 19.2v2.6"/><path pathLength="1" d="M30.4 19.2v2.6"/><path pathLength="1" d="M15.8 28.2c2 3.2 4.9 4.8 8.2 4.8s6.2-1.6 8.2-4.8"/></svg><span></span></p></aside>
+    return `<div class="hw"${o.strict ? ' data-strict' : ''}${o.long ? ' data-long' : ''} style="${tv(o.t)}">${this.wide ? Dock.html() : ''}<aside class="hw-l" id="hw-l"><header><h1>${o.title}</h1><p>${txt(o.sub)}</p></header><ol></ol><p class="hw-n"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/><path pathLength="1" d="M17.6 19.2v2.6"/><path pathLength="1" d="M30.4 19.2v2.6"/><path pathLength="1" d="M15.8 28.2c2 3.2 4.9 4.8 8.2 4.8s6.2-1.6 8.2-4.8"/></svg><span></span></p></aside>
 <main class="hw-p"><canvas class="hw-c" aria-hidden="true"></canvas><header class="hw-h"><i class="hw-bg en-p" aria-hidden="true"></i><div class="hw-t"><button class="en-b" type="button" data-act="hw-hint" aria-label="Подсказка" title="Подсказка">${IC.bulb}</button><div class="hw-z">${LOGO}<button class="hw-i" type="button" data-act="hw-list" aria-expanded="false" aria-controls="hw-l"><span></span>${IC.chevD}</button></div><button class="en-b" type="button" data-act="hw-x" aria-label="Закрыть" title="Закрыть">${IC.x}</button></div><div class="hw-g" aria-hidden="true"></div><div class="hw-a"></div></header><section class="hw-m" tabindex="-1"><div class="hw-w"></div></section><footer class="hw-f"><button class="en-go" type="button" data-act="hw-go"><span>Проверить</span><i>${IC.arrow}</i></button></footer></main><div class="veil fix" id="veil" hidden></div></div>`;
   }
   // the homework is still being written
@@ -464,7 +473,6 @@ class Paper {
     $('.hw-i span', this.head).textContent = this.o.title;
     $('ol', this.list).innerHTML = '<li class="sk"></li>'.repeat(7);
     this.w.innerHTML = '<div class="hq sk"><i></i><i></i><b></b><b></b><b></b></div>'.repeat(3);
-    this.shine(true);
   }
   // the tasks: { k, q: [...], … }
   fill(tasks) {
@@ -491,34 +499,38 @@ class Paper {
     if (paperNow === this) paperNow = null;
     this.save();
     Say.stop();
-    clearInterval(this.beat);
     if (this.K && this.K.stop) this.K.stop(this);
     this.ro.disconnect();
     document.removeEventListener('keydown', this.key);
-    document.removeEventListener('theme', this.hue);
     if (this.glow) { this.glow.end(); this.glow = null; }
     if (this.wide) Dock.close();
-    Theme.tone = null;
-    Theme.put();
+    if (!this.o.into) { Theme.tone = null; Theme.put(); }
   }
   // the window has become wide or narrow: the same sheet is laid anew, what has been begun stays
   turn() { const i = this.at >= this.tasks.length ? 'cap' : this.at, end = this.over; this.stop(); if (this.tasks.length && this.o.again) this.o.again(i, end); }
 
   // ---------- the light ----------
+  // It comes in the end and fills the sheet. When a sheet is opened again it goes, and the next one gets a clean canvas
   light() {
     const c = $('.hw-c', this.p);
-    loadScript('glow.js').then(() => { if (this.glow || !window.Glow || !c.isConnected) return; this.glow = new Glow(c, this.o.t.o); this.glow.mood(this.hues()); this.shine(true); }, () => this.p.classList.add('nogl'));
+    loadScript('glow.js').then(() => { if (this.glow || !this.over || !window.Glow || !c.isConnected) return; this.glow = new Glow(c, this.o.t.o); this.glow.mood('done'); this.shine(true); this.glow.hit(0.8); }, () => this.p.classList.add('nogl'));
   }
-  hues() { return this.over ? 'done' : (HUES[this.T ? this.T.k : 'gap'] || HUES.gap)[Theme.now === 'dark' ? 1 : 0]; }
-  // it lies under the head, in the end under all of the sheet. In it may float the ball of the teacher
+  unlight() {
+    const g = this.glow, c = $('.hw-c', this.p), end = () => { g.end(); c.remove(); };
+    if (!g) return;
+    this.glow = null;
+    this.p.classList.remove('gl');
+    c.insertAdjacentHTML('beforebegin', '<canvas class="hw-c" aria-hidden="true"></canvas>');
+    const a = move(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, fill: 'forwards' });
+    if (a) a.finished.then(end, end); else end();
+  }
   shine(now) {
     const g = this.glow;
     if (!g || !g.ok) return;
-    const o = this.p.getBoundingClientRect(), b = this.bg.getBoundingClientRect(), r = parseFloat(getComputedStyle(this.bg).borderTopLeftRadius) || 30, q = $('.hw-ball', this.a), s = q && !this.over && !this.kb && !this.el.hasAttribute('data-list') && q.getBoundingClientRect();
-    if (!b.width) return;
-    g.place({ x: b.left - o.left + b.width / 2, y: b.top - o.top + b.height / 2, w: b.width, h: b.height, r: Math.min(r, b.height / 2), lx: s ? s.left + s.width / 2 - b.left - b.width / 2 : 0, ly: s ? b.top + b.height / 2 - s.top - s.height / 2 : 0, k: s ? s.width / 208 : 0, mo: 1 }, now);
+    const o = this.p.getBoundingClientRect(), b = this.bg.getBoundingClientRect(), r = parseFloat(getComputedStyle(this.bg).borderTopLeftRadius) || 30;
+    if (b.width) g.place({ x: b.left - o.left + b.width / 2, y: b.top - o.top + b.height / 2, w: b.width, h: b.height, r: Math.min(r, b.height / 2), lx: 0, ly: 0, k: 0, mo: 1 }, now);
   }
-  // other sizes: the light follows, the words take the size that fits
+  // other sizes: the words take the size that fits
   settle() {
     const H = this.el.clientHeight, was = this.top;
     this.keyb(H);
@@ -531,9 +543,9 @@ class Paper {
     tails(this.m);
     if (this.over) { const e = $('.hw-e', this.p); if (e) this.rays(e); }
   }
-  // the keyboard of a phone is up: the light becomes a narrow strip, the sheet keeps the place
+  // the keyboard of a phone is up: the head becomes a narrow strip, the sheet keeps the place
   keyb(H) { const x = document.activeElement, on = !this.wide && !!x && this.p.contains(x) && Keyb.typed(x) && window.innerHeight - H > 110; if (on === this.kb) return; this.kb = on; this.el.toggleAttribute('data-kb', on); if (on) setTimeout(() => this.see(x), 60); }
-  // on a phone that lies on its side the light has a height of its own: a long task takes smaller letters and stands whole in it
+  // on a phone that lies on its side the head has a height of its own: a long task takes smaller letters and stands whole in it
   heading() {
     const h = $('h2', this.a);
     if (!h) return;
@@ -567,13 +579,13 @@ class Paper {
     this.save();
     if (this.K && this.K.stop) this.K.stop(this);
     Say.stop();
-    clearInterval(this.beat);
     if (this.over) this.unend();
     Object.assign(this, { at, T, K: PAPER[T.k], fin: false, whole: null, L: [], busy: false, cur: null, part: 0, okNow: false, fresh: true });
     this.el.dataset.k = T.k;
     this.p.classList.toggle('quiet', !!this.K.quiet);
     const { K } = this, how = arrOf(this.o.how(T)), past = !cap && this.full(i), again = past && !this.o.final, d = past ? null : this.o.draft(T);
     this.again = again;
+    if (again) for (const q of T.q) ruShown.delete(q.ru);
     // the sheet before goes a little to the side and out of sight
     if (was) { const g = was.cloneNode(true); g.className = `${was.className} hw-old`; g.inert = true; g.setAttribute('aria-hidden', 'true'); g.style.top = `${was.offsetTop - this.m.scrollTop}px`; this.m.append(g); const a = move(g, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(${back ? 24 : -24}px,0,0)` }], { duration: 200, easing: 'ease-in', fill: 'forwards' }); if (a) a.finished.then(() => g.remove(), () => g.remove()); else g.remove(); }
     this.w.className = `hw-w hw-${T.k}`;
@@ -583,8 +595,9 @@ class Paper {
     this.help();
     if (K.own) { const [h, x] = K.title(this); this.title(h, x, !now, K.head ? K.head(T) : ''); K.open(this, T); this.paint(); }
     else {
-      this.title(T.ask || (typeof K.ask === 'function' ? K.ask(T) : K.ask), T.sub || (typeof K.sub === 'function' ? K.sub(T) : K.sub) || '', !now, K.head ? K.head(T) : '');
+      const sub = T.sub || (typeof K.sub === 'function' ? K.sub(T) : K.sub) || '', say = x => this.title(T.ask || (typeof K.ask === 'function' ? K.ask(T) : K.ask), x, !now, K.head ? K.head(T) : '');
       if (K.whole) {
+        say(sub);
         this.w.innerHTML = K.page(T);
         const D = this.whole = { st: T.q.map((_, k) => again ? 0 : how[k] || 0), tries: T.q.map((_, k) => d && d.t ? d.t[k] || 0 : 0), T, i: 0 };
         K.lay(this, T, D);
@@ -594,8 +607,10 @@ class Paper {
       } else {
         // on one sheet there may be lines of different kinds (K.of), each of them then says what is to be done
         const of = q => K.of ? K.of(q) : K;
+        say(sub);
         this.w.innerHTML = T.q.map((q, k) => `<div class="hq ${of(q).cls || ''}" data-i="${k}">${q.do ? `<p class="hq-d">${txt(q.do)}</p>` : ''}${of(q).html(q, k, T)}<div class="hq-n" role="status"></div></div>`).join('') + '<div class="hq-u"></div>';
         this.L = T.q.map((q, k) => ({ q, i: k, K: of(q), el: this.w.children[k], st: 'ask', tries: d && d.t ? d.t[k] || 0 : 0, help: 0 }));
+        if (!past && !ruTold() && $('.trb', this.w)) { const p = $('p', this.a); if (p) p.innerHTML = txt(RU_SIGN); else $('h2', this.a).insertAdjacentHTML('afterend', `<p>${txt(RU_SIGN)}</p>`); }
         for (const L of this.L) {
           if (L.K.set) L.K.set(L);
           L.K.on(L, this);
@@ -608,8 +623,6 @@ class Paper {
     }
     this.fit();
     this.marks(now);
-    if (this.glow) this.glow.mood(this.hues());
-    this.shine(now);
     this.come(now, back);
     if (mouse() && !now) this.focus();
   }
@@ -617,7 +630,7 @@ class Paper {
   save() { clearTimeout(this.dt); const { K, L, whole: D, T } = this; if (!K || K.own || this.fin || this.busy || !T) return; this.o.keep(T, { v: D ? K.keep(D) : L.map(x => x.st === 'ok' || x.st === 'bad' ? null : x.K.keep(x)), t: D ? D.tries : L.map(x => x.tries) }); }
   // the sentences come one after another
   come(now, back) { const X = this.K.whole || this.K.own ? [...this.w.querySelectorAll('.hq>*:not(.hq-n):not(svg),.hq-y>p')] : [...this.w.children]; X.filter(x => x.offsetHeight).forEach((x, i) => move(x, [{ opacity: 0, transform: now ? 'translate3d(0,24px,0)' : `translate3d(${back ? -24 : 24}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 520, delay: (now ? 160 : 70) + Math.min(9, i) * 40, fill: 'backwards' })); }
-  // what is to be done, in the light; under it the player when one text belongs to all of the sheet
+  // what is to be done, over the sentences; under it the player when one text belongs to all of the sheet
   title(h, x = '', soft = false, more = null) {
     if (more == null) { const m = $('.hw-o,.hv', this.a); more = m ? m.outerHTML : ''; }
     h = String(h).replace(/([^.])\.$/, '$1');
@@ -627,7 +640,7 @@ class Paper {
     this.heading();
     if (soft) [...this.a.children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,.3em,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 40 + i * 60, fill: 'backwards' }));
   }
-  // help that belongs to all of the sheet stands in the light; asked for once more it goes
+  // help that belongs to all of the sheet stands over it; asked for once more it goes
   tell(html) { const p = $('p', this.a) || this.a.insertBefore(document.createElement('p'), $('h2', this.a).nextSibling); if (p._was != null) { p.innerHTML = p._was; p._was = null; } else { p._was = p.innerHTML; p.innerHTML = html; } move(p, [{ opacity: 0, transform: 'translate3d(0,-6px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420 }); }
   // a line that was finished before
   rest(L, h) {
@@ -712,7 +725,7 @@ class Paper {
     this.busy = false;
     if (left) { this.save(); this.paint(); this.after(); } else this.done(bad);
   }
-  right(L, x, note = '') { const how = L.tries || L.help ? 2 : 1; L.st = 'ok'; L.el.dataset.st = 'ok'; L.K.ok(L, this, x); this.note(L, note); this.o.step(this.T, L.i, how, L.miss || '', this.again); }
+  right(L, x, note = '') { const how = L.tries || L.help ? 2 : 1; L.st = 'ok'; L.el.dataset.st = 'ok'; this.flow(() => L.K.ok(L, this, x)); this.note(L, note); this.o.step(this.T, L.i, how, L.miss || '', this.again); }
   // told: what has been said on this sheet; the same rule is not told twice
   wrong(L, x, told) { const { K } = L, y = K.why(L, x, true), w = told.has(y) ? '' : y; told.add(y); if (L.miss == null) L.miss = L.said; L.st = 'bad'; L.el.dataset.st = 'bad'; this.flow(() => K.bad(L, this, x)); this.note(L, (K.html_ ? w : txt(w)) + this.mineBtn(L), 'no'); this.o.step(this.T, L.i, 3, L.miss, this.again); }
   // the answer of the student was right too: the line is laid anew with it
@@ -745,7 +758,6 @@ class Paper {
     this.paint();
     this.marks();
     if (quiet) return;
-    if (this.glow && !bad) { this.glow.flash(); this.glow.hit(0.6); }
     // Enter leads on, and no frame stands round the button
     this.m.focus({ preventScroll: true });
   }
@@ -801,7 +813,7 @@ class Paper {
   // The browser does not let its voice be measured, so the wave goes by the length of the text
   say(v, rate = 0.94) {
     if (!v) return;
-    const x = v.dataset.x, on = v.dataset.on === 'true', w = $('.on', v), quiet = () => { v.dataset.on = 'false'; $('.hv-b', v).setAttribute('aria-label', 'Послушать'); if (v._a) { v._a.cancel(); v._a = null; } this.pulse(false); };
+    const x = v.dataset.x, on = v.dataset.on === 'true', w = $('.on', v), quiet = () => { v.dataset.on = 'false'; $('.hv-b', v).setAttribute('aria-label', 'Послушать'); if (v._a) { v._a.cancel(); v._a = null; } };
     for (const o of this.p.querySelectorAll('.hv')) if (o !== v && o._q) o._q();
     v._q = quiet;
     if (on && rate > 0.7) { Say.stop(); return quiet(); }
@@ -813,11 +825,8 @@ class Paper {
       v.dataset.on = 'true';
       $('.hv-b', v).setAttribute('aria-label', 'Остановить');
       v._a = w.animate([{ clipPath: 'inset(-4px 100% -4px 0)' }, { clipPath: 'inset(-4px 0% -4px 0)' }], { duration: len, fill: 'forwards', easing: 'linear' });
-      if (this.head.contains(v)) this.pulse(true);
     });
   }
-  // the light moves while a voice sounds
-  pulse(on) { clearInterval(this.beat); if (!this.glow) return; if (!on) return void this.glow.voice(0); const t = performance.now(); this.beat = setInterval(() => { const s = (performance.now() - t) / 1000; this.glow.hit(0.16 * Math.abs(Math.sin(s * 7.3) * Math.sin(s * 2.9 + 0.8))); }, 120); }
   // a device without voices shows the phrase for a moment: it is written from memory
   read(v) { let m = v.nextElementSibling; if (!m || !m.classList.contains('hv-t')) { v.insertAdjacentHTML('afterend', `<p class="hv-t" lang="en">${esc(v.dataset.x)}</p>`); m = v.nextElementSibling; } m.classList.remove('gone'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.add('gone'), 1200 + v.dataset.x.length * 75); }
 
@@ -826,6 +835,8 @@ class Paper {
   line() {
     const row = this.R ? this.row : -1, li = this.list.querySelector(`li[data-i="${row}"]`), n = $('.hw-ln', this.list), D = this.whole;
     if (li && n) n.style.transform = `translate3d(0,${li.offsetTop + li.offsetHeight}px,0)`;
+    // in the end and over the review no task is the open one
+    if (n) n.classList.toggle('off', !li || !!this.over);
     // a long list (an exam) keeps the open one in sight
     const box = li && (this.wide ? li.parentElement : this.list);
     if (box && box.scrollHeight > box.clientHeight + 2) box.scrollTop = li.offsetTop + li.offsetHeight / 2 - box.clientHeight / 2;
@@ -844,7 +855,7 @@ class Paper {
     this.el.classList.toggle('mv', now !== true);
     this.line();
   }
-  // on a phone it flows out of the light
+  // on a phone it flows out of the head
   menu(on) {
     if (this.wide) return;
     const b = $('.hw-i', this.head);
@@ -856,7 +867,6 @@ class Paper {
     b.setAttribute('aria-expanded', String(on));
     for (const x of [this.m, this.f, this.a]) x.inert = on;
     this.list.inert = !on;
-    this.shine();
     if (on) [...this.list.querySelectorAll('li[data-i],.hw-n')].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,-10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 + i * 26, fill: 'backwards' }));
   }
 
@@ -870,7 +880,7 @@ class Paper {
     this.over = o.short || 'Готово';
     this.el.style.setProperty('--lh', this.p.clientHeight - 2 * this.head.offsetTop + 'px');
     this.el.setAttribute('data-end', '');
-    if (!this.glow && this.o.look !== 'b') this.light();
+    this.light();
     for (const x of [this.m, this.f, this.a]) x.inert = true;
     const e = document.createElement('section');
     e.className = 'hw-e';
@@ -878,20 +888,20 @@ class Paper {
     this.p.append(e);
     this.rays(e);
     this.marks();
-    if (this.glow) { this.glow.mood('done'); this.glow.soft(1100); this.glow.hit(0.8); }
-    this.shine(o.now);
     if (!o.now && !calmMotion()) { [...$('div', e).children, $('footer', e)].forEach((x, i) => move(x, [{ opacity: 0, transform: `translate3d(0,${i ? 18 : 0}px,0)${i ? '' : ' scale(.94)'}` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 260 + i * 110, fill: 'backwards' })); }
     this.m.blur();
   }
   rays(e) {
     const d = $('div', e), a = e.getBoundingClientRect(), b = d.getBoundingClientRect(), f = $('footer', e).getBoundingClientRect(), old = $('.hw-r', e), y = b.top + b.height / 2, top = a.top + (this.wide ? 0 : parseFloat(getComputedStyle(e).paddingTop) - 14);
+    // on a phone held sideways they are short, and the last of them stands before the cross
+    const low = !this.wide && a.width > a.height, room = Math.min(y - top, f.top - y) - (low ? 12 : 0);
     if (old) old.remove();
-    d.insertAdjacentHTML('beforebegin', raysHTML(a.width, 2 * Math.min(y - top, f.top - y), b.width, b.height, this.wide ? parseFloat(getComputedStyle($('h2', d)).fontSize) / 96 : 0.82));
+    d.insertAdjacentHTML('beforebegin', raysHTML(low ? a.width - 150 : a.width, 2 * room, b.width, b.height, this.wide ? parseFloat(getComputedStyle($('h2', d)).fontSize) / 96 : Math.max(0.34, Math.min(0.82, (room - b.height / 2 - 4) / 66))));
     const r = $('.hw-r', e), h = r.viewBox.baseVal.height;
     r.style.height = h + 'px';
     r.style.top = y - a.top - h / 2 + 'px';
   }
-  unend() { this.over = ''; this.el.removeAttribute('data-end'); const e = $('.hw-e', this.p); if (e) e.remove(); for (const x of [this.m, this.f, this.a]) x.inert = false; }
+  unend() { this.over = ''; this.unlight(); this.el.removeAttribute('data-end'); const e = $('.hw-e', this.p); if (e) e.remove(); for (const x of [this.m, this.f, this.a]) x.inert = false; }
 }
 // Strokes round the words, long and short in turn: they shoot out and then breathe one after another. On a narrow screen there is no room for them
 // at the sides, so they stand over the words and under them. W, H: the sheet, w, h: the words, u: a unit
@@ -923,6 +933,7 @@ Object.assign(ACT, {
   'hw-x'() { if (paperNow) paperNow.o.close(paperNow); },
   'hw-end'() { if (paperNow && paperNow.o.review) paperNow.o.review(paperNow); },
   'hw-say'(b) { if (paperNow) paperNow.say(b.closest('.hv')); },
+  'hw-tr'(b) { const p = paperNow && paperNow.el.contains(b) ? paperNow : null; if (!store.get('rusign', 0)) store.set('rusign', 1); if (ruTurn(b, p ? f => p.flow(f) : undefined) && p) setTimeout(() => { if (b.isConnected) p.see(b); }, 460); },
   'hw-slow'(b) { if (paperNow) paperNow.say(b.closest('.hv'), 0.62); },
   'hw-ask'(b) { const p = paperNow; if (!p) return; const el = b.closest('.hq'), L = p.whole || p.L.find(x => x.el === el); if (L) p.askOne({ el }, L); },
   'hw-mine'(b) { const p = paperNow, el = b.closest('.hq'), L = p && p.L.find(x => x.el === el); if (L && p.o.mine) p.o.mine(p, L); }

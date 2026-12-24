@@ -220,8 +220,6 @@ function sumWork(rep) {
 let Work = null;
 const teacherOf = rep => TEACHERS.find(x => x.id === rep.teacher) || teacher();
 function workStop() { if (!Work) return; const p = Work.paper; Work = null; if (p) p.stop(); document.body.classList.remove('doing'); }
-// which of the two looks: the owner chooses one of them in the running version
-const lookNow = () => wayOf('sheet') === 'a' ? 'a' : 'b';
 function openWork(rep, part = '') {
   if (!rep) return renderHome();
   workStop();
@@ -244,7 +242,7 @@ function openWork(rep, part = '') {
 function workPaper(rep) {
   const kept = () => { sumWork(rep); save(); }, drafts = () => { const d = store.get('hwd', null); return d && d.at === rep.at && d.t ? d : { at: rep.at, t: {} }; };
   return new Paper({
-    title: 'Домашнее задание', sub: nameOf(rep), look: lookNow(), t: teacherOf(rep), rep, last: 'Готово',
+    title: 'Домашнее задание', sub: nameOf(rep), t: teacherOf(rep), rep, last: 'Готово',
     how: T => T.k === 'text' || T.k === 'talk' ? [partState(rep.hwk, T).done ? 1 : 0] : arrOf(rep.hwk.st[T.k]),
     draft: T => drafts().t[T.k] || null,
     keep(T, x) { const d = drafts(); if (x) d.t[T.k] = x; else if (T.k in d.t) delete d.t[T.k]; else return; store.set('hwd', d); },
@@ -356,10 +354,8 @@ PAPER.text = {
     P.okNow = false;
     P.paint();
     P.title('Читаю твой текст', ' ', true);
-    if (P.glow) P.glow.wait(true);
     let r = null;
     try { r = JSON.parse(await askText('read', { level: rep.level, topic: w.text.topic, text: st.x })); } catch {}
-    if (P.glow) P.glow.wait(false);
     if (paperNow !== P || P.at !== me) return;
     const s = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
     // no connection with the model: the teacher reads it at the lesson
@@ -514,7 +510,7 @@ PAPER.talk = {
     b.setAttribute('aria-label', { ask: 'Начать запись', on: 'Закончить', wait: 'Подожди', done: 'Послушать себя', free: 'Готово' }[v]);
     P.okNow = v !== 'wait';
     P.go({ ask: 'Начать запись', on: 'Закончить', wait: 'Закончить', done: 'Дальше', free: 'Готово' }[v]);
-    if (v !== 'on') { for (const x of L) x.className = ''; this.ring(P, 0); if (P.glow) P.glow.voice(0); }
+    if (v !== 'on') { for (const x of L) x.className = ''; this.ring(P, 0); }
     P.paint();
   },
   ring(P, x) { const c = $('.hw-br circle+circle', P.a); if (c) c.style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, x))); },
@@ -562,7 +558,6 @@ PAPER.talk = {
     if (s < TALK_MIN && k.n < 3) { P.part = 0; this.view(P, 'ask'); return this.tell(P, s < 4 ? 'Речи не слышно. Проверь микрофон и попробуй ещё раз.' : `Речи ${s} ${nWord(s, 'секунда', 'секунды', 'секунд')}, нужно хотя бы ${TALK_MIN}. Пройди по плану подробнее.`); }
     P.part = 1;
     this.view(P, url ? 'done' : 'free');
-    if (P.glow) P.glow.flash();
     P.note({ el: $('.hk', P.w) }, url ? `Послушай себя: так лучше слышны паузы и\u00a0окончания. <button class="hq-m" type="button" data-act="hw-retalk">Записать заново</button>` : 'Рассказ готов.');
   },
   play(P) {
@@ -586,7 +581,7 @@ PAPER.talk = {
     P.marks();
     P.next();
   },
-  stop(P) { this.hush(P); if (this.rec) { this.rec.stop(true); this.rec = null; } if (this.k && this.k.url) URL.revokeObjectURL(this.k.url); this.k = null; if (P.glow) P.glow.voice(0); }
+  stop(P) { this.hush(P); if (this.rec) { this.rec.stop(true); this.rec = null; } if (this.k && this.k.url) URL.revokeObjectURL(this.k.url); this.k = null; }
 };
 
 // ---------- what came out of it ----------
@@ -596,15 +591,17 @@ PAPER.cap = {
   title(P) { const w = P.o.rep.hwk, s = w.sum; return [s.all ? `С\u00a0первого\u00a0раза ${s.ok}\u00a0из\u00a0${s.all}` : 'Всё готово', s.ok === s.all ? 'Каждый ответ был верным сразу' : s.ok >= s.all * 0.8 ? 'Тема усвоена, осталось закрепить несколько мест' : 'Основа есть, трудные места разберём на\u00a0уроке']; },
   open(P) {
     const { rep } = P.o, w = rep.hwk, st = w.st.text || {}, hard = arrOf(w.hard).slice(0, 8), t = teacherOf(rep);
+    P.el.setAttribute('data-still', '');
     w.read = true;
     save();
-    P.w.innerHTML = `<div class="hq hc">${hard.length ? `<section><h3>Прочитай вслух: это далось не сразу</h3><ul>${hard.map(x => `<li><p lang="en">${sayLine(x.en)}</p>${x.ru ? `<p>${txt(x.ru)}</p>` : ''}</li>`).join('')}</ul></section>` : ''}${st.x && w.text ? `<section><h3>Твой текст${arrOf(st.fixes).length ? ' после правки' : ''}</h3><p class="ht-r" lang="en">${markedText(st)}</p>${st.better ? `<p class="hc-b"><span>Можно сказать естественнее:</span> <span lang="en">${esc(st.better)}</span>${sayBtn(st.better)}</p>` : ''}</section>` : ''}${w.life ? `<section><h3>${txt(w.life.when || 'Фраза для жизни')}</h3><p class="hc-l" lang="en">${esc(w.life.en)}${sayBtn(w.life.en)}</p><p class="hc-r">${txt(w.life.ru)}</p></section>` : ''}${hard.length || st.x || w.life ? '' : `<p class="hq-s">${txt(`${t.ru} начнёт следующий урок с новой темы.`)}</p>`}</div>`;
+    P.w.innerHTML = `<div class="hq hc">${hard.length ? `<section><h3>Прочитай вслух: это далось не сразу</h3><ul>${hard.map(x => `<li><p lang="en">${sayLine(x.en, ruBtn(x.ru))}</p>${hqRu(x.ru)}</li>`).join('')}</ul></section>` : ''}${st.x && w.text ? `<section><h3>Твой текст${arrOf(st.fixes).length ? ' после правки' : ''}</h3><p class="ht-r" lang="en">${markedText(st)}</p>${st.better ? `<p class="hc-b"><span>Можно сказать естественнее:</span> <span lang="en">${esc(st.better)}</span>${sayBtn(st.better)}</p>` : ''}</section>` : ''}${w.life ? `<section><h3>${txt(w.life.when || 'Фраза для жизни')}</h3><p class="hc-l" lang="en">${sayLine(w.life.en, ruBtn(w.life.ru))}</p>${hqRu(w.life.ru)}</section>` : ''}${hard.length || st.x || w.life ? '' : `<p class="hq-s">${txt(`${t.ru} начнёт следующий урок с новой темы.`)}</p>`}</div>`;
     P.okNow = true;
     P.part = 1;
     P.go('Готово');
   },
   ready: () => true,
   hint() {},
+  stop(P) { P.el.removeAttribute('data-still'); },
   go(P) { P.o.close(P); }
 };
 Object.assign(ACT, {

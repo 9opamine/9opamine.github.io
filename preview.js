@@ -260,7 +260,7 @@
       for (;;) {
         if (sheet) sheet.stop();
         const how = new Map();
-        sheet = new Paper({ into: ph, title: 'Домашнее задание', sub: '', look: 'b', t: S.L.t, how: T => how.get(T) || [], draft: () => null, keep() {}, step: (T, i, k) => { const h = how.get(T) || []; h[i] = k; how.set(T, h); }, close() {}, end() {} });
+        sheet = new Paper({ into: ph, title: 'Домашнее задание', sub: '', t: S.L.t, how: T => how.get(T) || [], draft: () => null, keep() {}, step: (T, i, k) => { const h = how.get(T) || []; h[i] = k; how.set(T, h); }, close() {}, end() {} });
         sheet.fill(HOME);
         sheet.open(0, true);
         void ph.offsetWidth;
@@ -274,6 +274,9 @@
         await wait(1.7);
         await tap('.hw-f .en-go');
         await wait(1);
+        // what is to be said comes when the student asks for it
+        await tap('.hq-l .trb');
+        await wait(1.1);
         for (const i of [3, 1, 2, 4, 0]) { await tap(`.hq-k .hq-x[data-i="${i}"]`); await wait(0.12); }
         await wait(0.4);
         await tap('.hw-f .en-go');
