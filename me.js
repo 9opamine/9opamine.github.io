@@ -38,7 +38,7 @@ const Me = (() => {
   const FIRM = [['I was so', ''], ['boring', 'k0'], ['at home, because Anna', ''], ['don’t came', 'k1'], ['', ''], ['in the Monday.', 'k2']];
   const TILE = {
     lv: {
-      h: 'Уровень', top: () => `<button type="button" data-act="gauge">${halfGauge() ? 'Продолжить тест' : S.gauge ? 'Пройти тест заново' : 'Пройти тест уровня'}</button>`,
+      h: 'Уровень', top: () => !halfGauge() && gaugeRest() ? `<span class="me-rs">Новый тест с\u00a0${gaugeRest()}</span>` : `<button type="button" data-act="gauge">${halfGauge() ? 'Продолжить тест' : S.gauge ? 'Пройти тест заново' : 'Пройти тест уровня'}</button>`,
       // what is not reached yet is opened by the test
       html() { const l = ['A0', ...LV], up = l.indexOf(topLevel()), n = l.indexOf(S.level); return `${fig(n < 0 ? '?' : n ? S.level : '0', n < 0 ? 'покажет тест уровня' : LV_NAME[S.level].toLowerCase() + (S.gauge ? `, <button type="button" data-act="gauge" data-v="end">${S.gauge.lv === S.level ? '' : S.gauge.lv + ' '}по\u00a0тесту</button>` : `, <button type="button" data-act="gauge">уточнить тестом</button>`))}<div class="mt-l" role="group" aria-label="Уровень">${l.map((x, i) => `<button type="button" data-act="me-lv" data-v="${x}" style="--k:${i}" aria-label="${x}, ${LV_NAME[x].toLowerCase()}" aria-pressed="${i === n}"${i <= n ? ' data-on' : ''}${i > Math.max(1, up) ? ' disabled' : ''}><i></i><span>${i ? x : '0'}</span></button>`).join('')}</div>`; }
     },
