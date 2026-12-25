@@ -21,5 +21,6 @@ for (const l of rd(`${__dirname}/tasks-${lv}.txt`)) {
   seen.add(full(l)); got[k].q++; n++;
 }
 k = '';
-for (const [key] of course) if (!has.has(key) && !(got[key] && got[key].tip === 1 && got[key].q >= 6)) err('мало заданий', key);
+const later = lv > 'A2'; // в B1–C1 уроки с видом ждут, пока сайт научится их вести
+for (const [key, f] of course) if (!(later && f[8]) && !has.has(key) && !(got[key] && got[key].tip === 1 && got[key].q >= 6)) err('мало заданий', key);
 console.log(lv, 'уроков', Object.keys(got).length, 'заданий', n, 'ошибок', bad);
