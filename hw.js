@@ -464,7 +464,7 @@ class Paper {
   html() {
     const { o } = this;
     return `<div class="hw"${o.strict ? ' data-strict' : ''}${o.long ? ' data-long' : ''} style="${tv(o.t)}">${this.wide ? Dock.html() : ''}<aside class="hw-l" id="hw-l"><header><h1>${o.title}</h1><p>${txt(o.sub)}</p></header><ol></ol><p class="hw-n"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" pathLength="1"/><path pathLength="1" d="M17.6 19.2v2.6"/><path pathLength="1" d="M30.4 19.2v2.6"/><path pathLength="1" d="M15.8 28.2c2 3.2 4.9 4.8 8.2 4.8s6.2-1.6 8.2-4.8"/></svg><span></span></p></aside>
-<main class="hw-p"><canvas class="hw-c" aria-hidden="true"></canvas><header class="hw-h"><i class="hw-bg en-p" aria-hidden="true"></i><div class="hw-t"><button class="en-b" type="button" data-act="hw-hint" aria-label="Подсказка" title="Подсказка">${IC.bulb}</button><div class="hw-z">${LOGO}<button class="hw-i" type="button" data-act="hw-list" aria-expanded="false" aria-controls="hw-l"><span></span>${IC.chevD}</button></div><button class="en-b" type="button" data-act="hw-x" aria-label="Закрыть" title="Закрыть">${IC.x}</button></div><div class="hw-g">${progHTML('hw-p', 'Пройдено')}</div><div class="hw-a"></div></header><section class="hw-m" tabindex="-1"><div class="hw-w"></div></section><footer class="hw-f"><button class="en-go" type="button" data-act="hw-go"><span>Проверить</span><i>${IC.arrow}</i></button></footer></main><div class="veil fix" id="veil" hidden></div></div>`;
+<main class="hw-p"><canvas class="hw-c" aria-hidden="true"></canvas><header class="hw-h"><i class="hw-bg en-p" aria-hidden="true"></i><div class="hw-t"><div class="hw-sd"><button class="en-b" type="button" data-act="hw-back" aria-label="К предыдущему заданию" title="К предыдущему заданию" hidden>${IC.chevL}</button></div><div class="hw-z">${LOGO}<button class="hw-i" type="button" data-act="hw-list" aria-expanded="false" aria-controls="hw-l"><span></span>${IC.chevD}</button></div><div class="hw-sd"><button class="en-b" type="button" data-act="hw-hint" aria-label="Подсказка" title="Подсказка">${IC.bulb}</button><button class="en-b" type="button" data-act="hw-x" aria-label="Закрыть" title="Закрыть">${IC.x}</button></div></div><div class="hw-g">${progHTML('hw-p', 'Пройдено')}</div><div class="hw-a"></div></header><section class="hw-m" tabindex="-1"><div class="hw-w"></div></section><footer class="hw-f"><button class="en-go" type="button" data-act="hw-go"><span>Проверить</span><i>${IC.arrow}</i></button></footer></main><div class="veil fix" id="veil" hidden></div></div>`;
   }
   // the homework is still being written
   wait(x) {
@@ -592,6 +592,7 @@ class Paper {
     this.m.scrollTop = 0;
     this.go(K.btn || 'Проверить');
     this.help();
+    $('[data-act=hw-back]', this.head).hidden = !at || cap || !!this.o.strict;
     if (K.own) { const [h, x] = K.title(this); this.title(h, x, !now, K.head ? K.head(T) : ''); K.open(this, T); this.paint(); }
     else {
       const sub = T.sub || (typeof K.sub === 'function' ? K.sub(T) : K.sub) || '', say = x => this.title(T.ask || (typeof K.ask === 'function' ? K.ask(T) : K.ask), x, !now, K.head ? K.head(T) : '');
@@ -930,6 +931,7 @@ Object.assign(ACT, {
   'hw-to'(b, v) { const p = paperNow; if (!p) return; p.menu(false); if (+v !== p.row || p.over || p.fin) p.to(+v); },
   'hw-go'() { if (paperNow) paperNow.press(); },
   'hw-hint'(b) { if (paperNow) { paperNow.hint(); move(b, [{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 420, easing: SPRING }); } },
+  'hw-back'() { const p = paperNow; if (p && p.at > 0) p.to(p.at - 1); },
   'hw-list'() { if (paperNow && paperNow.tasks.length && !paperNow.over) paperNow.menu(); },
   'hw-x'() { if (paperNow) paperNow.o.close(paperNow); },
   'hw-end'() { if (paperNow && paperNow.o.review) paperNow.o.review(paperNow); },

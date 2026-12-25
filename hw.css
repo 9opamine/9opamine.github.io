@@ -8,6 +8,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-p.dark{--ac:132 164 255}
 [data-theme=dark] .hw{--ac:132 164 255}
 .hw :is(.en-b,.en-v){color:var(--ink)}
+.hq-q .en-b{width:40px;height:40px;background:var(--k2)}.hq-q .en-b svg{width:20px;height:20px}
 
 /* ---------- the sheet: its head, the sentences, the button ---------- */
 .hw-p{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:calc(var(--m) + var(--sat)) max(var(--m),env(safe-area-inset-right,0px)) calc(var(--m) + var(--sab)) max(var(--m),env(safe-area-inset-left,0px))}
@@ -16,7 +17,10 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw-bg{position:absolute;z-index:-1;inset:0 0 auto;height:100%;border-radius:var(--rad)}
 .hw:not([data-end]) .hw-bg{background:none}
 .hw:not([data-end]) .hw-bg::before{content:none}
-.hw-t{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}
+/* left the way back to the task before, right the hint and the way out */
+.hw-t{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center}
+.hw-sd{display:flex;justify-content:flex-end}
+.hw-sd:first-child{justify-content:flex-start}
 .hw-z{display:grid;place-items:center;min-width:0}
 .hw-z .logo{display:none}
 .hw-i{display:flex;align-items:center;gap:4px;height:48px;padding:0 10px 0 16px;border-radius:24px;font-size:17px;font-weight:560;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -462,7 +466,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw{--dk:calc(92*var(--u) + env(safe-area-inset-left,0px));--cl:calc(262*var(--u));--fs:calc(29*var(--u)*var(--z));--fr:calc(17*var(--u));--fx:calc(19.5*var(--u));--hx:calc(52*var(--u));--gq:calc(42*var(--u)*var(--z))}
 .hw-p{inset:var(--m) var(--m) var(--m) calc(var(--dk) + var(--cl));padding:0;border-radius:var(--rad);background:var(--zb)}
 .hw-h{padding:calc(20*var(--u)) calc(20*var(--u)) 0}
-.hw-t{grid-template-columns:calc(50*var(--u)) minmax(0,1fr) calc(50*var(--u))}
+.hw-t{grid-template-columns:calc(100*var(--u)) minmax(0,1fr) calc(100*var(--u))}[data-act=hw-back]{display:none}
 .hw-z .logo{display:flex;--lh:calc(26*var(--u))}
 .hw-i,.hw-g{display:none}
 .hw-a{margin-top:calc(26*var(--u))}
@@ -577,7 +581,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw{--fs:calc(21px*var(--z));--fr:14px;--fx:16px;--hx:40px;--gq:calc(20px*var(--z))}
 .hw-p{grid-template:minmax(0,1fr) auto/minmax(200px,32%) minmax(0,1fr);column-gap:10px}
 .hw-h{grid-row:1/3;padding:10px 10px 16px;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
-.hw-t{grid-template-columns:44px minmax(0,1fr) 44px}
+.hw-t{grid-template-columns:88px minmax(0,1fr) 88px}
 .hw-i{height:44px;font-size:15.5px;padding:0 6px 0 10px}
 .hw-g{margin:10px 6px 0}
 .hw-a{align-self:center;margin:0;padding:0 4px}

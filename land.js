@@ -300,7 +300,7 @@ function navHTML(h) {
     <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
     <div class="ln-acts">${wide && window.innerHeight > 500 ? themeBtn() : ''}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button>${door && wide && window.innerHeight > 500 ? `<button class="ln-in" data-act="enter" data-v="in">${door}</button>` : ''}${goBtn(h, 'ln-go', h.go[3])}</div>
     <div class="ln-mn glass" id="ln-menu" hidden><nav aria-label="Разделы">${links.map(([id, x]) => `<button data-act="go" data-v="${id}"><span>${x}</span>${IC.chevR}</button>`).join('')}</nav>
-      <div class="ln-mb">${door ? `<button class="btn big" data-act="enter" data-v="in">${door}</button>` : goBtn(h, 'big')}${themeBtn()}</div></div>
+      <div class="ln-mb">${door ? `<button class="btn big" data-act="enter" data-v="in">${door}</button>` : goBtn(h, 'big')}</div></div>
   </div></header>`;
 }
 // the size of the lesson in the phone: narrower than a real one, so that everything on it is large enough to be seen

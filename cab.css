@@ -141,7 +141,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 
 /* ---------- the plan ---------- */
 /* a number, a name and how it stands */
-.ro-p{--nc:21px;--cg:11px;--lw:max(44px,calc(var(--rw)*.7))}
+.ro-p{--nc:21px;--cg:11px;--ln:max(44px,calc(var(--rw)*.7))}
 .ro-p .ro-b,.pn-b{grid-template-columns:var(--nc) minmax(0,1fr) auto;column-gap:var(--cg);transition:color .3s}
 .ro-p .ro-b>i,.pn-b>i{display:grid;justify-items:start;align-items:center;font-style:normal;font-size:14px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:rgb(from currentColor r g b/.46)}
 .ro-p .ro-b>i svg,.pn-b>i svg{width:17px;height:17px}
@@ -154,8 +154,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-p .shut .ro-b{color:rgb(from var(--ink) r g b/.4)}
 .ro-p .shut.on .ro-b{color:var(--ink)}
 .pn{scroll-margin:calc(84px + var(--sat)) 0 calc(var(--nb) + 26px)}
-.pn-b{display:grid;align-items:center;width:100%;height:var(--lw);padding:0 var(--pd);text-align:left;font-size:calc(var(--fs)*.9);line-height:1.2;letter-spacing:-.034em;color:rgb(from var(--ink) r g b/.72)}
-.pn-b:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:calc(var(--lw)/2)}
+.pn-b{display:grid;align-items:center;width:100%;height:var(--ln);padding:0 var(--pd);text-align:left;font-size:calc(var(--fs)*.9);line-height:1.2;letter-spacing:-.034em;color:rgb(from var(--ink) r g b/.72)}
+.pn-b:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:calc(var(--ln)/2)}
 .pn-b b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pn-b .prog{width:110px;height:4px}
 /* A level. The open module is a block: its head and its lessons stand on a ground of their own, the other modules are plain lines around it.
@@ -175,7 +175,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .pn.in .pn-b>i{color:inherit;font-weight:600}
 .pn.shut .pn-b{color:rgb(from var(--ink) r g b/.4)}
 .zl{margin-bottom:calc(var(--zg) + var(--zi))}
-.lo{--rw:var(--lw)}
+.lo{--rw:var(--ln)}
 .lo .ro-b{font-size:calc(var(--fs)*.9)}
 .lo:not(.shut):not(.on) .ro-b{color:rgb(from var(--ink) r g b/.72)}
 .zl+.lo,.pn+.lo{margin-top:0}
@@ -319,7 +319,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(20*var(--u))}
 .cab[data-w] :is(.ro-b>span,.ro-b input){text-align:left}
 .cab[data-w] .ro-r{scroll-margin:calc(110*var(--u)) 0 calc(40*var(--u))}
-.cab[data-w] .ro-p{--nc:calc(27*var(--u));--cg:calc(13*var(--u));--rw:min(calc(56*var(--u)),max(calc(40*var(--u)),calc((100dvh - 124*var(--u))/var(--nr,13))));--lw:calc(var(--rw)*.72)}
+.cab[data-w] .ro-p{--nc:calc(27*var(--u));--cg:calc(13*var(--u));--rw:min(calc(56*var(--u)),max(calc(40*var(--u)),calc((100dvh - 124*var(--u))/var(--nr,13))));--ln:calc(var(--rw)*.72)}
 .cab[data-w] .plv{--nc:calc(43*var(--u));--cg:calc(6*var(--u));--zi:calc(6*var(--u));--zg:calc(7*var(--u))}
 .cab[data-w] .ro-p .ro-b{grid-template-columns:var(--nc) minmax(0,1fr) auto;column-gap:var(--cg)}
 .cab[data-w] .ro-p .ro-b:not(:has(>i)){grid-template-columns:minmax(0,1fr) auto}
@@ -479,7 +479,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 /* a phone on its side */
 @media (min-width:560px) and (max-height:519px){
 .cab[data-w]{--u:.7px;--h:44px;--hh:34px;--rad:28px;--rw:42px}
-.cab[data-w] .ro-p{--rw:40px;--lw:34px}
+.cab[data-w] .ro-p{--rw:40px;--ln:34px}
 .cab[data-w] .ro-b{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 .cab[data-w] .pk button{min-height:34px}
 .cab[data-w] .cb-b .en-go{font-size:16px}

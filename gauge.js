@@ -32,7 +32,7 @@ const Gauge = {
     app.innerHTML = `<div class="gz" data-full="1">
       <canvas class="en-l" id="gz-l" aria-hidden="true"></canvas>
       <div class="gz-p en-p" id="gz-p" aria-hidden="true"></div>
-      <header class="gz-t" id="gz-t"><button class="en-b" type="button" data-act="gz-x" aria-label="Выйти из теста">${IC.x}</button><div class="gz-n"><b id="gz-n">Тест уровня</b><span id="gz-of"></span></div>${themeBtn('en-b')}${progHTML('gz-g', 'Тест')}</header>
+      <header class="gz-t" id="gz-t"><button class="en-b gz-no1" id="gz-no" type="button" data-act="gz-parts" aria-label="Разделы теста">${sv('<path d="M9.5 6.5h10.5M9.5 12h10.5M9.5 17.5h10.5M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01"/>')}</button><div class="gz-n"><b id="gz-n">Тест уровня</b><span id="gz-of"></span></div><button class="en-b" type="button" data-act="gz-x" aria-label="Выйти из теста">${IC.x}</button>${progHTML('gz-g', 'Тест')}</header>
       <div class="gz-w" id="gz-w" aria-hidden="true"><b id="gz-wn"></b><span id="gz-wo"></span></div>
       <div class="gz-bl" id="gz-b" aria-hidden="true"></div>
       <ol class="gz-s" id="gz-s">${parts}</ol>
@@ -52,7 +52,7 @@ const Gauge = {
     Theme.tone = ['#e6e7ec', '#000000'];
     Theme.put();
     const d = store.get('gz', null);
-    this.d = d && Date.now() - d.at < this.FRESH ? d : null;
+    this.d = d && !d.zero && Date.now() - d.at < this.FRESH ? d : null;
     if (end && S.gauge) return this.result(S.gauge, true);
     this.cover();
   },
@@ -90,8 +90,10 @@ const Gauge = {
   steps() {
     const d = this.d || { over: {} }, L = Rate.parts;
     for (const li of $('#gz-s').children) { const k = li.dataset.k; li.className = d.over[k] ? d.over[k] === 'skip' ? 'off' : 'ok' : k === this.part ? 'on' : ''; if (k === this.part && !d.over[k]) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }
-    const at = k => d.over[k] ? 1 : k !== this.part ? 0 : k === 'use' ? Math.min(0.95, d.use.length / 15) : k === 'read' || k === 'hear' ? Math.min(0.95, (d[k].length + (this.q && this.q.a ? this.q.a.length / this.q.x.q.length : 0)) / (k === 'read' ? 2 : 2.5)) : k === 'talk' ? (this.q ? this.q.i / 3 : 0) : 0;
+    const at = k => d.over[k] ? 1 : k !== this.part ? 0 : k === 'use' ? d.use.length / 16 : k === 'read' || k === 'hear' ? Math.min(0.95, (d[k].length + (this.q && this.q.a ? this.q.a.length / this.q.x.q.length : 0)) / (k === 'read' ? 2 : 2.5)) : k === 'talk' ? (this.q ? this.q.i / 3 : 0) : 0;
     setProg($('#gz-g'), L.reduce((a, k) => a + at(k), 0) / L.length, 'Тест');
+    // there is no way back in this test; on a phone, where the list of the parts is not seen, a button on the left shows it
+    $('#gz-no').hidden = !L.includes(this.part);
   },
   head(name, of = '') { for (const [a, b] of [['#gz-n', name], ['#gz-wn', name], ['#gz-of', of], ['#gz-wo', of]]) swapText($(a), b, !this.sized); },
 
@@ -127,7 +129,9 @@ const Gauge = {
     if (go) { go.classList.remove('busy'); go.disabled = false; }
     if (r.err) return this.trouble(r, '#gz-a');
     this.d = { id: r.id, had: r.had || [], at: Date.now(), use: [], read: [], hear: [], write: null, talk: 0, over: {} };
-    if (zero) { this.d.zero = 1; for (const k of ['read', 'hear', 'write', 'talk']) this.d.over[k] = 'skip'; }
+    // who starts from nothing is asked nothing, so there is no line to go along either
+    $('.gz').classList.toggle('gz-from0', !!zero);
+    if (zero) { this.d.zero = 1; for (const k of Rate.parts) this.d.over[k] = 'skip'; }
     this.keep();
     this.go();
   },
@@ -244,7 +248,7 @@ const Gauge = {
   line(first, back) {
     const q = this.q, box = $('#gz-c .gz-q:not(.go) .gz-l'), l = q.x.q[q.i], el = document.createElement('div'), old = box.firstElementChild, ru = /[а-яё]/i.test(l[0]) ? 'ru' : 'en';
     el.className = 'gz-u';
-    el.innerHTML = `<p class="gz-k"><span>Вопрос ${q.i + 1} из\u00a0${q.x.q.length}</span>${q.i ? '<button type="button" data-act="gz-back">Предыдущий</button>' : ''}</p><p class="gz-j" lang="${ru}">${esc(l[0])}</p>${this.opts(l.slice(1), q.order[q.i], q.a[q.i], ru)}${this.dunno}`;
+    el.innerHTML = `<p class="gz-k"><span>Вопрос ${q.i + 1} из\u00a0${q.x.q.length}</span></p><p class="gz-j" lang="${ru}">${esc(l[0])}</p>${this.opts(l.slice(1), q.order[q.i], q.a[q.i], ru)}${this.dunno}`;
     if (first || !old || calmMotion()) return void box.replaceChildren(el);
     for (const x of box.querySelectorAll('.go')) x.remove();
     old.classList.add('go'); old.inert = true;
@@ -474,6 +478,7 @@ const Gauge = {
     if (Acc.me) await Promise.race([Acc.sync(), new Promise(ok => setTimeout(ok, 2500))]);
     if (!this.on) return;
     if (this.glow) { this.glow.wait(false); this.glow.hit(1); }
+    if (d.zero) { this.fin = true; return this.big({ h: 'Начнём|с\u00a0нуля', a: 'Первые уроки\u00a0– самые простые слова и\u00a0фразы. Тест можно пройти в\u00a0любой момент', b: [[S.trial ? 'К\u00a0плану' : 'К\u00a0первому уроку', 'gz-plan']] }); }
     this.result(r.rec);
   },
   // r: the record of the test (level.js of the server)
@@ -506,11 +511,16 @@ const Gauge = {
     $('#gz-i').firstElementChild.classList.add('gz-lvl', ...(lv === 'A0' ? ['zero'] : []));
     setTimeout(show, 2300);
   },
+  parts() {
+    const d = this.d; if (!d || !this.on) return;
+    openVeil(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shh"><h3 id="shh">Разделы теста</h3><ol class="gz-ls">${Rate.parts.map(k => { const o = d.over[k], c = o ? o === 'skip' ? 'off' : 'ok' : k === this.part ? 'on' : ''; return `<li class="${c}"><i>${IC.check}</i><b>${this.NAME[k]}</b><span>${{ ok: 'пройден', off: 'пропущен', on: 'сейчас' }[c] || ''}</span></li>`; }).join('')}</ol><button class="btn wide" data-act="sheet-close">Продолжить</button></div>`);
+  },
   leave() { const d = this.d; if (d && !$('.gz').dataset.end && (d.use.length || this.part)) return openVeil(sheet('dialog', 'Прервать тест?', 'Ответы сохранятся. Продолжить можно на этом устройстве в\u00a0течение суток.', '<button class="btn wide" data-act="sheet-close">Остаться</button><button class="btn glass wide" data-act="gz-out">Выйти</button>')); this.out(); },
   out() { hideVeil(); Nav.back(() => Cab.open('today')); }
 };
 Object.assign(ACT, {
   'gz-x'() { Gauge.leave(); },
+  'gz-parts'() { Gauge.parts(); },
   'gz-out'() { Gauge.halt(); Gauge.out(); },
   'gz-new'() { Gauge.begin(); },
   'gz-zero'() { Gauge.begin(true); },
@@ -519,7 +529,6 @@ Object.assign(ACT, {
   'gz-skip'(b, v) { Gauge.over(v, 'skip'); },
   'gz-pick'(b, v) { Gauge.pick(+v, v === '-1' ? null : b); },
   'gz-side'(b, v) { Gauge.side(v); },
-  'gz-back'() { const q = Gauge.q; if (q && q.i) { q.i--; Gauge.line(false, true); } },
   'gz-play'() { Gauge.play(); },
   'gz-other'() { const w = Gauge.d.write; w.n = 1 - w.n; Gauge.write(); },
   'gz-sent'() { Gauge.sent(); },

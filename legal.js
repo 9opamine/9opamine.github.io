@@ -75,7 +75,7 @@ const Legal = (() => {
       window.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; ev.stopPropagation(); ev.preventDefault(); this.close(); }, { ...s, capture: true });
       // the wheel over the light scrolls the text beside it
       e.addEventListener('wheel', ev => { if (!this.side || ev.ctrlKey || ev.target.closest('.lg-r')) return; ev.preventDefault(); this.roll.scrollTop += ev.deltaY * (ev.deltaMode ? 30 : 1); }, { ...s, passive: false });
-      e.addEventListener('scroll', () => { const y = e.scrollTop; e.classList.toggle('lg-dn', y > 24); e.classList.toggle('lg-on', y > e.querySelector('.lg-r').offsetTop - 28); }, { ...s, passive: true });
+      e.addEventListener('scroll', () => { const y = e.scrollTop; e.classList.toggle('lg-dn', y > 24); e.classList.toggle('lg-on', y > e.querySelector('.lg-r').offsetTop - 28); this.head(); }, { ...s, passive: true });
       Theme.tone = ['#e6e7ec', '#000000']; Theme.put();
       this.show(k, true);
       this.light();
@@ -84,6 +84,8 @@ const Legal = (() => {
       if (come) come.onfinish = hush; else hush();
       for (const [q, d, y] of [['.lg-l', 0, 26], ['.lg-r', 60, 44]]) move(e.querySelector(q), [{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: d, fill: 'backwards' });
     },
+    // what stands over the light is white; when the text has come under the bar it is as the text. On a computer only the way out stands on the light
+    head() { const t = this.el && this.el.querySelector('.lg-t'); if (!t) return; const up = !this.el.classList.contains('lg-on'); Lit.over(t, up && !this.side); Lit.over(t.firstElementChild, !!this.side); },
     // one of the three
     show(k, first) {
       const e = this.el, p = PAGES[k], r = e.querySelector('.lg-r'), was = r.firstElementChild;
@@ -96,7 +98,7 @@ const Legal = (() => {
       const put = () => {
         r.innerHTML = p.rows ? `<dl class="lg-d">${p.rows().map(([t, b, x]) => `<div><dt>${t}</dt><dd>${b ? `<b>${b}</b> ` : ''}${x}</dd></div>`).join('')}</dl><footer class="lg-f">${last()}</footer>` : letter();
         if (p.rows) tidy(r); else this.form(r.firstElementChild);
-        this.roll.scrollTop = 0; e.classList.remove('lg-dn', 'lg-on');
+        this.roll.scrollTop = 0; e.classList.remove('lg-dn', 'lg-on'); this.head();
         [...r.firstElementChild.children].slice(0, 7).forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: (first ? 180 : 30) + i * 45, fill: 'backwards' }));
       };
       const a = first ? null : move(was, [{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in' });
@@ -150,6 +152,7 @@ const Legal = (() => {
       }, () => {});
     },
     size() {
+      this.head();
       const g = this.glow, e = this.el;
       if (!g || !g.ok || !e) return;
       const p = e.querySelector('.lg-l').getBoundingClientRect(), o = e.querySelector('.lg-o').getBoundingClientRect(), k = Math.min(o.height / 150, p.width * 0.5 / 126, 3.4);

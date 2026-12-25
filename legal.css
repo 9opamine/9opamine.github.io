@@ -2,11 +2,11 @@
    with a voice that comes and goes, one with short answers. On a phone they lie one under another and move together, on a computer
    they stand side by side and only the answers move */
 .lg{--gd:var(--tile);--k1:#fff;--k2:rgba(26,32,66,.108);--u:1px;--m:10px;--gp:8px;--rad:44px;--pad:22px;--bm:10px;--fc:var(--k2);
---eb:rgba(255,255,255,.44);--es:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px rgba(255,255,255,.34),0 0 0 .5px rgba(11,11,13,.12),0 6px 16px -8px rgba(11,11,13,.25);
+--eb:rgba(255,255,255,.6);--es:none;
 --h:62px;--hh:46px;position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);z-index:75;padding:calc(var(--m) + var(--sat)) var(--m) calc(var(--m) + var(--sab));overflow:hidden auto;overscroll-behavior:contain;background:var(--gd);color:var(--ink);
 /* while the keyboard comes up the layer is lower than the screen: nothing of the page may be seen under it */
 box-shadow:0 0 0 100vmax var(--gd)}
-[data-theme=dark] .lg{--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--eb:rgba(16,14,24,.42);--es:inset 0 1px .5px rgba(255,255,255,.5),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(255,255,255,.09),0 0 0 .75px rgba(0,0,0,.4)}
+[data-theme=dark] .lg{--gd:#000;--k1:#161618;--k2:rgba(255,255,255,.085);--eb:rgba(52,55,72,.5);--es:none}
 
 /* the light */
 .lg-l{position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(300px,50svh,420px);padding:70px 0 26px;text-align:center}
@@ -24,9 +24,10 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg-q .en-a.bad{margin-top:17px}
 
 /* the bar: over the light at first, then over the text */
-.lg-t{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:var(--gp);justify-items:center;height:48px;margin:var(--bm) var(--bm) calc(-48px - var(--bm))}
+.lg-t{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:var(--gp);justify-items:center;height:48px;margin:var(--bm) var(--bm) calc(-48px - var(--bm))}
 .lg-t>*{transition:background-color .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s,transform .4s var(--spring)}
-.lg-dn .lg-t>*{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.lg-t>:first-child{order:2}.lg-t>.en-s{width:100%}
+.lg-dn .lg-t>.en-s{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 /* under the bar the text goes out softly */
 .lg-t::before{content:"";position:absolute;z-index:-1;inset:calc(-1*(var(--bm) + var(--m) + var(--sat))) calc(-1*var(--bm)) -26px;background:linear-gradient(var(--k1) calc(100% - 30px),rgb(from var(--k1) r g b/0));opacity:0;transition:opacity .3s;pointer-events:none}
 .lg-on .lg-t::before{opacity:1}
@@ -65,7 +66,7 @@ box-shadow:0 0 0 100vmax var(--gd)}
 
 /* a small phone */
 @media (max-width:379px){.lg .en-s button{font-size:14px}}
-@media (max-width:374px){.lg{--pad:18px}.lg-d dd{font-size:16.5px}.lg-t{grid-template-columns:48px minmax(0,1fr)}.lg-t>.thb{display:none}}
+@media (max-width:374px){.lg{--pad:18px}.lg-d dd{font-size:16.5px}}
 /* a tablet that stands */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
 .lg{--m:14px;--gp:10px;--rad:48px;--pad:44px;--bm:14px}
@@ -89,7 +90,7 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg-t>*{z-index:2;grid-area:1/2/2/3;margin:var(--bt) var(--pad) 0}
 .lg-t>:first-child{grid-column:1/2;margin-left:var(--bt)}
 .lg-t>.thb{justify-self:end}
-.lg-t>:not(:first-child){background:var(--k2);box-shadow:none}
+.lg-t>.en-s{background:var(--k2);box-shadow:none}
 .lg-r{grid-area:2/2/3/3;margin:0;border-radius:0 0 var(--rad) var(--rad);background:none;overflow:hidden auto;overscroll-behavior:contain;--fd:calc(34*var(--u));-webkit-mask:linear-gradient(transparent,#000 var(--fd),#000 calc(100% - var(--fd)),transparent);mask:linear-gradient(transparent,#000 var(--fd),#000 calc(100% - var(--fd)),transparent)}
 .lg-d>div{display:grid;grid-template-columns:var(--dt) minmax(0,1fr)}
 .lg-d dt{margin:0}

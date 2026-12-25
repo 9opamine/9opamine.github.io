@@ -53,6 +53,8 @@ i,em{font-style:normal}
 .soft{color:var(--ink2);font-weight:380}
 .logo{display:inline-flex;align-items:center;gap:calc(var(--lh,27px)*.235);height:var(--lh,27px);color:var(--ink)}
 .logo svg{width:auto;height:100%;fill:currentColor}
+/* on a phone the theme is chosen in the profile only; whoever has none sees what the phone itself shows */
+@media (max-width:899px),(max-height:519px){.thb{display:none!important}}
 .thb .sun,[data-theme=dark] .thb .moon{display:none}
 [data-theme=dark] .thb .sun{display:block}
 

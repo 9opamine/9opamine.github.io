@@ -59,8 +59,7 @@
 .ln-mn nav button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:0 7px 0 14px;border-radius:24px;font-size:26px;line-height:1.15;font-weight:480;letter-spacing:-.042em;transition:background-color .2s}
 .ln-mn nav button:active{background:var(--fill)}
 .ln-mn nav svg{width:42px;height:42px;padding:13px;border-radius:50%;background:var(--fill)}
-.ln-mb{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;margin-top:14px}
-.ln-mb .thb{width:58px;height:58px;color:var(--ink);background:var(--fill)}
+.ln-mb{display:grid;margin-top:14px}
 .ln-nav.open .ln-glass{opacity:1}
 .ln-nav.open .ln-more svg path{transform-origin:50% 50%}
 .ln-more svg path{transition:transform .4s var(--ease)}
