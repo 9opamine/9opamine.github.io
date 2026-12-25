@@ -171,7 +171,7 @@ const DEMO = {
 };
 const demoFor = lv => DEMO[lv === 'A0' || !DEMO[lv] ? 'A1' : lv];
 // the card a trial shows by itself: how the course will go
-const planCard = () => ({ k: 'rule', title: 'Как пройдут занятия', lines: ['Уроки по 50 минут голосом, с телефона или компьютера', 'План под твою цель: понятное быстрее, сложное с повторением', 'После урока — конспект, разбор ошибок, слова и домашнее задание', 'Урок стоит $9'], example: '', own: true });
+const planCard = () => ({ k: 'rule', title: 'Как пройдут занятия', lines: ['Уроки по 50 минут голосом, с телефона или компьютера', 'План под твою цель: понятное быстрее, сложное с повторением', 'После урока — конспект, разбор ошибок, слова и домашнее задание', 'Урок стоит $9.95'], example: '', own: true });
 
 // ---------- the material of a course lesson: written by Google's text model before the lesson ----------
 const KINDS = ['choose', 'pick', 'fill', 'translate', 'fix', 'answer', 'write', 'draw'], FREE = ['answer', 'write', 'draw'];

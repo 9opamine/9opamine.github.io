@@ -4,7 +4,7 @@
 // code: the test of the server looks for a voice, a password and an address in the storage itself
 const Legal = (() => {
   // From the owner: the address for questions and who stands behind the school. While they are empty, their line is not shown
-  const MAIL = '', WHO = '', SINCE = '23 декабря 2026';
+  const MAIL = '', WHO = '', SINCE = '25 декабря 2026';
   const link = (x, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${x}${IC.arrow}</a>`;
   const nums = list => `<ul class="lg-n" style="--n:${list.length}">${list.map(([n, u, t]) => `<li><b>${n}${u ? `<small>${u}</small>` : ''}</b><span>${t}</span></li>`).join('')}</ul>`;
   // what lies here about this very person
@@ -29,7 +29,7 @@ const Legal = (() => {
     terms: {
       name: 'Условия', h: 'Как мы|работаем', sub: 'Коротко о главном',
       rows: () => [
-        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, один на человека'], ['$0', '', 'тест уровня: грамматика, чтение, слух, письмо и\u00a0речь'], ['$9', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием']])],
+        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, один на человека'], ['$0', '', 'тест уровня: грамматика, чтение, слух, письмо и\u00a0речь'], ['$9.95', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием']])],
         ['Оплата', 'Появится позже.', 'До этого ничего платить не нужно, и карту мы не просим.'],
         ['Преподаватель', 'Это искусственный интеллект, а не человек.', 'Он может ошибиться. Переспрашивай и проверяй то, от чего многое зависит.'],
         ['Результат', 'Уровень на сайте – наша оценка по урокам и проверкам.', 'Официальный сертификат она не заменяет. Сроков не обещаем: у каждого свой темп.'],
