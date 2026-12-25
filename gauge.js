@@ -128,7 +128,7 @@ const Gauge = {
     if (!this.on) return;
     if (go) { go.classList.remove('busy'); go.disabled = false; }
     if (r.err) return this.trouble(r, '#gz-a');
-    this.d = { id: r.id, had: r.had || [], at: Date.now(), use: [], read: [], hear: [], write: null, talk: 0, over: {} };
+    this.d = { id: r.id, had: r.had || [], was: r.was || null, at: Date.now(), use: [], read: [], hear: [], write: null, talk: 0, over: {} };
     // who starts from nothing is asked nothing, so there is no line to go along either
     $('.gz').classList.toggle('gz-from0', !!zero);
     if (zero) { this.d.zero = 1; for (const k of Rate.parts) this.d.over[k] = 'skip'; }
@@ -204,10 +204,10 @@ const Gauge = {
 
   // ---------- grammar and words ----------
   use() {
-    const d = this.d, x = Rate.next(d.use, d.had);
+    const d = this.d, x = Rate.next(d.use, d.had, d.was);
     if (!x) {
       // who knows hardly a word is not asked to write and to speak
-      if (d.use.length < 10 && Rate.mean(Rate.use(d.use)) < 0.75) for (const k of ['read', 'hear', 'write', 'talk']) if (!d.over[k]) d.over[k] = 'skip';
+      if (d.use.length < 10 && Rate.mean(Rate.use(d.use, d.had, d.was)) < 0.75) for (const k of ['read', 'hear', 'write', 'talk']) if (!d.over[k]) d.over[k] = 'skip';
       return this.over('use');
     }
     const n = d.use.length + 1, [a, z] = x.p.split('___');
@@ -218,12 +218,12 @@ const Gauge = {
   },
 
   // ---------- reading and listening ----------
-  from() { return this.d.use.length ? Rate.mean(Rate.use(this.d.use)) : 2.4; },
+  from() { return this.d.use.length ? Rate.mean(Rate.use(this.d.use, this.d.had, this.d.was)) : 2.4; },
   had(k) { const c = k === 'read' ? 'r' : 'h'; return this.d.had.filter(x => x[0] === c && x.length === 4).map(x => x.slice(1)); },
   read() { this.sheet('read'); },
   hear() { this.sheet('hear'); },
   sheet(k) {
-    const d = this.d, half = d.half && d.half.k === k ? Rate.sheets(k).find(s => s.id === d.half.id) : null, x = half || Rate.sheet(k, d[k], this.from(), this.had(k));
+    const d = this.d, half = d.half && d.half.k === k ? Rate.sheets(k).find(s => s.id === d.half.id) : null, x = half || Rate.sheet(k, d[k], this.from(), this.had(k), d.was);
     if (!x) return this.over(k);
     const q = this.q = { k, x, i: half ? d.half.a.length : 0, a: half ? d.half.a.slice() : [], order: x.q.map(l => this.mix(l.length - 1)), plays: half ? d.half.plays || 0 : 0 };
     this.head(this.NAME[k], k === 'read' ? `Текст ${d.read.length + 1} из\u00a02` : `Запись ${d.hear.length + 1}`);
@@ -277,7 +277,7 @@ const Gauge = {
   },
   // what the next part will need
   soon(k) {
-    if (k === 'hear') { const x = Rate.sheet('hear', this.d.hear, this.from(), this.had('hear'), () => 0); if (x) this.load(x.id).catch(() => {}); }
+    if (k === 'hear') { const x = Rate.sheet('hear', this.d.hear, this.from(), this.had('hear'), this.d.was, () => 0); if (x) this.load(x.id).catch(() => {}); }
     if (k === 'talk') for (const n of [1, 2, 3]) this.load(this.lvOf() + n).catch(() => {});
   },
   waves(id) { const l = this.peaks[id], z = $('#gz-c .gz-q:not(.go) .gz-z'); if (l && z) [...z.children].forEach((x, i) => x.style.setProperty('--v', l[i].toFixed(2))); },
@@ -319,7 +319,7 @@ const Gauge = {
   hush() { const a = this.au; this.au = null; if (a) { a.pause(); if (this.glow) this.glow.voice(0); } },
 
   // ---------- writing ----------
-  lvOf() { const t = this.d.use.length ? Rate.all({ use: this.d.use, read: this.d.read, hear: this.d.hear }).t : 1; return LV[Math.max(0, Math.min(4, Math.floor(t + 0.15) - 1))]; },
+  lvOf() { const t = this.d.use.length ? Rate.all({ use: this.d.use, read: this.d.read, hear: this.d.hear }, this.d.had, this.d.was).t : 1; return LV[Math.max(0, Math.min(4, Math.floor(t + 0.15) - 1))]; },
   count: x => (x.match(/[A-Za-zÀ-ÿ0-9]+(?:['’-][A-Za-z]+)*/g) || []).length,
   write() {
     const d = this.d, w = d.write || (d.write = { lv: this.lvOf(), n: Math.random() < 0.5 ? 0 : 1, x: '' }), [min, ...T] = G_WRITE[w.lv], p = T[w.n], ru = /[а-яё]/i.test(p);
@@ -467,7 +467,7 @@ const Gauge = {
     }
     // who starts from nothing has answered no question: the first ones count as not known
     const use = d.zero && d.use.length < 6 ? Array.from({ length: 6 }, (_, i) => [`A1.${i}`, -1]) : d.use;
-    const r = await this.ask('gauge/done', { id: d.id, use, read: d.read, hear: d.hear });
+    const r = await this.ask('gauge/done', { id: d.id, use, read: d.read, hear: d.hear, ...(d.zero ? { zero: 1 } : {}) });
     if (!this.on || this.d !== d) return;
     if (r.err) return this.big({ h: 'Результат|не\u00a0сохранился', a: this.why(r), show: 'none', b: [[r.err === 'old' ? 'Начать заново' : 'Попробовать ещё раз', r.err === 'old' ? 'gz-new' : 'gz-retry']] });
     S.gauge = r.rec;
