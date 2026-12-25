@@ -292,7 +292,7 @@ const ASIDES = 'If they ask what it costs: this lesson is free, a lesson of 50 m
 const TRIAL_TEXT = {
   hello: L => `The beginning, about two minutes: you greet the student, ask how they are and react to it; then the app puts the plan of these ten minutes on the screen. Then one question at a time: ${askGoal()}; whether they have learnt English before and how they feel about it now. It is a talk, not an exam: no test, no questions about grammar, no level. ${ASIDES}`,
   demo: L => `The mini-lesson, one thing at a time; the app tells you what comes next. The scene: read it aloud and ask one simple question about it. The rule (show_card rule): two or three sentences of your own with the memory trick, then one short question. Then tasks 1 to ${L.tasks.length || 5} one by one: show_task, read, wait, check. Then two sentences of the student's own, then the role-play (show_card role) until the app tells you to stop. ${ASIDES}`,
-  questions: () => `The last two minutes: the student asks about you and the lessons. ${ASIDES} More facts: ${FACTS}. If you do not know something, say so. When they have no more questions, call finish_lesson and say goodbye.`
+  questions: () => `The last two minutes: the student asks about you and the lessons. ${ASIDES} More facts: ${FACTS}. If you do not know something, say so. After an answer ask whether there is anything else and wait, without a tool. Only when they have said that there are no more questions, call finish_lesson, and then say goodbye.`
 };
 const trialStep = L => (TRIAL_TEXT[L.stage] || TRIAL_TEXT.demo)(L);
 

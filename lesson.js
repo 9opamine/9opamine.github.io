@@ -1696,7 +1696,13 @@ function runTool(L, name, a) {
         if (!last && left > 90000) {
           if (!L.stopAsked && !L.log.filter(e => e.r === 's').slice(-2).some(e => WANT_STOP.test(e.x))) return no(`Not yet: the student has not asked to stop. ${notOver(L)}`);
           if (!L.stopAsked) { L.stopAsked = Date.now(); return no('Not yet: ask in one short sentence whether they really want to stop now, and wait. If they do, call stop_lesson again; if not, go on with the lesson.'); }
-        } else if (!last) { /* the last minute: a goodbye is in place whatever the step */ } else if (L.trial && left > 60000 && /\?\s*$/.test((lastS(L) || {}).x || '') && L.askedLast !== lastS(L)) { L.askedLast = lastS(L); return no('Not yet: the student has just asked something. Answer it in one or two sentences, ask whether there is anything else, and wait.'); } else if (L.trial ? !n && left > 60000 : !L.summed && left > 100000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(6, n + 1)).say)}`}`);
+        } else if (!last) { /* the last minute: a goodbye is in place whatever the step */ } else if (L.trial && left > 60000 && /\?\s*$/.test((lastS(L) || {}).x || '') && L.askedLast !== lastS(L)) {
+          L.askedLast = lastS(L);
+          // answered already, and no goodbye in it: what has been said stays, and is not said twice
+          const x = L.turn && !L.turn.done ? L.turn.text : '';
+          if (x.length > 25 && !BYE_SAID.test(x)) return 'Not yet: they have asked something, so wait for what they say to your answer. You have answered: say nothing more now.';
+          return no('Not yet: the student has just asked something. Answer it in one or two sentences, ask whether there is anything else, and wait.');
+        } else if (L.trial ? !n && left > 60000 : !L.summed && left > 100000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(6, n + 1)).say)}`}`);
       }
       // the steps have their names only for the teacher: «мы завершили ==wrapup==»
       L.summary = str(a.summary, 700).replace(/==\s*(?:wrap-?up|warm-?up|review|new|practice|speaking)\s*==/gi, 'урок').replace(/(^|[^=])=([^=\n]{2,40})=(?!=)/g, '$1==$2==');
@@ -1939,6 +1945,7 @@ function addLog(r, x, w) {
   if (L.log.length > 400) L.log.splice(0, L.log.length - 400);
   return e;
 }
+const BYE_SAID = /до (?:встречи|свидания|скорого)|увидимся|хорошего дня|good ?bye|see you/i;
 const lastS = L => { for (let i = L.log.length - 1; i >= 0; i--) if (L.log[i].r === 's') return L.log[i]; return null; };
 // The student has asked for a translation under every phrase: it comes by itself, where there is something to translate. When it fails, nothing is said
 async function ownTr(L, e) {
