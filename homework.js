@@ -45,12 +45,13 @@ function fillWork(w, own) {
 }
 const cleanWork = (j, own) => fillWork(tidyWork(j), own);
 // The second reading: the model gets its keys once more, line by line, and names what is wrong in them (TELL.proof). at: whose line it is
-function proofOf(w) {
-  const at = [], out = [], one = (k, i, x) => { at.push([k, i]); out.push(`${at.length}. ${x}`); }, L = x => x.join(' / ');
+function proofOf(w, rule = '') {
+  const at = [], out = rule ? [`LESSON: ${rule}`] : [], one = (k, i, x) => { at.push([k, i]); out.push(`${at.length}. ${x}`); }, L = x => x.join(' / '), tip = x => x.tip ? ` TIP: ${x.tip}` : '';
   w.fix.forEach((x, i) => one('fix', i, `WRONG: ${x.said} EN: ${x.en}`));
-  w.gap.forEach((x, i) => one('gap', i, `RU: ${x.ru} EN: ${x.a}[${x.right}]${x.z} NOT: ${L(x.wrong)}`));
-  w.build.forEach((x, i) => one('build', i, `RU: ${x.ru} EN: ${x.en}`));
-  w.trans.forEach((x, i) => one('trans', i, `RU: ${x.ru} EN: ${x.en}${x.also.length ? ` ALSO: ${L(x.also)}` : ''}`));
+  w.gap.forEach((x, i) => one('gap', i, `RU: ${x.ru} EN: ${x.a}[${x.right}]${x.z} NOT: ${L(x.wrong)}${tip(x)}`));
+  w.build.forEach((x, i) => one('build', i, `RU: ${x.ru} EN: ${x.en}${tip(x)}`));
+  w.ear.forEach((x, i) => one('ear', i, `RU: ${x.ru} EN: ${x.en}`));
+  w.trans.forEach((x, i) => one('trans', i, `RU: ${x.ru} EN: ${x.en}${x.also.length ? ` ALSO: ${L(x.also)}` : ''}${tip(x)}`));
   w.back.forEach((x, i) => one('back', i, `EN: ${x.en} RU: ${x.ru} NOT: ${L(x.wrong)}`));
   if (w.story) { let n = 0; for (const l of w.story.lines) { const H = [...l.matchAll(HOLE)]; if (!H.length) out.push(`STORY: ${l}`); for (const h of H) one('story', n++, `STORY: ${l.replace(HOLE, (m, a, c, p) => p === h.index ? `[${a.trim()}]` : a)} CLUE: ${h[2] || ''}`); } }
   if (w.listen) { out.push(`TALK: ${w.listen.text}`); w.listen.say.forEach((x, i) => one('say', i, `ABOUT THE TALK: ${x.x} KEY: ${x.ok}`)); }
@@ -64,7 +65,7 @@ function provedWork(w, at, r) {
   for (const n of bad) lose(...of(n));
   for (const { n, x } of arrOf(o.drop).filter(Boolean)) { const [k, i] = of(n), q = k && arrOf(w[k])[i], p = k === 'trans' ? 'also' : 'wrong'; if (!q || !Array.isArray(q[p])) continue; q[p] = q[p].filter(y => norm(y) !== norm(String(x))); if (p === 'wrong' && !q.wrong.length) lose(k, i); }
   for (const { n, x } of arrOf(o.more).filter(Boolean)) { const [k, i] = of(n), t = String(x || '').trim(); if (k === 'story' && t && t.length < 30 && !/[{}|/]/.test(t) && !hasRu(t)) (more[i] = more[i] || []).push(t); }
-  for (const k of ['fix', 'gap', 'build', 'trans', 'back']) if (gone[k]) w[k] = w[k].filter((_, i) => !gone[k].has(i));
+  for (const k of ['fix', 'gap', 'build', 'ear', 'trans', 'back']) if (gone[k]) w[k] = w[k].filter((_, i) => !gone[k].has(i));
   if (gone.story) w.story = null; else if (w.story) { let n = 0; w.story.lines = w.story.lines.map(l => l.replace(HOLE, (m, a, c) => { const L = arrOf(more[n++]).filter(x => norm(x) !== norm(a)).slice(0, 2); return `{${[a.trim(), ...L].join(' / ')}${c ? `|${c}` : ''}}`; })); }
   if (gone.say) { const S = w.listen.say.filter((_, i) => !gone.say.has(i)); w.listen = S.length > 1 && S.some(x => x.ok) && S.some(x => !x.ok) ? { ...w.listen, say: S } : null; }
   return w;
@@ -75,7 +76,7 @@ function ownWork(rep) {
   const good = x => { const n = nWords(x); return n > 3 && n < 11 && !hasRu(x) && !/[…_{}|/()]/.test(x); }, heard = en => { const h = heardIn(rep, en); return h ? h.a + h.w + h.b : ''; };
   const words = [...rep.words, ...(pk.words || [])].filter(w => w.en && w.ru && w.en.length < 40 && !/…/.test(w.en) && once(w.en)).slice(0, 8).map(w => ({ en: w.en.replace(/\s*\([^)]*\)/g, ''), ru: w.ru, ex: heard(w.en) }));
   // those the teacher has put right on the board first, then those the app has heard itself
-  const fix = fixable(rep).sort((a, b) => (a.app || 0) - (b.app || 0)).filter(m => m.said.length < 110 && nWords(m.correct) > 1 && once(m.correct)).slice(0, 3).map(m => ({ said: m.said, en: m.correct, tip: m.note || '' }));
+  const fix = fixable(rep).sort((a, b) => (a.app || 0) - (b.app || 0)).filter(m => /[a-z]{2}/i.test(m.said) && m.said.length < 110 && nWords(m.correct) > 1 && once(m.correct)).slice(0, 3).map(m => ({ said: m.said, en: m.correct, tip: m.note || '' }));
   const trans = tasks.filter(t => t.k === 'translate' && hasRu(t.p) && once(t.a)).map(t => ({ ru: t.p, en: t.a, also: [] }));
   const pick = tasks.filter(t => t.k === 'choose' && t.a && /_{2,}/.test(t.p) && good(t.p.replace(/_{2,}/, t.a)) && once(t.p.replace(/_{2,}/, t.a)));
   const gap = pick.slice(0, 4).map(t => { const [a, z] = t.p.split(/_{2,}/); return { a, z: z || '', right: t.a, wrong: arrOf(t.o).filter(x => x !== t.a).slice(0, 2), ru: '' }; }).filter(x => x.wrong.length);
@@ -177,7 +178,7 @@ function prepWork(rep) {
     const ask = async () => { const m = wired() ? [''] : [...new Set([...(S.pmodels || []).slice(0, 1), S.tmodel].filter(Boolean))]; let err; for (const x of m.length ? m : ['']) try { return JSON.parse(await askText('work', rep, { model: x, only: !!x })); } catch (e) { err = e; } throw err; };
     let w = null;
     try { w = tidyWork(await Promise.race([ask(), late(45000)])); } catch {}
-    if (w) try { const p = proofOf(w); w = provedWork(w, p.at, JSON.parse(await Promise.race([askText('proof', { text: p.text }), late(20000)]))); } catch {}
+    if (w) try { const g = topicOf(rep.key) || S.own.find(x => x.key === rep.key), p = proofOf(w, g && g.g); w = provedWork(w, p.at, JSON.parse(await Promise.race([askText('proof', { text: p.text }), late(20000)]))); } catch {}
     await bankHere;
     setWork(rep, null, w);
     save();
