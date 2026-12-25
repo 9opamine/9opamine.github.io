@@ -313,8 +313,15 @@ function missesOf(w) {
   return partsOf(w).filter(T => T.q.length).flatMap(T => arrOf(w.st[T.k]).map((how, i) => how > 1 && T.q[i] ? { T, i, how, said: (no[T.k] || {})[i] || '', ok: !!(redo[T.k] || {})[i] } : null).filter(Boolean));
 }
 // one of them: what stood there and what should
+// the signs never stand alone on a line: the last word goes there with them. If it is inside a tag, the tag is closed before it and opened anew
+function heldLast(h, x) {
+  let i = 0;
+  for (const m of h.matchAll(/ (?![^<>]*>)/g)) i = m.index + 1;
+  const a = h.slice(0, i), t = (a.match(/<(\w+)[^>]*>(?![\s\S]*<\/\1>)[^<]*$/) || [])[1];
+  return `${a}${t && t !== 'br' ? `</${t}>` : ''}<span class="nb">${t && t !== 'br' ? `<${t}>` : ''}${h.slice(i)}${x}</span>`;
+}
 function missHTML({ T, i, said, ok }) {
-  const q = T.q[i], k = T.k, h = hardOf(T, i) || {}, del = x => x ? `<del>${esc(x)}</del> ` : '', li = (en, ru = '', say = h.en) => `<li${ok ? ' data-ok' : ''}><p lang="en">${en}${say ? sayBtn(say) : ''}${ru ? ruBtn(ru) : ''}</p>${ru ? hqRu(ru) : ''}</li>`, bare = x => x === '–' ? '' : x;
+  const q = T.q[i], k = T.k, h = hardOf(T, i) || {}, del = x => x ? `<del>${esc(x)}</del> ` : '', li = (en, ru = '', say = h.en) => `<li${ok ? ' data-ok' : ''}><p lang="en">${heldLast(en, (say ? sayBtn(say) : '') + (ru ? ruBtn(ru) : ''))}</p>${ru ? hqRu(ru) : ''}</li>`, bare = x => x === '–' ? '' : x;
   if (k === 'gap' || k === 'form') { const right = k === 'gap' ? q.o[q.r] : q.en; return li(twoSaid(`${esc(q.a)}${norm(said) === norm(right) ? '' : del(bare(said))}<b>${esc(bare(right)) || '–'}</b>${esc(q.z)}`), q.ru); }
   if (k === 'story') { const x = storyLine(T.lines, i); return li(`${esc(x.a)}${del(said)}<b>${esc(x.en)}</b>${esc(x.z)}`); }
   if (k === 'tf') return `<li${ok ? ' data-ok' : ''}><p${hasRu(q.x) ? '' : ' lang="en"'}>${txt(q.x)}</p><p class="hq-r"><b>${q.ok ? 'Верно' : 'Неверно'}</b>${q.say ? `: <span lang="en">${sayLine(q.say)}</span>` : ''}</p></li>`;
