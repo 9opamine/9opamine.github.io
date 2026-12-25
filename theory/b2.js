@@ -340,7 +340,7 @@ scale we'd have won 95; we could have won 60; we might have won 40
 ? If the doctors had known sooner, they [could have saved|can have saved|could save] him.=Узнай врачи раньше, они могли бы его спасти.
 # В живой речи почти не слышно
 turn I would have gone > *I'd've* gone; she had known > *she'd* known; would not have > *wouldn't've*
-Пишут полностью, а на слух это [айдэв] и [вудэнтэв].
+Пишут полностью, а на слух это «айдэв» и «вудэнтэв».
 > Произнеси быстро: I'd've told you if I'd known.
 ! Read three sentences at natural speed and ask what the student heard.
 ? If I'd [known|knew|know] you were ill, I'd have brought soup.=Знай мы о болезни, принесли бы суп.
@@ -1363,14 +1363,14 @@ turn going to > I'm *gonna* call; want to > I *wanna* go; have got to > I've *go
 ! Say each pair twice: slow full form, then the fast one.
 > Прочитай три фразы медленно, а потом быстро.
 ? «I've gotta go» means I have to [leave|like|sleep].=«I've gotta go» значит, что пора уходить.
-? In an email to a client you write «I am [going to|gonna|goin] send it».=В письме клиенту пишут полную форму going to.
+? «I wanna go» is fine in [speech|a contract|a business letter].=«I wanna go» годится только в разговоре.
 # Слова сцепляются
 turn turn off > *tur-noff*; an apple > *a-napple*; pick it up > *pi-ki-tup*; not at all > *no-ta-tall*
 Согласная в конце прыгает к гласной следующего слова.
 > Скажи слитно: look at it, come on in, take it off.
 ? The phrase «an ice cube» sounds almost like a [nice|mice|rice] cube.=«An ice cube» на слух почти как «a nice cube».
 # Слабые слова прячутся
-vs громко, важное: I went to *London* for a *week*.; тихо, служебное: to [tə] | for [fə] | and [ən] | of [əv] | can [kən]
+vs громко, важное: I went to *London* for a *week*.; тихо, служебное: to /tə/ | for /fə/ | and /ən/ | of /əv/ | can /kən/
 **Can** почти не слышно, а **can't** звучит громко: так их и различают.
 > Прочитай и выдели два главных слова: a cup of tea and a cake.
 ? You hear «I c'n do it». The speaker says he [can|can't|won't] do it.=Слышно «I c'n do it». Человек говорит, что может.

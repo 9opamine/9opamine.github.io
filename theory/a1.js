@@ -127,7 +127,7 @@ talk A: *Are* you Italian? | B: Yes, I *am*. | A: *Is* he Italian? | B: No, he *
 not Yes, I'm. > Yes, I *am*.; Yes, she's. > Yes, she *is*.
 Короткое «да» держится на глаголе. А с «нет» сжимать можно: **No, he isn't**.
 > Ответь «да» на каждый вопрос: Yes, I am. Yes, it is.
-? Are you from here? – Yes, [I am|I'm|am].=Ты отсюда? – Да.
+? Are you from here? – Yes, [I am|I are|am].=Ты отсюда? – Да.
 ? Is it far? – Yes, it [is|'s|are].=Это далеко? – Да.
 & I am thinking of a famous person. Ask me questions: Is it a man? Is he alive? | Now you think of a person and I ask. | Is your family big? Are you all from one city?
 @wh
@@ -189,7 +189,7 @@ order *It is* far. > *Is it* far?
 Отвечают коротко: **Yes, it is. No, it isn't.**
 > Задай три вопроса о городе преподавателя.
 q Задай вопрос: It's a big country.=Is it a big country?
-? Is it noisy here? – Yes, [it is|it's|is].=Здесь шумно? – Да.
+? Is it noisy here? – Yes, [it is|he is|is].=Здесь шумно? – Да.
 # Где легко ошибиться
 not Is cold today. > *It's* cold today.; My city he is big. > My city *is* big.; It not far. > It *isn't* far.
 Подлежащее одно: либо **my city**, либо **it**.
@@ -305,7 +305,7 @@ t Это машина Тома.=This is Tom's car.|It's Tom's car.
 vs один: my friend*'s* flat | the boy*'s* room; несколько: my friends*'* flat | the boys*'* room
 На слух разницы нет. Если слово не кончается на **s**, снова ставят **'s**: **the children's room**.
 > Расскажи, где живут родители и друзья: my parents' house …
-? It's my [parents'|parents|parent] house. They live here.=Это дом моих родителей. Они здесь живут.
+? It's my [parents'|parent|of parents] house. They live here.=Это дом моих родителей. Они здесь живут.
 x The childrens' toys are here.=The children's toys are here.
 # «Чей» по-английски – whose
 order *Whose* bag is this? > It's *Anna's*.
@@ -579,7 +579,7 @@ x He doesn't never call me.=He never calls me.
 # And добавляет, but спорит
 vs and: I sing *and* dance. | It's big *and* warm.; but: It's old *but* nice. | I sing, *but* badly.
 > Скажи о своём городе одну фразу с and и одну с but.
-? The hotel is cheap, [but|and|or] it's dirty.=Отель дешёвый, но грязный.
+? The hotel is cheap, [but|if|or] it's dirty.=Отель дешёвый, но грязный.
 t Я люблю чай и кофе.=I like tea and coffee.|I love tea and coffee.
 # Or даёт выбор
 talk A: Tea *or* coffee? | B: Tea, please. With milk *or* sugar? | A: No milk *or* sugar, thanks.
@@ -607,7 +607,7 @@ x I like this café, so it's quiet.=I like this café because it's quiet.
 count an egg, two eggs, a potato; milk, rice, bread
 Если перед словом нельзя поставить «два», у него нет ни **a**, ни **-s**.
 > Назови пять продуктов и скажи, можно ли их посчитать.
-? I need [an egg|egg|some egg] for this cake.=Для этого торта мне нужно яйцо.
+? I need [an egg|egg|a egg] for this cake.=Для этого торта мне нужно яйцо.
 x I have two breads.=I have some bread.|I have bread.
 # Сколько-то – это some
 order *a* banana > [some] bananas > [some] water
@@ -730,14 +730,14 @@ x Is a lift in your house?=Is there a lift in your house?
 # In – внутри, on – на поверхности, under – под
 place on, in, under
 > Скажи, где твой телефон, твоя сумка и твои ключи.
-? The milk is [in|on|under] the fridge.=Молоко в холодильнике.
+? The milk is cold: it was [in|on|under] the fridge.=Молоко холодное: оно было в холодильнике.
 t Кошка под столом.=The cat is under the table.
 # Рядом, перед, за
 place next to, in front of, behind
 **In front of** состоит из трёх слов. **Next to** – вплотную, **near** – недалеко.
 > Опиши, что стоит рядом с твоим столом, перед ним и за ним.
 ? The car is [in front of|in front|front of] the house.=Машина перед домом.
-? Who is [behind|under|between] Anna in this photo?=Кто на этом фото за Анной?
+? Who is [behind|into|between] Anna in this photo?=Кто на этом фото за Анной?
 # Между и напротив
 place between, opposite
 **Between** – между двумя: **between the bank and the shop**. **Opposite** – через дорогу, лицом друг к другу.
@@ -825,7 +825,7 @@ talk A: *Can I* open the window? | B: Sure. | A: *Can you* help me, please? | B:
 = – Можно открыть окно? – Конечно. – Поможешь мне, пожалуйста? – Конечно.
 **Can I** – можно мне, **Can you** – сделай, пожалуйста.
 > Попроси преподавателя повторить, говорить медленнее, написать слово.
-? [Can I|Can you|Do I] sit here, please? – Yes, sure.=Можно здесь сесть? – Да, конечно.
+? [Can I|Am I|Do I] sit here, please? – Yes, sure.=Можно здесь сесть? – Да, конечно.
 # Где легко ошибиться
 not I can to ski. > I *can ski*.; I don't can go. > I *can't* go.; Do you can sing? > *Can you* sing?
 x She can to dance well.=She can dance well.
@@ -843,7 +843,7 @@ t Я люблю читать.=I like reading.|I love reading.|I enjoy reading.
 scale love 100; like 75; don't mind 50; don't like 25; hate 5
 **I don't mind** – «я не против, мне нормально».
 > Скажи, как ты относишься к уборке, готовке, шопингу, спорту.
-? I [don't mind|hate|love] waiting. It's OK.=Я не против подождать. Всё нормально.
+? I [don't mind|hate|can't stand] waiting. It's OK.=Я не против подождать. Всё нормально.
 t Она ненавидит убираться.=She hates cleaning.
 # Как пишется -ing
 turn cook > cook[ing]; dance > danc[ing]; swim > swim[ming]; lie > l[ying]
@@ -1189,7 +1189,7 @@ turn write > *wrote*; drive > *drove*; break > *broke*; speak > *spoke*; wake up
 turn leave > *left*; lose > *lost*; sleep > *slept*; feel > *felt*; bring > *brought*
 **Brought** и **bought** похожи: принёс и купил.
 > Расскажи, как утром все ушли из дома: I left at …
-? They [left|leaved|leave] the party early.=Они рано ушли с вечеринки.
+? They [left|leaved|leave] the party early last night.=Вчера они рано ушли с вечеринки.
 t Он потерял паспорт.=He lost his passport.
 # Одни меняются чуть-чуть, другие – никак
 turn find > *found*; stand > *stood*; run > *ran*; put > *put*; read > *read*
