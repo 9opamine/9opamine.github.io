@@ -5,7 +5,8 @@
 // of the material read it | sets of words | a phrase = its translation | what the student will be able to do | for which aims a topic
 // is of special use (c talk, w work, t travel, m living abroad, s study)
 const PLAN_RAW = {
-A1: `# Первые слова | first
+A1: `
+# Первые слова | first
 known|Слова, которые ты уже знаешь||international words the student already recognises (taxi, hotel, coffee, internet, music, doctor), their English sound and stress; It's a…|international words|It’s a hotel. It’s a taxi.=Это отель. Это такси.|узнать на слух знакомые слова и сказать первые фразы|
 hello|Первая встреча||greetings and goodbyes, introducing yourself and a friend, How are you?, Nice to meet you, polite words; first name and surname, Mr and Ms|greetings|Nice to meet you, Tom.=Приятно познакомиться, Том.|поздороваться, представить друга и попрощаться|cwt
 be|Кто ты и откуда|I am, you are, he is|verb be in positive sentences with all persons, short forms I'm, you're, he's, we're, they're|countries|I’m Nina. I’m from Georgia.=Я Нина. Я из Грузии.|представиться и сказать, откуда ты|
