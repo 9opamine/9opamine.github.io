@@ -210,7 +210,7 @@ const Me = (() => {
         ${heads()}<button class="btn wide" type="button" data-act="sheet-close">Готово</button></div>`);
       const e = $('.me-e'), g = e.querySelector('.av-g');
       $('#me-ew')._x = bust(); $('#me-ew')._v = S.ava;
-      SHOW.forEach((_, i) => take(i).then(v => { const b = g.children[i]; if (!e.isConnected || b.firstChild) return; b.innerHTML = `<img src="${v}" alt="" draggable="false">`; if (v === S.ava) { pickSet(g, String(i)); } }, () => {}));
+      SHOW.forEach((_, i) => take(i).then(v => { const b = g.children[i]; if (!e.isConnected || b.firstChild) return; b.innerHTML = `<img src="${v}" alt="" draggable="false">`; if (v === S.ava) pickSet(g, String(i)); if (v === pic) { pic = ''; $('#me-ep').innerHTML = snaps(); } }, () => {}));
       // a photo may be dropped on the sheet
       const over = on => e.toggleAttribute('data-drop', on);
       e.addEventListener('dragover', x => { x.preventDefault(); over(true); });
