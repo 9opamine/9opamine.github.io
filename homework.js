@@ -18,6 +18,7 @@ function tidyWork(j) {
   const tip = (x, right = x.en) => { const t = s(x.tip, 160), W = wordsIn(s(right)).map(y => y.w), big = W.filter(y => y.length > 3 && !HELPERS.test(y)), told = (big.length ? big : W.length < 4 ? W : []).filter(y => new RegExp(`\\b${y.replace(/[^A-Za-z]/g, '.')}\\b`, 'i').test(t)).length; return hasRu(t) && told <= (W.length > 3 ? 1 : 0) ? t : ''; };
   j = o(j);
   w.words = a(j.words, 10).map(x => ({ en: en(o(x).en).replace(/[.!?]+$/, ''), ru: s(o(x).ru, 90), ex: en(o(x).ex) })).filter(x => x.en && x.ru && x.en.length < 40 && once(x.en)).slice(0, 8);
+  w.fix = a(j.fix, 5).map(o).map(x => ({ said: en(x.said), en: en(x.en), tip: s(x.tip, 160) })).filter(x => { const n = nWords(x.en); return x.said && n > 2 && n < 13 && norm(x.said) !== norm(x.en) && near(x.said, x.en) * 2 >= n && once(x.en); }).map(x => ({ ...x, tip: hasRu(x.tip) ? x.tip : '' })).slice(0, 3);
   w.gap = a(j.gap, 6).map(o).map(x => { const r = en(x.right), no = a(x.wrong, 3).map(en).filter(y => y && norm(y) !== norm(r)).filter((y, i, L) => L.findIndex(z => norm(z) === norm(y)) === i).slice(0, 2), A = String(x.a || '').replace(/\s+/g, ' ').slice(0, 120), Z = String(x.z || '').replace(/\s+/g, ' ').slice(0, 120); return { a: A.trimStart() && !/\s$/.test(A) ? `${A.trimStart()} ` : A.trimStart(), z: Z && !/^[\s.,!?’']/.test(Z) ? ` ${Z.trimEnd()}` : Z.trimEnd(), right: r, wrong: no, ru: s(x.ru), tip: tip(x, r) }; }).filter(x => x.right && x.wrong.length && !hasRu(x.a + x.z) && !/_{2}/.test(x.a + x.z) && nWords(x.a + x.z) > 1 && nWords(x.a + x.z) < 14 && hasRu(x.ru) && once(x.a + x.right + x.z)).slice(0, 4);
   w.build = a(j.build, 6).map(x => ({ en: en(o(x).en), ru: s(o(x).ru), tip: tip(o(x)), extra: a(o(x).extra, 3).map(y => en(y).toLowerCase()).filter(y => y && isWord(y)) })).filter(x => { const n = nWords(x.en); return n > 3 && n < 11 && hasRu(x.ru) && once(x.en); }).map(x => ({ ...x, extra: x.extra.filter(y => !wordsIn(x.en).some(z => z.w.toLowerCase() === y)).slice(0, 1) })).slice(0, 4);
   const st = o(j.story), lines = a(st.lines, 8).map(x => s(x, 220)).filter(Boolean), gaps = (lines.join(' ').match(HOLE) || []).length;
@@ -38,12 +39,13 @@ function tidyWork(j) {
 function fillWork(w, own) {
   for (const p of ['words', 'gap', 'build', 'ear', 'trans']) if (w[p].length < 2 && own[p].length > w[p].length) w[p] = own[p];
   for (const p of ['story', 'text', 'talk']) if (!w[p]) w[p] = own[p];
-  return { ...w, text: { ...w.text, min: own.text.min }, spot: own.spot, fix: own.fix };
+  return { ...w, text: { ...w.text, min: own.text.min }, spot: own.spot, fix: w.fix && w.fix.length ? w.fix : own.fix };
 }
 const cleanWork = (j, own) => fillWork(tidyWork(j), own);
 // The second reading: the model gets its keys once more, line by line, and names what is wrong in them (TELL.proof). at: whose line it is
 function proofOf(w) {
   const at = [], out = [], one = (k, i, x) => { at.push([k, i]); out.push(`${at.length}. ${x}`); }, L = x => x.join(' / ');
+  w.fix.forEach((x, i) => one('fix', i, `WRONG: ${x.said} EN: ${x.en}`));
   w.gap.forEach((x, i) => one('gap', i, `RU: ${x.ru} EN: ${x.a}[${x.right}]${x.z} NOT: ${L(x.wrong)}`));
   w.build.forEach((x, i) => one('build', i, `RU: ${x.ru} EN: ${x.en}`));
   w.trans.forEach((x, i) => one('trans', i, `RU: ${x.ru} EN: ${x.en}${x.also.length ? ` ALSO: ${L(x.also)}` : ''}`));
@@ -60,7 +62,7 @@ function provedWork(w, at, r) {
   for (const n of bad) lose(...of(n));
   for (const { n, x } of arrOf(o.drop).filter(Boolean)) { const [k, i] = of(n), q = k && arrOf(w[k])[i], p = k === 'trans' ? 'also' : 'wrong'; if (!q || !Array.isArray(q[p])) continue; q[p] = q[p].filter(y => norm(y) !== norm(String(x))); if (p === 'wrong' && !q.wrong.length) lose(k, i); }
   for (const { n, x } of arrOf(o.more).filter(Boolean)) { const [k, i] = of(n), t = String(x || '').trim(); if (k === 'story' && t && t.length < 30 && !/[{}|/]/.test(t) && !hasRu(t)) (more[i] = more[i] || []).push(t); }
-  for (const k of ['gap', 'build', 'trans', 'back']) if (gone[k]) w[k] = w[k].filter((_, i) => !gone[k].has(i));
+  for (const k of ['fix', 'gap', 'build', 'trans', 'back']) if (gone[k]) w[k] = w[k].filter((_, i) => !gone[k].has(i));
   if (gone.story) w.story = null; else if (w.story) { let n = 0; w.story.lines = w.story.lines.map(l => l.replace(HOLE, (m, a, c) => { const L = arrOf(more[n++]).filter(x => norm(x) !== norm(a)).slice(0, 2); return `{${[a.trim(), ...L].join(' / ')}${c ? `|${c}` : ''}}`; })); }
   if (gone.say) { const S = w.listen.say.filter((_, i) => !gone.say.has(i)); w.listen = S.length > 1 && S.some(x => x.ok) && S.some(x => !x.ok) ? { ...w.listen, say: S } : null; }
   return w;
@@ -70,7 +72,8 @@ function ownWork(rep) {
   const pk = S.packs[rep.key] || {}, tasks = pk.tasks || [], seen = new Set(), once = x => { const k = norm(x); if (!k || seen.has(k)) return false; seen.add(k); return true; };
   const good = x => { const n = nWords(x); return n > 3 && n < 11 && !hasRu(x) && !/[…_{}|/()]/.test(x); }, heard = en => { const h = heardIn(rep, en); return h ? h.a + h.w + h.b : ''; };
   const words = [...rep.words, ...(pk.words || [])].filter(w => w.en && w.ru && w.en.length < 40 && !/…/.test(w.en) && once(w.en)).slice(0, 8).map(w => ({ en: w.en.replace(/\s*\([^)]*\)/g, ''), ru: w.ru, ex: heard(w.en) }));
-  const fix = fixable(rep).filter(m => m.said.length < 110 && nWords(m.correct) > 1 && once(m.correct)).slice(0, 3).map(m => ({ said: m.said, en: m.correct, tip: m.note || '' }));
+  // those the teacher has put right on the board first, then those the app has heard itself
+  const fix = fixable(rep).sort((a, b) => (a.app || 0) - (b.app || 0)).filter(m => m.said.length < 110 && nWords(m.correct) > 1 && once(m.correct)).slice(0, 3).map(m => ({ said: m.said, en: m.correct, tip: m.note || '' }));
   const trans = tasks.filter(t => t.k === 'translate' && hasRu(t.p) && once(t.a)).map(t => ({ ru: t.p, en: t.a, also: [] }));
   const pick = tasks.filter(t => t.k === 'choose' && t.a && /_{2,}/.test(t.p) && good(t.p.replace(/_{2,}/, t.a)) && once(t.p.replace(/_{2,}/, t.a)));
   const gap = pick.slice(0, 4).map(t => { const [a, z] = t.p.split(/_{2,}/); return { a, z: z || '', right: t.a, wrong: arrOf(t.o).filter(x => x !== t.a).slice(0, 2), ru: '' }; }).filter(x => x.wrong.length);

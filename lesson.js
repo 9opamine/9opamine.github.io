@@ -314,8 +314,8 @@ function nextBeat(L) {
   return x ? { now: !L.trial, say: `React to it in a few words, then ${x}.`, run: () => up.n ? putTask(L, up.n) : up.part ? putPart(L, up.part) : putCard(L, up.card) } : { say: up.say };
 }
 // the app puts up what the teacher was asked for in vain
-const ASKED = 'If the student asks something now, answer that first in one or two sentences. ';
-const PUT = `comes to the screen as you speak. ${ASKED}React to the answer in a few words, with the right version if there was a mistake in it, then at once:`;
+const ASKED = 'If the student asks something now, answer that first in one or two sentences. If there is a mistake in what they say, say the right version yourself and do not ask them to repeat it now: only one thing waits for an answer, the new one. ';
+const PUT = `comes to the screen as you speak. ${ASKED}React to the answer in a few words, then at once:`;
 function putTask(L, n) { const it = showTask(L, n); return `Task ${n} ${PUT} ${lowEn(readIt(it))} ${cardHolds(L, it)}`; }
 function putPart(L, n) { showPart(L, n); return `Part ${n} of the theory ${PUT} ${partText(L.th, n)}`; }
 function putCard(L, card) {
@@ -893,7 +893,7 @@ const MSG = {
   // another way each time: the same question asked again helps nobody. n: how often this student has gone silent
   silent: (s, n = 1) => `[The student has been silent for ${s} seconds. ${['Help gently: ask the same in simpler words, in Russian, and give the beginning of the answer.', 'Do not repeat the question: offer two ready answers to choose from, and let them say one.', 'Ask something that takes one word, about themselves, in Russian; then make one English sentence of it for them to repeat.', 'Say the answer yourself, kindly, let them only repeat it, and go on to something easier and livelier.'][(n - 1) % 4]} Never say your last sentence again.]`,
   short: '[Three answers of one word in a row: open questions do not work now. Do not ask «why» and do not ask for a long sentence. Offer a choice of two whole sentences and let them say the one that is true for them, or begin a sentence and let them finish it. Take something of their own life, with light humour.]',
-  slip: x => `Earlier the student said «${x.said}» and it was not put right: it is «${x.correct}». Say so first, in one short sentence (${x.note}), and let them say it right; then go on.`,
+  slip: x => `Earlier the student said «${x.said}» and it was not put right: it is «${x.correct}» (${x.note}). Say so in one short sentence, kindly, without asking to repeat it, and go straight on.`,
   translate: x => `[The student asks for a Russian translation of your line: «${x}». Translate it briefly and go on.]`
 };
 
@@ -987,8 +987,22 @@ async function digest(L) {
     if (x) { L.sum = x; for (const e of old) e.sum = true; }
     if (!S.name && j.name) S.name = String(j.name).replace(/\s+/g, ' ').trim().slice(0, 40);
     for (const y of Array.isArray(j.facts) ? j.facts.slice(0, 3) : []) keepFact(L, String(y || '').replace(/\s+/g, ' ').trim().slice(0, 160));
+    if (!L.trial && !L.ended) readSlips(L, j.slips, old);
     save();
   } catch {} finally { L.summing = false; }
+}
+// The mistakes as somebody sees them who reads the talk over again: whole sentences, put right to the end. What the app has only guessed gives way
+// to them; what the teacher has written on the board stays
+function readSlips(L, list, old) {
+  const heard = ` ${old.filter(e => e.r === 's').map(e => norm(e.x)).join(' ')} `, one = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  for (const y of Array.isArray(list) ? list.slice(0, 4) : []) {
+    const m = { said: one(y && y.said, 160), correct: one(y && y.correct, 160), note: one(y && y.note, 90), app: 1 };
+    if (!m.said || !m.correct || norm(m.said) === norm(m.correct) || cmpNorm(m.said) === cmpNorm(m.correct) || !heard.includes(` ${norm(m.said)} `) || !wordDiff(m.said, m.correct)) continue;
+    const same = L.mistakes.filter(x => sameSlip(x, m));
+    if (same.some(x => !x.app)) continue;
+    if (same.length) L.mistakes = L.mistakes.flatMap(x => x === same[0] ? [{ ...m, ...(x.w ? { w: 1 } : {}) }] : same.includes(x) ? [] : [x]); else if (L.mistakes.length < 16) L.mistakes.push(m);
+  }
+  noteFixes(L);
 }
 function keepFact(L, f) {
   const k = norm(f);
