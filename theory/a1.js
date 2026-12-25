@@ -69,7 +69,7 @@ t Мы из Канады.=We're from Canada.
 ? [They're|They|Their] students.=Они студенты.
 # Три места, где легко ошибиться
 not He my friend. > He['s] my friend.; My friends is here. > My friends *are* here.; I'm doctor. > I'm *a* doctor.
-Перед профессией нужен маленький **a**: о нём следующий модуль.
+Перед профессией стоит артикль **a**. Он будет в следующем модуле.
 x My sister at home.=My sister is at home.
 x My friends is from London.=My friends are from London.
 & Tell me about your best friend: name, city, job. | Where is your family now? | Who is your favourite actor? Where is he or she from?

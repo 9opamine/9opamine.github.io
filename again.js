@@ -5,8 +5,8 @@
 // ---------- the kinds ----------
 // New words. There is nothing to answer: they are said one after another, and the one that sounds stands in colour
 PAPER.meet = {
-  name: 'Новые слова', own: true, btn: 'Понятно', redo: 'Послушать ещё раз',
-  title: P => [P.T.ask, Say.no ? 'Прочитай вслух' : 'Послушай и\u00a0повтори вслух'],
+  name: 'Новые слова', own: true, btn: 'Понятно', redo: 'Послушать все слова', sign: () => IC.vol,
+  title: P => [P.T.ask, Say.no ? 'Прочитай вслух' : 'Нажми на\u00a0слово, послушай и\u00a0повтори'],
   // the three forms of a verb stand in the columns in which they are written afterwards
   row: (w, i) => `<div class="hq hm" data-i="${i}"><button class="hm-b" type="button" data-act="hw-word" data-v="${i}" aria-label="Прослушать: ${esc(w.en)}"><b lang="en">${w.v ? [w.v.a, w.v.b, w.v.c].map(x => `<i>${esc(x)}</i>`).join('') : esc(w.en)}</b><span class="hm-t"><span>${txt(w.ru)}</span>${w.ex ? `<small lang="en">${exHTML(w.ex, w.en)}</small>` : ''}</span></button><button class="hm-k" type="button" data-act="hw-know" data-v="${i}">Уже знаю</button></div>`,
   // a long expression takes all of the width, and the button stands beside its translation
@@ -14,22 +14,26 @@ PAPER.meet = {
   open(P, T) {
     P.w.innerHTML = T.q.map((w, i) => w ? this.row(w, i) : '').join('');
     this.wide(P);
-    this.play(P, 0, 640);
   },
   rowOf: (P, i) => $(`.hm[data-i="${i}"]`, P.w),
   // from this word to the last one; one: only this
   play(P, i, wait, one) {
+    const all = this.all && !one;
     this.hush(P);
+    this.all = all;
+    this.sound(P);
     const n = this.n, w = P.T.q[i], el = w && this.rowOf(P, i);
-    if (!el) { if (w === undefined) return; return this.play(P, i + 1, wait, one); }
+    if (!el) { if (w === undefined) { this.all = false; return this.sound(P); } return this.play(P, i + 1, wait, one); }
     this.t = setTimeout(() => {
       if (Say.no) return;
       const off = () => { if (this.n !== n) return; el.classList.remove('on'); if (!one) this.play(P, i + 1, 900); };
       Say.say(w.en.replace(/ – /g, ', '), 0.9, off).then(ok => { if (ok && this.n === n && Say.u) el.classList.add('on'); });
     }, wait);
   },
-  hush(P) { this.n = (this.n || 0) + 1; clearTimeout(this.t); Say.stop(); for (const x of P.w.querySelectorAll('.hm.on')) x.classList.remove('on'); },
-  hint(P) { this.play(P, 0, 0); },
+  hush(P) { this.n = (this.n || 0) + 1; clearTimeout(this.t); Say.stop(); if (this.all) { this.all = false; this.sound(P); } for (const x of P.w.querySelectorAll('.hm.on')) x.classList.remove('on'); },
+  // all of them, one after another; touched once more they stop
+  hint(P) { if (this.all) return this.hush(P); this.play(P, 0, 0); this.all = true; this.sound(P); },
+  sound(P) { const b = $('[data-act=hw-hint]', P.head), on = !!this.all; if (!b || P.K !== this) return; b.innerHTML = on ? IC.pause : IC.vol; b.title = on ? 'Остановить' : this.redo; b.setAttribute('aria-label', b.title); },
   ready: () => true,
   go(P) { P.o.step(P.T, 0, 1, '', false); P.fin = true; P.marks(); P.next(); },
   // a word that is known already goes away, the next one that waits comes in its place
@@ -45,7 +49,6 @@ PAPER.meet = {
       el.remove();
       this.wide(P);
       move(this.rowOf(P, i), [{ opacity: 0, transform: 'translate3d(28px,0,0)' }, { opacity: 1, transform: 'none' }], { duration: 460 });
-      this.play(P, i, 300, true);
     };
     if (out) out.finished.then(next, next); else next();
   },
@@ -62,7 +65,8 @@ PAPER.mean = {
 };
 // A new word is put together of its letters, before it is written from memory. The letters can be typed as well
 PAPER.spell = {
-  ...PAPER.build, name: 'По буквам', ask: 'Собери слово', sec: 8, cls: 'hq-ab', sep: '',
+  ...PAPER.build, name: 'По буквам', ask: 'Собери слово', sub: 'Нажимай на\u00a0буквы по\u00a0порядку. Их\u00a0можно переставлять', sec: 8, cls: 'hq-ab', sep: '',
+  first: () => 'Буквы верные, но\u00a0порядок другой.',
   bits: L => [...L.q.en],
   type(L, x) { const b = L.X.find(b => !b.disabled && b.textContent.toLowerCase() === x.toLowerCase()); if (b) b.click(); },
   erase(L) { const c = L.line.lastElementChild; if (c && !c.disabled) c.click(); }
