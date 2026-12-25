@@ -1,13 +1,13 @@
 @known
 ! Слова похожи на русские, но ударение часто другое: hoTEL, но MUsic. С is и артиклем получается целая фраза: It's a hotel.
-We sleep in a [hotel|taxi|menu].=Мы ночуем в отеле.
 It's [a|an|–] taxi.=Это такси.
-The [doctor|coffee|tennis] is in the hospital.=Врач в больнице.
-You can see old paintings in a [museum|bus|pizza].=Старые картины можно увидеть в музее.
-Can I see the [menu|sport|tennis], please? I'm hungry.=Можно меню? Хочется есть.
-Your [passport|pizza|music] is ready. You can travel now.=Ваш паспорт готов. Теперь можно ехать.
-My money is in the [bank|film|radio].=Мои деньги в банке.
-Do you play [tennis|coffee|taxi]?=Ты играешь в теннис?
+It's [a hotel|hotel|hotel a].=Это отель.
+[It's|It|Is] a bank.=Это банк.
+Coffee, pizza, chocolate: it's a [menu|taxi|museum].=Кофе, пицца, шоколад: это меню.
+Tennis is a [sport|film|hotel].=Теннис – это спорт.
+Jazz is [music|sport|coffee].=Джаз – это музыка.
+It [is|are|–] a museum.=Это музей.
+It's [a problem|problem|an problem].=Это проблема.
 @class
 ! Не понимаешь – скажи: Sorry, I don't understand. Просьбу смягчает can you и please.
 Sorry, I [don't understand|not understand|no understand].=Извините, я не понимаю.
@@ -20,14 +20,14 @@ I don't [know|knowing|knows] this word.=Я не знаю этого слова.
 How do you [spell|say me|speak] your name? Is it K-A-T-E?=Как пишется твоё имя? K-A-T-E?
 @snd-long
 ! Долгий и короткий звук – разные слова: sheep и ship, seat и sit, pool и pull.
-A [ship|sheep|seat] goes across the sea.=Корабль идёт по морю.
-A [sheep|ship|sheet] eats grass.=Овца ест траву.
 Please [sit|seat|sheet] down.=Садитесь, пожалуйста.
 Is this [seat|sit|sheep] free?=Это место свободно?
-We swim in the [pool|pull|full] every Sunday.=Мы плаваем в бассейне каждое воскресенье.
-No more tea, thanks. My cup is [full|fool|pool].=Больше чая не надо, спасибо. Моя чашка полная.
-I sleep in a big [bed|bad|bet].=Я сплю на большой кровати.
-They [live|leave|leaf] in a small house near the sea.=Они живут в маленьком доме у моря.
+A [sheep|ship|sheet] is an animal.=Овца – это животное.
+The [ship|sheep|sit] is in the sea.=Корабль в море.
+It's a hotel with a [pool|pull|full].=Это отель с бассейном.
+The bus is [full|fool|pool].=Автобус полный.
+Good night! This is your [bed|bad|bet].=Спокойной ночи! Вот твоя кровать.
+They [live|leave|leaf] in London.=Они живут в Лондоне.
 @num
 ! Тринадцать – thirTEEN, ударение в конце. Тридцать – THIRty, ударение в начале. Возраст – с глаголом be.
 Ten and three is [thirteen|thirty|three].=Десять и три – тринадцать.
@@ -36,8 +36,8 @@ I [am|have|has] thirty-one years old.=Мне тридцать один год.
 – [How old|How many|How much] is your son? – He's six.=– Сколько лет твоему сыну? – Шесть.
 – [How much|How old|How many] is this bag? – It's twenty euros.=– Сколько стоит эта сумка? – Двадцать евро.
 Two coffees are six euros, so one coffee is [three|thirteen|thirty] euros.=Два кофе стоят шесть евро, значит, один – три.
-There are [sixty|sixteen|six] minutes in an hour.=В часе шестьдесят минут.
-There are [seven|seventeen|seventy] days in a week.=В неделе семь дней.
+One hour is [sixty|sixteen|six] minutes.=Один час – это шестьдесят минут.
+One week is [seven|seventeen|seventy] days.=Одна неделя – это семь дней.
 @itis
 ! В английском is не пропускают: It's cold. Отрицание – it isn't, в вопросе is встаёт на первое место: Is it far?
 [It's|It|Is] very cold here in January.=Здесь очень холодно в январе.
@@ -53,9 +53,9 @@ It's a [small town|town small|small towns].=Это маленький город
 I'm [an|a|–] engineer.=Я инженер.
 She's [a|an|–] doctor.=Она врач.
 They are [doctors|a doctors|doctor].=Они врачи.
-A [teacher|driver|cook] gives lessons in a school.=Учитель ведёт уроки в школе.
-My father drives a bus. He's a [driver|doctor|teacher].=Мой папа водит автобус. Он водитель.
-He studies at university. He's a [student|driver|waiter].=Он учится в университете. Он студент.
+She's a [teacher|pilot|waiter] in a school.=Она учитель в школе.
+He's a bus [driver|doctor|teacher].=Он водитель автобуса.
+He's at university. He's a [student|driver|waiter].=Он в университете. Он студент.
 – What [do you do|are you do|you do]? – I'm a cook.=– Кем ты работаешь? – Я повар.
 Is your brother [a|an|–] pilot?=Твой брат лётчик?
 @form
@@ -67,7 +67,7 @@ Tom Green: his [first name|surname|signature] is Tom.=Том Грин: его и
 My [address|age|surname] is 5 Park Street, London.=Мой адрес: Парк-стрит, 5, Лондон.
 Write your name [in|on|at] capital letters, please.=Напишите имя заглавными буквами, пожалуйста.
 [Place|Date|Phone] of birth: Rome, Italy.=Место рождения: Рим, Италия.
-She has a husband. She's [married|single|surname].=У неё есть муж. Она замужем.
+Mr and Mrs Smith are [married|single|surname].=Мистер и миссис Смит женаты.
 @meet-hear
 ! В знакомстве лови главное: имя, страну, работу и число. Каждое слово переводить не нужно.
 This is Marco. [He's|She's|It's] my brother.=Это Марко. Он мой брат.
@@ -81,13 +81,13 @@ Nice to meet you [too|to|two].=Мне тоже приятно познакоми
 @profile
 ! I, имена, страны и города пишем с большой буквы. В каждом предложении есть глагол: I'm a doctor.
 My name is Ira and [I'm|I|I'm am] from Omsk.=Меня зовут Ира, я из Омска.
-[I'm a doctor|I doctor|I'm doctor] and I work in a hospital.=Я врач и работаю в больнице.
-I [live|lives|living] in a small flat.=Я живу в маленькой квартире.
-I have [two sisters|two sister|a two sisters].=У меня две сестры.
+[I'm a doctor|I doctor|I'm doctor] and my sister is a student.=Я врач, а моя сестра студентка.
+My flat is [small|a small|smalls].=Моя квартира маленькая.
+These are my [two sisters|two sister|sisters two].=Это две мои сестры.
 My favourite sport [is|are|–] tennis.=Мой любимый спорт – теннис.
-There [are|is|–] four people in my family.=В моей семье четыре человека.
+My parents [are|is|–] in Omsk.=Мои родители в Омске.
 My brother [is|has|are] twenty years old.=Моему брату двадцать лет.
-My sister lives in [Spain|Spanish|Spaniard].=Моя сестра живёт в Испании.
+My sister is in [Spain|Spanish|Spaniard].=Моя сестра в Испании.
 @snd-s
 ! После he, she, it глагол получает -s, после sh, ch, ss, x – отдельный слог -es: washes, watches.
 He [goes|go|gos] to work by bus.=Он ездит на работу на автобусе.
@@ -105,7 +105,7 @@ We [go home|go to home|go at home] at six.=В шесть мы идём домо�
 They [have|do|go] breakfast at eight.=Они завтракают в восемь.
 The children [do|make|play] their homework in the kitchen.=Дети делают домашнее задание на кухне.
 I [make|do|go] coffee every morning.=Каждое утро я варю кофе.
-You can [take|make|do] a bus to the airport.=До аэропорта можно доехать на автобусе.
+We [take|make|do] a bus to the airport.=Мы едем в аэропорт на автобусе.
 I [go to|go|go in the] work by train.=Я езжу на работу на поезде.
 We [watch|listen|look] TV after dinner.=После ужина мы смотрим телевизор.
 @day-hear
@@ -131,13 +131,13 @@ February is the [second|two|twelfth] month.=Февраль – второй ме
 @joins
 ! And добавляет, but показывает разницу, or – выбор, because – причину, so – результат.
 I like tea, [but|or|because] I don't like coffee.=Я люблю чай, но не люблю кофе.
-I'm going to bed [because|but|or] I'm tired.=Я иду спать, потому что нет сил.
+I go to bed at nine [because|but|or] I'm tired.=Я ложусь спать в девять, потому что нет сил.
 Do you want tea [or|so|because] coffee?=Хочешь чай или кофе?
 It's cold today, [so|or|because] I need a coat.=Сегодня холодно, поэтому мне нужно пальто.
 I have a brother [and|because|so] a sister.=У меня есть брат и сестра.
 The flat is small, [but|because|or] I love it.=Квартира маленькая, но мне она очень нравится.
-We can't go to the park [because|so|but] it's raining.=Мы не можем пойти в парк, потому что идёт дождь.
-The shop is closed, [so|because|or] we can't buy milk.=Магазин закрыт, поэтому мы не можем купить молоко.
+We don't go to the park today [because|so|but] it's very cold.=Сегодня мы не идём в парк, потому что очень холодно.
+The shop is closed, [so|because|or] we go home.=Магазин закрыт, поэтому мы идём домой.
 @table
 ! From nine to six – с девяти до шести. At – со временем, on – с днём недели. 12 a.m. – полночь, 12 p.m. – полдень.
 The shop is open from nine [to|at|in] six.=Магазин открыт с девяти до шести.
@@ -153,7 +153,7 @@ The train at 12 a.m. leaves at [midnight|midday|noon].=Поезд в 12 a.m. о�
 I'm [ten minutes late|late on ten minutes|late ten minutes].=Я опаздываю на десять минут.
 See you [at|in|on] six!=Увидимся в шесть!
 I'm on [my|the my|me] way.=Уже еду.
-Sorry [I'm|I|my] late! The bus was slow.=Извини за опоздание! Автобус ехал медленно.
+Sorry [I'm|I|my] late! The bus is slow.=Извини за опоздание! Автобус едет медленно.
 [Text me|Text to me|Write me text] when you get home.=Напиши мне, когда будешь дома.
 Are you free [on|in|at] Friday?=В пятницу у тебя есть время?
 [Let's|Let|Let's to] meet at the station.=Давай встретимся на вокзале.
