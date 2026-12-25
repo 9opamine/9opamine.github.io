@@ -17,6 +17,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .av{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#fff;container-type:size;background:radial-gradient(58% 52% at 26% 18%,var(--a),rgb(from var(--a) r g b/0)),radial-gradient(74% 68% at 84% 84%,var(--d),rgb(from var(--d) r g b/0)),linear-gradient(150deg,var(--b) 18%,var(--c) 78%)}
 .av::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.24)}
 .av svg{width:58%;height:58%}
+:is(.av,.av-s) .av-m{width:100%;height:100%}
 .av b{font-size:45cqh;line-height:1;font-weight:600;letter-spacing:-.02em}
 .av img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 :is(.av,.av-s,.me-0) svg{fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;overflow:visible}

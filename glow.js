@@ -183,6 +183,9 @@ void main(){
     done: ['#07120e #10281f #0c5c41 #08a267 #3bd28e #92ecbd #c9f7dd #e8fcf1', '#000503 #03231a #045c40 #06a566 #2cda90 #88f3c1 #d3fde8 #ffffff'],
     no: ['#160a0b #331418 #841a2a #e0323f #ff6f63 #ffaa98 #ffd6c9 #ffeee8', '#060102 #2a080c #86121f #e42a36 #ff6a5a #ffac96 #ffdccf #ffffff']
   }).map(([k, v]) => [k, v.map(x => Object.assign(x.split(' ').map(lab), { lean: { green: 0.3, done: 0.3, amber: 0.16, no: 0.2 }[k] || -0.32 }))]));
+  // One even colour: all the folds of the silk have it, so nothing is seen to flow. The colours of somebody give their own deep one
+  const EVEN = { blue: ['#1a43e6', '#1a43e6'], steel: ['#d9dfe7', '#2b323d'], green: ['#0b7257', '#0b7257'], amber: ['#bb4a10', '#bb4a10'], aura: ['#cfccfa', '#3d32cf'], done: ['#0a7a50', '#0a7a50'], no: ['#c42c3a', '#c42c3a'] };
+  const even = ({ is, day, name, way }) => { const o = Array.isArray(is) && way < 2 ? is[2] : (EVEN[is] || EVEN[name] || EVEN.blue)[day ? 0 : 1], c = [...lab(o)]; if (Array.isArray(is) && c[0] > 0.52) { const k = 0.52 / c[0]; c[0] = 0.52; c[1] *= k; c[2] *= k; } return Object.assign(Array.from({ length: 8 }, () => c), { lean: 0 }); };
   // the silk of four colours of somebody: pale, bright, deep and one more
   const weave = (o, day) => { const [a, b, c] = o.map(lab), to = (x, l, k) => [l, x[1] * k, x[2] * k], half = (x, y) => over(x, y, 0.5); return [to(c, day ? 0.17 : 0.09, 0.14), to(c, day ? 0.25 : 0.19, 0.42), to(c, Math.min(c[0], 0.42), 0.86), to(c, Math.min(c[0], 0.6), 1), half(c, b), b, half(b, a), day ? a : to(a, 0.97, 0.4)]; };
   // other colours for other moments. work: the homework. done: all of it is made
@@ -344,11 +347,12 @@ void main(){
     // a voice is heard: the ball moves with it
     voice(v) { this.loud = v; if (v) { this.hot = Math.max(this.hot, v * 0.55); this.start(); } }
     // ok: the way is open; bad: it is not
-    flash(bad) { this.f = bad ? [1, 0.25, 0.22] : [0.16, 0.84, 0.48]; this.wish.fl = 1; this.hold = bad ? 0.45 : 1.3; this.want = this.way ? SILK[bad ? 'no' : 'done'][this.day ? 0 : 1] : (bad ? NO : YES)[Theme.now === 'dark' ? 1 : 0]; this.start(); }
+    flash(bad) { this.f = bad ? [1, 0.25, 0.22] : [0.16, 0.84, 0.48]; this.wish.fl = 1; this.hold = bad ? 0.45 : 1.3; this.want = this.flat ? even({ is: bad ? 'no' : 'done', day: this.day }) : this.way ? SILK[bad ? 'no' : 'done'][this.day ? 0 : 1] : (bad ? NO : YES)[Theme.now === 'dark' ? 1 : 0]; this.start(); }
     // which light it is: the one the student has chosen, or the one that is shown for a choice
-    look() { const x = this.as || Lit.now; this.day = Theme.now !== 'dark'; this.way = x === 'aura' ? 0 : x === 'steel' && this.day ? 2 : 1; this.name = x; }
+    look() { const x = this.as || Lit.now; this.day = Theme.now !== 'dark'; this.flat = !this.as && Lit.flat; const pale = this.day && (x === 'steel' || this.flat && x === 'aura'); this.way = x === 'aura' && !this.flat ? 0 : pale ? 2 : 1; this.name = x; }
     // what the light looks like while nothing happens
     now() {
+      if (this.flat) return even(this);
       const { is, day } = this, k = day ? 0 : 1;
       if (this.way) return Array.isArray(is) ? this.way > 1 ? SILK.steel[k] : weave(is, day) : this.way > 1 ? SILK.steel[k] : (is !== 'work' || this.name === 'blue' ? SILK[is] || SILK[this.name] : SILK[this.name])[k];
       return this.round();

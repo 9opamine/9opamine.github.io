@@ -10,7 +10,7 @@ const store = {
 const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme', 'gauge'];
 const arrOf = v => Array.isArray(v) ? v : [];
 // how the student wants the teacher and the app to be, and how they are as long as nothing is said
-const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue', voice: 'm' };
+const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue', flat: 0, voice: 'm' };
 // S.teacher: there were four teachers once, a student of that time keeps the voice
 const wayOf = k => S.set && S.set[k] != null ? S.set[k] : k === 'voice' && /^(?:emma|mia)$/.test(S.teacher) ? 'f' : WAYS[k];
 const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', ''), level: store.get('level', '?'), goal: store.get('goal', ''), aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, gauge: store.get('gauge', null), screen: '', L: null, report: null };
@@ -91,6 +91,8 @@ const calmMotion = () => calmNow;
 const Lit = {
   all: ['blue', 'steel', 'green', 'amber', 'aura'],
   get now() { const x = wayOf('lit'); return this.all.includes(x) ? x : 'blue'; },
+  // one even colour in place of the living light
+  get flat() { return wayOf('flat') === 1; },
   get deep() { return Theme.now !== 'dark' && !['aura', 'steel'].includes(this.now); },
   get on() { return this.deep ? 'lit dark' : 'lit'; },
   // the ball of the teacher and the small marks of the pages wear its colours
@@ -98,8 +100,8 @@ const Lit = {
   // whether this element lies over the light now
   over(e, on) { e.classList.toggle('lit', on); e.classList.toggle('dark', on && this.deep); },
   put() {
-    const r = document.documentElement, x = this.now, turned = r.dataset.lit !== x;
-    r.dataset.lit = x; r.toggleAttribute('data-deep', this.deep);
+    const r = document.documentElement, x = this.now, turned = r.dataset.lit !== x || r.hasAttribute('data-flat') !== this.flat;
+    r.dataset.lit = x; r.toggleAttribute('data-flat', this.flat); r.toggleAttribute('data-deep', this.deep);
     for (const e of document.querySelectorAll('.lit')) e.classList.toggle('dark', this.deep);
     // what is drawn on canvases asks for its colours anew
     if (turned) document.dispatchEvent(new Event('theme'));
@@ -108,7 +110,8 @@ const Lit = {
   to(v, btn, also) {
     const go = () => { S.set = { ...S.set, lit: v }; save(); this.put(); if (also) also(); }, kind = x => x === 'aura' ? 0 : x === 'steel' && Theme.now !== 'dark' ? 2 : 1;
     if (v !== this.now) kind(v) === kind(this.now) ? go() : Theme.wipe(btn, go);
-  }
+  },
+  even(v, btn, also) { Theme.wipe(btn, () => { S.set = { ...S.set, flat: v }; save(); this.put(); if (also) also(); }); }
 };
 document.addEventListener('theme', () => Lit.put());
 // everything larger, on a phone and a tablet: viewSize in index.html does it, before the first picture. A phone of 320 has no room for it

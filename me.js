@@ -63,7 +63,7 @@ const Me = (() => {
     ans: { h: 'Твои ответы', seg: () => seg('me-ans', 'Ответы', ANSWERS, S.answer || 'auto'), html: () => `<div class="mt-o"><i aria-hidden="true">${{ type: IC.kb, hold: IC.paw }[S.answer] || IC.mic}</i><p>${ansAbout()}</p></div>` },
 
     theme: { h: 'Оформление', html: () => `<div class="mt-m" role="group" aria-label="Оформление">${[['light', 'Светлое'], ['dark', 'Тёмное'], ['', 'Авто']].map(([v, x]) => `<button type="button" data-act="me-look" data-v="${v}" aria-pressed="${(S.theme || '') === v}"><i class="mt-mw" aria-hidden="true">${(v ? [v] : ['light', 'dark half']).map(c => `<s class="${c}"><b></b><b></b><b></b></s>`).join('')}<u class="${Lit.on}"></u></i><span>${x}</span></button>`).join('')}</div>` },
-    lit: { h: 'Свет', top: () => `<span id="me-lit">${tuneOf('lit')[1]}</span>`, html: () => `<div class="mt-g" role="group" aria-label="Свет">${TUNES.lit[1].map(([v, x], i) => `<button type="button" data-act="me-lit" data-v="${v}" style="--i:${i}" aria-label="${x}" aria-pressed="${Lit.now === v}"><i aria-hidden="true"></i><span aria-hidden="true">${x}</span></button>`).join('')}</div>` },
+    lit: { h: 'Свет', top: () => `<span id="me-lit">${tuneOf('lit')[1]}</span>`, html: () => `<div class="mt-g" role="group" aria-label="Свет">${TUNES.lit[1].map(([v, x], i) => `<button type="button" data-act="me-lit" data-v="${v}" style="--i:${i}" aria-label="${x}" aria-pressed="${Lit.now === v}"><i aria-hidden="true"></i><span aria-hidden="true">${x}</span></button>`).join('')}</div>`, seg: () => seg('me-flat', TUNES.flat[0], TUNES.flat[1], tuneOf('flat')[0]) },
     size: { h: 'Размер текста', html: () => `<div class="mt-z" role="group" aria-label="Размер текста">${TUNES.size[1].map(x => `<button type="button" data-act="me-set" data-v="${x[0]}" class="${x[0]}" aria-pressed="${tuneOf('size')[0] === x[0]}"><b lang="en">Aa</b><span>${x[1]}</span></button>`).join('')}</div>` },
 
     // these are drawn by the file of the protection, until then their rows are only outlined
@@ -162,12 +162,13 @@ const Me = (() => {
     start(sub) { at = WAY[sub] || 'you'; all = false; },
     light() {
       if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: `${t.f ? 'Рада' : 'Рад'} тебя видеть`, show: 'ball' }; }
-      if (at === 'look') { const still = wayOf('calm') || Eco.on; return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: Eco.on ? 'Так легче твоему устройству' : still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
+      if (at === 'look') { const still = wayOf('calm') || Eco.on; return { h: Lit.flat ? 'Цвет|ровный и\u00a0спокойный' : still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: Eco.on ? 'Так легче твоему устройству' : still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
       if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
       const a = Ava.of(), face = { hero: 'me', html: `<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар">${ringHTML()}<i class="me-i"></i></button>` };
-      const own = { ...face, show: 'glass', fit: 1.06, glass: !a.pic && Ava.glass(a), mood: !a.pic && a.c > 0 && calmer(TINTS[a.c].slice(1)), set: el => { el.querySelector('.me-i').innerHTML = Ava.sign(a.s); ringPut(el); } };
-      const of = a.pic && hues(a.pic), pics = { ...face, show: 'none', hero: 'pic', mood: of && calmer(of), set: el => { const w = el.querySelector('.me-i'), x = w.querySelector('img'); if (!x || x.getAttribute('src') !== a.pic) { w.innerHTML = `<img src="${a.pic}" alt="" draggable="false">`; if (x) move(w, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: SPRING }); } ringPut(el); } };
-      return { h: `|${S.name || 'Как тебя зовут?'}`, a: '', b: [{ x: 'Изменить', act: 'me-edit' }], ...(a.pic ? pics : own) };
+      const own = { ...face, show: 'glass', fit: 1.06, glass: !a.pic && Ava.glass(a), set: el => { el.querySelector('.me-i').innerHTML = Ava.sign(a.s); ringPut(el); } };
+      const flat = { ...face, show: 'none', hero: 'pic', set: el => { const w = el.querySelector('.me-i'), x = Ava.html(); if (w._x !== x) { const was = w._x; w._x = x; w.innerHTML = x; if (was) move(w, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: SPRING }); } ringPut(el); } };
+      const of = a.pic ? hues(a.pic) : a.c > 0 && TINTS[a.c].slice(1);
+      return { h: `|${S.name || 'Как тебя зовут?'}`, a: '', b: [{ x: 'Изменить', act: 'me-edit' }], ...(a.pic || Ava.plain(a) ? flat : own), mood: of && calmer(of) };
     },
     html() {
       const l = PART[at].filter(k => k !== 'size' || Sizer.can), one = k => { const T = TILE[k]; return `<section class="mt-t" data-c="${k}" style="--i:${l.indexOf(k)};grid-area:${k}">${T.h ? `<header class="mt-h"><h2>${T.h}</h2>${T.top ? T.top() : ''}</header>` : ''}${body(k)}${T.seg ? T.seg() : ''}</section>`; };
@@ -273,6 +274,7 @@ Object.assign(ACT, {
     if (Voices.id === v) return Voices.stop();
     Voices.stop(); Voices.play(v, see, () => see(0));
   },
+  'me-flat'(b, v) { if (+v === wayOf('flat')) return; Lit.even(+v, b, () => { Me.segSet(b.parentElement, v); Cab.paint(); }); },
   'me-lit'(b, v) { Lit.to(v, b, () => { pickSet(b.parentElement, v); $('#me-lit').textContent = tuneOf('lit')[1]; }); },
   'me-look'(b, v) { Theme.to(v, b, () => { pickSet(b.parentElement, v); Cab.paint(); }); }
 });
