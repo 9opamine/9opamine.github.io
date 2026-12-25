@@ -145,6 +145,9 @@
 .mt-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(9*var(--z));margin-top:calc(16*var(--z));flex:1 1 auto}
 .mt-g button{display:grid;grid-template-rows:minmax(0,1fr);gap:calc(11*var(--z));min-width:0;text-align:center;font-size:calc(15*var(--z));line-height:1.2;font-weight:500;letter-spacing:-.03em;color:var(--ink2);transition:color .3s}
 .mt-g i{display:block;min-height:calc(82*var(--z));border-radius:calc(18*var(--z));background:url(img/lits.webp) calc(25%*var(--i)) 0/500% 200%;transition:transform .5s var(--spring)}
+[data-flat] .mt-g i{background:var(--fi)}
+[data-flat] .mt-g button:nth-child(1){--fi:#1a43e6}[data-flat] .mt-g button:nth-child(2){--fi:#d9dfe7}[data-flat] .mt-g button:nth-child(3){--fi:#0b7257}[data-flat] .mt-g button:nth-child(4){--fi:#bb4a10}[data-flat] .mt-g button:nth-child(5){--fi:#cfccfa}
+[data-flat][data-theme=dark] .mt-g button:nth-child(2){--fi:#2b323d}[data-flat][data-theme=dark] .mt-g button:nth-child(5){--fi:#3d32cf}
 [data-theme=dark] .mt-g i{background-position-y:100%}
 .mt-g button:active i{transform:scale(.97)}
 .mt-g [aria-pressed=true]{color:var(--ink)}
@@ -188,11 +191,9 @@
 .me-r circle{fill:none;stroke:rgb(255 255 255/.2);stroke-width:2.2}
 .me-r .on{stroke:#fff;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease),opacity .3s}
 .me-i{display:grid;place-items:center;width:100%;height:100%}
-.me-i svg{width:50%;height:50%}
-.me-i b{font-size:calc(92*var(--z,1px));line-height:1;font-weight:600;letter-spacing:-.02em}
-.me-i>:not(img){transition:opacity .4s}
-.gl .me-i>:not(img){opacity:0}
-.me-i img{display:block;width:88%;height:88%;border-radius:50%;object-fit:cover}
+.me-i>svg{width:50%;height:50%;transition:opacity .4s}
+.gl .me-i>svg{opacity:0}
+.me-i .av{width:88%;height:88%}
 /* three figures under the name */
 .me-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:#fff}
 .me-n li{position:relative;display:grid;justify-items:center;gap:calc(3*var(--z));min-width:0}
@@ -252,10 +253,7 @@
 .av-g [aria-pressed=true]::after{opacity:1;transform:none}
 .av-g [aria-pressed=true] img{transform:scale(.88)}
 @keyframes avIn{from{opacity:0;scale:.86}}
-.me-e .av-s{--k2:var(--eb);grid-template-columns:repeat(12,minmax(0,1fr))}
-.me-e .av-s button{grid-column:span 2}
-/* eleven signs: the second row stands in the middle */
-.me-e .av-s button:nth-child(7){grid-column:2/span 2}
+.me-e .av-s{--k2:var(--eb)}
 .me-e .btn{margin-top:4px}
 .me-e[data-drop]{box-shadow:inset 0 0 0 3px var(--ink)}
 @media (max-height:720px){.me-ew{width:84px;height:84px}.me-ew .av{font-size:36px}.sheet.me-e{gap:12px;padding-top:14px}}

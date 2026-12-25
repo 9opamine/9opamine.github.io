@@ -104,25 +104,30 @@ const HEADS = [
   ['Лист', 'M5 19C3.4 9.9 9.3 4.7 19.3 5 19.6 14.6 14.4 20.4 5 19ZM7.2 17.7l8-8-.9-.9-8 8z', 1],
   ['Волна', '', 0, 'M4 7.9c1.9-2.5 3.8-2.5 5.4-.9s3.4 1.6 5.2 0 3.6-1.5 5.4.6M4 12.9c1.9-2.5 3.8-2.5 5.4-.9s3.4 1.6 5.2 0 3.6-1.5 5.4.6M4 17.9c1.9-2.5 3.8-2.5 5.4-.9s3.4 1.6 5.2 0 3.6-1.5 5.4.6', 2.4],
   ['Нота', 'M7 14.6a3.1 2.6 0 1 0 0 5.2 3.1 2.6 0 1 0 0-5.2ZM16 12.7a3.1 2.6 0 1 0 0 5.2 3.1 2.6 0 1 0 0-5.2Z', 0, 'M9.3 17V6.6l9-1.9v10.4', 2.2],
-  ['Кот', 'M5.3 5.2 9 7.6a11 11 0 0 1 6 0l3.7-2.4v8.3c0 3.5-2.9 5.8-6.7 5.8s-6.7-2.3-6.7-5.8ZM8.1 12.6a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 1 0-2.5 0ZM13.4 12.6a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 1 0-2.5 0Z', 1.2]
+  ['Кот', 'M5.3 5.2 9 7.6a11 11 0 0 1 6 0l3.7-2.4v8.3c0 3.5-2.9 5.8-6.7 5.8s-6.7-2.3-6.7-5.8ZM8.1 12.6a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 1 0-2.5 0ZM13.4 12.6a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 1 0-2.5 0Z', 1.2],
+  // somebody without a face: the shoulders go down under the edge of the circle
+  ['Силуэт', 'M12 5a4.1 4.1 0 1 0 0 8.2A4.1 4.1 0 1 0 12 5ZM12 15c-4.9 0-8.6 2.9-9.2 7.2-.2 1.6.2 2.8 1.2 2.8h16c1 0 1.4-1.2 1.2-2.8C20.6 17.9 16.9 15 12 15Z', 0]
 ];
 const Ava = {
+  // the silhouette came later than the others: its numbers stand after theirs, c100 to c108
+  MAN: 11,
   // what is chosen: { pic } or { c, s } the colour and the sign
-  of(v = S.ava) { if (/^data:image\/(?:webp|jpeg|png);base64,[\w+/=]+$/.test(v)) return { pic: v }; const m = /^c([1-9]\d?)$/.exec(v), n = m ? m[1] - 1 : 0; return { c: Math.floor(n / HEADS.length), s: n % HEADS.length }; },
-  id: (c, s) => 'c' + (c * HEADS.length + s + 1),
+  of(v = S.ava) { if (/^data:image\/(?:webp|jpeg|png);base64,[\w+/=]+$/.test(v)) return { pic: v }; const m = /^c([1-9]\d?|10[0-8])$/.exec(v), n = m ? m[1] - 1 : 0; return n > 98 ? { c: n - 99, s: this.MAN } : { c: Math.floor(n / this.MAN), s: n % this.MAN }; },
+  id: (c, s) => 'c' + (s === Ava.MAN ? 100 + c : c * Ava.MAN + s + 1),
+  // a letter and a silhouette stay flat, the other signs are made of glass on the card
+  plain: a => !a.s || a.s === Ava.MAN,
   letter: () => S.name ? [...S.name][0].toUpperCase() : '',
   tint: c => TINTS[c].slice(1).map((x, i) => `--${'abcd'[i]}:${x}`).join(';'),
-  sign(s) { const [, f, w, l, z] = HEADS[s]; return !s && S.name ? `<b>${esc(this.letter())}</b>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${f ? `<path fill-rule="evenodd" stroke-width="${w}" d="${f}"/>` : ''}${l ? `<path class="l" stroke-width="${z}" d="${l}"/>` : ''}</svg>`; },
+  sign(s) { if (!s && !S.name) s = this.MAN; const [, f, w, l, z] = HEADS[s]; return !s ? `<b>${esc(this.letter())}</b>` : `<svg${s === this.MAN ? ' class="av-m"' : ''} viewBox="0 0 24 24" aria-hidden="true">${f ? `<path fill-rule="evenodd" stroke-width="${w}" d="${f}"/>` : ''}${l ? `<path class="l" stroke-width="${z}" d="${l}"/>` : ''}</svg>`; },
   html(v) { const a = this.of(v); return a.pic ? `<i class="av"><img src="${a.pic}" alt="" draggable="false"></i>` : `<i class="av" style="${this.tint(a.c)}">${this.sign(a.s)}</i>`; },
   // the same sign for the light: its name, and what draws it round the middle
   glass(a) {
-    const { s } = a, [, f, w, l, z] = HEADS[s], x = s ? '' : this.letter();
-    return ['c' + s + x, c => {
-      if (x) { c.font = '640 128px Studella, system-ui, sans-serif'; c.textAlign = 'center'; const m = c.measureText(x); return c.fillText(x, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); }
+    const { s } = a, [, f, w, l, z] = HEADS[s];
+    return ['c' + s, c => {
       c.scale(7, 7); c.translate(-12, -12); c.lineJoin = c.lineCap = 'round';
       if (f) { const p = new Path2D(f); c.fill(p, 'evenodd'); if (w) { c.lineWidth = w; c.stroke(p); } }
       if (l) { c.lineWidth = z; c.stroke(new Path2D(l)); }
-    }, x];
+    }, ''];
   }
 };
 
@@ -984,6 +989,7 @@ const TUNES = {
   calm: ['Движение', [[0, 'Обычное', 'Свет переливается, страницы плавно сменяют друг друга.'], [1, 'Меньше', 'Свет стоит на\u00a0месте, страницы открываются сразу.']]],
   // the light on the panels, every one has a sample in img/lits.webp
   lit: ['Свет', [['blue', 'Синий'], ['steel', 'Стальной'], ['green', 'Зелёный'], ['amber', 'Янтарный'], ['aura', 'Спектр']]],
+  flat: ['Вид света', [[0, 'Переливы'], [1, 'Ровный цвет']]],
   day: ['Минут в\u00a0день', [10, 15, 20, 30, 45, 60].map(n => [n, String(n), `Кольцо на\u00a0странице «Сегодня» закроется за\u00a0${n} минут.`])]
 };
 const tuneOf = k => TUNES[k][1].find(x => String(x[0]) === String(wayOf(k))) || TUNES[k][1][0];
