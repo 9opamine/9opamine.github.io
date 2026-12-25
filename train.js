@@ -14,7 +14,8 @@ const Say = {
     return speechSynthesis.getVoices().filter(v => /^en\b/i.test(v.lang.replace('_', '-'))).sort((a, b) => score(b) - score(a))[0] || null;
   },
   // true when the voice has begun; false when this browser has none
-  say(x, rate = 1, end) {
+  // end(true): it was said to its end, end(false): it was stopped; at(i): which letter it has come to, where the browser tells
+  say(x, rate = 1, end, at) {
     this.stop();
     return new Promise(done => {
       if (this.no || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return done(false);
@@ -26,12 +27,30 @@ const Say = {
       if (v) u.voice = v;
       u.lang = v ? v.lang.replace('_', '-') : 'en-GB';
       // as fast as the student wants to be spoken to
-      u.rate = rate * ({ slow: 0.86, fast: 1.1 }[wayOf('pace')] || 1);
+      u.rate = rate * this.pace;
       u.onstart = () => { this.was = true; over(true); };
-      u.onend = () => { over(true); if (this.u === u) this.u = null; if (end) end(); };
-      u.onerror = e => { over(/interrupted|canceled/.test(e.error)); if (end) end(); };
+      if (at) u.onboundary = e => { if (this.u === u && e.name !== 'sentence') at(e.charIndex); };
+      u.onend = () => { const full = this.u === u; over(true); if (full) this.u = null; if (end) end(full); };
+      u.onerror = e => { over(/interrupted|canceled/.test(e.error)); if (end) end(false); };
       try { speechSynthesis.speak(u); } catch { over(false); }
     });
+  },
+  get pace() { return { slow: 0.86, fast: 1.1 }[wayOf('pace')] || 1; },
+  // How many letters a voice says in a second is learnt from what it has said: every browser and every voice has its own speed
+  speed(rate) { const v = this.voice(); return (store.get('cps', {})[v ? v.name : ''] || 13.5) * rate * this.pace; },
+  learn(n, sec, rate) { if (n < 18 || sec < 0.6) return; const v = this.voice(), k = v ? v.name : '', o = store.get('cps', {}), x = Math.max(6, Math.min(26, n / sec / rate / this.pace)); o[k] = +(o[k] ? o[k] * 0.6 + x * 0.4 : x).toFixed(2); store.set('cps', o); },
+  // A long text is said in pieces, sentence by sentence. The voices that come over the network fall silent after some fifteen seconds, so for them a long
+  // sentence is parted too. → [[from, to], …]
+  parts(x, from, rate) {
+    const v = this.voice(), most = v && v.localService === false ? Math.max(60, Math.round(this.speed(rate) * 11)) : 1e9, out = [];
+    let a = from;
+    for (const m of x.slice(from).matchAll(/[^.!?…]*[.!?…]+["”’)]*\s*|[^.!?…]+$/g)) {
+      const e = from + m.index + m[0].length;
+      while (e - a > most) { const s = x.slice(a, a + most), i = Math.max(s.lastIndexOf(', ') + 2, s.length * 0.5 > s.lastIndexOf(', ') ? s.lastIndexOf(' ') + 1 : 0); if (i < 2) break; out.push([a, a + i]); a += i; }
+      if (e > a) out.push([a, e]);
+      a = e;
+    }
+    return out;
   },
   stop() { this.u = null; try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch {} }
 };
@@ -83,6 +102,8 @@ const TIPS = [
   [/\b(?:was|were)\b/i, 'О прошлом: was для одного, were для you, we, they.'],
   [new RegExp(`\\b(?:\\w{2,}ed|${IRREG})\\b`, 'i'), 'Действие уже закончилось: глагол нужен в прошедшем времени.'],
   [/^(?:he|she|it|[A-Z][a-z]+) (?:\w+ly )?(?!is\b|was\b|has\b)\w+s\b/, 'После he, she, it глагол получает -s.'],
-  [/\b(?:am|is|are|'m|'re)\b/i, 'Не потеряй am, is или are: по-русски этого слова не видно.']
+  [/\b(?:am|is|are|'m|'re)\b/i, 'Здесь нужен am, is или are. По-русски мы его не говорим, а\u00a0в\u00a0английском без него нельзя.']
 ];
-const tipFor = en => (TIPS.find(([re]) => re.test(en)) || [0, 'Порядок слов: кто, что делает, кого или что, где, когда.'])[1];
+// in what order the words of a sentence stand: for a sentence that is put together of its words nothing else is of use
+const tipOrder = en => /\?$/.test(en) ? /^(?:who|what|where|when|why|how|which|whose)\b/i.test(en) ? 'В\u00a0вопросе сначала вопросительное слово, потом помощник (is, do, did, have), потом кто и\u00a0действие.' : 'В\u00a0вопросе помощник (is, do, did, have, can) стоит первым, потом кто и\u00a0действие.' : 'Порядок слов: кто, что делает, кого или что, где, когда.';
+const tipFor = en => (TIPS.find(([re]) => re.test(en)) || [0, tipOrder(en)])[1];

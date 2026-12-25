@@ -17,7 +17,7 @@ PAPER.rule = {
     P.w.innerHTML = `<div class="hq th" data-i="0"><div class="th-d">${Fig.html(p.f, p.ru)}</div>${p.x.length ? `<div class="th-x">${p.x.map(x => `<p>${marked(x)}</p>`).join('')}</div>` : ''}${say ? `<p class="th-v"><i aria-hidden="true">${SIGNS.talk}</i><span>${txt(say)}</span></p>` : ''}<div class="hq-n" role="status"></div><div class="th-b"></div></div>`;
     const el = P.w.firstChild, d = this.d = $('.th-d', el), hear = !Say.no && heardLines(d).length;
     P.L = [{ el, q: {}, i: 0, K: this, st: 'read' }];
-    $('.th-b', el).innerHTML = `${hear ? `<button class="hq-m" type="button" data-act="th-hear" aria-pressed="false">${IC.vol}<span>Послушать</span></button>` : ''}<button class="hq-m" type="button" data-act="hw-ask">Спросить</button>`;
+    $('.th-b', el).innerHTML = `${hear ? `<button class="hq-m" type="button" data-act="th-hear" aria-pressed="false">${IC.vol}<span>Послушать</span></button>` : ''}<button class="hq-m" type="button" data-act="hw-ask">${IC.help}<span>Спросить</span></button>`;
     P.el.toggleAttribute('data-still', calmMotion());
     Fig.play(d, 520);
   },
@@ -28,7 +28,7 @@ PAPER.rule = {
     if (on) return;
     const n = this.n, L = heardLines(this.d), b = $('[data-act=th-hear]', P.w);
     this.on = true;
-    if (b) b.setAttribute('aria-pressed', 'true');
+    if (b) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = `${IC.pause}<span>Остановить</span>`; }
     const next = i => {
       if (this.n !== n) return;
       if (!L[i]) return this.hush(P);
@@ -48,7 +48,7 @@ PAPER.rule = {
     this.on = false;
     Say.stop();
     const b = $('[data-act=th-hear]', P.w);
-    if (b) b.setAttribute('aria-pressed', 'false');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.innerHTML = `${IC.vol}<span>Послушать</span>`; }
     this.d.removeAttribute('data-on');
     for (const x of this.d.querySelectorAll('.on')) x.classList.remove('on');
   },
@@ -60,7 +60,7 @@ PAPER.rule = {
 // The tasks of a thought are of different kinds: each line says what is to be done with it
 PAPER.mix = { name: 'Задания', ask: 'Проверь себя', of: q => PAPER[q.k] };
 // a sentence is made into another one: a question, a "no", another person
-PAPER.turn = { ...PAPER.trans, name: 'Перестрой фразу', ask: 'Перестрой фразу', html: q => `<p class="hq-s" lang="en">${esc(q.said)}</p>${hfHTML({ line: true, max: 200 })}` };
+PAPER.turn = { ...PAPER.trans, name: 'Перестрой фразу', ask: 'Перестрой фразу', sub: '', html: q => `<p class="hq-s" lang="en">${esc(q.said)}</p>${hfHTML({ line: true, max: 200 })}` };
 // The whole rule: its thoughts one under the other, each with the line of its drawing in which it can be seen
 PAPER.sum = {
   name: 'Правило целиком', own: true, btn: 'Потренироваться',
@@ -104,7 +104,7 @@ function theorySheets(T, h) {
   T.parts.forEach((p, g) => {
     const name = bare(p.t), tip = p.f && p.f.k === 'not' ? '' : bare(p.x.join(' ')) || name, L = p.c.map(t => theoryLine(t, t.tip || tip)), one = L.length && L.every(q => q.k === L[0].k && q.do === L[0].do);
     out.push({ k: 'rule', g, name, p, q: [0] });
-    for (const q of evenly(L, 3)) if (q.length) out.push(one ? { k: q[0].k, g, name, ask: q[0].do, q: q.map(({ do: _, ...x }) => x) } : { k: 'mix', g, name, q });
+    for (const q of evenly(L, 3)) if (q.length) out.push(one ? { k: q[0].k, g, name, ask: q[0].do, q: q.map(({ do: _, ...x }) => x) } : { k: 'mix', g, name, q: q.map(x => x.do === DOES.fix ? { ...x, do: 'Исправь ошибку. Слово может быть неверным, лишним или пропущенным' } : x) });
   });
   return [...out, { k: 'sum', g: 'sum', h, parts: T.parts, q: [0] }];
 }

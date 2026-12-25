@@ -80,6 +80,8 @@ i,em{font-style:normal}
 .btn.glass::before{display:none}
 .btn.red{background:var(--red);color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
+/* A browser with the mode «active cursor» (F7) draws a caret in every text that is touched: only fields have one */
+html{caret-color:transparent}:where(input,textarea,[contenteditable]){caret-color:auto}
 .tb,.ib{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;color:var(--ink);transition:background-color .2s,transform .4s var(--spring),color .2s}
 .ib svg{width:22px;height:22px}
 .drawer.glass,.sheet{background:var(--gs)}
@@ -91,6 +93,7 @@ i,em{font-style:normal}
 .link{color:var(--ink2);font-weight:460;min-height:44px}
 @media (hover:hover){.btn:hover:not(:disabled){transform:scale(1.018)}.tb:hover,.ib:hover{background-color:var(--fill);color:var(--ink)}}
 .btn:active:not(:disabled){transform:scale(.965)}
+.ib.spk:hover{background:none}
 .tb:active,.ib:active{transform:scale(.9)}
 
 /* a line that fills, its end lit in the colour of the teacher */

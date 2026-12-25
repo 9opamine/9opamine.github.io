@@ -54,13 +54,15 @@ function ruTurn(b, flow = f => f()) {
 // two people talk: each of them has a line
 const twoSaid = h => /^–/.test(h) ? h.replace(/\s–\s/g, '<br>– ') : h;
 const heldBy = (h, x) => { const i = h.lastIndexOf(' ') + 1; return x ? `${h.slice(0, i)}<span class="nb">${h.slice(i)}${x}</span>` : h; };
+// The word a form is made of stands before its field: go → went. safe: it is written for the page already
+const baseBy = (b, f, safe) => b ? `<span class="hq-by"><em>${safe ? b : esc(b)}</em><i aria-hidden="true">→</i>${f}</span>` : f;
 // the comma or the dot after the place stays with it
 const holeIn = (q, hole) => heldBy(twoSaid(`${esc(q.a)}\u0001${esc(q.z)}`), ruBtn(q.ru)).replace(/\u0001([,.!?;:]*)/, (_, x) => x ? `<span class="hq-w1">${hole}${x}</span>` : hole);
 const hqOpts = (list, ru, more = '') => `<div class="hq-o${more}" role="group">${list.map((x, i) => `<button class="hq-x" type="button" data-i="${i}" aria-pressed="false"${ru ? '' : ' lang="en"'}><span>${x === '–' ? 'без артикля' : ru ? txt(x) : esc(x)}</span></button>`).join('')}</div>`;
-// The button and the rhythm of the phrase. The wave is made of the letters, so the same phrase looks the same; it fills in one run beside the
-// voice, moved by the browser itself
-const hqWave = (x, n = 44) => { const w = waveOf(x, n).map(h => `<i style="--h:${h.toFixed(2)}"></i>`).join(''); return `<span class="hv-w" aria-hidden="true"><span>${w}</span><span class="on">${w}</span></span>`; };
-const hqVoice = (x, k = '') => `<div class="hv" data-on="false" data-x="${esc(x)}"><button class="hv-b" type="button" data-act="hw-say"${k ? ` data-v="${k}"` : ''} aria-label="Послушать">${IC.play}${IC.pause}</button>${hqWave(x)}<button class="hv-s" type="button" data-act="hw-slow" aria-label="Послушать медленнее">0,6×</button></div>`;
+// The button and the rhythm of the phrase. The wave is made of the letters, so the same phrase looks the same. It goes with
+// the voice, and a touch on it leads to that place
+const hqWave = (x, n = 44) => { const w = waveOf(x, n).map(h => `<i style="--h:${h.toFixed(2)}"></i>`).join(''); return `<span class="hv-w" role="slider" tabindex="0" aria-label="Место в\u00a0записи" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>${w}</span><span class="on">${w}</span></span>`; };
+const hqVoice = (x, k = '') => `<div class="hv" data-on="false" data-x="${esc(x)}"><button class="hv-b" type="button" data-act="hw-say"${k ? ` data-v="${k}"` : ''} aria-label="Послушать">${IC.play}${IC.pause}</button>${hqWave(x)}<button class="hv-s" type="button" data-act="hw-slow" aria-pressed="false" aria-label="Медленнее" title="Медленнее">0,6×</button></div>`;
 // a word comes to its new place from where it was
 // the colour spreads over a button from the finger
 const inkAt = (b, e) => { const r = b.getBoundingClientRect(), k = e && e.detail ? [e.clientX - r.left, e.clientY - r.top] : [r.width / 2, r.height / 2]; b.style.setProperty('--x', k[0].toFixed(0) + 'px'); b.style.setProperty('--y', k[1].toFixed(0) + 'px'); };
@@ -94,7 +96,7 @@ function hqBest(x, r) { let h = '', i = 0; for (const w of r ? r.lost.slice().so
 // ---------- the kinds ----------
 // name: in the list; ask: what is to be done, over the lines; sec: how long one line takes. For a line: html(q, i, T), on(L, P): it is laid, full(L): there is
 // an answer, test(L): { ok, r } is it right, no(L, P, x): the first time it is not, ok and bad: how it stands in the end, why(L, x, end): what is said
-// about it, hints(L): steps of help { x, run }. tries: how many of them there are, when not two; sound: it is to be heard, and sounds as soon as it opens
+// about it, hints(L): steps of help { x, run }. tries: how many of them there are, when not two
 // quick: so long after the answer the sheet goes on by itself
 const pickOne = {
   quick: 460,
@@ -146,11 +148,6 @@ const writeIt = {
   best(L, en, r) { L.el.querySelector('.hq-n').insertAdjacentHTML('beforebegin', `<p class="hq-b" lang="en">${hqBest(en, r)}${sayBtn(en)}</p>`); }
 };
 
-// which time or which form it is may be told by the translation alone
-const inDoubt = T => T.q.every(q => q.ru) && wayOf('tr') !== 1 ? 'Если сомневаешься, открой\u00a0перевод' : '';
-// until the sign has been touched for the first time the sheet says what it is for
-const RU_SIGN = 'Значок в\u00a0конце фразы откроет перевод';
-const ruTold = () => PREVIEW || wayOf('tr') === 1 || !!store.get('rusign', 0);
 // A slip does not count as a mistake. Where the form of the word is the task (exact), only two letters in each other's place are one
 const slipped = (K, r) => !!r && !!r.slip && (!K.exact || !!r.swap);
 const PAPER = {
@@ -165,8 +162,8 @@ const PAPER = {
     hints: L => [{ x: txt(tipGap(L.q, L.q.o[L.q.r])) }, L.X.filter(b => !b.disabled).length > 2 && { x: 'Один лишний вариант убран.', run: () => { const b = L.X.find((b, i) => i !== L.q.r && !b.disabled && i !== L.v) || L.X.find((b, i) => i !== L.q.r && !b.disabled); b.disabled = true; b.classList.add('off'); if (L.v === +b.dataset.i) { L.v = null; b.setAttribute('aria-pressed', 'false'); $('.hq-g b', L.el).textContent = ''; } } }]
   },
   tf: {
-    ...pickOne, name: HWK.tf, ask: 'Послушай и реши', sec: 15, tries: 1,
-    head: T => T.text ? hqVoice(T.text, 'all') : '', sound: true,
+    ...pickOne, name: HWK.tf, ask: 'Послушай и реши', sub: T => T.text ? 'Верно ли это по\u00a0рассказу' : T.q.every(q => hasRu(q.x)) ? 'Верно ли переведено то, что звучит' : 'Верно ли написанное', sec: 15, tries: 1,
+    head: T => T.text ? hqVoice(T.text, 'all') : '',
     html: q => `${q.say ? hqVoice(q.say) : ''}<p class="hq-s hq-t"${hasRu(q.x) ? '' : ' lang="en"'}>${txt(q.x)}</p>${hqOpts(['Верно', 'Неверно'], true)}`,
     test: L => ({ ok: (L.v === 0) === !!L.q.ok }),
     set(L) { L.q.r = L.q.ok ? 0 : 1; },
@@ -176,8 +173,8 @@ const PAPER = {
     hints: L => [{ x: 'Послушай ещё раз, медленнее.', run: P => P.say(L.q.say ? $('.hv', L.el) : $('.hv', P.v), 0.62) }]
   },
   form: {
-    ...writeIt, exact: true, name: HWK.form, ask: 'Поставь слово в\u00a0нужную форму', sub: T => inDoubt(T), sec: 17,
-    html: q => `${hqEn(holeIn(q, `${hfHTML({ max: 60 })}${q.b ? ` <em>(${esc(q.b)})</em>` : ''}`))}${hqRu(q.ru)}`,
+    ...writeIt, exact: true, name: HWK.form, ask: 'Поставь слово в\u00a0нужную форму', sub: 'Перед стрелкой стоит начальная форма', sec: 17,
+    html: q => `${hqEn(holeIn(q, `${baseBy(q.b, hfHTML({ max: 60 }))}`))}${hqRu(q.ru)}`,
     // one may write the whole sentence too: then only its place counts
     test(L) { const q = L.q, v = Hf.val(L.F[0]), a = nearest(v, [q.en, ...arrOf(q.also)]), r = a.ok ? a : inPlace(v, q, [q.b || '']) || a; return { ok: r.ok, r, said: r.right, v }; },
     mine: () => true,
@@ -186,7 +183,7 @@ const PAPER = {
     hints: L => [{ x: txt(tipGap(L.q, L.q.en)) }, { x: `Первая буква и длина: <span class="hq-z" lang="en">${esc(bones(L.q.en))}</span>` }]
   },
   ear: {
-    ...writeIt, name: HWK.ear, ask: 'Запиши на слух', sec: 26, sound: true,
+    ...writeIt, name: HWK.ear, ask: 'Запиши на слух', sub: 'По-английски, слово в\u00a0слово', sec: 26,
     html: q => `${hqVoice(q.en)}${hfHTML({ line: true, max: 200 })}`,
     test(L) { const v = Hf.val(L.F[0]), r = weigh(v, L.q.en); return { ok: r.ok, r, said: L.q.en, v }; },
     bad(L, P, x) { writeIt.bad.call(this, L, P, x); const b = $('.hq-b', L.el); b.insertAdjacentHTML('beforeend', ruBtn(L.q.ru)); b.insertAdjacentHTML('afterend', hqRu(L.q.ru)); },
@@ -195,7 +192,7 @@ const PAPER = {
     hints: L => [{ x: `Во фразе ${nWords(L.q.en)} ${nWord(nWords(L.q.en), 'слово', 'слова', 'слов')}. Послушай медленнее.`, run: P => P.say($('.hv', L.el), 0.62) }, { x: `Первые буквы: <span class="hq-z" lang="en">${esc(bones(L.q.en))}</span>` }]
   },
   trans: {
-    ...writeIt, name: HWK.trans, ask: 'Переведи', sec: 30,
+    ...writeIt, name: HWK.trans, ask: 'Переведи', sub: T => !T.q.some(q => q.o) ? 'Напиши по-английски' : T.q.every(q => q.o) ? 'Выбери верный перевод' : 'Русские фразы – на\u00a0английский, к\u00a0английским выбери перевод', sec: 30,
     kind: q => q.o ? pickOne : writeIt,
     html: q => q.o ? `${hqEn(sayLine(q.en))}${hqOpts(q.o, true, ' hq-3')}` : `<p class="hq-s">${txt(q.ru)}</p>${hfHTML({ line: true, max: 200, label: 'По-английски' })}`,
     on(L, P) { this.kind(L.q).on.call(this.kind(L.q), L, P); },
@@ -207,11 +204,12 @@ const PAPER = {
     test(L) { if (L.q.o) return pickOne.test(L); const v = Hf.val(L.F[0]), r = nearest(v, waysOf(L.q)); return { ok: r.ok, r, said: r.ok ? r.right : v, v }; },
     no(L, P, x) { this.kind(L.q).no(L, P, x); }, ok(L, P, x) { this.kind(L.q).ok(L, P, x); }, bad(L, P, x) { this.kind(L.q).bad(L, P, x); },
     mine: L => !L.q.o,
-    why: L => L.q.o ? '' : L.q.tip || tipFor(L.q.en),
-    hints: L => L.q.o ? pickOneOut(L) : [{ x: txt(L.q.tip || tipFor(L.q.en)) }, { x: `Первые буквы: <span class="hq-z" lang="en">${esc(bones(L.q.en))}</span>` }]
+    // a rule is told only when it is about the place where the mistake is
+    why: (L, x) => L.q.o ? '' : L.q.tip || (x && x.r && x.r.lost[0] ? tipAt({}, L.q.en, x.r.lost[0].a, x.r.lost[0].b, '') : ''),
+    hints: L => L.q.o ? pickOneOut(L) : [L.q.tip && { x: txt(L.q.tip) }, { x: `Первые буквы: <span class="hq-z" lang="en">${esc(bones(L.q.en))}</span>` }]
   },
   words: {
-    ...writeIt, name: HWK.words, ask: 'Вспомни слова', sec: 12, cls: 'hq-2',
+    ...writeIt, name: HWK.words, ask: 'Вспомни слова', sub: 'Напиши их\u00a0по-английски', sec: 12, cls: 'hq-2',
     html: q => `<p class="hq-s">${txt(q.ru)}</p>${hfHTML({ line: true, max: 60, label: 'По-английски' })}`,
     test(L) { const v = Hf.val(L.F[0]), r = nearest(v, [...wordForms(L.q.en), ...arrOf(L.q.also)]); return { ok: r.ok, r, said: r.ok ? r.right : L.q.en, v, near: r.ok || r.slip ? '' : twinOf(v, L.q) }; },
     no(L, P, x) { if (!x.near) writeIt.no(L, P, x); },
@@ -222,20 +220,51 @@ const PAPER = {
   },
   // The sentence lies in pieces. A piece leaves its shadow in its place, so nothing in the row moves when it is taken
   build: {
-    name: HWK.build, ask: 'Собери фразы', sec: 22, quick: 900,
-    // an expression of the dictionary is asked for in Russian; what a sentence means is told when it is asked
-    html: q => `${q.word && q.ru ? `<p class="hq-s">${txt(q.ru)}</p>` : ''}<div class="hq-l" lang="en"><span${/[.?!]$/.test(q.en) ? ` data-z="${q.en.slice(-1)}"` : ''}></span>${q.word ? '' : ruBtn(q.ru)}</div>${q.word ? '' : hqRu(q.ru)}<div class="hq-k" lang="en">${q.w.map((w, i) => `<button class="hq-x" type="button" data-i="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`,
+    name: HWK.build, ask: 'Собери фразы', sub: T => `Нажимай на\u00a0слова по\u00a0порядку. Их\u00a0можно перетаскивать${T.q.some(q => q.w && q.w.length > bitsOf(q.en).length) ? ', а\u00a0одно бывает лишним' : ''}`, sec: 22, quick: 900,
+    // an expression of the dictionary is asked for in Russian; the sign of the translation comes when the sentence is put together
+    html: q => `${q.word && q.ru ? `<p class="hq-s">${txt(q.ru)}</p>` : ''}<div class="hq-l" lang="en"><span${/[.?!]$/.test(q.en) ? ` data-z="${q.en.slice(-1)}"` : ''}></span></div>${q.word || wayOf('tr') !== 1 ? '' : hqRu(q.ru)}<div class="hq-k" lang="en">${q.w.map((w, i) => `<button class="hq-x" type="button" data-i="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`,
     on(L, P) {
       L.X = [...L.el.querySelectorAll('.hq-k .hq-x')];
       L.line = $('.hq-l span', L.el);
       L.w = [];
-      L.el.addEventListener('click', e => { const b = e.target.closest('.hq-x'); if (!b || !P.can(L) || b.disabled) return; if (b.parentElement === L.line) this.out(L, b); else this.put(L, b); P.changed(L); });
+      L.el.addEventListener('click', e => { const b = e.target.closest('.hq-x'); if (!b || !P.can(L) || b.disabled || L.eat) return; if (b.parentElement === L.line) this.out(L, b); else this.put(L, b); P.changed(L); });
+      L.line.addEventListener('pointerdown', e => { const c = e.target.closest('.hq-x'); if (c && !e.button && !c.disabled && P.can(L) && L === P.cur) this.lift(L, P, c, e); });
+      L.line.addEventListener('keydown', e => { const c = e.target.closest('.hq-x'), to = c && { ArrowLeft: c.previousElementSibling, ArrowRight: c.nextElementSibling }[e.key]; if (!to || !P.can(L)) return; e.preventDefault(); this.glide(L, () => e.key === 'ArrowLeft' ? to.before(c) : to.after(c)); c.focus(); this.order(L); P.changed(L); });
+    },
+    order(L) { L.w = [...L.line.children].map(c => +c.dataset.i); this.paint(L); },
+    // A piece of the line is taken with the finger and carried to another place, the others make room. Only touched, it goes back to the row
+    lift(L, P, c, e) {
+      const id = e.pointerId, box = L.line, x0 = e.clientX, y0 = e.clientY;
+      let on = false, dx = 0, dy = 0, moved = false;
+      const lay = () => { const o = box.getBoundingClientRect(); return [...box.children].map(k => ({ k, x: o.left + k.offsetLeft - box.offsetLeft, y: o.top + k.offsetTop - box.offsetTop, w: k.offsetWidth, h: k.offsetHeight })); };
+      const go = y => {
+        if (y.pointerId !== id) return;
+        if (!on) { if (Math.hypot(y.clientX - x0, y.clientY - y0) < 6) return; on = true; const r = lay().find(r => r.k === c); dx = x0 - r.x; dy = y0 - r.y; c.classList.add('lift'); try { c.setPointerCapture(id); } catch {} }
+        const R = lay(), me = R.find(r => r.k === c), mx = y.clientX - dx + me.w / 2, my = y.clientY - dy + me.h / 2, rest = R.filter(r => r.k !== c), near = Math.min(...rest.map(r => Math.abs(r.y + r.h / 2 - my)));
+        // the row of the line that is nearest, and in it the first piece whose middle is further to the right
+        const row = rest.filter(r => Math.abs(r.y + r.h / 2 - my) < near + 4), to = row.find(r => mx < r.x + r.w / 2), ref = to ? to.k : row.length ? row[row.length - 1].k.nextElementSibling : null;
+        if (row.length && ref !== c && ref !== c.nextElementSibling) { this.glide(L, () => box.insertBefore(c, ref), false, c); moved = true; }
+        const at = lay().find(r => r.k === c);
+        c.style.transform = `translate3d(${(y.clientX - dx - at.x).toFixed(1)}px,${(y.clientY - dy - at.y).toFixed(1)}px,0)`;
+      };
+      const end = y => {
+        if (y.pointerId !== id) return;
+        for (const [k, f] of [['pointermove', go], ['pointerup', end], ['pointercancel', end]]) window.removeEventListener(k, f);
+        if (!on) return;
+        const a = c.style.transform;
+        c.style.transform = '';
+        c.classList.remove('lift');
+        move(c, [{ transform: a }, { transform: 'none' }], { duration: 420, easing: SPRING });
+        L.eat = true; setTimeout(() => { L.eat = false; }, 60);
+        if (moved) { this.order(L); P.changed(L); }
+      };
+      for (const [k, f] of [['pointermove', go], ['pointerup', end], ['pointercancel', end]]) window.addEventListener(k, f);
     },
     // from the row into the line and back
     put(L, b, still) { const c = b.cloneNode(true), a = b.getBoundingClientRect(); this.glide(L, () => { L.line.append(c); L.w.push(+b.dataset.i); }, still); b.disabled = true; b.classList.add('gone'); if (!still) flyFrom(c, a); this.paint(L); },
     out(L, c) { const b = L.X[+c.dataset.i], a = c.getBoundingClientRect(); this.glide(L, () => { c.remove(); L.w = L.w.filter(i => i !== +c.dataset.i); }); b.disabled = false; b.classList.remove('gone'); flyFrom(b, a); this.paint(L); },
     // the pieces that stay in the line move together
-    glide(L, f, still) { const C = [...L.line.children], a = C.map(x => x.getBoundingClientRect()); f(); if (still) return; C.forEach((x, i) => { if (x.isConnected) { const b = x.getBoundingClientRect(); if (Math.abs(a[i].left - b.left) + Math.abs(a[i].top - b.top) > 0.5) move(x, [{ transform: `translate3d(${(a[i].left - b.left).toFixed(1)}px,${(a[i].top - b.top).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 380 }); } }); },
+    glide(L, f, still, but) { const C = [...L.line.children].filter(x => x !== but), a = C.map(x => x.getBoundingClientRect()); f(); if (still) return; C.forEach((x, i) => { if (x.isConnected) { const b = x.getBoundingClientRect(); if (Math.abs(a[i].left - b.left) + Math.abs(a[i].top - b.top) > 0.5) move(x, [{ transform: `translate3d(${(a[i].left - b.left).toFixed(1)}px,${(a[i].top - b.top).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 380 }); } }); },
     paint(L) { for (const x of L.line.children) x.classList.remove('no'); L.line.parentElement.classList.toggle('full', L.w.length > 0); },
     // what it is put together of, and what stands between the pieces
     bits: L => bitsOf(L.q.en), sep: ' ',
@@ -254,18 +283,21 @@ const PAPER = {
       for (const c of L.line.children) flyFrom(c, at.get(norm(c.textContent)));
       this.shut(L);
     },
-    shut(L) { L.el.classList.add('done'); $('.hq-l', L.el).insertAdjacentHTML('beforeend', sayBtn(L.q.en)); },
+    shut(L) { L.el.classList.add('done'); const l = $('.hq-l', L.el); l.insertAdjacentHTML('beforeend', sayBtn(L.q.en) + (L.q.word ? '' : ruBtn(L.q.ru))); if (!L.q.word && !$('.hq-r', L.el)) l.insertAdjacentHTML('afterend', hqRu(L.q.ru)); },
     mine: L => L.st === 'bad',
     good(L, said) { L.line.innerHTML = said.split(this.sep).map(w => `<button class="hq-x ok" type="button" disabled><span>${esc(w)}</span></button>`).join(''); L.line.parentElement.classList.add('full'); this.shut(L); },
+    first(L) {
+      const A = [...L.line.children].map(c => norm(c.textContent)), B = bitsOf(L.q.en).map(norm), odd = A.some(w => A.filter(x => x === w).length > B.filter(x => x === w).length);
+      return odd ? 'Одно слово здесь лишнее.' : A.length < B.length ? 'Здесь не\u00a0хватает слова.' : 'Слова верные, но\u00a0порядок другой.';
+    },
     // an expression of the dictionary has nothing to explain in its order
-    why: L => L.q.word ? '' : L.q.tip || tipFor(L.q.en),
-    hints: L => [!L.q.word && { x: txt(L.q.tip || tipFor(L.q.en)) }, { x: 'Начало уже на месте. Продолжай.', run: () => { const K = L.K, W = K.bits(L), n = Math.min(W.length - 2, Math.max(1, Math.round(W.length / 3))); for (const c of [...L.line.children]) K.out(L, c); for (const w of W.slice(0, n)) { const b = L.X.find(x => !x.disabled && norm(x.textContent) === norm(w)); if (b) K.put(L, b); } } }]
+    why: L => L.q.word ? '' : L.q.tip || tipOrder(L.q.en),
+    hints: L => [!L.q.word && { x: txt(L.q.tip || tipOrder(L.q.en)) }, { x: 'Начало уже на месте. Продолжай.', run: () => { const K = L.K, W = K.bits(L), n = Math.min(W.length - 2, Math.max(1, Math.round(W.length / 3))); for (const c of [...L.line.children]) K.out(L, c); for (const w of W.slice(0, n)) { const b = L.X.find(x => !x.disabled && norm(x.textContent) === norm(w)); if (b) K.put(L, b); } } }]
   },
   // Every word can be touched: the one that is touched opens and is written anew in its place. Wrong words that stand together open together
   spot: {
     name: HWK.spot, ask: 'Найди и исправь ошибку', sec: 22,
-    // the sentence must say what its translation says
-    sub: T => inDoubt(T),
+    sub: 'Нажми на\u00a0слово и\u00a0исправь его. Если слова не\u00a0хватает, допиши рядом',
     word: (L, i) => `<button class="hq-w" type="button" data-i="${i}">${esc(L.W[i])}</button>`,
     html(q) { const L = { W: q.said.split(' ') }; return `${hqEn(L.W.map((_, i) => i < L.W.length - 1 ? this.word(L, i) : `<span class="nb">${this.word(L, i)}${ruBtn(q.ru)}</span>`).join(' '), 'hq-e')}${hqRu(q.ru)}`; },
     on(L, P) {
@@ -295,7 +327,13 @@ const PAPER = {
     back(L, P, v) { for (const x of arrOf(v)) if (Array.isArray(x)) this.open(L, P, x[0], String(x[1])); },
     test(L) { const v = this.said(L), r = nearest(v, waysOf(L.q)); return { ok: r.ok, r, said: r.ok ? r.right : v, v }; },
     no(L) { const B = this.where(L).set; for (const f of this.fields(L)) { if (!B.has(+f.dataset.i) || Hf.val(f) === this.was(L, f)) this.close(L, f); else Hf.mark(f, [{ a: 0, b: Hf.of(f).value.length, m: 'wave' }]); } },
-    first(L) { return [...L.p.querySelectorAll('.hf')].length ? 'Место верное. Нужна другая форма.' : 'Здесь всё верно. Ищи дальше.'; },
+    // what the place needs: another word, one more or one less
+    first(L) {
+      const { set, runs } = this.where(L), f = this.fields(L).find(f => set.has(+f.dataset.i));
+      if (!f) return 'Здесь всё верно. Ошибка в\u00a0другом месте.';
+      const i = +f.dataset.i, r = runs.find(r => i >= r[0] && i < r[1]);
+      return r ? r[2] ? 'Место найдено. Здесь нужно другое слово или другая форма.' : 'Место найдено. Это слово здесь лишнее, сотри его.' : 'Место найдено. Здесь не\u00a0хватает слова.';
+    },
     ok(L) { this.shut(L); },
     bad(L) { this.shut(L); },
     // what was wrong is struck through, beside it stands how it should be
@@ -305,8 +343,7 @@ const PAPER = {
       L.el.classList.add('done');
       const b = $('b', L.p); if (b) move(b, [{ opacity: 0, transform: 'translate3d(0,-.4em,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 120, fill: 'backwards' });
     },
-    // when the place itself is wrong there is nothing to argue about
-    mine: L => L.st === 'bad' || !!$('.hf', L.p),
+    mine: () => true,
     good(L, said) { L.el.classList.add('done'); L.p.innerHTML = `<b>${sayLine(said, ruBtn(L.q.ru))}</b>`; },
     why: (L, x, end) => tipSpot(L.q, end),
     hints: L => [{ x: txt(tipSpot(L.q)) }, { x: 'Ошибка отмечена.', run: () => { for (const i of PAPER.spot.where(L).set) { const b = $(`.hq-w[data-i="${i}"]`, L.p); if (b) b.classList.add('here'); } } }]
@@ -314,7 +351,7 @@ const PAPER = {
   // Two rows and lines between them. A line is drawn with the finger, or one word is touched and then the other. Five pairs stand together, the
   // next ones come when these are tied
   pairs: {
-    name: HWK.pairs, ask: 'Найди пару', sec: 7, whole: true,
+    name: HWK.pairs, ask: 'Найди пару', sub: 'Нажми на\u00a0слово, потом на\u00a0его перевод', sec: 7, whole: true,
     blocks: T => evenly(T.q.map((_, i) => i), 5),
     page(T) {
       const n = T.q.length, m = T.m && T.m.length === n ? T.m : T.q.map((_, i) => i);
@@ -400,8 +437,8 @@ const PAPER = {
   },
   // a story with places to fill: all of it stands on one sheet, a place is a field in the line
   story: {
-    exact: true, name: HWK.story, ask: T => T.title || 'Заполни пропуски', sec: 14, whole: true, sub: 'Впиши слова',
-    page(T) { let n = 0; return `<div class="hq hq-y">${T.lines.map(l => `<p lang="en">${esc(l).replace(/\{([^{}|]+)(?:\|([^{}]*))?\}/g, (m, a, c) => `${hfHTML({ max: 40, cls: 'g' + n++ })}${c ? ` <em>(${c})</em>` : ''}`)}</p>`).join('')}<div class="hq-n" role="status"></div></div>`; },
+    exact: true, name: HWK.story, ask: T => T.title || 'Заполни пропуски', sec: 14, whole: true, sub: T => T.q.some(q => q.c) ? 'Впиши слова. Перед стрелкой стоит начальная форма' : 'Впиши слова',
+    page(T) { let n = 0; return `<div class="hq hq-y">${T.lines.map(l => `<p lang="en">${esc(l).replace(/\{([^{}|]+)(?:\|([^{}]*))?\}/g, (m, a, c) => `${baseBy(c, hfHTML({ max: 40, cls: 'g' + n++ }), true)}`)}</p>`).join('')}<div class="hq-n" role="status"></div></div>`; },
     lay(P, T, D) { D.F = [...P.w.querySelectorAll('.hf')]; D.box = $('.hq-y', P.w); D.lines = T.q.map((q, i) => ({ q, i, F: [D.F[i]], el: D.F[i], tries: 0, help: 0, st: 'ask' })); D.F.forEach((f, i) => { const x = Hf.of(f); writeIt.wire(f, D, P); x.addEventListener('focus', () => { D.now = i; }); }); },
     full: D => D.F.every(f => f.classList.contains('end') || Hf.val(f)), left: D => D.F.filter(f => !f.classList.contains('end') && !Hf.val(f)).length,
     keep: D => D.F.map(f => Hf.val(f)),
@@ -417,7 +454,7 @@ const PAPER = {
 };
 // one's own sentence from the lesson: a wrong word is touched, or the whole line is written anew
 PAPER.fix = {
-  ...PAPER.spot, name: HWK.fix, ask: 'Найди и исправь ошибку', sub: 'Сначала твои фразы с\u00a0урока',
+  ...PAPER.spot, name: HWK.fix, ask: 'Найди и исправь ошибку',
   kind: q => q.w ? PAPER.spot : writeIt,
   html: q => q.w ? PAPER.spot.html(q) : `<div class="hq-lr">${hfHTML({ line: true, max: 200, v: q.said })}${ruBtn(q.ru)}</div>${hqRu(q.ru)}`,
   on(L, P) { const K = this.kind(L.q); K.on.call(L.q.w ? this : K, L, P); },
@@ -474,8 +511,7 @@ class Paper {
     this.m.addEventListener('scroll', () => this.scrolled(), { passive: true });
     // a line that is closed opens where it is touched
     this.w.addEventListener('click', e => { const el = this.S && !this.fin && e.target.closest('.hq'), L = el && this.S.find(x => x.el === el); if (L && L !== this.cur && L.st !== 'ok' && L.st !== 'bad') this.act(L, true); });
-    // what is to be heard may sound by itself only after a hand has touched the page
-    this.el.addEventListener('pointerdown', () => { this.hand = true; }, { once: true });
+    this.el.addEventListener('pointerdown', e => { const w = e.target.closest('.hv-w'); if (w && !e.button) this.seek(w, e); });
     this.key = e => this.keys(e);
     document.addEventListener('keydown', this.key);
   }
@@ -588,9 +624,6 @@ class Paper {
     this.rail();
     const f = L && L.F && L.F.find(f => !f.classList.contains('end'));
     if (f && (hand || mouse() || this.kb)) Hf.of(f).focus({ preventScroll: true }); else if (!f && this.w.contains(document.activeElement)) document.activeElement.blur();
-    // it is said at once: there is nothing else to do with it
-    const v = L && L !== was && L.K.sound && this.hand && !Say.no && $('.hv', L.el);
-    if (v) this.go1 = setTimeout(() => { if (this.cur === L && !this.busy) this.say(v); }, 520);
   }
   // After a quick answer the sheet goes on by itself; when there is nothing left to answer, the button calls
   onward(L) {
@@ -647,7 +680,6 @@ class Paper {
         // on one sheet there may be lines of different kinds (K.of), each of them then says what is to be done
         this.w.innerHTML = T.q.map((q, k) => `<div class="hq ${kindOf(q).cls || ''}" data-i="${k}">${this.inner(kindOf(q), q, k, T)}</div>`).join('') + '<div class="hq-u"></div>';
         this.L = this.S = T.q.map((q, k) => ({ q, i: k, K: kindOf(q), el: this.w.children[k], st: 'ask', tries: d && d.t ? d.t[k] || 0 : 0, help: 0 }));
-        if (!past && !ruTold() && $('.trb', this.w)) { const p = $('p', this.a); if (p) p.innerHTML = txt(RU_SIGN); else $('h2', this.a).insertAdjacentHTML('afterend', `<p>${txt(RU_SIGN)}</p>`); }
         for (const L of this.L) {
           if (L.K.set) L.K.set(L);
           L.K.on(L, this);
@@ -672,7 +704,7 @@ class Paper {
     if (mouse() && !now) this.focus();
     this.scrolled();
   }
-  inner(K, q, i, T) { return `<i class="hq-tk" aria-hidden="true"><u>${i + 1}</u>${TICK}${IC.x}</i>${q.do ? `<p class="hq-d">${txt(q.do)}</p>` : ''}${K.html(q, i, T)}<div class="hq-n" role="status"></div>`; }
+  inner(K, q, i, T) { return `<i class="hq-tk" aria-hidden="true"><u>${i + 1}</u>${TICK}${IC.x}</i>${q.do && (PAPER[T.k].of || !i || T.q[i - 1].do !== q.do) ? `<p class="hq-d${PAPER[T.k].of ? '' : ' hq-dg'}">${txt(q.do)}</p>` : ''}${K.html(q, i, T)}<div class="hq-n" role="status"></div>`; }
   // what has been begun is kept in this browser
   save() { clearTimeout(this.dt); const { K, L, whole: D, T } = this; if (!K || K.own || this.fin || this.busy || this.again || !T) return; this.o.keep(T, { v: D ? K.keep(D) : L.map(x => x.st === 'ok' || x.st === 'bad' ? null : x.K.keep(x)), t: D ? D.tries : L.map(x => x.tries) }); }
   // the sheet before goes up and away
@@ -774,7 +806,8 @@ class Paper {
     if (way && this.S && this.cur && !this.fin && !this.busy) { let k = this.S.indexOf(this.cur) + way; while (this.S[k] && !/ask|no/.test(this.S[k].st)) k += way; e.preventDefault(); if (this.S[k]) this.act(this.S[k], true); return; }
     if (Keyb.typed(e.target)) return;
     if (e.key === 'Enter' && !e.target.closest('button,a')) { const b = $('.hw-e .en-go', this.p) || $('.en-go', this.f); if (!b.disabled) { e.preventDefault(); b.click(); } return; }
-    const L = this.cur;
+    const L = this.cur, W = /^Arrow(?:Left|Right)$/.test(e.key) && e.target.closest('.hv-w');
+    if (W) { const v = W.closest('.hv'), n = v.dataset.x.length; e.preventDefault(); return this.say(v, 0, this.wordAt(v, (v._at || 0) + (e.key === 'ArrowLeft' ? -1 : 1) * Math.max(6, n / 10))); }
     // a word of letters is typed as it is
     if (L && L.K && L.K.type && this.can(L)) { if (/^[a-z'-]$/i.test(e.key)) L.K.type(L, e.key); else if (e.key === 'Backspace') { e.preventDefault(); L.K.erase(L); } return; }
     if (/^[1-9]$/.test(e.key) && L && L.K && L.K.key && this.can(L)) L.K.key(L, this, +e.key - 1);
@@ -891,7 +924,8 @@ class Paper {
   // ---------- what is said about a line ----------
   note(L, html, cls = '') { const n = $('.hq-n', L.el); if (!n || (!html && !n.innerHTML)) return; this.flow(() => { n.className = `hq-n ${cls}`; n.innerHTML = html ? `<p>${html}</p>` : ''; }); if (html) move(n.firstChild, [{ opacity: 0, transform: 'translate3d(0,-6px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60, fill: 'backwards' }); }
   under(html) { const u = $('.hq-u', this.w); if (!u) return; this.flow(() => { u.innerHTML = html; }); move(u.firstChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 480, fill: 'backwards' }); }
-  mineBtn(L) { return this.o.mine && L.said && L.K.mine && L.K.mine(L) ? ' <button class="hq-m" type="button" data-act="hw-mine">Я считаю, что верно</button>' : ''; }
+  // when the right one has been shown: what was wrong in one's own answer, or that it is right too
+  mineBtn(L) { return this.o.mine && L.st === 'bad' && L.said && L.K.mine && L.K.mine(L) ? ' <button class="hq-m" type="button" data-act="hw-mine">Разобрать мой ответ</button>' : ''; }
   // The button at the left of the head: help, and on a sheet that is only looked at the same once more. A finished sheet can be done anew where it does not count
   help() {
     const b = $('[data-act=hw-hint]', this.head), anew = this.fin && !this.o.final && !this.K.own, x = this.K.redo || (anew ? 'Ещё раз' : 'Подсказка');
@@ -899,7 +933,7 @@ class Paper {
     if (b.title === x) return;
     b.title = x;
     b.setAttribute('aria-label', x);
-    b.innerHTML = this.K.redo || anew ? IC.replay : IC.bulb;
+    b.innerHTML = this.K.sign ? this.K.sign() : this.K.redo || anew ? IC.replay : IC.bulb;
   }
   // help goes in steps: the rule, then something plainer, then a question of one's own
   hint() {
@@ -940,22 +974,72 @@ class Paper {
   }
 
   // ---------- the voice ----------
-  // The browser does not let its voice be measured, so the wave goes by the length of the text
-  say(v, rate = 0.94) {
+  // The phrase is said piece by piece (Say.parts). The wave goes by the letters: as fast as this voice has spoken before, put right at every word the browser
+  // tells of, and at the end of a piece it stands exactly there. v._at: the letter it has come to. rate: only for help, else the pace the button has set
+  say(v, rate, from) {
     if (!v) return;
-    const x = v.dataset.x, on = v.dataset.on === 'true', w = $('.on', v), quiet = () => { v.dataset.on = 'false'; $('.hv-b', v).setAttribute('aria-label', 'Послушать'); if (v._a) { v._a.cancel(); v._a = null; } };
-    for (const o of this.p.querySelectorAll('.hv')) if (o !== v && o._q) o._q();
-    v._q = quiet;
-    if (on && rate > 0.7) { Say.stop(); return quiet(); }
-    quiet();
-    const n = v._n = (v._n || 0) + 1, len = (x.length / 13.5 / rate + 0.35) * 1000;
-    Say.say(x, rate, () => { if (v._n === n) quiet(); }).then(ok => {
-      if (!v.isConnected || v._n !== n) return;
-      if (!ok) return this.read(v);
-      v.dataset.on = 'true';
-      $('.hv-b', v).setAttribute('aria-label', 'Остановить');
-      v._a = w.animate([{ clipPath: 'inset(-4px 100% -4px 0)' }, { clipPath: 'inset(-4px 0% -4px 0)' }], { duration: len, fill: 'forwards', easing: 'linear' });
-    });
+    if (rate) { this.pace(v, rate); from = 0; } else if (from == null && v.dataset.on === 'true') return this.hold(v);
+    for (const o of this.p.querySelectorAll('.hv')) if (o !== v && o.dataset.on === 'true') this.hold(o);
+    clearTimeout(v._t);
+    const x = v.dataset.x, r = v._r || 0.94, n = v._n = (v._n || 0) + 1, P = Say.parts(x, from == null ? v._at || 0 : from, r), here = () => v.isConnected && v._n === n;
+    if (!P.length) return;
+    let i = 0, a = P[0][0], t0 = 0, k = 0, on = false, was = 0;
+    v._w = v._at = a;
+    const step = now => {
+      if (!here()) return;
+      if (on) v._at = Math.max(v._at, Math.min(P[i][1], a + (now - t0) * k));
+      // a correction is a glide too
+      v._w += (v._at - v._w) * Math.min(1, (now - (was || now)) / 110);
+      was = now;
+      this.wave(v, v._w / x.length);
+      requestAnimationFrame(step);
+    };
+    const next = () => {
+      const [s, e] = P[i];
+      let t = 0;
+      Say.say(x.slice(s, e), r, full => {
+        if (!here()) return;
+        if (!full) return this.hold(v);
+        if (t) Say.learn(e - s, (performance.now() - t) / 1000, r);
+        on = false;
+        v._at = e;
+        if (++i < P.length) return next();
+        this.hold(v);
+        v._at = 0;
+        this.wave(v, 1, true);
+        v._t = setTimeout(() => { if (v.isConnected && v.dataset.on !== 'true' && !v._at) this.wave(v, 0, true); }, 900);
+      }, c => { const w = performance.now(); if (!here() || !on) return; a = s + c; t0 = w; if (c > 12) k = c / (w - t); }).then(ok => {
+        if (!here()) return;
+        if (!ok) { this.hold(v); return this.read(v); }
+        a = s; t = t0 = performance.now(); k = Say.speed(r) / 1000; on = true;
+        v.dataset.on = 'true';
+        $('.hv-b', v).setAttribute('aria-label', 'Пауза');
+      });
+    };
+    next();
+    requestAnimationFrame(step);
+  }
+  // it stops where it is and goes on from the beginning of that word
+  hold(v) {
+    const on = v.dataset.on === 'true';
+    v._n = (v._n || 0) + 1;
+    v.dataset.on = 'false';
+    if (on) Say.stop();
+    v._at = this.wordAt(v, v._at || 0);
+    $('.hv-b', v).setAttribute('aria-label', 'Послушать');
+  }
+  wordAt(v, i) { const x = v.dataset.x; return x.lastIndexOf(' ', Math.min(Math.max(0, Math.round(i)), x.length - 2)) + 1; }
+  wave(v, k, jump) { const w = $('.hv-w', v), o = $('.on', w), p = Math.round(k * 100); o.style.transition = jump ? 'clip-path .3s' : 'none'; o.style.clipPath = `inset(-4px ${(100 - k * 100).toFixed(2)}% -4px 0)`; if (w.getAttribute('aria-valuenow') !== String(p)) w.setAttribute('aria-valuenow', p); }
+  pace(v, rate) { v._r = rate; $('.hv-s', v).setAttribute('aria-pressed', String(rate < 0.7)); }
+  // the wave is touched or drawn along: it sounds from the word that is there
+  seek(w, e) {
+    const v = w.closest('.hv'), on = v.dataset.on === 'true', len = v.dataset.x.length, at = y => { const r = w.getBoundingClientRect(); return Math.max(0, Math.min(1, (y.clientX - r.left) / r.width)); };
+    const go = y => { if (y.pointerId === e.pointerId) this.wave(v, at(y)); }, end = y => { if (y.pointerId !== e.pointerId) return; for (const [k, f] of [['pointermove', go], ['pointerup', end], ['pointercancel', end]]) w.removeEventListener(k, f); if (y.type === 'pointerup') this.say(v, 0, this.wordAt(v, at(y) * len)); else { this.wave(v, (v._at || 0) / len, true); if (on) this.say(v); } };
+    if (on) this.hold(v);
+    clearTimeout(v._t);
+    try { w.setPointerCapture(e.pointerId); } catch {}
+    for (const [k, f] of [['pointermove', go], ['pointerup', end], ['pointercancel', end]]) w.addEventListener(k, f);
+    go(e);
   }
   // a device without voices shows the phrase for a moment: it is written from memory
   read(v) { let m = v.nextElementSibling; if (!m || !m.classList.contains('hv-t')) { this.flow(() => v.insertAdjacentHTML('afterend', `<p class="hv-t" lang="en">${esc(v.dataset.x)}</p>`)); m = v.nextElementSibling; } m.classList.remove('gone'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.add('gone'), 1200 + v.dataset.x.length * 75); }
@@ -1077,8 +1161,8 @@ Object.assign(ACT, {
   'hw-list'() { if (paperNow && paperNow.tasks.length && !paperNow.over) paperNow.menu(); },
   'hw-x'() { if (paperNow) paperNow.o.close(paperNow); },
   'hw-say'(b) { if (paperNow) paperNow.say(b.closest('.hv')); },
-  'hw-tr'(b) { const p = paperNow && paperNow.el.contains(b) ? paperNow : null; if (!store.get('rusign', 0)) store.set('rusign', 1); if (ruTurn(b, p ? f => p.flow(f) : undefined) && p && !p.S) setTimeout(() => { if (b.isConnected) p.see(b); }, 460); },
-  'hw-slow'(b) { if (paperNow) paperNow.say(b.closest('.hv'), 0.62); },
+  'hw-tr'(b) { const p = paperNow && paperNow.el.contains(b) ? paperNow : null; if (ruTurn(b, p ? f => p.flow(f) : undefined) && p && !p.S) setTimeout(() => { if (b.isConnected) p.see(b); }, 460); },
+  'hw-slow'(b) { const p = paperNow, v = b.closest('.hv'); if (!p) return; p.pace(v, v._r < 0.7 ? 0.94 : 0.62); p.say(v, 0, p.wordAt(v, v._at || 0)); },
   'hw-ask'(b) { const p = paperNow; if (!p) return; const el = b.closest('.hq'), L = p.whole || p.L.find(x => x.el === el); if (L) p.askOne({ el }, L); },
   'hw-mine'(b) { const p = paperNow, el = b.closest('.hq'), L = p && p.L.find(x => x.el === el); if (L && p.o.mine) p.o.mine(p, L); }
 });

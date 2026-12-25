@@ -92,6 +92,69 @@ not I've been knowing her for ages. > I*'ve known* her for ages.; How long do yo
 x I'm here since Tuesday.=I've been here since Tuesday.
 x She's been writing three books.=She's written three books.|She has written three books.
 & What have you been putting off, and why? | Catch up with an old friend: news and results of the last year. | What has been annoying you lately?
+@impress
+~ How long do you need to judge a person? | What do people think of you at first?
+# Впечатление – это не факт: come across as
+turn кажется уверенным > *comes across as* confident; производит впечатление > *gives the impression of* being shy; на вид > *seems* distant *at first*
+**He is cold** – приговор, **he comes across as cold** – впечатление.
+> Опиши, каким тебя видят при первой встрече и каков ты на деле.
+? She comes [across|over to|through] as rude, but she's just shy.=Она кажется грубой, но она просто стесняется.
+? He gave the impression [of|that|to] knowing everybody.=Создавалось впечатление, что он знает всех.
+# Составные слова рисуют характер одним штрихом
+turn лёгкий в общении > easy-*going*; открытый новому > open-*minded*; вспыльчивый > short-*tempered*; самоуверенный > big-*headed*
+> Опиши четырёх знакомых четырьмя такими словами.
+? Don't argue with him, he's very [short-tempered|open-minded|easy-going].=Не спорь с ним, он очень вспыльчивый.
+? My grandmother is surprisingly [open-minded|open-mind|mind-opened]: she'll try anything.=Бабушка на удивление открыта новому: готова попробовать что угодно.
+# Мнение меняется: warm to, turn out
+talk A: *What did you make of* Sam? | B: *At first* I found him arrogant. | A: And now? | B: *I've warmed to him.* He's hilarious.
+= – Как тебе Сэм? – Сначала показался высокомерным. – А теперь? – Он начал мне нравиться. Он уморительный.
+> Расскажи о человеке, о котором твоё мнение изменилось.
+? He [turned out|turned up|turned over] to be a great friend.=Он оказался отличным другом.
+t Не суди книгу по обложке.=Don't judge a book by its cover.|You can't judge a book by its cover.
+x My first impression from her was wrong.=My first impression of her was wrong.
+& Tell me about a first impression that was completely wrong. | What do you notice first: voice, eyes or shoes? | How do you make a good impression online?
+@mystery
+~ Do you believe in coincidences? | What strange thing happened to you?
+# Странное начинают осторожно
+turn что-то не так > *There's something odd about* it.; клянусь > *I swear* I locked it.; необъяснимо > *There's no explanation for* it.
+> Начни странную историю так, чтобы стало не по себе.
+? There's something [strange|strangely|stranger of] about this photo.=Что-то странное в этой фотографии.
+? By sheer [coincidence|coincident|incident], we sat next to each other twice.=По чистому совпадению мы дважды сидели рядом.
+# Сомневаются вежливо
+talk A: The clock stopped when he died. | B: *Are you having me on?* | A: I swear! | B: *There must be* a logical explanation.
+= – Часы остановились, когда он умер. – Ты меня разыгрываешь? – Клянусь! – Должно быть логичное объяснение.
+> Преподаватель расскажет невероятное: усомнись три раза.
+? That sounds a bit [far-fetched|far-taken|long-fetched] to me.=По-моему, звучит неправдоподобно.
+? I find that hard to [believe|belief|believing].=В это трудно поверить.
+# Версии: might have, can't have, could have been
+scale It *must have been* the wind 90; It *could have been* a cat 50; It *can't have been* a ghost 5
+> Предложи четыре версии: ночью кто-то играл на пианино.
+? Someone might [have left|had left|leaving] the door open.=Возможно, кто-то оставил дверь открытой.
+t Это не могло быть совпадением.=It can't have been a coincidence.|It couldn't have been a coincidence.
+x It must to have been a dream.=It must have been a dream.
+& Tell me the strangest thing you have heard. | I tell you a mystery, you give three explanations. | Why do people love unsolved stories?
+@hard-q
+~ What question do you hate in interviews? | Can you talk about failure calmly?
+# История по схеме STAR
+turn *S*ituation > где и когда; *T*ask > что было нужно; *A*ction > твои шаги; *R*esult > чем кончилось
+Больше всего времени – на **Action**: там видно тебя.
+> Расскажи о трудном решении за минуту, по всем четырём шагам.
+? We were two weeks behind, so the team [suggested cutting|suggested to cut|suggest to cutting] one feature.=Мы отставали на две недели, и команда предложила отказаться от одной функции.
+? As a [result|resulting|final], we delivered on time.=В итоге мы сдали всё в срок.
+# О конфликте говорят без врагов
+talk A: *Tell me about a conflict* at work. | B: *We disagreed on* the budget. | A: *How did you handle it?* | B: *I suggested* we look at the data.
+= – Расскажите о конфликте. – Мы разошлись во мнениях о бюджете. – Как вы поступили? – Предложил взглянуть на данные.
+Не **he was wrong**, а **we disagreed on …**
+> Расскажи о конфликте так, чтобы никто не выглядел злодеем.
+? We didn't see eye to [eye|eyes|the eye] on the design.=Мы не сходились во взглядах на дизайн.
+? How did you [handle|hand|make] the situation?=Как вы справились с ситуацией?
+# Нужно время? Возьми его красиво
+turn подумать > *Let me think of* a good example.; честно > *To be honest*, I haven't faced that.; вывод > *What I took away from it was* …
+> Ответь на два неудобных вопроса, выиграв время.
+? What I took [away|off|out] from it was that people need clear rules.=Главный вывод для меня: людям нужны ясные правила.
+t Дайте мне минуту подумать.=Give me a minute to think.|Let me think for a minute.|Give me a moment to think.
+x I am very responsible person.=I'm a very responsible person.|I'm very responsible.
+& Tell me about a time you failed. | Why did you leave your last job? Make it honest and safe. | Ask me a question I won't expect.
 @narr
 ~ What is the best story you know about a journey? | Have you ever been completely lost? | How do you make a story exciting?
 # Четыре времени одной истории
@@ -207,6 +270,53 @@ not I like very much jazz. > I like jazz *very much*.; He drives very hardly. > 
 x I haven't seen him late.=I haven't seen him lately.
 x It is raining hardly, take an umbrella.=It is raining hard, take an umbrella.|It's raining hard, take an umbrella.
 & Give me the news of the week with an opinion word in every sentence. | What have you hardly ever done, and why? | Describe how somebody famous walks, talks and laughs.
+@journey
+~ What is the strangest place you've slept in? | Do you plan trips or improvise?
+# Чем кончилось: end up и -ing
+order We *planned* a hotel. > We *ended up* sleep*ing* at the airport.
+= Мы планировали отель. В итоге мы ночевали в аэропорту.
+**End up** – там, где не собирались.
+> Скажи о трёх планах, которые кончились совсем иначе.
+? We got lost and ended up [having|to have|have] dinner with strangers.=Мы заблудились и в итоге ужинали с незнакомыми людьми.
+? They missed the bus and ended [up|out|down] walking.=Они опоздали на автобус и в итоге пошли пешком.
+# So … that и such … that сгущают краски
+vs so: It was *so* hot *that* … | *so many* people *that* …; such: It was *such a* long queue *that* … | *such* bad weather *that* …
+**Such** – перед существительным, **so** – перед прилагательным.
+> Преувеличь три неприятности в дороге.
+? It was [such|so|very] a small room that we slept in turns.=Комната была такой маленькой, что мы спали по очереди.
+? The driver spoke [so|such|too] fast that nobody understood.=Водитель говорил так быстро, что никто не понял.
+# Герои дорог – незнакомцы
+talk A: *We were stuck* in the middle of nowhere. | B: *And then?* | A: *Out of the blue*, a farmer *gave us a lift*.
+= – Мы застряли в глуши. – А потом? – Откуда ни возьмись фермер – и подвёз нас.
+> Расскажи о незнакомце, который помог в дороге.
+? A stranger gave us a [lift|left|lifting] to the station.=Незнакомец подвёз нас до вокзала.
+t Мы были в глуши.=We were in the middle of nowhere.
+x It was so bad weather that we stayed in.=It was such bad weather that we stayed in.|The weather was so bad that we stayed in.
+& Tell me your best travel disaster. | What does bad luck on a trip teach you? | I start a journey story, you make it worse.
+@twist
+~ Do you like surprise endings? | Can you keep a secret?
+# Напряжение строят короткими фразами
+order She went in and saw a man *because the light was on*. > The light was on. *She froze.* Someone was there.
+= Она вошла и увидела мужчину, потому что горел свет. Горел свет. Она замерла. Там кто-то был.
+Чем страшнее, тем короче предложение.
+> Перескажи тремя короткими фразами минуту, когда было страшно.
+? She held her [breath|breathe|air] and listened.=Она затаила дыхание и прислушалась.
+? [Little|Few|Small] did he know that the box was empty.=Он и не подозревал, что коробка пуста.
+# Подсказку прячут на виду
+time .-4 «He never took off his gloves» {подсказка}; .-1 *That's when* she realised {разгадка}
+= Он никогда не снимал перчаток. И тут она поняла.
+Читатель должен подумать: «Да это же было сказано!»
+> Придумай финал и спрячь одну подсказку в начале.
+? It was [only when|only|when only] the lights came on that she understood.=Она поняла всё, лишь когда зажёгся свет.
+? And that's [when|then|than] he saw the second door.=И тут он увидел вторую дверь.
+# Диалог двигает историю
+talk A: You're late, Kate. | B: Late? *I've been here all night.* | A: *Then who* called me from the station?
+= – Ты опоздала, Кейт. – Опоздала? Я здесь всю ночь. – Тогда кто звонил мне с вокзала?
+> Придумай четыре реплики, которые заканчиваются сюрпризом.
+? «Who's there?» she [whispered|told|spoke].=«Кто там?» – прошептала она.
+t Все думали, что он мёртв.=Everyone thought he was dead.|Everybody thought he was dead.|Everyone thought that he was dead.
+x He turned out being her brother.=He turned out to be her brother.
+& Tell a story with a twist in two minutes. | I tell a story and stop: guess the ending. | Which film ending shocked you?
 @fut-perf
 ~ What will you have done by the end of today? | Will you have changed your job by 2030? | How many books will you have read by December?
 # Готово к сроку
@@ -278,7 +388,7 @@ order The plane *lands* at nine. > The plane [is due to] land at nine.
 = Самолёт садится в девять. По расписанию самолёт должен сесть в девять.
 «Должен» здесь – про график, а не про долг. Официально говорят и просто **is to**: **The president is to visit Rome**.
 > Сообщи новости вокзала: три поезда.
-? The new law is [due|about|up] to come into force on 1 March.=Новый закон должен вступить в силу 1 марта.
+? The new law is [due|verge|up] to come into force on 1 March.=Новый закон должен вступить в силу 1 марта.
 # Неизбежно: be bound to
 scale is bound to fail 98; is likely to fail 75; may well fail 60; is unlikely to fail 15
 **Bound to** – «обязательно, иначе и быть не может».
@@ -295,6 +405,69 @@ not It's about starting. > It's *about to start*.; He bounds to win. > He*'s bou
 x The show is due starting at eight.=The show is due to start at eight.
 x She is likely winning.=She is likely to win.|She's likely to win.
 & Read the news of next month: due to, likely to, bound to. | You are a sports commentator in the last minute of a final. | What is bound to change in your life, whether you like it or not?
+@climate
+~ Is the weather in your city changing? | What extreme weather have you seen?
+# Перемены описывают в процессе
+turn всё чаще > *are becoming more frequent*; всё суше > *is getting drier and drier*; растёт уровень моря > sea levels *are rising*
+> Скажи, что меняется в погоде твоего края.
+? Winters are getting [shorter and shorter|short and short|more short].=Зимы становятся всё короче.
+? Heatwaves are becoming more [frequent|frequently|often of].=Волны жары случаются всё чаще.
+# Причина и следствие
+turn приводит к > *lead to* floods; вызван > *be caused by* smoke; из-за > *due to* the drought; поэтому > *as a result*
+**Lead to** ведёт вперёд, **caused by** – назад.
+> Построй цепочку из трёх причин и следствий.
+? Cutting down forests [leads to|leads|is led to] floods.=Вырубка лесов приводит к наводнениям.
+? The fires were caused [by|from|of] the heat.=Пожары возникли из-за жары.
+# Решения обсуждают трезво
+talk A: *We need to cut emissions* now. | B: *Easier said than done.* | A: *What's the alternative?* | B: *Investing in* wind and trains.
+= – Надо сокращать выбросы прямо сейчас. – Легко сказать. – А какая альтернатива? – Вкладывать в ветер и поезда.
+> Предложи два решения и назови цену каждого.
+? We should [invest in|invest|invest on] solar power.=Нам стоит вкладывать в солнечную энергию.
+t Мы должны действовать, пока не поздно.=We must act before it's too late.|We have to act before it's too late.|We need to act before it's too late.
+x The temperature rose on two degrees.=The temperature rose by two degrees.|The temperature rose two degrees.
+& Explain climate change to a child in one minute. | Who should pay for it: people, companies or countries? | What would you give up for the climate?
+@risk
+~ What is the biggest risk you've taken? | Are you careful with money?
+# Риск живёт с глаголом take
+turn рискнуть > *take a risk*; попытать счастья > *take a chance on* it; перестраховаться > *play it safe*; поставить на карту > *put* it *at risk*
+> Расскажи, когда тебе стоило рискнуть, а когда – нет.
+? She took a [chance|luck|try] on an unknown writer.=Она рискнула и поставила на неизвестного писателя.
+? Let's play it [safe|safely|safety] and leave early.=Не будем рисковать и выедем пораньше.
+# Взвесить: Is it worth it?
+talk A: *Is it worth the risk?* | B: *What's the worst that could happen?* | A: We lose the money. | B: *And if we don't try?*
+= – Стоит ли рисковать? – Что самое плохое может случиться? – Потеряем деньги. – А если не попробуем?
+> Взвесь вслух: уйти с работы ради своего дела.
+? Is it worth [risking|to risk|risk] your health for a job?=Стоит ли рисковать здоровьем ради работы?
+? The [chances|chance|changes] are that nobody will notice.=Скорее всего, никто не заметит.
+# Смелость и безрассудство – разные слова
+turn продуманный риск > a *calculated risk*; безрассудный > *reckless*; отступить > *back out*; решиться > *go for it*
+> Назови по примеру: продуманный риск и безрассудство.
+? You can't back [out|up|off from] now. Everyone's waiting!=Отступать нельзя. Все ждут!
+t Кто не рискует, тот не выигрывает.=Nothing ventured, nothing gained.|No risk, no reward.
+x He risked to lose his job.=He risked losing his job.
+& Persuade me to take a risk, then to play it safe. | What risk do you regret not taking? | Are young people braver?
+@goals
+~ What do you want to finish this year? | Do deadlines help you?
+# Цель должна измеряться
+order We want to *improve* sales. > We want to increase sales *by 10% by June*.
+= Мы хотим улучшить продажи. Мы хотим поднять продажи на 10% к июню.
+Первое **by** – на сколько, второе – к какому сроку.
+> Сделай измеримыми три туманные цели.
+? We plan to cut costs [by|on|to the] five per cent.=Мы планируем снизить расходы на пять процентов.
+? How will we [measure|measurement|size] success?=Как мы измерим успех?
+# Срок: set, meet, miss, extend
+turn назначить > *set* a deadline; уложиться > *meet* it; сорвать > *miss* it; продлить > *extend* it
+> Расскажи о проекте со сроками: назначили, сорвали, продлили.
+? If we work together, we'll [meet|catch|reach at] the deadline.=Если поработаем вместе, уложимся в срок.
+? The client agreed to [extend|expand|longer] the deadline by a week.=Клиент согласился продлить срок на неделю.
+# Защити цель от вопроса «зачем»
+talk A: *Why is this a priority?* | B: *It has the biggest impact on* customers. | A: *Is it realistic?* | B: *Provided* we get help.
+= – Почему это важнее всего? – Это сильнее всего влияет на клиентов. – Это реально? – При условии, что нам помогут.
+> Защити свою цель перед строгим начальником.
+? It's doable, provided [that|if|what] we start now.=Это выполнимо при условии, что начнём сейчас.
+t Нам нужно расставить приоритеты.=We need to prioritise.|We need to set priorities.|We need to set our priorities.
+x We must to focus at the main thing.=We must focus on the main thing.
+& Set three goals for your next year and defend them. | I'm your boss: my goal for you is impossible. | What goal did you give up, and was it right?
 @cond
 ~ What do you do if you can't sleep? | What would make you change your country? | Would you lend me money, and on what conditions?
 # Три условия рядом
@@ -414,6 +587,48 @@ not I wish I would be rich. > I wish I *were* rich.; I wish you didn't said that
 x I wish I didn't sell my old car last year.=I wish I hadn't sold my old car last year.
 x I wish you can stay longer.=I wish you could stay longer.
 & Write your letter of regrets to yourself at eighteen. | What do you wish politicians, drivers and shop assistants would stop doing? | Would you rather people told you the truth or were kind?
+@survive
+~ Could you live in a forest for a week? | How do you behave in danger?
+# Чувство называют точно, а не «очень»
+turn very scared > *terrified*; very tired > *exhausted*; very surprised > *stunned*; very happy > *overjoyed*
+Со словом **terrified** не говорят **very**, только **absolutely**.
+> Опиши опасный момент без слова very.
+? After three days without food they were [absolutely|very|a bit] exhausted and couldn't walk.=После трёх дней без еды они совершенно выбились из сил и не могли идти.
+? She was [overjoyed|terrified|exhausted] to see the rescue boat.=Она была вне себя от радости, увидев спасательную лодку.
+# I'd do сейчас и I'd have done тогда
+vs сейчас: I*'d stay* calm. | I*'d look for* water.; тогда: I*'d have stayed* calm. | I *might have panicked*.
+> Поставь себя на место героя фильма: пять фраз.
+? Most people would have [given up|gave up|give up].=Большинство бы сдалось.
+? In that storm, I might [have died|died|had died].=В такую бурю недолго и погибнуть.
+# О пережитом спрашивают бережно
+talk A: *What was going through your mind?* | B: *All I could think of was* my kids. | A: *How did you cope?* | B: *One hour at a time.*
+= – О чём вы думали? – Только о детях. – Как вы справились? – Проживала час за часом.
+> Возьми интервью у того, кто потерялся в горах.
+? All I could think [of|to|on] was water.=Все мысли были только о воде.
+t Они выжили благодаря удаче.=They survived thanks to luck.|They survived thanks to good luck.|They survived because of luck.
+x She couldn't cope from the fear.=She couldn't cope with the fear.
+& You are lost in the mountains with me: what do we do? | Choose five things for a desert island and defend them. | What gives people strength in the worst moments?
+@regret
+~ Do you look back a lot? | What do old people regret?
+# Сожаление: wish, if only, should have
+turn жаль, не поехали > I *wish we'd gone*.; если бы только > *If only* we had known.; надо было > We *should have* listened.
+> Озвучь три типичных сожаления людей в семьдесят лет.
+? I wish we [had spent|spent|have spent] more time together back then.=Жаль, что тогда мы так мало времени проводили вместе.
+? People often regret not [saying|to say|say] «I love you».=Люди часто жалеют, что не говорили «я тебя люблю».
+# Утешить – не значит спорить
+talk A: I've wasted ten years. | B: *Don't be so hard on yourself.* | A: I should have left. | B: *You did the best you could* at the time.
+= – Десять лет потеряно. – Не будь к себе так строг. – Надо было уйти. – Ты сделал всё, что мог тогда.
+> Утешь друга, который жалеет о выборе профессии.
+? There's no point in [blaming|to blame|blame] yourself.=Нет смысла себя винить.
+? You did the best you [could|can do|should].=Ты сделал всё, что в твоих силах.
+# Другой взгляд: in hindsight, on the bright side
+turn задним умом > *In hindsight*, it's obvious.; есть и хорошее > *On the bright side*, you're free.; ещё не поздно > *It's never too late to* start.
+> Найди светлую сторону в трёх неудачах.
+? [On|In|At] the bright side, we saved some money.=Зато мы сэкономили.
+? It's no use [crying|to cry|cry] over spilt milk.=Слезами горю не поможешь.
+t Никогда не поздно измениться.=It's never too late to change.
+x I regret about that decision.=I regret that decision.|I regret making that decision.
+& Comfort me: I didn't take a great job. | What will you never regret? | Is it better to regret what you did or what you didn't do?
 @whether
 ~ Do you go running whether it rains or not? | Would you do your job even if you didn't need money? | What do you do only if somebody asks you?
 # Будет или не будет – всё равно
@@ -561,6 +776,50 @@ not You look tiredly. > You look *tired*.; It looks like old. > It looks *old*.;
 x The music sounds beautifully.=The music sounds beautiful.
 x It looks if it's going to rain.=It looks as if it's going to rain.|It looks like it's going to rain.|It looks as though it's going to rain.
 & Take me to a market in your city through all five senses. | Describe a person who acts as if he owned the world. | Close your eyes: what do you hear, smell and feel right now?
+@argue
+~ Do you argue loudly or quietly? | Who says sorry first in your family?
+# Говори о себе: I feel … when
+order *You never* listen to me! > *I feel* ignored *when* you look at your phone.
+= Ты никогда меня не слушаешь! Мне обидно, когда ты смотришь в телефон.
+**You never** зовёт к бою, **I feel** – к разговору.
+> Переделай три упрёка в фразы с I feel.
+? I feel hurt [when|what|that when] you laugh at my ideas.=Мне больно, когда ты смеёшься над моими идеями.
+? Let's not [argue|to argue|arguing] in front of the kids.=Давай не будем ссориться при детях.
+# Остудить спор
+turn выдохнем > *Let's take a break.*; дело не в этом > *That's not the point.*; слышу тебя > *I hear you.*; не начинай > *Let's not go there.*
+> Преподаватель сердится: остуди спор тремя фразами.
+? You're missing the [point|dot|meaning of]. It isn't about money.=Ты не понимаешь сути. Дело не в деньгах.
+? Calm [down|off|out] and tell me what happened.=Успокойся и расскажи, что случилось.
+# Компромисс: meet halfway
+talk A: *Can we meet halfway?* | B: *What do you have in mind?* | A: Your mum in June, the sea in July. | B: *I can live with that.*
+= – Найдём середину? – Что ты предлагаешь? – В июне – к твоей маме, в июле – на море. – Меня устраивает.
+> Договорись, кто сколько времени проводит в телефоне.
+? Let's meet [halfway|half the way|middle]: you cook, I wash up.=Давай уступим оба: ты готовишь, я мою посуду.
+? They've finally made [up|on|down]. It took a week.=Они наконец помирились. Ушла неделя.
+t Давай забудем об этом.=Let's forget about it.|Let's forget it.
+x I was argue with my brother.=I was arguing with my brother.|I argued with my brother.
+& We share a flat and I never clean: talk to me. | Tell me about the silliest row you've had. | Is it healthy to argue?
+@body
+~ Do you talk with your hands? | Can you tell when someone is lying?
+# Жесты – это глагол и часть тела
+turn скрестить руки > *fold* your arms; пожать плечами > *shrug* your shoulders; кивнуть > *nod* your head; закатить глаза > *roll* your eyes
+Часть тела – всегда с **your, his, her**.
+> Покажи жест, назови его и скажи, что он значит.
+? She [shrugged|nodded|folded] her shoulders: «I don't know».=Она пожала плечами: «Не знаю».
+? He rolled [his|the|–] eyes and walked out.=Он закатил глаза и вышел.
+# Что жест значит: догадка, а не приговор
+turn скучает? > *It might mean* he's bored.; похоже > *It's a sign of* stress.; избегает взгляда > He *avoids eye contact*.
+> Дай по два объяснения трём жестам.
+? Biting your nails is often a sign [of|for|to] stress.=Привычка грызть ногти часто говорит о стрессе.
+? He avoided eye [contact|look|touch] all evening.=Весь вечер он избегал смотреть в глаза.
+# Один жест – разный смысл
+talk A: I gave a *thumbs up* and he got angry! | B: *In some places* it's rude. | A: *I had no idea!* | B: *When in doubt, just smile.*
+= – Я показал большой палец, а он рассердился! – Кое-где это грубость. – Я и не знал! – Не уверен – просто улыбнись.
+> Расскажи о жесте, который за границей поймут не так.
+? She [leaned|bowed|fell] forward to hear him better.=Она наклонилась вперёд, чтобы лучше его слышать.
+? He was nervous: he couldn't stop [tapping|to tap|tap] his foot.=Он нервничал: нога всё время отбивала ритм.
+t Он пожал мне руку.=He shook my hand.|He shook hands with me.
+& Describe how someone sits, and I'll guess the mood. | How should you sit at an interview? | Which Russian gestures do foreigners not understand?
 @allowed
 ~ What weren't you allowed to do at school? | Were you supposed to do anything yesterday that you didn't? | What will you be able to do after retirement?
 # Было можно
@@ -591,6 +850,28 @@ not We didn't allowed to talk. > We *weren't* allowed to talk.; I was suppose to
 x It's supposed raining tomorrow.=It's supposed to rain tomorrow.
 x My parents didn't let me to watch TV.=My parents didn't let me watch TV.
 & Compare the rules of your childhood with the rules children have now. | Tell me about a day when nothing happened as it was supposed to. | You run a school: what will students be allowed to do?
+@photo-talk
+~ Do you notice details in pictures? | Can you talk for a minute without stopping?
+# Сначала общее, потом разное
+turn общее > *Both* photos show people waiting.; разное > *whereas* in the second …; похоже > They're *similar in that* …
+**Whereas** ставит две картины рядом: «тогда как».
+> Сравни две любые фотографии: одно общее, два отличия.
+? [Both|Each|Two of] pictures show people at work.=На обеих картинках люди работают.
+? The first man is alone, [whereas|despite|which] the second is with friends.=Первый мужчина один, тогда как второй – с друзьями.
+# Догадки о чувствах дают баллы
+turn похоже > They *look as if* they're lost.; возможно > They *might be* waiting.; кажется > She *seems* worried.
+**Look** + прилагательное, **look as if** + фраза.
+> Угадай, что чувствуют люди на фото и почему.
+? He looks as [if|that|like] he hasn't slept.=У него такой вид, будто он не спал.
+? She looks [tired|tiredly|as tired]. Perhaps it's late.=Она выглядит уставшей. Наверное, уже поздно.
+# Минута: ответь на вопрос картинки
+talk A: *Why might* they be there? | B: *I'd imagine* they've missed a train. | A: *Which would you prefer?* | B: The second. *It's far less* stressful.
+= – Почему они там? – Полагаю, опоздали на поезд. – Что бы вы предпочли? – Второе. Там гораздо спокойнее.
+> Говори минуту: общее, разное, догадка, твой выбор.
+? I'd [imagine|image|picture of] it's quite cold there.=Полагаю, там довольно холодно.
+t На втором плане видно здание.=In the background you can see a building.|You can see a building in the background.|There's a building in the background.
+x In the both photos there are children.=In both photos there are children.|There are children in both photos.
+& Compare a city morning and a village morning for one minute. | Describe a photo that matters to you. | I say what I see: ask me why.
 @passive
 ~ What do you hate being asked? | What might be invented in the next ten years? | Is anything being repaired near your home?
 # Любое время – меняется только be
@@ -681,6 +962,69 @@ not I had cut my hair at Leo's. > I *had my hair cut* at Leo's.; We had painted 
 x Where do you have your suits make?=Where do you have your suits made?
 x I need to have repaired my phone.=I need to have my phone repaired.
 & You've inherited an old castle: what will you have done first? | What services do you pay for, and which could you do yourself? | Tell me about a time you had something stolen or broken.
+@justice
+~ Do you watch court dramas? | Is prison a good idea?
+# Путь дела: arrest, charge, trial, sentence
+turn арестовать > *be arrested*; обвинить > *be charged with* theft; признать виновным > *be found guilty of* it; приговор > *be sentenced to* a year
+Почти всё в пассиве: важнее, что с человеком сделали.
+> Расскажи любое громкое дело этими глаголами.
+? He was charged [with|of|for] fraud.=Ему предъявили обвинение в мошенничестве.
+? She was found [guilty|guilt|blame] of theft.=Её признали виновной в краже.
+# Наказание по мере вины
+turn штраф > a *fine*; общественные работы > *community service*; условный срок > a *suspended sentence*; пожизненно > *life in prison*
+> Выбери наказание: граффити, взлом сайта, пьяный водитель.
+? He got a £200 [fine|prize|price] for speeding.=Его оштрафовали на двести фунтов за превышение скорости.
+? The painter had to do community [service|work-time|serving] in a park.=Художнику назначили общественные работы в парке.
+# О приговоре спорят
+talk A: Two years for stealing bread? *That's harsh.* | B: *The law is the law.* | A: *But he was hungry.* | B: True. *That should count.*
+= – Два года за кражу хлеба? Сурово. – Закон есть закон. – Но он был голоден. – Верно. Это надо учесть.
+> Защити человека, который украл лекарство для ребёнка.
+? The punishment should fit the [crime|steal|guilty].=Наказание должно соответствовать преступлению.
+? He got away [with|from|off] it: nobody was ever punished.=Ему всё сошло с рук: никого так и не наказали.
+t Она невиновна.=She's innocent.|She is innocent.|She's not guilty.|She isn't guilty.
+& You are the judge: decide a case I tell you. | Does punishment change people? | Is a rule always fair?
+@fake
+~ How do you check a story? | Have you ever shared something false?
+# Слово новости выдаёт её цвет
+vs нейтрально: a *protest* | he *said* | a *rise* in prices; с эмоцией: a *riot* | he *claimed* | prices *soared*
+> Перескажи одну новость дважды: спокойно и с паникой.
+? Which word is neutral: [said|bragged|screamed]?=Какое слово нейтральное?
+? «Prices soar» sounds more [dramatic|neutral|calm] than «prices rise».=«Prices soar» звучит драматичнее, чем «prices rise».
+# Проверь источник
+turn кто пишет? > *Who's behind* it?; откуда? > *What's the source?*; предвзято > It's *biased*.; вырвано > It's *taken out of context*.
+> Проверь новость преподавателя четырьмя вопросами.
+? The quote was taken out of [context|content|text].=Цитату вырвали из контекста.
+? The site is [biased|bias|biasing]: it only shows one side.=Сайт предвзят: он показывает только одну сторону.
+# Как расходится слух
+talk A: *It's all over the internet!* | B: *That doesn't make it true.* | A: But thousands *shared* it. | B: *Did any of them check?*
+= – Об этом весь интернет! – Это не значит, что это правда. – Но поделились тысячи. – А проверил хоть кто-то?
+> Отговори друга, который хочет переслать страшную новость.
+? The video [went|did|made] viral in an hour.=Видео разлетелось за час.
+? Take it with a pinch of [salt|sugar|sand].=Не принимай это на веру.
+t Не верь всему, что видишь.=Don't believe everything you see.
+x The news were fake.=The news was fake.
+& I tell you three news stories: which is fake? | Should people be punished for fake news? | How would you teach a child to check facts?
+@repair
+~ What is broken in your home? | Can you fix things yourself?
+# Чинишь не ты – have it fixed
+vs сам: I *fixed* the tap.; не сам: I *had* the tap *fixed*. | I *got* the car *repaired*.
+Порядок: **have** + вещь + третья форма.
+> Назови три вещи, которые ты чинишь сам, и три, которые отдаёшь.
+? I need to have my watch [repaired|repair|repairing].=Мне нужно отдать часы в ремонт.
+? We're having the roof [fixed|fix|fixing] next week.=На следующей неделе нам чинят крышу.
+# Договориться о цене и сроке
+talk A: *How much would it cost?* | B: *Roughly* eighty pounds. | A: *Does that include parts?* | B: Yes. *It'll be ready by* Friday.
+= – Сколько это будет стоить? – Примерно восемьдесят фунтов. – Детали входят? – Да. Будет готово к пятнице.
+> Договорись с мастером: цена, детали, срок, гарантия.
+? Could you give me an [estimate|estimation of|appreciate]?=Можете назвать примерную цену?
+? [Roughly|Rough|Exact] speaking, it's two days' work.=Грубо говоря, здесь работы на два дня.
+# Работа сделана плохо
+turn опять течёт > It's *leaking again*.; доделать > *finish the job*; за свой счёт > *at your own expense*; гарантия > It's *under guarantee*.
+> Мастер ушёл, а кран течёт: позвони ему спокойно и твёрдо.
+? It's still [under|on|in] guarantee, so I won't pay.=Он ещё на гарантии, поэтому платить я не стану.
+t Он снова сломался.=It's broken again.|It has broken again.|It broke again.|It's broken down again.
+x I cut my hair at the hairdresser's yesterday; Leo did it.=I had my hair cut at the hairdresser's yesterday; Leo did it.|I got my hair cut at the hairdresser's yesterday; Leo did it.
+& Call a plumber: there is water everywhere. | You are the plumber and you are late. | Repair it or buy a new one: what do you usually do?
 @rep-verbs
 ~ What did your friend suggest doing at the weekend? | Has anyone ever accused you of lying? | What do people always warn you about?
 # Один глагол вместо фразы
@@ -766,6 +1110,72 @@ not I regret to lie to her. > I regret *lying* to her.; Stop to shout! > Stop *s
 x Do you remember to meet me in Prague last year?=Do you remember meeting me in Prague last year?
 x I would like going home now.=I would like to go home now.|I'd like to go home now.
 & What will you always remember doing with your grandparents? | Write a polite official letter aloud: We regret to … | What does being successful mean to you?
+@deal
+~ Are you good at bargaining? | What did you last negotiate?
+# Условие вместо «нет»
+order We *can't* lower the price. > We *could* lower the price *if* you ordered more.
+= Мы не можем снизить цену. Мы могли бы снизить цену, если бы вы заказали больше.
+Прошедшее после **if** оставляет дверь открытой.
+> Преврати три отказа в условия.
+? We could deliver sooner if you [paid|will pay|would pay] in advance.=Мы могли бы доставить раньше, если бы вы заплатили вперёд.
+? I'd be willing [to sign|sign|signing] today if you include delivery.=Я готов подписать сегодня, если вы включите доставку.
+# Открыть, торговаться, закрыть
+talk A: *We were thinking of* 900. | B: *That's more than we expected.* | A: *What would work for you?* | B: 800, *and we have a deal.*
+= – Мы думали о девятистах. – Это больше, чем мы ожидали. – Что вас устроит? – Восемьсот, и по рукам.
+> Продай преподавателю партию кофе и не уступи больше 10%.
+? What did you have in [mind|head|thought]?=Что вы имели в виду?
+? If you order today, we have a [deal|dealing|contracting]!=Если закажете сегодня, по рукам!
+# Уступка всегда что-то стоит
+turn уступить > *make a concession*; взамен > *in return*; последнее слово > *our final offer*; обдумаем > *Let us sleep on it.*
+> Уступи в сроке, но попроси что-нибудь взамен.
+? We'll wait, but we'd like a discount in [return|back|change to].=Мы подождём, но взамен хотим скидку.
+? This is our final [offer|proposal of|order].=Это наше последнее предложение.
+t Нам нужно найти компромисс.=We need to find a compromise.|We need to reach a compromise.
+x We are agree with your conditions.=We agree to your terms.|We agree with your conditions.|We agree to your conditions.
+& Sell me your phone: I want half the price. | We share an office: negotiate who gets the window. | When is it better to walk away?
+@music
+~ What did you listen to today? | Which song do you know by heart?
+# Музыка и память: take me back
+turn возвращает в детство > *takes me back to* my childhood; напоминает о > *reminds me of* you; мурашки > *gives me goosebumps*; прилипла > *is stuck in my head*
+> Назови по песне на каждую из этих фраз.
+? This tune reminds me [of|about|to] our wedding.=Эта мелодия напоминает мне о нашей свадьбе.
+? That song always gives me [goosebumps|goose skins|goosebones].=От этой песни у меня всегда мурашки.
+# Вкус объясняют, а не навязывают
+talk A: *What are you into?* | B: Jazz, *mostly*. | A: Really? *It doesn't do anything for me.* | B: *It grew on me.* Try Nina Simone.
+= – Что ты слушаешь? – В основном джаз. – Правда? Меня он не трогает. – Я тоже полюбил его не сразу. Послушай Нину Симон.
+> Объясни, что тебе в музыке нравится, а что не трогает.
+? The album [grew|raised|got up] on me after a few weeks.=Через пару недель альбом мне полюбился.
+? I'm really [into|onto|in to it] folk music at the moment.=Сейчас я увлекаюсь народной музыкой.
+# О концерте: live, encore, atmosphere
+turn вживую > see them *live*; на бис > an *encore*; атмосфера > the *atmosphere was electric*; распродано > *sold out*
+**Live** здесь читается «лайв».
+> Опиши концерт так, чтобы стало завидно.
+? I've never seen them [live|alive|life].=Мне ни разу не довелось слышать их вживую.
+? The tickets were sold [out|off|up to] in ten minutes.=Билеты раскупили за десять минут.
+t Музыка помогает мне сосредоточиться.=Music helps me concentrate.|Music helps me to concentrate.|Music helps me focus.|Music helps me to focus.
+x I like to listen music when I cook.=I like to listen to music when I cook.|I like listening to music when I cook.
+& Choose three songs that tell your life story. | Can music change your mood? Give an example. | Is there bad music, or only bad taste?
+@sleep
+~ How did you sleep last night? | Are you a morning person?
+# Как спится: слова ночи
+turn провалиться в сон > *drop off*; проспать > *oversleep*; как убитый > *sleep like a log*; ворочаться > *toss and turn*
+> Опиши свою лучшую и худшую ночь за неделю.
+? I didn't hear the storm. I slept like a [log|stone wall|dog's].=Грозы не слышно было совсем: сплю как убитый.
+? She [overslept|slept over|oversleeped] and missed the exam.=Она проспала и пропустила экзамен.
+# Привычки: can't without, unless, used to
+talk A: *I can't function without* coffee. | B: *Have you tried* going to bed earlier? | A: *I only* fall asleep *after* two. | B: *That explains* the coffee!
+= – Без кофе я не человек. – Ложиться раньше не пробовал? – Засыпаю только после двух. – Тогда с кофе всё ясно!
+> Дай «сове» три совета, как стать «жаворонком».
+? I can't sleep [unless|without|except] the window is open.=Я не могу спать, если окно закрыто.
+? A short [nap|sleeping|dream] after lunch does wonders.=Короткий сон после обеда творит чудеса.
+# О науке сна говорят осторожно
+turn исследования показывают > *Studies suggest that* …; как правило > *on average*; недосып > *lack of sleep*; связан с > *is linked to*
+> Расскажи два факта о сне, начиная с Studies suggest.
+? Lack of sleep is linked [to|for|on] poor memory.=Недосып связывают с плохой памятью.
+? [On|In|At] average, adults need seven to nine hours.=В среднем взрослым нужно от семи до девяти часов.
+t Я обычно засыпаю за пять минут.=I usually fall asleep in five minutes.|I usually fall asleep within five minutes.
+x I saw a strange dream.=I had a strange dream.
+& Describe your perfect evening before sleep. | Should the working day start at ten? | Tell me a dream you still remember.
 @that-cl
 ~ Who could convince you to change your job? | What would you never recommend to a friend? | What were you last congratulated on?
 # Убедить: что или сделать
@@ -917,6 +1327,50 @@ not What I want it's sleep. > What I want *is* sleep.; It was Leo which called. 
 x What I need are you to listen.=What I need is for you to listen.|What I need is you to listen.
 x It is because of you what we lost.=It is because of you that we lost.|It's because of you that we lost.
 & What is it about your country that foreigners don't understand? | Complain about a product: The thing is, … What annoys me is … | What did you do when you got your first pay?
+@ads
+~ Which advert do you remember? | Do adverts work on you?
+# Приёмы рекламы имеют имена
+turn слоган > a *catchy slogan*; отзыв звезды > a *celebrity endorsement*; мелкий шрифт > the *small print*; бесплатно > *no strings attached*
+> Разбери рекламу, которая тебя раздражает.
+? Always read the small [print|letters of|writing down].=Всегда читай мелкий шрифт.
+? It's a very [catchy|catching|caught] tune. I can't stop singing it.=Очень прилипчивая мелодия. Не могу перестать её петь.
+# Обещание и правда: claim to
+order The cream *makes* you younger. > The cream *claims to* make you younger.
+= Крем делает моложе. Уверяют, что крем делает моложе.
+**Claim** значит «утверждать» – и намекает, что верить рано.
+> Перескажи три рекламных обещания с claims to.
+? The drink claims [to give|giving|give] you energy for ten hours.=Уверяют, что напиток даёт энергию на десять часов.
+? The advert is [misleading|misled|mislead]: the real burger is tiny.=Реклама вводит в заблуждение: на деле бургер крошечный.
+# Кому и зачем: be aimed at, appeal to
+talk A: *Who is it aimed at?* | B: Tired parents. | A: *How does it get their attention?* | B: *It plays on* guilt.
+= – На кого это рассчитано? – На уставших родителей. – Чем цепляет? – Играет на чувстве вины.
+> Опиши одну рекламу: кому, чем цепляет, работает ли.
+? The campaign is aimed [at|on|to] teenagers.=Кампания рассчитана на подростков.
+? Bright colours appeal [to|for|at] children.=Яркие цвета нравятся детям.
+t Не верь рекламе.=Don't believe the adverts.|Don't trust adverts.|Don't trust advertising.|Don't believe adverts.|Don't believe advertising.
+x They advertise about a new car.=They're advertising a new car.|They advertise a new car.
+& Sell me a glass of water in one minute. | Describe an advert, I guess the product. | Should advertising to children be banned?
+@startup
+~ Have you ever had a business idea? | Would you quit your job for it?
+# Идея в одной фразе: для кого и от какой боли
+parts We help: что делаем; busy parents: кому; cook at home: что получают; in ten minutes: чем лучше
+> Собери такую фразу для трёх разных дел.
+? Our app is aimed at people who hate [cooking|to cooking|cook].=Наше приложение для тех, кто терпеть не может готовить.
+? There's a [gap|hole|space free] in the market for this.=На рынке есть свободная ниша для этого.
+# Деньги дела: слова, без которых никуда
+turn вложения > *investment*; окупиться > *break even*; прибыль > *make a profit*; прогореть > *go under*
+> Расскажи историю кафе: открылось, вышло в ноль, выросло.
+? We hope to break [even|equal|zero] by next spring.=Мы надеемся выйти в ноль к следующей весне.
+? Half of new cafés go [under|down to|below] in the first three years.=Половина новых кафе закрывается за первые три года.
+# Инвестор бьёт в слабое место
+talk A: *What makes you different?* | B: We deliver in ten minutes. | A: *What if* a giant copies you? | B: *By then*, we'll know our customers.
+= – Чем вы отличаетесь? – Доставляем за десять минут. – А если вас скопирует гигант? – К тому времени мы будем знать своих клиентов.
+> Защити свою идею от трёх злых вопросов.
+? What sets you [apart|separate|aside from] from the others?=Что отличает вас от других?
+? They [set up|set on|put on] the company in a garage.=Они основали компанию в гараже.
+t Риск того стоил.=The risk was worth it.|It was worth the risk.
+x We made a big profit on last year.=We made a big profit last year.
+& Pitch me an idea in one minute. | I'm an investor and I don't believe you. | Why do most new businesses fail?
 @the-moment
 ~ What do you do the moment you wake up? | Now that winter is here, what do you miss? | Once you start a series, can you stop?
 # Как только – четыре способа
@@ -1065,6 +1519,48 @@ not wrongunderstand > *mis*understand; childship > child*hood*; I overslept my s
 x The restaurant undercharged us: we paid twice too much.=The restaurant overcharged us: we paid twice too much.
 x The room was overcrowd.=The room was overcrowded.
 & What is overrated and what is underrated in life? | Tell me about a misunderstanding that caused trouble. | How has your neighbourhood changed since your childhood?
+@city
+~ What annoys you in your city? | Would you live without a car?
+# Болезни большого города
+turn пробки > *congestion*; тесно > *overcrowding*; жильё не по карману > *unaffordable housing*; спальный район > the *suburbs*
+> Назови три болезни своего города и худшую из них.
+? [Housing|Houses|House] has become unaffordable for young families.=Жильё стало недоступным для молодых семей.
+? The [outskirts|outsides|out-city] of the city are growing fast.=Окраины города быстро растут.
+# Решение и его побочный эффект
+talk A: *They should ban* cars in the centre. | B: *That would only move* the problem. | A: *Not if* they build trams. | B: *Who's going to pay for* it?
+= – Надо запретить машины в центре. – Это лишь сдвинет проблему. – Нет, если построить трамваи. – А кто за это заплатит?
+> Предложи решение, назови его минус и ответь на него.
+? They're planning to turn the car park [into|in|to be] a garden.=Парковку планируют превратить в сад.
+? The new bridge will [ease|easy|lighter] the traffic.=Новый мост разгрузит движение.
+# Удобный город – это мелочи
+turn рукой подать > *within walking distance*; доступно всем > *accessible*; зелёные места > *green spaces*; общественный транспорт > *public transport*
+> Опиши город, где удобно и ребёнку, и старику.
+? Everything I need is [within|inside|in the] walking distance.=Всё нужное – в нескольких минутах ходьбы.
+? Public [transport|transports|traffic] is cheap and reliable here.=Общественный транспорт здесь дешёвый и надёжный.
+t В городе не хватает парков.=There aren't enough parks in the city.|The city doesn't have enough parks.
+x There are too much cars in the centre.=There are too many cars in the centre.
+& You are the mayor for a day: three decisions. | Should city centres be free of cars? | City or suburbs with small children?
+@science
+~ What experiment do you remember from school? | Who explains science well?
+# Сложное – через сравнение
+turn это как > *Think of it as* a tiny lock.; представь > *Imagine* a crowded room.; иначе говоря > *In other words*, …; проще > *To put it simply*, …
+> Объясни ребёнку, почему небо темнеет или как работает вайфай.
+? To put it [simply|simple|easy], the heart is a pump.=Проще говоря, сердце – это насос.
+? In other [words|speech|word], it doesn't work.=Другими словами, это не работает.
+# Опыт рассказывают по шагам
+turn проверить > *test whether*; группы > *divide* them *into* two groups; выяснилось > *It turned out that* …; вывод > *conclude that*
+> Придумай опыт: помогает ли музыка учиться?
+? They wanted to test [whether|that|what] plants react to music.=Они хотели проверить, реагируют ли растения на музыку.
+? The scientists [carried out|carried on|made out] an experiment on mice.=Учёные провели эксперимент на мышах.
+# Хороший вопрос: How do they know?
+talk A: Coffee makes you live longer! | B: *What's the evidence?* | A: They asked 40 people. | B: *That's hardly* proof.
+= – Кофе продлевает жизнь! – Какие доказательства? – Опросили сорок человек. – Едва ли это доказательство.
+> Усомнись в трёх «научных фактах» преподавателя.
+? What [evidence|evidences|evident] do they have?=Какие у них доказательства?
+? The results were surprising, to say the [least|less|last].=Результаты удивили, мягко говоря.
+t Это ничего не доказывает.=That doesn't prove anything.|It doesn't prove anything.|It proves nothing.|This doesn't prove anything.
+x The research show that dogs understand us.=The research shows that dogs understand us.
+& Explain a discovery to me in one minute. | Design an experiment to test a myth. | What should science work on first?
 @agree-sv
 ~ Is everyone in your family tall? | Is ten kilometres a long way to walk? | Are a lot of people in your city leaving?
 # Обманчиво много – но is
@@ -1213,6 +1709,72 @@ not Dear Sir, what's up? > Dear Sir, *I am writing to* …; I want that you send
 x I look forward to hear from you.=I look forward to hearing from you.
 x I am write to complain about your service.=I am writing to complain about your service.
 & Call a friend, then a hotel, with the same request. | Dictate a formal complaint, then tell your brother the same story. | Which words show that a person is trying to sound important?
+@fashion
+~ What did you wear yesterday? | Do you follow trends?
+# Вещь и ты: suit, fit, match, go with
+turn идёт тебе > it *suits* you; по размеру > it *fits* you; в тон > it *matches* your bag; сочетается > it *goes with* jeans
+**Go with** и **match** – о двух вещах, **suit** – о вещи и человеке.
+> Опиши свой наряд четырьмя глаголами.
+? That colour really [suits|matches|fits to] you.=Этот цвет тебе очень идёт.
+? Does this shirt go [with|to|for] these trousers?=Эта рубашка подходит к этим брюкам?
+# Мода приходит и уходит
+turn в моде > *in fashion*; вышло из моды > *out of fashion*; вернулось > *made a comeback*; вне времени > *timeless*
+> Назови вещь, которая вернулась, и вещь вне времени.
+? Flared jeans are back [in|on|at] fashion.=Клёш снова в моде.
+? A white shirt is [timeless|untimely|out of time]: it always looks good.=Белая рубашка вне времени: она всегда смотрится хорошо.
+# Меньше покупать, дольше носить
+talk A: Another jacket? | B: *It was a bargain!* | A: *When will you ever* wear it? | B: OK, *I might take it back*.
+= – Ещё одна куртка? – Она была почти даром! – И когда ты её наденешь? – Ладно, может, верну.
+> Уговори друга не покупать десятую пару кроссовок.
+? He always dresses [up|on|out] for the theatre.=Он всегда наряжается в театр.
+? I bought it second-[hand|arm|hands].=Это куплено с рук.
+t Она всегда хорошо одета.=She's always well dressed.|She is always well dressed.|She's always well-dressed.
+x He has a good taste in clothes.=He has good taste in clothes.
+& Describe someone's style, I'll guess who it is. | Do clothes change how people treat you? | Would you wear only ten things for a year?
+@review
+~ Do you read reviews before you buy? | When did a review mislead you?
+# Взвешенный отзыв: плюс, минус, для кого
+turn хорошо > *What I loved was* the view.; хуже > *My only complaint is* the noise.; кому > *It's ideal for* families.
+> Дай отзыв о последнем кафе по этой схеме.
+? My only [complaint|complain|claim] is the size of the bathroom.=Моя единственная претензия – размер ванной.
+? I'd recommend it to anyone [on|in|with the] a budget.=Советую всем, кто считает деньги.
+# Конкретное слово вместо good и bad
+turn good food > *fresh, generous portions*; bad service > *slow and careless*; nice room > *spotless*
+**Spotless** – ни пятнышка.
+> Замени good и bad в трёх отзывах точными словами.
+? The room was [spotless|spotted|spot]: you could eat off the floor.=В номере идеально чисто: хоть с пола ешь.
+? It's good value [for|of|to] money.=Это стоит своих денег.
+# Критикуй честно, но без злости
+talk A: *Would you go back?* | B: *Probably not.* | A: *Was it that bad?* | B: *Not bad, just* overpriced *for what it is*.
+= – Вернулись бы туда? – Вряд ли. – Всё так плохо? – Не плохо, просто дорого для такого места.
+> Напиши вслух отзыв на три звезды из пяти.
+? The film didn't live [up|on|out] to my expectations.=Фильм не оправдал моих ожиданий.
+? It's a bit overpriced for [what|that|which] it is.=Дороговато для такого места.
+t Не стоит своих денег.=It's not worth the money.|It isn't worth the money.|Not worth the money.
+x I recommend you this place.=I recommend this place.|I recommend this place to you.|I'd recommend this place.
+& Review our last lesson honestly. | Write the worst review of a great place, as a joke. | Do you trust stars or words?
+@colloc2
+~ Which English words often go together? | Do you learn words alone or in pairs?
+# Слово выбирает себе пару
+turn сильный дождь > *heavy* rain; сильный ветер > *strong* wind; крепкий сон > *deep* sleep; серьёзная ошибка > a *serious* mistake
+По-русски всё «сильное», а в английском у каждого своё.
+> Составь по фразе с каждой из четырёх пар.
+? There's [heavy|strong|big] rain in the north today.=Сегодня на севере сильный дождь.
+? He speaks with a [strong|heavy-weight|hard] accent.=Он говорит с сильным акцентом.
+# Наречие и его прилагательное
+turn крайне вероятно > *highly* likely; горячо благодарен > *deeply* grateful; совершенно другой > *completely* different; тяжело болен > *seriously* ill
+> Усиль три своих мнения этими наречиями.
+? It's [highly|deeply|heavily] likely that they'll win.=Очень вероятно, что они победят.
+? She was [seriously|highly|strongly] injured in the crash.=Она серьёзно пострадала в аварии.
+# Глагол тоже не любой
+turn делать успехи > *make* progress; уделить внимание > *pay* attention; принять во внимание > *take into account*; нарушить обещание > *break* a promise
+> Расскажи о своей учёбе с тремя из этих сочетаний.
+? You've [made|done|had] real progress this month.=В этом месяце у тебя настоящие успехи.
+? He [broke|crashed|destroyed] his promise again.=Он снова нарушил обещание.
+? We need to take the cost [into|in|to] account.=Нужно учитывать стоимость.
+t Обрати внимание на цены.=Pay attention to the prices.|Pay attention to prices.
+x She did a big mistake.=She made a big mistake.
+& Tell a story with five strong pairs from today. | I say a word, you find its partner. | Read a text you like: which pairs can you find?
 @markers
 ~ So, how was your week? | Do you ever change the subject? How? | What do you say when a story gets too long?
 # Сменить тему
@@ -1300,6 +1862,88 @@ not I'm not agree. > I *don't agree*.; You're wrong! > *I'm not sure I agree.*; 
 x I am agree with you up to a point.=I agree with you up to a point.
 x You have right, but it's expensive.=You're right, but it's expensive.|You are right, but it's expensive.
 & Should homework be banned? Argue, but give way twice. | Which opinion of your parents do you now partly accept? | I say outrageous things: disagree without being rude.
+@meeting
+~ How many meetings did you have this week? | Who talks too much in them?
+# Ведущий открывает и двигает
+turn начнём > *Shall we get started?*; цель > *We're here to* choose a date.; дальше > *Let's move on to* the next point.; вернёмся > *Let's come back to* that.
+> Открой совещание и проведи его через три пункта.
+? The first item on the [agenda|agency|order day] is the budget.=Первый пункт повестки – бюджет.
+? We're running out of time, so let's move [on|onto|at].=Время поджимает, так что идём дальше.
+# Остановить болтуна, позвать молчуна
+talk A: … and that reminds me of 2009! | B: *Can I stop you there?* | A: Oh, sure. | B: *Mia, we haven't heard from you.*
+= – … и это напоминает мне 2009 год! – Можно я вас прерву? – Да, конечно. – Мия, вы ещё не высказались.
+> Преподаватель уходит от темы: верни его мягко.
+? Let's stick [to|on|at] the point.=Давайте не отвлекаться от темы.
+? I'd like to hear [from|off|by] someone who disagrees.=Хочу услышать того, кто не согласен.
+# В конце – кто, что и когда
+turn итак > *So, to recap*, …; за тобой > *Leo, can you* take that?; срок > *by the end of* the week; решено > *Are we all agreed?*
+> Подведи итог совещания: три решения, три имени, три срока.
+? So, to [recap|recipe|replay], we launch on Monday.=Итак, повторим: запуск в понедельник.
+t Кто за это отвечает?=Who's responsible for this?|Who is responsible for this?|Who's in charge of this?|Who's responsible for that?
+x Let's discuss about the budget.=Let's discuss the budget.
+& Run a five-minute meeting with me about a party. | You are the talker, I am the chair: then change. | How would you make meetings shorter?
+@data
+~ Do you like charts? | What number surprised you lately?
+# Вверх, вниз, ровно
+turn вырасти > *rise*, *go up*; упасть > *fall*, *drop*; взлететь > *soar*; выровняться > *level off*
+> Нарисуй в воздухе линию и опиши её этими глаголами.
+? Prices rose in May and then [levelled off|levelled up|level out of].=В мае цены выросли, а потом выровнялись.
+? Sales [fell|felt|fall down] sharply last winter.=Прошлой зимой продажи резко упали.
+# Предлоги решают: by, to, from, of
+vs на сколько: up *by* 12% | a rise *of* 12%; до скольки: up *to* 60 | *from* 48 *to* 60
+**By** – разница, **to** – конечная точка.
+> Опиши цену кофе за пять лет: откуда, докуда, на сколько.
+? The number grew [from|of|at] 200 to 300.=Число выросло с 200 до 300.
+? There was a drop [of|by|in the] ten per cent.=Было падение на десять процентов.
+# Цифра без смысла – шум
+talk A: Traffic grew by 9%. | B: *What does that mean for us?* | A: *Roughly* one new client a day. | B: *Now that's* a number!
+= – Посещаемость выросла на 9%. – И что это нам даёт? – Примерно одного нового клиента в день. – Вот это цифра!
+> Назови три цифры о себе и объясни, что они значат.
+? [Roughly|Roughy|Rude] a third of our users are students.=Примерно треть наших пользователей – студенты.
+t Продажи удвоились за год.=Sales doubled in a year.|Sales have doubled in a year.
+x The profit increased on 5 per cent.=The profit increased by 5 per cent.|Profit increased by 5 per cent.
+& Describe a year of your life as a chart. | I give you three numbers: make a story. | How do people lie with charts?
+@society
+~ What problem in society worries you most? | Do you discuss politics at home?
+# Говори о группах без ярлыков
+turn бедные > people *on low incomes*; старики > *older people*; инвалиды > *disabled people*; безработные > *the unemployed*
+> Опиши три группы людей уважительно.
+? The [unemployed|unemployeds|unemploy] often lose confidence.=Безработные часто теряют уверенность в себе.
+? Families on low [incomes|money|wage of] suffer first.=Первыми страдают семьи с низким доходом.
+# Довод с опорой: причина, пример, вывод
+parts I'd argue that: мысль; because: причина; take: пример; so: вывод
+> Построй по этой схеме довод: нужны ли бесплатные обеды в школе.
+? It affects young people most of [all|every|them].=Больше всего это касается молодых.
+? [Take|Give|Put] Finland, for example.=Возьмём, например, Финляндию.
+# Отчасти да: to some extent
+talk A: Exams are unfair. | B: *To some extent, yes.* | A: Projects are better. | B: *Wouldn't that* help rich kids even more?
+= – Экзамены несправедливы. – Отчасти да. – Проекты лучше. – Не поможет ли это богатым ещё больше?
+> Согласись отчасти с тремя резкими мнениями преподавателя.
+? The gap [between|among|from] rich and poor is growing.=Разрыв между богатыми и бедными растёт.
+t У всех должны быть равные возможности.=Everyone should have equal opportunities.|Everybody should have equal opportunities.|Everyone should have the same opportunities.
+x The education must to be free.=Education must be free.|Education should be free.
+& What would you change first in your country's schools? | Argue for something you don't believe. | Is equality possible?
+@qa
+~ Are you afraid of questions? | What was the hardest question you've ever had?
+# Ответ в три шага
+turn принять > *I'm glad you asked.*; коротко > *The short answer is* yes.; почему > *The reason is* …
+Сначала ответ, потом объяснение. Не наоборот.
+> Ответь на три вопроса, начиная с короткого ответа.
+? The short [answer|reply of|response to] is no.=Короткий ответ – нет.
+? Does that [answer|reply|respond] your question?=Это ответ на ваш вопрос?
+# Не понял или не знаешь – скажи
+talk A: What about scalability? | B: *If I understand correctly*, you mean growth? | A: Yes. | B: *I'll get back to you on that.*
+= – А как насчёт масштабируемости? – Если верно понимаю, вы о росте? – Да. – Я отвечу вам позже.
+> Получи два непонятных вопроса и один, на который нет ответа.
+? I don't know [off the top of|on the top of|from the head of] my head.=Навскидку не скажу.
+? I don't have the figures [with|by|at] me today.=Сегодня цифр у меня с собой нет.
+# Враждебный вопрос и мостик назад
+turn понимаю опасения > *I understand your concern.*; давайте иначе > *Let me put it another way.*; главное > *The key point is* …
+> Ответь на злой вопрос спокойно и вернись к своей мысли.
+? Let me put it another [way|road|manner of].=Скажу иначе.
+t Это выходит за рамки моего доклада.=That's beyond the scope of my talk.|That's outside the scope of my talk.|It's beyond the scope of my talk.
+x I will answer on your question later.=I will answer your question later.|I'll answer your question later.
+& Tell me about your job; then I ask nasty questions. | Answer in ten seconds: why English? | How do politicians avoid answers?
 @idioms
 ~ Do you know any English idioms? | What makes you see red? | What costs an arm and a leg in your city?
 # Чувства и здоровье
@@ -1384,6 +2028,70 @@ not could of done > could *have* done; I'm gonna to go. > I'm *gonna* go.; He go
 x You should of told me.=You should have told me.|You should've told me.
 x I wanna to sleep.=I wanna sleep.|I want to sleep.
 & Listen to me at full speed and say it back slowly. | Leave a very fast voice message for a friend, then a slow one for a client. | What helps you understand films?
+@art
+~ When were you last in a museum? | What hangs on your walls?
+# Сначала вижу, потом чувствую, потом думаю
+turn вижу > *In the foreground* there's a boat.; чувствую > *It makes me feel* uneasy.; думаю > *I think it's about* loneliness.
+> Опиши любую картину в этом порядке.
+? In the [foreground|frontground|forward] there's a small boat.=На переднем плане маленькая лодка.
+? The painting makes me [feel|to feel|feeling] calm.=Эта картина меня успокаивает.
+# Не нравится – скажи тонко
+talk A: *What do you make of it?* | B: *It's not my cup of tea.* | A: *What puts you off?* | B: *It leaves me cold.* But the colours are bold.
+= – Что скажешь? – Не в моём вкусе. – Что тебя отталкивает? – Меня не трогает. Но цвета смелые.
+> Скажи о трёх работах: люблю, не моё, не понимаю.
+? I'm not [keen|fond|interested] on modern art.=Современное искусство – не моё.
+? Opera isn't my cup of [tea|coffee|taste].=Опера – это не моё.
+# Стоит ли это денег?
+turn гроша не стоит > *isn't worth a penny*; бесценно > *priceless*; подделка > a *fake*; шедевр > a *masterpiece*
+> Поспорь: банан на стене – искусство или шутка?
+? The stolen picture was a [masterpiece|master's piece of|mainpiece]. It's priceless.=Украденная картина – шедевр. Она бесценна.
+? My kid could [have painted|painted|has painted] that!=Да это и мой ребёнок бы нарисовал!
+t О вкусах не спорят.=There's no accounting for taste.
+x I'm fond on old maps.=I'm fond of old maps.
+& Describe a picture and I'll draw it. | Is graffiti art or vandalism? | Should museums be free?
+@culture
+~ Have you ever felt like a foreigner? | What would surprise a visitor in your home?
+# Удивление без осуждения
+turn меня удивило > *What struck me was* the silence.; непривычно > *It took me a while to* get it.; оказалось > *It turns out that* …
+**Weird** судит, **different** описывает.
+> Назови три вещи, которые удивили тебя в другой стране.
+? What [struck|stroke|hit on] me was how quiet the streets were.=Меня поразило, какими тихими были улицы.
+? It took us a [while|when|during] to get used to the food.=Нам понадобилось время, чтобы привыкнуть к еде.
+# Недоразумение – лучший рассказ
+talk A: I finished everything, *to be polite*. | B: And? | A: They *kept bringing* more! | B: *An empty plate means* you're still hungry!
+= – Я всё доел из вежливости. – И? – Они всё несли и несли! – Пустая тарелка значит, что ты ещё голоден!
+> Расскажи о своём или чужом культурном промахе.
+? I didn't mean to [offend|offence|insulting] anyone.=Никого не хотелось обидеть.
+? The guests kept [taking|to take|take] their shoes off.=Гости всё время снимали обувь.
+# Стереотип лечат словом tend to
+order Germans *are* punctual. > Many Germans *tend to be* punctual.
+= Немцы пунктуальны. Многие немцы, как правило, пунктуальны.
+> Смягчи три стереотипа о своей стране.
+? People here [tend|tendency|attend] to eat late.=Люди здесь обычно ужинают поздно.
+? When in Rome, [do|make|be] as the Romans do.=В чужой монастырь со своим уставом не ходят.
+t Это всего лишь стереотип.=It's just a stereotype.|That's just a stereotype.|It's only a stereotype.
+x I can't used to the noise.=I can't get used to the noise.
+& Prepare me for life in Russia: five surprises. | Tell me about a culture you'd like to live in. | Should guests adapt or hosts be patient?
+@essay
+~ Do you like writing? | What makes you stop reading a text?
+# Скелет эссе: пять абзацев
+turn вступление > *It is often said that* …; довод > *First of all*, …; пример > *A case in point is* …; возражение > *Critics argue that* …; вывод > *To conclude*, …
+> Скажи по одной фразе на каждый абзац: «Нужна ли форма в школе?»
+? It is often [said|told|spoken] that money can't buy happiness.=Часто говорят, что счастье не купишь.
+? A case in [point|dot|place] is Denmark.=Показательный пример – Дания.
+# Разговорное слово – вон из эссе
+turn a lot of > *a great deal of*; but > *however*; I think > *it could be argued*; kids > *children*; get worse > *deteriorate*
+> Переведи три разговорные фразы на язык эссе.
+? In an essay, «kids are glued to phones» becomes «[children|guys|kiddies] spend too much time on phones».=В эссе пишут children.
+? Many people disagree; [however|but then|although], few explain why.=Многие не согласны, однако мало кто объясняет почему.
+# Один абзац – одна мысль
+nest Мысль: habits matter; Причина: they save energy; Пример: a morning walk; Вывод: start small
+> Развей мысль «привычки важны» в один устный абзац.
+? There is no [doubt|doubts|doubtful] that habits matter.=Нет сомнений, что привычки важны.
+? This is [mainly|main|mostly of] because sleep repairs the brain.=Это главным образом потому, что сон восстанавливает мозг.
+t С одной стороны, это дорого.=On the one hand, it's expensive.|On one hand, it's expensive.|On the one hand, it is expensive.
+x In conclusion I want to tell that school matters.=In conclusion, I want to say that school matters.|In conclusion, school matters.
+& Plan an essay aloud: «Phones should be banned at school». | I read a bad paragraph, you fix it. | Which is harder: the first line or the last?
 @it-is
 ~ Is it worth paying more for quality? | What is there no point in worrying about? | How long does it take you to fall asleep?
 # Стоит того
@@ -1596,4 +2304,395 @@ not a quite good book > *quite a* good book; very perfect > *absolutely* perfect
 x I'm absolutely tired.=I'm really tired.|I'm very tired.|I'm absolutely exhausted.
 x Even he is ill, he works.=Even though he is ill, he works.|He works even when he is ill.
 & Review a hotel honestly: quite, rather, pretty, far too. | What is only possible in your country? | What do even your closest friends not know about your job?
+@seminar
+~ Do you speak in class or stay silent? | What did you last read for study?
+# Опирайся на текст
+turn на странице > *On page 12*, the author says …; я понимаю так > *I read this as* irony.; это спорно > *This seems to contradict* …
+> Возьми любую цитату и скажи о ней три фразы.
+? The author seems to [contradict|contradiction|contrast to] himself on page five.=На пятой странице автор, похоже, противоречит сам себе.
+? I'd like to go [back to|back at|behind to] what the text says.=Хочу вернуться к тому, что сказано в тексте.
+# Достраивай чужую мысль
+talk A: The hero is weak. | B: *Building on* that, he's scared. | A: *Where do you see that?* | B: *In the scene* with the mirror.
+= – Герой слаб. – Продолжу: он напуган. – Где это видно? – В сцене с зеркалом.
+> Согласись с преподавателем и добавь свой шаг.
+? Building [on|at|over] what Maria said, I'd add one thing.=В продолжение слов Марии добавлю одно.
+? What [makes you say|makes you to say|does you say] that?=Почему ты так считаешь?
+# Возражай идее, не человеку
+turn не «ты не прав» > *I'm not convinced by* that argument.; иначе > *Couldn't it also mean* …?; уточни > *Could you say more about* …?
+> Возрази на три мнения, ни разу не сказав you're wrong.
+? I'm not [convinced|convincing|convince] by this argument.=Меня этот довод не убеждает.
+? Could you [clarify|clear|clean] what you mean by «freedom»?=Можете уточнить, что вы понимаете под «свободой»?
+t Я вижу это иначе.=I see it differently.
+x I am disagree with the author.=I disagree with the author.|I don't agree with the author.
+& Let's discuss a proverb as a text. | I say something wrong: disagree politely. | What book deserves a seminar?
+@present2
+~ How long can you listen to a talk? | What makes a slide bad?
+# Пять минут – пять ступеней
+turn вопрос > *We wanted to find out* whether …; как > *We surveyed* 200 people.; что вышло > *What we found was* …; значит > *This suggests that* …; дальше > *The next step is* …
+> Расскажи по ступеням любое маленькое исследование.
+? We wanted to [find out|find|look out] whether music helps.=Мы хотели выяснить, помогает ли музыка.
+? What we [found|founded|find out] was surprising.=Результат нас удивил.
+# График проговаривают вслух
+talk A: *As you can see*, the line drops here. | B: *What happened* there? | A: *That's when* the school changed the timetable. | B: *Interesting!*
+= – Как видите, здесь линия падает. – Что там произошло? – Именно тогда школа сменила расписание. – Интересно!
+> Опиши воображаемый график: что видно, где поворот, почему.
+? As you can see [from|of|at] the chart, the trend is clear.=Как видно из графика, тенденция ясна.
+? The blue line [represents|presents to|is represent] women.=Синяя линия обозначает женщин.
+# Один слайд – одна мысль
+order *Results of our research, part 2* > *Late lessons improved marks by 8%*
+= Результаты исследования, часть 2. Поздние уроки подняли оценки на 8%.
+Заголовок слайда – вывод, а не тема.
+> Придумай говорящие заголовки для трёх слайдов.
+? Let me draw your attention [to|on|at] this figure.=Обращаю ваше внимание на эту цифру.
+t Это подводит меня к следующему пункту.=This brings me to my next point.|That brings me to my next point.|This brings me to the next point.
+x Our research shows that is important to sleep.=Our research shows that it's important to sleep.|Our research shows that it is important to sleep.|Our research shows that sleep is important.
+& Present a small study in five minutes. | Explain a chart to someone who can't see it. | What did you learn from a bad talk?
+@exam-b2
+~ Do you get nervous at speaking exams? | What helps you when you go blank?
+# Интервью: не да и нет, а ответ и ещё чуть-чуть
+order Do you like sport? – *Yes, I do.* > Yes, *especially* tennis. *I took it up* last year.
+= Да. Да, особенно теннис. Я играю с прошлого года.
+Ответ, деталь, пример – и стоп.
+> Ответь так на пять коротких вопросов о себе.
+? I'm keen on cooking, [especially|special|specially for] Italian food.=Я люблю готовить, особенно итальянскую еду.
+? It depends. During the week I read, [whereas|despite|unless] at weekends I go out.=По-разному. На неделе я читаю, а по выходным гуляю.
+# Вдвоём: разговор, а не речь
+talk A: *Shall we start with* this one? | B: Sure. *What do you think* of it? | A: *I'm not so sure.* | B: *Fair point. How about* this?
+= – Начнём с этого? – Давай. Что ты о нём думаешь? – Не уверена. – Справедливо. А этот?
+> Выбери с преподавателем лучший подарок классу из пяти.
+? Shall we [move on|move out|moving on] to the next picture?=Перейдём к следующей картинке?
+? Do you agree, or do you see it [differently|different|difference]?=Вы согласны или видите это иначе?
+# Сбился – поправься и иди дальше
+turn точнее > *or rather*, …; начну снова > *Let me start again.*; потерял мысль > *I've lost my train of thought.*; забыл слово > *I can't think of the word, but* …
+> Говори минуту и дважды поправь себя вслух.
+? I've lost my [train|bus|road] of thought.=Мысль потерялась.
+? He's my uncle, or [rather|better|more], my dad's cousin.=Это мой дядя, а точнее, двоюродный брат отца.
+t Не могли бы вы повторить вопрос?=Could you repeat the question?|Could you repeat the question, please?|Could you say the question again?
+x In my opinion I think it's a good idea.=In my opinion, it's a good idea.|I think it's a good idea.
+& Let's do a full speaking test in ten minutes. | Choose together: which skill should schools teach? | What would you tell a friend the day before an exam?
+@network2
+~ How do you introduce yourself at an event? | Who did you meet there last time?
+# Тридцать секунд о себе: крючок, польза, вопрос
+turn крючок > *I make* boring reports readable.; пример > *Last month* we cut one from 90 pages to 9.; вопрос > *And you?* What brings you here?
+> Расскажи о себе за тридцать секунд по этой схеме.
+? I work with companies that struggle [to explain|explaining of|explain] their data.=Я работаю с компаниями, которым трудно объяснить свои данные.
+? What do you do [for a living|for living|for life]?=Чем вы зарабатываете на жизнь?
+# Общая почва важнее визитки
+talk A: You're from Kazan? *What a small world!* | B: *Did you* study there *too*? | A: *I did!* | B: *Then you must know* Professor Lee.
+= – Вы из Казани? Мир тесен! – Вы тоже там учились? – Да! – Тогда вы знаете профессора Ли.
+> Найди с преподавателем три неожиданных совпадения.
+? What a small [world|earth|planet]!=Как тесен мир!
+? We have a friend in [common|general|together].=У нас есть общий друг.
+# На следующий день – письмо из трёх строк
+turn где виделись > *It was great meeting you at* the fair.; о чём > *I loved your story about* the goat.; дальше > *Fancy a coffee* next week?
+> Продиктуй такое письмо новому знакомому.
+? It was great [talking|talk|to talking] to you yesterday.=Приятно было вчера с вами поговорить.
+t Давайте выпьем кофе на следующей неделе.=Let's have a coffee next week.|Let's have coffee next week.|Let's grab a coffee next week.
+x I look forward to stay in touch.=I look forward to staying in touch.|I'm looking forward to staying in touch.
+& Meet me at a conference dinner. | Introduce two people so that they start talking. | Can real friendship begin at work events?
+@conflict
+~ How do you react when a colleague is rude? | Do you prefer to talk or to wait?
+# Поведение, а не характер
+order You're *lazy*. > You*'ve missed* two deadlines *this month*.
+= Вы ленивые. Вы сорвали два срока за месяц.
+С ярлыком спорят, с фактом – нет.
+> Замени фактами: грубый, безответственный, неряха.
+? They [interrupted|interrupt of|were interrupted] us three times in the meeting.=На встрече они перебили нас три раза.
+? When that happens, I feel left [out|off|over].=Когда так происходит, у меня чувство, что меня не замечают.
+# Повтори услышанное – и человек остынет
+talk A: Nobody ever tells me anything! | B: *So you feel left out. Is that right?* | A: Yes! | B: *What would help?*
+= – Мне никто ничего не говорит! – То есть тебе кажется, что тебя не замечают. Верно? – Да! – Что бы помогло?
+> Преподаватель жалуется: повтори его чувство и потребность.
+? It [sounds|listens|hears] like you need more support.=Похоже, тебе нужно больше поддержки.
+? What would you [like|like to|liked] me to do differently?=Чего ты ждёшь от меня в следующий раз?
+# Закончить правилом, а не «давай жить дружно»
+turn договоримся > *Can we agree that* …?; впредь > *From now on*, we'll …; проверим > *Let's see how it goes* for two weeks.
+> Сформулируй два правила для команды, где все перебивают.
+? From now [on|and|off], we'll share the notes the same day.=Впредь будем присылать заметки в тот же день.
+? Let's clear the [air|sky|wind] and talk openly.=Давайте проясним всё и поговорим открыто.
+t Мне жаль, что так вышло.=I'm sorry it happened.|I'm sorry about what happened.|I'm sorry that it happened.|I'm sorry it turned out this way.
+x He blamed me in the mistake.=He blamed me for the mistake.
+& Two colleagues hate each other: I am one of them, help us. | Tell me about a conflict that ended well. | When is it better to say nothing?
+@hire
+~ Have you ever interviewed anyone? | What would you never ask?
+# Открытый вопрос даёт историю
+order *Are you* organised? > *Tell me about a time when* everything went wrong.
+= Вы организованный? Расскажите о случае, когда всё пошло не так.
+На закрытый ответят «да», на открытый – расскажут.
+> Преврати в открытые: вы честный? любите людей? умеете ждать?
+? [Tell|Say|Speak] me about a time when you disagreed with your boss.=Расскажите, как вы однажды не согласились с начальником.
+? What would your last team [say|tell|speak] about you?=Что сказала бы о вас ваша прошлая команда?
+# Копай глубже: follow-up
+talk A: I led the project. | B: *What exactly did you do yourself?* | A: Well … I made the plan. | B: *And what would you change?*
+= – Я руководил проектом. – А что именно сделали вы сами? – Ну … составил план. – А что бы вы изменили?
+> Задай преподавателю один вопрос и три уточнения.
+? What did you learn [from|of|by] it?=Чему вас это научило?
+? Could you walk me [through|over|along] your last project?=Проведёте меня по вашему последнему проекту?
+# Отказать честно и по-человечески
+turn спасибо > *Thank you for your time.*; решение > *We've decided to go with* someone else.; почему > *We needed more* experience in sales.
+> Откажи сильному кандидату и назови честную причину.
+? We've decided to go [with|for a|on] another candidate.=Мы решили выбрать другого кандидата.
+t У вас есть к нам вопросы?=Do you have any questions for us?|Have you got any questions for us?
+x She has a big experience in finance.=She has a lot of experience in finance.|She has great experience in finance.|She has extensive experience in finance.
+& Interview me for the job of your assistant. | I wasn't chosen: call me and explain. | What is more important: skills or character?
+@money-talk
+~ Have you ever asked for a rise? | Is it rude to talk about salaries?
+# Начни с пользы, а не с нужды
+order I *need* more money: rent is up. > I*'ve taken on* two new markets this year.
+= Мне нужно больше денег: аренда выросла. В этом году на мне ещё два новых рынка.
+> Назови три своих результата, лучше с цифрами.
+? I'd like to [discuss|discuss about|talk] my salary.=Хочу обсудить свою зарплату.
+? I've taken [on|up on|in] a lot more responsibility this year.=В этом году на мне гораздо больше ответственности.
+# Назови число и замолчи
+talk A: *What did you have in mind?* | B: *Something around* sixty. | A: Hmm, that's a lot … | B: *It's the market rate.*
+= – Какая сумма у вас на уме? – Около шестидесяти. – Хм, многовато … – Это рыночная ставка.
+> Попроси о повышении: число, пауза, одно объяснение.
+? That's in [line|row|rank] with the market.=Это соответствует рынку.
+? Based [on|of|in] my results, I'm asking for ten per cent.=Исходя из моих результатов, я прошу десять процентов.
+# «Нет» – это начало разговора
+turn что нужно? > *What would it take* to get there?; когда вернёмся? > *Can we revisit this* in June?; другое > *Would you consider* extra holiday?
+> Тебе отказали: договорись о дате или о другом бонусе.
+? Could we [revisit|revise to|return] this in three months?=Можем вернуться к этому через три месяца?
+? Would you consider [letting|to let|let] me work from home on Fridays?=Рассмотрите ли вы работу из дома по пятницам?
+t Я ценю вашу честность.=I appreciate your honesty.
+x My salary is not rising since two years.=My salary hasn't risen for two years.|My salary has not risen for two years.|My salary hasn't gone up for two years.
+& Ask me, your boss, for more money: I'll say no. | You are the boss with no budget: keep a good worker. | Should everyone know everyone's salary?
+@remote
+~ Have you ever worked with people in other countries? | Cameras on or off?
+# Время: чьё «завтра»?
+turn чей пояс? > *Is that your time or mine?*; удобно ли? > *Does that work in* your time zone?; пересечение > our *working hours overlap*
+> Назначь звонок с Токио и Лондоном сразу.
+? Is that nine o'clock your [time|hour|clock] or mine?=Девять – это по-вашему или по-нашему?
+? Our working hours [overlap|overlay|overdo] by three hours.=Наше рабочее время пересекается на три часа.
+# В чате тишина – не согласие
+talk A: No answer *for two days*. | B: *They might be on holiday.* | A: *Or they disagree.* | B: *Let's just ask* and stop guessing.
+= – Два дня без ответа. – Может, они в отпуске. – Или не согласны. – Давай просто спросим и перестанем гадать.
+> Напиши вслух вежливое напоминание тому, кто молчит.
+? Just [checking|checked|check] in: any news on the report?=Просто уточняю: есть новости об отчёте?
+? You're [on|in|at] mute. We can't hear you.=У вас выключен звук. Мы вас не слышим.
+# Договорённость живёт на письме
+turn запишем > *Let's put that in writing.*; правило > *Reply within* 24 hours.; срочно > *If it's urgent, call.*; на всякий случай > *Just to confirm*: …
+> Предложи команде четыре правила общения.
+? Just to [confirm|conform|confirming]: we launch on 5 May.=Просто подтверждаю: запуск 5 мая.
+? Please reply [within|inside|during of] a day.=Пожалуйста, отвечайте в течение дня.
+t Давай созвонимся завтра.=Let's have a call tomorrow.|Let's call tomorrow.|Let's talk tomorrow.
+x I work remote since 2021.=I've worked remotely since 2021.|I've been working remotely since 2021.|I have worked remotely since 2021.
+& We work in different countries: make rules with me. | My message sounded rude: tell me. | What do you lose when you never meet?
+@family2
+~ Who raised you? | How often do you see your relatives?
+# Растить, вырасти, воспитать – три разных глагола
+turn растить > *bring up* a child; вырасти > *grow up*; быть воспитанным > *be brought up by*; пойти в > *take after* your dad
+Дети **grow up**, взрослые **bring them up**.
+> Расскажи, кто тебя растил и на кого ты похож.
+? He was brought [up|out|on] by his grandparents.=Его воспитали бабушка с дедушкой.
+? Children [grow up|bring up|grow on] so fast!=Дети так быстро растут!
+# Роли: кто что делает и кто решает
+talk A: *Who's the breadwinner?* | B: *We take turns.* | A: *What do your parents make of it?* | B: *They've come round to it.*
+= – Кто у вас добытчик? – Мы по очереди. – А что говорят родители? – Смирились.
+> Сравни роли в семье бабушки и в своей.
+? We share the chores [equally|equal|equality].=Домашние дела мы делим поровну.
+? It took my dad years to come [round|back|out] to the idea.=Папе понадобились годы, чтобы принять эту мысль.
+# Спрашивай тактично
+turn осторожно > *If you don't mind me asking*, …; без оценки > *Everyone's different.*; чужой выбор > *It's up to them.*
+Вопрос «А дети когда?» лучше не задавать совсем.
+> Задай три вопроса о семье так, чтобы никого не задеть.
+? Whether to have children is [up|down|on] to them.=Заводить ли детей – решать им.
+? She's [looking after|looking for|looking up] her elderly mother.=Она ухаживает за пожилой мамой.
+t Я похож на отца.=I take after my father.|I take after my dad.|I look like my father.
+x My parents are divorcing since a year.=My parents have been divorced for a year.|My parents have been getting divorced for a year.
+& What is a family today? Define it. | Should grown-up children live with parents? | What will you do differently from your parents?
+@foodculture
+~ What dish says «home» to you? | What food did you once hate and now love?
+# Неизвестное блюдо описывают через знакомое
+turn вроде > *a kind of* soup; основа > *made with* beetroot; подают > *served with* sour cream; похоже > *a bit like* a stew
+> Объясни иностранцу окрошку, холодец или пельмени.
+? It's served [with|by|on] sour cream and dill.=Его подают со сметаной и укропом.
+? It's a [sort of|sort|sorted of] cold soup made with kvass.=Это что-то вроде холодного супа на квасе.
+# Вкус, к которому привыкают
+talk A: Fermented fish? *I'm not sure* … | B: *It's an acquired taste.* | A: *It's … interesting!* | B: So you hate it.
+= – Ферментированная рыба? Ну, не знаю … – К этому надо привыкнуть. – Интересно! – Значит, гадость.
+**Interesting** о еде – редко похвала.
+> Угости преподавателя странным блюдом и отзовись на реакцию.
+? Go on, give it a [try|trying|test of]!=Давай, попробуй!
+? This cheese is too strong [for|to|on] my taste.=Этот сыр, на мой вкус, слишком острый.
+# Еда рассказывает историю
+turn передаётся > *passed down* from my gran; праздник > *a must at* New Year; связь > *It brings people together.*
+> Расскажи историю одного семейного рецепта.
+? The recipe was passed [down|off|over to] from my grandmother.=Рецепт достался от бабушки.
+? No birthday is [complete|completed of|finish] without this cake.=Ни один день рождения не обходится без этого торта.
+t Гостям всегда дают слишком много еды.=Guests are always given too much food.|They always give guests too much food.
+x I'm used to eat soup every day.=I'm used to eating soup every day.
+& Cook me a dish in words: smell, colour, taste, story. | Is it rude to refuse food? | What food should every visitor try and avoid here?
+@money2
+~ What was your best purchase under £10? | How much is enough?
+# Вещи или впечатления
+vs вещи: a new phone | *wears off* quickly; впечатления: a trip | *stays with you*
+Радость от вещи быстро **wears off** – стирается.
+> Сравни две свои траты: вещь и впечатление.
+? The excitement [wore|worn|weared] off after a week.=Через неделю восторг прошёл.
+? I'd rather spend money [on|for|to] trips than clothes.=Я лучше потрачу деньги на поездки, чем на одежду.
+# Поспорь с пословицей
+talk A: *Money can't buy happiness.* | B: *Easy to say if* you have it! | A: *Fair point.* | B: *It buys* time, *and time is* happiness.
+= – Не в деньгах счастье. – Легко говорить, когда они есть! – Справедливо. – Они покупают время, а время и есть счастье.
+> Поспорь с двумя пословицами о деньгах.
+? Easy come, easy [go|going|goes].=Легко пришло, легко ушло.
+? He's rich, but he's never [content|contain|contempt] with what he has.=Он богат, но никогда не доволен тем, что имеет.
+# Деньги с юмором: идиомы
+turn стоить целое состояние > *cost an arm and a leg*; транжирить > *burn a hole in your pocket*; на чёрный день > *for a rainy day*
+> Расскажи о покупке, используя две идиомы.
+? Dinner there costs an arm and a [leg|hand|foot].=Ужин там стоит бешеных денег.
+? We save a little for a [rainy|black|dark] day.=Мы откладываем понемногу на чёрный день.
+t Мы живём по средствам.=We live within our means.
+x The money don't make people kind.=Money doesn't make people kind.
+& You get a million but must spend it in a week. | Would you take a job you hate for double pay? | Tell a true story in which money spoiled something.
+@tech2
+~ What was the first thing you did on your phone today? | What do you still do on paper?
+# Зависим: dependent on, can't do without
+turn зависим от > *dependent on*; не обойтись > *can't do without*; залипаю > *get sucked into* videos; отвыкнуть > *wean yourself off*
+> Назови три вещи, без которых твой день рассыплется.
+? We've become far too dependent [on|from|of] our phones.=Мы слишком зависим от телефонов.
+? I got sucked [into|in to it|onto] a silly game for hours.=Глупая игра затянула меня на несколько часов.
+# Удобство против приватности
+talk A: My fridge orders milk! | B: *At what cost?* | A: Two euros. | B: *I meant your data.*
+= – Мой холодильник сам заказывает молоко! – Какой ценой? – Два евро. – Я о твоих данных.
+> Поспорь: пустишь ли ты в дом говорящую колонку?
+? It's convenient, but at what [cost|money|charge of]?=Это удобно, но какой ценой?
+? They [track|trace out|trail to] everything we click.=Они отслеживают каждый наш клик.
+# Побочные эффекты предсказывают
+turn рано или поздно > *sooner or later*; побочный эффект > a *side effect*; палка о двух концах > *a double-edged sword*; вряд ли > *is unlikely to*
+> Назови побочный эффект трёх изобретений.
+? The technology is a double-[edged|sided to|ended knife] sword.=Эта технология – палка о двух концах.
+? Robots are unlikely [to replace|replacing|replace] teachers.=Роботы вряд ли заменят учителей.
+t Рано или поздно это случится.=Sooner or later it will happen.|It will happen sooner or later.|Sooner or later, it'll happen.
+x Technologies makes life easier.=Technology makes life easier.|Technologies make life easier.
+& One day without any screen: describe it. | What should artificial intelligence never do? | Which invention would you un-invent?
+@health2
+~ How do you know you are tired? | Do people around you talk about stress?
+# О состоянии говорят образами
+turn под давлением > *under a lot of* pressure; выгорел > *burnt out*; на пределе > *at breaking point*; расслабиться > *wind down*
+> Опиши свою неделю одним из этих образов.
+? I've been under a lot of [pressure|press|pressing] lately.=В последнее время на мне большая нагрузка.
+? A walk helps me to wind [down|off|out] after work.=Прогулка помогает мне расслабиться после работы.
+# Поддержать, а не чинить
+talk A: I can't sleep. *It's all too much.* | B: *That sounds really tough.* | A: It is. | B: *Do you want advice or just an ear?*
+= – Не сплю. Всего слишком много. – Звучит очень тяжело. – Так и есть. – Тебе нужен совет или просто выслушать?
+Фраза **Cheer up!** обычно не помогает.
+> Поддержи преподавателя, не давая ни одного совета.
+? If you need to talk, I'm [here|there with|at here] for you.=Если нужно поговорить, я рядом.
+? It's OK not to be [OK|well done|good at].=Это нормально, когда тебе не нормально.
+# Миф и факт
+turn миф > *It's a common myth that* …; на самом деле > *In reality*, …; не доказано > *There's little evidence that* …
+> Развенчай два мифа о здоровье.
+? It's a common [myth|legend of|tale to] that we use ten per cent of our brains.=Распространённый миф, что мы используем десять процентов мозга.
+? Exercise can [boost|boast|boot] your mood.=Движение может поднять настроение.
+t Ей стоит обратиться к врачу.=She should see a doctor.|She should go to the doctor.|She ought to see a doctor.
+x He's on stress because of work.=He's under stress because of work.|He's stressed because of work.
+& A friend cancels every plan lately: talk to them. | What lowers your stress in ten minutes? | Should companies care about workers' minds?
+@travel2
+~ Do you plan every hour of a trip? | Tourist or traveller: which are you?
+# Цена туризма: слова о толпе
+turn забит туристами > *overrun with* tourists; проторённые места > *the beaten track*; ловушка > a *tourist trap*; выживать местных > *drive out* locals
+> Назови место, которое погубила слава.
+? Let's get off the beaten [track|street|run].=Давай уйдём с проторённых дорог.
+? That restaurant is a tourist [trap|net|catch].=Этот ресторан – ловушка для туристов.
+# Медленнее – значит больше
+talk A: Six countries in ten days! | B: *And what do you remember?* | A: … Airports. | B: *Next time, stay put.*
+= – Шесть стран за десять дней! – И что ты помнишь? – … Аэропорты. – В следующий раз побудь на месте.
+> Убеди друга провести отпуск в одной деревне.
+? Stay [put|place|still up] for a week and you'll make friends.=Побудь неделю на одном месте, и появятся друзья.
+? We took our [time|hours|clock] and saw more.=Мы не спешили и увидели больше.
+# Что поездка меняет в тебе
+turn расширяет кругозор > *broadens the mind*; выйти за рамки > *step out of your comfort zone*; по-новому > *see home with fresh eyes*
+> Расскажи о поездке, после которой что-то в тебе стало другим.
+? Travel [broadens|broads|widely] the mind.=Путешествия расширяют кругозор.
+? It pushed me out of my comfort [zone|area of|place].=Это вытолкнуло меня из зоны комфорта.
+t Лучшие поездки – незапланированные.=The best trips are unplanned.|The best trips are the unplanned ones.
+x I've been in Italy three times, it was my dream trip.=I've been to Italy three times, it was my dream trip.
+& Is it still an adventure if everything is booked? | Design a slow trip for me. | Should popular cities limit tourists?
+@luck2
+~ Do you have a lucky number? | Luck or hard work: what helped you most?
+# Случай: by chance, happen to, pure luck
+turn случайно > *by chance*; так вышло, что > I *happened to* be there; чистая удача > *pure luck*; к счастью для нас > *luckily for us*
+> Расскажи, что важное в твоей жизни вышло случайно.
+? I happened [to sit|sitting|sit] next to my future boss.=Так вышло, что моим соседом оказался будущий начальник.
+? They met [by|on|with] chance on a train.=Они встретились случайно в поезде.
+# Талант, труд или везение
+talk A: He's just lucky. | B: *There's more to it than that.* | A: Like what? | B: *He put in* ten years of work *first*.
+= – Ему просто везёт. – Дело не только в этом. – А в чём? – Сначала он вложил десять лет труда.
+> Разбери успех известного человека: талант, труд, удача.
+? She put [in|on|up] long hours to get here.=Она много работала, чтобы сюда попасть.
+? The harder I work, [the luckier|luckier|the more lucky than] I get.=Чем больше я работаю, тем больше мне везёт.
+# Приметы – смешно, но верим
+turn сплюнуть > *touch wood*; скрестить пальцы > *fingers crossed*; сглазить > *jinx it*; к несчастью > *bring bad luck*
+> Объясни иностранцу три русские приметы.
+? I've never been ill, touch [wood|tree|table]!=Я никогда не болею, тьфу-тьфу!
+? [Fingers|Hands|Thumbs] crossed for tomorrow!=Держу кулаки за завтра!
+t Мне повезло найти эту работу.=I was lucky to find this job.|I was lucky to get this job.|I'm lucky to have found this job.
+x I had a big luck yesterday.=I was very lucky yesterday.|I was really lucky yesterday.|I had good luck yesterday.
+& Tell me about a chance that changed your life. | Can you make your own luck? | What would you do if every bet was a win for a day?
+@impromptu
+~ Can you talk about anything for a minute? | What do you do when your mind goes blank?
+# Первую фразу бери из вопроса
+order What makes a good day? > *What makes a good day for me* is a slow morning.
+= Что делает день хорошим? Хороший день для меня начинается с неспешного утра.
+Пока говоришь эту фразу, голова ищет мысль.
+> Начни так ответ на пять случайных вопросов.
+? If I had to choose [one|once|the only] thing, it'd be curiosity.=Если выбирать что-то одно, это любопытство.
+? [What|That|Which] matters to me most is time.=Важнее всего для меня время.
+# Скелет: мысль – почему – пример – мысль
+parts Point: мысль; Reason: почему; Example: случай; Point: ещё раз
+> Скажи по этой схеме минуту о том, зачем нужны друзья.
+? Let me give you [an example|example|a sample to].=Приведу пример.
+? The main reason [is that|is because of|that is] we forget to rest.=Главная причина в том, что мы забываем отдыхать.
+# Закончи нарочно, а не потому, что кончились слова
+turn итак > *So, to come back to* your question …; одной фразой > *If you take one thing away*, …; точка > *And that's why* I walk.
+> Скажи три концовки к одной и той же речи.
+? So, to come [back|again|return] to your question: yes.=Итак, возвращаясь к вашему вопросу: да.
+t Это всё, что я хочу сказать.=That's all I want to say.|That's all I have to say.
+x I'd like to speak about why is sleep important.=I'd like to speak about why sleep is important.|I'd like to talk about why sleep is important.
+& One random word, thirty seconds, two minutes: go! | I interrupt you with a new topic: link it to the old one. | What helps you think fast?
+@panel
+~ Do you like watching debates? | Who asks better questions, a friend or a journalist?
+# Модератор: представить, поделить время
+turn представить > *Joining us today is* Dr Roy.; слово вам > *Over to you.*; коротко > *In a sentence or two*, …; другой голос > *Let's bring in* Mia.
+> Открой дискуссию о школьных каникулах с тремя гостями.
+? [Joining|Joined|Join] us today is a chef who never eats out.=Сегодня с нами повар, который никогда не ест вне дома.
+? Let's hear from someone who [disagrees|disagree|is disagree].=Давайте послушаем того, кто не согласен.
+# Эксперт и критик: спор о доводах
+talk A: *The evidence is clear.* | B: *With respect, it isn't.* | A: *Which part do you question?* | B: *The numbers.* They're from 1998.
+= – Факты ясны. – При всём уважении, нет. – Что вызывает сомнения? – Цифры. Они за 1998 год.
+> Сыграй критика: задень слабое место довода, а не человека.
+? With all due [respect|respects|honour], that study is old.=При всём уважении, это старое исследование.
+? I'd like to pick [up|out of|off] on something you said.=Хочу зацепиться за одну вашу мысль.
+# Итог: где сошлись и где нет
+turn сошлись > *We all seem to agree that* …; разошлись > *Where we differ is* …; осталось > *The question we haven't answered is* …
+> Подведи итог спора: одно согласие, одно расхождение, один вопрос.
+? Where we [differ|different|difference] is on the price.=Расходимся мы в вопросе цены.
+? We all seem [to agree|agree|agreeing] that sleep matters.=Кажется, все мы согласны, что сон важен.
+t У нас осталась одна минута.=We have one minute left.|We've got one minute left.
+x Let me to add one thing.=Let me add one thing.
+& Moderate: I am two people who disagree. | Be the critic of an idea you love. | What makes a discussion worth listening to?
+@project-b2
+~ What question would you like to answer? | How do you know a source is good?
+# Большой проект начинается с узкого вопроса
+order *Migration* > *Why do young people leave* our town?
+= Миграция. Почему молодые уезжают из нашего города?
+Тему можно изучать вечно, на вопрос можно ответить за неделю.
+> Преврати в узкие вопросы: еда, музыка, счастье.
+? I set out [to find|finding|find] out why people move.=Целью было выяснить, почему люди переезжают.
+? The question is too [broad|abroad|breadth]. Make it narrower.=Вопрос слишком широкий. Сузь его.
+# Три источника – три взгляда
+turn согласно > *According to* a 2020 survey, …; но > *By contrast*, …; оба > *Both sources agree that* …
+> Сравни вслух, что говорят о сне врач, друг и статья.
+? By [contrast|contrary|opposite], older people prefer to stay.=Пожилые, напротив, предпочитают остаться.
+? The two articles [contradict|contradict to|are contradict] each other.=Две статьи противоречат друг другу.
+# Защита: что нашли и чего не знаем
+talk A: *What surprised you most?* | B: Most people *come back*. | A: *How sure are you?* | B: *Fairly sure*, but I only asked thirty.
+= – Что удивило больше всего? – Большинство возвращается. – Насколько вы уверены? – Довольно твёрдо, но опрошено всего тридцать человек.
+> Расскажи о своём выводе и честно назови его слабое место.
+? My sample was small, so I can't [be sure|sure|be surely].=Выборка маленькая, поэтому уверенности нет.
+? The findings came [as|like|for] a surprise.=Результаты стали неожиданностью.
+t Это требует дальнейшего изучения.=This needs further research.|It needs further research.|This requires further research.|This needs more research.
+x I made a research about sleep.=I did some research on sleep.|I did research on sleep.|I did some research about sleep.
+& Choose a question and plan your week of research. | Present your answer in five minutes. | I doubt everything: defend your work.
 `);
