@@ -1,0 +1,137 @@
+# English Grammar in Use, 5th ed.: unit = lessons where its topic lives
+M 1-4 A2.pres A1.ps-pc B1.state
+M 5 A2.past
+M 6 A2.past-both
+M 7-8 A2.perf A2.yet
+M 9 B1.perf-cont
+M 10 B1.perf-two
+M 11-12 A2.since
+M 13-14 B1.perf-past
+M 15 B1.past-perf
+M 16 B2.had-been
+M 17 A1.have
+M 18 A2.used
+M 19 B1.future
+M 20 A2.plans
+M 21-22 A2.will A2.shall
+M 23 A2.pred
+M 24 B1.fut-cont B2.fut-perf
+M 25 B1.when
+M 26 B1.able
+M 27 B1.should-have
+M 28 B1.deduct B1.must-have
+M 29-30 A2.might
+M 31-32 A2.must B2.neednt
+M 33-34 A2.should B1.should-have C1.subj
+M 35 B1.better C1.unreal
+M 36 B1.habit
+M 37 A2.could
+M 38 B1.cond2
+M 39 B1.wish
+M 40 B1.cond3
+M 41 B2.wish
+M 42-44 B1.passive B1.passive-mod
+M 45 B2.said-to
+M 46 B2.have-done
+M 47-48 B1.reported
+M 49-50 A2.q-order B1.indirect
+M 51 B1.echo
+M 52 B1.tags
+M 53-58 A2.to-do A2.doing B1.ger-inf B1.make-let
+M 59 B2.rather
+M 60 A2.doing B1.prep
+M 61 B2.get-used
+M 62 B2.rep-verbs
+M 63 B2.it-is
+M 64 B1.link B2.contrast
+M 65-66 B1.adj-to
+M 67 B2.get-make C1.v-obj
+M 68 B2.part
+M 69-70 A1.some B1.uncount1 B2.uncount
+M 71-76 A2.art B1.the B2.articles
+M 77-78 A2.the-geo
+M 79 B2.agree-sv
+M 80-81 B1.noun-noun
+M 82 B1.selves
+M 83 A2.mine C1.nouns
+M 84 A1.there A1.itis
+M 85-86 A2.some-one
+M 87 A2.quant B1.little
+M 88-91 B1.both B2.quant
+M 92-97 A2.who-which B1.rel B2.rel
+M 98 A2.ed-ing
+M 99 B2.adj-order A2.looks
+M 100-101 A2.adv
+M 102 B1.so-such
+M 103 A2.enough
+M 104 B2.even-though2
+M 105-108 A2.comp A2.super B1.more-the
+M 109-110 B1.w-order
+M 111-112 B1.still
+M 113 B2.contrast
+M 114 B1.cond1
+M 115 B2.cond
+M 116 B1.by-until B2.the-moment
+M 117 B1.as-like
+M 118 B2.senses
+M 119-122 A1.time B1.by-until
+M 123-127 B1.in-at-on
+M 128 A1.ticket A2.passive
+M 129 B2.noun-prep
+M 130-136 B1.prep
+M 137-145 B1.phrasal B1.phr-work B2.phrasal
+# Advanced Grammar in Use, 2nd ed.
+H 1-2 B1.state B2.perf
+H 3 B1.perf-past
+H 4-5 B2.narr
+H 6 B2.perf
+H 7 B2.had-been
+H 8 C1.perfect
+H 9-10 B1.future
+H 11 B2.fut-perf B2.fut-long
+H 12 C1.future
+H 13 B2.about-to
+H 14 C1.past-fut
+H 15 B1.able B2.allowed
+H 16 C1.habits
+H 17-20 C1.modals B2.neednt
+H 21 B2.seem
+H 22-24 B2.passive C1.impersonal
+H 25 B2.said-to C1.distance
+H 26-27 B2.questions
+H 28 C1.complement
+H 29 A2.give-me
+H 30-31 B2.ger-inf C1.v-obj
+H 32-37 B2.reported B2.rep-verbs B2.that-cl
+H 38 C1.rep-noun
+H 39 C1.subj
+H 40-42 B2.agree-sv
+H 43 C1.nouns
+H 44-47 B2.articles C1.articles
+H 48-52 B2.quant B1.little
+H 53-55 B2.rel C1.relative
+H 56-57 C1.np-expand
+H 58-59 B2.part C1.participle
+H 60 B1.selves
+H 61 A2.other
+H 62-65 B2.substitute C1.ellipsis
+H 66 B2.adj-order
+H 67-68 C1.intens
+H 69 B2.adj-order
+H 70 B1.adj-to C1.it-obj
+H 71-72 A2.adv
+H 73 C1.compare2
+H 74-76 B2.adverbs C1.adv-place
+H 77 B2.even-though2
+H 78 C1.comment
+H 79-82 B2.the-moment B2.contrast C1.linkers
+H 83-86 B2.cond C1.no-if C1.unreal B2.whether
+H 87 C1.linkers C1.cohesion
+H 88-90 B1.in-at-on B1.by-until
+H 91 C1.except
+H 92-93 B1.prep B2.noun-prep
+H 94 B2.phrasal
+H 95 B2.it-is
+H 96-97 C1.it-obj
+H 98 C1.cleft
+H 99-100 C1.inversion C1.front
