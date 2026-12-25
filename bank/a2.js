@@ -127,7 +127,7 @@ Give me your number, I [will call|call|am call] you tonight.=Дай мне но�
 Look at the sky! It's [going to rain|will rain|raining soon].=Посмотри на небо! Сейчас пойдёт дождь.
 I think robots [will do|are doing|do] most jobs one day.=Думаю, когда-нибудь роботы будут делать большую часть работы.
 Be careful! You're [going to|will|go to] fall!=Осторожно! Ты сейчас упадёшь!
-She'll [probably|probable|maybe be] be late.=Она, наверное, опоздает.
+She'll [probably|probable|probability] be late.=Она, наверное, опоздает.
 I'm sure you [will|are|will to] love it.=Уверен, тебе понравится.
 Do you think it [will|is|does] snow tomorrow?=Как думаешь, завтра пойдёт снег?
 They [won't|aren't|willn't] win, I'm afraid.=Боюсь, они не выиграют.
@@ -433,7 +433,7 @@ We walked [along|across of|long] the river.=Мы шли вдоль реки.
 The train goes [through|across|along of] a tunnel.=Поезд проезжает через туннель.
 She got [out of|out|from out] the car.=Она вышла из машины.
 Be careful when you walk [across|cross|through] the road.=Будь осторожен, когда переходишь дорогу.
-He jumped [into|in to the|onto] the water.=Он прыгнул в воду.
+He jumped [into|in to|onto] the water.=Он прыгнул в воду.
 Go [past|pass|passed] the bank and turn left.=Пройди мимо банка и поверни налево.
 The cat climbed [up|upper|over up] the tree.=Кошка залезла на дерево.
 @passive

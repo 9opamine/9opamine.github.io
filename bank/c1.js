@@ -8,7 +8,7 @@ We had the locks [changed|change|changing] last week.=На прошлой нед
 [Have you got to|Do you have got to|Are you got to] leave so soon?=Тебе обязательно уходить так рано?
 She had us all [laughing|laughed|to laugh] within minutes.=Уже через несколько минут мы все смеялись.
 He [had his passport stolen|was stolen his passport|had stolen his passport] in Rome.=В Риме у него украли паспорт.
-I don't [have|get to|am having] to agree with you to like you.=Мне не обязательно соглашаться с тобой, чтобы ты мне нравился.
+I don't [have|got|am having] to agree with you to like you.=Мне не обязательно соглашаться с тобой, чтобы ты мне нравился.
 @habits
 ! He was always losing – с раздражением, kept doing – снова и снова, would – по обыкновению.
 He was forever [losing|lost|to lose] his keys.=Он вечно терял ключи.
@@ -273,7 +273,7 @@ She can stay if she wants [to|it|so].=Она может остаться, есл
 ! В отчётах действие становится предметом: they closed the plant – the closure of the plant.
 The [closure|closing up|closeness] of the plant led to protests.=Закрытие завода привело к протестам.
 There has been a sharp [rise|raise|rising] in prices.=Цены резко выросли.
-The [failure|failing of|fail] of the project surprised us.=Провал проекта нас удивил.
+The [failure|failed|fail] of the project surprised us.=Провал проекта нас удивил.
 Her [decision|deciding|decide] to resign was sudden.=Её решение уйти было внезапным.
 The [development|developing up|develop] of the area took years.=Развитие района заняло годы.
 We noticed a significant [improvement|improving|improve] in quality.=Мы заметили значительное улучшение качества.
@@ -564,7 +564,7 @@ I'd like to leave you [with|by|to] one thought.=Хочу оставить вам
 Let me begin [by asking|to ask|with ask] a question.=Позвольте начать с вопроса.
 That brings me [to|on|at] my final point.=Это подводит меня к последнему пункту.
 I couldn't agree [more|most|better].=Полностью согласен.
-I'll come [back|again to|return] to that in a moment.=Я вернусь к этому через минуту.
+I'll come [back|again|return] to that in a moment.=Я вернусь к этому через минуту.
 @exam
 ! Сравниваем две картинки: Both pictures show… whereas…
 Both pictures [show|shows|showing] people at work.=На обеих картинках люди за работой.

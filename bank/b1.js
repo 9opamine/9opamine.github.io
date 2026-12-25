@@ -253,7 +253,7 @@ The road is [being repaired|repairing|been repaired] at the moment.=Дорогу
 The house has [been sold|be sold|being sold].=Дом продан.
 Your order will [be sent|sent|be send] tomorrow.=Ваш заказ отправят завтра.
 Breakfast is [served|serving|serve] from seven to ten.=Завтрак подают с семи до десяти.
-The museum [was opened|opened by|was open] by the queen in 1901.=Музей открыла королева в 1901 году.
+The museum [was opened|opened|was open] by the queen in 1901.=Музей открыла королева в 1901 году.
 A new school is [being built|building|been built] near us.=Рядом с нами строят новую школу.
 [Has the bill been paid|Has the bill paid|Is the bill been paid]?=Счёт оплачен?
 @passive-mod
@@ -586,7 +586,7 @@ Thank you for [listening|listen|hearing to].=Спасибо за внимани�
 ! С одной стороны – on the one hand, с другой – on the other hand.
 [On|In|At] the other hand, it saves time.=С другой стороны, это экономит время.
 One of the main [advantages|advantage|advance] is the price.=Одно из главных преимуществ – цена.
-I'd say [that|what|it] it depends on the person.=Я бы сказал, что это зависит от человека.
+I'd say [that|what|how] it depends on the person.=Я бы сказал, что это зависит от человека.
 There are arguments [for|by|to] and against it.=Есть доводы за и против.
 All in [all|total of|one], I think it's a good idea.=В целом я думаю, что это хорошая идея.
 `);

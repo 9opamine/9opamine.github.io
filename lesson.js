@@ -226,7 +226,7 @@ function withdraw(L, it) {
 // The teacher sees only the words of a card: a mistake to find looks to them like any other sentence
 const quiet = it => /_{2,}/.test(it.prompt) ? ' to its very end, silent for half a second at the dots' : '';
 const READ = {
-  draw: () => 'Tell the student in one short sentence to draw it on the screen and to press the arrow when it is ready; read the sentence twice, slowly. Then wait in silence: the drawing comes to you as a picture.',
+  draw: () => 'Read the sentence of the card once, slowly. Then ask the student in one short sentence to draw it on the screen and to press the arrow when it is ready; none of the two is said again. Then wait in silence: the drawing comes to you as a picture.',
   write: () => 'Say in one or two short sentences what to write; they type it on the screen. Then wait in silence until the text comes.',
   choose: it => `Read the sentence aloud${quiet(it)}; then name the options and ask which one fits.`,
   fill: it => `Read the sentence aloud${quiet(it)}, and ask which word is missing.`,
@@ -1159,7 +1159,7 @@ function again(L, t, said) {
     const x = t.raw.slice(t.gen) + said, w = norm(x), k = w.length > 70 ? w.indexOf(w.slice(0, 32), 32) : -1;
     // or only its last sentence, said to the student and said again. An English one may be meant so: «listen and repeat»
     const all = [...x.matchAll(/[^.!?…]+[.!?…]*/g)].filter(m => /[\p{L}\p{N}]/u.test(m[0])), end = all[all.length - 1], prev = all[all.length - 2], a = prev ? norm(prev[0]) : '', b = end ? norm(end[0]) : '';
-    const one = !(k > 0) && a.split(' ').length > 5 && b.split(' ').length > 4 && /^[а-яё]/.test(b) && a.startsWith(b.slice(0, 20)) && follows(a, b);
+    const one = !(k > 0) && a.split(' ').length > 5 && b.split(' ').length > 4 && (/^[а-яё]/.test(b) || /^(?:draw|press|write|type|choose|pick|now|which|look at|tell me) /.test(b) && !/\brepeat\b|\blisten\b|after me|\bsay\b|повтор|послушай|скажи/i.test(x)) && a.startsWith(b.slice(0, 20)) && follows(a, b);
     if (one || k > 0 && follows(w.slice(0, k), w.slice(k))) {
       const cut = t.gen + (one ? end.index + end[0].search(/\S/) : cutAt(x, w.slice(0, k).split(' ').filter(Boolean).length)), to = t.when(cut);
       t.rep = { x: x.slice(cut - t.gen), i: 0, was: one ? a : w.slice(0, k) };
