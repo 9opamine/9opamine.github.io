@@ -597,6 +597,11 @@ function autoCheck(L, x) {
 // What the app can say of the words before the teacher answers them. Right is marked already (autoCheck); a wrong option and a missing article
 // need nobody's judgement either: check is done here, and the teacher only says what came of it
 function wordsMark(L) {
+  // cut off in the middle: the teacher does not know by itself how much of its words was heard
+  const c = L.utt && L.utt.cut, was = c && L.log.filter(e => e.r === 't').pop();
+  return [was && was.x ? `The student began to speak while you were speaking and heard you only up to here: «${was.x.slice(-120)}».` : '', answerMark(L)].filter(Boolean).join(' ');
+}
+function answerMark(L) {
   const it = L.on, u = L.utt, x = u && u.text ? u.full : '', c = L.lastCheck;
   if (!x || u.redo) return '';
   if (c && c.by === 'app' && c.log === u.log && c.it.state === 'ok') return 'The app has compared the words: the answer is right, and the screen shows it. Do not call check, do not correct anything, go on as you were told.';
