@@ -146,7 +146,7 @@ Object.assign(ACT, {
   'rc-plan'() { PlanPage.want = ''; Cab.open('plan'); },
   'rc-word'(b, v) { const w = Recap.words[v], on = !inDict(w.en); if (on) { const h = heardIn(Recap.rep, w.en); addWord(w.en, w.ru, h ? h.a + h.w + h.b : '', Recap.rep); } else dropWord(w.en); b.setAttribute('aria-pressed', String(on)); if (Cab.glow) Cab.glow.hit(0.5); },
   'rc-use'(b, v) { Recap.useful(b, v); },
-  'rc-hw'() { openHomework(Recap.rep); },
+  'rc-hw'() { soon(() => openHomework(Recap.rep)); },
   'rc-again'() { Gate.open(); }
 });
 // the lesson is over: confetti from both lower corners in the colours of the teacher, with the sign of the school among
