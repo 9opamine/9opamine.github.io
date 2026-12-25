@@ -1110,6 +1110,9 @@ function genOver(L) {
 }
 // A tool that was written out as words (<call: check{…}>) was never called, and the student sits in silence: the app does what was meant
 function spokenCalls(L, t) {
+  // a correction written as a bare note: {"correct": "…", "note": "…", "said": "…"}
+  const j = t.told ? null : /\{[^{}]*"correct"[^{}]*\}/.exec(t.raw.slice(t.gen));
+  if (j) try { const a = JSON.parse(j[0]); if (a.said && typeof a.correct === 'string') { t.told = true; runTool(L, 'mark_mistake', a); return; } } catch {}
   const m = /<\s*(?:tool_?)?call[:\s]+([a-z_]+)\s*[({]([\s\S]*?)[)}]?\s*>?\s*$/i.exec(t.raw.slice(t.gen));
   if (!m || t.told || !TOOLS[m[1]]) return;
   t.told = true;
