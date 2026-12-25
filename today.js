@@ -111,6 +111,7 @@ const Today = {
   // ---------- the page ----------
   html() {
     this.key = dayKey();
+    Diary.fill();
     // on a phone there is no place for two things of the day: while there are no words to repeat, the new ones take the whole line
     const few = !Cab.wide && !S.dict.length && !WordsPage.verb, end = [this.stat(), this.weak()], mod = Cab.wide ? '' : this.plan();
     // before the first lesson, and before one on a topic of the student's own, there is no module: its place goes to the level

@@ -98,6 +98,8 @@ const Diary = {
   },
   // right at the first try in the tasks of a lesson, and all of them
   first(p) { const l = Object.entries(p.k || {}).filter(([k]) => k !== 'chat').map(x => x[1]); return l.length ? l.reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]) : [p.r, p.n]; },
+  // how many lessons there were: the reports are kept for the last twenty only
+  get all() { return Math.max(S.past.length, S.history.length); },
   of(rep) { return S.past.find(p => p.at === rep.at) || this.put(this.from(rep)); },
   // the homework has gone on
   work(rep) {

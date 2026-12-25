@@ -153,7 +153,7 @@ const Me = (() => {
   const DAY = () => { const g = Math.round(Diary.goal() / 60), n = Math.floor(Diary.sec(Date.now()) / 60); return { n, g, k: Math.min(1, Diary.sec(Date.now()) / Diary.goal()) }; };
   const ringHTML = () => `<svg class="me-r" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6"/><circle class="on" cx="50" cy="50" r="48.6" pathLength="1"/></svg>`;
   const ringPut = el => { const c = el && el.querySelector('.me-r .on'), k = DAY().k; if (c) { c.style.strokeDashoffset = String(1 - k); c.style.opacity = k ? '1' : '0'; } };
-  const sums = () => { const n = S.history.length, k = S.dict.length, d = DAY(); return `<ul class="mt-p me-n"><li><b>${n}</b><span>${nWord(n, 'урок', 'урока', 'уроков')}</span></li><li><b>${k}</b><span>${nWord(k, 'слово', 'слова', 'слов')}</span></li><li><b>${d.n}${d.n < d.g ? `<small>/${d.g}</small>` : ''}</b><span>${d.n < d.g ? 'минут' : nWord(d.n, 'минута', 'минуты', 'минут')} сегодня</span></li></ul>`; };
+  const sums = () => { const n = Diary.all, k = S.dict.length, d = DAY(); return `<ul class="mt-p me-n"><li><b>${n}</b><span>${nWord(n, 'урок', 'урока', 'уроков')}</span></li><li><b>${k}</b><span>${nWord(k, 'слово', 'слова', 'слов')}</span></li><li><b>${d.n}${d.n < d.g ? `<small>/${d.g}</small>` : ''}</b><span>${d.n < d.g ? 'минут' : nWord(d.n, 'минута', 'минуты', 'минут')} сегодня</span></li></ul>`; };
 
   return {
     subs: () => [['you', 'О\u00a0тебе'], ['less', 'Уроки'], ['look', 'Вид'], ['acc', 'Аккаунт']],

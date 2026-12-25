@@ -9,7 +9,7 @@ const Legal = (() => {
   const nums = list => `<ul class="lg-n" style="--n:${list.length}">${list.map(([n, u, t]) => `<li><b>${n}${u ? `<small>${u}</small>` : ''}</b><span>${t}</span></li>`).join('')}</ul>`;
   // what lies here about this very person
   const mine = () => {
-    const n = S.history.length, w = S.dict.length, f = S.mem.facts.length, l = [n && `${n} ${nWord(n, 'урок', 'урока', 'уроков')}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`, f && `${f} ${nWord(f, 'факт', 'факта', 'фактов')} о\u00a0тебе`].filter(Boolean);
+    const n = Diary.all, w = S.dict.length, f = S.mem.facts.length, l = [n && `${n} ${nWord(n, 'урок', 'урока', 'уроков')}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`, f && `${f} ${nWord(f, 'факт', 'факта', 'фактов')} о\u00a0тебе`].filter(Boolean);
     return l.length ? ` Сейчас это ${l.length > 1 ? l.slice(0, -1).join(', ') + ' и\u00a0' + l[l.length - 1] : l[0]}.` : '';
   };
   const PAGES = {
