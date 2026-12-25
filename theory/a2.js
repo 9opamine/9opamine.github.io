@@ -147,7 +147,7 @@ vs кто?: *Who called*? – Tom called me.; кого?: *Who did you call*? –
 ? What [did she tell|she told|did she told] you?=Что она тебе рассказала?
 # Удивление: Why didn't you …?
 talk A: *Why didn't you* call me? | B: Sorry, I *lost* my phone. | A: Oh no! Where *did* you *lose* it?
-= – Почему ты мне не звонишь? – Прости, телефон потерялся. – Ой! Где это случилось?
+= – Почему не было звонка? – Прости, потерялся телефон. – Ой! Где это случилось?
 > Удивись трижды: Why didn't you tell me, …
 ? Why [didn't you come|you didn't come|didn't you came] to the party?=Почему тебя не было на вечеринке?
 # Где легко ошибиться
@@ -178,7 +178,7 @@ q Задай вопрос: She was driving.=Was she driving?
 q Скажи «нет»: They were listening.=They weren't listening.|They were not listening.
 # Фон истории
 talk A: It *was raining*. People *were running* home. | B: And you? | A: I *was looking* for a taxi.
-= – Шёл дождь. Люди бежали домой. – А ты? – А я ловлю такси.
+= – Шёл дождь. Люди бежали домой. – А ты? – А мне нужно было такси.
 С таких фраз начинают рассказ: погода, люди вокруг, чем все заняты.
 > Начни историю тремя фразами: It was …ing.
 ? The sun [was shining|shone it|were shining] and the birds were singing.=Светило солнце, и пели птицы.
@@ -193,7 +193,7 @@ x He was watch a match.=He was watching a match.
 time _-3..-1 we *were walking*; .-2 it *started* to rain
 Фон – **was, were + -ing**. То, что случилось вдруг, – Past Simple.
 > Расскажи о звонке или госте, который застал тебя за делом.
-? I [was having|had|were having] a shower when the phone rang.=Я принимаю душ, и вдруг звонит телефон.
+? She [was having|has|were having] a shower when the phone rang.=Она принимала душ, когда зазвонил телефон.
 ? While she was running, she [lost|was losing|lose] her key.=Пока она бегала, она потеряла ключ.
 # While – перед длинным, when – перед коротким
 parts While we were eating: пока, фон; the lights went out: вдруг
@@ -241,7 +241,7 @@ order It was late, *but* we went out. > [Although] it was late, we went out.
 = Было поздно, но мы вышли. Хотя было поздно, мы вышли.
 Достаточно одного слова: либо **although**, либо **but**.
 > Закончи: Although I was tired, … Although it was cheap, …
-? [Although|Because|So] the film was long, I liked it.=Хотя фильм был длинный, мне понравилось.
+? [Although|Because|So] the film was boring, we watched it to the end.=Хотя фильм был скучный, мы досмотрели его до конца.
 x Although it rained, but we had fun.=Although it rained, we had fun.|It rained, but we had fun.
 # Где легко ошибиться
 not After we went home. > *After that* we went home.; Because was cold. > Because *it* was cold.; In the end of the day > *At* the end of the day
@@ -413,11 +413,11 @@ place across, along, over
 **Across** – с одной стороны на другую, **along** – вдоль, **over** – поверх, через верх.
 > Опиши, как перейти реку, пройти вдоль неё, перелезть забор.
 t Мы шли вдоль пляжа.=We walked along the beach.
-? Be careful when you go [across|along|into] the road.=Осторожно, когда переходишь дорогу.
+? Look left and right before you go [across|along|through] the road.=Посмотри налево и направо, прежде чем переходить дорогу.
 # Мимо, вверх, вниз
 place past, up, down
 > Расскажи, мимо чего ты ходишь каждый день.
-? Go [past|along|pass] the bank and turn left.=Пройди мимо банка и поверни налево.
+? Go [past|pass|passed] the bank and turn left.=Пройди мимо банка и поверни налево.
 ? He fell [down|up|along] the stairs.=Он упал с лестницы.
 # Глагол говорит как, предлог – куда
 turn walk > walk *across*; run > run *up*; drive > drive *past*; climb > climb *over*
@@ -466,19 +466,19 @@ order She bought [a] jacket. > [The] jacket is blue.
 = Она купила куртку. Куртка синяя.
 Первый раз слушатель ещё не знает, какая куртка. Второй раз уже знает.
 > Расскажи о покупке в двух фразах: I bought a … The …
-? I saw a dog and a cat. [The|A|–] cat was asleep.=Там были собака и кошка. Кошка спала.
+? We saw a dog and a cat. [The|A|–] cat was asleep.=Мы увидели собаку и кошку. Кошка спала.
 t У неё есть сын. Сын живёт в Берлине.=She has a son. The son lives in Berlin.|She's got a son. The son lives in Berlin.
 # Единственное – сразу the
 one a door {любая}; the front door {одна такая}
 **The sun, the kitchen, the boss**: обоим и так ясно, что или кто это.
 > Скажи, где в твоём доме кухня, лифт и крыша.
-? Can you close [the|a|–] window, please? It's cold.=Можешь закрыть окно? Холодно.
+? Can you close [the|a|–] fridge, please?=Можешь закрыть холодильник?
 ? [The|A|–] moon is beautiful tonight.=Луна сегодня красивая.
 # О вещах вообще – без слова
 vs вообще: I love *music*. | *Dogs* are clever.; именно эти: *The* music is loud. | *The* dogs next door
 По-русски разница слышна только по смыслу, а по-английски – по **the**.
 > Скажи, что ты думаешь о собаках, кофе и машинах вообще.
-? [Children|The children|A children] need love.=Детям нужна любовь.
+? [Children|The children|A children] everywhere need love.=Детям во всём мире нужна любовь.
 x I don't like the tea.=I don't like tea.
 # Готовые сочетания
 turn первый, последний > *the* first, *the* last; самый > *the* best; профессия > *a* doctor; раз в день > once *a* day
@@ -593,7 +593,7 @@ t Кто-то звонит.=Somebody is calling.|Someone is calling.|Somebody's 
 vs да: I saw *somebody*. | It's *somewhere* here.; вопрос и нет: Is *anybody* home? | I don't see *anything*.
 Если предлагаешь или просишь, говори **something**: **Would you like something to drink?**
 > Спроси о пустой комнате: Is there anybody …? Is there anything …?
-? Is there [anything|something|nothing] interesting on TV?=По телевизору есть что-нибудь интересное?
+? Is there [anything|anybody|anywhere] interesting on TV?=По телевизору есть что-нибудь интересное?
 ? We didn't go [anywhere|nowhere|somewhere] last weekend.=В прошлые выходные мы никуда не ездили.
 # «Нет» в фразе бывает только одно
 order I *don't* know *anybody* here. > I know [nobody] here.
@@ -601,7 +601,7 @@ order I *don't* know *anybody* here. > I know [nobody] here.
 По-русски «никто ничего не сказал» – три «не». По-английски хватает одного.
 > Скажи двумя способами: здесь никого нет, я ничего не слышу.
 x I didn't see nobody.=I didn't see anybody.|I saw nobody.|I didn't see anyone.|I saw no one.
-? [Nobody|Anybody|Somebody] knows the answer. It's a secret.=Никто не знает ответа. Это тайна.
+? [Nobody|Anybody|Somebody] knows the answer, not even the teacher.=Никто не знает ответа, даже учитель.
 # Everybody – «все», но глагол как с he
 turn они знают > they *know*; все знают > everybody *knows*; все здесь > everyone *is* here
 **Nobody, somebody, everything** – тоже с **is** и **-s**.
@@ -776,7 +776,7 @@ vs gone to: He*'s gone to* Rome. | Он сейчас в Риме.; been to: He*'
 Смотри, где человек сейчас.
 > Скажи о трёх людях: кто ушёл и где он, а кто уже вернулся.
 ? Anna isn't here. She's [gone|been|went] to the shop.=Анны нет. Она ушла в магазин.
-? I've [been|gone|went] to Paris twice. I love it.=В Париже у меня за плечами уже две поездки. Обожаю его.
+? I've [been|gone|went] to Paris twice. I love it.=У меня за плечами уже две поездки в Париж. Обожаю его.
 # О себе почти всегда been
 order Where have you *been*? > I['ve been] to the gym.
 = Откуда ты? – Из спортзала.
@@ -870,7 +870,7 @@ t Мне надо работать в субботу.=I have to work on Saturday
 vs have to: Таковы правила. | I *have to* pay tax.; must: Я считаю важным. | You *must* see this film!
 В разговоре чаще слышно **have to**. **Must** любят таблички и сильные советы.
 > Посоветуй другу два фильма: You must …
-? You [must|must to|has to] try this cake!=Ты обязательно должен попробовать этот торт!
+? You [must|must to|has to] try this cake!=Обязательно попробуй этот торт!
 # Mustn't и don't have to – не одно и то же
 vs mustn't: *Нельзя!* | You *mustn't* smoke here.; don't have to: *Необязательно.* | You *don't have to* wait.
 Первое запрещает, второе освобождает.
@@ -1104,7 +1104,7 @@ order Give me it. > Give *it* [to me].
 vs to – передать: give, send, show, tell, lend; for – сделать ради: buy, make, cook, find, get
 **I bought a present for her** – купил для неё. **I gave it to her** – отдал ей.
 > Скажи о близких: I bought … for …, I gave … to …
-? I made a cake [for|to|at] you.=Этот торт я сделаю для тебя!
+? She made a cake [for|to|at] us.=Она испекла нам торт.
 t Она купила мне билет.=She bought me a ticket.|She bought a ticket for me.
 # Explain, say и describe – всегда с to
 turn объясни мне > explain it *to me*; скажи нам > say it *to us*; опиши ему > describe it *to him*
@@ -1119,8 +1119,8 @@ x She explained us the problem.=She explained the problem to us.
 @so-do
 ~ What do you and your best friend both like? | What don't you like? | Are you and your parents similar?
 # «Я тоже» – so и помощник
-talk A: I *love* jazz. | B: *So do I.* | A: I'*m* tired. | B: *So am I.*
-= – Люблю джаз. – Я тоже. – Устаю. – Я тоже.
+talk A: I *love* jazz. | B: *So do I.* | A: I'*m* hungry. | B: *So am I.*
+= – Люблю джаз. – Я тоже. – Хочу есть. – Я тоже.
 Помощник берут из первой фразы, и он стоит перед **I**.
 > Преподаватель говорит о себе. Соглашайся: So do I, So am I, So can I.
 ? I can swim. – So [can I|I can|do I].=Я умею плавать. – Я тоже.
@@ -1142,7 +1142,7 @@ vs да + да: I love it. – *Me too.*; нет + нет: I don't. – *Me neit
 Если у тебя наоборот, скажи коротко: **I don't, I can't, I do**.
 > Отвечай честно на десять фраз преподавателя.
 ? I hate Mondays. – Really? I [don't|do|am not].=Ненавижу понедельники. – Правда? А я нет.
-t Я тоже нет.=Me neither.|Neither do I.|Neither am I.
+t Я тоже нет.=Me neither.|Neither do I.|Neither am I.|Neither can I.|Neither did I.|Neither have I.
 # Где легко ошибиться
 not So I do. > So *do I*.; I don't like it. – Me too. > I don't like it. – Me *neither*.; I am too like tea. > I like tea *too*.
 x I love summer. – So am I.=I love summer. – So do I.|So do I.
@@ -1166,7 +1166,7 @@ order This is the bus. It goes to the airport. > This is the bus [that] goes to 
 order That's the café. We met there. > That's the café [where] we met.
 = Вот кафе, где мы познакомились.
 После **where** полная фраза: кто и что сделал.
-> Назови места: дом, где ты вырос, магазин, где покупаешь еду.
+> Назови места: дом твоего детства, магазин, где покупаешь еду.
 ? This is the street [where|which|who] I live.=Это улица, где я живу.
 t Вот отель, где мы жили.=That's the hotel where we stayed.|This is the hotel where we stayed.|Here is the hotel where we stayed.|Here's the hotel where we stayed.
 # Иногда слово можно выбросить
@@ -1234,12 +1234,12 @@ order Picasso *painted* it. > It *was painted* [by] Picasso.
 # «Нет» и вопрос – как с be
 turn it was made here > it was[n't] made here; it was made here > *was it* made here?
 > Спроси преподавателя, где и когда сделана его вещь.
-q Задай вопрос: The pyramids were built by slaves.=Were the pyramids built by slaves?
+q Задай вопрос: The bridge was built by the Romans.=Was the bridge built by the Romans?
 t Когда построили этот мост?=When was this bridge built?
 # Где легко ошибиться
 not It was build in 1900. > It was *built* in 1900.; The house built last year. > The house *was* built last year.; It made of wood. > It*'s* made of wood.
 **Made of** – из чего сделано, **made in** – где.
-x My watch made in Switzerland.=My watch was made in Switzerland.
+x My watch made in Switzerland.=My watch was made in Switzerland.|My watch is made in Switzerland.
 x English is speak here.=English is spoken here.
 & Tell me about a famous building: when, where, by whom? | Look at your things: what are they made of, where were they made? | Make a quiz: Who was it written by? When was it invented?
 @used
@@ -1281,7 +1281,7 @@ order The film was bor[ing]. > I was bor[ed].
 Вещь вызывает чувство, человек его испытывает.
 > Скажи две фразы об одном уроке, фильме, поездке.
 ? This book is so [boring|bored|bore]!=Эта книга такая скучная!
-? I'm [tired|tiring|tire]. I'm going to bed.=Устаю. Иду спать.
+? I'm [tired|tiring|tire]. I'm going to bed.=Нет сил. Иду спать.
 # Пары
 turn interest*ing* > interest*ed*; surpris*ing* > surpris*ed*; excit*ing* > excit*ed*; frighten*ing* > frighten*ed*
 Слева – какая вещь, справа – что чувствует человек.
@@ -1357,7 +1357,7 @@ order You should call her. > *If I were you*, I['d] call her.
 > Дай три совета другу, который ищет работу.
 ? If I [were|am|would be] you, I'd wait.=Мой совет – подождать.
 # Реально или нет
-vs может быть: If it *rains*, we*'ll* stay. | На небе тучи.; мечта: If it *rained* beer, we*'d* be rich. | Так не бывает.
+vs может быть: If it *rains*, we*'ll* stay. | На небе тучи.; мечта: If it *rained* money, we*'d* be rich. | Так не бывает.
 Возможно – настоящее и **will**. Фантазия – прошедшее и **would**.
 > Скажи: один настоящий план с if и одну мечту.
 ? If we [had|have|will have] wings, we'd fly to you.=Будь у нас крылья, мы бы полетели к тебе.

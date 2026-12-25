@@ -123,7 +123,7 @@ talk A: *Are* you Italian? | B: Yes, I *am*. | A: *Is* he Italian? | B: No, he *
 > Ответь коротко на пять вопросов преподавателя.
 ? Is she a teacher? – Yes, she [is|are|does].=Она учитель? – Да.
 ? Are they busy? – No, they [aren't|isn't|not].=Они заняты? – Нет.
-# В коротком «да» глагол звучит целиком
+# «Да» без сокращений
 not Yes, I'm. > Yes, I *am*.; Yes, she's. > Yes, she *is*.
 Короткое «да» держится на глаголе. А с «нет» сжимать можно: **No, he isn't**.
 > Ответь «да» на каждый вопрос: Yes, I am. Yes, it is.

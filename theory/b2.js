@@ -25,8 +25,8 @@ turn зачем, для чего? > *What* did you say that *for*?; как та�
 vs просто вопрос: *Do* you *know* him? | понятия не имею; удивление: *Don't* you *know* him? | как так, его все знают!
 **Isn't it lovely!** – уже почти не вопрос, а восторг.
 > Удивись: собеседник не был на море, не умеет плавать, не любит сыр.
-? [Didn't you|Did you|You didn't] hear the alarm? It was so loud!=Как можно было не услышать тревогу? Так громко!
-? [Haven't|Don't|Aren't] you finished yet? It's nearly midnight!=Неужели ещё не готово? Уже почти полночь!
+? [Didn't you|Don't you|Haven't you] hear the alarm? It was so loud!=Как можно было не услышать тревогу? Так громко!
+? [Haven't|Don't|Didn't] you finished yet? It's nearly midnight!=Неужели ещё не готово? Уже почти полночь!
 # Где легко ошибиться
 not Who did break it? > *Who broke* it?; How come did you leave? > How come *you left*?; About what are you talking? > What are you talking *about*?
 x What did happen last night?=What happened last night?
@@ -160,7 +160,7 @@ vs used to do: I *used to get up* early. | раньше было, теперь �
 turn привыкаю > I*'m getting used to* it; привык, привыкли > we*'ve got used to* it; привыкнешь > you*'ll get used to* it; никак > I *can't get used to* it
 **Be** – уже привычно, **get** – путь к этому.
 > Расскажи о переезде: к чему привыкаешь, а к чему не можешь.
-? Don't worry, you'll [get|be|have] used to the cold sooner or later.=Не волнуйся, рано или поздно привыкнешь к холоду.
+? Don't worry, you'll [get|do|have] used to the cold sooner or later.=Не волнуйся, рано или поздно привыкнешь к холоду.
 t Мы привыкаем к новой школе.=We're getting used to the new school.|We are getting used to the new school.|We're getting used to our new school.
 # To здесь предлог
 parts She's used: привыкла; to: к чему; driving at night: дело с -ing
@@ -171,7 +171,7 @@ parts She's used: привыкла; to: к чему; driving at night: дело 
 # Другими словами
 turn как рыба в воде > *feel at home*; чужая среда > *out of my comfort zone*; приспособиться > *adapt to* a new country; со временем проще > *it grows on you*
 > Опиши переезд друга за границу этими словами.
-? It took me a year to [adapt|adopt|get used] to life in the north.=На привыкание к жизни на севере ушёл год.
+? It took me a year to [adapt|adopt|used] to life in the north.=На привыкание к жизни на севере ушёл год.
 # Где легко ошибиться
 not I'm used to wake up at six. > I'm used to *waking* up at six.; I used to living here. > I *used to live* here.; I use to the noise. > I*'m used to* the noise.
 x We're not used to drive on the left.=We're not used to driving on the left.
@@ -196,9 +196,9 @@ turn судя по всему > *Apparently,* he quit.; на самом деле
 **Actually** – не «актуально», а «вообще-то».
 > Прокомментируй четыре новости одним словом в начале.
 ? [Apparently|Hopefully|Frankly], they've split up. That's what Kate told me.=Судя по всему, они расстались. Так говорит Кейт.
-? [Hopefully|Actually|Obviously], the rain will stop before the match. We'd love to play.=Надеюсь, дождь кончится до матча. Очень хочется сыграть.
+? [Hopefully|Frankly|Hopeful], the rain will stop before the match. We'd love to play.=Надеюсь, дождь кончится до матча. Очень хочется сыграть.
 # -ly меняет слово
-vs без -ly: work *hard* – усердно | come *late* – поздно | fly *high* – высоко; с -ly: *hardly* work – почти не | not seen *lately* – недавно | *highly* paid – очень
+vs без -ly: work *hard* – усердно | come *late* – поздно | fly *high* – высоко; с -ly: *hardly* work – почти не | not seen *lately* – в последнее время | *highly* paid – очень
 > Скажи о сотруднике месяца и о самом ленивом.
 ? I could [hardly|hard|hardily] hear him, he spoke so quietly.=Его было едва слышно, так тихо он говорил.
 ? She's a [highly|high|height] respected doctor.=Она очень уважаемый врач.
@@ -278,7 +278,7 @@ order The plane *lands* at nine. > The plane [is due to] land at nine.
 = Самолёт садится в девять. По расписанию самолёт должен сесть в девять.
 «Должен» здесь – про график, а не про долг. Официально говорят и просто **is to**: **The president is to visit Rome**.
 > Сообщи новости вокзала: три поезда.
-? The new law is [due|bound|about] to come into force on 1 March.=Новый закон должен вступить в силу 1 марта.
+? The new law is [due|about|up] to come into force on 1 March.=Новый закон должен вступить в силу 1 марта.
 # Неизбежно: be bound to
 scale is bound to fail 98; is likely to fail 75; may well fail 60; is unlikely to fail 15
 **Bound to** – «обязательно, иначе и быть не может».
@@ -360,13 +360,13 @@ x We might had missed the plane.=We might have missed the plane.
 parts If I'd slept: тогда не вышло; I wouldn't be tired: сейчас результат
 Каждая часть берёт форму своего времени: **had done** о прошлом, **would do** о сейчас.
 > Скажи о трёх решениях прошлого и о своей жизни теперь.
-? If you [had saved|saved|have saved] some money, you wouldn't be in trouble now.=Отложи ты денег раньше, сейчас не было бы проблем.
+? If you [had saved|saved|have saved] some money last year, you wouldn't be in trouble now.=Отложи ты денег в прошлом году, сейчас не было бы проблем.
 ? If she hadn't missed the flight, she [would be|would have been|will be] in Rome by now.=Не опоздай она на рейс, сейчас была бы в Риме.
 # Всегда такой – и поэтому тогда
 parts If I were braver: вообще я не такой; I'd have said yes: тогда не вышло
 Черта характера или постоянный факт – **were**, поступок в прошлом – **would have done**.
 > Скажи: будь я внимательнее, богаче, моложе – что было бы тогда?
-? If he [weren't|hadn't been|isn't] so lazy, he'd have finished it last week.=Не будь он таким лентяем, закончил бы ещё на прошлой неделе.
+? If he [weren't|isn't|won't be] so lazy, he'd have finished it last week.=Не будь он таким лентяем, закончил бы ещё на прошлой неделе.
 ? If I spoke Italian, I [would have understood|would understand|had understood] the joke yesterday.=Знай мы итальянский, вчерашняя шутка была бы понятна.
 # Чистый или смешанный
 vs всё в прошлом: If I'd eaten, I*'d have felt* better. | тогда, вечером; прошлое и сейчас: If I'd eaten, I*'d feel* better *now*.
@@ -491,7 +491,7 @@ turn надо было > you *should have* asked; зря > you *shouldn't have* 
 **You could have helped!** – упрёк, а не похвала.
 > Друг забыл твой день рождения: скажи всё, что думаешь.
 ? You [could have|should|can have] at least called! We were worried sick.=Мог бы хоть позвонить! Мы места себе не находили.
-? I [shouldn't have|needn't|couldn't have] shouted at her. I feel awful.=Зря был этот крик на неё. На душе ужасно.
+? I [shouldn't have|needn't|mustn't] shouted at her. I feel awful.=Не надо было на неё кричать. На душе ужасно.
 # Вежливо снять вину
 talk A: I'm so sorry, I *should have checked*. | B: You *couldn't have known*. | A: And I bought everyone tickets! | B: You *really needn't have*.
 = – Простите, надо было проверить. – Откуда тебе было знать. – И билеты всем куплены! – Право, не стоило.
@@ -522,12 +522,12 @@ order I'd rather *go*. > I'd rather [you went].
 vs prefer: I *prefer* tea *to* coffee. | I *prefer* driving *to* flying. | всегда; would prefer: I*'d prefer to* drive. | I*'d prefer to* drive *rather than* fly. | в этот раз
 > Скажи, что ты любишь вообще и чего хочется сегодня.
 ? I prefer cooking [to|than|from] eating out.=Готовить дома приятнее, чем ходить в кафе.
-? I'd prefer [to sit|sit|sitting] by the window, please.=Место у окна было бы лучше, пожалуйста.
+? I'd prefer [to sit|sit|sat] by the window, please.=Место у окна было бы лучше, пожалуйста.
 # Had better – не выбор, а предупреждение
 vs would rather: I*'d rather* stay in. | мне так хочется; had better: We*'d better* stay in. | там буря
 Оба сокращаются до **'d**, различай по смыслу.
 > На улице буря: скажи, что хочется и что разумно.
-? We'd [better|rather|prefer] not be late: he fires people for that.=Нам лучше не опаздывать: за это он увольняет.
+? We'd [better|prefer|more] not be late: he fires people for that.=Нам лучше не опаздывать: за это он увольняет.
 # Где легко ошибиться
 not I'd rather to go home. > I'd rather *go* home.; I'd rather you don't do it. > I'd rather you *didn't* do it.; I prefer tea than coffee. > I prefer tea *to* coffee.
 x I would rather die that work there.=I would rather die than work there.
@@ -762,7 +762,7 @@ turn начать, продолжить > *start*, *begin*, *continue*; люби
 > Скажи, что ты любишь вообще и чего хочется сейчас.
 ? Look, it's beginning [to snow|snowing|snow]!=Смотри, начинается снег!
 # Где легко ошибиться
-not I regret to lie to her. > I regret *lying* to her.; Stop to shout! > Stop *shouting*!; I tried calling, but the line was so long that I didn't manage. > I tried *to call* …
+not I regret to lie to her. > I regret *lying* to her.; Stop to shout! > Stop *shouting*!; I tried opening it, but I wasn't strong enough. > I tried *to open* it, but …
 x Do you remember to meet me in Prague last year?=Do you remember meeting me in Prague last year?
 x I would like going home now.=I would like to go home now.|I'd like to go home now.
 & What will you always remember doing with your grandparents? | Write a polite official letter aloud: We regret to … | What does being successful mean to you?
@@ -934,11 +934,11 @@ turn раз уж теперь > *now that* you're here; поскольку, эт
 # К тому времени, пока, каждый раз
 turn к тому времени, как > *by the time* we arrived; пока есть > *while* it lasts; каждый раз, когда > *every time* I call; до тех пор, пока > *as long as* I live
 > Пожалуйся: Every time I …, by the time …
-? [By the time|Until|Every time] we got there, all the food had gone.=К нашему приходу вся еда кончилась.
+? [By the time|Until|During] we got there, all the food had gone.=К нашему приходу вся еда кончилась.
 ? I'll remember it [as long as|as soon as|by the time] I live.=Это не забудется до конца жизни.
 # Сделано или просто раньше
 order As soon as I *read* it, I called. > Once I [had read] it, I called.
-= Прочтение – и сразу звонок. Когда всё было прочитано, последовал звонок.
+= Письмо прочитано – и сразу звонок. Сначала всё до последней строчки, потом звонок.
 **Had** подчёркивает: сначала до самого конца.
 > Скажи, что было после последней страницы самой длинной книги.
 ? Once they [had finished|have finished|finishing] eating, they started to talk business.=Когда они доели, перешли к делу.
@@ -1018,7 +1018,7 @@ turn вообще > *Tigers* are dangerous.; любой из них > *A tiger* 
 turn богатые > *the rich*; бездомные > *the homeless*; безработные > *the unemployed*; французы > *the French*
 Без **-s** и всегда «они»: **the rich are**. Один человек – **a rich man**.
 > Скажи, кому в твоей стране живётся легко, а кому трудно.
-? The [unemployed|unemployeds|unemployed people] need more help than anyone.=Безработным помощь нужнее всех.
+? The [unemployed|unemployeds|unemployment] need more help than anyone.=Безработным помощь нужнее всех.
 ? The young [are|is|be] leaving the villages.=Молодёжь уезжает из деревень.
 # Без артикля в готовых словах
 vs без: *by* car | *at* night | *in* prison | *from top to bottom*; с the: *in the* morning | *on the* radio | *at the* weekend; с a: *in a* hurry | *as a* result
@@ -1161,7 +1161,7 @@ x We ran off of petrol.=We ran out of petrol.
 vs кто-то делает с вещью: *raise* your hand – поднять | *lay* the table – положить, накрыть; само: prices *rise* – расти | *lie* on the sofa – лежать
 **Rise – rose – risen, lie – lay – lain**. Да, **lay** – ещё и прошедшее от **lie**.
 > Скажи о ценах, руке, диване и столе.
-? The sun [rises|raises|lies] in the east.=Солнце встаёт на востоке.
+? The sun [rises|raises|arises] in the east.=Солнце встаёт на востоке.
 ? They've [raised|risen|rose] the rent again.=Они опять подняли аренду.
 ? I [lay|laid|lied] on the beach all day yesterday.=Весь вчерашний день прошёл лёжа на пляже.
 # Похожи только с виду
@@ -1468,12 +1468,12 @@ vs обычно: He *doesn't seem to* care.; официальнее: He *seems n
 turn как правило > people *tend to* agree; случайно > I *happened to* see it; уверяет > she *claims to* be a princess; оказывается > it *turns out to* be fake
 **Claims** – «утверждает», а ты не веришь.
 > Разоблачи знаменитость: claims, turns out …
-? He [claims|tends|happens] to be a doctor, but nobody's seen his papers.=Он утверждает, что он врач, но бумаг никто не видел.
+? He [claims|tends|suggests] to be a doctor, but nobody's seen his papers.=Он утверждает, что он врач, но бумаг никто не видел.
 ? Do you [happen|tend|appear] to know where Leo is?=Ты случайно не знаешь, где Лео?
 # Где легко ошибиться
 not It seems me that … > It seems *to me* that …; He seems that he's tired. > He seems *to be* tired.; She seems like happy. > She seems *happy*.
 x They seem to forgot about the meeting.=They seem to have forgotten about the meeting.
-x Seems that it's broken, the printer.=The printer seems to be broken.|It seems that the printer is broken.
+x Seems that it's broken, the printer.=The printer seems to be broken.|The printer seems broken.|It seems that the printer is broken.
 & Describe a strange neighbour without being sure of anything. | What do people in your country tend to worry about? | Tell the manager carefully that the project is failing.
 @substitute
 ~ Do you think it'll be sunny tomorrow? | Would you like to live forever? | Which shoes do you prefer, old ones or new ones?
@@ -1514,7 +1514,7 @@ turn причина > a reason *for* the delay; спрос > demand *for* oil; �
 > Скажи новости экономики четырьмя фразами.
 ? There's been a sharp rise [in|of|on] prices.=Произошёл резкий рост цен.
 ? Sales show an increase [of|in|for] ten per cent.=Продажи выросли на десять процентов.
-? There's no reason [for|of|to] panic.=Причин для паники нет.
+? There's no reason [for|of|in] panic.=Причин для паники нет.
 # To – направление
 turn решение проблемы > a solution *to* the problem; отношение > an attitude *to* work; ущерб > damage *to* the car; ответ > an answer *to* my question; угроза > a threat *to* peace
 По-русски «решение чего», по-английски «к чему».
@@ -1530,7 +1530,7 @@ turn разница > the difference *between* us; отношения > a relati
 vs глагол: *answer* a question | *discuss* a plan | *influence* people; вещь: an answer *to* | a discussion *about* | an influence *on*
 У глагола предлога нет, а у родственного слова есть.
 > Скажи парами: answer, damage, attack.
-? They had a long discussion [about|–|of] the budget.=У них было долгое обсуждение бюджета.
+? They had a long discussion [about|–|to] the budget.=У них было долгое обсуждение бюджета.
 x She answered to my email.=She answered my email.
 # Где легко ошибиться
 not the reason of the fire > the *reason for* the fire; an increase of prices > an increase *in* prices; my opinion to it > my opinion *of* it

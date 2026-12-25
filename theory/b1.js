@@ -25,8 +25,8 @@ order He *is* rude. > He [is being] rude.
 = Он грубый человек. Он сейчас грубит.
 **Being** – это поведение в эту минуту, а не характер.
 > Скажи об одном человеке: какой он всегда и какой сегодня.
-? You [are being|are|be being] very quiet today. What's wrong?=Что-то ты сегодня молчишь. Что случилось?
-t Не капризничай, ты ведёшь себя глупо!=You're being silly!|You are being silly!
+? You [are being|being|be being] very quiet today. What's wrong?=Что-то ты сегодня молчишь. Что случилось?
+t Ты сейчас ведёшь себя глупо!=You're being silly!|You are being silly!
 # Где легко ошибиться
 not I'm not agreeing. > I *don't agree*.; I'm not understanding you. > I *don't understand* you.; Are you wanting tea? > *Do* you *want* tea?
 x I'm knowing the answer.=I know the answer.
@@ -54,10 +54,10 @@ time *-3..-0.5 I*'ve been running* lately
 t В последнее время я плохо сплю.=I haven't been sleeping well lately.|I've been sleeping badly lately.|I haven't been sleeping well recently.|I've been sleeping badly recently.
 # Видно по следам
 talk A: You're all wet! | B: I*'ve been washing* the car. | A: And your eyes are red. | B: I*'ve been cutting* onions!
-= – Ты насквозь в воде! – Я мою машину. – А глаза красные. – Это я лук режу!
+= – На тебе сухого места нет! – Пришлось мыть машину. – А глаза красные. – И резать лук!
 Дело могло уже закончиться, но следы видны.
 > Объясни: руки в краске, лицо красное, на столе гора бумаги.
-? Your hands are dirty. [Have you been gardening|Do you garden|Did you been gardening]?=У тебя руки в земле. Возня в саду?
+? Your hands are dirty. [Have you been gardening|Do you garden|Did you been gardening]?=У тебя руки грязные. Это из-за работы в саду?
 # Где легко ошибиться
 not I'm learning English for a year. > I*'ve been learning* English for a year.; I've been knowing him for years. > I*'ve known* him for years.; since two hours > *for* two hours
 **Know, have, like, be** не берут **-ing** и здесь.
@@ -102,7 +102,7 @@ talk A: *Have you heard*? They*'ve sold* the house. | B: Really? Who *bought* it
 = – Слышали? Они продали дом. – Да ну? Кто купил? – Молодая пара. Заплатили наличными.
 Первой фразой открывают тему. Дальше разговор уже о случае в прошлом.
 > Расскажи новость и ответь на три вопроса о ней.
-? She [has had|had been|have] a baby! It was born on Friday.=Она родила! Малыш появился в пятницу.
+? She [has had|had been|have] a baby! He was born on Friday.=Она родила! Малыш появился в пятницу.
 ? They've opened a new park. We [went|have gone|go] there yesterday.=Открыли новый парк. Вчера мы туда ходили.
 # Время ещё идёт или уже закончилось
 time >-3..0 this week: I*'ve seen* her twice; .-2 on Monday: I *saw* her
@@ -184,7 +184,7 @@ talk A: So I opened the box … | B: *And?* | A: It was full of money! | B: *No 
 # Где легко ошибиться
 not While I had walked, it rained. > While I *was walking*, it rained.; Suddenly he was falling down. > Suddenly he *fell* down.; He told that he saw a ghost before. > He said he *had seen* a ghost before.
 x We were driving home when we were seeing a bear.=We were driving home when we saw a bear.
-x I was tired because I didn't sleep the night before and I yawned all day long before it.=I was tired because I hadn't slept the night before.
+x She was crying because her dog has run away.=She was crying because her dog had run away.
 & Tell me about the luckiest day of your life. | Build a ghost story with me, one sentence each. | Retell a scene from a film: background, event, step back.
 @habit
 ~ What did your grandparents do when you visited them? | What games did you play as a child? | What do you usually do on winter evenings?
@@ -256,7 +256,7 @@ turn расписание > the train *leaves* at six; договорённос�
 Спроси себя, откуда взялось это будущее.
 > Скажи по фразе о завтрашнем дне для каждой строки.
 ? Our plane [takes off|will be take off|is take off] at 6.40.=Наш самолёт взлетает в 6.40.
-? There's nothing to eat. – I [will order|order|am ordering] a pizza.=Есть нечего. – Я закажу пиццу.
+? There's nothing to eat. – I [will order|order|ordering] a pizza.=Есть нечего. – Я закажу пиццу.
 # Расписание – Present Simple
 vs расписание: The film *starts* at eight. | School *begins* in September.; люди: I*'m starting* a new job. | We*'re flying* on Friday.
 Поезда, фильмы, уроки живут по расписанию. У людей – планы.
@@ -388,7 +388,7 @@ turn была мысль > I *was thinking of* selling it; хотел, но не
 ? Sorry! I [meant to|meant|was mean to] tell you, but I forgot.=Прости! Это надо было тебе сказать, но у меня вылетело из головы.
 ? He was thinking of [leaving|leave|to leave], but he stayed.=Он подумывал уйти, но остался.
 # Извиниться и объяснить
-talk A: You *were supposed to* be here at six! | B: Sorry, I *was about to* leave when my boss called. 
+talk A: You *were supposed to* be here at six! | B: Sorry, I *was about to* leave when my boss called.
 = – Встреча была в шесть! – Прости, уже в дверях меня поймал начальник.
 > Объясни, почему тебя не было на дне рождения друга.
 ? I was going to cook, but there [was|is|were] no gas.=В планах был ужин, но не было газа.
@@ -483,7 +483,7 @@ order Is it OK if I *open* the window? > Would it be OK if I [opened] the window
 = Ничего, если открыть окно? Вы не возражали бы, если открыть окно?
 Нереальная форма звучит мягче, даже когда всё вполне реально.
 > Попроси начальника о выходном: Would it be OK if I …?
-? Would it be OK if I [left|leave|will leave] early?=Не страшно, если сегодня уйти пораньше?
+? Would it be OK if I [left|leaving|will leave] early?=Не страшно, если сегодня уйти пораньше?
 # Где легко ошибиться
 not If I'm you, I'd wait. > If I *were* you, I'd wait.; If it rained tomorrow, we'll stay. > If it *rains* tomorrow, we'll stay.; If I had wings, I will fly. > If I had wings, I*'d* fly.
 x If I find a million dollars, I'd give you half.=If I found a million dollars, I'd give you half.|If I find a million dollars, I'll give you half.
@@ -539,7 +539,7 @@ turn must > вчера > I *had to*; must > завтра > I*'ll have to*; can, 
 У **must** нет других времён, их заменяет **have to**.
 > Скажи, что пришлось сделать вчера и что придётся завтра.
 ? The car broke down, so we [had to|must|have to] walk home.=Машина сломалась, и нам пришлось идти домой пешком.
-? If the last bus goes, we [will have to|will must|have to] take a taxi.=Если последний автобус уйдёт, придётся взять такси.
+? If the last bus goes, we [will have to|will must|will had to] take a taxi.=Если последний автобус уйдёт, придётся взять такси.
 # Спросить о правилах
 talk A: *Are we allowed to* take photos? | B: Yes, but *you're not supposed to* use flash. | A: *Do I have to* leave my bag? | B: Yes, you *do*.
 = – Можно фотографировать? – Да, но без вспышки. – Сумку надо оставить? – Да.
@@ -729,7 +729,7 @@ turn еда > have *breakfast*; видел по телевизору > on *TV*; 
 Это готовые сочетания, их учат целиком.
 > Расскажи о своём вчерашнем дне с тремя из них.
 x Let's have the lunch together.=Let's have lunch together.
-? She plays [the violin|violin|a violins] in an orchestra.=Она играет на скрипке в оркестре.
+? She plays [the violin|a violin|violins] in an orchestra.=Она играет на скрипке в оркестре.
 # Где легко ошибиться
 not The nature is beautiful here. > *Nature* is beautiful here.; I'm going to the bed. > I'm going to *bed*.; We sailed on Black Sea. > We sailed on *the* Black Sea.
 x The love is blind.=Love is blind.
@@ -854,7 +854,7 @@ turn they made me wait > I *was made to* wait; they let me go > I *was allowed t
 В пассиве у **made** появляется **to**, а вместо **let** говорят **allowed to**.
 > Скажи, к чему тебя принуждали в школе и что было можно.
 ? We were made [to wear|wear|wearing] a uniform.=Нас заставляли носить форму.
-? She was [allowed|let|made] to go home early because she was ill.=Ей разрешили уйти домой раньше, потому что она болела.
+? She asked politely, and she was [allowed|let|made] to go home early.=Она вежливо попросила, и ей разрешили уйти домой раньше.
 # Где легко ошибиться
 not He made me to do it. > He made me *do* it.; Let me to help. > Let me *help*.; I'd like that you come. > I'd like *you to* come.
 x The film made me to cry.=The film made me cry.
@@ -877,7 +877,7 @@ vs stop doing: We stopped *talking*. | стало тихо; stop to do: We stopp
 vs to – не забыть сделать: Remember *to call* her. | дело впереди; -ing – помнить, как было: I remember *calling* her. | дело позади
 > Скажи, что надо не забыть сегодня и что ты помнишь из детства.
 ? Don't forget [to lock|locking|lock] the door!=Не забудь запереть дверь!
-? I'll never forget [seeing|to see|see] the sea for the first time.=Никогда не забуду, как моим глазам впервые открылось море.
+? I'll never forget [seeing|to see|see] the sea for the first time.=Никогда не забуду свою первую встречу с морем.
 # Try: постараться или попробовать способ
 vs try to: I'm trying *to open* it. | стараюсь, трудно; try -ing: Try *pushing* it. | попробуй, вдруг поможет
 > Дай советы: телефон не включается, не получается уснуть.
@@ -1165,7 +1165,7 @@ q Спроси вежливо, Could you tell me …: Where are the toilets?=Cou
 order When *does* the train *leave*? > Do you know when the train leave[s]?
 = Когда уходит поезд? Вы не знаете, когда уходит поезд?
 > Преврати в вежливые: Where does he work? What did she say?
-? Can you remember where [you left|did you leave|you did leave] it?=Ты помнишь, где оно может быть?
+? Can you remember where [you left|did you leave|you did leave] it?=Можешь вспомнить, где оно осталось?
 q Спроси вежливо, Do you know …: How much does it cost?=Do you know how much it costs?
 # Если вопрос на «да – нет», нужен if
 order *Is* there a lift? > Do you know [if] there*'s* a lift?
@@ -1267,7 +1267,7 @@ turn мог бы > we *could have* won; может, и выиграли бы > w
 # Второй тип или третий
 vs сейчас: If I *had* money, I*'d buy* it. | денег нет сегодня; тогда: If I*'d had* money, I*'d have bought* it. | денег не было вчера
 > Скажи одну мысль о сейчас и ту же – о прошлом годе.
-? I didn't see you yesterday. If I [had seen|saw|see] you, I'd have said hello.=Вчера мы не заметили друг друга, а то от меня было бы «привет».
+? I didn't see you yesterday. If I [had seen|saw|see] you, I'd have said hello.=Вчера мы не заметили друг друга, а то бы обязательно поздоровались.
 # Где легко ошибиться
 not If I would have known … > If I *had* known …; I would helped you. > I would *have* helped you.; If he had came … > If he had *come* …
 x If they would have left earlier, they'd have caught the train.=If they had left earlier, they'd have caught the train.|If they had left earlier, they would have caught the train.
@@ -1284,10 +1284,10 @@ order You *didn't tell* me. > You [should have told] me.
 t Нам надо было взять такси.=We should have taken a taxi.|We should've taken a taxi.
 # Зря – shouldn't have
 order I *ate* the whole cake. > I [shouldn't have eaten] the whole cake.
-= Торт съеден. Зря я его целиком.
+= Торта больше нет. Не надо было есть его целиком.
 Русское «зря» и «не надо было».
 > Признайся в трёх ошибках этого года.
-? He's crying. You [shouldn't have shouted|should have shouted|didn't should shout] at him.=Он плачет. Зря ты на него кричишь.
+? He's crying. You [shouldn't have shouted|should have shouted|didn't should shout] at him.=Он плачет. Не надо было на него кричать.
 # Мог, но не сделал – could have
 vs упущено: We *could have won*! | но не вышло; повезло: You *could have died*! | но всё обошлось
 > Скажи о спорте и о дороге по одной фразе.
@@ -1361,7 +1361,7 @@ turn fair > *un*fair; correct > *in*correct; polite > *im*polite; regular > *ir*
 not her beautifulness > her *beauty*; his angriness > his *anger*; unpolite > *im*polite
 Не всё собирается по правилу: незнакомое слово лучше проверить.
 x I have no patient for this.=I have no patience for this.
-x The film was very succesness.=The film was very successful.
+x The film was very success.=The film was very successful.
 & What qualities does a good boss need? Use nouns. | Take one word (use, care, help) and build a story with its family. | What is unfair in the world?
 @link
 ~ Did you ever go out despite bad weather? | Why did you start learning English? | What happened as a result?
@@ -1457,7 +1457,7 @@ vs a few, a little – есть: I have *a few* ideas. | We have *a little* time
 С **a** – «немного, но хватает», без **a** – «почти нет».
 > Скажи о деньгах и друзьях сначала бодро, потом грустно.
 ? Don't hurry, we still have [a little|little|few] time.=Не спеши, у нас ещё есть немного времени.
-? Sadly, [few|a few|little] people know about this place.=Увы, об этом месте мало кто знает.
+? Sadly, very [few|a few|little] people know about this place.=Увы, об этом месте очень мало кто знает.
 # Штуки и масса
 count few people, a few coins; little hope, a little sugar
 > Скажи, чего мало в пустыне и чего немного у тебя в сумке.
@@ -1486,12 +1486,12 @@ order She looked at *her*. > She looked at [herself].
 = Она посмотрела на неё. Она посмотрела на себя.
 **Her** – это другая женщина. **Herself** – та же самая.
 > Скажи: он порезался, они представились, она купила себе подарок.
-? He taught [himself|him|his self] to play the piano.=Он сам научился играть на пианино.
+? He had no teacher. He taught [himself|him|his self] to play the piano.=Учителя у него не было. Он сам научился играть на пианино.
 ? Help [yourselves|yourself all|you] to coffee, everyone!=Угощайтесь кофе, все!
 # Друг друга – each other
 vs themselves: They looked at *themselves*. | каждый на себя, в зеркало; each other: They looked at *each other*. | он на неё, она на него
 > Скажи о двух друзьях три фразы с each other.
-? Anna and Tom love [each other|themselves|them].=Анна и Том любят друг друга.
+? Anna and Tom love [each other|themselves|them]. The wedding is in May.=Анна и Том любят друг друга. Свадьба в мае.
 t Мы звоним друг другу каждый день.=We call each other every day.|We phone each other every day.|We ring each other every day.
 # Где -ся есть, а -self нет
 turn расслабиться > *relax*; встретиться > *meet*; чувствовать себя > *feel*; сосредоточиться > *concentrate*; торопиться > *hurry*; одеться > *get dressed*
@@ -1585,7 +1585,7 @@ order остановка [автобуса] > a [bus] stop
 turn магазин обуви > a *shoe* shop; прогулка на пять минут > a five-*minute* walk; мальчик пяти лет > a five-*year*-old boy
 Даже если туфель много, а минут пять.
 > Скажи: трёхдневная поездка, книжный магазин, десятилетняя девочка.
-? It's a [ten-minute|ten-minutes|ten minutes'] walk from here.=Отсюда десять минут пешком.
+? It's a [ten-minute|ten-minutes|tens-minute] walk from here.=Отсюда десять минут пешком.
 x She has a six-years-old son.=She has a six-year-old son.
 # Чей – с 's, часть чего – с of
 vs люди, время: my friend*'s* car | today*'s* news | a week*'s* holiday; вещи: the end *of* the street | the top *of* the page
@@ -1613,7 +1613,7 @@ vs at – точка: *at* the door | *at* the bus stop | *at* a party; on – �
 # В транспорте
 vs on – можно ходить: *on* the bus | *on* the train | *on* a plane; in – садишься внутрь: *in* a car | *in* a taxi
 Отсюда и глаголы: **get on the bus**, но **get in the car**.
-> Расскажи, о своих поездках на этой неделе.
+> Расскажи о своих поездках на этой неделе.
 ? I'm [on|in|at] the train. I can't hear you.=Я в поезде. Плохо слышно.
 ? She left her bag [in|on|at] the taxi.=Она оставила сумку в такси.
 # Угол, верх, середина
@@ -1647,7 +1647,7 @@ order Новости *хорошие*. > The news [is] good.
 ? The money [is|are|were] on the table. Take it.=Деньги на столе. Возьми их.
 x These informations are wrong.=This information is wrong.
 # Как всё-таки посчитать
-turn один совет > *a piece of* advice; две новости > *two pieces of* news; один багаж > *a piece of* luggage; буханка > *a loaf of* bread
+turn один совет > *a piece of* advice; две новости > *two pieces of* news; одно место багажа > *a piece of* luggage; буханка > *a loaf of* bread
 > Дай преподавателю два совета и сообщи одну новость.
 ? Let me give you a [piece|one|thing] of advice.=Дам тебе один совет.
 ? I have three [pieces of|–|pieces] luggage.=У меня три места багажа.
