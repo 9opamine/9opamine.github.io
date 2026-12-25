@@ -101,7 +101,8 @@ const Wire = {
   // somebody is here, even when nobody says a word: without this sign the server hangs up, and nobody pays for an empty room
   beat(L) {
     if (S.L !== L || L.ended) return clearInterval(this.t);
-    if (Live.ready) Live.send({ studella: 1 });
+    // the marks of the tasks go along: the page may be gone before it can say how the lesson went
+    if (Live.ready) Live.send({ studella: { n: this.marks(L) } });
     this.keep(L);
   },
   // the lesson so far: when the browser is closed in the middle, it is not lost
@@ -133,9 +134,11 @@ const Wire = {
 
   // ---------- how it went ----------
   // rep: the report of the page. The words of the teacher, the minutes and the marks are known to the server itself
+  // the tasks: right at once, all
+  marks(L) { const list = L.taskLog.filter(it => it.k === 'task' && !it.open && !it.review && !it.mix && answered(it)); return [list.filter(it => it.state === 'ok' && !it.tries).length, list.length]; },
   how(L, rep) {
-    const list = L.taskLog.filter(it => it.k === 'task' && !it.open && !it.review && !it.mix && answered(it)), ls = L.lesson;
-    return { id: L.wire, rep, tested: L.tested.filter(x => !x.talk).map(({ id, ok }) => ({ id, ok })), tasks: [list.filter(it => it.state === 'ok' && !it.tries).length, list.length], key: ls.key, talk: !!ls.talk, ask: ls.ask };
+    const ls = L.lesson;
+    return { id: L.wire, rep, tested: L.tested.filter(x => !x.talk).map(({ id, ok }) => ({ id, ok })), tasks: this.marks(L), key: ls.key, talk: !!ls.talk, ask: ls.ask };
   },
   done(L, rep) {
     clearInterval(this.t);
