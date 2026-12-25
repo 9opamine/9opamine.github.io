@@ -4,7 +4,7 @@
 // code: the test of the server looks for a voice, a password and an address in the storage itself
 const Legal = (() => {
   // From the owner: the address for questions and who stands behind the school. While they are empty, their line is not shown
-  const MAIL = '', WHO = '', SINCE = '25 декабря 2026';
+  const MAIL = 'hello@studella.net', WHO = '', SINCE = '25 декабря 2026';
   const link = (x, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${x}${IC.arrow}</a>`;
   const nums = list => `<ul class="lg-n" style="--n:${list.length}">${list.map(([n, u, t]) => `<li><b>${n}${u ? `<small>${u}</small>` : ''}</b><span>${t}</span></li>`).join('')}</ul>`;
   // what lies here about this very person
@@ -43,7 +43,7 @@ const Legal = (() => {
   // What has been typed stays while the page is open. The server sends it on as a letter to our mailbox
   const ask = { mail: '', text: '' };
   const letter = () => `<form class="lg-m" novalidate><label class="en-i"><i>${MARKS.at}</i><input type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" enterkeyhint="next" placeholder="Почта для ответа" aria-label="Почта для ответа" value="${esc(ask.mail || (Acc.me && Acc.me.mail) || '')}"></label>
-    <textarea name="text" maxlength="3000" placeholder="Вопрос, идея или жалоба" aria-label="Сообщение">${esc(ask.text)}</textarea><button class="en-go" type="submit" disabled><span>Отправить</span><i>${IC.arrow}</i></button></form>`;
+    <textarea name="text" maxlength="3000" placeholder="Вопрос, идея или жалоба" aria-label="Сообщение">${esc(ask.text)}</textarea><button class="en-go" type="submit" disabled><span>Отправить</span><i>${IC.arrow}</i></button><p class="lg-a">Или напиши на <a href="mailto:${MAIL}">${MAIL}</a></p></form>`;
   const last = () => [WHO, MAIL && `Вопросы: <a href="mailto:${MAIL}">${MAIL}</a>`, `Действует с\u00a0${SINCE}`].filter(Boolean).map(x => `<p>${x}</p>`).join('');
   // A voice: words of different length with pauses between them. Three of the same in a row, so that it can run without an end
   const wave = () => {
