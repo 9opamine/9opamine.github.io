@@ -231,7 +231,14 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 
 /* ---------- who we are: a panel of living light, its words light up while the page moves ---------- */
 .lp{isolation:isolate;overflow:clip}
-.lp>canvas,.lp>.en-p{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block;border-radius:0}
+.lp>canvas,.lp>.en-p{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;border-radius:0}
+/* The standing picture never goes: the living light lies over it. When the light comes to another panel, it is empty until its first frame there,
+   which takes a slow device a moment, and white words would stand on a white page */
+.lp.gl>.en-p{opacity:1}
+/* What stands on the light has a place above it, and on an iPhone a layer of its own: Safari has painted plain words together with the ground
+   of the panel, under the light, when it came to the panel later. Then only what moved was left to see */
+.lp>:not(canvas,.en-p){position:relative;z-index:1}
+@supports (-webkit-touch-callout:none){.lp>:not(canvas,.en-p){will-change:transform}}
 .ln-us{--m:8px;position:relative;height:calc(100lvh + 110lvh);margin-top:60px}
 .us-s{position:sticky;top:0;height:100lvh;padding:var(--m)}
 .us-p{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(64px + var(--sat)) 26px calc(30px + var(--sab) + 100lvh - 100svh);border-radius:42px}

@@ -420,6 +420,8 @@ function paintBoard() {
   const L = S.L, box = $('#b-view');
   if (!L || !box) return;
   const it = frontOf(L), cur = box._cur, call = $('.call'), pin = $('#b-pin');
+  // without a card the words get more room and the board less: a card that is leaving stays where it was seen
+  const topOf = x => (x.firstElementChild || x).getBoundingClientRect().top, y0 = cur && cur._it !== it ? topOf(cur) : 0;
   if (call.dataset.card !== String(!!it)) { call.dataset.card = String(!!it); placeLight(); Caps.glide(() => Caps.size()); }
   $('#board').inert = !it;
   paintDots(L, it);
@@ -435,7 +437,7 @@ function paintBoard() {
     if (cur) {
       box._cur = null;
       cur.setAttribute('aria-hidden', 'true');
-      const out = move(cur, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      const d = Math.round(y0 - topOf(cur)), out = move(cur, [{ opacity: 1, transform: `translateY(${d}px)` }, { opacity: 0, transform: `translateY(${d}px) scale(.97)` }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
       if (out) out.onfinish = () => cur.remove(); else cur.remove();
       // a card that was still leaving goes at once
       for (const n of [...box.children]) if (n !== cur) n.remove();
