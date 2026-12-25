@@ -74,7 +74,7 @@ class Turn {
   // the words the student reads: no markdown, no app messages in brackets, no tool calls written as words
   read() {
     const raw = this.raw, blank = m => '\u0000'.repeat(m.length);
-    const s = raw.replace(/<\s*LMDX\b[^]*?(?:<\/\s*LMDX\s*>|$)|<\/?[A-Za-z]{2,}\b[^<>]*(?:>|$)/g, blank).replace(/\[[^\]]*(?:\]|$)/g, blank).replace(/<\s*(?:tool_?)?call\b[^<>]*(?:>|$)|<\/?\s*tool[a-z_]*\s*(?:>|$)|<\/?[a-z_]{0,12}$/gi, blank).replace(/\b[a-z]+(?:_[a-z]+)+\s*(?:[({][^)}]*(?:[)}]|$))?/g, blank).replace(/^\s*(?:\||#{1,4}\s|:?-{3,}).*$/gm, blank);
+    const s = raw.replace(/<\s*LMDX\b[^]*?(?:<\/\s*LMDX\s*>|$)|<\/?[A-Za-z]{2,}\b[^<>]*(?:>|$)|<[\s/]*>/g, blank).replace(/\[[^\]]*(?:\]|$)/g, blank).replace(/<\s*(?:tool_?)?call\b[^<>]*(?:>|$)|<\/?\s*tool[a-z_]*\s*(?:>|$)|<\/?[a-z_]{0,12}$/gi, blank).replace(/\b[a-z]+(?:_[a-z]+)+\s*(?:[({][^)}]*(?:[)}]|$))?/g, blank).replace(/^\s*(?:\||#{1,4}\s|:?-{3,}).*$/gm, blank);
     const out = [];
     let w = null;
     for (let i = 0; i < s.length; i++) {
