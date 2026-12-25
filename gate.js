@@ -172,6 +172,7 @@ const Gate = {
     Theme.put();
     // what the lesson needs is fetched while the student reads
     this.early = { at: Date.now(), models: loadModels(), vad: loadVad() };
+    Clip.fetch();
   },
   text(step, note) {
     if (step === 'wait') return ['Проверяем микрофон', 'Разреши микрофон', 'Браузер спрашивает об этом в своём окне.'];

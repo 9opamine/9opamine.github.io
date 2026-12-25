@@ -23,26 +23,42 @@ const CLIPS = {
 };
 const CLIP_LV = ['A0', 'A1'];
 const Clip = {
-  got: {}, off: false, wait: null,
-  // The recordings of one voice: clips/<voice>.json says when each word comes, clips/<voice>-<id>.mp3 is the sound
-  load(L) {
-    const v = L.t.f ? 'f' : 'm';
-    if (!L.trial || this.off || L.text || !Snd.ctx) return;
-    if (S.gauge && !CLIP_LV.includes(S.gauge.lv) || this.wait === L) return;
-    this.wait = L;
-    const get = f => fetch(fileAt(f)).then(r => { if (!r.ok) throw new Error(f); return r; });
-    get(`clips/${v}.json`).then(r => r.json()).then(marks => Promise.all(Object.keys(CLIPS).map(async id => {
-      const buf = await Snd.ctx.decodeAudioData(await (await get(`clips/${v}-${id}.mp3`)).arrayBuffer());
-      if (!marks[id] || buf.duration < 1) throw new Error(id);
-      return [id, { buf, x: marks[id].x, marks: marks[id].m, from: marks[id].s }];
-    }))).then(all => { if (S.L === L && !L.ended) L.clips = Object.fromEntries(all); }).catch(() => {});
+  got: {},
+  // The recordings of one voice: clips/<voice>.json says when each word comes, clips/<voice>-<id>.flac is the sound, nothing lost. They are
+  // fetched while the student still looks at the microphone, so that the first one is here when its turn comes
+  fetch() {
+    if (S.trial || S.gauge && !CLIP_LV.includes(S.gauge.lv)) return null;
+    const v = teacher().f ? 'f' : 'm';
+    if (this.got[v]) return this.got[v];
+    const get = f => fetch(fileAt(f)).then(r => { if (!r.ok) throw new Error(f); return r; }), marks = get(`clips/${v}.json`).then(r => r.json());
+    return this.got[v] = Object.fromEntries(Object.keys(CLIPS).map(id => [id, (async () => {
+      const m = (await marks)[id], buf = await this.sound(await (await get(`clips/${v}-${id}.flac`)).arrayBuffer());
+      if (!m || buf.duration < 1) throw new Error(id);
+      return { buf, x: m.x, marks: m.m, from: m.s };
+    })().catch(() => { delete this.got[v]; return null; })]));
   },
+  // What is not here in time the teacher says itself
+  load(L) {
+    const all = L.trial && !L.text ? this.fetch() : null;
+    for (const id in all) all[id].then(c => { if (c && S.L === L && !L.ended) (L.clips = L.clips || {})[id] = c; });
+  },
+  // Kept at 24 kHz, the way the live voice comes: brought to the rate of the device here, it would sound duller than the words before it
+  sound(data) {
+    let c;
+    try { c = new OfflineAudioContext(1, 1, 24000); } catch { c = new OfflineAudioContext(1, 1, 44100); }
+    return c.decodeAudioData(data);
+  },
+  full: L => !!L.clips && Object.keys(CLIPS).every(id => L.clips[id]) && !L.text && !L.enOnly && (!L.level || CLIP_LV.includes(L.level)),
   on: L => !!L.clips && !L.text && !L.enOnly && (!L.level || CLIP_LV.includes(L.level)) && !L.finishing && !L.ending && !L.timeUp
 };
 // A task that stays open, a second try, a sentence of the student's own: there the live teacher leads
 function clipNext(L) {
   if (L.cutAt && L.questDue && L.cutAt.id !== 'quest') L.cutAt = null;
   if (L.cutAt) return L.cutAt.id;
+  const id = clipDue(L);
+  return L.clips[id] ? id : '';
+}
+function clipDue(L) {
   if (L.stage === 'questions') return '';
   if (L.questDue || L.roleDone) return 'quest';
   if (L.stage === 'hello') return !L.planAt ? 'plan' : L.gotGoal || nth(L, L.planAt) > 1 || S.gauge ? 'scene' : '';

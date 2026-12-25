@@ -854,11 +854,12 @@ const endTool = L => { const ids = stageList(L).map(x => x[0]); return ids.index
 const stepAfter = L => { const ids = stageList(L).map(x => x[0]); return ids[ids.indexOf(L.stage) + 1] || ''; };
 function lineTag(L) {
   L.near = nextOpen(L);
+  L.cl = !!L.trial && Clip.full(L);
   // the warm-up is only a talk: material that comes during it is told with the next step
-  return [L.stage, L.lesson.key, !!L.lesson.talk, L.stage === 'warmup' || !!L.pack, L.level, S.level, S.mix, wayOf('pace'), wayOf('fix'), wayOf('firm'), L.text].join('|');
+  return [L.stage, L.cl, L.lesson.key, !!L.lesson.talk, L.stage === 'warmup' || !!L.pack, L.level, S.level, S.mix, wayOf('pace'), wayOf('fix'), wayOf('firm'), L.text].join('|');
 }
 // the same for our own server, which writes the setup there. old, th: what the numbers of the tasks begin with
-const lineState = L => ({ stage: L.stage, near: L.near, level: L.level, mix: S.mix, set: { pace: wayOf('pace'), fix: wayOf('fix'), firm: wayOf('firm') }, text: L.text, part: L.thAt, th: !!L.th, old: L.tasks.filter(t => t.review).length, he: saysHe(ownWords(L)), key: L.lesson.key, talk: !!L.lesson.talk, ...(L.lesson.ask ? { ask: L.lesson.ask } : {}), ...(L.packOut ? { pack: L.pack } : {}) });
+const lineState = L => ({ stage: L.stage, near: L.near, cl: !!L.cl, level: L.level, mix: S.mix, set: { pace: wayOf('pace'), fix: wayOf('fix'), firm: wayOf('firm') }, text: L.text, part: L.thAt, th: !!L.th, old: L.tasks.filter(t => t.review).length, he: saysHe(ownWords(L)), key: L.lesson.key, talk: !!L.lesson.talk, ...(L.lesson.ask ? { ask: L.lesson.ask } : {}), ...(L.packOut ? { pack: L.pack } : {}) });
 function buildSetup(compat, again) {
   const L = S.L, gen = { responseModalities: ['AUDIO'] };
   if (compat < 3) gen.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: L.t.voice } } };
@@ -916,7 +917,7 @@ function freshen(L, quiet) {
   const tag = lineTag(L), s = Live.spare;
   // the lesson has moved on while it waited, or Google does not answer
   if (s && (s.tag && s.tag !== tag || !s.ok && Date.now() - s.at > 12000)) Live.drop();
-  if (Live.tag === tag && Live.sec < (L.clips ? LINE_SEC / 2 : LINE_SEC) && !Live.rotate) return;
+  if (Live.tag === tag && Live.sec < (L.cl ? 14 : LINE_SEC) && !Live.rotate) return;
   digest(L);
   Live.prepare();
   if (!quiet || !Live.spare || !Live.spare.ok || L.soft.length || !calm(L) || L.utt && !L.utt.over || L.ear && L.ear.state !== 'idle') return;
@@ -2139,8 +2140,9 @@ function guessLevel(L, own) {
   const said = [...L.log.filter(e => e.r === 's').map(e => e.x), L.utt && !L.utt.done && L.utt.full || ''].join(' '), en = (said.replace(/\b[ABC][12]\b/g, ' ').match(/[a-z']{2,}/gi) || []).length, told = OWN_LEVEL.find(x => x[0].test(said));
   let i = Place.scale.indexOf(told ? told[1] || told[0].exec(said)[1].toUpperCase().replace('C2', 'C1') : own);
   if (i < 0) i = en < 6 ? 1 : 2;
-  // a high level is taken on trust only from someone who has spoken English
-  if (i > 3 && en < 12) i = 3;
+  // a high level is taken on trust only from someone who has spoken English, and in more than short phrases
+  const long = Math.max(0, ...said.replace(/\b[ABC][12]\b/g, ' ').split(/[.!?]+/).map(x => (x.match(/[a-z']+/gi) || []).length));
+  if (i > 3 && (en < 12 || long < 10)) i = 3;
   if (i > 2 && en < 4) i = 2;
   // «у меня C1», and then plain mistakes: what is heard counts for more than what is claimed
   const slips = L.log.filter(e => e.r === 's').reduce((n, e) => n + slipsIn(e.x).length, 0);
@@ -2156,7 +2158,7 @@ function trialFit(L, said = '') {
   const i = Place.scale.indexOf(L.level), done = L.taskLog.filter(x => x.k === 'task' && x.at > (L.fitAt || 0) && answered(x)), last = done.slice(-3), bad = last.slice(-2);
   const down = i > 1 && (LOST.test(said) || bad.length > 1 && bad.every(x => x.state === 'bad')), up = i < 5 && !down && (TOO_EASY.test(said) || i > 1 && last.length > 2 && last.every(x => x.state === 'ok' && !x.tries && !x.open));
   // back to where they come from would be a circle
-  const lv = down ? Place.scale[i - 1] : up ? Place.scale[Math.max(i, 1) + 1] : '';
+  const lv = down ? Place.scale[i > 3 && !done.some(x => x.state === 'ok') ? i - 2 : i - 1] : up ? Place.scale[Math.max(i, 1) + 1] : '';
   if (!lv || L.fits.includes(lv)) return;
   L.fits.push(L.level);
   L.fitAt = Date.now();
