@@ -39,7 +39,9 @@ function tidyWork(j) {
 function fillWork(w, own) {
   for (const p of ['words', 'gap', 'build', 'ear', 'trans']) if (w[p].length < 2 && own[p].length > w[p].length) w[p] = own[p];
   for (const p of ['story', 'text', 'talk']) if (!w[p]) w[p] = own[p];
-  return { ...w, text: { ...w.text, min: own.text.min }, spot: own.spot, fix: w.fix && w.fix.length ? w.fix : own.fix };
+  // «your mistakes» are only what the student has really said
+  const mine = (w.fix || []).filter(x => own.said.some(y => near(y, x.said) * 2 >= Math.min(nWords(y), nWords(x.said))));
+  return { ...w, text: { ...w.text, min: own.text.min }, spot: own.spot, fix: mine.length ? mine : own.fix };
 }
 const cleanWork = (j, own) => fillWork(tidyWork(j), own);
 // The second reading: the model gets its keys once more, line by line, and names what is wrong in them (TELL.proof). at: whose line it is
@@ -85,7 +87,7 @@ function ownWork(rep) {
   const lines = sc.map(x => x.replace(/\*\*([^*]+)\*\*/g, (m, y) => n++ < 7 ? `{${y}}` : y));
   const un = x => String(x || '').replace(/==/g, '').trim(), free = tasks.find(t => (t.k === 'write' || t.k === 'answer') && t.p);
   const topic = un(rep.homework) || (free ? free.p : 'Расскажи о вчерашнем дне и о планах на завтра.');
-  return { words, gap, build, spot, fix, trans, ear, back: [], listen: null, story: n > 2 ? { title: pk.scene.title || 'Брауны', lines } : null,
+  return { said: arrOf(rep.mistakes).map(m => m.said), words, gap, build, spot, fix, trans, ear, back: [], listen: null, story: n > 2 ? { title: pk.scene.title || 'Брауны', lines } : null,
     text: { topic, plan: [], use: words.slice(0, 4).map(w => w.en), min: MIN_WORDS[rep.level] || 60 },
     talk: { topic: `Расскажи вслух, о чём был урок «${nameOf(rep)}», и приведи примеры из своей жизни.`, plan: ['Что нового было на уроке', 'Где это пригодится', 'Два примера о себе', 'Что пока трудно'] }, life: null };
 }

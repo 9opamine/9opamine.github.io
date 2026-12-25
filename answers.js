@@ -22,6 +22,14 @@ function exactly(it, x) {
   const i = a.lastIndexOf(` ${b} `);
   return i >= 0 && `${a.slice(0, i)} ${a.slice(i + b.length + 1)}`.split(' ').filter(Boolean).every(w => PADDING.test(w));
 }
+// «undermining, because it goes on»: the reason after the answer does not belong to it; what comes after «but» may change it
+const REASON = /\s*(?:[,;.–-]\s*)?(?:\b(because|cause|since|as (?:it|we|he|she|they|this|that|the)|but|although|though)\b|(?:^|\s)(потому|так как|ведь|но|хотя)(?=\s)).*$/is;
+// the same answer whole and without its reason, none longer than a sentence
+function answerParts(it, x) {
+  const m = REASON.exec(x), short = y => y && y.split(/\s+/).length <= 16, out = [x];
+  if (m && m.index > 0 && !(/^(?:but|although|though|но|хотя)$/i.test(m[1] || m[2]) && it.options.length && saidOptions(it, m[0]).length)) out.push(x.slice(0, m.index).trim());
+  return out.filter(short);
+}
 // A wrong answer that is nearly right: a sentence of their own with a mistake in it, a part of the right options, one thing wrong in a
 // sentence, a short word one sound off. A wrong option is simply wrong
 function nearly(it) {
@@ -50,6 +58,9 @@ const PLACES = [/^(?:first|1st|one|перв\S*|1)$/, /^(?:second|2nd|two|вто�
 function nthOptions(it, x) {
   const ws = norm(x).split(' ').filter(Boolean), n = it.options.length, out = [];
   if (n < 2 || ws.length > 16) return out;
+  // «the first two»
+  ws.forEach((w, i) => { const k = { two: 2, three: 3, два: 2, две: 2, три: 3 }[ws[i + 1]]; if (k && k < n) { if (/^(?:first|перв\S*)$/.test(w)) for (let j = 0; j < k; j++) out.push(j); else if (/^(?:last|последн\S*)$/.test(w)) for (let j = n - k; j < n; j++) out.push(j); } });
+  if (out.length) return out;
   ws.forEach((w, i) => {
     let k = /^(?:last|последн\S*)$/.test(w) ? n - 1 : PLACES.findIndex(re => re.test(w));
     if (k < 0 || k >= n) return;

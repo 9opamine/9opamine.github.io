@@ -180,7 +180,10 @@ function cleanTasks(list) {
   const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
   return a(list, 12).map(x => {
     if (!x || typeof x !== 'object') return null;
-    const k = KINDS.includes(x.kind) ? x.kind : 'answer', p = s(x.prompt, 220), ans = s(x.answer, 220);
+    const k = KINDS.includes(x.kind) ? x.kind : 'answer', ans = s(x.answer, 220);
+    // the options stand under the sentence already: «Sarah ___ her email. ___ [checks, check]»
+    const whole = s(x.prompt, 260), bare = k === 'choose' ? whole.replace(/\s*(?:\[[^\]]*\]|\([^()]*[\/,|][^()]*\))\s*$/, '').replace(/(_{2,}.*?[.!?])\s*_{2,}$/, '$1') : whole;
+    const p = (k === 'choose' && /_{2,}/.test(bare) ? bare : whole).slice(0, 220).trim();
     const o = k === 'choose' || k === 'pick' ? a(x.options, 6).map(y => s(y, 60)).filter(Boolean) : [];
     if (!p || (!FREE.includes(k) && !ans)) return null;
     if (k === 'choose' && (o.length < 2 || o.filter(y => norm(y) === norm(ans)).length !== 1)) return null;
