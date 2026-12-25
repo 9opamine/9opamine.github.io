@@ -1210,10 +1210,18 @@ function slipWatch(L, t) {
   for (const y of slipsIn(e.x)) {
     if (L.mistakes.some(m => sameSlip(m, y))) continue;
     const bad = new Set(norm(y.bad).split(' ')), fresh = norm(y.good).split(' ').filter(w => !bad.has(w)), done = fresh.length ? fresh.every(w => told.includes(` ${w} `)) : told.includes(` ${norm(y.good)} `);
+    // the teacher has put it right in another way («I am work» → «I work»): a second version would only confuse. The reading of the talk at the end keeps it
+    if (!done && fixedOtherwise(t.text, y.bad)) continue;
     L.mistakes.push({ said: y.said, correct: y.correct, note: y.note, app: 1, ...(e.w ? { w: 1 } : {}) });
     noteFixes(L);
     if (!done && !role && !L.finishing && !L.ending && Date.now() - (L.slipAt || 0) > 30000) { L.slipAt = Date.now(); L.notesTo.push(MSG.slip(y)); }
   }
+}
+const FIXING = /(?:нужно|надо|лучше|правильн\S*|правильнее)[^.!?]{0,30}["«“']|(?:скажи|говорим|мы говорим|только)[^.!?]{0,25}["«“']|не забудь|нуж(?:ен|на|на форма|ны)|\b(?:we say|say|should be|it's better to say|better)\b[^.!?]{0,12}["«“':]/i;
+function fixedOtherwise(text, bad) {
+  const stem = w => w.replace(/(?:ying|ies|ied)$/, 'y').replace(/(?:ing|es|ed|s|e)$/, ''), told = norm(text).split(' ').map(stem);
+  const main = norm(bad).split(' ').filter(w => !/^(?:i|you|he|she|it|we|they|am|is|are|was|were|not|do|does|did|don't|to|a|the)$/.test(w)).map(stem).filter(w => w.length > 1);
+  return FIXING.test(text) && main.length > 0 && main.some(w => told.includes(w));
 }
 // «скучно», «слишком легко», «это уже было»: the lesson changes even when the teacher only says sorry. A word or two again and again: other questions
 const TOO_EASY = /скучно|слишком (?:легк|прост|элементарн)|(?:очень|совсем) (?:легкие|лёгкие|простые) (?:задан|вопрос)|\btoo (?:easy|simple|basic|elementary|primitive)\b|\b(?:lesson|tasks?|exercises?|drills?|this) (?:is|are) (?:so |very |quite |rather )?(?:boring|easy|basic|elementary|redundant|insulting|beneath)\b|(?:harder|more (?:challenging|difficult|advanced|complex)) (?:tasks?|exercises?|questions?|material|topics?)|something (?:harder|(?:more )?(?:challenging|difficult|advanced))|(?:по)?сложнее/i;
