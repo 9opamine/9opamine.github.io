@@ -287,10 +287,10 @@ vs so: It was *so* hot *that* … | *so many* people *that* …; such: It was *s
 ? The driver spoke [so|such|too] fast that nobody understood.=Водитель говорил так быстро, что никто не понял.
 # Герои дорог – незнакомцы
 talk A: *We were stuck* in the middle of nowhere. | B: *And then?* | A: *Out of the blue*, a farmer *gave us a lift*.
-= – Мы застряли посреди ничего. – А потом? – Откуда ни возьмись фермер – и подвёз нас.
+= – Мы застряли в глуши. – А потом? – Откуда ни возьмись фермер – и подвёз нас.
 > Расскажи о незнакомце, который помог в дороге.
 ? A stranger gave us a [lift|left|lifting] to the station.=Незнакомец подвёз нас до вокзала.
-t Мы были посреди ничего.=We were in the middle of nowhere.
+t Мы были в глуши.=We were in the middle of nowhere.
 x It was so bad weather that we stayed in.=It was such bad weather that we stayed in.|The weather was so bad that we stayed in.
 & Tell me your best travel disaster. | What does bad luck on a trip teach you? | I start a journey story, you make it worse.
 @twist
@@ -795,7 +795,7 @@ talk A: *Can we meet halfway?* | B: *What do you have in mind?* | A: Your mum in
 = – Найдём середину? – Что ты предлагаешь? – В июне – к твоей маме, в июле – на море. – Меня устраивает.
 > Договорись, кто сколько времени проводит в телефоне.
 ? Let's meet [halfway|half the way|middle]: you cook, I wash up.=Давай уступим оба: ты готовишь, я мою посуду.
-? They've finally made [up|out|down]. It took a week.=Они наконец помирились. Ушла неделя.
+? They've finally made [up|on|down]. It took a week.=Они наконец помирились. Ушла неделя.
 t Давай забудем об этом.=Let's forget about it.|Let's forget it.
 x I was argue with my brother.=I was arguing with my brother.|I argued with my brother.
 & We share a flat and I never clean: talk to me. | Tell me about the silliest row you've had. | Is it healthy to argue?
@@ -973,13 +973,13 @@ turn арестовать > *be arrested*; обвинить > *be charged with* 
 # Наказание по мере вины
 turn штраф > a *fine*; общественные работы > *community service*; условный срок > a *suspended sentence*; пожизненно > *life in prison*
 > Выбери наказание: граффити, взлом сайта, пьяный водитель.
-? He got a £200 [fine|bill|price] for speeding.=Его оштрафовали на двести фунтов за превышение скорости.
+? He got a £200 [fine|prize|price] for speeding.=Его оштрафовали на двести фунтов за превышение скорости.
 ? The painter had to do community [service|work-time|serving] in a park.=Художнику назначили общественные работы в парке.
 # О приговоре спорят
 talk A: Two years for stealing bread? *That's harsh.* | B: *The law is the law.* | A: *But he was hungry.* | B: True. *That should count.*
 = – Два года за кражу хлеба? Сурово. – Закон есть закон. – Но он был голоден. – Верно. Это надо учесть.
 > Защити человека, который украл лекарство для ребёнка.
-? The punishment should fit the [crime|criminal|guilty].=Наказание должно соответствовать преступлению.
+? The punishment should fit the [crime|steal|guilty].=Наказание должно соответствовать преступлению.
 ? He got away [with|from|off] it: nobody was ever punished.=Ему всё сошло с рук: никого так и не наказали.
 t Она невиновна.=She's innocent.|She is innocent.|She's not guilty.|She isn't guilty.
 & You are the judge: decide a case I tell you. | Does punishment change people? | Is a rule always fair?
@@ -1166,7 +1166,7 @@ turn провалиться в сон > *drop off*; проспать > *overslee
 talk A: *I can't function without* coffee. | B: *Have you tried* going to bed earlier? | A: *I only* fall asleep *after* two. | B: *That explains* the coffee!
 = – Без кофе я не человек. – Ложиться раньше не пробовал? – Засыпаю только после двух. – Тогда с кофе всё ясно!
 > Дай «сове» три совета, как стать «жаворонком».
-? I can't sleep [unless|if|without] the window is open.=Я не могу спать, если окно закрыто.
+? I can't sleep [unless|without|except] the window is open.=Я не могу спать, если окно закрыто.
 ? A short [nap|sleeping|dream] after lunch does wonders.=Короткий сон после обеда творит чудеса.
 # О науке сна говорят осторожно
 turn исследования показывают > *Studies suggest that* …; как правило > *on average*; недосып > *lack of sleep*; связан с > *is linked to*
@@ -1556,7 +1556,7 @@ turn проверить > *test whether*; группы > *divide* them *into* tw
 talk A: Coffee makes you live longer! | B: *What's the evidence?* | A: They asked 40 people. | B: *That's hardly* proof.
 = – Кофе продлевает жизнь! – Какие доказательства? – Опросили сорок человек. – Едва ли это доказательство.
 > Усомнись в трёх «научных фактах» преподавателя.
-? What [evidence|evidences|proofs] do they have?=Какие у них доказательства?
+? What [evidence|evidences|evident] do they have?=Какие у них доказательства?
 ? The results were surprising, to say the [least|less|last].=Результаты удивили, мягко говоря.
 t Это ничего не доказывает.=That doesn't prove anything.|It doesn't prove anything.|It proves nothing.|This doesn't prove anything.
 x The research show that dogs understand us.=The research shows that dogs understand us.
@@ -1868,13 +1868,13 @@ x You have right, but it's expensive.=You're right, but it's expensive.|You are 
 turn начнём > *Shall we get started?*; цель > *We're here to* choose a date.; дальше > *Let's move on to* the next point.; вернёмся > *Let's come back to* that.
 > Открой совещание и проведи его через три пункта.
 ? The first item on the [agenda|agency|order day] is the budget.=Первый пункт повестки – бюджет.
-? We're running out of time, so let's move [on|off|out].=Время поджимает, так что идём дальше.
+? We're running out of time, so let's move [on|onto|at].=Время поджимает, так что идём дальше.
 # Остановить болтуна, позвать молчуна
 talk A: … and that reminds me of 2009! | B: *Can I stop you there?* | A: Oh, sure. | B: *Mia, we haven't heard from you.*
 = – … и это напоминает мне 2009 год! – Можно я вас прерву? – Да, конечно. – Мия, вы ещё не высказались.
 > Преподаватель уходит от темы: верни его мягко.
 ? Let's stick [to|on|at] the point.=Давайте не отвлекаться от темы.
-? I'd like to hear [from|of|off] someone who disagrees.=Хочу услышать того, кто не согласен.
+? I'd like to hear [from|off|by] someone who disagrees.=Хочу услышать того, кто не согласен.
 # В конце – кто, что и когда
 turn итак > *So, to recap*, …; за тобой > *Leo, can you* take that?; срок > *by the end of* the week; решено > *Are we all agreed?*
 > Подведи итог совещания: три решения, три имени, три срока.
@@ -1893,7 +1893,7 @@ turn вырасти > *rise*, *go up*; упасть > *fall*, *drop*; взлет
 vs на сколько: up *by* 12% | a rise *of* 12%; до скольки: up *to* 60 | *from* 48 *to* 60
 **By** – разница, **to** – конечная точка.
 > Опиши цену кофе за пять лет: откуда, докуда, на сколько.
-? The number grew [from|by|of] 200 to 300.=Число выросло с 200 до 300.
+? The number grew [from|of|at] 200 to 300.=Число выросло с 200 до 300.
 ? There was a drop [of|by|in the] ten per cent.=Было падение на десять процентов.
 # Цифра без смысла – шум
 talk A: Traffic grew by 9%. | B: *What does that mean for us?* | A: *Roughly* one new client a day. | B: *Now that's* a number!
@@ -1936,7 +1936,7 @@ talk A: What about scalability? | B: *If I understand correctly*, you mean growt
 = – А как насчёт масштабируемости? – Если верно понимаю, вы о росте? – Да. – Я отвечу вам позже.
 > Получи два непонятных вопроса и один, на который нет ответа.
 ? I don't know [off the top of|on the top of|from the head of] my head.=Навскидку не скажу.
-? I don't have the figures [with|by|on] me today.=Сегодня цифр у меня с собой нет.
+? I don't have the figures [with|by|at] me today.=Сегодня цифр у меня с собой нет.
 # Враждебный вопрос и мостик назад
 turn понимаю опасения > *I understand your concern.*; давайте иначе > *Let me put it another way.*; главное > *The key point is* …
 > Ответь на злой вопрос спокойно и вернись к своей мысли.
@@ -2083,7 +2083,7 @@ turn вступление > *It is often said that* …; довод > *First of 
 turn a lot of > *a great deal of*; but > *however*; I think > *it could be argued*; kids > *children*; get worse > *deteriorate*
 > Переведи три разговорные фразы на язык эссе.
 ? In an essay, «kids are glued to phones» becomes «[children|guys|kiddies] spend too much time on phones».=В эссе пишут children.
-? Many people disagree; [however|but then|though], few explain why.=Многие не согласны, однако мало кто объясняет почему.
+? Many people disagree; [however|but then|although], few explain why.=Многие не согласны, однако мало кто объясняет почему.
 # Один абзац – одна мысль
 nest Мысль: habits matter; Причина: they save energy; Пример: a morning walk; Вывод: start small
 > Развей мысль «привычки важны» в один устный абзац.
@@ -2336,7 +2336,7 @@ turn вопрос > *We wanted to find out* whether …; как > *We surveyed* 
 talk A: *As you can see*, the line drops here. | B: *What happened* there? | A: *That's when* the school changed the timetable. | B: *Interesting!*
 = – Как видите, здесь линия падает. – Что там произошло? – Именно тогда школа сменила расписание. – Интересно!
 > Опиши воображаемый график: что видно, где поворот, почему.
-? As you can see [from|of|by] the chart, the trend is clear.=Как видно из графика, тенденция ясна.
+? As you can see [from|of|at] the chart, the trend is clear.=Как видно из графика, тенденция ясна.
 ? The blue line [represents|presents to|is represent] women.=Синяя линия обозначает женщин.
 # Один слайд – одна мысль
 order *Results of our research, part 2* > *Late lessons improved marks by 8%*
@@ -2439,7 +2439,7 @@ x She has a big experience in finance.=She has a lot of experience in finance.|S
 ~ Have you ever asked for a rise? | Is it rude to talk about salaries?
 # Начни с пользы, а не с нужды
 order I *need* more money: rent is up. > I*'ve taken on* two new markets this year.
-= Мне нужно больше денег: аренда выросла. За этот год я веду два новых рынка.
+= Мне нужно больше денег: аренда выросла. В этом году на мне ещё два новых рынка.
 > Назови три своих результата, лучше с цифрами.
 ? I'd like to [discuss|discuss about|talk] my salary.=Хочу обсудить свою зарплату.
 ? I've taken [on|up on|in] a lot more responsibility this year.=В этом году на мне гораздо больше ответственности.
@@ -2471,7 +2471,7 @@ talk A: No answer *for two days*. | B: *They might be on holiday.* | A: *Or they
 ? Just [checking|checked|check] in: any news on the report?=Просто уточняю: есть новости об отчёте?
 ? You're [on|in|at] mute. We can't hear you.=У вас выключен звук. Мы вас не слышим.
 # Договорённость живёт на письме
-turn запишем > *Let's put that in writing.*; правило > *Reply within* 24 hours.; срочно > *If it's urgent, call.*; дословно > *Just to confirm*: …
+turn запишем > *Let's put that in writing.*; правило > *Reply within* 24 hours.; срочно > *If it's urgent, call.*; на всякий случай > *Just to confirm*: …
 > Предложи команде четыре правила общения.
 ? Just to [confirm|conform|confirming]: we launch on 5 May.=Просто подтверждаю: запуск 5 мая.
 ? Please reply [within|inside|during of] a day.=Пожалуйста, отвечайте в течение дня.

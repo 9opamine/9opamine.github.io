@@ -281,7 +281,7 @@ order We need *better schools*. > We need schools that *teach*, schools that *in
 Третий элемент – самый сильный, поэтому он в конце.
 > Преврати в тройки: нужен парк, нужен отдых, нужны друзья.
 ? It was cheap, it was quick, and it [was|did|had] wrong.=Это было дёшево, это было быстро, и это было неправильно.
-? Not for me, not for you, but [for|to|–] all of us.=Не для меня, не для тебя, а для всех нас.
+? Not for me, not for you, but [for|to|at] all of us.=Не для меня, не для тебя, а для всех нас.
 # Первая фраза и пауза
 turn вопрос > *When did you last* read a letter?; картина > *Picture this*: an empty school.; число > *One in four* children …
 После первой фразы – две секунды тишины.
@@ -304,7 +304,7 @@ order It's a *good* film. > It's *beautifully shot* but *poorly written*.
 Наречие и причастие: сразу видно, что именно хорошо.
 > Скажи так о трёх фильмах или книгах.
 ? The novel is [cleverly plotted|clever plotted|cleverly plot], but the characters are flat.=Сюжет романа построен хитро, но герои плоские.
-? The film is badly [let down|let off|put down] by its ending.=Фильм сильно портит концовка.
+? The film is badly [let down|let off|let up] by its ending.=Фильм сильно портит концовка.
 # Словарь рецензента
 turn затянуто > *drags in the middle*; держит > *keeps you on the edge of your seat*; предсказуемо > *predictable*; запоминается > *stays with you*
 > Опиши темп, героев и послевкусие последнего фильма.
@@ -447,14 +447,14 @@ x It depends from who controls the data.=It depends on who controls the data.
 @wealth
 ~ What does «rich» mean to you? | Is inequality always bad?
 # Едва хватает: идиомы бедности и достатка
-turn сводить концы > *make ends meet*; от зарплаты до зарплаты > *live from paycheck to paycheck*; обеспечен > *well off*; купается > *rolling in money*
+turn сводить концы > *make ends meet*; жить впроголодь > *live from hand to mouth*; обеспечен > *well off*; купается > *rolling in money*
 > Опиши четыре семьи этими фразами.
 ? They can barely make ends [meet|join|close].=Они едва сводят концы с концами.
 ? My uncle is quite [well off|good off|well out].=Мой дядя вполне обеспечен.
 # Говорить о разрыве точно
 turn разрыв > *the gap between* rich and poor *is widening*; доступ > *have access to* education; за чертой > *below the poverty line*
 > Опиши неравенство в своём городе тремя фактами.
-? The gap between rich and poor is [widening|widen|broad].=Разрыв между богатыми и бедными растёт.
+? The gap between rich and poor is [widening|widen|broaden].=Разрыв между богатыми и бедными растёт.
 ? Not everyone has access [to|for|at] good schools.=Не у всех есть доступ к хорошим школам.
 # Спор о налогах
 talk A: *Tax the rich!* | B: *They'll simply leave.* | A: *Is there any evidence for that?* | B: *Some.* It's *mixed*.
@@ -1581,7 +1581,7 @@ talk A: So I told the judge: *«No worries, mate.»* | B: *You didn't!* | A: *He
 turn кстати > *btw*; если честно > *tbh*; сейчас вернусь > *brb*; точка в конце > «Fine*.*» – похоже на обиду
 > Переведи с чатового: «tbh not feeling it 2nite, rain check?»
 ? Tbh means «to be [honest|happy|here]».=Tbh значит «если честно».
-? Can I take a rain [check|cheque in|chick]? I'm busy tonight.=Давай в другой раз? Сегодня вечером занятость.
+? Can I take a rain [check|cheque in|chick]? I'm busy tonight.=Давай в другой раз? Сегодня вечером никак.
 t Да ладно, не может быть!=No way!|Get out of here!|You're kidding!
 x He's a my mate from school.=He's my mate from school.|He's a mate from school.
 & Teach me three Russian slang words and when not to use them. | Tell a story in slang, then to a judge. | Does slang make a foreigner sound better or worse?
@@ -1707,7 +1707,7 @@ order *Do* this by Friday. > *I'd like you to take the lead on* this. *What do y
 talk A: *You've been late* four times. | B: I know. | A: *What's going on?* | B: *My mum is ill.*
 = – Ты опоздал четыре раза. – Знаю. – Что происходит? – У меня болеет мама.
 > Поговори с сотрудником, который перестал стараться.
-? What's going [on|off|up]? You don't seem yourself lately.=Что происходит? В последнее время ты сам не свой.
+? What's going [on|off|up]? You don't seem yourself lately.=Что происходит? В последнее время тебя будто подменили.
 ? How can I best [support|supply|sport] you?=Как мне лучше тебя поддержать?
 # Воодушевить без пафоса
 turn заслуга > *give credit where it's due*; вижу рост > *You've come a long way.*; ошибиться можно > *It's safe to fail here.*
@@ -2060,7 +2060,7 @@ x On the first picture I can see a family.=In the first picture I can see a fami
 turn по дороге > listen *on the way to* work; перед сном > read *a page a night*; про себя > *talk to yourself*; на кухне > recipes *in English*
 > Составь свой план на неделю: что, когда, сколько минут.
 ? I catch myself [thinking|to think|think] in English.=Ловлю себя на том, что думаю по-английски.
-? Make it [part|a piece|partly] of your routine.=Сделай это частью своего дня.
+? Make it [part|parts|partly] of your routine.=Сделай это частью своего дня.
 # Не растерять: rusty, brush up, keep it up
 turn подзабыть > *get rusty*; освежить > *brush up on* it; не бросать > *keep it up*; плато > *hit a plateau*
 > Дай совет себе через год, если английский начнёт ржаветь.
@@ -2290,7 +2290,7 @@ order *Today I will present our results.* > *Why do some songs make us cry?* *We
 # Одна цифра, которую унесут домой
 turn веди к ней > *This is the number that matters.*; поясни > *To put that in perspective*, …; не читай таблицу > *Don't worry about the rest.*
 > Назови одну цифру и объясни её через знакомую вещь.
-? To put that in [perspective|perspectives of|prospect], it's a football field a minute.=Для наглядности: это футбольное поле в минуту.
+? To put that in [perspective|perspectives of|prospect], it's a football pitch a minute.=Для наглядности: это футбольное поле в минуту.
 ? If you remember one thing from this talk, let it [be|is|being] this.=Если запомните из доклада одно, пусть будет это.
 # Представить докладчика и дать ему слово
 talk A: *Please welcome* Dr Oba. | B: *Thank you for the kind words.* | A: *The floor is yours.* | B: *Can everyone hear me?*
@@ -2515,7 +2515,7 @@ talk A: *She earned every penny.* | B: *She was born with* that voice. | A: *But
 = – Она заработала каждую копейку. – Она родилась с этим голосом. – Но она трудилась! – Уборщица тоже.
 > Поспорь: заслуживает ли талант больших денег?
 ? Nobody [deserves|deserve to|serves] to be poor.=Никто не заслуживает бедности.
-? It's largely a [matter|question for|case] of luck.=Во многом это вопрос удачи.
+? It's largely a [matter|question for|thing] of luck.=Во многом это вопрос удачи.
 # Вопрос лучше ответа
 turn а если наоборот? > *Would you say the same if* it were you?; где граница? > *Where does it stop?*; кому платить? > *At whose expense?*
 > Преподаватель уверен в своём: задай три вопроса, без возражений.
@@ -2573,7 +2573,7 @@ x He explained me his position.=He explained his position to me.
 # Провести новичка внутрь
 turn веду > *Let me walk you through* how it works.; миф > *Contrary to what people think*, …; словечко > *We call it* «the graveyard shift».
 > Проведи преподавателя по обычному дню в своём деле.
-? Let me [walk|go|step] you through how it works.=Давайте покажу по шагам, как это работает.
+? Let me [walk|go|come] you through how it works.=Давайте покажу по шагам, как это работает.
 ? [Contrary|Opposite|Against] to what people think, it's quiet work.=Вопреки тому, что думают люди, это тихая работа.
 # Слова цеха: jargon и его перевод
 order *We're refactoring legacy code.* > *We're tidying up an old house while people are living in it.*

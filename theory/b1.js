@@ -318,7 +318,7 @@ talk A: *What was the score?* | B: 2–1! We *were losing* till the 90th minute.
 = – Какой счёт? – 2:1! До девяностой минуты мы проигрывали. – А потом? – Забили дважды!
 > Расскажи самый напряжённый момент любого матча.
 ? He [scored|did|made] a goal in the last minute.=Он забил гол на последней минуте.
-? The players were tired, but they didn't give [up|out|off].=Игроки устали, но не сдались.
+? The players were tired, but they didn't give [up|on|off].=Игроки устали, но не сдались.
 # Болельщик и его приметы
 turn болеть за > *support* Liverpool; фанат > a *big fan of* tennis; дух команды > *team spirit*; на удачу > *for luck*
 > Скажи, за кого ты болеешь и есть ли у тебя приметы.
@@ -492,7 +492,7 @@ scale I'm *going to* apply 100; I'm *planning to* apply 75; I'm *hoping to* appl
 talk A: Your plans *for the next five years*? | B: *Ideally*, running a team. | A: *What do you need for that?* | B: *More experience*.
 = – Планы на пять лет? – В идеале – во главе команды. – Что для этого нужно? – Опыт.
 > Ответь на этот вопрос честно, а потом – как на собеседовании.
-? I'd like to work [as|like|for] a designer in the future.=В будущем я хочу работать дизайнером.
+? I'd like to work [as|like|how] a designer in the future.=В будущем я хочу работать дизайнером.
 t Я хочу развивать свои навыки.=I want to develop my skills.|I'd like to develop my skills.|I want to improve my skills.
 x In five years I see me in another city.=In five years I see myself in another city.
 & Interview me about my career plans. | Is it better to change jobs often or stay? | What skill would help you most?
@@ -677,7 +677,7 @@ x I wish I know the answer.=I wish I knew the answer.
 turn дать в долг > *lend* me ten pounds; взять в долг > *borrow* ten pounds *from* me; вернуть > *pay* me *back*
 > Попроси в долг и пообещай вернуть.
 ? Can I [borrow|lend|owe] your pen for a minute?=Можно твою ручку на минуту?
-? The bank [lent|borrowed|owed] us the money for the house.=Банк дал нам деньги на дом.
+? The bank [lent|borrowed|lend] us the money for the house.=Банк дал нам деньги на дом.
 # Есть деньги или нет: разговорные фразы
 turn на мели > I'm *broke*.; мне не по карману > I *can't afford* it.; откладываю на > I'm *saving up for* a car.; выгодно > It's *good value*.
 > Скажи, что тебе по карману, а что нет.
@@ -1002,7 +1002,7 @@ order They *dry* the beans. > The beans *are* dri*ed*.
 # Шаги связывают: once, before being, finally
 turn сначала > *First*, it's washed.; как только > *Once* it's dry, …; прежде чем > *before being* packed; наконец > *Finally*, it's sold.
 > Соедини свои шаги этими словами.
-? [Once|During|So that] the paint is dry, the car is polished.=Как только краска высохнет, машину полируют.
+? [Once|During|Then] the paint is dry, the car is polished.=Как только краска высохнет, машину полируют.
 ? The coffee is tested before [being|be|to be] sold.=Прежде чем продать, кофе проверяют.
 # О процессе спрашивают How does it work?
 talk A: *How does it work?* | B: The water *is heated* to make steam. | A: *What happens next?* | B: The steam *turns* a wheel.
@@ -1045,7 +1045,7 @@ vs делают: Old cars *are being* banned.; надо: Food waste *should be* 
 turn выбросить > *throw away*; использовать снова > *reuse*; сэкономить энергию > *save* energy; тратить зря > *waste* water
 > Назови, что ты выбрасываешь, а что используешь снова.
 ? Turn off the lights to [save|keep|waste] energy.=Выключай свет, чтобы экономить энергию.
-? Don't [throw|drop out|put] away that jar. I need it.=Не выбрасывай эту банку. Она мне нужна.
+? Don't [throw|drop|fall] away that jar. I need it.=Не выбрасывай эту банку. Она мне нужна.
 # Спор: каждый или правительство?
 talk A: *What's the point?* I'm only one person. | B: *Small things add up.* | A: *What about* big companies? | B: True. *They should do more.*
 = – Какой смысл? Я всего один человек. – Мелочи складываются. – А большие компании? – Верно. Они должны делать больше.
@@ -1156,7 +1156,7 @@ order «I'*m* tired.» > She said she *was* tired.
 = «Я устала». Она сказала, что устала.
 По-русски время не меняется, в английском – делает шаг назад.
 > Передай три фразы преподавателя третьему человеку.
-? He said he [didn't|doesn't|don't] know the way.=Он сказал, что не знает дороги.
+? He said he [didn't|don't|wasn't] know the way.=Он сказал, что не знает дороги.
 x She said me the news.=She told me the news.
 # Вопрос и просьба внутри рассказа
 turn вопрос > She *asked if* I was OK.; где? > He *asked where* I lived.; просьба > They *asked me to* wait.
@@ -1203,7 +1203,7 @@ talk A: Our price is fif… | B: *Sorry, you're breaking up.* | A: Is that bette
 = – Наша цена пят… – Простите, связь прерывается. – Так лучше? – Да. Вы сказали пятнадцать или пятьдесят?
 > Переспроси дату, цену и фамилию.
 ? The [line|string|road] is terrible. Can you hear me?=Связь ужасная. Вы меня слышите?
-? Could you speak [up|loud|higher], please?=Говорите громче, пожалуйста.
+? Could you speak [up|over|higher], please?=Говорите громче, пожалуйста.
 # Повтори договорённость перед «до свидания»
 turn проверим > *Let me just check that.*; значит > *So that's* Monday at ten.; напишу > *I'll confirm by* email.
 > Закончи звонок: повтори дату, время и следующий шаг.
@@ -1550,7 +1550,7 @@ x It's becoming more hot and hot.=It's becoming hotter and hotter.
 turn в самом сердце > *in the heart of* the city; с видом на > *overlooking* the bay; спрятан > *tucked away* in a side street; рукой подать > *a short walk from* here
 > Опиши, где находится твоё любимое место.
 ? We had a room [overlooking|overlooked|looking over to] the harbour.=У нас был номер с видом на гавань.
-? The café is a short walk [from|of|to] the station.=Кафе в двух шагах от вокзала.
+? The café is a short walk [from|of|off] the station.=Кафе в двух шагах от вокзала.
 # Атмосферу передают чувства
 order The market is *nice*. > The market is *lively* and *smells of* coffee and oranges.
 = Рынок приятный. На рынке кипит жизнь, пахнет кофе и апельсинами.
@@ -1726,7 +1726,7 @@ talk A: Kids shouldn't have phones. | B: *I see your point, but* what about safe
 ? I see what you [mean|think of|say me], but I don't agree.=Я понимаю, о чём ты, но не могу согласиться.
 ? I agree with you up to a [point|place|moment].=Отчасти я согласен.
 # Перебить и вернуть слово
-turn можно добавить? > *Can I just say something?*; >дай закончить > *Let me finish.*; на чём это я? >> *Where was I?*; тут ты прав > *You've got a point.*
+turn можно добавить? > *Can I just say something?*; дай закончить > *Let me finish.*; на чём это я? > *Where was I?*; тут ты прав > *You've got a point.*
 > Преподаватель будет перебивать: удержи свою мысль.
 ? Sorry to [interrupt|interrupting|break], but the taxi is here.=Извините, что перебиваю, но такси приехало.
 t Я полностью согласен.=I totally agree.|I completely agree.|I agree completely.
@@ -1738,7 +1738,7 @@ x I am not agree with him.=I don't agree with him.|I disagree with him.
 turn что вас привело? > *What brings you* here?; как вам? > *How are you finding* the event?; знакомы с кем-то? > *Do you know* many people?
 > Подойди к преподавателю на конференции и начни.
 ? How are you [finding|founding|looking] the conference?=Как вам конференция?
-? What [brings|carries|takes] you to Lisbon?=Что привело вас в Лиссабон?
+? What [brings|carries|comes] you to Lisbon?=Что привело вас в Лиссабон?
 # О себе – в одной понятной фразе
 talk A: *So, what do you do?* | B: *I help* small shops *sell* online. | A: *How did you get into that?* | B: *By accident!*
 = – Чем занимаетесь? – Помогаю небольшим магазинам продавать в сети. – Как вы к этому пришли? – Случайно!
@@ -1760,7 +1760,7 @@ turn ну > *Well*, …; дай подумать > *Let me think.*; как бы 
 Молчание пугает собеседника, а **let me think** – нет.
 > Ответь на трудный вопрос, начав с одной из этих фраз.
 ? [Let|Make|Give] me see … I think it was in June.=Дай вспомнить … Кажется, это было в июне.
-? How shall I [put|say to|tell] it? The food was unusual.=Как бы это сказать? Еда была необычной.
+? How shall I [put|say to|talk] it? The food was unusual.=Как бы это сказать? Еда была необычной.
 # Начал не так – перестройся
 talk A: Is he a good boss? | B: Yes. *I mean*, he's fair. | A: But? | B: *How can I say it* … he's cold.
 = – Он хороший начальник? – Да. То есть справедливый. – Но? – Как бы это сказать … холодный.
@@ -2359,7 +2359,7 @@ talk A: This form is *out of date*. | B: *Where can I get* the new one? | A: Onl
 turn то есть … да? > *So, I need to* pay first, *right?*; когда готово? > *When will it be ready?*; а если нет? > *What happens if* I'm late?
 > Повтори инструкцию своими словами и спроси, что будет дальше.
 ? What happens if I [miss|will miss|missed out] the deadline?=Что будет, если пропустить срок?
-? It usually [takes|lasts for|goes] six weeks.=Обычно это занимает шесть недель.
+? It usually [takes|needs to|goes] six weeks.=Обычно это занимает шесть недель.
 t Какие документы мне нужны?=What documents do I need?|Which documents do I need?
 x I need to make a photo for the visa.=I need to have a photo taken for the visa.|I need a photo for the visa.|I need to get a photo for the visa.
 & I'm an officer: get a residence card from me. | Explain to a foreigner how to get a document in Russia. | What was your longest queue?
@@ -2530,7 +2530,7 @@ talk A: *We've broken down.* | B: *Where are you exactly?* | A: On the A4, *just
 = – У нас сломалась машина. – Где вы точно? – На трассе A4, сразу за мостом. – Помощь уже едет.
 > Позвони в службу: что случилось, где ты, кто с тобой.
 ? We've got a [flat|plain|fallen] tyre.=У нас спустило колесо.
-? The car broke [down|up|out] in the middle of nowhere.=Машина сломалась посреди ничего.
+? The car broke [down|up|out] in the middle of nowhere.=Машина сломалась в какой-то глуши.
 t У нас закончился бензин.=We've run out of petrol.|We ran out of petrol.|We're out of petrol.
 x The police gave me a fine on parking here.=The police gave me a fine for parking here.
 & Rent a car from me and check it carefully. | The police stop you: answer politely. | Car, train or bike for a holiday?

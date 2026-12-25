@@ -79,7 +79,7 @@ x My friends is from London.=My friends are from London.
 turn не понимаю > I don't understand; не знаю > I don't know; ещё раз > Again, please; медленнее > Slowly, please
 Начни со слова **sorry**, и просьба звучит вежливо.
 > Останови преподавателя тремя разными фразами.
-? Sorry, I don't [understand|slowly|repeat it]. My English is new.=Извините, я не понимаю. Мой английский совсем новый.
+? Sorry, I don't [understand|slowly|again]. My English is new.=Извините, я не понимаю. Мой английский совсем новый.
 t Медленнее, пожалуйста.=Slowly, please.|More slowly, please.|Slower, please.
 # Слово можно спросить по-английски
 talk A: *What does* «key» *mean*? | B: It's «ключ». | A: *How do you say* «окно»? | B: Window.
@@ -602,7 +602,7 @@ turn завтракать > *have* breakfast; ехать на автобусе >
 ? I [have|make|do] a shower at seven.=Я принимаю душ в семь.
 ? They [take|go|get to] a taxi to the airport.=До аэропорта они едут на такси.
 # Перед home не нужны ни to, ни the
-vs без to: go *home* | get *home*; с to: go *to work* | go *to bed*; c to the: go *to the* cinema | go *to the* park
+vs без to: go *home* | get *home*; с to: go *to work* | go *to bed*; с to the: go *to the* cinema | go *to the* park
 > Назови пять мест, куда ты ходишь на неделе.
 x I go to home at six.=I go home at six.|At six I go home.
 ? We go [to bed|bed|to the home] at eleven.=Мы ложимся спать в одиннадцать.
@@ -912,8 +912,8 @@ not I like the cheese. > I like *cheese*.
 = Я люблю сыр.
 Когда говоришь о еде вообще, **the** не нужно.
 > Назови пять продуктов: I love, I like, I don't like.
-? My kids love [pasta|the pasta|a pasta].=Мои дети обожают макароны.
-? She doesn't like [eggs|egg|an egg].=Она не любит яйца.
+? My kids love [pasta|a pasta|pasta's].=Мои дети обожают макароны.
+? She doesn't like [eggs|an eggs|an egg].=Она не любит яйца.
 # О еде по времени говорят с for
 turn на завтрак > *for* breakfast; на обед > *for* lunch; на ужин > *for* dinner
 Глагол к еде – **have**: **We have soup for lunch.**
@@ -1861,13 +1861,13 @@ t Это слишком дорого.=It's too expensive.|That's too expensive.|
 # У меня болит – I have a …
 turn голова > I have a head*ache*; живот > I have a stomach*ache*; горло > I have a *sore* throat; рука > My arm *hurts*
 > Покажи, что болит, и скажи это тремя способами.
-? I [have|am|feel] a headache.=У меня болит голова.
+? I [have|am|do] a headache.=У меня болит голова.
 ? My back [hurts|is hurt me|ache is].=У меня болит спина.
 x My head is pain.=My head hurts.|I have a headache.
 # Совет – это короткая команда
 vs делай: *Drink* water. | *Stay* in bed.; не делай: *Don't go* to work. | *Don't smoke*.
 > Дай три совета больному другу.
-? [Take|Drink|Eat] this medicine twice a day.=Принимай это лекарство дважды в день.
+? [Take|Do|Make] this medicine twice a day.=Принимай это лекарство дважды в день.
 ? Don't [eat|to eat|eating] chocolate for a week.=Неделю не ешь шоколад.
 # Спроси, что случилось
 talk A: *What's the matter?* | B: I feel sick. | A: Oh dear. Do you want some water? | B: Yes, please.

@@ -297,7 +297,7 @@ x I was hungry because I made a sandwich.=I was hungry, so I made a sandwich.|I 
 turn не поверишь > *You won't believe* this!; недавно > *The other day* I …; угадай > *Guess what* happened!
 Одна такая фраза – и все уже слушают.
 > Начни три истории тремя разными фразами.
-? The [other|another|second] day we met our old teacher.=На днях мы встретили нашу старую учительницу.
+? The [other|another|others] day we met our old teacher.=На днях мы встретили нашу старую учительницу.
 ? You won't [believe|to believe|believing] what we saw!=Ты не поверишь, что мы видели!
 # Фон – was …-ing, событие – прошедшее
 time _-3..-1 we *were cooking*; .-2 the phone *rang*
@@ -1034,7 +1034,7 @@ x Tom has been to work. He's coming back at six.=Tom has gone to work. He's comi
 # Опыт – ever и never, мечта – would like
 vs опыт: *Have you ever* flown? | I'*ve never* skied.; мечта: I'*d love to* fly. | I *want to* learn.
 > Назови три вещи, которых у тебя ещё не было, но хочется.
-? They've [never|ever|not] seen the ocean.=Они никогда не видели океана.
+? They've [never|ever|no] seen the ocean.=Они никогда не видели океана.
 ? I'd love [to visit|visit|visiting] Japan.=Мне бы очень хотелось побывать в Японии.
 # Был опыт? Спроси подробности в прошедшем
 talk A: *Have you ever ridden* a camel? | B: Yes, once! | A: *Where was it?* | B: In Egypt.
@@ -1069,7 +1069,7 @@ vs фильм: It was *boring*. | It was *exciting*.; я: I was *bored*. | I was
 > Скажи о двух фильмах и о своих чувствах.
 ? The first hour was so [boring|bored|bore] that we fell asleep.=Первый час был таким скучным, что мы уснули.
 ? I was really [surprised|surprising|surprise] by the ending.=Концовка меня очень удивила.
-t Я советую этот сериал.=I recommend this series.|I'd recommend this series.
+t Я советую этот сериал.=I recommend this series.|I'd recommend this series.|I recommend this show.|I'd recommend this show.
 & Tell me about a film, but not its name: I'll guess. | Recommend me something for tonight. | Is the book always better than the film?
 @chores
 ~ What do you hate doing at home? | Who does the cooking?
@@ -1538,7 +1538,7 @@ turn отвечаю за > I'm *responsible for* sales.; занимаюсь > I 
 talk A: *What does your job involve?* | B: *Mostly* meetings and emails. | A: *What's the best part?* | B: *I get to* travel a lot.
 = – Из чего состоит твоя работа? – В основном встречи и письма. – А что в ней лучшее? – Я много езжу.
 > Опиши свой обычный рабочий день и лучшую его часть.
-? I [get|have|give] to meet interesting people.=Мне удаётся встречать интересных людей.
+? I [get|take|give] to meet interesting people.=Мне удаётся встречать интересных людей.
 ? What does your work [involve|involves|consist]?=В чём состоит твоя работа?
 # График: full-time, shifts, overtime
 turn полный день > work *full-time*; по сменам > work *shifts*; сверхурочно > work *overtime*; из дома > work *from* home
