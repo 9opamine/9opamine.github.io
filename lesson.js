@@ -397,13 +397,13 @@ function takeSoon(L) {
 const withWords = (L, run, at = true) => { const was = L.leading; L.leading = at; try { return run(); } finally { L.leading = was; } };
 // the note that goes with an answer. coming: the answer is not written down yet; more: the student goes on with the phrase before
 function lead(L, coming, more) {
-  Object.assign(L, { coming, leading: true });
+  Object.assign(L, { coming, leading: true, moved: '' });
   try {
     // a written answer that is clearly right is marked already: the way on goes along with it
     const c = L.lastCheck;
     if (!coming && !more && c && c.by === 'app' && c.it === L.on && Date.now() - c.at < 400) { L.beat = ''; return `The screen has marked the answer, so do not call check. ${afterCheck(L, c.it)}`; }
     const now = more ? '' : takeSoon(L);
-    if (now) { L.beat = ''; return now; }
+    if (now) { L.beat = ''; L.moved = now; return now; }
     const o = more ? '' : openBeat(L);
     if (o) { L.beat = ''; return o; }
     const b = beat(L);
@@ -416,7 +416,7 @@ function lead(L, coming, more) {
     if (b.id === 'roleEnd') L.roleDone = Date.now();
     // the app keeps its word: a step it has asked for is not refused a moment later
     if (b.step) L.stepOk = L.stage;
-    if (b.run && (b.now || L.beats > 1)) { const x = b.run(); if (x) { L.beat = ''; return x; } }
+    if (b.run && (b.now || L.beats > 1)) { const x = b.run(); if (x) { L.beat = ''; L.moved = x; return x; } }
     return `After this answer: ${again && b.short || lowEn(b.say)}`;
   } finally { Object.assign(L, { coming: false, leading: false }); }
 }
@@ -1421,6 +1421,8 @@ function falseAlarm(L, u) {
     Snd.resume(t);
     if (!t.part) L.notesTo.push(`What you just heard was not the student but a noise or your own voice. The student did not hear your reply to it: they heard your turn before it to the end.`);
   }
+  // the way on was told together with the noise, and the answer to it was never heard: it is told once more
+  if (L.moved) { L.notesTo.push(`This still has to be said, with your next words: ${L.moved}`); L.moved = ''; }
   if (t && t.part) L.soft.push(MSG.noise(dots(t.text).split(' ').slice(-8).join(' ')));
   paintCaps();
 }
@@ -1736,7 +1738,8 @@ function runTool(L, name, a) {
           if (!L.stopAsked) { L.stopAsked = Date.now(); return no('Not yet: ask in one short sentence whether they really want to stop now, and wait. If they do, call stop_lesson again; if not, go on with the lesson.'); }
         } else if (!last) { /* the last minute: a goodbye is in place whatever the step */ } else if (L.trial ? !n && left > 60000 : !L.summed && left > 100000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(6, n + 1)).say)}`}`);
       }
-      L.summary = str(a.summary, 700);
+      // the steps have their names only for the teacher: «мы завершили ==wrapup==»
+      L.summary = str(a.summary, 700).replace(/==\s*(?:wrap-?up|warm-?up|review|new|practice|speaking)\s*==/gi, 'урок').replace(/(^|[^=])=([^=\n]{2,40})=(?!=)/g, '$1==$2==');
       L.homework = str(a.homework, 400);
       L.next = str(a.next_time, 300);
       L.mastery = ['solid', 'partly', 'weak'].includes(a.mastery) ? a.mastery : '';
