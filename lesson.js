@@ -1510,6 +1510,11 @@ function changePlan(L, what, topic = '') {
 }
 // the student leads away from the lesson: the more often, the shorter the answer
 function keepFocus(L) {
+  // in the test nobody argues: the question once more, and after that it counts as not known
+  if (L.trial && L.stage === 'test' && isTask(L.on) && !answered(L.on)) {
+    if (L.offQ !== L.on) { L.offQ = L.on; return `In the test there is no talk about it. If they have said that they do not know or do not understand, call check with correct false at once. If you could not make out the words, say so in a few words and ask once more: «${dots(L.on.prompt)}»`; }
+    return 'Do not ask this question again and do not reproach the student. Say in two or three kind words that it is all right, and call check with correct false: the next question comes.';
+  }
   const n = ++L.astray, on = isTask(L.on) && !answered(L.on), back = on ? `ask the task on the screen again: «${dots(L.on.prompt)}»` : L.trial ? TRIAL_GOON[L.stage] || TRIAL_GOON.demo : `${stepIdeas(L, L.stage)}. ${nextTask(L)}`;
   if (n === 1) return `One short friendly sentence about it, best of all as an English phrase to repeat, and then at once: ${back}`;
   if (n === 2) return `Say kindly and clearly that this can wait until after the lesson. Then: ${back}`;
@@ -1524,7 +1529,7 @@ const CARD_HOW = {
   rule: 'Explain it in your own words, two or three short sentences, then ask one short question to check it.', table: 'Point to one or two forms the student needs now, then let them use one.', words: 'Say each word once with its meaning, then let the student use two of them.'
 };
 // a beginner hears the English first and then what it was about, never the Russian alone
-const cardHow = it => it.k === 'talk' ? capital(talkStep(S.L, 0)) : it.k === 'scene' && S.L && ['A0', 'A1'].includes(S.L.level || S.L.lesson.level) ? CARD_HOW.scene.replace('play. Then', 'play. Then say in one short Russian sentence what happens in it and') : CARD_HOW[it.k] || '';
+const cardHow = it => it.k === 'talk' ? capital(talkStep(S.L, 0)) : it.k === 'scene' && S.L && ['A0', 'A1', ...(S.L.trial ? ['A2'] : [])].includes(S.L.level || S.L.lesson.level) ? CARD_HOW.scene.replace('play. Then', 'play. Then say in one short Russian sentence what happens in it and') : CARD_HOW[it.k] || '';
 const WANT_STOP = /законч|заканч|хватит|стоп|остановим|прекрат|заверш|на сегодня|(?:мне|нам) пора|устал|надо (?:идти|бежать)|не хочу|до свидания|\bstop|\bfinish|\benough|have to go|need to go|got to go|\btired|\bbye/i;
 // The student has said in the talk what they skipped in the interview: now it is known. A name only when it was really heard
 function keepTold(L, a) {
