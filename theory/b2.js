@@ -1363,7 +1363,7 @@ turn going to > I'm *gonna* call; want to > I *wanna* go; have got to > I've *go
 ! Say each pair twice: slow full form, then the fast one.
 > Прочитай три фразы медленно, а потом быстро.
 ? «I've gotta go» means I have to [leave|like|sleep].=«I've gotta go» значит, что пора уходить.
-? In an email to a client you write «I am [going to|gonna|goin] send it».=В письме клиенту пишут полную форму going to.
+? In an email to a client you write «I [want to|wanna|wan to] thank you».=В письме клиенту пишут полную форму want to.
 # Слова сцепляются
 turn turn off > *tur-noff*; an apple > *a-napple*; pick it up > *pi-ki-tup*; not at all > *no-ta-tall*
 Согласная в конце прыгает к гласной следующего слова.
