@@ -75,14 +75,14 @@ const Gauge = {
     if (!box) return;
     this.wide = window.matchMedia('(min-width:900px) and (min-height:520px)').matches;
     const full = !!box.dataset.full;
-    Lit.over($('#gz-i'), full); Lit.over($('#gz-t'), full || !box.dataset.end); for (const x of ['#gz-w', '#gz-s']) Lit.over($(x), true);
+    Lit.over($('#gz-i'), full); for (const x of ['#gz-t', '#gz-w', '#gz-s']) Lit.over($(x), true);
     if (!g || !g.ok) return;
     const a = box.getBoundingClientRect(), p = $('#gz-p').getBoundingClientRect(), o = $(full ? '#gz-o' : '#gz-w');
     if (!p.width) return;
     const r = parseFloat(getComputedStyle($('#gz-p')).borderTopLeftRadius) || 40, at = { x: p.left - a.left + p.width / 2, y: p.top - a.top + p.height / 2, w: p.width, h: p.height, r, lx: 0, ly: 0, k: 0, mo: 0 };
-    if (o && full) { const b = o.getBoundingClientRect(); at.ly = b.top + b.height / 2 - p.top - p.height / 2; at.k = this.show === 'none' ? 0 : Math.min(b.height / 150, p.width * 0.44 / 126, 3.2); if (at.k < 0.4) at.k = 0; }
+    if (o && full) { const b = o.getBoundingClientRect(); at.ly = p.top + p.height / 2 - b.top - b.height / 2; at.k = this.show === 'none' ? 0 : Math.min(b.height / 150, p.width * 0.44 / 126, 3.2); if (at.k < 0.4) at.k = 0; }
     // while the student speaks, the ball listens
-    else if (box.dataset.p === 'talk') { const b = $('#gz-b').getBoundingClientRect(); at.ly = b.top + b.height / 2 - p.top - p.height / 2; at.lx = b.left + b.width / 2 - p.left - p.width / 2; at.k = Math.min(b.height / 126, b.width / 126, 2.4); at.mo = 1; }
+    else if (box.dataset.p === 'talk') { const b = $('#gz-b').getBoundingClientRect(); at.ly = p.top + p.height / 2 - b.top - b.height / 2; at.lx = b.left + b.width / 2 - p.left - p.width / 2; at.k = Math.min(b.height / 126, b.width / 126, 2.4); at.mo = 1; }
     g.place(at, !this.sized);
     this.sized = true;
   },
@@ -90,7 +90,7 @@ const Gauge = {
   steps() {
     const d = this.d || { over: {} }, L = Rate.parts;
     for (const li of $('#gz-s').children) { const k = li.dataset.k; li.className = d.over[k] ? d.over[k] === 'skip' ? 'off' : 'ok' : k === this.part ? 'on' : ''; if (k === this.part && !d.over[k]) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }
-    const at = k => d.over[k] ? 1 : k !== this.part ? 0 : k === 'use' ? Math.min(0.95, d.use.length / 15) : k === 'read' || k === 'hear' ? Math.min(0.95, (d[k].length + (this.q && this.q.a ? this.q.a.filter(x => x != null).length / this.q.a.length : 0)) / (k === 'read' ? 2 : 2.5)) : k === 'talk' ? (this.q ? this.q.i / 3 : 0) : 0;
+    const at = k => d.over[k] ? 1 : k !== this.part ? 0 : k === 'use' ? Math.min(0.95, d.use.length / 15) : k === 'read' || k === 'hear' ? Math.min(0.95, (d[k].length + (this.q && this.q.a ? this.q.a.length / this.q.x.q.length : 0)) / (k === 'read' ? 2 : 2.5)) : k === 'talk' ? (this.q ? this.q.i / 3 : 0) : 0;
     setProg($('#gz-g'), L.reduce((a, k) => a + at(k), 0) / L.length, 'Тест');
   },
   head(name, of = '') { for (const [a, b] of [['#gz-n', name], ['#gz-wn', name], ['#gz-of', of], ['#gz-wo', of]]) swapText($(a), b, !this.sized); },
@@ -304,8 +304,8 @@ const Gauge = {
   async play() {
     const q = this.q;
     if (!q || q.k !== 'hear' || q.plays > 1 || this.au) return;
-    const z = () => $('#gz-c .gz-q:not(.go) .gz-z');
-    const ok = this.sound(q.x.id, k => { const e = z(); if (e) e.style.setProperty('--at', k.toFixed(4)); }, () => { const e = z(); if (e) e.style.setProperty('--at', q.plays > 1 ? 1 : 0); this.plays(); });
+    const far = k => { const z = $('#gz-c .gz-q:not(.go) .gz-z'), n = Math.round(k * 44); if (z && q.far !== n) { q.far = n; [...z.children].forEach((x, i) => x.classList.toggle('on', i < n)); } };
+    const ok = this.sound(q.x.id, k => far(k), () => { far(q.plays > 1 ? 1 : 0); this.plays(); });
     q.plays++;
     this.plays();
     if (!(await ok)) { q.plays--; this.plays(); return; }
@@ -387,9 +387,10 @@ const Gauge = {
   frame(e, f) {
     if (this.ear !== e) return;
     // silence before the first word and long pauses are not sent: they say nothing and cost time
-    e.floor = Math.min(0.03, f.mic < e.floor ? f.mic * 0.4 + e.floor * 0.6 : e.floor * 1.002);
-    const on = f.mic > Math.max(0.006, e.floor * 2.6);
-    e.loud += (Math.min(1, f.mic * 9) - e.loud) * 0.4;
+    const m = Math.max(...f.mic);
+    e.floor = Math.min(0.03, m < e.floor ? m * 0.4 + e.floor * 0.6 : e.floor * 1.002);
+    const on = m > Math.max(0.006, e.floor * 2.6);
+    e.loud += (Math.min(1, m * 9) - e.loud) * 0.4;
     if (on) { e.last = e.n; if (!e.at) e.at = 1; }
     e.n++;
     e.l.push(f.pcm.slice ? f.pcm.slice() : new Int16Array(f.pcm)); (e.v = e.v || []).push(on ? 1 : 0);
@@ -430,7 +431,8 @@ const Gauge = {
     return out;
   },
   quiet() { this.hush(); if (Snd.ctx && !(S.L && !S.L.ended)) Snd.stop(); },
-  next(back) {
+  next() {
+    if (!this.q) return;
     const i = this.q.i;
     this.halt(true);
     if (i < 2) return this.voice(i + 1);
@@ -450,7 +452,7 @@ const Gauge = {
     this.part = '';
     this.steps();
     this.head('Тест уровня');
-    this.big({ h: d.zero ? 'Начнём|с\u00a0самого начала' : 'Считаем|уровень', a: d.zero ? '' : d.over.talk === 'ok' && !d.talk ? 'Рэй слушает твои ответы. Это займёт до\u00a0минуты' : 'Это займёт несколько секунд', wait: true, show: 'none' });
+    this.big({ h: d.zero ? 'Начнём|с\u00a0самого начала' : 'Считаем|уровень', a: d.zero ? '' : d.over.talk === 'ok' && !d.talk ? 'Рэй слушает твои ответы. Это займёт до\u00a0минуты' : 'Это займёт несколько секунд', wait: true });
     const w = d.over.write === 'ok', t = d.over.talk === 'ok', [a, b] = await Promise.all([!w || (this.wj && !again ? this.wj : this.judge()), !t || (this.tj && !again ? this.tj : this.heard())]);
     if (!this.on || this.d !== d) return;
     this.wj = this.tj = null;
@@ -471,7 +473,7 @@ const Gauge = {
     // the level and what is known come with the next exchange
     if (Acc.me) await Promise.race([Acc.sync(), new Promise(ok => setTimeout(ok, 2500))]);
     if (!this.on) return;
-    if (this.glow) { this.glow.wait(false); this.glow.flash(); }
+    if (this.glow) { this.glow.wait(false); this.glow.hit(1); }
     this.result(r.rec);
   },
   // r: the record of the test (level.js of the server)
@@ -481,9 +483,9 @@ const Gauge = {
     const bar = ([k, v]) => `<li${v == null ? ' class="off"' : ''}><span>${this.NAME[k]}</span><i class="gz-ba" aria-hidden="true">${v == null ? '' : `<i style="--v:${(Math.max(0.12, v) / 6).toFixed(3)}"></i>`}</i><b>${v == null ? 'не\u00a0проверяли' : Rate.name(v)}</b></li>`;
     const fixes = f => (f || []).map(x => { const D = wordDiff(x.said, x.correct); return `<li><p lang="en">${D ? diffHTML(D, 'del') : `<del>${esc(x.said)}</del> <b>${esc(x.correct)}</b>`}</p><span>${esc(capital(x.why))}</span></li>`; }).join('');
     const look = (h, x) => x ? `<section class="gz-ca"><h2>${h}<em>${x.level}</em></h2>${x.good ? `<p>${hang(esc(x.good))}</p>` : ''}${x.next ? `<p>${hang(esc(x.next))}</p>` : ''}${(x.fixes || []).length ? `<ul class="gz-fx">${fixes(x.fixes)}</ul>` : ''}</section>` : '';
-    const no = (r.no || []).map(k => [k, topicOf(k)]).filter(x => x[1]).slice(0, 5), html = `<div class="gz-re0"><section class="gz-ca gz-sk"><h2>По\u00a0частям</h2><ul>${parts.map(bar).join('')}</ul><div class="gz-ax" aria-hidden="true">${Rate.lv.map(x => `<i>${x}</i>`).join('')}</div></section>
-      ${no.length ? `<section class="gz-ca"><h2>Что подтянуть</h2><ul class="gz-to">${no.map(([k, x]) => `<li><button type="button" data-act="gz-topic" data-v="${k}"><b>${esc(nameOf(x))}</b><span>${k.slice(0, 2)}</span>${IC.arrow}</button></li>`).join('')}</ul></section>` : ''}
-      ${look('Твоя речь', r.talk)}${look('Твой текст', r.write)}
+    const no = (r.no || []).map(k => [k, topicOf(k)]).filter(x => x[1]).slice(0, 5), html = `<div class="gz-re0"><div class="gz-co"><section class="gz-ca gz-sk"><h2>По\u00a0частям</h2><ul>${parts.map(bar).join('')}</ul><div class="gz-ax" aria-hidden="true">${Rate.lv.map(x => `<i>${x}</i>`).join('')}</div></section>
+      ${no.length ? `<section class="gz-ca"><h2>Что подтянуть</h2><ul class="gz-to">${no.map(([k, x]) => `<li><button type="button" data-act="gz-topic" data-v="${k}"><b>${esc(nameOf(x))}</b><span>${k.slice(0, 2)}</span>${IC.arrow}</button></li>`).join('')}</ul></section>` : ''}</div>
+      <div class="gz-co">${look('Твоя речь', r.talk)}${look('Твой текст', r.write)}</div>
       <p class="gz-nt">Это оценка по\u00a0общей шкале A1–C1, а\u00a0не\u00a0официальный сертификат. Пройти тест заново можно в\u00a0профиле</p></div>
       <div class="gz-b"><button class="en-go" type="button" data-act="gz-plan"><span>${S.trial ? 'К\u00a0плану' : 'К\u00a0первому уроку'}</span><i>${IC.arrow}</i></button></div>`;
     this.head('Твой уровень', `${lv === 'A0' ? '' : lv + ', '}${lv === 'A0' ? name : name.toLowerCase()}`);
@@ -501,7 +503,7 @@ const Gauge = {
     if (calm || calmMotion()) return show();
     // first the level alone, in the whole light
     this.big({ h: `Твой уровень|${lv === 'A0' ? 'с\u00a0нуля' : lv}`, a: lv === 'A0' ? 'Начнём с\u00a0самых простых слов' : name, show: 'none' });
-    $('#gz-i').firstElementChild.classList.add('gz-lvl');
+    $('#gz-i').firstElementChild.classList.add('gz-lvl', ...(lv === 'A0' ? ['zero'] : []));
     setTimeout(show, 2300);
   },
   leave() { const d = this.d; if (d && !$('.gz').dataset.end && (d.use.length || this.part)) return openVeil(sheet('dialog', 'Прервать тест?', 'Ответы сохранятся. Продолжить можно на этом устройстве в\u00a0течение суток.', '<button class="btn wide" data-act="sheet-close">Остаться</button><button class="btn glass wide" data-act="gz-out">Выйти</button>')); this.out(); },

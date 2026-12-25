@@ -78,7 +78,7 @@ vec3 hue(float x,float h){x=clamp(x,0.,1.)*7.;float i=min(floor(x),6.),w=h*H.x,s
 vec3 silk(vec2 p,float m,float more){vec2 t=texture(fd,p/(P.zw*1.5)+.5).rg;float v=(t.r-.15)/.7;v=NW<1.5?v*mix(1.,.34,m):1.-(1.-v)*mix(1.,.40,m);return hue(v+more,smoothstep(.36,.76,t.g));}
 // how far a point is from the light that comes in over the sides: the reach goes with the size of the card, so it is the same picture in
 // any form. A round card has it all along its edge, the tongue and the card are one
-float deep(vec2 p,vec2 b){vec2 k=vec2(clamp(P.z*.17,34.,230.),clamp(P.w*.19,24.,170.));vec4 h=exp(min(-vec4(b+p,b-p)/k.xyxy,vec4(2.)));return exp(-dot(h,E))+(1.-exp(-dot(h,E)))*H.y*exp(-max(b.y-p.y-26.,0.)/22.);}
+float deep(vec2 p,vec2 b){vec2 k=vec2(clamp(P.z*.17,34.,230.),clamp(P.w*.19,24.,170.));vec4 h=exp(min(-vec4(b+p,b-p)/k.xyxy,vec4(2.)));return exp(-dot(h,E))+(1.-exp(-dot(h,E)))*H.y*exp(-pow(max(b.y-p.y,0.)/46.,2.));}
 float hollow(vec2 p){float a=deep(p,P.zw*.5);
  if(I.z>.001){float r=min(P.z,P.w)*.5;a=mix(a,exp(-exp((dot(p,p)-r*r)/(r*r*.52))*(1.05+.55*dot(p,vec2(.8,.6))/r)),I.z);}
  if(J.z>1.)a=max(a,deep(p-J.xy,J.zw*.5));

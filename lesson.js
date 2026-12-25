@@ -2011,7 +2011,7 @@ function endLesson(how) {
   const real = L.live && L.elapsed > 15000;
   if (real) { S.history.unshift(rep); S.history = S.history.slice(0, 20); }
   // after the trial the course starts at the level found; a full trial without a level starts at A1
-  if (L.trial && L.level) { S.level = L.level; S.trial = true; } else if (L.trial && full) S.trial = true;
+  if (L.trial && L.level) { if (!S.gauge) S.level = L.level; S.trial = true; } else if (L.trial && full) S.trial = true;
   S.parked = [...new Set([...L.parked, ...(full ? S.parked.filter(p => !L.review.includes(p)) : S.parked)])].slice(0, 8);
   { const w = L.wished ? S.wish : null; if (real || full) planAfter(L, rep, full); if (w) S.wish = w; }
   // the words of their own dictionary that came up in the revision: the next repetition is planned

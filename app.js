@@ -63,6 +63,8 @@ function openTheory(key) {
 }
 // the test of the level
 const loadGauge = () => Promise.all([loadStyle('gauge.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('gauge/bank.js')]).then(() => loadScript('gauge.js'));
+// a test that has been left goes on for a day and a half (gauge.js: FRESH)
+const halfGauge = () => { const d = store.get('gz', null); return !!d && !!arrOf(d.use).length && Date.now() - d.at < 40 * 3600000; };
 const openGauge = end => inside() ? openPart(loadGauge, () => Gauge.open(end), 'gauge', 'Открываю тест') : openEnter({ mode: 'new' });
 const openReport = (rep, fresh = false, sub = '') => openPart(loadReport, () => Recap.show(rep, fresh, sub), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);

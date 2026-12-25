@@ -69,7 +69,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro,.ro-z{position:relative;display:grid;margin:0;padding:0;list-style:none}
 .ro-r{position:relative;min-width:0;scroll-margin:calc(84px + var(--sat)) 0 calc(var(--nb) + var(--h) + 26px);transition:opacity .3s}
 .ro-r::before{content:"";position:absolute;z-index:1;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/calc(.09*var(--lk)));transition:opacity .3s;pointer-events:none}
-.ro>.ro-r:first-of-type::before,.on::before,.on+.ro-r::before{opacity:0}
+.ro>.ro-r:first-of-type::before,.ro-r.on::before,.ro-r.on+.ro-r::before{opacity:0}
 .ro-b{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;width:100%;height:var(--rw);padding:0 var(--pd);text-align:left;font-size:var(--fs);line-height:1.2;letter-spacing:-.034em;color:var(--ink)}
 .ro-r:not(.on)>.ro-b,.on>.ro-b{transition:color .3s}
 /* the chosen row of the plan lies on the silk: its words are white by day as well */
