@@ -504,7 +504,7 @@ class Paper {
     this.tasks = tasks;
     tasks.forEach((T, i) => { const l = R[R.length - 1]; if (T.g != null && l && tasks[l[0]].g === T.g) l.push(i); else R.push([i]); });
     this.list.style.setProperty('--n', R.length);
-    $('ol', this.list).innerHTML = R.map(([i], n) => `<li data-i="${n}"><button type="button" data-act="hw-to" data-v="${n}"><i><u>${n + 1}</u>${TICK}</i><b>${tasks[i].name || PAPER[tasks[i].k].name}</b></button></li>`).join('');
+    $('ol', this.list).innerHTML = R.map(([i], n) => `<li data-i="${n}"><button type="button" data-act="hw-to" data-v="${n}"><i><u>${n + 1}</u>${TICK}</i><b>${hang(tasks[i].name || PAPER[tasks[i].k].name)}</b></button></li>`).join('');
   }
   // the tasks have become others on the way: the list is laid anew without movement, the open sheet stays
   relay(tasks, at = tasks.indexOf(this.T)) { this.at = at; this.rows(tasks); this.marks(true); void this.list.offsetWidth; this.el.classList.add('mv'); }

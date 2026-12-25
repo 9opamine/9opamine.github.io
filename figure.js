@@ -58,7 +58,7 @@ const FIG = {
       // a moment in the middle of something long: the stem of the long one stands aside
       const under = ev.some(o => o !== i && o.k === '.' && o.a >= i.a && o.a <= i.b), x = at(under ? i.a + (i.b - i.a) * 0.14 : (i.a + i.b) / 2), l = at(i.a), r = at(i.b);
       const shape = i.k === '*' ? [...Array(Math.floor(i.b - i.a) + 1)].map((_, k) => `<i class="d" style="left:${at(i.a + k)}%"></i>`).join('') : i.k === '.' ? `<i class="d" style="left:${l}%"></i>` : i.k === '?' ? `<i class="d o" style="left:${l}%"></i>` : `<i class="${i.k === '>' ? 'v' : 'b'}${under ? ' q' : ''}" style="left:${l}%;right:${+(100 - r).toFixed(2)}%"></i>`;
-      return `<div class="fg-l" style="--r:${j + 1};--x:${x}%"><p><span>${wordsOf(i.x)}</span></p><s aria-hidden="true"></s><div>${shape}</div></div>`;
+      return `<div class="fg-l" style="--r:${j + 1};--x:${x}%">${i.x ? `<p><span>${wordsOf(i.x)}</span></p><s aria-hidden="true"></s>` : ''}<div>${shape}</div></div>`;
     };
     return [30, `<div class="fg-ax" aria-hidden="true"><i style="right:${+(100 - now).toFixed(2)}%"></i><i class="n" style="left:${now}%"></i>${marks.map(i => `<u class="q" style="left:${at(i.a)}%"></u>`).join('')}<u style="left:${now}%"></u></div><div class="fg-ft">${now > 55 && !marks.some(i => at(i.a) < 45) ? '<b class="q" style="left:0;--x:0%">раньше</b>' : ''}<b style="left:${now}%;--x:${now}%">сейчас</b>${now < 45 && !marks.some(i => at(i.a) > 55) ? '<b class="q" style="left:100%;--x:100%">потом</b>' : ''}${marks.map(i => `<b class="u" style="left:${at(i.a)}%;--x:${at(i.a)}%">${esc(i.x)}</b>`).join('')}</div>${ev.map(lane).join('')}`, '', `--n:${ev.length}`];
   },
