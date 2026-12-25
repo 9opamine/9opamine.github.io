@@ -507,4 +507,163 @@ Sorry I haven't [written|wrote|write] for so long.=Извини, что так �
 How are [things|thing|the affairs] with you?=Как у тебя дела?
 Anyway, that's all [for|at|by] now.=Ну вот, пока это всё.
 I can't wait to [see|seeing|saw] you!=Не терпится тебя увидеть!
-`);
+@looks
+! После look, sound, smell, taste, feel стоит прилагательное: It smells good. Перед предметом – look like.
+This soup smells [good|well|goodly]. Can I try it?=Этот суп хорошо пахнет. Можно попробовать?
+She looks [tired|like tired|tiredly]. She works too much.=Она выглядит усталой. Она слишком много работает.
+A weekend by the sea? That [sounds|hears|listens] great!=Выходные у моря? Звучит отлично!
+This cake [tastes|eats|is tasting like] very sweet.=Этот торт очень сладкий на вкус.
+She [looks like|looks|is looking] her mother: the same eyes and the same smile.=Она похожа на маму: те же глаза и та же улыбка.
+My hands feel [cold|coldly|like cold].=У меня замёрзли руки.
+This milk smells [strange|strangely|like strange]. Don't drink it!=Это молоко странно пахнет. Не пей его!
+– Your new song [sounds|looks|smells] beautiful. – Thank you!=– Твоя новая песня звучит красиво. – Спасибо!
+@shall
+! Shall I…? – предложить помощь, Shall we…? – предложить вместе. После How about – глагол с -ing.
+– It's cold in here. – [Shall I|Do I|Am I] close the window?=– Здесь холодно. – Закрыть окно?
+[Shall we|Are we|Have we] eat out tonight?=Поужинаем сегодня не дома?
+How about [going|to go|go] to the cinema?=Может, сходим в кино?
+Why [don't we|not we|we don't] take a taxi?=Почему бы нам не взять такси?
+Let's [not|don't|no] go out tonight. I'm tired.=Давай сегодня никуда не пойдём. У меня нет сил.
+– This box is so heavy! – Shall I [help|to help|helping] you?=– Эта коробка такая тяжёлая! – Помочь тебе?
+– Shall we meet at six? – [Good idea|Good night|Yes, I shall we]!=– Встретимся в шесть? – Хорошая мысль!
+Do you want [me to help|that I help|I help] you?=Хочешь, помогу?
+@the-geo
+! С the – реки, моря, горные цепи, the USA, the UK. Без the – города, озёра и почти все страны.
+[The Volga|Volga|A Volga] is a very long river.=Волга – очень длинная река.
+They live in [the USA|USA|an USA].=Они живут в США.
+[Russia|The Russia|A Russia] is a very big country.=Россия – очень большая страна.
+We swam in [the Black Sea|Black Sea|a Black Sea] last summer.=Прошлым летом мы плавали в Чёрном море.
+My aunt lives in [Paris|the Paris|a Paris].=Моя тётя живёт в Париже.
+[The Alps|Alps|An Alps] are high mountains in Europe.=Альпы – высокие горы в Европе.
+Our hotel is in [Park Street|the Park Street|a Park Street].=Наш отель на Парк-стрит.
+I'm tired. I want to go [home|to home|to the home].=У меня нет сил. Хочу домой.
+@other
+! Another – ещё один, с одним предметом. Other – с несколькими. Чтобы не повторять слово: the red one, these ones.
+Can I have [another|other|others] cup of tea, please?=Можно ещё одну чашку чая?
+I don't like this shirt. Can I see the red [one|ones|–]?=Мне не нравится эта рубашка. Можно красную?
+These shoes are too small. Do you have bigger [ones|one|–]?=Эти туфли малы. Есть побольше?
+One of my sisters lives here and the [other|others|another] lives in Spain.=Одна моя сестра живёт здесь, а другая – в Испании.
+Some people like tea, [other|another|the others] people like coffee.=Одни люди любят чай, другие – кофе.
+There are two bags here. [Which|Who|Whose is] one is yours?=Здесь две сумки. Какая твоя?
+We need [another|other|others] chair. There are five of us and only four chairs.=Нам нужен ещё один стул. Нас пятеро, а стульев четыре.
+I like these jeans, but [those ones|that one|this ones] over there are cheaper.=Мне нравятся эти джинсы, но вон те дешевле.
+@been-gone
+! Been to – ездил и вернулся, gone to – уехал и ещё там: He's gone to the bank.
+Tom isn't here. He's [gone|been|went] to the bank.=Тома нет. Он ушёл в банк.
+We've [been|gone|be] to Paris three times, and we love it.=Мы были в Париже три раза и обожаем его.
+Have you ever [been|went|be] to Japan?=Вы когда-нибудь были в Японии?
+– Where's Kate? – She's [gone|been|go] home. She left an hour ago.=– Где Кейт? – Ушла домой час назад.
+It's the best place we've ever been [to|at|–].=Это лучшее место, где мы были.
+You're back! Where have you [been|gone|went]?=Вы вернулись! Где вы были?
+My parents have [gone|been|went] to Italy. They're coming back next week.=Мои родители уехали в Италию. Они вернутся на следующей неделе.
+She has [never|ever|not never] been to London.=Она никогда не была в Лондоне.
+@keep-touch
+! Долго не виделись – I haven't seen you for ages. Не теряться – keep in touch.
+I haven't seen you [for|since|from] ages!=Сто лет не виделись!
+You [haven't|didn't|aren't] changed at all!=Вы совсем не изменились!
+What have you been up [to|for|with]?=Чем всё это время занимаешься?
+Let's [keep|make|do] in touch!=Давай не теряться!
+– I've got two children now. – [How lovely|How do you do|Never mind]!=– У меня теперь двое детей. – Как здорово!
+We haven't met [since|from|ago] the summer.=Мы не виделись с лета.
+Say hello [to|for|at] your parents!=Передавай привет родителям!
+Are you [still|yet|already not] working in the same office?=Ты всё ещё работаешь в том же офисе?
+@give-me
+! Кому стоит сразу после глагола без to: give me the key. Если сначала вещь – to: give the key to me.
+Can you [give me|give to me|me give] the key?=Дашь мне ключ?
+Send the photos [to|for|at] Anna, please.=Отправь фотографии Анне, пожалуйста.
+Can you [explain it to me|explain me it|explain to me it]?=Можешь мне это объяснить?
+He [told|said|spoke] me a funny story.=Он рассказал мне смешную историю.
+My grandmother made [us|to us|we] a cake.=Бабушка испекла нам торт.
+We bought a present [for|to|at] my brother.=Мы купили подарок моему брату.
+She showed [him|to him|he] her new flat.=Она показала ему свою новую квартиру.
+Can you [lend|borrow|take] me ten euros? I'll give it back tomorrow.=Одолжишь мне десять евро? Верну завтра.
+@trade
+! Прошу о скидке мягко: Could you lower the price a bit? Предлагаю цену: Would you take forty for it?
+How much [is it|it is|does it]?=Сколько это стоит?
+Would you [take|taking|to take] forty for it?=Отдадите за сорок?
+Could you lower the price [a bit|bit|a few]?=Можете немного снизить цену?
+Is it new or [second-hand|two-hand|second-arm]?=Это новое или с рук?
+Is there anything wrong [with|to|for] it?=С ним что-нибудь не так?
+I'll [give|giving|to give] you fifty for it.=Дам за это пятьдесят.
+Can I pay [in cash|with cash card|on cash]?=Можно заплатить наличными?
+It's a deal! Where [shall|are|have] we meet?=Договорились! Где встретимся?
+@ed-ing
+! -ed – что чувствует человек: I'm bored. -ing – какая вещь: The film is boring.
+I'm [bored|boring|bore]. Let's go out!=Мне скучно. Пойдём погуляем!
+The book was so [boring|bored|bore] that we stopped reading it.=Книга была такой скучной, что мы перестали её читать.
+She's [interested|interesting|interest] in history.=Она интересуется историей.
+It was a long and [tiring|tired|tire] day at work.=Это был долгий и утомительный день на работе.
+We were [surprised|surprising|surprise] to see him there.=Мы удивились, когда увидели его там.
+This map is [confusing|confused|confuse]. I can't find our street.=Эта карта запутанная. Не могу найти нашу улицу.
+The children were very [excited|exciting|excite] before the trip.=Дети очень волновались перед поездкой.
+What [amazing|amazed|amaze] news!=Какие потрясающие новости!
+@because
+! Because – дальше кто и что делает, because of – дальше предмет: because of the rain.
+We stayed at home [because of|because|so] the rain.=Мы остались дома из-за дождя.
+We went by taxi [because|because of|so] it was raining.=Мы поехали на такси, потому что шёл дождь.
+The bus didn't come. [That's why|Because|Because of] we were late.=Автобус не пришёл. Вот почему мы опоздали.
+He was hungry, [so|because|because of] he made a sandwich.=Ему хотелось есть, поэтому он сделал бутерброд.
+After [finishing|finish|to finish] work, she went to the gym.=После работы она пошла в спортзал.
+Wash your hands before [eating|eat|to eat].=Мойте руки перед едой.
+The flight was late [because of|because|that's why] the snow.=Рейс задержали из-за снега.
+She can't come [because|because of|that's why] she's ill.=Она не сможет прийти, потому что болеет.
+@healthy
+! Раньше, а теперь нет: She used to eat late. Больше не – not any more. Диета – on a diet.
+She [used to|use to|is used] eat late, but now she has dinner at six.=Раньше она ела поздно, а теперь ужинает в шесть.
+He doesn't smoke [any more|no more|more any].=Он больше не курит.
+I [go|make|play] running twice a week.=Я бегаю два раза в неделю.
+You [should|should to|are should] drink more water.=Тебе надо пить больше воды.
+She's [on|at|with] a diet, so she doesn't eat sweets.=Она на диете, поэтому не ест сладкое.
+[Did she use to|Does she used to|Was she use to] play sport at school?=Она занималась спортом в школе?
+Walking is good [for|to|on] you.=Ходить пешком полезно.
+He wants to [lose|miss|lost] weight.=Он хочет похудеть.
+@know-wh
+! После I know, tell me, do you know порядок обычный, без do и did: I know where he lives.
+I don't know where [he lives|does he live|lives he].=Я не знаю, где он живёт.
+Do you know what time [it is|is it|does it]?=Вы не знаете, который час?
+Tell me what [you want|do you want|want you].=Скажи мне, чего ты хочешь.
+Can you tell me where [the bank is|is the bank|does the bank]?=Подскажите, где банк?
+I don't remember what [she said|did she say|said she].=Не помню, что она сказала.
+Do you know [if|that if|does] this shop is open today?=Не знаете, этот магазин сегодня открыт?
+I know why [they left|did they leave|left they].=Я знаю, почему они ушли.
+Can you explain how [this works|does this work|works this]?=Можешь объяснить, как это работает?
+@bank
+! Open an account – открыть счёт, fill in a form – заполнить бланк. Куда отправить – to: send to Spain.
+I'd like to [open|do|start up] an account, please.=Мне нужно открыть счёт.
+I want to send this parcel [to|in|at] Spain.=Мне нужно отправить эту посылку в Испанию.
+Please [fill in|fill|write up] this form and sign it here.=Заполните, пожалуйста, этот бланк и подпишите здесь.
+My card has [stopped|stop|stopping] working. Can you help me?=Моя карта перестала работать. Поможете?
+– How long [does it take|it takes|does it takes]? – About a week.=– Сколько это занимает? – Около недели.
+You can get cash from the cash [machine|car|computer] outside.=Наличные можно снять в банкомате на улице.
+Never tell anyone your [PIN|name|language].=Никому не говорите свой пин-код.
+There's a long [queue|tail|row up]. Ten people are waiting in front of us.=Большая очередь. Перед нами ждут десять человек.
+@luck
+! Представляешь то, чего нет: If I won, I would travel. После if – прошедшее, would – во второй части.
+What would you [do|did|doing] with a million euros?=Что бы вы сделали с миллионом евро?
+If we [won|win|would win] a million, we would travel all our lives.=Если бы мы выиграли миллион, мы бы путешествовали всю жизнь.
+If they had more time, they [would learn|will learn|learned] to paint.=Если бы у них было больше времени, они научились бы рисовать.
+Where [would you live|you would live|will you lived] if you could choose any country?=Где бы вы жили, если бы могли выбрать любую страну?
+If he [knew|knows|would know] the answer, he would tell us.=Если бы он знал ответ, он бы нам сказал.
+[Would you|Will you|Do you] be happy if you lived alone on an island?=Вы были бы счастливы, если бы жили без людей на острове?
+She would be happier if she [had|has|would have] a dog.=Она была бы счастливее, если бы у неё была собака.
+What if there [were|will be|be] no internet for a year? What would people do?=А если бы год не было интернета? Что бы делали люди?
+@problem
+! Звоню по поводу – I'm calling about. Заказ ещё не пришёл – My order hasn't come yet.
+I'm [calling about|calling for about|call about] my order.=Я звоню по поводу заказа.
+My order [hasn't come|didn't came|isn't come] yet.=Мой заказ ещё не пришёл.
+You sent me the [wrong|mistake|false of] size. I need a medium.=Вы прислали не тот размер. Мне нужен средний.
+The lamp was [broken|broke|breaking] when we opened the box.=Лампа была разбита, когда мы открыли коробку.
+I'd like my money [back|again|return], please.=Верните, пожалуйста, деньги.
+Could you [spell|tell by letters|write by voice] your surname, please?=Назовите фамилию по буквам, пожалуйста.
+Hold [on|up|in] a moment, please. I'll check.=Подождите минуту, пожалуйста. Я проверю.
+We're very sorry [for|on|to] the problem. We'll send you a new one.=Нам очень жаль, что так вышло. Мы пришлём новый.
+@event
+! Праздник – have a party. Согласие – I agree, без am. Предложить – Why don't we…?
+Let's [have|make|do] a party on Friday!=Давай устроим вечеринку в пятницу!
+[We agree|We're agree|We are agree] with you.=Мы с тобой согласны.
+How many people [shall we invite|we shall invite|do we inviting]?=Сколько человек пригласим?
+Who's going to [bring|bringing|brought] the music?=Кто принесёт музыку?
+If the weather is good, we'll [eat|ate|eating] in the garden.=Если погода будет хорошая, мы поедим в саду.
+We need to buy [some|any of|a] drinks and candles.=Нам нужно купить напитки и свечи.
+That's too expensive. We've only [got|get|gotten us] 100 euros.=Это слишком дорого. У нас всего 100 евро.
+I'll make a cake if you [buy|will buy|bought it] the fruit.=Торт с меня, если фрукты с тебя.`);

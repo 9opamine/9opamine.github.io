@@ -119,7 +119,7 @@ function layWork(rep, m, before = null) {
   const bankSpot = n => take('spot', n).map(({ key, x }) => ({ ...faultLine(x, mixUp(slipsOf(x))[0]), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) }));
   const bankSaid = n => {
     // a sentence is heard, and what stands below is its translation or another one's
-    const L = take('ear', n), other = pool.map(y => y.x).filter(x => !/–/.test(x.ru)), no = new Set(mixUp(L.map((_, i) => i)).slice(0, Math.max(L.length > 3 ? 2 : 1, Math.round(L.length / 2 - Math.random() * 0.8))));
+    const L = take('ear', n), other = pool.map(y => y.x).filter(x => !/^–/.test(x.ru)), no = new Set(mixUp(L.map((_, i) => i)).slice(0, Math.max(L.length > 3 ? 2 : 1, Math.round(L.length / 2 - Math.random() * 0.8))));
     // no statement stands twice; the translation of a line that got a foreign one is free for another line
     const seen = new Set(L.filter((_, i) => !no.has(i)).map(l => l.x.ru));
     return L.map(({ x }, i) => { const ok = !no.has(i), y = ok ? x : other.filter(z => !seen.has(z.ru) && z.ru !== x.ru).sort((a, b) => near(b.ru, x.ru) - near(a.ru, x.ru))[0] || x; seen.add(y.ru); return { say: saidWith(x), x: y.ru, ok: y === x, ru: x.ru }; });

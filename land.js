@@ -332,7 +332,7 @@ const weHTML = ({ wide }) => { const we = wide ? WE : WE_S; return `<section cla
 // the programme as a voice: a lesson is a bar, a module is a word, and on the way from A1 to C1 the voice grows stronger.
 // How many lessons every module has: the first page does not wait for the course itself (course.js), and a release is not made
 // when these numbers are not the same as there
-const ROADS = { A1: '5576566776482', A2: '6666667666', B1: '666666666666', B2: '666666666666', C1: '666666666666' };
+const ROADS = { A1: '5576566776482', A2: '56666564676572', B1: '666666666666', B2: '666666666666', C1: '666666666666' };
 const roadOf = l => [...ROADS[l]].map(Number), sumOf = l => roadOf(l).reduce((a, x) => a + x, 0), few = (n, a, b, c) => { const x = n % 100 > 10 && n % 100 < 20 ? 0 : n % 10; return `${n}\u00a0${x === 1 ? a : x > 1 && x < 5 ? b : c}`; };
 function wave(l, n0, m0) {
   const all = LV.reduce((n, x) => n + sumOf(x), 0), hue = k => { const S3 = [[134, 208, 255], [47, 128, 255], [18, 76, 206]], t = k * 2, i = Math.min(1, Math.floor(t)), f = t - i; return `rgb(${S3[i].map((v, j) => Math.round(v + (S3[i + 1][j] - v) * f)).join()})`; };

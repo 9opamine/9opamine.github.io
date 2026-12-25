@@ -487,14 +487,14 @@ Your flat is [lovely|love|loving]!=У тебя чудесная квартира
 No, thanks, I'm [full|fully|fill].=Нет, спасибо, я наелся.
 @known
 ! Слова похожи на русские, но ударение часто другое: hoTEL, но MUsic. С is и артиклем получается целая фраза: It's a hotel.
-We sleep in a [hotel|taxi|menu].=Мы ночуем в отеле.
 It's [a|an|–] taxi.=Это такси.
-The [doctor|coffee|tennis] is in the hospital.=Врач в больнице.
-You can see old paintings in a [museum|bus|pizza].=Старые картины можно увидеть в музее.
-Can I see the [menu|sport|tennis], please? I'm hungry.=Можно меню? Хочется есть.
-Your [passport|pizza|music] is ready. You can travel now.=Ваш паспорт готов. Теперь можно ехать.
-My money is in the [bank|film|radio].=Мои деньги в банке.
-Do you play [tennis|coffee|taxi]?=Ты играешь в теннис?
+It's [a hotel|hotel|hotel a].=Это отель.
+[It's|It|Is] a bank.=Это банк.
+Coffee, pizza, chocolate: it's a [menu|taxi|museum].=Кофе, пицца, шоколад: это меню.
+Tennis is a [sport|film|hotel].=Теннис – это спорт.
+Jazz is [music|sport|coffee].=Джаз – это музыка.
+It [is|are|–] a museum.=Это музей.
+It's [a problem|problem|an problem].=Это проблема.
 @class
 ! Не понимаешь – скажи: Sorry, I don't understand. Просьбу смягчает can you и please.
 Sorry, I [don't understand|not understand|no understand].=Извините, я не понимаю.
@@ -520,9 +520,9 @@ It's a [small town|town small|small towns].=Это маленький город
 I'm [an|a|–] engineer.=Я инженер.
 She's [a|an|–] doctor.=Она врач.
 They are [doctors|a doctors|doctor].=Они врачи.
-A [teacher|driver|cook] gives lessons in a school.=Учитель ведёт уроки в школе.
-My father drives a bus. He's a [driver|doctor|teacher].=Мой папа водит автобус. Он водитель.
-He studies at university. He's a [student|driver|waiter].=Он учится в университете. Он студент.
+She's a [teacher|pilot|waiter] in a school.=Она учитель в школе.
+He's a bus [driver|doctor|teacher].=Он водитель автобуса.
+He's at university. He's a [student|driver|waiter].=Он в университете. Он студент.
 – What [do you do|are you do|you do]? – I'm a cook.=– Кем ты работаешь? – Я повар.
 Is your brother [a|an|–] pilot?=Твой брат лётчик?
 @verbs
@@ -532,7 +532,7 @@ We [go home|go to home|go at home] at six.=В шесть мы идём домо�
 They [have|do|go] breakfast at eight.=Они завтракают в восемь.
 The children [do|make|play] their homework in the kitchen.=Дети делают домашнее задание на кухне.
 I [make|do|go] coffee every morning.=Каждое утро я варю кофе.
-You can [take|make|do] a bus to the airport.=До аэропорта можно доехать на автобусе.
+We [take|make|do] a bus to the airport.=Мы едем в аэропорт на автобусе.
 I [go to|go|go in the] work by train.=Я езжу на работу на поезде.
 We [watch|listen|look] TV after dinner.=После ужина мы смотрим телевизор.
 @dates
@@ -548,13 +548,13 @@ February is the [second|two|twelfth] month.=Февраль – второй ме
 @joins
 ! And добавляет, but показывает разницу, or – выбор, because – причину, so – результат.
 I like tea, [but|or|because] I don't like coffee.=Я люблю чай, но не люблю кофе.
-I'm going to bed [because|but|or] I'm tired.=Я иду спать, потому что нет сил.
+I go to bed at nine [because|or|so] I'm tired.=Я ложусь спать в девять, потому что нет сил.
 Do you want tea [or|so|because] coffee?=Хочешь чай или кофе?
 It's cold today, [so|or|because] I need a coat.=Сегодня холодно, поэтому мне нужно пальто.
 I have a brother [and|because|so] a sister.=У меня есть брат и сестра.
 The flat is small, [but|because|or] I love it.=Квартира маленькая, но мне она очень нравится.
-We can't go to the park [because|so|but] it's raining.=Мы не можем пойти в парк, потому что идёт дождь.
-The shop is closed, [so|because|or] we can't buy milk.=Магазин закрыт, поэтому мы не можем купить молоко.
+We don't go to the park today [because|so|but] it's very cold.=Сегодня мы не идём в парк, потому что очень холодно.
+The shop is closed, [so|because|or] we go home.=Магазин закрыт, поэтому мы идём домой.
 @photo
 ! In the photo – на фото. Человек что-то делает прямо сейчас: am, is, are и -ing.
 There's a man [in|on|at] the photo.=На фото мужчина.

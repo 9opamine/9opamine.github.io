@@ -53,7 +53,8 @@ const ONCE_KEYS = {
 };
 // The modules of a level as they were when they had numbers, and their lessons. Passed then, a module stands for a new one that is made of it by half or more
 const ONCE_MODS = {
-  A1: 'be be-not be-q wh abc hello,a-an this my poss adj family lost,ps ps-s ps-not ps-q freq time job week,some much would cafe price taste,there place imper flat way town,can like-ing obj have want hobby invite,pc pc-q ps-pc weather clothes call,was past irr past-q weekend ticket bio,going comp super body trip party'
+  A1: 'be be-not be-q wh abc hello,a-an this my poss adj family lost,ps ps-s ps-not ps-q freq time job week,some much would cafe price taste,there place imper flat way town,can like-ing obj have want hobby invite,pc pc-q ps-pc weather clothes call,was past irr past-q weekend ticket bio,going comp super body trip party',
+  A2: 'pres q-order past past-did look met,past-cont past-both link story film report,plans will pred cond1 meet airport,art quant enough some-one return cook,comp super adv city hotel wild,perf yet perf-past since dream chores,must should could might clinic house-rules study,to-do doing phrasal so-do job talk,who-which mine move passive explain tour,used cond2 said school phone email'
 };
 function renewKeys(know) {
   let n = 0;
