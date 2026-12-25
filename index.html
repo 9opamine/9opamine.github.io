@@ -1,25 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Studella переехала на studella.net</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studella">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' wss://studella.net https://ai-tutor.nazarpodvusochkui.workers.dev wss://ai-tutor.nazarpodvusochkui.workers.dev https://studella-api.nazarpodvusochkui.workers.dev wss://studella-api.nazarpodvusochkui.workers.dev; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Персональные уроки английского с ИИ-преподавателем: живой диалог голосом, правила на экране, домашние задания по твоим ошибкам и план, который подстраивается под тебя.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Studella"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://studella.net/">
+<meta property="og:title" content="Studella: английский голосом"><meta property="og:description" content="ИИ-преподаватель, которому можно позвонить в любой момент. Первый урок 10 минут бесплатно, карта не нужна.">
+<meta property="og:image" content="https://studella.net/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://studella.net/">
-<script>location.replace('https://studella.net/' + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=https://studella.net/">
-<link rel="icon" href="/logo.svg">
-<style>
-html{height:100%;background:#fff;color:#0b0b0d;font:500 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100%;margin:0;padding:24px;box-sizing:border-box;display:grid;place-content:center;justify-items:center;gap:28px;text-align:center}
-p{margin:0;letter-spacing:-.02em}
-a{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:28px;background:#0b0b0d;color:#fff;text-decoration:none;letter-spacing:-.02em}
-@media (prefers-color-scheme:dark){html{background:#000;color:#fff}a{background:#fff;color:#0b0b0d}}
-</style>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Studella — английский голосом</title>
+<link rel="preload" href="fonts/studella-cyr.woff2?2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/studella-lat.woff2?2" as="font" type="font/woff2" crossorigin>
+<script>(function(d,t,l){try{t=JSON.parse(localStorage.getItem("live.theme"));l=JSON.parse(localStorage.getItem("live.set"));if(l.flat)d.dataset.flat="";l=l.lit}catch(e){}d.dataset.theme=t=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");d.dataset.lit=l=l||"blue";if(t=="light"&&l!="aura"&&l!="steel")d.dataset.deep=""})(document.documentElement);
+/* the phone of the first page and its screen are asked for at once, so they come together (the same sizes are in land.js). On a thin line the words go first */
+(function(d,a,x){try{a=localStorage.getItem("live.acc")}catch(e){}if(a&&a!="null"||location.hash||/preview=/.test(location.search))return;x=navigator.connection||{};if(x.saveData||/2g|3g/.test(x.effectiveType))return;x=innerWidth<900||matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600?"s":"a";["hand-"+x,"look-phone-"+d.documentElement.dataset.theme].forEach(function(n){var l=d.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="low";l.href="img/"+n+".webp?v=31";d.head.appendChild(l)})})(document);
+/* Everything larger, if the student has asked for it: the window is told to be narrower, so the page is laid as on a smaller phone and all of it
+   grows together. Not narrower than 320, and not when the phone lies on its side: there the height is short as it is */
+function viewSize(s){var m=document.querySelector("meta[name=viewport]"),w=Math.min(screen.width,screen.height),k=1,x;try{s=s||JSON.parse(localStorage.getItem("live.set"));if(s&&s.size=="big"&&navigator.maxTouchPoints&&!matchMedia("(hover:hover) and (pointer:fine)").matches&&!(matchMedia("(orientation:landscape)").matches&&w<600))k=Math.min(1.15,w/320)}catch(e){}x=(k>1.02?"width=320, initial-scale="+k.toFixed(3):"width=device-width, initial-scale=1")+", viewport-fit=cover, interactive-widget=resizes-content";if(m.content!=x)m.content=x}
+/* a browser that does not know the colours of the site (older than 2023 or so) is told of it, in words any browser can run */
+(function(w,d){try{if(w.CSS&&CSS.supports&&CSS.supports("color","rgb(from red r g b/.5)")||localStorage.getItem("live.oldb")||/preview=/.test(location.search))return}catch(e){}
+w.addEventListener("load",function(){var b=d.createElement("div"),x=d.createElement("button");b.setAttribute("role","status");b.style.cssText="position:fixed;z-index:999;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;padding:15px 52px 15px 18px;border-radius:20px;background:#17181d;color:#fff;font:15px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.18)";b.appendChild(d.createTextNode("Браузер давно не обновлялся, часть сайта может выглядеть неправильно. Обнови его, а\u00a0на\u00a0телефоне ещё и\u00a0систему."));x.type="button";x.setAttribute("aria-label","Закрыть");x.innerHTML="&times;";x.style.cssText="position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer";x.onclick=function(){b.parentNode.removeChild(b);try{localStorage.setItem("live.oldb","1")}catch(e){}};b.appendChild(x);d.body.appendChild(b)})})(window,document)
+viewSize()</script>
+<style>/* until the page is drawn: its own background at once and, if the line is slow, the sign of the site */
+body{background:#fbfbfd}[data-theme=dark] body{background:#000}
+#boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;color:#0b0b0d;opacity:0;animation:boot .6s .9s forwards}[data-theme=dark] #boot{color:#fff}
+#boot svg{width:58px;height:auto;animation:beat 1.8s .9s ease-in-out infinite alternate}#boot p{margin:22px 0 0;font:15px/1.5 -apple-system,'Segoe UI',Roboto,sans-serif;opacity:0;animation:boot .6s 9s forwards}
+@keyframes boot{to{opacity:1}}@keyframes beat{to{opacity:.35}}@media (prefers-reduced-motion:reduce){#boot svg{animation:none}}</style>
 </head>
 <body>
-<p>Studella теперь живёт на&nbsp;своём адресе</p>
-<a href="https://studella.net/">Открыть studella.net</a>
+<div id="boot" aria-hidden="true"><svg viewBox="32 28 128.5 114" fill="currentColor"><path d="M96.16 29.13C93.11 29.13 90.27 30.08 87.6 31.46L38.27 58.17C30.78 62.63 31.23 66.36 38.44 70.71L50.12 77.08L50.18 94.51C50.35 98.82 52.44 101.29 56.94 100.88C57.61 99.7 58.23 99.17 59.5 98.73C72.34 95.41 83.2 89.58 89.61 77.38C91.02 74.68 91.98 71.83 92.99 68.97C93.68 67.71 94.62 66.75 96.16 66.75C97.71 66.75 98.64 67.71 99.33 68.97C100.35 71.83 101.31 74.68 102.72 77.38C109.12 89.58 119.99 95.41 132.83 98.73C134.1 99.17 134.72 99.7 135.39 100.88C139.89 101.29 141.98 98.82 142.15 94.51L142.21 77.08L153.89 70.71C161.1 66.36 161.55 62.63 154.06 58.17L104.73 31.46C102.06 30.08 99.22 29.13 96.16 29.13ZM96.2 68.9C95.49 68.9 95.36 69.36 95 69.81C88.97 88.11 77.93 96.13 59.79 100.85C58.61 101.89 58.61 102.16 59.74 103.24C79.44 109.05 89.45 120.27 94.94 139.87C95.26 140.4 95.43 140.97 96.2 140.97C96.97 140.97 97.13 140.4 97.46 139.87C102.95 120.27 112.96 109.05 132.65 103.24C133.79 102.16 133.79 101.89 132.61 100.85C114.47 96.13 103.43 88.11 97.4 69.81C97.04 69.36 96.91 68.9 96.2 68.9Z"/></svg><p>Интернет медленный, ещё немного</p></div>
+<!-- the styles stand after the sign: it is seen while they are on their way -->
+<link rel="stylesheet" href="app.css?v=31">
+<link rel="stylesheet" href="land.css?v=31">
+<link rel="stylesheet" href="kit.css?v=31">
+<link rel="late" href="cab.css?v=31">
+<link rel="late" href="today.css?v=31">
+<div id="app"></div>
+<noscript><p style="padding:40px;font:18px sans-serif">Для урока нужен JavaScript: включи его в настройках браузера.</p></noscript>
+<!-- "late": the first page does not wait for these, first.js brings them right after its first picture -->
+<script type="late" src="ask.js?v=31"></script>
+<script type="late" src="course.js?v=31"></script>
+<script type="late" src="theory.js?v=31"></script>
+<script type="late" src="plan.js?v=31"></script>
+<script type="late" src="diary.js?v=31"></script>
+<script type="late" src="level.js?v=31"></script>
+<script type="late" src="answers.js?v=31"></script>
+<script type="late" src="opts.js?v=31"></script>
+<script type="late" src="ear.js?v=31"></script>
+<script type="late" src="orb.js?v=31"></script>
+<script type="late" src="slim.js?v=31"></script>
+<script type="late" src="voice.js?v=31"></script>
+<script type="late" src="tutor.js?v=31"></script>
+<script type="late" src="talk.js?v=31"></script>
+<script type="late" src="clips.js?v=31"></script>
+<script type="late" src="lesson.js?v=31"></script>
+<script type="late" src="call.js?v=31"></script>
+<script type="late" src="panel.js?v=31"></script>
+<script type="late" src="wins.js?v=31"></script>
+<script type="late" src="write.js?v=31"></script>
+<script type="late" src="ink.js?v=31"></script>
+<script type="late" src="gate.js?v=31"></script>
+<script type="late" src="dock.js?v=31"></script>
+<script type="late" src="cab.js?v=31"></script>
+<script type="late" src="words.js?v=31"></script>
+<script type="late" src="today.js?v=31"></script>
+<script type="late" src="app.js?v=31"></script>
+<script src="data.js?v=31"></script>
+<script src="core.js?v=31"></script>
+<script src="acc.js?v=31"></script>
+<script src="wire.js?v=31"></script>
+<script src="land.js?v=31"></script>
+<script src="first.js?v=31"></script>
 </body>
 </html>

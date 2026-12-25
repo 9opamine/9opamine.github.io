@@ -1,100 +1,21 @@
 'use strict';
 // The screens around the lesson and everything the student does with a finger, a mouse or the keyboard.
 const lvText = () => S.level === '?' ? 'Не знаю' : S.level === 'A0' ? 'С нуля' : `${S.level} · ${(LV_NAME[S.level] || '').toLowerCase()}`;
-const ansAbout = () => S.answer === 'hold' ? 'Держи кнопку, пока говоришь: учитель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если учитель перебивает, пока ты думаешь, выбери «Держу кнопку».';
+const ansAbout = () => S.answer === 'type' ? 'Преподаватель говорит, ты отвечаешь текстом. Микрофон не понадобится, а включить его можно прямо на уроке.' : S.answer === 'hold' ? 'Держи кнопку, пока говоришь: преподаватель не перебьёт, даже если ты задумаешься.' : 'Говори как по телефону. Если преподаватель перебивает, пока ты думаешь, выбери «По кнопке».';
+const ANSWERS = [['auto', 'Голосом'], ['hold', 'По кнопке'], ['type', 'Письменно']];
 const nWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 const nUrok = n => nWord(n, 'урок', 'урока', 'уроков');
 // the line on top of a page stands exactly where the line of the lesson stands
 const topBar = left => `<header class="bar">${left}<div class="c-acts">${themeBtn()}${left === LOGO ? `<button class="ib" data-act="home" aria-label="На главную">${IC.x}</button>` : ''}</div></header>`;
 const back = title => `${topBar(`<button class="ib" data-act="home" aria-label="Назад">${IC.chevL}</button>`)}<h1>${title}</h1>`;
 const page = (cls, body, t = teacher()) => `<div class="screen" style="${tv(t)}"><main class="page ${cls}">${body}</main><div class="veil fix" id="veil" hidden></div></div>`;
-// rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
-// the open one grows a little, its plus turns into a minus
-const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 
-// ---------- lists that open over the page ----------
-function openTeachers() {
-  const t = teacher();
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="th" style="${tv(t)}"><h3 id="th">Учитель</h3><div class="group" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button class="row" role="radio" aria-checked="${x.id === t.id}" data-act="teacher" data-v="${x.id}">${orbHTML(x)}<span class="rl"><b>${x.ru}</b><small>${x.tag}. ${esc(x.about.split('. ')[0].replace(/\.$/, ''))}</small></span>${x.id === t.id ? IC.check : ''}</button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
-}
-function openLessons() {
-  const L = nextLesson();
-  if (L === TRIAL) return;
-  const lv = courseLevel() || 'A1', list = planFor(lv);
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lh" style="${tv(teacher())}"><h3 id="lh">Уроки ${lv}</h3><p>Пройдено ${list.filter(x => S.done[x.key]).length} из ${list.length}</p><div class="group scroll">${list.map(x => `<button class="row" data-act="pick" data-v="${esc(x.key)}" aria-current="${x.key === L.key}"><span class="num${S.done[x.key] ? ' done' : ''}">${S.done[x.key] ? IC.check : x.n}</span><span class="rl"><b>${esc(x.t)}${x.added ? '<em class="tag">для тебя</em>' : ''}</b><small>${esc(x.added && x.why ? x.why : x.g)}</small></span></button>`).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
-  const cur = $('#veil .row[aria-current=true]');
-  if (cur) cur.scrollIntoView({ block: 'center' });
-}
-function openLevels() {
-  const sub = { '?': 'Определит пробный урок', A0: 'Начнём с самых первых слов' };
-  openVeil(`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="lvh" style="${tv(teacher())}"><h3 id="lvh">Уровень</h3><p>Если сомневаешься, выбери «Не знаю»: уровень определит пробный урок.</p><div class="group scroll" role="radiogroup" aria-labelledby="lvh">${LEVELS.map(l => { const on = S.level === l.id; return `<button class="row" role="radio" aria-checked="${on}" data-act="level" data-v="${l.id}"><span class="rl"><b>${l.chip}</b><small>${sub[l.id] || LV_NAME[l.id]}</small></span>${on ? IC.check : ''}</button>`; }).join('')}</div><button class="btn gray wide" data-act="sheet-close">Закрыть</button></div>`);
-}
+// what the student has chosen for the next lesson
+const wishTo = o => { const w = { ...(S.wish || {}), ...o }; for (const k in w) if (!w[k]) delete w[k]; S.wish = Object.keys(w).length ? w : null; save(); prepSoon(); };
+// the material of the lesson that is chosen is written ahead, when the choice has settled
+let prepT = 0;
+const prepSoon = () => { clearTimeout(prepT); prepT = setTimeout(() => { if (!S.L) { theoryFor(nextLesson()); prepPack(nextLesson()); } }, 5000); };
 
-// everything that is set once lives here, away from the lesson
-function renderSettings() {
-  screenIn('settings');
-  document.title = 'Настройки · ' + BRAND;
-  const t = teacher();
-  const mem = S.mem.facts.length ? `<h2 class="gh">Что помнит учитель</h2><div class="group">${S.mem.facts.map((f, i) => `<div class="row"><span class="rl">${esc(f.x)}</span><button class="tb sm" data-act="forget" data-v="${i}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></div>`).reverse().join('')}</div><p class="gnote">Учитель запоминает важное о тебе, чтобы уроки были про тебя. Лишнее можно удалить.</p>` : '';
-  const hist = S.history.length ? `<h2 class="gh">Прошлые уроки</h2><div class="group">${S.history.slice(0, 10).map((h, i) => `<button class="row" data-act="open" data-v="${i}"><span class="rl"><b>${esc(h.title)}${h.trial && h.level ? ' · ' + esc(h.level) : ''}</b><small>${fmtDate(h.at)} · ${h.min} мин</small></span>${IC.chevR}</button>`).join('')}</div>` : '';
-  app.innerHTML = page('settings', `${back('Настройки')}
-    <div class="group first">
-      <label class="row" for="nm"><span class="rl">Имя</span><input class="rin" id="nm" data-input="name" value="${esc(S.name)}" placeholder="Необязательно" autocomplete="given-name" maxlength="40"></label>
-      <button class="row" data-act="levels" aria-haspopup="dialog"><span class="rl">Уровень</span><span class="rval" id="set-lv">${lvText()}</span>${IC.chevR}</button>
-      <button class="row" data-act="teachers" aria-haspopup="dialog"><span class="rl">Учитель</span><span class="rval">${orbHTML(t, 'xs')}${t.ru}</span>${IC.chevR}</button>
-    </div>
-    <p class="gnote">${S.trial ? 'Поменяй уровень, если уроки слишком лёгкие или слишком трудные.' : 'Не знаешь свой уровень — его определит пробный урок. Знаешь — выбери и сразу начинай курс.'}</p>
-    <h2 class="gh" id="ans-h">Как отвечать учителю</h2>
-    <div class="seg" data-i="${S.answer === 'hold' ? 1 : 0}" role="radiogroup" aria-labelledby="ans-h"><button role="radio" aria-checked="${S.answer !== 'hold'}" data-act="answer" data-v="auto">Просто говорю</button><button role="radio" aria-checked="${S.answer === 'hold'}" data-act="answer" data-v="hold">Держу кнопку</button></div>
-    <p class="gnote" id="ans-about">${ansAbout()}</p>
-    <h2 class="gh" id="thm-h">Оформление</h2>
-    <div class="seg" id="thm" data-i="${S.theme === 'dark' ? 2 : S.theme === 'light' ? 1 : 0}" style="--n:3" role="radiogroup" aria-labelledby="thm-h">${[['', 'Системное'], ['light', 'Светлое'], ['dark', 'Тёмное']].map(([v, x]) => `<button role="radio" aria-checked="${(S.theme || '') === v}" data-act="look" data-v="${v}">${x}</button>`).join('')}</div>
-    ${mem}${hist}
-    ${S.trial ? `<h2 class="gh">Проверка уровня</h2><div class="group"><button class="row" data-act="retrial"><span class="rl">Пройти пробный урок ещё раз</span>${IC.chevR}</button></div>` : ''}
-    <p class="gnote">В наушниках учитель слышит тебя лучше: без них он может услышать сам себя.</p>`);
-  tidy(app);
-}
-
-// ---------- after a lesson ----------
-// a line of thought: what matters first is bright, the rest is grey, as in the captions
-const twoTone = x => { const m = /^(.+?[.!?…])\s+([\s\S]+)$/.exec(String(x || '').trim()); return m ? `${esc(m[1])} <span class="soft">${esc(m[2])}</span>` : esc(x); };
-const lowFirst = x => /^[А-ЯЁ][а-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
-function renderReport(rep, fresh = false) {
-  screenIn('report');
-  document.title = 'Итоги урока · ' + BRAND;
-  const t = TEACHERS.find(x => x.id === rep.teacher) || teacher();
-  const mistakes = rep.mistakes.length ? `<div class="mks" data-tr>${rep.mistakes.map(m => `<div class="mk"><p class="was">${esc(m.said)}</p><p class="now">${esc(m.correct)}</p>${m.note ? `<small>${esc(m.note)}</small>` : ''}</div>`).join('')}</div>` : '';
-  const words = rep.words.length ? `<div class="ws" data-tr>${rep.words.map(w => `<div class="w2"><b>${esc(w.en)}</b><span>${esc(w.ru)}</span>${waddHTML(w.en, w.ru)}</div>`).join('')}</div>` : '';
-  const talk = rep.log.length ? `<div class="d-talk" data-tr>${rep.log.map(x => x.r === 't' ? `<div class="m-t"><p class="t-line">${esc(x.x)}</p>${x.tr ? `<p class="tr">${esc(x.tr)}</p>` : ''}</div>` : `<div class="m-s"><span class="bub">${esc(x.x)}</span></div>`).join('')}</div>` : '';
-  const added = (rep.added || []).map(a => `<div class="mk"><p class="now">${esc(a.t)}</p><small>${esc(a.why || a.g)}</small></div>`).join('');
-  const notes = (rep.notes || []).map(noteById).filter(Boolean).map(x => `<div class="nt k-${x.k}"><p class="kick">${KIND[x.k] || ''}</p>${noteHTML(x)}</div>`).join('');
-  const facts = (rep.facts || []).map(f => `<li>${esc(f)}</li>`).join('');
-  const n = rep.total || 0, count = (x, k) => `${x}<small>${k}</small>`;
-  let head, body;
-  if (rep.trial && rep.level) {
-    // after the trial: the level first, then what to work on and the course
-    const lv = rep.level === 'A0' ? 'A1' : rep.level, plan = planFor(lv), first = plan[0], all = LEVELS.slice(1).map(x => x.id);
-    const focus = (rep.focus || []).map((f, i) => i ? lowFirst(f) : f).join(', ');
-    head = `<header class="rhero lvl"><p class="lead">Твой уровень</p><p class="big">${esc(rep.level)}</p><ol class="scale" aria-hidden="true">${all.map(x => `<li${x === rep.level ? ' class="on"' : ''}>${x}</li>`).join('')}</ol>${rep.strengths ? `<p class="say">${twoTone(rep.strengths)}</p>` : ''}</header>`;
-    body = `<section class="next"><p class="lead">Курс ${lv}, ${plan.length} ${nUrok(plan.length)} по 50 минут</p><h2>${esc(first.t)}</h2><p>${esc(first.g)}${focus ? `. Начнём с того, что сейчас труднее всего: ${esc(lowFirst(focus))}.` : ''}</p>${fresh ? `<button class="btn big" data-act="start"><span>Начать первый урок</span>${IC.arrow}</button>` : ''}</section>`
-      + accHTML([[count('Ошибки', rep.mistakes.length), mistakes], [count('Новые слова', rep.words.length), words], ['Весь разговор', talk]]);
-  } else {
-    head = `<header class="rhero"><p class="lead">${rep.trial ? 'Пробный урок' : 'Урок окончен'}, ${rep.min} мин</p><h1>${esc(rep.title)}</h1>${n ? `<p class="score"><b>${rep.right || 0} из ${n}</b> ${nWord(n, 'задания', 'заданий', 'заданий')} верно</p>` : ''}${rep.trial ? '<p class="say">Уровень не определился. <span class="soft">Урок закончился раньше теста. Пройди пробный урок ещё раз, когда будет 10 свободных минут.</span></p>' : rep.summary ? `<p class="say">${twoTone(rep.summary)}</p>` : ''}</header>`;
-    body = (rep.homework ? `<section class="next"><p class="lead">Домашнее задание</p><p class="hw">${esc(rep.homework)}</p>${rep.next ? `<p>В следующий раз: ${esc(lowFirst(rep.next))}</p>` : ''}</section>` : '')
-      + accHTML([[count('Ошибки', rep.mistakes.length), mistakes], [count('Новые слова', rep.words.length), words], ['Конспект', notes],
-        [`${esc(t.ru)} ${t.f ? 'добавила' : 'добавил'} в твой курс`, added], [`Что ${esc(t.ru)} ${t.f ? 'запомнила' : 'запомнил'} о тебе`, facts && `<ul class="ls">${facts}</ul>`],
-        ['Вернёмся позже', rep.parked.length ? `<ul class="ls">${rep.parked.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="gnote in">Учитель повторит это в начале следующего урока.</p>` : ''], ['Весь разговор', talk]]);
-  }
-  app.innerHTML = page('rep', `<canvas class="r-light" aria-hidden="true"></canvas>${topBar(LOGO)}${head}${body}<div class="pfoot"><button class="${fresh && rep.trial && rep.level ? 'link' : 'btn big'}" data-act="home">${fresh && rep.trial && rep.level ? 'На главную' : 'Готово'}</button></div>`, t);
-  tidy(app);
-  // the light of the teacher stays on the upper edge
-  const c = $('.r-light');
-  if (window.Orb && c) { const o = new Orb(c, t.o, { mode: 'idle' }); if (o.ok) { const W = c.clientWidth, H = c.clientHeight, R = Math.max(480, W * 1.35); o.place({ x: W / 2, y: H + R + 2, r: R, g: Math.min(200, 90 + W * 0.09), b: 0, h: 1 }, true); } }
-  const open = $('.acc .ac button');
-  if (open && fresh) toggleAcc(open, true);
-  if (fresh && (rep.level || rep.min >= 5)) cheers(t);
-  prepPack(nextLesson());
-}
 function toggleAcc(b, now) {
   const it = b.closest('.ac'), on = !it.classList.contains('open');
   for (const x of it.parentElement.children) {
@@ -106,104 +27,117 @@ function toggleAcc(b, now) {
     x.querySelector('.ac-p').inert = !me;
   }
 }
-// the lesson is over: confetti from both lower corners in the colours of the teacher, with the sign of the school among
-// the pieces (canvas-confetti, ISC, as in "Confetti" of Magic UI). The file is loaded only here.
-let confLib = null;
-const loadConfetti = () => confLib || (confLib = loadScript('confetti.js').then(() => window.confetti, e => { confLib = null; throw e; }));
-async function cheers(t) {
-  if (calmMotion()) return;
-  let lib = null;
-  try { lib = await loadConfetti(); } catch { return; }
-  if (S.screen !== 'report') return;
-  const c = document.createElement('canvas');
-  c.className = 'conf';
-  c.setAttribute('aria-hidden', 'true');
-  document.body.append(c);
-  const fire = lib.create(c, { resize: true, useWorker: false, disableForReducedMotion: true }), wide = window.innerWidth >= 760, dark = Theme.now === 'dark';
-  let sign = null;
-  try { sign = lib.shapeFromPath({ path: MARK }); } catch {}
-  const o = { colors: [...t.o, dark ? '#ffffff' : '#0b0b0d'], ticks: 260, gravity: 0.92, decay: 0.925, spread: 58, startVelocity: wide ? 78 : 58, scalar: wide ? 1.08 : 0.92 };
-  const both = (n, x = {}) => { fire({ ...o, ...x, particleCount: n, angle: 62, origin: { x: -0.02, y: 0.98 } }); return fire({ ...o, ...x, particleCount: n, angle: 118, origin: { x: 1.02, y: 0.98 } }); };
-  both(wide ? 56 : 34);
-  if (sign) both(wide ? 9 : 6, { shapes: [sign], scalar: wide ? 2.6 : 2.1, ticks: 300 });
-  for (let i = 1; i < 6; i++) { await new Promise(r => setTimeout(r, 170)); if (S.screen !== 'report') break; both(wide ? 13 : 8, { startVelocity: o.startVelocity * (1 - i * 0.05) }); }
-  await both(4);
-  c.remove();
+// ---------- the screens that are files of their own ----------
+// They are asked for ahead; if one is not here yet, the teacher's light waits for it on an empty screen
+const noNet = () => openVeil(sheet('alertdialog', 'Нет соединения', 'Не получилось открыть страницу. Проверь интернет и попробуй ещё раз: всё сохранено.', '<button class="btn wide" data-act="sheet-close">Понятно</button>'));
+async function openPart(load, put, name, label, ms = 160) {
+  const t = setTimeout(() => { screenIn(name); app.innerHTML = `<div class="screen waits" style="${tv(teacher())}">${thinkHTML(label)}</div>`; }, S.screen ? ms : 0);
+  try { await load(); } catch { clearTimeout(t); renderHome(); return void noNet(); }
+  clearTimeout(t);
+  put();
 }
-
-// my words and the notes from all lessons
-function renderWords(tab = 'dict') {
-  const same = S.screen === 'words';
-  screenIn('words');
-  document.title = 'Словарь · ' + BRAND;
-  let body;
-  if (tab === 'notes') {
-    const groups = [];
-    for (const n of S.notes.slice().reverse()) {
-      let g = groups.find(x => x.lesson === n.lesson && Math.abs(x.at - n.at) < 6 * 3600000);
-      if (!g) groups.push(g = { lesson: n.lesson, lt: n.lt, at: n.at, items: [] });
-      g.items.push(n);
-    }
-    body = groups.length ? groups.map(g => `<h2 class="gh">${esc(g.lt)} · ${fmtDate(g.at)}</h2>${g.items.map(n => `<div class="card nt k-${n.k}" data-tr><p class="kick">${KIND[n.k] || ''}</p>${noteHTML(n)}</div>`).join('')}`).join('')
-      : `<div class="blankc">${IC.notes}<p>Конспект пока пуст</p><small>Правила, таблицы и слова, которые учитель показывает на доске, сохраняются сюда сами.</small></div>`;
-  } else {
-    body = S.dict.length ? `<div class="group wl">${S.dict.map(d => `<div class="row"><span class="rl"><b>${esc(d.en)}</b><small>${esc(d.ru)}</small></span>${(d.box || 0) >= 3 ? `<i class="known" role="img" aria-label="Запомнено">${IC.check}</i>` : ''}<button class="tb sm" data-act="wdel" data-v="${esc(d.en)}" aria-label="Удалить ${esc(d.en)}">${IC.x}</button></div>`).join('')}</div>`
-      : `<div class="blankc">${IC.book}<p>Словарь пока пуст</p><small>На уроке нажми на английское слово в субтитрах или на доске, потом «В словарь». Учитель повторит эти слова на следующих уроках.</small></div>`;
-  }
-  const seg = `<div class="seg" data-i="${tab === 'notes' ? 1 : 0}" role="tablist" aria-label="Мои записи"><button role="tab" aria-selected="${tab !== 'notes'}" data-act="wtab" data-v="dict">Словарь · ${S.dict.length}</button><button role="tab" aria-selected="${tab === 'notes'}" data-act="wtab" data-v="notes">Конспект · ${S.notes.length}</button></div>`;
-  // the thumb of the switch slides, only the list below changes
-  if (same && $('#w-body')) {
-    const sg = $('.page .seg');
-    sg.dataset.i = tab === 'notes' ? '1' : '0';
-    [...sg.children].forEach((b, i) => { b.setAttribute('aria-selected', String((i === 1) === (tab === 'notes'))); b.textContent = i ? `Конспект · ${S.notes.length}` : `Словарь · ${S.dict.length}`; });
-    $('#w-body').innerHTML = body;
-    tidy($('#w-body'));
-    move($('#w-body'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }]);
-    return;
-  }
-  app.innerHTML = page('words', `${back('Мои записи')}${seg}<div id="w-body">${body}</div>`);
-  tidy(app);
+const openStudy = (put, name, label) => study.on ? put() : openPart(loadStudy, put, name, label);
+const openHomework = (rep = lastWork(), part = '') => rep ? openStudy(() => openWork(rep, part), 'homework', 'Открываю домашнее задание') : renderHome();
+// the way in and the protection of the account are scenes in one frame, the results of a lesson are a page of the student's frame
+const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js'), loadScript('enter.js')]), loadSafe = () => loadEnter().then(() => loadScript('safe.js'));
+const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
+// the theory of a level and its drawings
+const loadTheory = lv => Promise.all([loadStyle('figure.css'), loadScript('figure.js'), loadScript(`theory/${lv.toLowerCase()}.js`)]);
+const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), loadMe = () => Promise.all([loadStyle('me.css'), loadScript('me.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadMe).then(loadSets).then(soonStudy).catch(() => {}); }, 1600);
+// The homework and the words are made ready too while the student reads the first page, a file at a time and only when the page has nothing to do:
+// then a tap opens them at once. A thin line is left alone
+const spare = () => new Promise(ok => window.requestIdleCallback ? requestIdleCallback(() => ok(), { timeout: 4000 }) : setTimeout(ok, 400));
+const soonStudy = async () => { if (PREVIEW || thin()) return; for (const f of [() => loadStyle('hw.css'), ...['pen.js', 'right.js', 'train.js', 'hw.js', 'homework.js', 'again.js'].map(x => () => loadScript(x))]) { await spare(); if (S.L) return; await f(); } study.on = true; };
+// A sheet of work takes longer to lay than one frame, on a weak phone much longer. The tap is answered in the very next frame, the page begins to go,
+// and the laying comes right after that. What an iPhone allows only in the tap itself is done in it
+let soonAt = null;
+const soon = go => {
+  if (mouse() || calmMotion() || !Cab.s) return go();
+  if (soonAt) return;
+  wakeVoice();
+  const c = study.on && $('.cab'), a = c && c.animate([{ opacity: 0 }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+  soonAt = setTimeout(() => { soonAt = null; }, 1500);
+  requestAnimationFrame(() => setTimeout(() => { clearTimeout(soonAt); soonAt = null; try { go(); } finally { if (a) a.cancel(); } }));
+};
+// tests and practice: the scene of the homework, and the sentences of the levels they are about
+// a test needs the cards of the homework, its result the page of a lesson's results
+const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => loadScript('quiz.js')).then(() => Promise.all(lvs.map(l => loadScript(`bank/${l.toLowerCase()}.js`))));
+const quizStop = () => { if (typeof Quiz !== 'undefined') Quiz.stop(); };
+function openQuiz(v) {
+  if (!inside()) return void openEnter();
+  const keys = v[0] === '=' ? trainKeys(v) : [], lvs = keys.length ? [...new Set(keys.map(k => k.slice(0, 2)))] : [v.slice(0, 2)], put = () => Quiz.open(v, keys);
+  if (wired()) return Wire.test(v, keys, lvs);
+  if (typeof Quiz !== 'undefined' && lvs.every(l => BANK[l])) put(); else openPart(() => loadQuiz(lvs), put, 'test', 'Готовлю задания');
 }
+// the theory of a lesson by its parts, without a teacher
+function openTheory(key) {
+  if (!inside()) return void openEnter();
+  wakeVoice();
+  const lv = key.slice(0, 2), put = () => { if (theoryOf(key)) Primer.open(key); else Cab.open('plan', lv); };
+  if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
+}
+// the test of the level
+const loadGauge = () => Promise.all([loadStyle('gauge.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('gauge/bank.js')]).then(() => loadScript('gauge.js'));
+// a test that has been left goes on for a day and a half (gauge.js: FRESH)
+const halfGauge = () => { const d = store.get('gz', null); return !!d && !!arrOf(d.use).length && Date.now() - d.at < 40 * 3600000; };
+// after the second test the next one opens a month later (level.js of the server counts and says when): 0 or the day in words
+const gaugeRest = (at = S.gauge && S.gauge.next) => at > Date.now() ? new Date(at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }).replace(' ', '\u00a0') : 0;
+const openGauge = end => inside() ? openPart(loadGauge, () => Gauge.open(end), 'gauge', 'Открываю тест') : openEnter({ mode: 'new' });
+const openReport = (rep, fresh = false, sub = '') => openPart(loadReport, () => Recap.show(rep, fresh, sub), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
+const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
+// the numbers of the owner. Whose page this is, the server knows: for everybody else the address is the main page, and nothing more is loaded
+function openOwner() {
+  const mine = !!store.get('num', 0), yes = r => !r.err || r.err === 'confirm'; let r;
+  if (!mine) renderHome();
+  openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) { store.set('mine', true); await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); } }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
+}
+// what is kept, how the school works, a letter to it: a layer over the page that is open. The links to it are plain ones: #privacy,
+// #terms, #contact. The letter takes its field and its words about errors from the way in
+const openLegal = k => Promise.all([loadStyle('legal.css'), loadEnter().then(() => loadScript('legal.js'))]).then(() => Legal.open(k), () => { if (!S.screen) renderHome(); noNet(); });
 
 // ---------- events ----------
 const hideVeil = () => { const v = $('#veil'); if (v) v.hidden = true; };
+// the thumb of a switch goes to the button that was pressed
+function slide(b) { const s = b.closest('.seg'); s.dataset.i = String([...s.children].indexOf(b)); for (const x of s.children) x.setAttribute('aria-checked', String(x === b)); }
 const toTop = (smooth) => window.scrollTo({ top: 0, behavior: smooth && !calmMotion() ? 'smooth' : 'auto' });
 const ACT = {
   ...LAND,
+  enter(b, v) { openEnter({ mode: v }); },
+  // the main page of the school, for a student who is in
+  about() { renderHome(true); toTop(); },
+  // one more tap, so that nobody goes out by mistake
+  leave(b) {
+    const s = b.firstElementChild;
+    if (b._on) { clearTimeout(b._on); b.disabled = true; swapText(s, 'Выходим'); return void Acc.leave(); }
+    swapText(s, 'Точно выйти?');
+    b._on = setTimeout(() => { b._on = 0; swapText(s, 'Выйти'); }, 3600);
+  },
   theme(b) { Theme.flip(b); },
-  // light, dark, or as the device has it
-  look(b, v) { S.theme = v; save(); Theme.put(); b.closest('.seg').dataset.i = String([...b.parentElement.children].indexOf(b)); for (const x of b.parentElement.children) x.setAttribute('aria-checked', String(x === b)); },
+  // a check, an exam or a practice
+  test(b, v) { soon(() => openQuiz(v)); },
+  gauge(b, v) { openGauge(v === 'end'); },
+  theory(b, v) { soon(() => openTheory(v)); },
   acc(b) { toggleAcc(b); },
-  home() { renderHome(); toTop(); },
-  // the first lesson has a page of its own before it
-  start() { if (nextLesson() === TRIAL) Gate.open(); else startLesson(); },
-  'gate-who'(b, v) { Gate.who(v); },
+  // the test that was asked for once more can be left as well
+  home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
+  // every lesson belongs to a student. The first one has a page of its own before it, for the microphone
+  start(b) {
+    if (!inside()) return void openEnter({ mode: 'new' });
+    if (nextLesson() === TRIAL) return Gate.open();
+    const fly = b && $('.cab') && (S.answer === 'type' ? canHear() : canTalk()) && Cab.leave(b);
+    startLesson();
+    if (fly) fly();
+  },
   'gate-mic'() { Gate.mic(); },
   'gate-go'() { Gate.leave(); },
-  settings() { renderSettings(); toTop(); },
-  words() { renderWords(S.dict.length || !S.notes.length ? 'dict' : 'notes'); toTop(); },
-  wtab(b, v) { renderWords(v); },
-  wdel(b, v) { dropWord(v); renderWords('dict'); },
-  wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, ''); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
-  forget(b, v) { S.mem.facts.splice(Number(v), 1); save(); renderSettings(); },
-  teachers() { openTeachers(); },
-  lessons() { openLessons(); },
-  levels() { openLevels(); },
+  'gate-text'() { Gate.leave(true); },
+  wadd(b) { const en = b.dataset.en; if (inDict(en)) dropWord(en); else addWord(en, b.dataset.ru, b.dataset.ex || '', null, b.dataset.set); syncWadd(); if (S.L) toast(inDict(en) ? 'Добавлено в словарь' : 'Убрано из словаря'); },
   'sheet-close'() { hideVeil(); },
-  teacher(b, v) { S.teacher = v; save(); if (S.screen === 'settings') return renderSettings(); hideVeil(); Land.choose(v); Land.who(v); },
-  // a known level skips the trial; "Не знаю" brings it back
-  level(b, v) { S.level = v; S.trial = v !== '?'; S.pick = null; save(); renderSettings(); },
-  retrial() { S.trial = false; S.pick = null; save(); renderHome(); toTop(); },
-  pick(b, v) { S.pick = v; save(); renderHome(); toTop(); },
-  open(b, v) { const h = S.history[Number(v)]; if (h) { renderReport(h, false); toTop(); } },
-  answer(b, v) {
-    S.answer = v === 'hold' ? 'hold' : 'auto';
-    save();
-    const sg = b.closest('.seg'), ab = $('#ans-about');
-    sg.dataset.i = S.answer === 'hold' ? '1' : '0';
-    for (const x of sg.children) x.setAttribute('aria-checked', String(x.dataset.v === S.answer));
-    if (ab) ab.textContent = ansAbout();
-  },
+  // the results of a lesson, by the time it was given; the plan will stand at this lesson when the student comes back
+  open(b, v) { const h = S.history.find(x => String(x.at) === v) || S.history[Number(v)]; if (!h) return; if (Cab.s === 'plan') PlanPage.want = PlanPage.lv === 'done' ? 'h' + h.at : h.key; openReport(h); toTop(); },
+  // homework: the last one or that of an earlier lesson, from the beginning or one of its tasks
+  hw(b, v) { soon(() => openHomework(lastWork(), v)); },
+  work(b, v) { soon(() => openHomework(S.history.find(h => String(h.at) === v))); },
   // the card of a word
   'wp-close'() { closePop(); },
   'wp-add'() { if (pop && pop.en && pop.ru) { if (inDict(pop.en)) dropWord(pop.en); else addWord(pop.en, pop.ru, pop.phrase ? '' : pop.ctx); syncWadd(); repaintPop(pop); } },
@@ -212,7 +146,7 @@ const ACT = {
     if (pop.entry) { const en = pop.entry; closePop(); return void translateEntry(en); }
     if (pop.line) return;
     const p = pop;
-    p.line = 'Перевожу фразу…';
+    p.line = true;
     repaintPop(p);
     trText(p.ctx).then(x => { p.line = x; }).catch(() => { p.line = 'Не получилось перевести фразу.'; }).then(() => repaintPop(p));
   },
@@ -226,12 +160,30 @@ const CALL = {
     const o = it.options[oi], ok = cmpNorm(o) === cmpNorm(it.answer);
     // a tap on a card that is not the one the teacher talks about brings it back into the talk
     if (L.on !== it) { L.on = it; L.front = it; }
+    acted(L);
+    // several answers: each tap adds one or takes it away, the button under them sends the answer
+    if (it.answers) { it.sel = it.sel.includes(oi) ? it.sel.filter(i => i !== oi) : [...it.sel, oi].sort((p, q) => p - q); seen(L); return paintBoard(); }
     it.picked = oi;
     L.saidAt = Date.now();
     L.confused = 0;
     seen(L);
+    // the app does not know the answer: the teacher judges
+    if (!it.answer) { paintBoard(); return void say(L, `[The student tapped the answer «${o}» on the screen. Judge it and call check first.]`); }
     verdict(L, it, ok, 'tap');
-    say(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`);
+    const go = () => say(L, () => withWords(L, () => `[The student tapped the answer «${o}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`));
+    // in the test the next question takes the place of this one: the student sees first what they have chosen
+    if (it.k === 'q') setTimeout(() => { if (S.L === L && !L.ended && !L.paused && answered(it) && L.on === it) go(); }, 520); else go();
+  },
+  'opts-ok'(L, b, v) {
+    const it = L.view.find(x => String(x.uid) === v);
+    if (!it || answered(it) || !it.sel.length || L.failed || L.paused) return;
+    const ok = allGood(it, it.sel), x = selText(it, it.sel);
+    acted(L);
+    L.saidAt = Date.now();
+    L.confused = 0;
+    seen(L);
+    verdict(L, it, ok, 'tap');
+    say(L, () => withWords(L, () => `[The student chose «${x}» on the screen: ${ok ? 'right' : 'wrong'}. The screen has marked it, so do not call check. ${afterCheck(L, it)}]`));
   },
   confused(L) {
     if (!Live.ready) return;
@@ -243,23 +195,63 @@ const CALL = {
   },
   mic(L) { if (!L.hold) setMic(!L.mic); },
   type() { openType('', 'say'); },
-  'type-close'() { closeType(); },
+  'type-close'(L) { if (L.text) voiceOn(); else closeType(); },
+  'by-text'() { textOn(); },
+  ink() { openSheet(); },
+  pen(L, b) { const p = padNow(); if (p) p.use(+b.dataset.v); },
+  'ink-undo'() { const p = padNow(); if (p) p.undo(); },
+  'ink-send'() { showInk(); },
+  'ink-close'() { closeSheet(); },
+  'veil-close'() { hideVeil(); },
   fix(L) { const e = lastS(L); L.fixing = e; openType(e ? e.x : '', 'fix'); },
   // the link in the line under the captions: the last answer was heard wrong, the student says it again
   redo(L) { const c = lastDone(L, null); if (!c || L.failed || L.paused) return; seen(L); say(L, () => `[${takeBack(L, '', c)}]`); paintCaps(); },
   pause() { openClock(false); pauseLesson(); },
   resume() { resumeLesson(); },
   clock() { openClock($('#menu').hidden); },
+  change() { openClock(false); openChange(); },
+  // the plan of the lesson, whenever the student wants to see it; the same tap puts it away
+  plan(L) {
+    const m = mapCard(L), away = frontOf(L) === m;
+    seen(L);
+    openClock(false);
+    m.just = '';
+    if (away) { L.peek = null; if (L.front === m) L.front = L.on === m ? null : L.on; }
+    else if (L.view.includes(m)) { L.peek = null; L.front = m; } else L.peek = m;
+    paintBoard();
+  },
+  chg(L, b, v) { askChange(v); },
   tab(L, b, v) { const it = L.view.find(x => String(x.uid) === v); seen(L); if (!it) return; L.peek = null; L.front = it; paintBoard(); },
   pin(L, b, v) { pinBoard(v); },
+  // the drawing of the theory once more
+  replay() { const c = $('#b-view')._cur; if (c) Fig.play(c); },
   'win-x'(L, b, v) { closeWin(Number(v)); },
   chip(L, b, v) { L.chip = L.chip === Number(v) ? 0 : Number(v); paintWins(); },
-  'win-min'(L, b, v) { winMin(Number(v)); },
-  'win-dock'(L, b, v) { winDock(Number(v), true); },
-  'win-float'(L, b, v) { winDock(Number(v), false); },
   drawer(L, b, v) { openDrawer(v); },
   'drawer-close'() { closeDrawer(); },
-  note(L, b, v) { const n = noteById(Number(v)); if (!n) return; L.peek = { ...noteItem(n), uid: 'n' + n.id, peek: true }; seen(L); closeDrawer(); paintBoard(); },
+  // a note in the notebook opens where it stands
+  nc(L, b, v) { toggleAcc(b); L.nopen = b.closest('.nc').classList.contains('open') ? Number(v) : 0; seen(L); $('#drawer')._h = ''; },
+  'note-pin'(L, b, v) {
+    const n = noteById(Number(v));
+    if (!n) return;
+    const fly = pinItem(L, noteItem(n), b.closest('.nc'));
+    seen(L);
+    if (!fly) return;
+    if (!pc()) closeDrawer();
+    paintBoard(); paintDrawer();
+    fly();
+  },
+  // the teacher goes over the note again, with the card on the board
+  'note-ask'(L, b, v) {
+    const n = noteById(Number(v));
+    if (!n || L.failed || L.paused) return;
+    L.peek = { ...noteItem(n), uid: 'n' + n.id, peek: true };
+    seen(L);
+    closeDrawer();
+    paintBoard();
+    say(L, MSG.again(n));
+  },
+  'tl-tr'(L, b, v) { const e = L.log.find(x => x.id === v); if (!e) return; translateEntry(e).then(() => paintDrawer()); paintDrawer(); },
   tk(L, b, v) {
     const it = L.taskLog.find(x => String(x.uid) === v);
     if (!it) return;
@@ -275,7 +267,7 @@ const CALL = {
     L.ending = Date.now();
     if (L.paused) return resumeLesson();
     if (!Live.ready) return endLesson('quit');
-    say(L, MSG.end);
+    say(L, MSG.end(L));
     paintStatus();
   },
   'end-no'(L) { if (L.paused) showPause(); else hideVeil(); },
@@ -299,36 +291,13 @@ document.addEventListener('click', e => {
   if (ACT[act]) ACT[act](b, v, e);
   else if (S.L && CALL[act]) CALL[act](S.L, b, v);
 });
-document.addEventListener('submit', e => {
-  e.preventDefault();
-  const L = S.L, i = $('#c-text');
-  if (e.target.dataset.form !== 'type' || !L || !i) return;
-  const x = i.value.trim(), mode = L.typing;
-  if (!x) return;
-  seen(L, true);
-  i.value = '';
-  closeType();
-  L.confused = 0;
-  L.saidAt = Date.now();
-  if (mode === 'fix') {
-    const was = L.fixing && L.log.includes(L.fixing) ? L.fixing : lastS(L), old = was ? was.x : '';
-    L.fixing = null;
-    if (old === x) return;
-    // a task that was marked by these words is marked again, by the right ones
-    const c = L.lastCheck && L.lastCheck.log === was ? lastDone(L, null) : null;
-    if (was) was.x = x; else addLog('s', x);
-    if (L.utt && L.utt.log === was) { L.utt.text = L.utt.full = x; L.utt.redo = true; }
-    say(L, () => `[You misheard the student: they did not say «${old}» but «${x}». ${takeBack(L, x, c)}]`);
-    paintCaps();
-    return;
-  }
-  const e1 = addLog('s', x), m = misheard(x), c = m && m.sure ? lastDone(L, e1) : null;
-  if (L.utt) L.utt.done = true;
-  if (c) say(L, () => `[${takeBack(L, m.rest, c)}]`);
-  else say(L, () => { autoCheck(L, x); return x; });
-  paintCaps();
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.input;
+  if (k !== 'name') return;
+  S.name = e.target.value.trim().slice(0, 40);
+  save();
+  if ($('.me-e')) Me.names();
 });
-document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.input === 'name') { S.name = e.target.value.trim().slice(0, 40); save(); } });
 // selected text gets a "Перевести" button; Escape, scrolling or turning the phone closes the word card
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(paintSelBar, 250); });
 document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('#selbar')) e.preventDefault(); });
@@ -347,21 +316,37 @@ document.addEventListener('pointerup', pttRelease);
 document.addEventListener('pointercancel', pttRelease);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-act=ptt]')) e.preventDefault(); });
 const inField = e => !!(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'));
+// what lies behind an open window is out of reach: for a finger, for the keys and for a screen reader
+const shaded = new Set();
+let shadeFrom = null;
+function shade() {
+  const v = $('#veil'), d = $('#drawer'), top = v && !v.hidden ? v : d && drawerTab() && !pc() ? d : null;
+  for (const x of shaded) if (!x.isConnected || !top || x === top) { x.inert = false; shaded.delete(x); }
+  if (!top) { const f = shadeFrom; shadeFrom = null; if (f && f.isConnected && document.activeElement === document.body) f.focus({ preventScroll: true }); return; }
+  for (const x of top.parentElement.children) if (x !== top && !x.inert && !(top === d && x.id === 'dim')) { x.inert = true; shaded.add(x); }
+  if (!top.contains(document.activeElement)) { shadeFrom ||= document.activeElement; top.tabIndex = -1; top.focus({ preventScroll: true }); }
+}
+new MutationObserver(shade).observe($('#app'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+matchMedia('(min-width:760px)').addEventListener('change', shade);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (pop) return closePop();
-    if (S.L && S.L.typing) return closeType();
+    if (S.L && !$('#veil').hidden) { const x = $('#veil').querySelector('[data-act=veil-close],[data-act=end-no]'); return void (x && x.click()); }
+    if (S.L && S.L.typing) return S.L.text ? $('#c-text').blur() : closeType();
     if (S.L && !$('#menu').hidden) return openClock(false);
     if (S.L && drawerTab()) return closeDrawer();
     if (S.L && Caps.open) return Caps.hide();
     if (!S.L && $('#veil') && !$('#veil').hidden) return hideVeil();
     if (S.screen === 'gate') return ACT.home();
+    if (S.screen === 'homework' && Work && Work.view !== 'list') return showWork();
   }
+  // a marked place in a text is pressed with the keys too
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role=button][data-act]:not(button)')) { e.preventDefault(); return void e.target.click(); }
   const L = S.L;
-  if (!L || L.ended || L.typing || e.altKey || e.ctrlKey || e.metaKey || inField(e) || !$('#veil').hidden) return;
+  if (!L || L.ended || e.altKey || e.ctrlKey || e.metaKey || inField(e) || !$('#veil').hidden) return;
   if (L.hold && e.code === 'Space') { e.preventDefault(); if (!e.repeat) pttDown(); return; }
   if (e.repeat) return;
-  if (/^[a-zа-яё]$/i.test(e.key)) { e.preventDefault(); return openType(e.key, 'say'); }
+  if (/^[a-zа-яё]$/i.test(e.key)) { e.preventDefault(); const i = $('#c-text'), x = typeOn() ? i.value + e.key : e.key; openType(x, L.typing || 'say'); i.dispatchEvent(new Event('input', { bubbles: true })); return; }
   // the arrows change the card on the board
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && L.view.length) {
     e.preventDefault();
@@ -372,59 +357,6 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('keyup', e => { if (e.code === 'Space' && S.L && S.L.ptt) { e.preventDefault(); pttUp(); } });
-// a window: dragged by its top, resized by its corner; pulled out of the shelf, or dropped back on it
-document.addEventListener('pointerdown', e => {
-  const L = S.L, win = L && e.target.closest && e.target.closest('.win');
-  if (!win) return;
-  const w = L.wins.find(x => String(x.id) === win.dataset.w), dock = win.classList.contains('docked');
-  if (!w) return;
-  if (!dock && w.z !== winZ) { w.z = ++winZ; win.style.zIndex = String(w.z); }
-  const rs = e.target.closest('.win-rs'), hd = e.target.closest('.win-h');
-  if ((!rs && !hd) || e.target.closest('.wb') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  e.preventDefault();
-  const cr = $('.call').getBoundingClientRect(), r = win.getBoundingClientRect();
-  wdrag = { w, pid: e.pointerId, size: !!rs, x0: e.clientX, y0: e.clientY, g: { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height }, el: win, moved: false, dock };
-});
-document.addEventListener('pointermove', e => {
-  const d = wdrag, call = $('.call');
-  if (!d || e.pointerId !== d.pid || !call) return;
-  const dx = e.clientX - d.x0, dy = e.clientY - d.y0, W = call.clientWidth, H = call.clientHeight, w = d.w;
-  if (!d.moved) {
-    if (Math.abs(dx) + Math.abs(dy) < 8) return;
-    d.moved = true;
-    document.body.classList.add('wdrag');
-    // out of the shelf: it becomes a window under the finger, of the same width
-    if (d.dock) { Object.assign(w, { docked: false, min: false, z: ++winZ, w: Math.round(Math.min(d.g.w, 420)), h: 0, x: Math.round(d.g.x + Math.max(0, (d.g.w - Math.min(d.g.w, 420)) * (d.x0 - d.g.x) / d.g.w)), y: Math.round(d.g.y) }); d.g = { ...d.g, x: w.x, y: w.y, w: w.w }; paintWins(); d.el = winEl(w.id); d.el.getAnimations().forEach(a => a.cancel()); }
-  }
-  const s = d.el.style;
-  if (d.size) {
-    w.w = Math.round(Math.max(Math.min(240, W - 16), Math.min(d.g.w + dx, W - d.g.x - 8)));
-    w.h = Math.round(Math.max(120, Math.min(d.g.h + dy, H - d.g.y - 8)));
-    s.width = w.w + 'px'; s.height = w.h + 'px'; s.maxHeight = 'none';
-    tails($('.win-c', d.el));
-    return;
-  }
-  // while it moves, only the transform changes; the place is set when it is let go
-  const g = d.to = clampGeo({ x: d.g.x + dx, y: d.g.y + dy, w: w.w, h: w.h }, d.el.offsetHeight);
-  s.transform = `translate3d(${g.x - w.x}px,${g.y - w.y}px,0)`;
-  if (wide()) { d.over = e.clientX > call.getBoundingClientRect().right - 150; $('#pins').classList.toggle('drop', d.over); }
-});
-const wdragEnd = e => {
-  const d = wdrag;
-  if (!d || e.pointerId !== d.pid) return;
-  wdrag = null;
-  document.body.classList.remove('wdrag');
-  if ($('#pins')) $('#pins').classList.remove('drop');
-  if (!d.moved || !S.L) return;
-  if (d.over) return winDock(d.w.id, true);
-  if (d.to) { d.w.x = d.to.x; d.w.y = d.to.y; }
-  d.el.style.transform = '';
-  S.wgeo = { x: d.w.x, y: d.w.y, w: d.w.w, h: d.w.h };
-  save();
-  paintWins();
-};
-document.addEventListener('pointerup', wdragEnd);
-document.addEventListener('pointercancel', wdragEnd);
 let sizeT = 0;
 window.addEventListener('resize', () => {
   if (pop) closePop();
@@ -432,11 +364,12 @@ window.addEventListener('resize', () => {
   sizeT = setTimeout(() => {
     const L = S.L;
     if (!L || S.screen !== 'call') return;
-    for (const w of L.wins) { const el = $(`.win[data-w="${w.id}"]`); Object.assign(w, clampGeo(w, el ? el.offsetHeight : 0)); }
+    winsFit(L);
+    if (typeOn()) sizeType();
     Caps.size();
     placeLight();
     paintBoard();
-    if ($('#b-view')._cur) tails($('#b-view')._cur);
+    if ($('#b-view')._cur) { cutOpts($('#b-view')); tails($('#b-view')._cur); }
   }, 80);
 });
 // the lesson waits while the app is in the background, so no minutes are lost
@@ -446,14 +379,74 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') pauseLesson('hidden'); else wake(true);
 });
 window.addEventListener('pagehide', () => { if (S.L && !S.L.ended) Live.close(); });
-// the on-screen keyboard shrinks the visible area on phones: the lesson stays inside it
-function fitViewport() {
-  const vv = window.visualViewport, r = document.documentElement.style;
-  if (!vv) return;
-  r.setProperty('--vvh', vv.height + 'px');
-  r.setProperty('--vvt', vv.offsetTop + 'px');
-  if (S.L && Caps.v) { Caps.size(); placeLight(); }
+// ---------- the part of the screen that is seen ----------
+// A page that is as high as the screen stands on the part over the keyboard. Safari says how much that is only when the keyboard
+// is up, and until then it pushes the page by itself: the field jumps away from the finger and comes back. So the page makes room
+// at the touch, as much as the last time, and Safari finds the field where it can be seen.
+const Keyb = {
+  ios: CSS.supports('-webkit-touch-callout', 'none'), h: 0, top: 0, want: '', t: 0, k: 0, from: null, own: false,
+  typed: x => !!x && (x.tagName === 'TEXTAREA' || (x.tagName === 'INPUT' && !/^(?:button|checkbox|radio|range|file)$/.test(x.type))),
+  page: x => x && x.closest && x.closest('.ent,.hs,.hw,.call,.lg'),
+  id: () => window.innerWidth > window.innerHeight ? 'kbl' : 'kbp',
+  // mid: what is to be done when everything has its new place and nothing moves yet
+  put(h, top = 0, mid = null) {
+    h = Math.round(h); top = Math.round(top);
+    if (h === this.h && top === this.top) return void (mid && mid());
+    this.h = h; this.top = top;
+    const r = document.documentElement.style, set = () => { r.setProperty('--vvh', h + 'px'); r.setProperty('--vvt', top + 'px'); };
+    // Only the pages that fill the screen are as high as what is seen of it. While another one is scrolled, the bar of the browser comes and
+    // goes: with these two on the root everything would be counted anew in the middle of the scroll
+    if (!$('.ent,.hs,.hw,.call,.lg,.gz')) { for (const x of ['--vvh', '--vvt']) if (r.getPropertyValue(x)) r.removeProperty(x); return void (mid && mid()); }
+    if ($('.ent') && typeof Enter !== 'undefined') Enter.bend(set, mid); else { set(); if (mid) mid(); }
+    if (S.L && Caps.v) { Caps.size(); placeLight(); if (typeOn()) sizeType(); }
+  },
+  fit() {
+    const vv = window.visualViewport, H = window.innerHeight, up = H - vv.height > 120;
+    // two fingers have made the page larger: that is no keyboard
+    if (vv.scale > 1.01) return;
+    if (this.want && (this.want === 'open') !== up) return;
+    this.want = '';
+    clearTimeout(this.t); clearTimeout(this.k);
+    if (up) { this.own = false; store.set(this.id(), Math.round(vv.height)); }
+    // Safari has pushed the page all the same: it is asked to go back before the page follows it
+    if (vv.offsetTop > 1 && this.ios && this.page(document.activeElement)) { window.scrollTo(0, 0); this.k = setTimeout(() => this.put(vv.height, vv.offsetTop), 90); return this.put(vv.height, this.top); }
+    this.put(vv.height, vv.offsetTop);
+  },
+  // a tablet with real keys shows no keyboard: then no room is made any more
+  wish(way, h, mid) { this.want = way; clearTimeout(this.t); this.t = setTimeout(() => { if (this.want === 'open') this.own = true; this.want = ''; this.fit(); }, 1100); this.put(h, 0, mid); },
+  open(x) {
+    const H = window.innerHeight, L = Math.max(screen.width, screen.height), n = x.value.length, go = () => {
+      x.focus({ preventScroll: true });
+      // a text that is there already is written on, not written before
+      try { if (n && !x.selectionEnd) x.setSelectionRange(n, n); } catch { /* a field for an address has no place to ask for */ }
+    };
+    if (this.own || H - visualViewport.height > 120) return go();
+    // the first time there is only a guess: as much as the keyboards of these phones leave
+    this.wish('open', Math.min(H, store.get(this.id(), 0) || Math.round(H > window.innerWidth ? L * (L > 740 ? 0.46 : 0.43) : Math.min(screen.width, screen.height) * 0.36)), go);
+  },
+  start() {
+    if (!window.visualViewport) return;
+    for (const n of ['resize', 'scroll']) visualViewport.addEventListener(n, () => this.fit());
+    this.fit();
+    document.addEventListener('touchstart', e => { const t = e.touches[0]; this.from = e.touches.length === 1 ? [t.clientX, t.clientY, e.timeStamp] : null; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const x = e.target, t = e.changedTouches[0], a = this.from;
+      if (!this.ios || !a || !this.typed(x) || x === document.activeElement || !this.page(x) || Math.hypot(t.clientX - a[0], t.clientY - a[1]) > 12 || e.timeStamp - a[2] > 600) return;
+      e.preventDefault();
+      this.open(x);
+    }, { passive: false });
+    document.addEventListener('focusout', () => { if (this.ios) setTimeout(() => { if (this.h < window.innerHeight - 120 && !this.typed(document.activeElement)) this.wish('shut', window.innerHeight); }, 70); });
+  }
+};
+Keyb.start();
+if (PREVIEW) loadScript('preview.js');
+// the first page may stand already: first.js has put it there
+else if (!S.screen) {
+  // why the student is outside, when it was not their own wish
+  let note = '';
+  try { note = sessionStorage.getItem('note') || ''; sessionStorage.removeItem('note'); } catch {}
+  if (note && !inside() && !location.hash.startsWith('#in=')) openEnter({ mode: 'in', note });
+  // the talk after the registration was broken off: it goes on from the same question
+  else if (inside() && !S.met && !S.history.some(h => !h.trial) && /^(#login)?$/.test(location.hash)) loadEnter().then(() => Enter.open(() => Enter.meet()), () => Nav.route());
+  else Nav.route();
 }
-if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
-fitViewport();
-if (PREVIEW) loadScript('preview.js'); else Nav.route();

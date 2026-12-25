@@ -1,0 +1,222 @@
+/* The page of statistics: tiles on the bare ground. In each stand a name, one large figure, a drawing and the names of its colours.
+   Every part has a colour of its own, the empty places are grey. --z is one unit of size, --gr the place of the figures at the right
+   end of the lines */
+.ss{--z:1px;--gr:46px;--sg:var(--tile);--s0:#cfd1da;--s1:#2b66ee;--s2:#35aee6;--s3:#0f9f7a;--s4:#e8641f;--s5:#8b8b95;--s6:#b4b6c2;--sc:var(--s1);--sl:color-mix(in oklab,var(--sc) 44%,var(--sg));
+position:relative;display:grid;gap:var(--gp);padding-top:4px}
+[data-theme=dark] .ss{--s0:#2b2b30;--s1:#3068f0;--s2:#3fa4d6;--s3:#0f9a6a;--s4:#e8762b;--s5:#92929c;--s6:#4b4b53}
+.ss[data-t=skill]{--sc:var(--s4)}
+.ss[data-t=task]{--sc:var(--s2)}
+.ss[data-t=word]{--sc:var(--s3)}
+.ss-t{display:flex;flex-direction:column;min-width:0;padding:calc(19*var(--z)) calc(20*var(--z)) calc(20*var(--z));border-radius:30px;background:var(--sg);box-shadow:inset 0 0 0 1px var(--edge);animation:ssIn .8s calc(var(--i)*55ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+:is(.ss.still,.cab:not([data-w])) .ss-t{animation:none}
+@keyframes ssIn{from{opacity:0;transform:translate3d(0,34px,0)}}
+.ss-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.ss-h h2{font-size:calc(17*var(--z));line-height:1.25;font-weight:520;letter-spacing:-.034em}
+.ss-o{display:flex;gap:calc(14*var(--z))}
+.ss-o button{position:relative;font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;font-weight:500;letter-spacing:-.024em;white-space:nowrap;color:rgb(from var(--ink) r g b/.34);transition:color .3s}
+.ss-o button::after{content:"";position:absolute;inset:-12px -7px}
+.ss-o [aria-pressed=true]{color:var(--ink)}
+/* the figure and what it means */
+.ss-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px calc(12*var(--z));margin-top:calc(5*var(--z))}
+.ss-v b{font-size:calc(45*var(--z));line-height:1.1;font-weight:340;letter-spacing:-.06em;font-feature-settings:"ss01";white-space:nowrap}
+.ss-v i{margin:0 .42em 0 .3em;font-style:normal;font-size:.5em;font-weight:420;letter-spacing:-.045em}
+.ss-v .p{margin-left:.12em}
+.ss-v i:last-child{margin-right:0}
+.ss-v span{font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;letter-spacing:-.018em;color:var(--ink2)}
+.ss-e{max-width:23em;margin-top:calc(9*var(--z));font-size:calc(16*var(--z));line-height:1.4;letter-spacing:-.018em;color:var(--ink2);text-wrap:pretty}
+.ss-c{position:relative;flex:1 1 auto;display:flex;flex-direction:column;margin-top:calc(17*var(--z));border-radius:10px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.ss-c:focus{outline:0}
+.ss-c:focus-visible{outline:2px solid var(--ink);outline-offset:7px}
+.ss-c:not(:has(.ss-g>i)){--gr:0px}
+
+/* a small one: the figure is all of it */
+.ss-z{container-type:inline-size;justify-content:space-between;gap:calc(14*var(--z))}
+.ss-z .ss-v{display:grid;gap:calc(5*var(--z));margin:0}
+.ss-z .ss-v b{font-size:min(calc(66*var(--z)),calc(100cqw/(var(--l,3)*.58)));line-height:.94}
+.ss-z .ss-v .p{margin-left:.08em}
+
+/* the plot: thin lines at whole steps, their figures at the right end, a firm line at the bottom */
+.ss-g{position:relative;flex:1 1 auto;min-height:calc(148*var(--z))}
+.ss-g::after{content:"";position:absolute;left:0;right:var(--gr);bottom:0;height:1px;background:rgb(from var(--ink) r g b/calc(.16*var(--lk)))}
+.ss-g>i{position:absolute;left:0;right:var(--gr);bottom:calc(var(--y)*100%);height:1px;background:rgb(from var(--ink) r g b/calc(.08*var(--lk)))}
+.ss-g u{position:absolute;right:calc(0px - var(--gr));top:0;font-style:normal;text-decoration:none;font-size:max(11.2px,calc(12*var(--z)));line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3);transform:translate3d(0,-50%,0);font-variant-numeric:tabular-nums}
+.ss-b{position:absolute;inset:0 var(--gr) 0 0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+.ss-b .ss-i{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+/* a column, its parts lie one over another */
+.ss-a{display:flex;flex-direction:column-reverse;gap:2px;width:min(64%,calc(26*var(--z)));height:calc(var(--h)*100%);transform:scaleY(0);transform-origin:50% 100%;transition:opacity .2s}
+.ss-a b{flex:var(--p) 1 0;min-height:2px;border-radius:1px;background:var(--c)}
+.ss-a .e{border-radius:4px 4px 1px 1px}
+.in .ss-a{transform:none;transition:transform .9s calc(var(--i)*14ms) cubic-bezier(.2,.85,.2,1),opacity .2s}
+.ss-b em{position:absolute;left:50%;bottom:calc(var(--h)*100% + 5px);font-style:normal;font-size:max(11.2px,calc(14*var(--z)));line-height:1;font-weight:500;letter-spacing:-.02em;transform:translate3d(-50%,0,0);opacity:0;transition:opacity .4s calc(.35s + var(--i)*14ms);font-variant-numeric:tabular-nums}
+.in .ss-b em{opacity:1}
+.ss-c[data-on] .ss-b .ss-i:not(.me) .ss-a{opacity:.36}
+.ss-x{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));margin:calc(9*var(--z)) var(--gr) 0 0;font-size:max(11.2px,calc(12*var(--z)));line-height:1.2;letter-spacing:-.01em;color:var(--ink3)}
+.ss-x span{justify-self:center;white-space:nowrap}
+.ss-x .l{justify-self:start}
+.ss-x .r{justify-self:end}
+.ss-x .now{color:var(--ink)}
+.ss-x.two{display:flex;justify-content:space-between}
+.ss-x.in{margin-left:calc(27*var(--z))}
+
+/* lines: they are drawn from the left */
+.ss-l svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-9px 100% -9px -9px)}
+.in .ss-l svg{clip-path:inset(-9px);transition:clip-path 1.2s cubic-bezier(.4,0,.1,1)}
+.ss-l path{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ss-l .f{fill:var(--c);stroke:none;opacity:.12}
+.ss-l .ss-i{position:absolute;top:0;bottom:0;width:0}
+.ss-l .ss-i b{position:absolute;left:0;bottom:calc(var(--y)*100%);width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--sg);opacity:0;transition:opacity .15s,transform .25s var(--spring)}
+.in .ss-l .on{opacity:1;transition:opacity .4s .8s,transform .25s var(--spring)}
+.ss-l .ss-i.me b{opacity:1;transform:scale(1.34);transition:opacity .1s,transform .25s var(--spring)}
+.ss-l s{position:absolute;top:0;bottom:0;width:1px;margin-left:-.5px;background:rgb(from var(--ink) r g b/.3);opacity:0;transition:opacity .15s}
+.ss-c[data-on] .ss-l s{opacity:1}
+/* the figures of the plot over its lines, the ends of the curves have theirs beside them */
+.ss-l.ends{margin-top:calc(13*var(--z))}
+.ss-l.ends u{right:auto;left:0;top:auto;bottom:5px;transform:none}
+.ss-l em{left:calc(100% + 10px);bottom:calc(var(--y)*100%);transform:translate3d(0,50%,0);transition:opacity .4s .9s;color:var(--ink)}
+
+/* days of the calendar, topics by levels, parts of the homeworks: cells, the more the deeper */
+:is(.ss-d,.ss-n,.ss-f){display:grid;gap:calc(3*var(--z));clip-path:inset(-6px 100% -6px -6px)}
+.in :is(.ss-d,.ss-n,.ss-f){clip-path:inset(-6px);transition:clip-path 1.1s cubic-bezier(.4,0,.1,1)}
+:is(.ss-d,.ss-n,.ss-f) u{align-self:center;text-decoration:none;font-size:max(11.2px,calc(12*var(--z)));line-height:1;letter-spacing:-.01em;color:var(--ink3);white-space:nowrap}
+:is(.ss-d,.ss-n) i{aspect-ratio:1;border-radius:29%}
+.ss-d{grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:calc(24*var(--z)) repeat(var(--n),minmax(0,1fr))}
+.ss-n{gap:calc(4*var(--z));grid-template-columns:calc(23*var(--z)) repeat(var(--n),minmax(0,1fr)) calc(22*var(--z))}
+.ss-n b{align-self:center;text-align:right;font-size:max(11.2px,calc(14*var(--z)));line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ss-f{gap:calc(4*var(--z));justify-content:start;grid-template-columns:max-content repeat(var(--n),minmax(0,calc(58*var(--z))))}
+.ss-f i{height:calc(23*var(--z));border-radius:calc(7*var(--z))}
+/* there was no such task that time */
+.ss-f i.no{background:radial-gradient(circle,var(--s0) calc(2.5*var(--z)),transparent calc(3*var(--z)))}
+.ss-f u{padding-right:calc(12*var(--z));font-size:max(11.2px,calc(14*var(--z)));letter-spacing:-.018em;color:var(--ink)}
+.ss-f small{justify-self:center;margin-top:3px;font-size:max(11.2px,calc(12*var(--z)));line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:var(--ink3)}
+.ss-f small:first-of-type{justify-self:start}
+.ss-f small:last-of-type{justify-self:end}
+.ss .q0{background:var(--s0)}
+.ss .q1{background:color-mix(in oklab,var(--sc) 28%,var(--sg))}
+.ss .q2{background:color-mix(in oklab,var(--sc) 52%,var(--sg))}
+.ss .q3{background:color-mix(in oklab,var(--sc) 76%,var(--sg))}
+.ss .q4{background:var(--sc)}
+i.ss-i.me{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg),0 0 0 3.5px var(--ink)}
+
+/* rows with a scale */
+.ss-s{display:grid;gap:calc(17*var(--z));margin:0;padding:0;list-style:none}
+.ss-s :is(li.ss-i,button){position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:calc(8*var(--z)) 14px;width:100%;text-align:left;font-size:calc(17*var(--z));line-height:1.2;letter-spacing:-.03em;transition:opacity .2s}
+.ss-s b{font-weight:480}
+.ss-s :is(li.ss-i,button)>span{color:var(--ink2);font-variant-numeric:tabular-nums}
+.ss-s :is(.ss-m,.ss-r){grid-column:1/-1}
+.ss-c[data-on] .ss-s .ss-i:not(.me){opacity:.36}
+.ss-r{display:block;height:calc(8*var(--z));border-radius:calc(4*var(--z));background:color-mix(in oklab,var(--sc) 13%,var(--sg));overflow:hidden}
+.ss-r i{display:block;height:100%;border-radius:inherit;background:var(--sc);transform:translate3d(-101%,0,0)}
+.in .ss-r i{transform:translate3d(calc((var(--v) - 1)*100%),0,0);transition:transform 1s calc(var(--i)*50ms) cubic-bezier(.2,.85,.2,1)}
+/* a scale of ticks, and a thin line where the value stood before */
+.ss-m{position:relative;display:block;height:calc(18*var(--z))}
+.ss-m::before,.ss-m i{content:"";position:absolute;inset:0;background:var(--s0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,#0000 2px 6px);mask:repeating-linear-gradient(90deg,#000 0 2px,#0000 2px 6px)}
+.ss-m i{background:var(--sc);clip-path:inset(0 100% 0 0)}
+.in .ss-m i{clip-path:inset(0 calc(100% - var(--v)*100%) 0 0);transition:clip-path 1.1s calc(var(--i)*60ms) cubic-bezier(.2,.85,.2,1)}
+.ss-m u{position:absolute;left:calc(var(--w)*100% - 1px);top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 2px var(--sg);opacity:0;transition:opacity .4s .9s}
+.in .ss-m u{opacity:1}
+/* examples of a mistake */
+.ss-s button{cursor:pointer}
+.ss-s .pr-o{margin-top:0}
+.ss-w{display:grid;gap:12px;padding:14px 0 4px}
+.ss-w p{display:grid;gap:2px;font-size:calc(16*var(--z));line-height:1.35;letter-spacing:-.022em}
+.ss-w span{color:var(--ink2)}
+.ss-w b{font-weight:520}
+
+/* the names of the colours */
+.ss-k{display:flex;flex-wrap:wrap;gap:6px calc(18*var(--z));margin:calc(16*var(--z)) 0 0;padding:0;list-style:none}
+.ss-k li{display:flex;align-items:center;gap:7px;font-size:max(11.2px,calc(14*var(--z)));line-height:1.3;letter-spacing:-.016em;color:var(--ink2);white-space:nowrap}
+.ss-k i{width:10px;height:10px;border-radius:3.5px}
+.ss-k .l{width:2px;height:14px;border-radius:1px;background:var(--ink)}
+.ss-k.v{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 10px}
+.ss-k.v li{display:grid;grid-template-columns:10px auto;column-gap:7px}
+.ss-k b{grid-column:2;font-size:calc(17*var(--z));line-height:1.3;font-weight:500;letter-spacing:-.034em;color:var(--ink)}
+/* words */
+.ss-u{display:grid;margin:0;padding:0;list-style:none}
+.ss-u li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:1px 14px;padding:calc(9*var(--z)) 0;border-top:1px solid rgb(from var(--ink) r g b/calc(.08*var(--lk)));letter-spacing:-.02em;line-height:1.3}
+.ss-u b{font-size:calc(17*var(--z));font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
+.ss-u span{grid-row:2;font-size:max(11.2px,calc(15*var(--z)));color:var(--ink2)}
+.ss-u em{font-style:normal;font-size:max(11.2px,calc(15*var(--z)));color:var(--ink2);white-space:nowrap}
+.ss .en-v{--fc:var(--k2);width:100%;margin-top:calc(12*var(--z))}
+/* the same as a table */
+.ss-y{max-height:calc(330*var(--z));margin-top:calc(12*var(--z));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ss-y table{width:100%;border-collapse:collapse;font-size:max(11.2px,calc(15*var(--z)));line-height:1.3;letter-spacing:-.018em}
+.ss-y :is(th,td){padding:calc(10*var(--z)) 0 calc(10*var(--z)) 14px;border-top:1px solid rgb(from var(--ink) r g b/calc(.08*var(--lk)));font-weight:400;text-align:right;vertical-align:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ss-y :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal;text-wrap:pretty}
+.ss-y thead th{position:sticky;top:0;border:0;color:var(--ink3);font-size:max(11.2px,calc(13.5*var(--z)));background:var(--sg)}
+.ss-j{justify-self:center;height:52px;margin-top:4px;padding:0 24px;border-radius:26px;font-size:16px;font-weight:480;letter-spacing:-.022em;color:var(--ink2);transition:color .25s,background-color .25s}
+/* what the place under the hand says */
+.ss-q{position:absolute;z-index:6;left:0;top:0;width:max-content;max-width:264px;padding:9px 15px 10px;border-radius:17px;background:var(--solid);color:var(--on);pointer-events:none;opacity:0;font-size:15px;line-height:1.35;letter-spacing:-.018em;transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .16s}
+.ss-q[data-on]{opacity:1}
+.ss-q p{display:flex;align-items:baseline;column-gap:7px}
+.ss-q p i{align-self:center;flex:none;width:8px;height:8px;border-radius:3px}
+.ss-q b{font-weight:560;font-variant-numeric:tabular-nums}
+.ss-q span{opacity:.7}
+.ss-q small{display:block;margin-top:1px;font-size:13px;line-height:1.35;opacity:.62;text-wrap:pretty}
+@media (hover:hover) and (pointer:fine){.ss-j:hover{color:var(--ink);background:var(--k2)}.ss-o button:hover{color:var(--ink)}}
+
+/* ---------- where the page stands ----------
+   The light (#cb-p) is one of the tiles: on every part it stands elsewhere and has another form. On a phone it is a half of the first
+   line, now the left one, now the right one, beside it stands the small tile */
+.cab[data-s=stat]:not([data-f]) .cb-p{position:relative;inset:auto;grid-area:light;width:auto;height:auto;min-height:calc(204*var(--z));margin:0;padding:0;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}
+.cab[data-s=stat]:not([data-f]) .cb-p>.en-p{border-radius:30px}
+.cab[data-s=stat]:not([data-f]) .cb-o{margin:calc(14*var(--z)) 0 0}
+.cab[data-s=stat]:not([data-f]) .cb-q{justify-items:start;padding:0 calc(18*var(--z)) calc(12*var(--z));text-align:left}
+.cab[data-s=stat]:not([data-f]) .en-h{max-width:none;font-size:calc(21*var(--z));line-height:1.12;letter-spacing:-.042em}
+.cab[data-s=stat]:not([data-f]) .en-a{margin-top:calc(5*var(--z));font-size:max(11.2px,calc(15*var(--z)));line-height:1.3}
+.cab[data-s=stat]:not([data-f]) .cb-b{padding:0 calc(8*var(--z)) calc(8*var(--z))}
+.cab[data-s=stat]:not([data-f]) .cb-b .en-go{--h:calc(48*var(--z));--hh:calc(34*var(--z));font-size:max(11.2px,calc(15.5*var(--z)))}
+.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b{grid-template-columns:minmax(0,1fr)}
+.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b .en-go{--gl:calc(16*var(--z));--gr:calc(54*var(--z))}
+.cab[data-s=stat]:not([data-f]) .qa-age{font-size:min(112cqh,46cqw)}
+.cab[data-s=stat]:not([data-f]) .cb-o:has(>.en-u:not(.go)) .en-u{justify-items:start;padding-left:calc(16*var(--z))}
+.cab[data-s=stat]{--pd:20px}
+/* on its way from tile to tile the light goes over the others */
+.cab[data-w][data-s=stat]:not([data-f]) .cb-m>.cb-i{z-index:1}
+.cab[data-w][data-s=stat]:not([data-f]) .ss>.cb-p{z-index:2}
+.cab:not([data-w])[data-s=stat]:not([data-f]){padding-top:calc(var(--m) + var(--sat) + 48px)}
+.cab:not([data-w])[data-s=stat]:not([data-f])>.cb-p{position:absolute;visibility:hidden}
+.cab:not([data-w])[data-s=stat] .cb-w{--fh:clamp(15.5px,5vw,26px);gap:clamp(11px,4.1vw,20px)}
+.ss{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss[data-t=prog]{grid-template-areas:"light less" "time time" "days days" "map map" "first first" "all all"}
+.ss[data-t=skill]{grid-template-areas:"loud light" "skill skill" "slips slips" "said said" "share share" "eng eng" "all all"}
+.ss[data-t=task]{grid-template-areas:"light gave" "home home" "part part" "long long" "all all"}
+.ss[data-t=word]{grid-template-areas:"sure light" "grow grow" "box box" "next next" "fade fade" "hard hard" "all all"}
+.ss-j{grid-area:all}
+@media (max-width:374px){.cab:not([data-w])[data-s=stat]:not([data-f]) .en-h{font-size:17px}.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-q{padding-inline:14px}.cab:not([data-w])[data-s=stat]:not([data-f]) .en-a{font-size:13px}.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-o:has(>.en-u:not(.go)) .en-u{padding-left:12px}.cab:not([data-w])[data-s=stat]:not([data-f]) .cb-b .en-go{--h:42px;--hh:30px;--gl:12px;--gr:44px;font-size:12.3px;letter-spacing:-.035em}.ss-x[style*="--n:6"]{font-size:9.8px;letter-spacing:-.03em}.ss{--z:.94px;--gr:42px}.ss-x[style*="--n:12"] span:nth-child(odd):not(.l,.r){visibility:hidden}.cab[data-s=stat]{--pd:18px}.ss-h{gap:10px}.ss-o{gap:10px}.ss-o button{font-size:13.5px}}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.cab[data-s=stat]:not([data-f]) .cb-p{min-height:250px}.cab[data-s=stat]:not([data-f]) .cb-o{margin-top:18px}.cab[data-s=stat]:not([data-f]) .en-h{font-size:26px}.cab[data-s=stat]:not([data-f]) .en-a{font-size:16.5px}.cab[data-s=stat]:not([data-f]) .cb-q{padding:0 21px 17px}.cab[data-s=stat]:not([data-f]) .cb-b{padding:0 10px 10px}.cab[data-s=stat]:not([data-f]) .cb-b .en-go{--h:56px;--hh:42px;font-size:17px}.ss-z .ss-v b{font-size:min(96px,calc(100cqw/(var(--l,3)*.58)))}.ss{--z:1.06px;gap:10px}.ss[data-t=prog]{grid-template-areas:"light less" "time time" "days map" "first first" "all all"}.ss[data-t=skill]{grid-template-areas:"loud light" "skill skill" "slips said" "share eng" "all all"}.ss[data-t=task]{grid-template-areas:"light gave" "home home" "part long" "all all"}.ss[data-t=word]{grid-template-areas:"sure light" "grow grow" "box next" "fade hard" "all all"}.cab[data-s=stat]{--pd:21px}.wide .ss-g{min-height:200px}}
+/* a computer: three columns. The light is tall at the right, a square at the left, stands in the middle, lies wide on top */
+.cab[data-w][data-s=stat]{--pd:calc(22*var(--u))}
+.cab[data-w][data-s=stat] :is(.cb-w,#cb-main){width:min(100% - 12*var(--u),1480*var(--u))}
+.cab[data-w] .ss{--z:var(--u);--gr:calc(46*var(--u));grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10*var(--u));padding-top:calc(4*var(--u))}
+.cab[data-w] .ss[data-t=prog]{grid-template-areas:"time time light" "days map light" "first first less" "all all all"}
+.cab[data-w] .ss[data-t=skill]{grid-template-areas:"light skill skill" "slips said share" "eng eng loud" "all all all"}
+.cab[data-w] .ss[data-t=task]{grid-template-areas:"part light long" "home home gave" "all all all"}
+.cab[data-w] .ss[data-t=word]{grid-template-areas:"box light light" "grow grow next" "hard fade sure" "all all all"}
+.cab[data-w] .ss-t{padding:calc(21*var(--u)) calc(22*var(--u)) calc(23*var(--u));border-radius:calc(30*var(--u))}
+.cab[data-w] .wide .ss-g{min-height:calc(196*var(--u))}
+.cab[data-w] .wide .ss-s :is(li.ss-i){grid-template-columns:calc(128*var(--u)) minmax(0,1fr) calc(46*var(--u));align-items:center}
+.cab[data-w] .wide .ss-s .ss-m{grid-column:2;grid-row:1}
+.cab[data-w] .wide .ss-s li>span:not(.ss-m){grid-column:3;grid-row:1;text-align:right}
+.cab[data-w] .ss-k.v{justify-content:start;column-gap:calc(38*var(--u))}
+.cab[data-w] .ss-z .ss-v b{font-size:min(calc(132*var(--u)),calc(100cqw/(var(--l,3)*.58)));line-height:.9}
+.cab[data-w] .ss-z .ss-v{gap:calc(12*var(--u))}
+.cab[data-w] .ss-j{height:calc(52*var(--u));font-size:calc(16*var(--u))}
+.cab[data-w] .ss-q{font-size:max(14px,calc(15*var(--u)))}
+.cab[data-w][data-s=stat]:not([data-f]) .cb-p{min-height:calc(330*var(--u))}
+.cab[data-w][data-s=stat]:not([data-f]) .cb-p>.en-p{border-radius:calc(30*var(--u))}
+.cab[data-w][data-s=stat]:not([data-f]) .cb-q{padding:0 calc(28*var(--u)) calc(24*var(--u))}
+.cab[data-w][data-s=stat]:not([data-f]) .en-h{font-size:calc(37*var(--u));line-height:1.06}
+.cab[data-w][data-s=stat]:not([data-f]) .en-a{margin-top:calc(10*var(--u));font-size:calc(17*var(--u))}
+.cab[data-w][data-s=stat]:not([data-f]) .cb-b{justify-content:stretch;padding:0 calc(12*var(--u)) calc(12*var(--u))}
+.cab[data-w][data-s=stat]:not([data-f]) .cb-b .en-go{--h:calc(62*var(--u));--hh:calc(46*var(--u));width:100%;font-size:calc(18*var(--u))}
+.cab[data-w][data-s=stat]:not([data-f]) .cb-o:has(>.en-u:not(.go)) .en-u{padding-left:calc(26*var(--u))}
+.cab[data-w][data-s=stat][data-a=prog]:not([data-f]) .cb-o{align-items:start;padding-top:calc(34*var(--u))}
+.cab[data-w][data-s=stat][data-a=prog]:not([data-f]) .cb-o .en-u{height:auto}
+.cab[data-w][data-s=stat][data-a=prog]:not([data-f]) .qa-age{font-size:min(74cqh,66cqw)}
+.cab[data-w][data-s=stat][data-a=word]:not([data-f]) .cb-p{grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;align-items:end}
+.cab[data-w][data-s=stat][data-a=word]:not([data-f]) .cb-o{grid-column:1/-1;align-self:stretch}
+.cab[data-w][data-s=stat][data-a=word]:not([data-f]) .cb-b .en-go{width:calc(270*var(--u))}
+@media (min-width:560px) and (max-height:519px){.cab[data-w][data-s=stat]:not([data-f]) .cb-p{min-height:min(200px,calc(100dvh - 82px))}.cab[data-w][data-s=stat]:not([data-f]) .cb-p>.en-p{border-radius:24px}.cab[data-w][data-s=stat]:not([data-f]) .en-h{font-size:22px}.cab[data-w][data-s=stat]:not([data-f]) .en-a{margin-top:4px;font-size:14px}.cab[data-w][data-s=stat]:not([data-f]) .cb-q{padding:0 17px 13px}.cab[data-w][data-s=stat]:not([data-f]) .cb-b .en-go,.cab[data-w][data-s=stat][data-a=word]:not([data-f]) .cb-b .en-go{--h:42px;--hh:32px;width:100%;font-size:15px}.cab[data-w][data-s=stat][data-a=prog]:not([data-f]) .cb-o{padding-top:17px}.cab[data-w][data-s=stat]:not([data-f]) .qa-age,.cab[data-w][data-s=stat][data-a=prog]:not([data-f]) .qa-age{font-size:88px}.cab[data-w][data-s=stat]:not([data-f]) .cb-o:has(>.en-u:not(.go)) .en-u{padding-left:15px}.cab[data-w][data-s=stat][data-a=word]:not([data-f]) .cb-p{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.cab[data-w] .ss-z .ss-v b{font-size:min(84px,calc(100cqw/(var(--l,3)*.58)))}.cab[data-w] .ss{--z:.86px;--gr:42px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cab[data-w] .ss[data-t=prog]{grid-template-areas:"light less" "time time" "days map" "first first" "all all"}.cab[data-w] .ss[data-t=skill]{grid-template-areas:"loud light" "skill skill" "slips said" "share eng" "all all"}.cab[data-w] .ss[data-t=task]{grid-template-areas:"light gave" "home home" "part long" "all all"}.cab[data-w] .ss[data-t=word]{grid-template-areas:"sure light" "grow grow" "box next" "fade hard" "all all"}
+.cab[data-w] .ss-t{padding:15px 17px 17px;border-radius:24px}}
+[data-calm] .ss *,[data-calm] .ss-t{animation:none!important;transition:none!important}

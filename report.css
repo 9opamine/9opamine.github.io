@@ -1,0 +1,156 @@
+/* The results of a lesson: a page in the frame of a student (cab.css). In the light stands the score or the level, beside it or
+   under it the list: what the teacher says, the mistakes, the new words. */
+.cab:is([data-s=rep],[data-s=test]){--ph:clamp(376px,56svh,440px)}
+/* the score: a ring of as many parts as there were tasks, the right ones are dark, and how many of them in the middle */
+.rc-o{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+.rc-o>*{grid-area:1/1}
+.rc-o path{transition-delay:calc(var(--n)*var(--g,60ms))}
+.rc-n{font-size:calc(min(96cqh,66cqw)*.43);line-height:1;font-weight:320;letter-spacing:-.07em;padding-right:.06em;font-variant-numeric:tabular-nums;font-feature-settings:"ss01","tnum"}
+
+/* what the teacher says: the first sentence is large, the felt pen goes over the main words */
+.rc-t{position:relative;isolation:isolate;padding:2px var(--pd) 28px}
+.rc-t p{font-size:17px;line-height:1.42;letter-spacing:-.02em;color:var(--ink2);text-wrap:pretty}
+.rc-t .rc-l{font-size:clamp(21px,6.1vw,26px);line-height:1.26;font-weight:440;letter-spacing:-.038em;color:var(--ink)}
+.rc-t p+p{margin-top:12px}
+.rc-t .pens .p-hl{stroke:rgb(from var(--blue) r g b/.19)}
+[data-theme=dark] .rc-t .pens .p-hl{stroke:rgb(from var(--blue) r g b/.42)}
+.ro-n .rc-t>p{animation:roIn .8s calc(120ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+.ro-n .rc-t>p+p{animation-delay:calc(190ms + var(--in,0ms))}
+.rc .rc-t+.ro-r::before{opacity:1}
+.rc .ro-b>span{font-size:.94em}
+/* rows whose text may need more than one line */
+.rc :is(.rc-h,.rc-e,.rc-w) .ro-b{height:auto;min-height:var(--rw);padding-block:13px}
+.rc :is(.rc-h,.rc-e,.rc-w) .ro-b :is(b,span){white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:pretty}
+.rc .rc-h .ro-b b{line-height:1.28}
+.rc .rc-h .ro-b{grid-template-columns:21px minmax(0,1fr);align-items:baseline}
+
+/* the four parts stand in one line on a phone */
+.cab:not([data-w])[data-s=rep] .cb-w{justify-content:space-between;gap:8px;--fh:clamp(17px,5.05vw,21.5px)}
+
+/* a sentence of the results, and what is said about it */
+.rc p.rc-m{font-size:19px;line-height:1.34;font-weight:480;letter-spacing:-.03em;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.rc :is(.rc-e .ro-b,.ro-o,.rc-k) p:not(.rc-m){font-size:16px;line-height:1.4;font-weight:400;letter-spacing:-.016em;color:var(--ink2);text-wrap:pretty}
+.rc .rc-m+p{margin-top:5px}
+.rc .ro-o .rc-m+p{margin-top:-11px}
+
+/* a mistake: the wrong word is crossed out with the pen, the right one stands behind it, the reason under them */
+.rc-e{isolation:isolate}
+.rc .rc-e .ro-b{grid-template-columns:21px minmax(0,1fr) auto;align-items:baseline;padding-block:15px 17px}
+.rc-e .ro-b>.en-b{align-self:center;width:44px;height:44px;margin-right:-6px;background:var(--k2);box-shadow:none}
+.rc-e .ro-b>.en-b svg{width:20px;height:20px}
+.rc-m del{color:rgb(from var(--ink) r g b/.42);text-decoration:none}
+.rc .rc-m b{display:inline;font-weight:600;color:var(--ok);white-space:normal;overflow:visible}
+.rc-e .pens{z-index:2}
+.rc-e .pens .p-cut{stroke:var(--bad)}
+.mend .rc-m b{animation:rcMend .5s calc(var(--g)*170ms + 990ms + var(--in,0ms)) cubic-bezier(.3,.1,.2,1) backwards}
+@keyframes rcMend{from{opacity:0;clip-path:inset(-20% 100% -20% 0)}30%{opacity:1}to{clip-path:inset(-20% -8% -20% 0)}}
+
+/* the synopsis: the pages of the board, all of them open. What is English is dark, what is said about it is pale */
+.rc-k{padding:24px var(--pd) 27px;font-size:17px;line-height:1.4;letter-spacing:-.018em;color:var(--ink2)}
+.rc-k:first-of-type{padding-top:4px}
+.rc-k h2{margin-bottom:12px;font-size:22px;line-height:1.22;font-weight:540;letter-spacing:-.038em;color:var(--ink);text-wrap:balance}
+.rc-k h2 .soft{display:block;margin-top:2px;font-size:.78em;font-weight:400;letter-spacing:-.022em}
+.rc-k b{font-weight:540;color:var(--ink)}
+.rc-k ul{margin:0;padding:0;list-style:none}
+.rc-k :is(ul li,tbody tr){border-top:1px solid rgb(from var(--ink) r g b/calc(.09*var(--lk)))}
+.rc-k ul li{padding:10px 0 11px;text-wrap:pretty}
+.rc-k ul li:first-child{border:0;padding-top:0}
+.rc-k ul+p.rc-m{margin-top:8px;padding-left:15px;border-left:2.5px solid var(--acc)}
+.rc-k ul+p:not(.rc-m),.rc-k dl+p{margin-top:8px}
+.rc-kt{overflow-x:auto;scrollbar-width:none}
+.rc-kt table{width:100%;border-collapse:collapse;text-align:left;line-height:1.3}
+.rc-kt :is(th,td){padding:10px 0 11px 16px;vertical-align:baseline}
+.rc-kt :is(th,td):first-child{padding-left:0}
+.rc-kt th{padding-top:0;font-size:.86em;font-weight:400;color:rgb(from var(--ink) r g b/.5)}
+.rc-k dl{display:grid;grid-template-columns:fit-content(34%) minmax(0,1fr);gap:9px 16px;align-items:baseline;margin:0}
+.rc-k dd{margin:0;color:var(--ink);font-weight:460;text-wrap:pretty}
+.ro-n .rc-k>*{animation:roIn .72s calc(var(--n,0)*60ms + 90ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+
+/* a new word: in the dictionary or not */
+.rc-w .ro-b u{display:grid;place-items:center;align-self:center;width:24px;height:24px;color:rgb(from var(--ink) r g b/.38);transition:color .25s,transform .45s var(--spring)}
+.rc-w .ro-b u svg{width:22px;height:22px}
+.rc .rc-w .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.rc .rc-w .ro-b>span{text-align:left}
+.rc-w u svg{grid-area:1/1;transition:opacity .25s,transform .5s var(--spring)}
+.rc-w u svg:last-child,.rc-w [aria-pressed=false] u svg:first-child{opacity:0;transform:scale(.3) rotate(-30deg)}
+.rc-w [aria-pressed=false] u svg:last-child{opacity:1;transform:none}
+.rc-w [aria-pressed=true] u{color:var(--ink)}
+.rc-w .ro-b :is(b,span){transition:opacity .3s}
+.rc-w [aria-pressed=false] :is(b,span){opacity:.42}
+
+/* was it useful */
+.rc .rc-u .ro-b{height:calc(var(--rw) + 14px)}
+.rc .rc-u .ro-b>span{display:flex;gap:var(--gp);overflow:visible}
+.rc-u .k-s[aria-pressed=true]{background:var(--solid);color:var(--on)}
+.rc-u .en-i{--fc:var(--k2)}
+.rc-u .en-i>i{background:var(--gd)}
+
+/* the talk, line by line */
+.rc-s{display:grid;gap:13px;max-height:min(60svh,640px);overflow:hidden auto;overscroll-behavior:contain;outline:0;padding-bottom:4px}
+.ro-o .rc-s p{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:10px;align-items:baseline;font-size:17px;line-height:1.36}
+.rc-s i{font-style:normal;font-size:.88em;color:rgb(from var(--ink) r g b/.42)}
+.rc-s .rc-b span{color:var(--ink);font-weight:520}
+.rc-s small{display:block;margin-top:2px;font-size:.88em;line-height:1.35;font-weight:400;color:rgb(from var(--ink) r g b/.5)}
+/* what was drawn */
+.rc-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--gp)}
+.rc-p figure{margin:0;overflow:hidden;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 1px rgb(from var(--ink) r g b/calc(.09*var(--lk)))}
+.rc-p img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.rc-p figcaption{padding:0 16px 14px;font-size:15px;letter-spacing:-.014em;color:#0b0b0db3;text-align:center}
+
+/* the result of a test: under a lesson its sentences with a mistake, what was wrong is crossed out, and the rule */
+.qz .ro-r:first-child::before{opacity:0}
+.qz .ro-b>i svg{color:rgb(from var(--ink) r g b/.4)}
+.qz .ok .ro-b>i svg{color:var(--ok)}
+.qz .ro-o{gap:0;padding-bottom:20px}
+.ro-o .qz-e{font-size:19px;line-height:1.36;font-weight:460;letter-spacing:-.028em;color:var(--ink);text-wrap:pretty}
+.ro-o .qz-e b{font-weight:600;color:var(--ok)}
+.qz-e del{color:rgb(from var(--ink) r g b/.45);text-decoration:line-through 1.5px var(--bad)}
+.qz-e .spk{width:30px;height:30px;margin:-6px 0 -6px 5px;vertical-align:-.36em;color:rgb(from var(--ink) r g b/.5);background:none}
+.qz-e .spk svg{width:19px;height:19px}
+.ro-o .hq-r{color:rgb(from var(--ink) r g b/.55);margin-top:2px;font-size:16px;line-height:1.36;letter-spacing:-.016em}
+.hq-r+.qz-e{margin-top:15px}
+.ro-o .qz-t{margin-top:14px;padding-top:13px;border-top:1px solid rgb(from var(--ink) r g b/calc(.1*var(--lk)));font-size:16px;line-height:1.42;letter-spacing:-.016em;color:var(--ink2);text-wrap:pretty}
+.qz-t+.qz-e{margin-top:26px}
+.cab[data-w] .qz .ro-o{gap:0;padding-bottom:calc(24*var(--u))}
+.cab[data-w] .ro-o .qz-e{font-size:calc(21*var(--u))}
+.cab[data-w] .ro-o .hq-r{margin-top:calc(3*var(--u));font-size:calc(17*var(--u))}
+.cab[data-w] .ro-o .qz-t{margin-top:calc(17*var(--u));padding-top:calc(16*var(--u));font-size:calc(17*var(--u))}
+/* a short list stands beside the ring, not above it */
+.cab[data-w][data-s=test] #cb-main{display:grid;align-content:center;min-height:100dvh;padding-block:calc(24*var(--u))}
+
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){
+.cab:is([data-s=rep],[data-s=test]){--ph:min(50svh,560px)}
+.ro-o .qz-e{font-size:23px}.ro-o :is(.hq-r,.qz-t){font-size:19px}
+.rc-t{padding-bottom:38px}.rc-t p{font-size:20px}.rc-t .rc-l{font-size:32px}
+.rc :is(.rc-e,.rc-h) .ro-b{grid-template-columns:24px minmax(0,1fr) auto}.rc p.rc-m{font-size:24px}.rc :is(.rc-e .ro-b,.ro-o,.rc-k) p:not(.rc-m){font-size:19px}.rc-k{font-size:20px}.rc-k h2{font-size:28px}.ro-o .rc-s p{grid-template-columns:72px minmax(0,1fr);font-size:20px}
+}
+.cab[data-w] .rc-t{padding:calc(2*var(--u)) var(--pd) calc(34*var(--u))}
+.cab[data-w] .rc-t p{font-size:calc(19*var(--u))}
+.cab[data-w] .rc-t .rc-l{font-size:calc(29*var(--u))}
+.cab[data-w] .rc-t p+p{margin-top:calc(14*var(--u))}
+.cab[data-w] .rc :is(.rc-h,.rc-e,.rc-w) .ro-b{height:auto;padding-block:calc(14*var(--u))}
+.cab[data-w] .rc .ro-b>span{text-align:right}
+.cab[data-w] .rc .rc-w .ro-b>span{text-align:left}
+.cab[data-w] .rc :is(.rc-h,.rc-e) .ro-b{grid-template-columns:calc(27*var(--u)) minmax(0,1fr) auto}
+.cab[data-w] .rc .rc-h .ro-b{grid-template-columns:calc(27*var(--u)) minmax(0,1fr)}
+.cab[data-w] .rc .rc-w .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.cab[data-w] .rc .rc-u .ro-b{height:calc(var(--rw) + 14*var(--u))}
+.cab[data-w] .rc-w .ro-b u{width:calc(26*var(--u));height:calc(26*var(--u))}
+.cab[data-w] .rc-w .ro-b u svg{width:calc(23*var(--u));height:calc(23*var(--u))}
+.cab[data-w] .rc .rc-e .ro-b{padding-block:calc(15*var(--u)) calc(18*var(--u))}
+.cab[data-w] .rc-e .ro-b>.en-b{width:calc(46*var(--u));height:calc(46*var(--u));margin-right:calc(-6*var(--u))}
+.cab[data-w] .rc-e .ro-b>.en-b svg{width:calc(21*var(--u));height:calc(21*var(--u))}
+.cab[data-w] .rc p.rc-m{font-size:calc(22.5*var(--u))}
+.cab[data-w] .rc :is(.rc-e .ro-b,.ro-o,.rc-k) p:not(.rc-m){font-size:calc(17*var(--u))}
+.cab[data-w] .rc-k{padding:calc(30*var(--u)) var(--pd) calc(34*var(--u));font-size:calc(19*var(--u))}
+.cab[data-w] .rc-k:first-of-type{padding-top:calc(4*var(--u))}
+.cab[data-w] .rc-k h2{margin-bottom:calc(14*var(--u));font-size:calc(27*var(--u))}
+.cab[data-w] .rc-k ul li,.cab[data-w] .rc-kt :is(th,td){padding-block:calc(11*var(--u)) calc(12*var(--u))}
+.cab[data-w] .rc-kt th,.cab[data-w] .rc-k ul li:first-child{padding-top:0}
+.cab[data-w] .ro-o .rc-s p{grid-template-columns:calc(74*var(--u)) minmax(0,1fr);font-size:calc(18.5*var(--u))}
+.cab[data-w] .rc-s{gap:calc(14*var(--u));max-height:none}
+.cab[data-w] .rc-p{grid-template-columns:repeat(auto-fill,minmax(calc(210*var(--u)),1fr))}
+.cab[data-w] .rc-p figcaption{font-size:calc(16*var(--u))}
+@media (hover:hover){.rc-w .ro-b:hover u{color:var(--ink)}.rc-e .en-b:hover{background:var(--k3)}}
+.cab:not([data-w]) .mend .rc-m b{animation-delay:calc(var(--g)*130ms + 640ms)}
+[data-calm] :is(.ro-n .rc-t>p,.ro-n .rc-k>*,.mend .rc-m b){animation:none}

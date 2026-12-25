@@ -1,0 +1,7 @@
+*.pem
+v/
+speech/
+node_modules/
+accsrv.cjs
+__pycache__/
+spki.txt

@@ -1,5 +1,5 @@
 'use strict';
-// The way into the first lesson: a page of its own. A sun of dots stands on the lower edge in the colours of the teacher
+// Before the first lesson: a page of its own for the microphone. A sun of dots stands on the lower edge in the colours of the teacher
 // and rises with the student's voice, so it is seen at once that the microphone works. Then it flies to the place where
 // the teacher's light stands in the call and becomes that light.
 
@@ -47,7 +47,6 @@ void main(){
     if (!this.setup()) return;
     this.ok = true;
     this.paint(colors, true);
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ok = false; });
     this.vis = () => { if (!document.hidden) this.start(); };
     document.addEventListener('visibilitychange', this.vis);
     this.start();
@@ -55,6 +54,9 @@ void main(){
   setup() {
     const gl = this.gl = this.c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return false;
+    this.ready = this.veil = false; this.fw = this.fh = 0;
+    this.c.style.visibility = 'hidden';
+    keepCard(this.c, () => { if (!this.ok) return false; this.ok = this.on = false; this.gone = true; }, n => { if (!this.gone) return; this.gone = false; this.c = n; if (this.setup()) { this.ok = true; this.start(); } });
     this.sh = new Shaders(gl, [[Dither.VERT, Dither.FIELD, ['V', 'S', 'C', 'Q', 'T', 'LV', 'BL', 'Y']], [Dither.VERT, Dither.DOTS, ['F', 'V', 'P', 'I']]]);
     this.tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
@@ -69,7 +71,6 @@ void main(){
     if (!made) return false;
     [this.field, this.dots] = made;
     this.sh = null;
-    softly(this.c);
     return this.ready = true;
   }
   // four colours with their strength, from the faintest dots to the brightest
@@ -94,7 +95,7 @@ void main(){
     requestAnimationFrame(step);
   }
   frame(now) {
-    if (!this.ready && !this.prepare()) return;
+    if (this.veil || (!this.ready && !this.prepare())) return;
     const { gl, c } = this, cw = c.clientWidth, ch = c.clientHeight, dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.033;
     this.last = now;
     if (!cw || !ch || !this.ok) return;
@@ -138,6 +139,7 @@ void main(){
     gl.uniform4fv(d.u.P, this.pal.flat());
     gl.uniform1f(d.u.I, 0.8);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (this.c.style.visibility) { this.veil = true; unveil(gl, this.c, () => { this.veil = false; this.last = 0; }); }
   }
   end() { this.on = false; if (!this.ok) return; this.ok = false; document.removeEventListener('visibilitychange', this.vis); const x = this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
 }
@@ -149,16 +151,19 @@ const Gate = {
   colours: t => Theme.now === 'dark' ? [[t.o[3], 0.42], [t.o[2], 0.85], [t.o[1], 1], [t.o[0], 1]] : [[t.o[3], 0.5], [t.o[1], 0.8], [t.o[2], 1], [t.o[2], 1]],
   // the sun takes the room that the words leave
   place() {
-    const W = window.innerWidth, H = window.innerHeight, m = $('#g-mid'), last = m && m.lastElementChild, top = Math.max(90, H - (last ? last.offsetTop + last.offsetHeight + m.offsetTop : H * 0.6) - 18), r = Math.min(W * 0.62, H * 0.42, top * 1.02);
+    const W = window.innerWidth, H = window.innerHeight;
+    // held sideways a phone has only a strip for it
+    if (lying()) return { x: W / 2, y: H + 8, w: W * 0.42, h: Math.max(46, H * 0.17), top: Math.max(46, H * 0.2), ball: 0 };
+    const m = $('#g-mid'), last = m && m.lastElementChild, top = Math.max(90, H - (last ? last.offsetTop + last.offsetHeight + m.offsetTop : H * 0.6) - 18), r = Math.min(W * 0.62, H * 0.42, top * 1.02);
     return { x: W / 2, y: H + r * 0.15, w: Math.max(r * 1.2, W * 0.4), h: r, top, ball: 0 };
   },
   open() {
     screenIn('gate');
-    document.title = 'Первый урок · ' + BRAND;
+    document.title = `Первый урок · ${BRAND}`;
     const t = teacher();
     app.innerHTML = `<div class="gate" style="${tv(t)}">
       <canvas class="g-sun" aria-hidden="true"></canvas>
-      <header class="g-top">${LOGO}<div class="c-acts">${themeBtn()}<button class="ib" data-act="home" aria-label="На главную">${IC.x}</button></div></header>
+      <header class="g-top">${LOGO}<div class="c-acts"><button class="ib" data-act="home" aria-label="На главную">${IC.x}</button></div></header>
       <main class="g-mid" id="g-mid"></main>
     </div>`;
     this.show('ask');
@@ -167,36 +172,25 @@ const Gate = {
     Theme.put();
     // what the lesson needs is fetched while the student reads
     this.early = { at: Date.now(), models: loadModels(), vad: loadVad() };
+    Clip.fetch();
   },
   text(step, note) {
-    const t = teacher();
     if (step === 'wait') return ['Проверяем микрофон', 'Разреши микрофон', 'Браузер спрашивает об этом в своём окне.'];
     if (step === 'hear') return ['Проверяем микрофон', 'Скажи «Hello»', 'Как только тебя станет слышно, урок начнётся.'];
     if (step === 'go') return ['Проверяем микрофон', 'Слышу тебя', ''];
-    return ['Первый урок, 10 минут', `${t.ru} ждёт тебя`, note || 'Познакомитесь, проверим уровень и попробуем первое задание. Отвечай вслух, по-русски или по-английски.'];
+    return [`Первый урок, 10\u00a0минут`, 'Проверим микрофон', note || `${teacher().ru} познакомится с\u00a0тобой и\u00a0проведёт первую тему. Отвечай вслух, по-русски или по-английски.`];
   },
   show(step, note) {
-    const mid = $('#g-mid'), t = teacher(), fresh = this.step !== step;
+    const mid = $('#g-mid'), fresh = this.step !== step;
     if (!mid) return;
     this.step = step;
     const [k, h, p] = this.text(step, note);
-    const who = step === 'ask' ? `<div class="g-who" role="radiogroup" aria-label="Учитель">${TEACHERS.map(x => `<button role="radio" data-act="gate-who" data-v="${x.id}" aria-checked="${x.id === t.id}" aria-label="${x.ru}: ${x.tag.toLowerCase()}">${orbHTML(x)}<span>${x.ru}</span></button>`).join('')}</div>` : '';
-    const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button>${note ? '' : '<p class="g-note">Браузер спросит разрешение</p>'}</div>`
+    const foot = step === 'ask' ? `<div class="g-go"><button class="btn big" data-act="gate-mic">${IC.mic}<span>${note ? 'Попробовать ещё раз' : 'Включить микрофон'}</span></button><button class="link" data-act="gate-text">Сейчас не могу говорить</button></div>`
       : step === 'hear' ? '<button class="link" data-act="gate-go">Начать без проверки</button>' : '';
-    mid.innerHTML = `<p class="g-kick">${k}</p><h1>${h}</h1>${p ? `<p class="g-sub${note ? ' bad' : ''}">${esc(p)}</p>` : ''}${who}${foot}`;
+    mid.innerHTML = `<p class="g-kick">${k}</p><h1>${h}</h1>${p ? `<p class="g-sub${note ? ' bad' : ''}">${esc(p)}</p>` : ''}${foot}`;
     tidy(mid);
     if (fresh) [...mid.children].forEach((n, i) => move(n, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: 50 * i, fill: 'backwards' }));
     if (this.sun && this.sun.ok) this.sun.fly(this.place(), 900);
-  },
-  who(id) {
-    S.teacher = id;
-    save();
-    const t = teacher(), h = $('#g-mid h1');
-    $('.gate').style.cssText = tv(t);
-    for (const b of document.querySelectorAll('.g-who button')) b.setAttribute('aria-checked', String(b.dataset.v === id));
-    h.textContent = this.text('ask')[1];
-    move(h, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
-    this.paint();
   },
   paint() { if (this.sun && this.sun.ok) this.sun.paint(this.colours(teacher())); },
   // the microphone is opened by the tap, so the browser lets the teacher's voice sound as well
@@ -209,10 +203,11 @@ const Gate = {
       await Snd.startMic(f => { if (this.ear) { this.ear.push(f); if (this.sun) this.sun.level = Math.min(1, this.ear.level * 9); } });
       clearTimeout(late);
       if (S.screen !== 'gate') return S.L ? null : Snd.stop();
-      let net = null;
-      try { const buf = await this.early.vad; net = buf ? new Hear.Vad(buf.slice(0)) : null; } catch {}
+      // a slow line is not waited for: a word is heard without the network as well
+      const net = this.early.vad.then(b => b ? new Hear.Vad(b.slice(0)) : null).catch(() => null), own = await Promise.race([net, new Promise(r => setTimeout(r, 1500))]);
+      if (S.screen !== 'gate') return S.L ? null : Snd.stop();
       const no = () => {};
-      this.ear = new Hear.Ear(net, { maybe: no, start: no, audio: no, far: no, end: () => this.heard() });
+      this.ear = new Hear.Ear(own || null, { maybe: no, start: no, audio: no, far: no, end: () => this.heard() });
       this.ear.pause = () => 320;
       this.ear.auto = true;
       this.show('hear');
@@ -220,20 +215,24 @@ const Gate = {
   },
   heard() { if (this.step !== 'hear') return; this.show('go'); setTimeout(() => { if (S.screen === 'gate' && this.step === 'go') this.leave(); }, 650); },
   // into the lesson: the words go, the sun flies to the place of the teacher's light and gives way to it
-  leave() {
+  // text: without a microphone, the student answers in writing
+  leave(text = false) {
     const cv = $('.g-sun'), sun = this.sun;
     this.ear = null;
     this.step = '';
     this.sun = null;
     if (cv && sun && sun.ok && !calmMotion()) { cv.className = 'g-sun fly'; document.body.append(cv); } else { if (sun) sun.end(); if (cv) cv.remove(); }
-    startLesson(this.early && Date.now() - this.early.at < 120000 ? this.early : null);
+    startLesson(this.early && Date.now() - this.early.at < 120000 ? this.early : null, text);
     if (!cv || !cv.isConnected) return;
     const at = S.L && S.L.orb && S.L.orb.to, c = $('.c-light');
     if (!at) { sun.end(); return cv.remove(); }
     if (c) move(c, [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration: 1500, easing: 'linear' });
     sun.level = 0;
     sun.fly({ x: at.x, y: at.y, w: at.r, h: at.r, top: window.innerHeight * 2, ball: 1 }, 950);
-    const a = move(cv, [{ opacity: 1 }, { opacity: 1, offset: 0.62 }, { opacity: 0 }], { duration: 1500, easing: 'linear', fill: 'forwards' }), done = () => { sun.end(); cv.remove(); };
+    const a = move(cv, [{ opacity: 1 }, { opacity: 1, offset: 0.62 }, { opacity: 0 }], { duration: 1500, easing: 'linear', fill: 'forwards' }), done = () => { see.disconnect(); sun.end(); cv.remove(); };
+    // a message that opens meanwhile is not covered by it
+    const see = new MutationObserver(() => { const o = getComputedStyle(cv).opacity; a.cancel(); move(cv, [{ opacity: o }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).onfinish = done; });
+    if (a && $('#veil')) see.observe($('#veil'), { attributeFilter: ['hidden'] });
     if (a) a.onfinish = done; else done();
   },
   // another screen, or the page went to the background
