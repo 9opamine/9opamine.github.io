@@ -213,6 +213,7 @@ const ROLE_LEN = 8, ROLE_TRIAL = 6;
 function beat(L) {
   const id = L.stage, it = L.on, role = L.roleAt && !L.roleDone;
   if (L.finishing || L.ending || id === 'test' || isTask(it) && !answered(it)) return null;
+  if (L.trial && Clip.on(L) && !(L.roleAt && !L.roleDone && !L.questDue && nth(L, L.roleAt) < ROLE_TRIAL)) { const c = clipBeat(L); if (c) return c; }
   if (id === 'hello' || id === 'warmup') return beginBeat(L, nth(L, L.stepAt));
   if (id === 'wrapup') return endBeat(L, nth(L, L.stepAt));
   if (id === 'questions') return { say: `Answer the question if there is one, in one or two sentences, and ask whether there is anything else. If there are no questions, say in two or three sentences what went well today and how the next lessons go, call ${endTool(L)} and say goodbye.` };
@@ -228,6 +229,7 @@ const STUCK = 3;
 function openBeat(L) {
   const it = L.on;
   L.plan = null;
+  if (L.trial && Clip.on(L) && isTask(it) && !answered(it)) return clipOpen(L);
   if (L.trial || L.finishing || L.ending || !isTask(it) || it.k === 'q' || answered(it)) return '';
   const n = nth(L, it.at);
   if (it.kind === 'draw') {
@@ -349,6 +351,7 @@ function takeSoon(L) {
 const withWords = (L, run, at = true) => { const was = L.leading; L.leading = at; try { return run(); } finally { L.leading = was; } };
 // the note that goes with an answer. coming: the answer is not written down yet; more: the student goes on with the phrase before
 function lead(L, coming, more) {
+  if (L.trial) trialFit(L);
   Object.assign(L, { coming, leading: true, moved: '' });
   try {
     // a written answer that is clearly right is marked already: the way on goes along with it
@@ -468,7 +471,9 @@ function cameLate(L, it) {
 }
 // what the teacher does after an answer
 function afterCheck(L, it) {
+  if (L.trial) trialFit(L);
   const soon = takeSoon(L);
+  if (L.trial && !soon && Clip.on(L) && answered(it) && clipNext(L)) return it.state === 'ok' ? `Marked right. ${clipArm(L, 'It is right, so say so clearly: two or three words of praise.')}` : `Marked wrong; the screen shows the right answer «${it.answer}». ${clipArm(L, 'Say it and explain why in one short sentence, kindly.')}`;
   const pace = paceOf(L, it);
   if (it.state === 'ok') return `Marked right.${pace} ${soon || (it.k === 'task' && !it.open && !pace ? goOnTask(L) : `A few words about the answer. ${onFrom(L)}`)}`;
   if (it.state === 'try' && it.answers) return `Marked as a first try. ${it.bad.length ? 'The screen shows which of the chosen ones do not fit. ' : `Right so far, but ${it.answers.length - it.sel.length} more fit. `}Give a hint in your own words, do not name the answer, and wait: the student corrects it.`;
@@ -574,6 +579,7 @@ function autoCheck(L, x) {
   const it = L.on;
   // a correction that is repeated right
   if (it && it.k === 'fix' && x && !it.again && ` ${cmpNorm(x)} `.includes(` ${cmpNorm(it.correct)} `)) { it.again = true; cheer('ok'); }
+  if (L.trial && L.clips && isTask(it) && !answered(it) && it.open && nEn(x) > 2) { it.said = x; return verdict(L, it, true, 'app'); }
   if (!isTask(it) || !x || answered(it) || it.open || !it.answer) return;
   const parts = answerParts(it, x);
   if (it.answers) { const set = parts.map(y => withHad(it, saidOptions(it, y))).find(y => allGood(it, y)); if (set) { it.sel = set; verdict(L, it, true, 'app'); } return; }
@@ -910,7 +916,7 @@ function freshen(L, quiet) {
   const tag = lineTag(L), s = Live.spare;
   // the lesson has moved on while it waited, or Google does not answer
   if (s && (s.tag && s.tag !== tag || !s.ok && Date.now() - s.at > 12000)) Live.drop();
-  if (Live.tag === tag && Live.sec < LINE_SEC && !Live.rotate) return;
+  if (Live.tag === tag && Live.sec < (L.clips ? LINE_SEC / 2 : LINE_SEC) && !Live.rotate) return;
   digest(L);
   Live.prepare();
   if (!quiet || !Live.spare || !Live.spare.ok || L.soft.length || !calm(L) || L.utt && !L.utt.over || L.ear && L.ear.state !== 'idle') return;
@@ -999,7 +1005,7 @@ function connected(L) {
   Object.assign(Live, { ready: true, everReady: true, tries: 0, after: '', sec: 0, rotate: false });
   L.dropping = 0;
   const pending = u && !u.done && (!u.sent || !u.over || !u.raw) && u.frames.length > 3;
-  if (first) { if (u) u.done = true; say(L, kickoff(L)); }
+  if (first) { if (u) u.done = true; Clip.load(L); say(L, kickoff(L)); }
   else {
     // a new line knows nothing: it reads where the lesson is and what was just said
     Live.tell(seedOf(L));
@@ -1051,6 +1057,8 @@ function genOver(L) {
   t.time();
   spot(L, t);
   if (t.held && !t.len) t.held = false;
+  // praised in the first lesson: the answer was right in other words than the app knows
+  if (L.arm && !t.tools && isTask(L.on) && !answered(L.on) && L.saidAt > L.on.at && isPraise(t.text.slice(0, 200))) { if (L.on.answers) L.on.sel = goodSet(L.on); else if (L.on.options.length) L.on.picked = L.on.options.findIndex(o => cmpNorm(o) === cmpNorm(L.on.answer)); verdict(L, L.on, true, 'app'); }
   const p = L.plan;
   // praised, and the reason is asked for: the answer was right in other words than the app knows
   if (p && p.why && p.it === L.on && !answered(p.it) && L.saidAt > p.it.at && !t.tools && isPraise(t.text.slice(0, 200))) { const e = lastS(L); if (e && !p.it.options.length) p.it.said = e.x; verdict(L, p.it, true, 'app'); followPlan(L, p.it); }
@@ -1150,7 +1158,9 @@ function settle(L, t) {
   t.undo = [];
   L.lastEnd = Date.now();
   L.lastSaid = x || L.lastSaid;
-  if (!cut) langWatch(L);
+  // the line has not heard what was recorded: it goes along with the next answer. A line that came later has it in writing
+  if (t.clip) { const ws = Live.ws; L.notesTo.push(() => Live.ws === ws ? `You have just said yourself: «${show}».` : ''); }
+  else if (!cut) langWatch(L);
   slipWatch(L, t);
 }
 // What the student said wrong and the teacher let pass: the app knows the plain mistakes itself (slipsIn). It goes into the report at once, and the
@@ -1222,6 +1232,7 @@ function moodOf(L, e, task) {
     if (['A0', 'A1'].includes(L.level || L.lesson.level)) L.notesTo.push(changePlan(L, 'more_english'));
     else { L.enOnly = true; L.notesTo.push(EN_ONLY); }
   } else if (L.enOnly && !NO_RU.test(x) && RU_BACK.test(x)) L.enOnly = false;
+  if (L.trial) trialFit(L, x);
   if (L.trial || L.stage === 'warmup' && w < 3) return;
   if (!L.trial && !L.past && ['warmup', 'review'].includes(L.stage) && GO_PAST.test(x)) {
     L.past = true;
@@ -1313,14 +1324,14 @@ function studentStarts(L, info) {
     if (live) { if (t.undo.length) note.push('Your last tool calls were taken back: the student had not finished.'); dropTurn(L, t); }
     note.push(`The student only paused: this is one answer.${u0.full ? ` It began with: «${u0.full}».` : ''} Reply to all of it together.`);
   } else if (live) {
-    if (heardIt) { u.cut = t; stopTurn(L, t); } else dropTurn(L, t);
+    if (heardIt) { u.cut = t; stopTurn(L, t); if (t.clip) note.push(...notesNow(L)); } else { if (t.clip) L.clipped = L.clipped.filter(x => x !== t.clip); dropTurn(L, t); }
   }
   L.fresh = true;
   L.putNext = null;
   L.mute = false;
   L.holdUntil = 0;
   L.waitSince = 0;
-  const next = Live.ready ? lead(L, !(more && u0.log), more) : '', s = screenText(L);
+  const next = Live.ready ? u.cut && u.cut.clip && clipCut(L, u.cut) || lead(L, !(more && u0.log), more) : '', s = screenText(L);
   if (s !== L.told) { note.push(s); if (Live.ready) L.told = s; }
   note.push(next);
   const all = note.filter(Boolean);
@@ -1684,7 +1695,7 @@ function runTool(L, name, a) {
         if (!last && left > 90000) {
           if (!L.stopAsked && !L.log.filter(e => e.r === 's').slice(-2).some(e => WANT_STOP.test(e.x))) return no(`Not yet: the student has not asked to stop. ${notOver(L)}`);
           if (!L.stopAsked) { L.stopAsked = Date.now(); return no('Not yet: ask in one short sentence whether they really want to stop now, and wait. If they do, call stop_lesson again; if not, go on with the lesson.'); }
-        } else if (!last) { /* the last minute: a goodbye is in place whatever the step */ } else if (L.trial ? !n && left > 60000 : !L.summed && left > 100000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(6, n + 1)).say)}`}`);
+        } else if (!last) { /* the last minute: a goodbye is in place whatever the step */ } else if (L.trial && left > 60000 && /\?\s*$/.test((lastS(L) || {}).x || '') && L.askedLast !== lastS(L)) { L.askedLast = lastS(L); return no('Not yet: the student has just asked something. Answer it in one or two sentences, ask whether there is anything else, and wait.'); } else if (L.trial ? !n && left > 60000 : !L.summed && left > 100000) return no(`Not yet: ${L.trial ? 'first ask whether the student has questions about the lessons, and wait.' : `first ${lowEn(endBeat(L, Math.min(6, n + 1)).say)}`}`);
       }
       // the steps have their names only for the teacher: «мы завершили ==wrapup==»
       L.summary = str(a.summary, 700).replace(/==\s*(?:wrap-?up|warm-?up|review|new|practice|speaking)\s*==/gi, 'урок').replace(/(^|[^=])=([^=\n]{2,40})=(?!=)/g, '$1==$2==');
@@ -2131,8 +2142,29 @@ function guessLevel(L, own) {
   // a high level is taken on trust only from someone who has spoken English
   if (i > 3 && en < 12) i = 3;
   if (i > 2 && en < 4) i = 2;
+  // «у меня C1», and then plain mistakes: what is heard counts for more than what is claimed
+  const slips = L.log.filter(e => e.r === 's').reduce((n, e) => n + slipsIn(e.x).length, 0);
+  if (slips && i > 3) i = 3;
+  if (slips > 1 && i > 2) i = 2;
   if (LOST.test(said) && i > 1) i--;
   return Place.scale[i];
+}
+// The first guess may be wrong: whoever is lost or fails twice gets an easier topic, whoever finds it easy a harder one, twice at most and not in the
+// role-play. Nobody hears a word about a level
+function trialFit(L, said = '') {
+  if (!L.trial || !L.pack || L.stage !== 'demo' || L.roleAt || L.finishing || L.elapsed > 360000 || (L.fits = L.fits || []).length > 1) return;
+  const i = Place.scale.indexOf(L.level), done = L.taskLog.filter(x => x.k === 'task' && x.at > (L.fitAt || 0) && answered(x)), last = done.slice(-3), bad = last.slice(-2);
+  const down = i > 1 && (LOST.test(said) || bad.length > 1 && bad.every(x => x.state === 'bad')), up = i < 5 && !down && (TOO_EASY.test(said) || i > 1 && last.length > 2 && last.every(x => x.state === 'ok' && !x.tries && !x.open));
+  // back to where they come from would be a circle
+  const lv = down ? Place.scale[i - 1] : up ? Place.scale[Math.max(i, 1) + 1] : '';
+  if (!lv || L.fits.includes(lv)) return;
+  L.fits.push(L.level);
+  L.fitAt = Date.now();
+  if (L.on && isTask(L.on) && !answered(L.on)) L.on.left = true;
+  Object.assign(L, { level: lv, pack: demoFor(lv), taskCards: {}, on: null, plan: null, clipped: [], arm: 0, cutAt: null, boards: L.boards.filter(x => x.k !== 'rule') });
+  L.tasks = L.pack.tasks;
+  const how = down ? 'This was hard, and that is no fault of theirs: say in one warm short sentence that you will take something else now' : 'This was easy for them: say in one short sentence that you will take something more interesting now';
+  appSay(L, () => Clip.on(L) && clipNext(L) ? clipArm(L, `${how}. No word about a level.`) : `${how}; no word about a level. From now on: ${talkLang(lv)}\n${putCard(L, 'rule')}`);
 }
 function startDemo(L, own) {
   if (L.level) return '';
@@ -2144,8 +2176,8 @@ function startDemo(L, own) {
 }
 function trialTime(L, left) {
   const on = (i, at) => !L.nudged[i] && L.elapsed >= at && left > 30000 && !L.finishing && (L.nudged[i] = true);
-  if (on(0, 140000) && L.stage === 'hello') appSay(L, () => L.level ? '' : MSG.trialDemo(L));
-  if (on(3, 480000)) appSay(L, () => { setStage(L, 'questions'); stageCards(L, 'questions'); return MSG.trialAsk; });
+  if (on(0, 140000) && L.stage === 'hello') { if (Clip.on(L)) L.gotGoal = true; else appSay(L, () => L.level ? '' : MSG.trialDemo(L)); }
+  if (on(3, 480000) && L.stage !== 'questions') if (Clip.on(L)) L.questDue = true; else appSay(L, () => { setStage(L, 'questions'); stageCards(L, 'questions'); return MSG.trialAsk; });
   if (on(4, 540000)) appSay(L, () => MSG.trialBye(L));
 }
 // What the clock wants to say goes along with the next answer (takeSoon). When there is none, it waits until nobody speaks, and longer while the

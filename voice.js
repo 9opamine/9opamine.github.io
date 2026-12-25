@@ -196,6 +196,8 @@ const Snd = {
     turn.len += p.dur;
     if (!turn.held && turn.state !== 'cut') this.put(turn, p);
   },
+  // a recording: one piece, all of it here at once (clips.js)
+  put1(turn, buf) { const p = { buf, off: turn.len, dur: buf.duration, at: null, skip: 0, src: null }; turn.parts.push(p); turn.len += p.dur; this.put(turn, p); },
   put(turn, p, skip = 0) {
     const ctx = this.ctx, now = ctx.currentTime;
     if (!turn.g) { turn.g = ctx.createGain(); turn.g.connect(this.out); }

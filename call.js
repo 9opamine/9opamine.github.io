@@ -591,4 +591,5 @@ function loop() {
   const f = L.typing ? typeForm() : null;
   if (f && f._bloom) { f._bloom.busy = !!L.waitSince || !Live.ready; f._bloom.want = L.lv; }
   if (now - L.watchAt > 400) { L.watchAt = now; if (L.typing && L.ear && !L.ear.open && L.mic && !typingNow(L)) L.ear.open = true; watch(L, now); }
+  if (L.arm) clipTick(L, now);
 }
