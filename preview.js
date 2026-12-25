@@ -279,13 +279,13 @@
         await wait(1.7);
         await tap('.hw-f .en-go');
         await wait(1);
-        // what is to be said comes when the student asks for it
-        await tap('.hq-l .trb');
-        await wait(1.1);
         for (const i of [3, 1, 2, 4, 0]) { await tap(`.hq-k .hq-x[data-i="${i}"]`); await wait(0.12); }
         await wait(0.4);
         await tap('.hw-f .en-go');
-        await wait(2.4);
+        await wait(1.3);
+        // what it means can be looked at when it is put together
+        await tap('.hq-l .trb');
+        await wait(2.2);
       }
     }
   };

@@ -129,7 +129,7 @@ function layWork(rep, m, before = null) {
     form: () => ({ q: take('type', 6).map(({ key, x }) => ({ a: x.a, z: x.z, en: x.o[0], b: baseOf(x), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })) }),
     spot: () => ({ q: [...m.spot, ...bankSpot(5)].slice(0, 5) }),
     // one's own mistakes stand first, sentences of the lesson with a mistake in them follow
-    fix: () => { const own = m.fix.map(x => ({ ...x, own: 1, w: oneWrong(x.said, x.en) ? 1 : 0 })), more = own.length ? bankSpot(Math.max(0, 6 - own.length)).map(x => ({ ...x, w: 1 })) : []; return { q: [...own.map(x => more.length ? { ...x, do: 'Твоя фраза с\u00a0урока' } : x), ...more] }; },
+    fix: () => { const own = m.fix.map(x => ({ ...x, own: 1, w: oneWrong(x.said, x.en) ? 1 : 0 })), more = own.length ? bankSpot(Math.max(0, 6 - own.length)).map(x => ({ ...x, w: 1 })) : []; return { q: [...own.map(x => more.length ? { ...x, do: 'Твои фразы с\u00a0урока' } : x), ...more.map(x => ({ ...x, do: 'Похожие ошибки' }))] }; },
     build: () => ({ q: [...m.build, ...take('build', 5).map(({ x }) => ({ en: saidWith(x), ru: x.ru, extra: [] }))].slice(0, 5).map(x => ({ en: x.en, ru: x.ru, w: piecesOf(x.en, x.extra), ...(x.tip ? { tip: x.tip } : {}) })) }),
     // both ways: some are written in English, some are understood
     trans: () => { const a = [...m.trans, ...take('build', Math.max(0, 4 - m.trans.length)).map(({ x }) => ({ ru: x.ru, en: saidWith(x), also: [] }))].slice(0, 6), b = m.back.slice(0, 3).map(x => { const o = mixUp([x.ru, ...x.wrong]); return { en: x.en, o, r: o.indexOf(x.ru) }; }), out = []; a.slice(0, b.length ? 5 : 6).forEach((x, i) => { out.push(x); if (b[i]) out.push(b[i]); }); return { q: out }; },
@@ -299,7 +299,7 @@ const saidOf = (q, w) => (w === '–' ? `${q.a.trimEnd()} ${q.z.trimStart()}` : 
 // ---------- what came out of it ----------
 // Everything is done: the light fills the sheet with the number, then the mistakes lie beside it, and they can be done once more
 function workEnd(P, now) {
-  const { rep } = P.o, w = rep.hwk, t = teacher(), bad = missesOf(w), left = bad.filter(x => !x.ok), read = w.st.text && w.st.text.ok && w.text;
+  const { rep } = P.o, w = rep.hwk, t = teacher(), bad = missesOf(w), left = bad.filter(x => !x.ok), read = w.st.text && w.st.text.later && w.text;
   sumWork(rep);
   w.read = true;
   save();
@@ -400,10 +400,11 @@ async function mineOk(P, L, doubt) {
   if (paperNow !== P || P.at !== me) return;
   if (r && r.right === false) return P.note(L, txt(String(r.why || 'Здесь всё-таки есть ошибка.').slice(0, 240)), 'no');
   const sure = !!r && r.right === true;
-  if (!sure && !doubt) return P.note(L, `Сейчас не получилось проверить. Попробуй ещё раз.${P.mineBtn(L)}`, 'no');
-  if (!sure) doubt({ ru: q.ru || all(right), said: all(said) }); else if (one) q.r = q.o.indexOf(said); else q.also = [...arrOf(q.also), said];
-  P.pardon(L, said, sure ? 'Да, так тоже верно.' : 'Оставим этот вариант преподавателю: он ответит на уроке.');
-  return sure ? all(said) : '';
+  // nobody could look at it: it does not become right by that, the teacher comes back to it
+  if (!sure) { if (doubt && !L.told) { L.told = true; doubt({ ru: q.ru || all(right), said: all(said) }); } return P.note(L, `Сейчас не получилось проверить.${doubt ? ' Спроси об этом на\u00a0уроке или попробуй позже.' : ' Попробуй ещё раз.'}${P.mineBtn(L)}`, 'no'); }
+  if (one) q.r = q.o.indexOf(said); else q.also = [...arrOf(q.also), said];
+  P.pardon(L, said, 'Да, так тоже верно.');
+  return all(said);
 }
 
 // ---------- a text about oneself ----------
@@ -454,7 +455,13 @@ PAPER.text = {
     st.good = s(r.good, 260);
     st.better = hasRu(s(r.better, 200)) ? '' : s(r.better, 200);
     let at = 0;
-    st.fixes = arrOf(r.fixes).map(f => ({ was: s(f && f.was, 160), now: s(f && f.now, 180), why: s(f && f.why, 200) })).filter(f => { if (!f.was || !f.now || hasRu(f.now) || weigh(f.was, f.now).ok) return false; const i = st.x.indexOf(f.was, at) >= 0 ? st.x.indexOf(f.was, at) : -1; if (i < 0) return false; f.at = i; at = i + f.was.length; return true; }).slice(0, 5);
+    st.fixes = arrOf(r.fixes).map(f => ({ was: s(f && f.was, 160), now: s(f && f.now, 180), why: s(f && f.why, 200) })).filter(f => { if (!f.was || !f.now || hasRu(f.now) || weigh(f.was, f.now).ok) return false; const i = st.x.indexOf(f.was, at) >= 0 ? st.x.indexOf(f.was, at) : -1; if (i < 0) return false; f.at = i; at = i + f.was.length; return true; }).slice(0, 8);
+    st.lv = [1, 2, 3, 4].includes(r.ok) ? r.ok : st.fixes.length ? 2 : 1;
+    // the whole text without a mistake, when it is really this text
+    st.clean = String(r.clean || '').trim().slice(0, 2400);
+    if (hasRu(st.clean) || near(st.clean, st.x) * 2 < new Set(norm(st.x).split(/\s+/)).size) st.clean = '';
+    // no text at all: it is written once more
+    if (st.lv === 4) { delete st.fixes; delete st.lv; save(); this.write(P, w.text, st); P.title('Это пока не\u00a0похоже на\u00a0рассказ', st.good || 'Напиши несколько фраз по\u00a0теме', true); return P.help(); }
     if (!st.fixes.length) st.ok = true;
     sumWork(rep);
     save();
@@ -465,9 +472,10 @@ PAPER.text = {
     const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacher();
     P.part = 0.8;
     P.okNow = false;
-    if (st.later) P.title('Текст сохранён', `${t.ru} прочитает его и\u00a0разберёт с\u00a0тобой на\u00a0следующем уроке`, soft);
-    else P.title(left ? `Поправь ${left} ${nWord(left, 'место', 'места', 'мест')}` : F.length ? 'Теперь всё верно' : 'Ошибок нет', st.good, soft);
-    P.w.innerHTML = `<div class="hq ht" data-st="${left ? 'mend' : 'end'}"><p class="ht-r" lang="en">${markedText(st, true)}</p>${left ? `<ol class="ht-w">${F.map((f, i) => f.st ? '' : `<li value="${i + 1}" data-i="${i}">${txt(f.why)}</li>`).join('')}</ol>` : this.more(st)}</div>`;
+    // first of all what the text is like, then what there is to do
+    if (st.later) P.title('Проверить пока не\u00a0получилось', `Текст сохранён. Нажми «Проверить ещё раз» или иди дальше: ${t.ru} разберёт его на\u00a0уроке`, soft);
+    else P.title(left ? st.lv === 3 ? 'Местами трудно понять' : st.lv === 1 ? 'Хороший текст' : 'Понятно, но\u00a0есть ошибки' : F.length ? 'Ошибки исправлены' : 'Хороший текст, ошибок нет', st.good, soft);
+    P.w.innerHTML = `<div class="hq ht" data-st="${left ? 'mend' : 'end'}">${left ? `<p class="ht-d">Исправь ${left} ${nWord(left, 'место', 'места', 'мест')} в\u00a0тексте</p>` : ''}<p class="ht-r" lang="en">${markedText(st, true)}</p>${st.later ? '<button class="hq-m" type="button" data-act="hw-reread">Проверить ещё раз</button>' : ''}${left ? `<ol class="ht-w">${F.map((f, i) => f.st ? '' : `<li value="${i + 1}" data-i="${i}">${txt(f.why)}</li>`).join('')}</ol>` : this.more(st)}</div>`;
     P.m.scrollTop = 0;
     for (const f of P.w.querySelectorAll('.hf')) {
       const i = Hf.of(f), v = i.value;
@@ -482,7 +490,10 @@ PAPER.text = {
     P.go('Проверить');
     this.see(P);
   },
-  more: st => st.better ? `<div class="ht-o"><p>Одну мысль можно сказать естественнее</p><p lang="en">${sayLine(st.better)}</p></div>` : '',
+  // at the end the whole text as it should be, else one thought said better
+  more: st => (st.clean && norm(st.clean) !== norm(st.x) || st.clean && st.clean !== st.x ? `<div class="ht-o"><p>Весь текст без ошибок</p><p class="ht-c" lang="en">${esc(st.clean).replace(/\n+/g, '<br>')}</p></div>` : '') + (st.better ? `<div class="ht-o"><p>Одну мысль можно сказать естественнее</p><p lang="en">${sayLine(st.better)}</p></div>` : ''),
+  // it could not be looked at before: once more
+  again(P) { const st = P.o.rep.hwk.st.text; delete st.later; st.ok = false; P.fin = false; P.w.classList.remove('fin'); this.write(P, P.o.rep.hwk.text, st); this.send(P); },
   open_: P => [...P.w.querySelectorAll('.hf:not(.end)')],
   now(P) { return this.open_(P).find(f => Hf.val(f) === f.dataset.was) || this.open_(P)[0]; },
   see(P) { const F = this.open_(P); P.okNow = F.length > 0 && F.every(f => Hf.val(f) && Hf.val(f) !== f.dataset.was); P.paint(); },
@@ -500,10 +511,11 @@ PAPER.text = {
     if (st.fixes.every(f => f.st)) st.ok = true;
     sumWork(rep);
     save();
+    const d = $('.ht-d', P.w); if (d && left) d.innerHTML = txt(`Ещё ${left} ${nWord(left, 'место', 'места', 'мест')}`); else if (d) P.flow(() => d.remove());
     if (left) { this.see(P); const f = this.open_(P)[0]; if (f && mouse()) Hf.of(f).focus({ preventScroll: true }); return; }
-    P.title('Теперь всё верно', st.good, true);
+    P.title('Ошибки исправлены', st.good, true);
     P.done(0);
-    setTimeout(() => { const o = $('.ht-w', P.w); if (!o || !P.fin) return; const n = this.more(st); if (!n) return void move(o, [{ opacity: 1 }, { opacity: 0.4 }], { duration: 300, fill: 'forwards' }); o.outerHTML = n; move($('.ht-o', P.w), [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 }); }, 900);
+    setTimeout(() => { const o = $('.ht-w', P.w); if (!o || !P.fin) return; const n = this.more(st); if (!n) return void move(o, [{ opacity: 1 }, { opacity: 0.4 }], { duration: 300, fill: 'forwards' }); o.outerHTML = n; for (const x of P.w.querySelectorAll('.ht-o')) move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 }); }, 900);
   },
   stop() { clearTimeout(this.t); }
 };
@@ -677,5 +689,6 @@ PAPER.talk = {
 Object.assign(ACT, {
   'hw-talk'() { if (paperNow && paperNow.K === PAPER.talk) PAPER.talk.press(paperNow); },
   'hw-redo'() { workRedo(); },
+  'hw-reread'() { if (paperNow && paperNow.K === PAPER.text) PAPER.text.again(paperNow); },
   'hw-retalk'() { if (paperNow && paperNow.K === PAPER.talk) PAPER.talk.press(paperNow, true); }
 });
