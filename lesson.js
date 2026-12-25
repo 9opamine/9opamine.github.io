@@ -951,6 +951,8 @@ function readSlips(L, list, old) {
   const heard = ` ${old.filter(e => e.r === 's').map(e => norm(e.x)).join(' ')} `, one = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
   for (const y of Array.isArray(list) ? list.slice(0, 4) : []) {
     const m = { said: one(y && y.said, 160), correct: one(y && y.correct, 160), note: one(y && y.note, 90), app: 1 };
+    // «I think I'm working is correct»: words about a task, not the student's own sentence
+    if (/\b(?:is|are) (?:the )?(?:correct|right|wrong)\b|\bthe (?:right |correct )?answer is\b/i.test(m.said)) continue;
     if (!m.said || !m.correct || norm(m.said) === norm(m.correct) || cmpNorm(m.said) === cmpNorm(m.correct) || !heard.includes(` ${norm(m.said)} `) || !wordDiff(m.said, m.correct)) continue;
     const same = L.mistakes.filter(x => sameSlip(x, m));
     if (same.some(x => !x.app)) continue;
