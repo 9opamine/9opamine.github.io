@@ -181,10 +181,16 @@ function slipsIn(x) {
       if (!m) continue;
       const was = t.slice(0, m.index).trim(), now = fix(m, was, t);
       if (!now || now.toLowerCase() === m[0].toLowerCase()) continue;
-      const left = was.split(' ').filter(Boolean).slice(-3), right = t.slice(m.index + m[0].length).trim().split(' ').filter(Boolean).slice(0, 6), join = y => [...left, y.trim(), ...right].join(' ').replace(/ ([,;:])/g, '$1').replace(/[,;:]$/, '');
+      // the whole sentence; of a long one the part between two commas
+      const end = m.index + m[0].length, long = t.split(' ').length > 16, cut = long ? Math.max(...[', ', '; ', ' but ', ' because ', ' and '].map(c => { const p = t.lastIndexOf(c, m.index - 1); return p < 0 ? 0 : p + c.length; })) : 0, stop = long ? Math.min(...[',', ';', ' but ', ' because ', ' and '].map(c => { const p = t.indexOf(c, end); return p < 0 ? t.length : p; })) : t.length, a = t.slice(cut, m.index), z = t.slice(end, stop);
+      // «I go to the shop and buy…»: the second verb of the same sentence is in the past, too
+      const past = /прошл/.test(typeof note === 'function' ? note(m, t) : note) ? x => x.replace(new RegExp(`\\b(and|then) ((?:I|we|they|he|she) )?(${Object.keys(PAST).join('|')})\\b`, 'gi'), (q, c, who, v) => `${c} ${who || ''}${PAST[v.toLowerCase()]}`) : x => x;
       // one mistake is told once, by the first rule that has found it
       if (out.some(y => y.at === t && y.i < m.index + m[0].length && m.index < y.i + y.bad.length)) continue;
-      out.push({ at: t, i: m.index, bad: m[0].trim(), good: now.trim(), said: capital(join(m[0])), correct: capital(join(now)), note: typeof note === 'function' ? note(m, t) : note });
+      // the same thing once more in this sentence: «he go… and he eat»
+      let right = `${a}${now.trim()}`, rest = past(z);
+      for (let n = 0, y; n < 3 && (y = re.exec(rest)); n++) { const w = fix(y, `${right}${rest.slice(0, y.index)}`.trim().replace(/,? (?:and|but|or)$/i, ''), t); right += rest.slice(0, y.index) + (w || y[0]); rest = rest.slice(y.index + y[0].length); }
+      out.push({ at: t, i: m.index, bad: m[0].trim(), good: now.trim(), said: capital(`${a}${m[0].trim()}${z}`.trim()), correct: capital(`${right}${rest}`.trim()), note: typeof note === 'function' ? note(m, t) : note });
       if (out.length > 1) return out;
     }
   }
