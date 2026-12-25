@@ -928,6 +928,7 @@ async function digest(L) {
     if (x) { L.sum = x; for (const e of old) e.sum = true; }
     if (!S.name && j.name) S.name = String(j.name).replace(/\s+/g, ' ').trim().slice(0, 40);
     for (const y of Array.isArray(j.facts) ? j.facts.slice(0, 3) : []) keepFact(L, String(y || '').replace(/\s+/g, ' ').trim().slice(0, 160));
+    if (!L.trial) await loadScript('pen.js');
     if (!L.trial && !L.ended) readSlips(L, j.slips, old);
     save();
   } catch {} finally { L.summing = false; }
@@ -940,6 +941,7 @@ async function readTail(L, at) {
   if (end.filter(e => e.r === 's').length < 2) return;
   try {
     const j = JSON.parse(await askText('sum', { was: '', name: S.name, lines: end.map(e => e.r === 't' ? `Teacher: ${dots(e.x).slice(0, 90)}` : `Student${e.k ? ` (${e.k})` : ''}: ${dots(e.x).slice(0, 200)}`).join('\n') }));
+    await loadScript('pen.js');
     if (!L.ended) { readSlips(L, j.slips, end); save(); }
   } catch {}
 }
