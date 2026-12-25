@@ -116,16 +116,16 @@ not You are hungry? > *Are you* hungry?; He is your brother? > *Is he* your brot
 По-русски вопрос слышен по голосу. В английском его делает порядок слов.
 > Спроси то же правильно: It is late? They are here?
 x Your parents are here?=Are your parents here?
-# Отвечают коротко: yes или no плюс be
+# Короткий ответ: yes, no и be
 talk A: *Are* you Italian? | B: Yes, I *am*. | A: *Is* he Italian? | B: No, he *isn't*.
 = – Ты из Италии? – Да. – А он из Италии? – Нет.
 Одно **yes** звучит сухо: добавь глагол из вопроса.
 > Ответь коротко на пять вопросов преподавателя.
 ? Is she a teacher? – Yes, she [is|are|does].=Она учитель? – Да.
 ? Are they busy? – No, they [aren't|isn't|not].=Они заняты? – Нет.
-# «Да» без сокращений
+# В коротком «да» глагол звучит целиком
 not Yes, I'm. > Yes, I *am*.; Yes, she's. > Yes, she *is*.
-Сжимать можно только с «нет»: **No, he isn't**.
+Короткое «да» держится на глаголе. А с «нет» сжимать можно: **No, he isn't**.
 > Ответь «да» на каждый вопрос: Yes, I am. Yes, it is.
 ? Are you from here? – Yes, [I am|I are|am].=Ты отсюда? – Да.
 ? Is it far? – Yes, it [is|'s|are].=Это далеко? – Да.
