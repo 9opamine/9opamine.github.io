@@ -43,7 +43,22 @@ const loadEnter = () => Promise.all([loadStyle('enter.css'), loadScript('glow.js
 const loadReport = () => Promise.all([loadStyle('report.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('report.js')]);
 // the theory of a level and its drawings
 const loadTheory = lv => Promise.all([loadStyle('figure.css'), loadScript('figure.js'), loadScript(`theory/${lv.toLowerCase()}.js`)]);
-const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), loadMe = () => Promise.all([loadStyle('me.css'), loadScript('me.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadMe).then(loadSets).catch(() => {}); }, 1600);
+const loadStats = () => Promise.all([loadStyle('stats.css'), loadScript('stats.js')]), loadMe = () => Promise.all([loadStyle('me.css'), loadScript('me.js')]), soonStats = () => setTimeout(() => { if (Cab.s) loadStats().then(loadMe).then(loadSets).then(soonStudy).catch(() => {}); }, 1600);
+// The homework and the words are made ready too while the student reads the first page, a file at a time and only when the page has nothing to do:
+// then a tap opens them at once. A thin line is left alone
+const spare = () => new Promise(ok => window.requestIdleCallback ? requestIdleCallback(() => ok(), { timeout: 4000 }) : setTimeout(ok, 400));
+const soonStudy = async () => { if (PREVIEW || thin()) return; for (const f of [() => loadStyle('hw.css'), ...['pen.js', 'right.js', 'train.js', 'hw.js', 'homework.js', 'again.js'].map(x => () => loadScript(x))]) { await spare(); if (S.L) return; await f(); } study.on = true; };
+// A sheet of work takes longer to lay than one frame, on a weak phone much longer. The tap is answered in the very next frame, the page begins to go,
+// and the laying comes right after that. What an iPhone allows only in the tap itself is done in it
+let soonAt = null;
+const soon = go => {
+  if (mouse() || calmMotion() || !Cab.s) return go();
+  if (soonAt) return;
+  wakeVoice();
+  const c = study.on && $('.cab'), a = c && c.animate([{ opacity: 0 }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+  soonAt = setTimeout(() => { soonAt = null; }, 1500);
+  requestAnimationFrame(() => setTimeout(() => { clearTimeout(soonAt); soonAt = null; try { go(); } finally { if (a) a.cancel(); } }));
+};
 // tests and practice: the scene of the homework, and the sentences of the levels they are about
 // a test needs the cards of the homework, its result the page of a lesson's results
 const loadQuiz = lvs => Promise.all([loadStudy(), loadReport()]).then(() => loadScript('quiz.js')).then(() => Promise.all(lvs.map(l => loadScript(`bank/${l.toLowerCase()}.js`))));
@@ -97,9 +112,9 @@ const ACT = {
   },
   theme(b) { Theme.flip(b); },
   // a check, an exam or a practice
-  test(b, v) { openQuiz(v); },
+  test(b, v) { soon(() => openQuiz(v)); },
   gauge(b, v) { openGauge(v === 'end'); },
-  theory(b, v) { openTheory(v); },
+  theory(b, v) { soon(() => openTheory(v)); },
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
   home() { if (S.screen === 'gate' && S.trial) S.wish = null; renderHome(); toTop(); },
@@ -119,8 +134,8 @@ const ACT = {
   // the results of a lesson, by the time it was given; the plan will stand at this lesson when the student comes back
   open(b, v) { const h = S.history.find(x => String(x.at) === v) || S.history[Number(v)]; if (!h) return; if (Cab.s === 'plan') PlanPage.want = PlanPage.lv === 'done' ? 'h' + h.at : h.key; openReport(h); toTop(); },
   // homework: the last one or that of an earlier lesson, from the beginning or one of its tasks
-  hw(b, v) { openHomework(lastWork(), v); },
-  work(b, v) { openHomework(S.history.find(h => String(h.at) === v)); },
+  hw(b, v) { soon(() => openHomework(lastWork(), v)); },
+  work(b, v) { soon(() => openHomework(S.history.find(h => String(h.at) === v))); },
   // the card of a word
   'wp-close'() { closePop(); },
   'wp-add'() { if (pop && pop.en && pop.ru) { if (inDict(pop.en)) dropWord(pop.en); else addWord(pop.en, pop.ru, pop.phrase ? '' : pop.ctx); syncWadd(); repaintPop(pop); } },

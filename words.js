@@ -308,7 +308,7 @@ function keepWord(w, box, set) {
   d.seen = Date.now();
 }
 Object.assign(LAND, {
-  'wd-go'(b, v) { openAgain(v); },
+  'wd-go'(b, v) { soon(() => openAgain(v)); },
   // the rest of a shelf comes out from under its first row
   'ws-all'(b) {
     const x = b.closest('.ws'), i = Number(x.dataset.i), g = $('.ws-g', x), on = !WordsPage.all.has(i), was = g.offsetHeight, n = WordsPage.row1;

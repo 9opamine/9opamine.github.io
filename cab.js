@@ -362,13 +362,14 @@ const Cab = {
   },
   // While the pieces are on their way, their places on the screen are not their places on the page: the light is measured when they stand
   hold(ms) { clearTimeout(this.held); this.held = setTimeout(() => { this.held = 0; if ($('.cab')) { this.size(); this.lens(true); } }, ms); },
-  dim(x, ms = 115) { if (x && x.isConnected) x.animate([{ opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards', id: 'leaf' }); },
-  free(x) { for (const a of x.getAnimations()) if (a.id === 'leaf') a.cancel(); },
+  // the movements are kept with the piece itself: asking the browser for them makes it lay the whole page anew, once for every piece
+  dim(x, ms = 115) { if (x && x.isConnected) (x._leaf = x._leaf || []).push(x.animate([{ opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' })); },
+  free(x) { for (const a of x._leaf || []) a.cancel(); x._leaf = null; },
   // it stands where it is and comes from there: y a little from below
   rise(x, y, delay, duration = 340) {
     if (!x || !x.isConnected) return;
     this.free(x);
-    x.animate([{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration, delay, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards', id: 'leaf' });
+    x._leaf = [x.animate([{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration, delay, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' })];
   },
   // the light and what is written on it: one thing. In the plan it is the row they lie in, for the panel is measured by the row
   whole() { const p = $('#cb-p'); return [$('#cb-light'), p.closest('.ro-r') || p]; },
@@ -957,7 +958,7 @@ Cab.flow = function (li, change, keep) {
     if (keep) return slide(light, p0 - p1);
     // the row may still be on its way: the light goes along with it
     if (on && was.has(on)) slide(light, was.get(on) - to.get(on));
-    for (const x of [light, $('#cb-p')]) { this.free(x); x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 130, easing: 'ease-out', fill: 'backwards', id: 'leaf' }); }
+    for (const x of [light, $('#cb-p')]) { this.free(x); x._leaf = [x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 130, easing: 'ease-out', fill: 'backwards' })]; }
   };
   if (this.leafing && !this.leafing.row) return;
   if (calm || keep) return turn();
