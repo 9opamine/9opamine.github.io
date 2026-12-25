@@ -488,11 +488,11 @@ const Gauge = {
     const bar = ([k, v]) => `<li${v == null ? ' class="off"' : ''}><span>${this.NAME[k]}</span><i class="gz-ba" aria-hidden="true">${v == null ? '' : `<i style="--v:${(Math.max(0.12, v) / 6).toFixed(3)}"></i>`}</i><b>${v == null ? 'не\u00a0проверяли' : Rate.name(v)}</b></li>`;
     const fixes = f => (f || []).map(x => { const D = wordDiff(x.said, x.correct); return `<li><p lang="en">${D ? diffHTML(D, 'del') : `<del>${esc(x.said)}</del> <b>${esc(x.correct)}</b>`}</p><span>${esc(capital(x.why))}</span></li>`; }).join('');
     const look = (h, x) => x ? `<section class="gz-ca"><h2>${h}<em>${x.level}</em></h2>${x.good ? `<p>${hang(esc(x.good))}</p>` : ''}${x.next ? `<p>${hang(esc(x.next))}</p>` : ''}${(x.fixes || []).length ? `<ul class="gz-fx">${fixes(x.fixes)}</ul>` : ''}</section>` : '';
-    const no = (r.no || []).map(k => [k, topicOf(k)]).filter(x => x[1]).slice(0, 5), html = `<div class="gz-re0"><div class="gz-co"><section class="gz-ca gz-sk"><h2>По\u00a0частям</h2><ul>${parts.map(bar).join('')}</ul><div class="gz-ax" aria-hidden="true">${Rate.lv.map(x => `<i>${x}</i>`).join('')}</div></section>
+    const no = (r.no || []).map(k => [k, topicOf(k)]).filter(x => x[1]).slice(0, 5), more = !!no.length + !!r.talk + !!r.write, note = 'Это оценка по\u00a0общей шкале A1–C1, а\u00a0не\u00a0официальный сертификат. Пройти тест заново можно в\u00a0профиле', html = `<div class="gz-re0${more ? '' : ' gz-lone'}" style="--n:${more || 1}"><div class="gz-co"><section class="gz-ca gz-sk"><h2>По\u00a0частям</h2><ul>${parts.map(bar).join('')}</ul><div class="gz-ax" aria-hidden="true">${Rate.lv.map(x => `<i>${x}</i>`).join('')}</div></section>
       ${no.length ? `<section class="gz-ca"><h2>Что подтянуть</h2><ul class="gz-to">${no.map(([k, x]) => `<li><button type="button" data-act="gz-topic" data-v="${k}"><b>${esc(nameOf(x))}</b><span>${k.slice(0, 2)}</span>${IC.arrow}</button></li>`).join('')}</ul></section>` : ''}</div>
       <div class="gz-co">${look('Твоя речь', r.talk)}${look('Твой текст', r.write)}</div>
-      <p class="gz-nt">Это оценка по\u00a0общей шкале A1–C1, а\u00a0не\u00a0официальный сертификат. Пройти тест заново можно в\u00a0профиле</p></div>
-      <div class="gz-b"><button class="en-go" type="button" data-act="gz-plan"><span>${S.trial ? 'К\u00a0плану' : 'К\u00a0первому уроку'}</span><i>${IC.arrow}</i></button></div>`;
+      <p class="gz-nt">${note}</p></div>
+      <div class="gz-b"><p class="gz-nf">${note}</p><button class="en-go" type="button" data-act="gz-plan"><span>${S.trial ? 'К\u00a0плану' : 'К\u00a0первому уроку'}</span><i>${IC.arrow}</i></button></div>`;
     this.head('Твой уровень', `${lv === 'A0' ? '' : lv + ', '}${lv === 'A0' ? name : name.toLowerCase()}`);
     $('#gz-w').innerHTML = `<span>Твой уровень</span><b class="gz-lv">${lv === 'A0' ? '0' : lv}</b><span>${name}</span>`;
     const show = () => {

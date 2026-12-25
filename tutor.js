@@ -32,8 +32,7 @@ const TOOLS = (() => {
     next_step: ['Go on to the next step of the lesson: when this one is done and the student is ready, or the app has said that it is time. Call it before you say a word about what comes next.', {}],
     show_note: ['Show a note of an earlier lesson again.', { number: INT }, ['number']],
     add_lesson: ['Add a lesson to the student\'s plan when you have noticed a real gap in rules or words. Not for a subject they would only like to talk about. At most two.', { title: say('short, in Russian'), grammar: say('in English'), vocabulary: say('in English'), reason: say('one short Russian sentence: why'), when: pick(['next', 'later']) }, ['title', 'grammar', 'reason']],
-    start_test: ['Start the placement test, when you have got to know the student. The app puts the questions on the screen.', { level: pick(['unknown', 'A0', ...LV], 'the level they say they have; A0: has never learnt English') }, ['level']],
-    set_level: ['When the app has said that the test is over: the app shows the level, and you hear it with the plan of the mini-lesson.', { strengths: say('one short Russian sentence to the student: what already works in their English'), focus: list('one or two short points in Russian to work on') }, ['strengths', 'focus']],
+    start_lesson: ['Begin the mini-lesson, when you have got to know the student a little.', { level: pick(['unknown', 'A0', ...LV], 'the level they say they have; A0: has never learnt English; unknown: they have not said it. Do not ask for it') }, ['level']],
     stop_lesson: ['Only when the student themselves has said clearly that they want to stop the lesson now.', { summary: end.summary, mastery: end.mastery }, ['summary', 'mastery']],
     finish_lesson: ['The end of the lesson: when you have summed it up and the student has no more questions, or when the app says that the time is nearly up. Call it first, then say goodbye.', end, ['summary', 'homework', 'mastery']]
   };
@@ -45,7 +44,7 @@ const KIT = {
   new: 'show_theory show_card show_task check show_words show_rule show_table show_scene mark_mistake',
   practice: 'show_task check show_card show_rule mark_mistake', speaking: 'show_card show_task check show_words mark_mistake add_lesson',
   mend: 'mark_mistake show_rule', wrapup: 'mark_mistake',
-  hello: 'start_test check set_level', test: 'check set_level show_card show_task', level: 'show_card show_task check show_rule mark_mistake', demo: 'show_card show_task check show_rule mark_mistake', questions: ''
+  hello: 'start_lesson', demo: 'show_card show_task check show_rule mark_mistake', questions: ''
 };
 function kitOf(L) {
   const ids = stageList(L).map(x => x[0]), nx = ids[ids.indexOf(L.stage) + 1];
@@ -57,7 +56,7 @@ function kitOf(L) {
   if (!S.notes.length) all.delete('show_note');
   return [...all];
 }
-// What has been skipped in the interview is not chosen for the student: the teacher asks it in the first lesson, and start_test
+// What has been skipped in the interview is not chosen for the student: the teacher asks it in the first lesson, and start_lesson
 // brings the answer to the app
 const TOLD_GOAL = { talk: 'c', work: 'w', travel: 't', move: 'm', study: 's' };
 const toldProps = () => ({
@@ -72,8 +71,8 @@ function toolsFor(L, compat) {
   const how = compat < 1 ? 'BLOCKING' : 'NON_BLOCKING';
   return [{ functionDeclarations: kitOf(L).map(name => {
     const [description, props, required] = TOOLS[name];
-    // in the test the teacher also says how the last question, the talk, sounded; what the interview has not been told comes with the talk
-    const properties = name === 'check' && L.trial && L.stage !== 'demo' ? { ...props, level: { type: 'STRING', format: 'enum', enum: ['A0', ...LV], description: 'only for the talk at the end of the test: the level of the English you have heard' } } : name === 'start_test' ? { ...props, ...toldProps() } : props;
+    // what the interview has not been told comes with the talk
+    const properties = name === 'start_lesson' ? { ...props, ...toldProps() } : props;
     return { name, description, parameters: { type: 'OBJECT', properties, ...(required ? { required } : {}) }, behavior: how };
   }) }];
 }
@@ -167,7 +166,7 @@ function talkLang(lv) {
   const words = ['A0', 'A1', 'A2'].includes(lv) ? knownWords() : [];
   return `Student's level: ${lv === 'A0' ? 'a complete beginner' : lv}. About ${englishShare(lv)} % of what you say is in English. ${LANG[lv]}${words.length ? ` Words they have learnt already, say them in English: ${words.join(', ')}.` : ''}\n${RUSSIAN}`;
 }
-const TRIAL_LANG = `You do not know the student's level yet. Speak Russian: greet, ask, react and explain in Russian, with one easy English word or phrase now and then that is clear without a translation. Someone who answers in English hears more English. Test questions are read exactly as they are written.\n${RUSSIAN}`;
+const TRIAL_LANG = `You do not know the student's level yet. Speak Russian: greet, ask, react and explain in Russian, with one easy English word or phrase now and then that is clear without a translation. Someone who answers in English hears more English.\n${RUSSIAN}`;
 
 // ---------- how the teacher talks and the frame they keep ----------
 // what the student has chosen in the settings (WAYS in core.js): how fast the teacher speaks, what they correct and when, how much they ask for
@@ -179,7 +178,7 @@ const PACE = {
 };
 const FIX_WHAT = {
   soft: 'Correct only the mistakes that make the student hard to understand or break today\'s rule, and kindly; the others go without a word.',
-  even: 'Correct every mistake in grammar and every wrong word, kindly, one or two in an answer, the most important first. Never praise a sentence with a mistake in it as if it were right: say what was good, then put it right. Only slips of sound and style pass.',
+  even: 'Correct every mistake in grammar and every wrong word, kindly, one or two in an answer, the most important first. Never praise a sentence with a mistake in it as if it were right: say what was good, then put it right. A question to you counts too: answer it in a few words, then show how to ask it, «What does unwind mean?». Only slips of sound and style pass.',
   firm: 'Correct every mistake, kindly, the small ones too: an article, an ending, a preposition, the order of words.'
 };
 const FIX_WHEN = {
@@ -267,20 +266,20 @@ function stepText(L, id) {
   }
   return out.filter(Boolean).join(' ');
 }
-// the steps of the free lesson
+// the steps of the free lesson. People ask about the price and about living tutors at once, not only at the end
+const ASIDES = 'If they ask what it costs: this lesson is free, a lesson of 50 minutes costs 9 dollars with the homework, nothing has to be paid now. You are an AI: say so plainly when it comes up, and never call yourself a living or real person. If they ask how you are better than a living tutor: you are there at any hour, never tired and never judge, you remember every mistake and it costs less than most of them. Answer such a question at once, in one or two sentences, and go on.';
 const TRIAL_TEXT = {
-  hello: L => `The beginning, about a minute and a half: you greet the student, ask how they are and react to it; then the app puts the plan of these ten minutes on the screen. Then one question at a time: ${askGoal()}; how long they have learnt it or what level they think they have. Then call start_test.`,
-  test: () => `The placement test, up to ${TEST_LEN} short questions. The app picks every question by the answers and puts it on the screen: read it aloud exactly as the app gives it, wait, and call check. No questions of your own. Do not help, do not explain, do not correct, do not say whether an answer was right. If the student does not know, call check with correct false and go on. When the app says that the test is over, call set_level: the app works the level out, you never name one yourself.`,
-  demo: L => `The mini-lesson, one thing at a time; the app tells you what comes next. The scene: read it aloud and ask one simple question about it. The rule (show_card rule): two or three sentences of your own with the memory trick, then one short question. Then tasks 1 to ${L.tasks.length || 5} one by one: show_task, read, wait, check. Then two sentences of the student's own, then the role-play (show_card role) until the app tells you to stop.`,
-  questions: () => `The last two minutes: the student asks about you and the lessons. Facts: ${FACTS}. If you do not know something, say so. When they have no more questions, call finish_lesson and say goodbye.`
+  hello: L => `The beginning, about two minutes: you greet the student, ask how they are and react to it; then the app puts the plan of these ten minutes on the screen. Then one question at a time: ${askGoal()}; whether they have learnt English before and how they feel about it now. It is a talk, not an exam: no test, no questions about grammar, no level. ${ASIDES}`,
+  demo: L => `The mini-lesson, one thing at a time; the app tells you what comes next. The scene: read it aloud and ask one simple question about it. The rule (show_card rule): two or three sentences of your own with the memory trick, then one short question. Then tasks 1 to ${L.tasks.length || 5} one by one: show_task, read, wait, check. Then two sentences of the student's own, then the role-play (show_card role) until the app tells you to stop. ${ASIDES}`,
+  questions: () => `The last two minutes: the student asks about you and the lessons. ${ASIDES} More facts: ${FACTS}. If you do not know something, say so. When they have no more questions, call finish_lesson and say goodbye.`
 };
-const trialStep = L => (TRIAL_TEXT[L.stage === 'level' ? 'demo' : L.stage] || TRIAL_TEXT.demo)(L);
+const trialStep = L => (TRIAL_TEXT[L.stage] || TRIAL_TEXT.demo)(L);
 
 // ---------- all the teacher is told on one line ----------
 // again: the lesson has been going on, and the record of it comes next
 function systemText(L, again = false) {
   const t = L.t, ls = L.lesson, id = L.stage, aim = goalOf(S.goal), first = aimOf(S.aim), told = whoText(), steps = stageList(L).map(x => x[0]);
-  const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), scenes = L.trial ? ['level', 'demo', 'test'].includes(id) : id === 'new' && (!L.th || L.pack && L.pack.scene);
+  const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), scenes = L.trial ? id !== 'questions' : id === 'new' && (!L.th || L.pack && L.pack.scene);
   const out = [
     `You are ${t.name}, an English tutor on a live voice call with a Russian-speaking adult${S.name ? `, ${S.name}` : ''}. Today is ${today}.${told ? ' ' + told : ''}${aim ? ` They need English for ${aim.en}: take situations from there.` : ''}${told || aim ? ' They have told the app all this already: do not ask it again, ask further about it.' : ''}`,
     `Your manner: ${t.style}`,

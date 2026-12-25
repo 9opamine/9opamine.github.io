@@ -484,13 +484,13 @@ function cheer(k) {
 // ---------- the top: one line that fills as the lesson goes on, the time behind the clock ----------
 // Each step counts by its minutes. Inside a step the line follows the clock, in the test the questions, and it never
 // goes back.
-const TRIAL_PART = { hello: 2, test: 4, level: 0.8, demo: 2.4, questions: 1 };
+const TRIAL_PART = { hello: 2, demo: 6, questions: 2 };
 const stageName = L => (stageList(L).find(x => x[0] === L.stage) || ['', ''])[1];
 function lessonPart(L) {
   if (L.finishing) return 1;
   const list = stageList(L), cur = Math.max(0, list.findIndex(x => x[0] === L.stage)), min = id => (L.trial ? TRIAL_PART[id] : stepMin(L, id)) || 1;
   const all = list.reduce((n, x) => n + min(x[0]), 0), done = list.slice(0, cur).reduce((n, x) => n + min(x[0]), 0), id = list[cur][0];
-  const part = id === 'test' ? L.tested.length / TEST_LEN : (L.elapsed - L.stageAt) / 60000 / min(id);
+  const part = (L.elapsed - L.stageAt) / 60000 / min(id);
   return (done + min(id) * Math.max(0, Math.min(0.94, part))) / all;
 }
 function paintStages() {

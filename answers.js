@@ -136,7 +136,7 @@ function misheard(x) {
 // to them with the next answer, and into the report and the homework. Only what is wrong in any sentence stands here
 const PAST = { go: 'went', see: 'saw', buy: 'bought', eat: 'ate', do: 'did', have: 'had', come: 'came', write: 'wrote', speak: 'spoke', take: 'took', meet: 'met', make: 'made', get: 'got', give: 'gave', find: 'found', think: 'thought', tell: 'told', say: 'said', know: 'knew', drink: 'drank', drive: 'drove', sleep: 'slept', feel: 'felt', leave: 'left', begin: 'began', send: 'sent', spend: 'spent', forget: 'forgot', lose: 'lost', visit: 'visited', watch: 'watched', work: 'worked', play: 'played', cook: 'cooked', walk: 'walked', call: 'called', talk: 'talked', stay: 'stayed', want: 'wanted', like: 'liked', finish: 'finished', start: 'started', clean: 'cleaned', study: 'studied', try: 'tried', wake: 'woke' };
 const THIRD = { went: 'gone', saw: 'seen', ate: 'eaten', did: 'done', came: 'come', wrote: 'written', spoke: 'spoken', took: 'taken', drank: 'drunk', began: 'begun', gave: 'given', knew: 'known', broke: 'broken', forgot: 'forgotten', drove: 'driven', flew: 'flown', wore: 'worn', chose: 'chosen' };
-const BASE = 'go|see|buy|eat|do|have|come|write|speak|take|meet|make|get|give|find|think|tell|say|know|drink|drive|sleep|feel|leave|begin|send|spend|forget|lose|visit|watch|work|play|cook|walk|call|talk|stay|want|like|finish|start|clean|study|try|wake|live|need|love|help|look|read|listen|learn|teach|run|use|ask|hate|prefer|believe|understand|smoke|travel|wait';
+const BASE = 'go|see|buy|eat|do|have|come|write|speak|take|meet|make|get|give|find|think|tell|say|know|drink|drive|sleep|feel|leave|begin|send|spend|forget|lose|visit|watch|work|play|cook|walk|call|talk|stay|want|like|finish|start|clean|study|try|wake|live|need|love|help|look|read|listen|learn|teach|run|use|ask|hate|prefer|believe|understand|smoke|travel|wait|happen|open|move|change';
 const sOf = v => v === 'have' ? 'has' : /(?:o|s|x|ch|sh)$/.test(v) ? v + 'es' : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ies' : v + 's';
 const back1 = v => Object.keys(PAST).find(k => PAST[k] === v) || v;
 const AUXES = /(?:^|\s)(?:do|does|did|don't|doesn't|didn't|can|can't|could|couldn't|will|won't|would|wouldn't|shall|should|shouldn't|must|mustn't|may|might|let|lets|make|makes|made|help|helps|helped|see|saw|hear|heard|watch|watched|to|and|that|if|suggest|suggested|when|than|not|or)$/i;
@@ -145,8 +145,28 @@ const SING = 'day|week|month|year|hour|minute|book|friend|photo|question|problem
 const STOPS = "(?=[.,!?;]|$|\\s(?:ago|and|but|because|every|with|for|in|on|at|when|that|which|before|after|about)\\b)";
 const AGO = /\b(?:yesterday|last (?:week|month|year|night|summer|winter|weekend)|ago)\b/i;
 // [what is wrong, how it is right, why]. The function gets the groups and what stands before; nothing back: no mistake here
+const FEEL_W = 'ready|sure|tired|busy|happy|sad|sorry|hungry|glad|late|afraid|bored|sick|angry';
+const OPEN_W = /^(?:(?:[Yy]es|[Nn]o|[Oo]h|[Hh]ey|[Oo][Kk]|[Oo]kay|[Ss]o|[Bb]ut|[Aa]nd|[Ww]ell|[Ss]orry|[Pp]lease|[Tt]eacher|[Tt]hank you|[Ee]xcuse me|[A-Z][a-z]+(?=,)),? ?)*$/;
+const stemOf = w => BASE.split('|').find(v => v + 'ing' === w || v.replace(/e$/, '') + 'ing' === w || v + v.slice(-1) + 'ing' === w);
+const beFor = w => /^I$/i.test(w) ? 'am' : /^(?:you|we|they)$/i.test(w) ? 'are' : 'is';
+const doFor = w => /^(?:he|she|it)$/i.test(w) ? 'does' : 'do';
+const WHY_W = 'why|how|(?:at )?what time|where|when';
 const SLIP_RULES = [
-  [new RegExp(`\\b(he|she|my (?:${KIN})) (${BASE})\\b(?!['’])`, 'i'), (m, was) => AUXES.test(was) ? '' : `${m[1]} ${sOf(m[2].toLowerCase())}`, 'he, she, it: к глаголу добавляем -s'],
+  // questions: q is true when the phrase ends with a question mark. «I know why you are late» is right, so only a question that begins with its word counts
+  [/\bwhat means ([a-z' -]+?)(?= in\b|$)/i, (m, was) => OPEN_W.test(was) ? `what does ${m[1].trim()} mean` : '', 'вопрос о значении: What does … mean?'],
+  [/\b([Ww]hy|[Ww]hat|[Ww]here|[Hh]ow) (I|you|he|she|it|we|they|(?!Spring|Beijing)[A-Z][a-z]+) (not )?(?!bring|sing|ring|thing|king|string|spring|morning|evening|during|nothing)([a-z]{2,}ing)\b/, m => `${m[1]} ${beFor(m[2])} ${m[2]} ${m[3] || ''}${m[4]}`, 'в вопросе am, is, are стоит перед тем, о ком спрашиваем'],
+  [new RegExp(`\\b(${WHY_W}) (I|you|he|she|it|we|they) (always |never |often |usually |not )?(can|can['’]t|cannot|should|will|must|could|would|are|is|am|have to)\\b(?: (always|usually|often)\\b)?( [a-z]+ing\\b)?`, 'i'), (m, was, t, q) => !q || !OPEN_W.test(was) || /^have to$/i.test(m[4]) || /\b(?:is|are|was|can|do|does|will)\b/i.test(t.slice(was.length + m[0].length + 1)) ? '' : `${m[1]} ${/^cannot$/i.test(m[4]) ? 'can\'t' : m[4]} ${m[2]}${m[3] ? ' ' + m[3].trim() : ''}${m[5] ? ' ' + m[5] : ''}${!m[6] ? '' : /^(?:is|are|am)$/i.test(m[4]) ? m[6] : ' ' + (stemOf(m[6].trim()) || m[6].trim())}`, 'в вопросе такой глагол стоит перед тем, о ком спрашиваем'],
+  [new RegExp(`\\b(why|how|where|what|what time|when) (are|is) (you|he|she|it|we|they) (?!like\\b|clean\\b)(${BASE})\\b(?!['’])`, 'i'), (m, was) => OPEN_W.test(was) ? `${m[1]} ${doFor(m[3])} ${m[3]} ${m[4]}` : '', 'с таким глаголом в вопросе do или does'],
+  [/\b(why|where|how) ((?:the |my |your |our |this )?(?:teacher|people|man|woman|boy|girl|child|children|students?|developers?|company|dog|cat|team))( always| usually| often)? ([a-z]{2,}ing)\b/i, (m, was) => OPEN_W.test(was) && !/thing$/i.test(m[4]) ? `${m[1]} ${/(?:people|children|students|developers)$/i.test(m[2]) ? 'are' : 'is'} ${m[2]}${m[3] || ''} ${m[4]}` : '', 'в таком вопросе нужен am, is или are'],
+  [/\bwhich (options|words|answers|sentences|verbs|forms|variants) is\b/i, m => `which ${m[1]} are`, 'несколько предметов: are'],
+  [/^(?:(?:oh|ah|so|ok|okay|and)[ ,]+)*is it is\b/i, m => m[0].replace(/is it is$/i, 'is it'), 'is нужен один раз'],
+  [new RegExp(`\\b(what (?:colou?r|kind of [a-z]+|language|food|music|film|films|books?|sport)) (you|he|she|we|they) (${BASE})\\b`, 'i'), (m, was, t, q) => q && OPEN_W.test(was) ? `${m[1]} ${doFor(m[2])} ${m[2]} ${m[3]}` : '', 'в вопросе нужен do или does'],
+  [new RegExp(`\\b(${WHY_W}|what) (you|he|she|we|they) (always |often |usually )?(?:not )?(${BASE})(s?)\\b`, 'i'), (m, was, t, q) => !q || !OPEN_W.test(was) || /\b(?:is|are|was|can|do|does|did|will|should)\b/i.test(t.slice(was.length + m[0].length + 1)) || AGO.test(t) || /\bnot\b/i.test(m[0]) ? '' : `${m[1]} ${doFor(m[2])} ${m[2]} ${m[3] || ''}${m[4]}${/^want$/i.test(m[4]) && new RegExp(`^ (?:${BASE}|be)\\b`, 'i').test(t.slice(m.index + m[0].length)) ? ' to' : ''}`, 'в вопросе нужен do или does'],
+  [new RegExp(`\\b(I|we|they|he|she|it) (?:(very|so) )?(${FEEL_W})\\b`, 'i'), (m, was) => was && !/(?:\b(?:yes|no|ok|okay|because|but|now|today|so)|,)$/i.test(was) ? '' : `${m[1]} ${beFor(m[1])} ${m[2] ? m[2] + ' ' : ''}${m[3]}`, 'здесь нужен am, is или are'],
+  [/\b(it|he|she) very (?!much\b|often\b|rarely\b|well\b|quickly\b)([a-z]{3,})(?<!ly)\b/i, (m, was) => was && !/(?:\b(?:yes|no|because|but|now|so)|,)$/i.test(was) ? '' : `${m[1]} is very ${m[2]}`, 'здесь нужен is'],
+  [new RegExp(`\\b(it) (?!like\\b|call\\b|visit\\b)(${BASE})\\b(?!['’])`, 'i'), (m, was) => was && !/\b(?:yes|no|because|but|so|think|when)$/i.test(was) ? '' : `${m[1]} ${sOf(m[2].toLowerCase())}`, 'he, she, it: к глаголу добавляем -s'],
+  [new RegExp(`\\b(wants?|wanted) (?!(?:help|work|drink|love|walk|call|play|start|finish|study|use|like|try|run|look|talk|need)\\b)(${BASE}|be|relax)\\b(?!['’])`, 'i'), m => `${m[1]} to ${m[2]}`, 'после want нужно to'],
+  [new RegExp(`\\b(he|she|my (?:${KIN})) (${BASE})\\b(?!['’])`, 'i'), (m, was) => AUXES.test(was) || /^like$/i.test(m[2]) && /\b(?:is|was|what['’]s|whether)$/i.test(was) || /^love$/i.test(m[2]) && /^my/i.test(m[1]) ? '' : `${m[1]} ${sOf(m[2].toLowerCase())}`, 'he, she, it: к глаголу добавляем -s'],
   [new RegExp(`\\b(he|she|it|my (?:${KIN})) don['’]t\\b`, 'i'), m => `${m[1]} doesn't`, 'he, she, it: doesn\'t'],
   [new RegExp(`\\b(he|she|it) doesn['’]t (${BASE})(e?s)\\b`, 'i'), m => `${m[1]} doesn't ${m[2]}`, 'после doesn\'t глагол без -s'],
   [/\b(I|you|we|they)(?: am|['’]m| are|['’]re) (not )?(agree|want|know|think|need|understand|hope|believe|have)\b/i, (m, was, t) => `${m[1]} ${m[2] ? AGO.test(t) ? 'didn\'t ' : 'don\'t ' : ''}${m[3]}`, 'перед таким глаголом am и are не нужны'],
@@ -158,12 +178,13 @@ const SLIP_RULES = [
   [new RegExp(`\\b(I|we|they) (${Object.keys(PAST).join('|')})\\b(?!(?<=have) (?:not |just |already |never )?(?:[a-z]+ed|been|${Object.values(THIRD).join('|')})\\b)((?: [a-z']+){0,5} (?:yesterday|last (?:week|month|year|night|summer|weekend)|(?:a|two|three|four|five|\\d+) (?:day|week|month|year)s? ago))\\b`, 'i'), (m, was) => AUXES.test(was) ? '' : `${m[1]} ${PAST[m[2].toLowerCase()]}${m[3]}`, 'это было в прошлом: нужна прошедшая форма'],
   [new RegExp(`\\b(must|can|can['’]t|should|could|may|might|will) to (${BASE}|be)\\b`, 'i'), m => `${m[1]} ${m[2]}`, 'после такого глагола to не нужно'],
   [new RegExp(`\\b(didn['’]t|did not|did (?:I|you|he|she|we|they)) (${Object.values(PAST).join('|')})\\b`, 'i'), m => back1(m[2].toLowerCase()) === m[2].toLowerCase() ? '' : `${m[1]} ${back1(m[2].toLowerCase())}`, 'после did глагол в первой форме'],
-  [/\b(I|we|you|they) (?:now |just )?((?!(?:bring|sing|ring|swing|cling|fling|string|spring|sling)\b)[a-z]{2,}ing)\b/, (m, was, t) => /(?:am|is|are|was|were|be|been|see|saw|hear|heard|like|love|hate|enjoy|stop|keep|mind)$/i.test(was) ? '' : `${m[1]} ${AGO.test(t) ? m[1] === 'I' ? 'was' : 'were' : m[1] === 'I' ? 'am' : 'are'} ${m[2]}`, 'с формой на -ing нужно am, is или are'],
+  [/\b(I|we|you|they) (?:now |just )?((?!(?:bring|sing|ring|swing|cling|fling|string|spring|sling|something|anything|nothing|everything|morning|evening)\b)[a-z]{2,}ing)\b/, (m, was, t) => /(?:am|is|are|was|were|be|been|see|saw|hear|heard|like|love|hate|enjoy|stop|keep|mind|won['’]t have|(?:have|has|had) kept)$/i.test(was) ? '' : `${m[1]} ${AGO.test(t) ? m[1] === 'I' ? 'was' : 'were' : m[1] === 'I' ? 'am' : 'are'} ${m[2]}`, 'с формой на -ing нужно am, is или are'],
   [/\b(he|she) ((?!(?:bring|sing|ring)\b)[a-z]{2,}ing)\b/i, (m, was) => /(?:is|was|be|been|see|saw|hear|heard|like|love)$/i.test(was) ? '' : `${m[1]} is ${m[2]}`, 'с формой на -ing нужно am, is или are'],
   [/\b(information|advice|furniture|equipment|homework|money|knowledge|luggage|childre?n|people)(e?s)\b(?!['’])/i, m => /^money$/i.test(m[1]) ? 'money' : m[1], 'у этого слова нет такой формы множественного числа'],
   [/\b(?:an? )(information|advice|furniture|equipment|homework|money|knowledge|work to do)\b(?! \w+(?:er|or|ing|ment|desk|check)\b)/i, m => m[1], 'это слово не считают, a не нужно'],
   [/\bmany (information|advice|money|homework|work|furniture|water)\b/i, m => `a lot of ${m[1]}`, 'это слово не считают: a lot of или much'],
   [new RegExp(`\\b(two|three|four|five|six|seven|ten|many|several|few|some of my|a lot of) (${SING})${STOPS}`, 'i'), m => `${m[1]} ${/y$/.test(m[2]) && !/[aeiou]y$/.test(m[2]) ? m[2].slice(0, -1) + 'ies' : m[2] + 's'}`, 'предметов несколько: нужно -s'],
+  [/\bfor (speak|eat|read|buy|see|go|do|have|write|meet|make|get|give|take|learn|understand|improve|become|pay|talk(?= (?:to|with)\b)|be)\b(?!['’-])/i, (m, was) => /\b(?:wait|ask|word|verb|stand|short|go|look)(?:s|ed|ing)?$/i.test(was) ? '' : `to ${m[1]}`, 'о цели говорят to и глагол, без for'],
   [/\b(depends?) (?:from|of)\b/i, m => `${m[1]} on`, 'depend всегда с on'],
   [/\b(listen(?:s|ed|ing)?) (music|songs|radio|podcasts|audiobooks|him|her|them|me)\b/i, m => `${m[1]} to ${m[2]}`, 'после listen нужно to'],
   [/\b(go|goes|went|going|come|came) to home\b/i, m => `${m[1]} home`, 'с home предлог to не нужен'],
@@ -177,20 +198,21 @@ const SLIP_RULES = [
   [/\b(I|we|they) very (like|love|want)\b/i, m => `${m[1]} really ${m[2]}`, 'с глаголом говорят really, а не very'],
   [/\binteresting in\b/i, () => 'interested in', 'о своём интересе: interested in'],
   [/\bpeople (is|was|has)\b/i, m => `people ${{ is: 'are', was: 'were', has: 'have' }[m[1].toLowerCase()]}`, 'people – это много людей: are, were, have'],
-  [/\b(I|he|she|it) were (?!you)(?=\w)/, (m, was) => /\b(?:if|wish|as though|as if)\b[^.]*$/i.test(was) ? '' : `${m[1]} was `, 'с I, he, she, it нужно was'],
+  [/\b(I|he|she|it) were\b(?! you\b)(?= \w)/, (m, was) => /\b(?:if|wish(?:es|ed)?|as though|as if)\b[^.]*$/i.test(was) ? '' : `${m[1]} was`, 'с I, he, she, it нужно was'],
   [/\b(you|we|they) was\b/i, m => `${m[1]} were`, 'с you, we, they нужно were'],
   [/\b(you|we|they|I) is\b/i, (m, was) => /\b(?:and|who|what|how|all|thing|than|like)$/i.test(was) ? '' : `${m[1]} ${m[1] === 'I' ? 'am' : 'are'}`, 'I am, you are, we are, they are']
 ];
 // the plain mistakes of a phrase, at most two: { said, correct, note }, each with a few words around it
 function slipsIn(x) {
   const out = [];
-  for (const s of String(x || '').match(/[^.!?]+/g) || []) {
+  for (const y of String(x || '').matchAll(/([^.!?]+)([.!?]*)/g)) {
+    const s = y[1], q = y[2].includes('?');
     const t = s.replace(/\s+/g, ' ').trim();
     if (!/[a-z]/i.test(t)) continue;
     for (const [re, fix, note] of SLIP_RULES) {
       const m = re.exec(t);
       if (!m) continue;
-      const was = t.slice(0, m.index).trim(), now = fix(m, was, t);
+      const was = t.slice(0, m.index).trim(), now = fix(m, was, t, q);
       if (!now || now.toLowerCase() === m[0].toLowerCase()) continue;
       // the whole sentence; of a long one the part between two commas
       const end = m.index + m[0].length, long = t.split(' ').length > 16, cut = long ? Math.max(...[', ', '; ', ' but ', ' because ', ' and '].map(c => { const p = t.lastIndexOf(c, m.index - 1); return p < 0 ? 0 : p + c.length; })) : 0, stop = long ? Math.min(...[',', ';', ' but ', ' because ', ' and '].map(c => { const p = t.indexOf(c, end); return p < 0 ? t.length : p; })) : t.length, a = t.slice(cut, m.index), z = t.slice(end, stop);
@@ -200,7 +222,7 @@ function slipsIn(x) {
       if (out.some(y => y.at === t && y.i < m.index + m[0].length && m.index < y.i + y.bad.length)) continue;
       // the same thing once more in this sentence: «he go… and he eat»
       let right = `${a}${now.trim()}`, rest = past(z);
-      for (let n = 0, y; n < 3 && (y = re.exec(rest)); n++) { const w = fix(y, `${right}${rest.slice(0, y.index)}`.trim().replace(/,? (?:and|but|or)$/i, ''), t); right += rest.slice(0, y.index) + (w || y[0]); rest = rest.slice(y.index + y[0].length); }
+      for (let n = 0, y; n < 3 && (y = re.exec(rest)); n++) { const w = fix(y, `${right}${rest.slice(0, y.index)}`.trim().replace(/,? (?:and|but|or)$/i, ''), t, q); right += rest.slice(0, y.index) + (w || y[0]); rest = rest.slice(y.index + y[0].length); }
       out.push({ at: t, i: m.index, bad: m[0].trim(), good: now.trim(), said: capital(`${a}${m[0].trim()}${z}`.trim()), correct: capital(`${right}${rest}`.trim()), note: typeof note === 'function' ? note(m, t) : note });
       if (out.length > 1) return out;
     }

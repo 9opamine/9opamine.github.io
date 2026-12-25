@@ -43,8 +43,8 @@ const Recap = {
   start(sub) { this.tab = this.subs().some(x => x[0] === sub) ? sub : 'sum'; },
   light() {
     const { rep, fresh } = this, n = rep.total || 0, k = Math.min(n, rep.right || 0), full = lessonFull(rep), by = minOf(rep.min), s = rep.hwk && rep.hwk.sum, num = (x, h, a, b) => ({ ...WordsPage.num(x, h, a), b, mood: 'done' });
-    if (rep.trial) return rep.level ? num(rep.level, 'Твой|уровень', LV_NAME[rep.level], [{ x: 'К\u00a0плану', act: 'cab', v: 'plan' }])
-      : { h: 'Уровень|не\u00a0определён', a: 'Урок закончился раньше проверки', show: 'ball', b: [{ x: 'Начать заново', act: 'rc-again' }, ...(S.gauge ? [] : [{ x: 'Тест уровня', act: 'gauge', soft: true }])] };
+    // nobody's level is found in the first lesson: the test of the level is a thing of its own
+    if (rep.trial) return { h: rep.level ? 'Первый урок|пройден' : 'Первый урок|прерван', a: `${by} с\u00a0${this.t.ins}`, mood: rep.level ? 'done' : '', show: 'ball', b: [rep.level ? { x: 'К\u00a0плану', act: 'cab', v: 'plan' } : { x: 'Начать заново', act: 'rc-again' }, ...(S.gauge ? [] : [{ x: 'Тест уровня', act: 'gauge', soft: true }])] };
     const go = lessonWork(rep) ? [{ x: s && s.done === s.parts ? 'Разбор задания' : s && s.begun ? 'Продолжить задание' : 'Домашнее задание', act: 'rc-hw' }] : fresh ? [{ x: 'Начать заново', act: 'start' }] : [];
     if (rep.up) return num(rep.up, `Уровень ${LV[LV.indexOf(rep.up) - 1] || 'A0'}|пройден`, `Дальше темы ${rep.up}`, go);
     const score = n ? `${k} из ${n} верно` : '';
@@ -65,7 +65,7 @@ const Recap = {
   html() { return `<ol class="ro ro-p rc" id="ro">${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${({ bad: this.wrong, new: this.list, note: this.pages }[this.tab] || this.sum).call(this)}</ol>`; },
   // what the teacher says: the first sentence is large
   sum() {
-    const { rep, fresh } = this, all = String((rep.trial ? rep.strengths : rep.summary) || '').trim(), m = /^(.{12,150}?[.!?…])\s+(\S.*)$/s.exec(all), cut = m && (m[1].split('==').length % 2) ? [m[1], m[2]] : [all], n = rep.log.length, name = this.t.ru, pics = rep.pics || [];
+    const { rep, fresh } = this, all = String(rep.trial && rep.strengths || rep.summary || '').trim(), m = /^(.{12,150}?[.!?…])\s+(\S.*)$/s.exec(all), cut = m && (m[1].split('==').length % 2) ? [m[1], m[2]] : [all], n = rep.log.length, name = this.t.ru, pics = rep.pics || [];
     let who = '';
     const said = n ? rep.log.map(x => { const w = x.r === who ? '' : x.r === 't' ? name : 'Ты'; who = x.r; return `<p class="${x.r === 't' ? 'rc-a' : 'rc-b'}"><i>${w}</i><span>${esc(x.x)}${x.tr ? `<small>${esc(x.tr)}</small>` : ''}</span></p>`; }).join('') : '';
     return (all ? `<li class="rc-t">${cut.map((x, i) => `<p${i || all.length > 260 && cut.length < 2 ? '' : ' class="rc-l"'}>${penned(x)}</p>`).join('')}${rep.trial && (rep.focus || []).length ? '<p>На уроках разберём:</p>' : ''}</li>` : '')

@@ -18,9 +18,9 @@ const TOUR = [
 const HOLD = { theory: 'rule', scene: 'talk', notes: 'rule', home: 'talk' };
 const FIRST = [
   ['Знакомство', 'Расскажи, зачем тебе английский и что тебе интересно: на\u00a0этом построится твой план.'],
-  ['Диагностика', 'Тест голосом: каждый вопрос подбирается по предыдущему ответу.'],
-  ['Мини-урок', 'Одна тема твоего уровня: правило, таблица и практика вслух.'],
-  ['Результат', 'Уровень, разбор ошибок и план под твою цель.']
+  ['Маленькая тема', 'Правило с\u00a0примерами и\u00a0несколько заданий вслух.'],
+  ['Сцена по ролям', 'Короткий разговор из\u00a0жизни: одна роль твоя, другая у\u00a0преподавателя.'],
+  ['Итог', 'Разбор ошибок и\u00a0план под твою цель. Точный уровень покажет отдельный бесплатный тест.']
 ];
 // who we are, in one breath, and three figures about it
 const WE = `${BRAND} даёт каждому личного ИИ-преподавателя английского. Звони ему, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
@@ -355,9 +355,9 @@ const roadHTML = ({ wide }) => {
 function layers() {
   const t = teacher(), d = DEMO.A2, inside = [
     `<b>Hi! I’m ${t.name}.</b><span>And what’s your name?</span>`,
-    `<b>She <u></u> in Paris.</b><span class="o"><i>live</i><i class="on">lives</i><i>living</i></span>`,
     `<b>${d.rule.title.split(':')[0]}</b><span class="g">${d.table.rows.slice(0, 3).map(r => `<i>${r[0]}</i><i>${r[1]}</i>`).join('')}</span>`,
-    `<b class="xl">A2</b><span>Твой уровень</span>`
+    `<b>Can I help you?</b><span>Yes, I’m looking for…</span>`,
+    `<b>She <s>live</s> lives in Paris.</b><span>Разбор ошибок</span>`
   ];
   return `<figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
     <ol class="ly-l">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol>`;

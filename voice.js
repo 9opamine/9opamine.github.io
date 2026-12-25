@@ -100,7 +100,8 @@ class Turn {
   // the words the student reads: no markdown, no app messages in brackets, no tool calls written as words
   read() {
     const raw = this.raw, blank = m => '\u0000'.repeat(m.length);
-    const s = raw.replace(/<\s*LMDX\b[^]*?(?:<\/\s*LMDX\s*>|$)|<\/?[A-Za-z]{2,}\b[^<>]*(?:>|$)|<[\s/]*>/g, blank).replace(/[{(]\s*["'][a-z_]+["']\s*:[^{}]*(?:\}|$)/gi, blank).replace(/\[[^\]]*(?:\]|$)/g, blank).replace(/<\s*(?:tool_?)?call\b[^<>]*(?:>|$)|<\/?\s*tool[a-z_]*\s*(?:>|$)|<\/?[a-z_]{0,12}$/gi, blank).replace(/\b[a-z]+(?:_[a-z]+)+\s*(?:[({][^)}]*(?:[)}]|$))?/g, blank).replace(/^\s*(?:\||#{1,4}\s|:?-{3,}).*$/gm, blank);
+    // «### 💻 Call Tool:», «Show card card: rule», a word of a language that has no place here
+    const s = raw.replace(/#{2,}\s*(?:\\{1,2}u[0-9a-f]{4}|[^\p{L}\p{N}\s#])*\s*(?:call tool|tool call)s?\s*:?/giu, blank).replace(/\bshow[ _](?:card|task|rule|table) (?:card|number|name)\s*:?\s*\w+/gi, blank).replace(/[\u0600-\u06ff\u0900-\u0dff\u3040-\u30ff\u4e00-\u9fff]+/g, blank).replace(/<\s*LMDX\b[^]*?(?:<\/\s*LMDX\s*>|$)|<\/?[A-Za-z]{2,}\b[^<>]*(?:>|$)|<[\s/]*>/g, blank).replace(/[{(]\s*["'][a-z_]+["']\s*:[^{}]*(?:\}|$)/gi, blank).replace(/\[[^\]]*(?:\]|$)/g, blank).replace(/<\s*(?:tool_?)?call\b[^<>]*(?:>|$)|<\/?\s*tool[a-z_]*\s*(?:>|$)|<\/?[a-z_]{0,12}$/gi, blank).replace(/\b[a-z]+(?:_[a-z]+)+\s*(?:[({][^)}]*(?:[)}]|$))?/g, blank).replace(/^\s*(?:\||#{1,4}\s|:?-{3,}).*$/gm, blank);
     const out = [];
     let w = null;
     for (let i = 0; i < s.length; i++) {
