@@ -115,12 +115,17 @@ const Pay = {
     const l = S.history.filter(h => !h.trial && Date.now() - h.at < 28 * 864e5), days = l.length && Math.max(14, Math.min(28, (Date.now() - Math.min(...l.map(h => h.at))) / 864e5));
     return l.length > 1 && this.left > 0 ? Date.now() + this.left * days / l.length * 864e5 : 0;
   },
+  // the lessons that are the first to be over: how many, after which day, and is it near
+  over() {
+    const l = this.me ? this.me.list.filter(x => x.left && x.end).sort((a, b) => a.end - b.end) : [];
+    return l.length ? { at: l[0].end, n: l[0].left, near: l[0].end - Date.now() < 30 * 864e5 } : null;
+  },
   // the tile of the profile (me.js)
   tile0: {
     h: 'Уроки', top: () => Pay.me.list.length ? '<button type="button" data-act="pay-list">Покупки</button>' : '',
     html() {
-      const p = Pay.me, n = p.left, on = p.list.filter(x => x.left), all = on.reduce((k, x) => k + x.n - x.gone - x.hold, 0), last = Pay.until(), free = Pay.first;
-      const say = free ? 'Первый урок бесплатный, он идёт 10\u00a0минут' : n > 1 ? `${last ? `В\u00a0твоём темпе хватит до\u00a0${payDay(last)}. ` : ''}Уроки не\u00a0сгорают` : n ? `Пора пополнить${last ? `: урок закончится к\u00a0${payDay(last)}` : ', чтобы не\u00a0прерываться'}` : p.tail ? `Задания и\u00a0словарь открыты до\u00a0${payDay(p.tail)}` : p.had ? 'Задания и\u00a0словарь сохранены и\u00a0откроются сразу после оплаты' : `${Pay.money(p.offer[0].cost / p.offer[0].n)} за\u00a0урок, пакеты от\u00a0${p.offer[0].n}\u00a0уроков`;
+      const p = Pay.me, n = p.left, on = p.list.filter(x => x.left), all = on.reduce((k, x) => k + x.n - x.gone - x.hold - x.lost, 0), last = Pay.until(), free = Pay.first, end = Pay.over();
+      const say = free ? 'Первый урок бесплатный, он идёт 10\u00a0минут' : end && (end.near || last > end.at) ? `${end.n < n ? `${end.n} из\u00a0них ${nWord(end.n, 'сгорит', 'сгорят', 'сгорят')}` : n > 1 ? 'Сгорят' : 'Сгорит'} после\u00a0${payDay(end.at)}, успей пройти` : n > 1 ? [last && `В\u00a0твоём темпе хватит до\u00a0${payDay(last)}`, end && `Действуют до\u00a0${payDay(end.at)}`].filter(Boolean).join('. ') : n ? `Пора пополнить${last ? `: урок закончится к\u00a0${payDay(last)}` : ', чтобы не\u00a0прерываться'}${end ? `. Действует до\u00a0${payDay(end.at)}` : ''}` : p.tail ? `Задания и\u00a0словарь открыты до\u00a0${payDay(p.tail)}` : p.had ? 'Задания и\u00a0словарь сохранены и\u00a0откроются сразу после оплаты' : `${Pay.money(p.offer[0].cost / p.offer[0].n)} за\u00a0урок, пакеты от\u00a0${p.offer[0].n}\u00a0уроков`;
       return `<p class="mt-v"><b>${n}</b><span>${nWord(n, 'урок остался', 'урока осталось', 'уроков осталось')}</span></p>${n && all <= 24 ? `<p class="py-k" aria-hidden="true">${Array.from({ length: all }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</p>` : ''}<p class="mt-n">${say}</p>
         <button class="py-m${n < 2 ? ' on' : ''}" type="button" data-act="${free ? 'start' : 'pay-see'}"><span>${free ? 'Начать урок' : p.had ? 'Пополнить' : 'Выбрать уроки'}</span>${IC.arrow}</button>`;
     }
@@ -128,14 +133,14 @@ const Pay = {
   // the list of purchases, and the way to get the money back for what has not been held
   bills() {
     const row = x => {
-      const used = x.n - x.left - x.hold - x.gone, now = x.bank ? 'Оплату оспаривает банк' : x.gone === x.n ? 'Деньги возвращены' : [used && `${nWord(used, 'Пройден', 'Пройдено', 'Пройдено')}\u00a0${used}`, x.left && `${nWord(x.left, 'остался', 'осталось', 'осталось')}\u00a0${x.left}`, x.gone && `${nWord(x.gone, 'возвращён', 'возвращено', 'возвращено')}\u00a0${x.gone}`, x.hold && `возвращаем ${this.sum(x, x.hold)}`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase());
+      const used = x.n - x.left - x.hold - x.gone - x.lost, now = x.bank ? 'Оплату оспаривает банк' : x.gone === x.n ? 'Деньги возвращены' : [used && `${nWord(used, 'Пройден', 'Пройдено', 'Пройдено')}\u00a0${used}`, x.left && `${nWord(x.left, 'остался', 'осталось', 'осталось')}\u00a0${x.left}${x.end ? ` до\u00a0${payDay(x.end)}` : ''}`, x.lost && `${nWord(x.lost, 'сгорел', 'сгорело', 'сгорело')}\u00a0${x.lost}`, x.gone && `${nWord(x.gone, 'возвращён', 'возвращено', 'возвращено')}\u00a0${x.gone}`, x.hold && `возвращаем ${this.sum(x, x.hold)}`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase());
       return `<li><p><b>${x.n} ${LESSONS(x.n)}</b><b>${this.money(x.cost)}</b></p><p><span>${payDay(x.at)}</span><span>${now}</span></p>${x.back ? `<button type="button" data-act="pay-undo" data-v="${x.id}">Вернуть деньги<span>до\u00a0${payDay(x.till)}</span></button>` : ''}</li>`;
     };
     openVeil(`<div class="sheet chg py-b" role="dialog" aria-modal="true" aria-labelledby="shh"><header class="chg-t"><h3 id="shh">Покупки</h3><button class="ib" type="button" data-act="sheet-close" aria-label="Закрыть">${IC.x}</button></header><ul>${this.me.list.map(row).join('')}</ul><p class="py-f">За\u00a0непройденные уроки можно вернуть деньги в\u00a0течение 14\u00a0дней после покупки. Позже <a href="#contact">напиши нам</a>.</p></div>`);
   },
   // n: what is shown is what is sent; when a lesson has begun meanwhile, the server says so and it is asked once more
   undo(id, more = '') {
-    const x = this.me.list.find(x => x.id === id), used = x ? x.n - x.left - x.hold - x.gone : 0;
+    const x = this.me.list.find(x => x.id === id), used = x ? x.n - x.left - x.hold - x.gone - x.lost : 0;
     if (!x || !x.back) return this.bills();
     this.said = x.left;
     openVeil(sheet('alertdialog', `Вернуть ${this.sum(x, x.left)}?`, `${more}Это деньги за\u00a0${x.left} ${nWord(x.left, 'непройденный урок', 'непройденных урока', 'непройденных уроков')}, ${x.left > 1 ? 'они' : 'он'} сразу ${x.left > 1 ? 'исчезнут' : 'исчезнет'} со\u00a0счёта.${used ? ` За\u00a0${used > 1 ? 'пройденные' : 'пройденный'} деньги не\u00a0возвращаются.` : ''}`, `<button class="btn wide" type="button" data-act="pay-undo-yes" data-v="${x.id}">Отказаться и\u00a0вернуть деньги</button><button class="btn glass wide" type="button" data-act="sheet-close">Оставить уроки</button>`));
@@ -198,9 +203,9 @@ const Till = {
     const x = Pay.plan();
     const card = o => `<button class="py-o" type="button" role="radio" aria-checked="${o === x}" data-act="pay-pick" data-v="${o.id}"><span class="py-n">${o.n} ${LESSONS(o.n)}</span><b class="py-c">${Pay.money(o.cost)}</b></button>`;
     return `<div class="py" id="py"><div class="py-l" role="radiogroup" aria-label="Сколько уроков">${p.offer.map(card).join('')}</div>
-      <label class="py-y"><input type="checkbox" id="py-yes"${Pay.yes ? ' checked' : ''}><i aria-hidden="true">${IC.check}</i><span>Хочу начать сразу. Если передумаю за\u00a014\u00a0дней, вернут деньги за\u00a0непройденные уроки. Пройденный стоит ${Pay.money(x.cost / x.n)}. <a href="#terms">Условия</a></span></label>
+      <label class="py-y"><input type="checkbox" id="py-yes"${Pay.yes ? ' checked' : ''}><i aria-hidden="true">${IC.check}</i><span>Хочу начать сразу. 14\u00a0дней можно вернуть деньги за\u00a0непройденные уроки, пройденный стоит ${Pay.money(x.cost / x.n)}. Через ${p.term}\u00a0${nWord(p.term, 'месяц', 'месяца', 'месяцев')} остаток сгорит без возврата денег. <a href="#terms">Условия</a></span></label>
       <button class="en-go" id="py-go" type="button" data-act="pay-go"><span>Оплатить ${Pay.money(x.cost)}</span><i>${IC.arrow}</i></button>
-      <p class="py-p">${Pay.money(x.cost / x.n)} за\u00a0урок в\u00a0любом пакете. Спишется один раз, это не\u00a0подписка. Уроки не\u00a0сгорают, а\u00a0задания и\u00a0словарь открыты ещё 30\u00a0дней после последнего. Карту вводишь на\u00a0странице Stripe, к\u00a0нам она не\u00a0попадает.</p>
+      <p class="py-p">${Pay.money(x.cost / x.n)} за\u00a0урок в\u00a0любом пакете. Спишется один раз, это не\u00a0подписка. Что не\u00a0пройдено за\u00a0${p.term}\u00a0${nWord(p.term, 'месяц', 'месяца', 'месяцев')}, сгорает без возврата денег, мы напомним письмом заранее. Задания и\u00a0словарь открыты ещё 30\u00a0дней после последнего. Карту вводишь на\u00a0странице Stripe, к\u00a0нам она не\u00a0попадает.</p>
       <ul class="py-u">${['50\u00a0минут разговора один на\u00a0один', 'Домашнее задание с\u00a0проверкой', 'Словарь, повторение и\u00a0статистика'].map(t => `<li>${IC.check}<span>${t}</span></li>`).join('')}</ul></div>`;
   }
 };
@@ -213,7 +218,7 @@ const Won = {
   start() {}, html: () => '',
   light() {
     const p = Pay.me, x = this.x;
-    if (x && p) return { h: 'Оплата|прошла', a: `${x.n} ${LESSONS(x.n)} за\u00a0${Pay.money(x.cost)}. ${p.left > x.left ? `Всего у\u00a0тебя теперь ${p.left}` : 'Уже на\u00a0твоём счёте'}`, show: 'glass', glass: PAID_TICK, full: true, b: [{ x: 'Начать урок', act: 'start' }, { x: 'Мои уроки', act: 'cab', v: 'me' }] };
+    if (x && p) return { h: 'Оплата|прошла', a: `${x.n} ${LESSONS(x.n)} за\u00a0${Pay.money(x.cost)}. ${p.left > x.left ? `Всего у\u00a0тебя теперь ${p.left}` : x.end ? `Действуют до\u00a0${payDay(x.end)}` : 'Уже на\u00a0твоём счёте'}`, show: 'glass', glass: PAID_TICK, full: true, b: [{ x: 'Начать урок', act: 'start' }, { x: 'Мои уроки', act: 'cab', v: 'me' }] };
     if (this.late) return { h: 'Банк ещё|проверяет', a: 'Уроки появятся сами. Платить второй раз не\u00a0нужно', show: 'ball', full: true, b: [{ x: 'На\u00a0главную', act: 'cab', v: 'today' }] };
     return { h: 'Проверяю|оплату', a: 'Обычно это несколько секунд', show: 'ball', full: true, b: [] };
   },
