@@ -125,7 +125,7 @@ talk A: *Are* you Italian? | B: Yes, I *am*. | A: *Is* he Italian? | B: No, he *
 ? Are they busy? – No, they [aren't|isn't|not].=Они заняты? – Нет.
 # «Да» без сокращений
 not Yes, I'm. > Yes, I *am*.; Yes, she's. > Yes, she *is*.
-Короткое «да» держится на глаголе. А с «нет» сжимать можно: **No, he isn't**.
+Сжимать можно только с «нет»: **No, he isn't**.
 > Ответь «да» на каждый вопрос: Yes, I am. Yes, it is.
 ? Are you from here? – Yes, [I am|I are|am].=Ты отсюда? – Да.
 ? Is it far? – Yes, it [is|'s|are].=Это далеко? – Да.
