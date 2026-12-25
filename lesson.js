@@ -1668,6 +1668,7 @@ function runTool(L, name, a) {
       if (L.stage === 'test') return 'Not during the test: do not correct the student now.';
       const f = { said: str(a.said, 200), correct: str(a.correct, 200), note: str(a.note, 200) }, m = L.mistakes[L.mistakes.length - 1], card = { k: 'fix', ...f }, e = lastS(L);
       if (!f.correct || (m && !m.app && norm(m.correct) === norm(f.correct))) return 'It is already on the screen.';
+      if (f.said && !/[a-z]{2}/i.test(f.said)) return 'That was Russian, there is nothing to correct in it. Go on.';
       if (norm(f.said) === norm(f.correct) || /нет ошиб|без ошиб|вс[её] (?:отлично|верно|правильно|хорошо)/i.test(f.note)) return 'There is no mistake in it: say nothing about a mistake, praise it in a few words and go on.';
       // the app has written it down itself a moment ago
       L.mistakes = L.mistakes.filter(x => !(x.app && sameSlip(x, f)));

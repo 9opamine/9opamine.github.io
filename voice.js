@@ -38,6 +38,32 @@ function markGaps(words, task) {
     return;
   }
 }
+// Google drops the space inside a line now and then: «whyare you wearinga tie». Two or three words that stand side by side on a card
+// of the lesson and are written as one come apart again
+const cardLines = it => [it.prompt, it.answer, it.example, ...(it.lines || []), ...(it.options || [])].filter(x => typeof x === 'string').map(x => x.replace(/\*\*/g, '').replace(/^[A-Z][A-Za-z ]{1,20}:\s/, ''));
+function unglue(words, L) {
+  const it = L && L.on;
+  if (!L) return words;
+  const G = L.glue || (L.glue = { cards: new WeakSet(), m: new Map(), one: new Set() });
+  if (it && !G.cards.has(it)) {
+    G.cards.add(it);
+    for (const l of cardLines(it)) {
+      const ws = (l.match(/[A-Za-z]+(?:['’][a-z]+)?|[^A-Za-z\s]+/g) || []);
+      ws.forEach((w, i) => {
+        if (!/^[A-Za-z]/.test(w)) return;
+        G.one.add(w.toLowerCase());
+        for (let n = 2, p = [w]; n < 4 && /^[A-Za-z]/.test(ws[i + n - 1] || ''); n++) { p = [...p, ws[i + n - 1]]; const k = p.join('').toLowerCase(); if (k.length > 5) G.m.set(k, p.map(x => x.length)); }
+      });
+    }
+  }
+  if (!G.m.size) return words;
+  return words.flatMap(w => {
+    const m = /^([^A-Za-z]*)([A-Za-z'’]+)([^A-Za-z]*)$/.exec(w.x), k = m && m[2].toLowerCase(), cut = k && !G.one.has(k) && G.m.get(k);
+    if (!cut) return [w];
+    let at = 0;
+    return cut.map((n, i) => { const x = m[2].slice(at, at += n); return { ...w, x: (i ? '' : m[1]) + x + (i === cut.length - 1 ? m[3] : ''), i: w.i + (i ? at - n : 0) }; });
+  });
+}
 class Turn {
   constructor() {
     this.parts = [];      // { buf, off, dur, at, skip, src }: pieces of sound; off: their place in the turn, in seconds
@@ -87,7 +113,7 @@ class Turn {
       w.x += c;
     }
     for (const x of out) if (x.x.includes('_')) { x.gap = !/[\p{L}\p{N}]/u.test(x.x); x.x = x.gap ? '___' + x.x.replace(/_+/g, '') : x.x.replace(/_+/g, ''); }
-    this.words = out.filter(x => x.x);
+    this.words = unglue(out.filter(x => x.x), S.L);
     for (const x of this.tasks) markGaps(this.words, x);
     this.time();
   }
