@@ -1,11 +1,11 @@
 'use strict';
-// The words on the sheets of hw.js. New ones are looked at and listened to, then recognised, and in the end written from memory. The ones of
+// The words on the sheets of hw.js. New ones are looked at and listened to, then recognised, put together of letters, and in the end written from memory. The ones of
 // this day are written at once, in their own sentence when they have one. What had to be shown comes once more at the end.
 
 // ---------- the kinds ----------
 // New words. There is nothing to answer: they are said one after another, and the one that sounds stands in colour
 PAPER.meet = {
-  name: 'Новые слова', own: true, big: 1.42, btn: 'Понятно', redo: 'Послушать ещё раз',
+  name: 'Новые слова', own: true, btn: 'Понятно', redo: 'Послушать ещё раз',
   title: P => [P.T.ask, Say.no ? 'Прочитай вслух' : 'Послушай и\u00a0повтори вслух'],
   // the three forms of a verb stand in the columns in which they are written afterwards
   row: (w, i) => `<div class="hq hm" data-i="${i}"><button class="hm-b" type="button" data-act="hw-word" data-v="${i}" aria-label="Прослушать: ${esc(w.en)}"><b lang="en">${w.v ? [w.v.a, w.v.b, w.v.c].map(x => `<i>${esc(x)}</i>`).join('') : esc(w.en)}</b><span class="hm-t"><span>${txt(w.ru)}</span>${w.ex ? `<small lang="en">${exHTML(w.ex, w.en)}</small>` : ''}</span></button><button class="hm-k" type="button" data-act="hw-know" data-v="${i}">Уже знаю</button></div>`,
@@ -44,7 +44,6 @@ PAPER.meet = {
       el.insertAdjacentHTML('afterend', this.row(n, i));
       el.remove();
       this.wide(P);
-      P.fit();
       move(this.rowOf(P, i), [{ opacity: 0, transform: 'translate3d(28px,0,0)' }, { opacity: 1, transform: 'none' }], { duration: 460 });
       this.play(P, i, 300, true);
     };
@@ -54,16 +53,25 @@ PAPER.meet = {
 };
 // What a word means, or which word it is. A wrong choice is not lost: it says what it means itself
 PAPER.mean = {
-  ...pickOne, name: 'Значение', ask: 'Что это значит', big: 1.42, cls: 'hq-i',
+  ...pickOne, name: 'Значение', ask: 'Что это значит', cls: 'hq-i',
   html: q => `<p class="hq-s"${q.back ? `>${txt(q.ru)}` : ` lang="en">${sayLine(q.en)}`}</p>${hqOpts(q.o, !q.back)}`,
   test: L => ({ ok: L.v === L.q.r, i: L.v }),
   first: (L, x) => { const a = L.q.o[x.i], b = L.q.t[x.i], A = a[0].toUpperCase() + a.slice(1); return L.q.back ? `${A} – это «${b}».` : `«${A}» – это ${b}.`; },
   why: () => '',
   hints: pickOneOut
 };
+// A new word is put together of its letters, before it is written from memory. The letters can be typed as well
+PAPER.spell = {
+  ...PAPER.build, name: 'По буквам', ask: 'Собери слово', sec: 8, cls: 'hq-ab', sep: '',
+  bits: L => [...L.q.en],
+  type(L, x) { const b = L.X.find(b => !b.disabled && b.textContent.toLowerCase() === x.toLowerCase()); if (b) b.click(); },
+  erase(L) { const c = L.line.lastElementChild; if (c && !c.disabled) c.click(); }
+};
+// letters that do not stand right from the start
+const lettersOf = en => { const a = [...en]; let m = a; for (let i = 0; i < 9 && m.join('') === en; i++) m = mixUp(a); return m; };
 // An irregular verb: its second and third form
 PAPER.verbs = {
-  ...writeIt, exact: true, name: 'Три формы', ask: 'Впиши вторую и\u00a0третью форму', min: 3, cls: 'hq-v',
+  ...writeIt, exact: true, name: 'Три формы', ask: 'Впиши вторую и\u00a0третью форму', cls: 'hq-v',
   html: q => `<div class="hq-f"><p><b lang="en">${esc(q.v.a)}</b><span>${txt(q.ru)}</span></p>${['Вторая форма', 'Третья форма'].map(label => hfHTML({ line: true, max: 24, label })).join('')}</div>`,
   // be has two second forms: one of them is enough
   forms: x => { const l = x.split('/'); return l.length > 1 ? [...l, l.join(' '), l.join(', '), x] : l; },
@@ -81,7 +89,7 @@ PAPER.verbs = {
 };
 // A word is written into its own sentence. The right word in another form, or another word that would do there, is told of and does not count
 PAPER.fit = {
-  ...PAPER.form, exact: false, name: 'В предложении', ask: 'Впиши слово', sub: '', min: 3, mine: L => L.st === 'bad',
+  ...PAPER.form, exact: false, name: 'В предложении', ask: 'Впиши слово', sub: '', mine: L => L.st === 'bad',
   // what the word means is the question here, it stands there from the start
   html: q => `${hqEn(holeIn({ ...q, ru: '' }, hfHTML({ max: 60 })))}<p class="hq-r">${twoSaid(txt(q.ru))}</p>`,
   test(L) { const x = PAPER.form.test.call(this, L), q = L.q; return x.ok ? x : { ...x, near: wordForms(q.w.en).some(f => weigh(x.v, f).ok) ? 'Слово верное. Здесь нужна другая его форма.' : twinOf(x.v, { en: q.en, ru: q.ru }) }; }
@@ -98,7 +106,7 @@ function inOwn(w) {
   return wordPlace(z, w.en) || nWords(a + z) < 2 ? null : { a, en: m[2], z, ru: w.ru, w, tip: wordForms(w.en).some(x => norm(x) === norm(m[2])) ? '' : 'Слово стоит не в\u00a0начальной форме: её подсказывают соседи.' };
 }
 // The names of the rows. n: how many stand on the sheet, i: which one it is, of how many
-const NUM_OF = ['', 'одно', 'два', 'три', 'четыре', 'пять'], ONE_OF = { пара: 'одна', глагол: 'один' }, UP1 = x => x[0].toUpperCase() + x.slice(1);
+const NUM_OF = ['', 'одно', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь'], ONE_OF = { пара: 'одна', глагол: 'один' }, UP1 = x => x[0].toUpperCase() + x.slice(1);
 const countName = (n, W, i, of) => { const x = n === 1 ? ONE_OF[W] || NUM_OF[1] : W === 'пары' && n === 2 ? 'две' : NUM_OF[n]; return i === 0 ? UP1(`${x} ${W}`) : i === of - 1 && of > 2 && n > 1 ? `Последние ${x}` : `${['', 'Ещё', 'И\u00a0ещё', 'И\u00a0снова'][i] || 'Ещё'} ${x}`; };
 const wordsN = n => nWord(n, 'слово', 'слова', 'слов');
 // The words from memory. A phrase is put together, of a pair the second half is written, every other word that has a sentence is written into it.
@@ -111,7 +119,7 @@ function recall(list) {
     const s = by.own.length <= by.words.length ? inOwn(w) : null;
     if (s) by.own.push(s); else by.words.push(recallLine(w));
   }
-  const W = evenly(by.words, 4), O = evenly(by.own, 3), B = evenly(by.build, 2), H = evenly(by.half, 4), n = [W, O, B, H].filter(x => x.length).length;
+  const W = evenly(by.words, 8), O = evenly(by.own, 6), B = evenly(by.build, 4), H = evenly(by.half, 6), n = [W, O, B, H].filter(x => x.length).length;
   const put = (L, g, name, T, w) => L.map((q, i) => n > 1 ? { g, name, ...T, q } : { name: countName(q.length, w(q.length), i, L.length), ...T, q });
   const cut = n > 1 && W.length > 2 ? Math.ceil(W.length / 2) : W.length;
   return [
@@ -122,7 +130,7 @@ function recall(list) {
     ...put(W.slice(cut), 'mem2', 'Ещё слова', { k: 'words' }, wordsN)
   ];
 }
-const recallVerbs = list => evenly(mixUp(list), 4).map((q, i, L) => ({ k: 'verbs', name: countName(q.length, nWord(q.length, 'глагол', 'глагола', 'глаголов'), i, L.length), q: q.map(v => ({ v, ru: v.ru, en: v.a })) }));
+const recallVerbs = list => evenly(mixUp(list), 6).map((q, i, L) => ({ k: 'verbs', name: countName(q.length, nWord(q.length, 'глагол', 'глагола', 'глаголов'), i, L.length), q: q.map(v => ({ v, ru: v.ru, en: v.a })) }));
 // a question about a new word with two wrong answers of its set; back: from Russian
 function meanLine(w, s, back) {
   const k = back ? 'en' : 'ru', t = back ? 'ru' : 'en', no = wrongsOf(w, s, k), o = mixUp([w[k], ...no]);
@@ -136,7 +144,10 @@ function learnSheets(me, was = []) {
     const one = g.length === 1, W = nameSet(set, one ? 1 : 2), name = countName(g.length, nameSet(set, g.length), n, G.length);
     put('meet' + n, { k: 'meet', g: n, name, ask: set.verbs ? 'Запомни три формы' : `${!one ? 'Новые' : W === 'пара' ? 'Новая' : 'Новое'} ${W}`, q: g });
     if (set.verbs) put('verbs' + n, { k: 'verbs', g: n, name, q: mixUp(g).map(w => ({ v: w.v, ru: w.ru, en: w.a, w })) });
-    else put('mean' + n, { k: 'mean', g: n, name, once: true, ask: n % 2 ? 'Как это по-английски' : 'Что это значит', q: mixUp(g).map(w => meanLine(w, set, n % 2 === 1)) });
+    else {
+      put('mean' + n, { k: 'mean', g: n, name, once: true, ask: n % 2 ? 'Как это по-английски' : 'Что это значит', q: mixUp(g).map(w => meanLine(w, set, n % 2 === 1)) });
+      put('spell' + n, { k: 'spell', g: n, name, once: true, q: mixUp(g.filter(w => /^[a-z]{3,11}$/i.test(w.en))).map(w => ({ en: w.en, ru: w.ru, w: lettersOf(w.en), word: w })) });
+    }
   });
   if (set.verbs) return out;
   const short = mixUp(all.filter(w => w.en.length < 18 && w.ru.length < 24)).slice(0, 5);

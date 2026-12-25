@@ -75,7 +75,7 @@ const tipOf = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
 
 // ---------- a test on its sheets ----------
 // which sheet it is and how many lines stand on it at most; the hand does something else on each next one
-const SHEET = { pick: ['gap', 3], type: ['form', 4], build: ['build', 2], ear: ['ear', 2], spot: ['spot', 3] };
+const SHEET = { pick: ['gap', 8], type: ['form', 7], build: ['build', 5], ear: ['ear', 5], spot: ['spot', 6] };
 // a sentence of the bank with one of its wrong words in it, and where they stand
 function faultLine(x, bad) { const said = saidWith(x, bad), en = saidWith(x), from = said.slice(0, said.length - x.z.length - bad.length).split(' ').length - 1; return { said, en, at: [from, from + bad.split(' ').length, en.split(' ').slice(from, from + x.o[0].split(' ').length).join(' ')] }; }
 // mix: the same order whenever this test is opened
