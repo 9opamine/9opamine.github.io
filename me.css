@@ -181,16 +181,25 @@
 .mt [data-c=info]{padding-block:calc(9*var(--z))}
 .mt [data-c=info] .mt-u{margin-block:auto}
 
-/* the sign is made of glass by the graphics card, here it stands only until then; a photo has a rim of light */
-.me-0,.me-p{display:grid;place-items:center;border-radius:50%;color:#fff;transition:transform .45s var(--spring)}
-.me-0{width:min(calc(190*var(--z,1px)),84cqmin);height:min(calc(190*var(--z,1px)),84cqmin)}
-.me-0 svg{width:58%;height:58%}
-.me-0 b{font-size:calc(96*var(--z,1px));line-height:1;font-weight:600;letter-spacing:-.02em}
-.me-0>*{transition:opacity .4s}
-.gl .me-0>*{opacity:0}
-:is(.me-0,.me-p):active{transform:scale(.96)}
-.me-p{padding:5px;background:rgba(255,255,255,.34)}
-.me-p img{display:block;border-radius:50%;object-fit:cover}
+/* the picture in the ring of the day. A sign is made of glass by the graphics card, here it stands only until then */
+.me-0{position:relative;display:grid;place-items:center;width:min(calc(196*var(--z,1px)),94cqmin);height:min(calc(196*var(--z,1px)),94cqmin);border-radius:50%;color:#fff;transition:transform .45s var(--spring)}
+.me-0:active{transform:scale(.96)}
+.me-r{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.me-r circle{fill:none;stroke:rgb(255 255 255/.2);stroke-width:2.2}
+.me-r .on{stroke:#fff;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease),opacity .3s}
+.me-i{display:grid;place-items:center;width:100%;height:100%}
+.me-i svg{width:50%;height:50%}
+.me-i b{font-size:calc(92*var(--z,1px));line-height:1;font-weight:600;letter-spacing:-.02em}
+.me-i>:not(img){transition:opacity .4s}
+.gl .me-i>:not(img){opacity:0}
+.me-i img{display:block;width:88%;height:88%;border-radius:50%;object-fit:cover}
+/* three figures under the name */
+.me-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:#fff}
+.me-n li{position:relative;display:grid;justify-items:center;gap:calc(3*var(--z));min-width:0}
+.me-n li+li::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:rgb(255 255 255/.2)}
+.me-n b{font-size:calc(23*var(--z));line-height:1.1;font-weight:520;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.me-n small{font-size:.66em;font-weight:480;letter-spacing:-.02em;opacity:.72}
+.me-n span{font-size:calc(13.5*var(--z));line-height:1.2;letter-spacing:-.015em;color:rgb(255 255 255/.86);white-space:nowrap}
 /* the voice of the teacher is chosen under the words of the light */
 .mt-p{padding:0 calc(14*var(--z)) calc(14*var(--z))}
 .mt-p .en-s{width:100%}
@@ -210,23 +219,46 @@
 .av-s button:active{transform:scale(.9)}
 .av-s svg{position:relative;width:52%;height:52%}
 .av-s b{position:relative;font-size:21px;line-height:1;font-weight:600}
-.av-s .av-f svg{width:44%;height:44%;fill:none;stroke-width:2}
-.av-f img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
-.av-f[aria-pressed=true] img{inset:3.5px;width:calc(100% - 7px);height:calc(100% - 7px)}
-.av-f[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink)}
-.av-f:has(img)::before{display:none}
-.sheet.me-e{max-width:430px;padding:20px 24px 22px;text-align:left;gap:18px}
-.me-e .chg-t{margin-bottom:0}
-.me-ew{justify-self:center;width:112px;height:112px}
+.sheet.me-e{--eb:rgb(from var(--ink) r g b/calc(.06*var(--lk)));--es:none;--fc:var(--eb);max-width:430px;padding:20px 24px 22px;text-align:left;gap:14px;overflow:hidden auto}
+.me-e .chg-t{position:relative;z-index:1;margin-bottom:0}
+.me-ew{position:relative;justify-self:center;width:116px;height:116px;margin-top:2px}
 .me-ew .av{width:100%;height:100%;font-size:50px}
-.me-ef{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+/* its colours lie round it as a soft light */
+.me-el{position:absolute;inset:-26px;opacity:.5;filter:blur(38px) saturate(1.3);pointer-events:none}
+.me-el svg,.me-el b{visibility:hidden}
+.me-ep{position:relative;display:flex;justify-content:center;gap:8px}
+.me-e .me-ep .en-v{height:42px;padding:0 17px 0 14px;border-radius:21px;gap:8px;font-size:15.5px;white-space:nowrap}
+.me-e .me-ep .en-v svg{width:19px;height:19px}
+.me-e .me-my{padding-left:6px}
+.me-my img{width:30px;height:30px;border-radius:50%}
+.me-ef{position:relative}
 .me-ef label{display:grid;gap:3px;padding:11px 16px 10px;border-radius:19px;background:rgb(from var(--ink) r g b/calc(.055*var(--lk)))}
 .me-ef span{font-size:13px;line-height:1.2;letter-spacing:-.01em;color:var(--ink2)}
 .me-ef input{width:100%;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:19px;font-weight:480;letter-spacing:-.03em}
 .me-ef label:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
-.me-e .av-s{--k2:rgb(from var(--ink) r g b/calc(.06*var(--lk)))}
+.me-e .me-es{width:100%;height:46px;margin-top:2px}
+.me-es [aria-pressed=true]{color:var(--ink)}
+/* two parts of one height: one goes, the other comes */
+.me-eb{display:grid;align-items:center}
+.me-eb>*{grid-area:1/1;transition:opacity .3s,transform .5s var(--spring)}
+.me-eb>[inert]{opacity:0;pointer-events:none;transform:translate3d(18px,0,0)}
+.me-eb>.av-g[inert]{transform:translate3d(-18px,0,0)}
+.me-eg{display:grid;gap:14px}
+.av-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.av-g button{position:relative;aspect-ratio:1;border-radius:50%;background:var(--eb);transition:transform .45s var(--spring)}
+.av-g button:active{transform:scale(.92)}
+.av-g img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .45s var(--spring);animation:avIn .4s var(--ease) backwards}
+.av-g button::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;transform:scale(.86);transition:opacity .25s,transform .45s var(--spring)}
+.av-g [aria-pressed=true]::after{opacity:1;transform:none}
+.av-g [aria-pressed=true] img{transform:scale(.88)}
+@keyframes avIn{from{opacity:0;scale:.86}}
+.me-e .av-s{--k2:var(--eb);grid-template-columns:repeat(12,minmax(0,1fr))}
+.me-e .av-s button{grid-column:span 2}
+/* eleven signs: the second row stands in the middle */
+.me-e .av-s button:nth-child(7){grid-column:2/span 2}
 .me-e .btn{margin-top:4px}
-@media (max-height:640px){.me-ew{width:76px;height:76px}.me-ew .av{font-size:34px}.sheet.me-e{gap:12px;padding-top:14px}}
+.me-e[data-drop]{box-shadow:inset 0 0 0 3px var(--ink)}
+@media (max-height:720px){.me-ew{width:84px;height:84px}.me-ew .av{font-size:36px}.sheet.me-e{gap:12px;padding-top:14px}}
 
 /* ---------- the light among the tiles ---------- */
 .cab[data-s=me] .cb-me{box-shadow:0 0 0 2.5px var(--gd),0 0 0 5px var(--ink);transform:scale(.86)}
@@ -234,13 +266,15 @@
 .cab[data-s=me] .cb-p{position:relative;inset:auto;grid-area:light;width:auto;height:auto;min-height:calc(338*var(--z,1px));margin:0;padding:0;display:grid;grid-template:minmax(0,1fr) auto auto auto/minmax(0,1fr)}
 .cab[data-s=me] .cb-p>.en-p{border-radius:30px}
 .cab[data-s=me] .cb-o{margin:calc(20*var(--z,1px)) 0 0}
-.cab[data-s=me] .cb-q{justify-items:start;padding:0 calc(20*var(--z,1px)) calc(16*var(--z,1px));text-align:left}
+.cab[data-s=me] .cb-q{padding:0 calc(20*var(--z,1px)) calc(16*var(--z,1px))}
 .cab[data-s=me] .en-h{max-width:none;font-size:calc(30*var(--z,1px));line-height:1.08;letter-spacing:-.045em}
 .cab[data-s=me] .en-a{margin-top:calc(7*var(--z,1px));font-size:calc(15.5*var(--z,1px));line-height:1.35;text-wrap:pretty}
 .cab[data-s=me] .cb-b{padding:0 calc(8*var(--z,1px)) calc(8*var(--z,1px))}
 .cab[data-s=me] .cb-b:empty{display:none}
 .cab[data-s=me] .cb-b .en-go{--h:calc(54*var(--z,1px));--hh:calc(40*var(--z,1px));font-size:calc(16.5*var(--z,1px))}
-.cab[data-s=me] .me-p img{width:min(150px,56cqmin);height:min(150px,56cqmin)}
+.mt .me-n{padding:0 calc(8*var(--z)) calc(16*var(--z))}
+.mt[data-t=you] .cb-p{min-height:calc(424*var(--z))}
+.mt[data-t=you] .cb-q{padding-bottom:calc(14*var(--z))}
 .cab:not([data-w])[data-s=me]{padding-top:calc(var(--m) + var(--sat) + 48px)}
 .cab:not([data-w])[data-s=me]>.cb-p{position:absolute;visibility:hidden}
 .cab:not([data-w])[data-s=me] .cb-w{--fh:clamp(15.5px,5.2vw,26px);gap:clamp(12px,4.4vw,22px)}
@@ -258,7 +292,7 @@
 .cab[data-w][data-s=me] :is(.cb-w,#cb-main){width:min(100% - 12*var(--u),1480*var(--u))}
 .cab[data-w][data-s=me] .cb-m>.cb-i{z-index:1}
 .cab[data-w][data-s=me] .mt>.cb-p{z-index:2}
-.cab[data-w] :is(.mt-p,.me-0,.me-p){pointer-events:auto}
+.cab[data-w] :is(.mt-p,.me-0){pointer-events:auto}
 .cab[data-w] .mt{--z:var(--u);grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10*var(--u));min-height:calc(100dvh - 104*var(--u));padding-top:calc(4*var(--u));grid-template-rows:minmax(calc(236*var(--u)),1fr) minmax(calc(190*var(--u)),.8fr) auto;grid-template-areas:"light lv day" "light goal aim" "mem like like"}
 .cab[data-w] .mt[data-t=less]{grid-template-rows:repeat(3,auto);grid-template-areas:"pace light mix" "fix light firm" "cap tr ans"}
 .cab[data-w] .mt[data-t=look]{grid-template-rows:minmax(calc(300*var(--u)),1.3fr) minmax(calc(220*var(--u)),1fr);grid-template-areas:"theme theme light" "lit lit light"}
@@ -283,7 +317,10 @@
 .cab[data-w][data-s=me] .cb-b{justify-content:stretch;padding:0 calc(12*var(--u)) calc(12*var(--u))}
 .cab[data-w][data-s=me] .cb-b .en-go{--h:calc(62*var(--u));--hh:calc(46*var(--u));width:100%;font-size:calc(18*var(--u))}
 .cab[data-w] .mt-p{padding:0 calc(12*var(--u)) calc(12*var(--u))}
-.cab[data-w][data-s=me] .me-p img{width:min(calc(230*var(--u)),62cqmin);height:min(calc(230*var(--u)),62cqmin)}
+.cab[data-w] .me-0{width:min(calc(248*var(--u)),88cqmin);height:min(calc(248*var(--u)),88cqmin)}
+.cab[data-w] .mt .me-n{padding:0 calc(12*var(--u)) calc(22*var(--u))}
+.cab[data-w] .me-n b{font-size:calc(27*var(--u))}
+.cab[data-w] .me-n span{font-size:calc(15*var(--u))}
 /* a phone on its side */
 @media (min-width:560px) and (max-height:519px){.cab[data-w] .mt{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;--z:.92px;grid-template-areas:"light light" "lv day" "goal aim" "like like" "mem mem"}.cab[data-w] .mt[data-t=less]{grid-template-rows:none;grid-template-areas:"light light" "pace mix" "fix firm" "cap tr" "ans ans"}.cab[data-w] .mt[data-t=look]{grid-template-rows:none;grid-template-areas:"light light" "lit lit" "theme size"}.cab[data-w] .mt[data-t=acc]{grid-template-rows:none}.cab[data-w] .mt[data-t=acc] .cb-p{grid-area:1/1/2/3}.cab[data-w][data-s=me] .cb-p{min-height:min(200px,calc(100dvh - 82px))}.cab[data-w] .mt-t{padding:15px 17px 17px;border-radius:24px}}
 @media (hover:hover){.mt-h button:hover,.mt-q button:hover{color:var(--ink)}.mt-k button:hover{background:color-mix(in oklab,var(--ink) 9%,var(--card))}.mt-k [aria-pressed=true]:hover{background:var(--ink)}.mt-u :is(button,a):hover svg{transform:translate3d(4px,0,0);color:var(--ink)}.mt-l button:not(:disabled,[aria-pressed=true]):hover i{transform:scaleY(1.05)}.mt-m button:hover,.mt-z button:hover{color:var(--ink)}}

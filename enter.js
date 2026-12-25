@@ -124,7 +124,7 @@ const Enter = {
       <button class="en-b en-x ${Lit.on}" type="button" data-act="ent-x" aria-label="Закрыть">${IC.x}</button>
       <header class="en-t"><button class="en-b en-w" id="ent-w" type="button" data-act="ent-go" aria-label="Назад" hidden>${IC.chevL}</button><div class="en-c" id="ent-c"></div>${themeBtn('en-b')}</header>
       <div class="en-o ${Lit.on}" id="ent-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="en-y ${Lit.on}" id="ent-y" aria-hidden="true">${LOGO}</div>
-      <div class="en-q" id="ent-q"><h1 class="en-h" id="ent-h"></h1><p class="en-a" id="ent-s" role="status"></p><p class="en-tip" id="ent-tp" hidden><i>${MARKS.mail}</i><span>Письма нет? Проверь «Спам»</span></p></div>
+      <div class="en-q" id="ent-q"><h1 class="en-h" id="ent-h"></h1><p class="en-a" id="ent-s" role="status"></p><p class="en-tip" id="ent-tp" hidden>Если письма нет, загляни в\u00a0«Спам»</p></div>
       <form class="en-f" id="ent-m" novalidate><div class="en-g" id="ent-f"></div><div class="en-d" id="ent-b"></div></form>
       <p class="en-n" id="ent-nt"></p>
       <div class="veil fix" id="veil" hidden></div></div>`;
@@ -293,7 +293,7 @@ const Enter = {
   // Everything goes to its new place from where it was. Within a scene that is quick; from scene to scene the card itself changes
   // its place and its shape, the light flows under it, and all of it starts and stops softly together
   fly(was, far) {
-    const T = far ? { duration: 860, easing: 'cubic-bezier(.45,0,.1,1)' } : { duration: 560 }, at = {}, el = { q: $('#ent-q'), b: $('#ent-b'), go: $('#ent-go'), k: $('#ent-k'), c: $('#ent-c'), w: $('#ent-w'), x: $('.en-x'), th: $('.en-t .thb') };
+    const T = far ? { duration: 860, easing: 'cubic-bezier(.45,0,.1,1)' } : { duration: 560 }, at = {}, el = { q: $('#ent-q'), g: $('#ent-f'), b: $('#ent-b'), go: $('#ent-go'), k: $('#ent-k'), c: $('#ent-c'), w: $('#ent-w'), x: $('.en-x'), th: $('.en-t .thb') };
     for (const a of this.going || []) a.cancel();
     this.going = [];
     for (const k in el) at[k] = el[k] ? el[k].getBoundingClientRect() : null;
@@ -302,6 +302,8 @@ const Enter = {
     const shift = (k, dy) => { const a = was[k], z = at[k]; if (!some(a) || !some(z)) return; const dx = mid(a) - mid(z), y = dy(a, z); if (Math.abs(dx) + Math.abs(y) > 0.6) go(el[k], [{ transform: `translate3d(${dx}px,${y}px,0)` }, { transform: 'none' }]); };
     if (!far) shift('q', (a, z) => a.bottom - z.bottom);
     shift('b', (a, z) => a.top - z.top);
+    // the same two fields go on standing here, only higher or lower: they go along with the button
+    if (!far && this.old.f === 'both' && this.step.o.f === 'both') shift('g', (a, z) => a.top - z.top);
     for (const k of ['c', 'w', 'th', 'x']) if (some(was[k]) && some(at[k]) && Math.abs(mid(was[k]) - mid(at[k])) > 300 && k !== 'c') go(el[k], [{ opacity: 0 }, { opacity: 1 }], { duration: 480, delay: 320, fill: 'backwards' }); else shift(k, (a, z) => a.top - z.top);
     // the button and the scale keep their middle and change their width
     for (const [k, e] of [['go', el.go], ['c', el.c.firstElementChild]]) { const a = k === 'c' ? this.old.cw : was[k], z = k === 'c' ? e && e.getBoundingClientRect() : at[k]; if (e && some(a) && some(z) && Math.abs(a.width - z.width) > 1) go(e, [{ width: a.width + 'px', marginLeft: (z.width - a.width) / 2 + 'px' }, { width: z.width + 'px', marginLeft: '0px' }]); }
@@ -513,7 +515,7 @@ const Enter = {
     const run = this.run, w = $('#ent-j'), known = this.hello && this.hello.ways, h = await this.greet(), list = h.ways ? ['google', 'apple'].filter(k => h.ways[k]) : [];
     if (this.run !== run || !w.isConnected) return;
     if (list.length) {
-      w.innerHTML = list.map(k => `<button class="en-v" type="button" data-act="ent-way" data-v="${k}">${WAY_IC[k]}${k === 'apple' ? 'Apple' : 'Google'}</button>`).join('');
+      w.innerHTML = list.map(k => `<button class="en-v" type="button" data-act="ent-way" data-v="${k}">${WAY_IC[k]}${list.length > 1 ? '' : 'Продолжить с\u00a0'}${k === 'apple' ? 'Apple' : 'Google'}</button>`).join('');
       w.setAttribute('role', 'group');
       w.setAttribute('aria-label', 'Войти через');
       w.hidden = false;
@@ -582,10 +584,10 @@ const Enter = {
       const old = mode === 'in', lost = mode === 'lost';
       const a = await this.ask({
         f: 'both', fresh: !old, ways: !lost, v: { mail: this.mail, pass: this.pw }, tabs: lost ? '' : mode, back: lost ? 'in' : '',
-        h: old ? 'Продолжим|разговор' : lost ? 'Новый|пароль' : 'Начнём|разговор',
-        sub: note || (old ? 'Преподаватель помнит, на\u00a0чём вы остановились' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : 'Создай аккаунт, и\u00a0мы соберём план под\u00a0тебя'),
+        h: old ? 'Рады тебя|видеть' : lost ? 'Новый|пароль' : 'Первый урок|бесплатно',
+        sub: note || (old ? 'Войди, чтобы продолжить уроки' : lost ? 'Придумай другой, а\u00a0мы пришлём код для\u00a0подтверждения' : '10\u00a0минут с\u00a0преподавателем, карта не\u00a0нужна'),
         b: old ? 'Войти' : lost ? 'Получить код' : 'Создать аккаунт',
-        note: old ? 'На\u00a0новом устройстве попросим код из\u00a0письма' : lost ? '' : '<span class="en-n1">Первый урок бесплатный: 10\u00a0минут, без\u00a0карты</span><span class="en-n2">Продолжая, ты принимаешь <a href="#terms">условия</a> и\u00a0<a href="#privacy">обработку данных</a></span>',
+        note: old ? 'На\u00a0новом устройстве попросим код из\u00a0письма' : lost ? '' : '<span class="en-n2">Продолжая, ты принимаешь <a href="#terms">условия</a> и\u00a0<a href="#privacy">обработку данных</a></span>',
         check: async v => {
           if (!old) return [...v.pass].length < 8 ? { err: 'weak', why: 'short' } : this.letter(v.mail, v.pass);
           const r = await Acc.ask('password', { mail: v.mail, pass: v.pass, key: await Acc.key() });
@@ -674,7 +676,9 @@ const Enter = {
     if (this.run !== run) return;
     if (this.orb) this.orb.wait(false);
     if (!(await this.whole())) return;
-    // a new student is asked a few questions first
+    // Only a new account is asked a few questions first. Whoever had one already and left the questions in the middle would take them for
+    // a second registration; the same things can be told in the profile
+    if (!r.fresh && !S.met) { S.met = true; save(); }
     if (!S.met && !S.history.some(h => !h.trial)) return this.meet();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     this.home();
