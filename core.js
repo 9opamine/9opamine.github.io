@@ -7,13 +7,13 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('live.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { if (PREVIEW) return; try { localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }
 };
-const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme'];
+const KEEP = ['model', 'models', 'tmodel', 'tmodels', 'pmodels', 'packs', 'teacher', 'level', 'trial', 'answer', 'name', 'goal', 'aim', 'likes', 'met', 'know', 'own', 'wish', 'mix', 'history', 'parked', 'trSeen', 'notes', 'nid', 'dict', 'verbs', 'mem', 'past', 'days', 'ava', 'set', 'play', 'wgeo', 'winSeen', 'theme', 'gauge'];
 const arrOf = v => Array.isArray(v) ? v : [];
 // how the student wants the teacher and the app to be, and how they are as long as nothing is said
 const WAYS = { pace: 'norm', fix: 'now', firm: 'even', cap: 1, tr: 0, size: 'norm', calm: 0, day: 20, lit: 'blue', voice: 'm' };
 // S.teacher: there were four teachers once, a student of that time keeps the voice
 const wayOf = k => S.set && S.set[k] != null ? S.set[k] : k === 'voice' && /^(?:emma|mia)$/.test(S.teacher) ? 'f' : WAYS[k];
-const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', ''), level: store.get('level', '?'), goal: store.get('goal', ''), aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, screen: '', L: null, report: null };
+const S = { model: store.get('model', DEFAULT_MODEL), models: store.get('models', []), tmodel: store.get('tmodel', ''), tmodels: arrOf(store.get('tmodels', [])), pmodels: arrOf(store.get('pmodels', [])), packs: store.get('packs', null) || {}, answer: store.get('answer', 'auto'), teacher: store.get('teacher', ''), level: store.get('level', '?'), goal: store.get('goal', ''), aim: store.get('aim', ''), likes: arrOf(store.get('likes', [])), met: store.get('met', false), know: store.get('know', null) || {}, own: arrOf(store.get('own', [])), wish: store.get('wish', null), mix: Number(store.get('mix', 0)) || 0, trial: store.get('trial', store.get('level', '?') !== '?'), name: store.get('name', ''), history: store.get('history', []), parked: store.get('parked', []), trSeen: store.get('trSeen', false), ava: store.get('ava', '') || '', set: store.get('set', null) || {}, play: store.get('play', null) || {}, winSeen: store.get('winSeen', false), wgeo: store.get('wgeo', null), theme: store.get('theme', ''), notes: arrOf(store.get('notes', [])), nid: Number(store.get('nid', 0)) || 0, dict: arrOf(store.get('dict', [])), verbs: store.get('verbs', null) || {}, mem: store.get('mem', null) || { facts: [] }, past: arrOf(store.get('past', [])), days: store.get('days', null) || {}, gauge: store.get('gauge', null), screen: '', L: null, report: null };
 if (!Array.isArray(S.mem.facts)) S.mem.facts = [];
 // the former teacher counts only for somebody who has had lessons
 if (!S.met && !S.trial) S.teacher = '';
@@ -147,12 +147,12 @@ const keepCard = (c, gone, back) => {
 // results: "back" never returns into a lesson that is over, but it does return to what came out of it
 const Nav = {
   // the results have an address of their own for every lesson
-  paths: { home: '', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
+  paths: { home: '', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', gauge: '#level', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
     // p: the entry before this one is a page of ours as well
-    const over = from === name || /^(?:gate|call|test|theory|score)$/.test(from);
+    const over = from === name || /^(?:gate|call|test|theory|score)$/.test(from) || (from === 'gauge' && !Gauge.fin);
     try { history[over ? 'replaceState' : 'pushState']({ s: name, p: over ? (history.state || {}).p : 1 }, '', location.pathname + location.search + h); } catch {}
   },
   // What lay over a page is closed: the page it was opened on comes back, whichever it was; other() when there is none. The way
@@ -174,6 +174,7 @@ const Nav = {
     if (h === '#login' && !inside()) return void openEnter();
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#owner' && inside()) return void openOwner();
+    if (h === '#level') return void openGauge(!!S.gauge && !store.get('gz', null));
     if (/^#(?:privacy|terms|contact)$/.test(h)) return void openLegal(h.slice(1));
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
@@ -196,9 +197,27 @@ window.addEventListener('popstate', () => {
 });
 // the pages of a student have one frame; without it "home" is the main page
 const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score'];
-function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
+function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); if (S.screen === 'gauge' && name !== 'gauge') Gauge.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
 // a page of the site knows itself where it opens (the plan at the coming lesson); only the main page comes back where it was left
-function placeBy(own) { try { history.scrollRestoration = own ? 'manual' : 'auto'; } catch {} }
+function placeBy(own) { try { history.scrollRestoration = own || Fresh.on ? 'manual' : 'auto'; } catch {} }
+// The page was loaded anew by the button of the browser: it begins at its beginning, not where it was left
+const Fresh = {
+  on: false,
+  // reload, back_forward or navigate
+  way: ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type,
+  begin() {
+    if (PREVIEW || this.way !== 'reload') return;
+    this.on = true;
+    placeBy(true);
+    if (SECS.some(([id]) => '#' + id === location.hash)) try { history.replaceState(history.state, '', location.pathname + location.search); } catch {}
+    // some browsers put the page back when everything has arrived: once more to the top, if nobody has moved it by hand
+    let hand = false;
+    const mine = () => { hand = true; }, on = ['wheel', 'touchstart', 'keydown', 'pointerdown'], top = () => { if (!hand && window.scrollY) window.scrollTo({ top: 0, behavior: 'instant' }); };
+    for (const x of on) window.addEventListener(x, mine, { passive: true, capture: true });
+    const done = () => { top(); setTimeout(() => { top(); this.on = false; for (const x of on) window.removeEventListener(x, mine, { capture: true }); if (S.screen === 'home') placeBy(false); }, 700); };
+    if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
+  }
+};
 
 // ---------- light and dark ----------
 // until the student chooses, everything follows the device: the lesson looks as it does in the phone on the first page

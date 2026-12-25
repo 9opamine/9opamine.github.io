@@ -21,6 +21,7 @@ const Late = {
   run: src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); })
 };
 (() => {
+  Fresh.begin();
   // the sign that a slow line shows goes with the first page that is drawn
   const sign = $('#boot');
   if (sign) new MutationObserver((l, o) => { if (app.firstChild) { o.disconnect(); sign.remove(); } }).observe(app, { childList: true });
@@ -37,7 +38,8 @@ const Late = {
     const { act, v } = b.dataset;
     if (act === 'theme') Theme.flip(b); else if (LAND[act] && act !== 'shift') LAND[act](b, v, e); else { b.classList.add('wait'); Late.load().then(() => { b.classList.remove('wait'); if (b.isConnected) b.click(); }, () => b.classList.remove('wait')); }
   });
-  renderHome(false, !location.hash);
+  // who comes back to the page, comes back to the place, so all of it has to be here at once
+  renderHome(false, !location.hash && Fresh.way !== 'back_forward');
   // the pictures of the first screen go through the same thin pipe, so they are let through before the rest
   const pics = [...document.querySelectorAll('.dv-phone img')].map(x => x.decode().catch(() => {}));
   Promise.race([Promise.all(pics), new Promise(ok => setTimeout(ok, 1500))]).then(go);

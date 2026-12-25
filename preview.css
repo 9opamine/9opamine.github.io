@@ -18,3 +18,5 @@
 /* a sheet of the homework */
 .ph{position:fixed;inset:0;z-index:30;background:var(--bg);opacity:0;visibility:hidden;transform:translate3d(0,26px,0);transition:opacity .34s,transform .5s cubic-bezier(.22,1,.36,1),visibility .34s}
 .ph.on{opacity:1;visibility:visible;transform:none}
+/* the sheet of the notes: what lies under it is not made soft again in every frame */
+.pv-phone .drawer.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}

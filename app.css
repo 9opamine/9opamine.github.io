@@ -24,10 +24,10 @@
 [style*="--acc-l"]{--acc:var(--acc-l)}
 [data-theme=dark] [style*="--acc-l"],.dark[style*="--acc-l"],.dark [style*="--acc-l"]{--acc:var(--acc-d)}
 /* the other theme opens as a circle from the button */
-[data-vt]::view-transition-old(root),[data-vt]::view-transition-new(root){animation:none;mix-blend-mode:normal}
-[data-vt]::view-transition-old(root){z-index:0}
-[data-vt]::view-transition-new(root){z-index:1;clip-path:var(--vt0)}
-[data-vt] *{transition:none!important}
+[data-vt=theme]::view-transition-old(root),[data-vt=theme]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-vt=theme]::view-transition-old(root){z-index:0}
+[data-vt=theme]::view-transition-new(root){z-index:1;clip-path:var(--vt0)}
+[data-vt=theme] *{transition:none!important}
 @property --cut{syntax:"<length-percentage>";inherits:true;initial-value:0px}
 @property --snap{syntax:"<length>";inherits:true;initial-value:0px}
 @property --fade{syntax:"<length-percentage>";inherits:true;initial-value:8px}

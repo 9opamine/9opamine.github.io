@@ -13,7 +13,7 @@
 /* ---------- letters ---------- */
 .st{font-weight:500;letter-spacing:-.052em;line-height:1.03;font-feature-settings:"ss01"}
 @media (min-width:900px),(min-width:560px) and (max-height:500px){.st{text-wrap:balance}}
-.st .lit,.st .soft{display:block;font-weight:500}
+.st .loud,.st .soft{display:block;font-weight:500}
 .st .soft{color:var(--ink3)}
 .sw{display:inline-block;white-space:nowrap}
 .sw.plain{position:absolute;visibility:hidden}
@@ -74,7 +74,8 @@
 /* ---------- the lesson in a hand: the phone stands, the lines beside it change ---------- */
 /* what lies below the page has another colour at its end, see under() in land.js, so the page has its own */
 .land main{background:var(--bg)}
-.ln-tour{position:relative;height:calc(100lvh + var(--n)*84lvh)}
+/* the length of the walk does not depend on how many topics there are */
+.ln-tour{position:relative;height:436lvh}
 .ln-stage{position:sticky;top:0;height:100lvh;overflow:clip}
 .dv{position:absolute}
 .dv canvas,.dv-h{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -127,6 +128,7 @@
 /* a low screen: the device is cut by the edge, but it can be seen what is on it */
 @media (max-width:559px) and (max-height:560px){.dv-phone{--ph:max(100svh - 200px,360px)}}
 @media (min-width:900px),(min-width:560px) and (max-height:500px){
+.ln-tour{height:352lvh}
 .tx{right:auto;top:50%;width:calc(50% - 12px);transform:translate3d(0,calc(-50% + 34px),0)}
 .tx.up{transform:translate3d(0,calc(-50% - 34px),0)}
 .tx.on{transform:translate3d(0,-50%,0)}
@@ -219,12 +221,12 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .ray.gl .ray-h{display:none}
 .ray-w{position:absolute;z-index:1;inset:auto 0 calc(34% + 64*var(--s));width:min(calc(980*var(--s)),88vw);margin-inline:auto;text-align:center}
 .ray-w p[lang]{font-size:calc(46*var(--s));line-height:1.18;font-weight:440;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
-.ray-w i{display:inline-block;font-style:normal;opacity:0;transform:translate3d(0,.3em,0);transition:opacity .5s,transform .8s var(--ease)}
+.ray-w i{display:inline-block;font-style:normal;opacity:0;transform:translate3d(0,.3em,0);transition:opacity .32s,transform .6s var(--ease)}
 .ray-w i.on{opacity:1;transform:none}
 .ray-w b{font-weight:560}
 .ray-w s{color:var(--ink3);text-decoration-thickness:.055em}
-.ray-w p+p{margin-top:calc(16*var(--s));font-size:max(15px,calc(19*var(--s)));line-height:1.4;letter-spacing:-.02em;color:var(--ink2);opacity:0;transition:opacity .9s .25s}
-.ray-w.on p+p{opacity:1}
+.ray-w p+p{margin-top:calc(16*var(--s));font-size:max(15px,calc(19*var(--s)));line-height:1.4;letter-spacing:-.02em;color:var(--ink2);opacity:0;transform:translate3d(0,.3em,0);transition:opacity .5s,transform .7s var(--ease)}
+.ray-w.ru p+p{opacity:1;transform:none}
 .ray-w.go{opacity:0;transform:translate3d(0,calc(-16*var(--s)),0);transition:opacity .4s,transform .6s ease-in}
 
 /* ---------- who we are: a panel of living light, its words light up while the page moves ---------- */
@@ -392,13 +394,17 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .rd span{display:block;color:var(--ink);text-wrap:balance}
 .rd small{display:block;color:var(--ink3)}
 .rs-l li{position:relative;border-top:.5px solid var(--line)}.rs-l li:last-child{border-bottom:.5px solid var(--line)}
-/* all three are read at any time and stand still, only the light of the words goes from one to the next */
+/* the names are read at any time; what a page is for unfolds under the open one, as much as it folds under the last one, so the list
+   keeps its height */
 .rs-l button{display:block;width:100%;text-align:left;color:var(--ink);opacity:.4;transition:opacity .7s var(--ease)}
 .rs-l .on button{opacity:1}
 .rs-l b{display:block;font-weight:500;letter-spacing:-.036em}
-.rs-l span{display:block;line-height:1.42;letter-spacing:-.018em;text-wrap:pretty}
+.rs-l button>span{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--ease),opacity .3s}
+.rs-l .on button>span{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .8s var(--ease),opacity .6s .16s}
+.rs-l span span{display:block;overflow:hidden;min-height:0}
+.rs-l i{display:block;font-style:normal;line-height:1.42;letter-spacing:-.018em;text-wrap:pretty}
 /* how long the open one stays: its end calls the next (land.js) */
-.rs-l.run:not(.held) .on::after{content:"";position:absolute;left:0;right:0;bottom:-.5px;height:1.5px;border-radius:1px;background:var(--ink);transform-origin:0 50%;animation:rsRun 2.2s linear both}
+.rs-l.run:not(.held) .on::after{content:"";position:absolute;left:0;right:0;bottom:-.5px;height:1.5px;border-radius:1px;background:var(--ink);transform-origin:0 50%;animation:rsRun 4.6s linear both}
 @media (hover:hover){.rs-l.run:not(.held):hover .on::after{animation-play-state:paused}}
 @keyframes rsRun{from{transform:scaleX(0)}}
 .pc{display:grid}
@@ -418,8 +424,8 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .ln-mac .ln-w{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;min-height:calc(680*var(--s))}
 .rs{grid-column:8/-1}
 .ln-mac .sh{margin-bottom:calc(40*var(--s))}.ln-mac .sh .st{font-size:clamp(34px,min(3.8vw,8svh),130px)}
-.rs-l button{padding:calc(22*var(--s)) 0 calc(25*var(--s))}.rs-l b{font-size:calc(27*var(--s))}
-.rs-l span{margin-top:calc(7*var(--s));font-size:max(15px,calc(17.5*var(--s)))}
+.rs-l button{padding:calc(18*var(--s)) 0 calc(20*var(--s))}.rs-l b{font-size:calc(27*var(--s))}
+.rs-l i{padding-top:calc(7*var(--s));height:calc(2.84em + 7*var(--s));font-size:max(15px,calc(17.5*var(--s)))}
 .ln-price .sh{margin-bottom:calc(52*var(--s))}
 .pc{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:calc(12*var(--s))}
 .ln-faq .tps-m{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:calc(58*var(--s));font-size:max(15.5px,calc(17*var(--s)));font-weight:460;color:var(--ink2)}.ln-faq .tps-m svg{width:18px;height:18px}
@@ -442,7 +448,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .rd{column-gap:14px}.rd svg{height:36svh}.rd b{margin-top:12px;font-size:32px}.rd span{margin-top:6px;font-size:14px;line-height:1.3}.rd small{margin-top:4px;font-size:12.5px}
 .ln-mac .ln-w{min-height:86svh}.dv-mac{--mw:min(58vw,122svh);left:calc(57% - var(--mw))}
 .ln-mac .sh{margin-bottom:14px}.ln-mac .sh .st{font-size:min(3.6vw,30px)}
-.rs-l button{padding:9px 0 10px}.rs-l b{font-size:18px}.rs-l span{font-size:14px;line-height:1.35}
+.rs-l button{padding:7px 0 8px}.rs-l b{font-size:17px}.rs-l i{height:auto;font-size:13.5px;line-height:1.35}
 .ln-price .sh{margin-bottom:22px}
 .pc-a,.pc-b{height:max(270px,76svh);padding:20px 22px;border-radius:28px}
 .pc-a{grid-template-columns:minmax(0,1fr) minmax(0,34vw)}
@@ -489,3 +495,10 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 }
 /* the narrowest phones: the long word of our own column needs room */
 @media (max-width:349px){.vs{--b:62%;font-size:15px}.vs-h>b,.vs-k,.vs-r:not(.vs-h)>b{padding-left:16px}.vs-r:not(.vs-h)>b{padding-right:8px;font-size:16px}.vs-h>span,.vs-o{padding-left:14px}.vs-r+.vs-r::before{left:16px}}
+/* the first button leads down: the first screen leaves upwards, the price comes up from below, the bar stays (down() in land.js) */
+[data-vt=down] .ln-nav{view-transition-name:bar}
+[data-vt=down]::view-transition-old(root),[data-vt=down]::view-transition-new(root){mix-blend-mode:normal;animation:dnOut .34s cubic-bezier(.4,0,.8,.4) both}
+[data-vt=down]::view-transition-new(root){animation:dnIn .85s .3s cubic-bezier(.16,1,.3,1) both}
+[data-vt=down]::view-transition-group(bar){animation-duration:.5s}
+@keyframes dnOut{to{opacity:0;transform:translate3d(0,-16vh,0)}}
+@keyframes dnIn{from{opacity:0;transform:translate3d(0,34vh,0)}}

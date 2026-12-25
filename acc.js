@@ -166,7 +166,7 @@ const Acc = {
     if (whole) for (const [k, v] of Object.entries(S.know)) out.push(['know', k, v]);
     return out;
   },
-  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, ava: '', set: {}, packs: {}, answer: 'auto', teacher: '' }); },
+  empty() { Object.assign(S, { trial: false, level: '?', goal: '', name: '', aim: '', likes: [], met: false, know: {}, own: [], wish: null, mix: 0, history: [], parked: [], notes: [], nid: 0, dict: [], verbs: {}, mem: { facts: [] }, past: [], days: {}, play: {}, gauge: null, ava: '', set: {}, packs: {}, answer: 'auto', teacher: '' }); },
   sum(v) { const s = JSON.stringify(v === undefined ? null : v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); },
   // the server knows everything of this page already
   even() { return !this.how && this.things().every(([k, id, v]) => this.sums[k + '|' + id] === this.sum(v)); },
@@ -187,6 +187,7 @@ const Acc = {
       else if (kind === 'past') into(S.past, p => String(p.at) === id, v, true);
       // two devices on one day: both have counted from what they knew, the larger number is the later one
       else if (kind === 'day') { if (v === null) delete S.days[id]; else S.days[id] = v.map((x, i) => Math.max(x, (S.days[id] || [])[i] || 0)); }
+      else if (kind === 'gauge') S.gauge = v;
       else if (kind === 'less') into(S.history, h => String(h.at) === id, v, true);
     }
     S.dict.sort((a, b) => b.at - a.at);
@@ -197,7 +198,8 @@ const Acc = {
     S.history = S.history.slice(0, 20);
     S.nid = Math.max(S.nid || 0, 0, ...S.notes.map(n => n.id));
     renewKeys(S.know);
-    if (S.history.length || S.level !== '?') S.trial = true;
+    // a level found by the test does not mean that the first lesson has been had
+    if (S.history.length || (S.level !== '?' && !S.gauge)) S.trial = true;
   },
   // what is kept in the browser always comes from one tab as a whole: the things and what the server knows of them
   touch() { if (!this.s || PREVIEW) return; store.set('sums', this.sums); store.set('rev', this.rev); clearTimeout(this.t); this.t = setTimeout(() => this.sync(), 1200); },

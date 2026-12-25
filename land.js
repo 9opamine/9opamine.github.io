@@ -10,12 +10,12 @@ const TOUR = [
   ['talk', 'Живой разговор.', 'Преподаватель отвечает сразу, поддерживает тему и\u00a0даёт время подумать.', 'Преподаватель отвечает сразу'],
   ['theory', 'Теория оживает.', 'Глагол меняется прямо на\u00a0экране, пока преподаватель объясняет, и\u00a0сразу звучит в\u00a0разговоре.', 'Глагол меняется, пока его объясняют'],
   ['task', 'Разбор ошибок.', 'Преподаватель поправляет, объясняет почему и\u00a0тут же даёт задание: ответ сам встаёт на\u00a0место.', 'Поправит, объяснит и\u00a0проверит'],
-  ['home', 'Задание после урока.', '', 'Из\u00a0твоих ошибок, каждый раз новое']
+  ['scene', 'Сцены из\u00a0жизни.', 'Отель, врач, собеседование. Ты говоришь за\u00a0себя, преподаватель играет всех остальных.', 'Отель, врач, собеседование: по\u00a0ролям'],
+  ['notes', 'Конспект сам собой.', 'Правила, новые слова и\u00a0твои ошибки записываются, пока идёт разговор. Записывать ничего не\u00a0нужно.', 'Правила, слова и\u00a0ошибки уже записаны'],
+  ['home', 'Задание после урока.', 'Собрано из\u00a0твоих ошибок и\u00a0каждый раз новое. Ответ проверяется сразу, с\u00a0объяснением.', 'Из\u00a0твоих ошибок, каждый раз новое']
 ];
 // how the hand holds the phone at each of them (the poses of hand.js)
-const HOLD = { theory: 'rule', home: 'talk' };
-// on a computer the homework stands on the laptop further down
-const tourOf = h => h.wide ? TOUR.filter(x => x[2]) : TOUR;
+const HOLD = { theory: 'rule', scene: 'talk', notes: 'rule', home: 'talk' };
 const FIRST = [
   ['Знакомство', 'Расскажи, зачем тебе английский и что тебе интересно: на\u00a0этом построится твой план.'],
   ['Диагностика', 'Тест голосом: каждый вопрос подбирается по предыдущему ответу.'],
@@ -23,16 +23,18 @@ const FIRST = [
   ['Результат', 'Уровень, разбор ошибок и план под твою цель.']
 ];
 // who we are, in one breath, and three figures about it
-const WE = `${BRAND} – это ИИ-преподаватель английского. Звони, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
+const WE = `${BRAND} даёт каждому личного ИИ-преподавателя английского. Звони ему, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
 const THREE = [['50', 'минут разговора один\u00a0на\u00a0один'], ['24/7', 'без записи и\u00a0переносов'], ['$9', 'за\u00a0урок с\u00a0домашним заданием']];
-const WE_S = `${BRAND} – это ИИ-преподаватель английского. Звони, когда удобно: он услышит ошибку, объяснит её по-русски и\u00a0построит на\u00a0ней следующий урок.`;
+const WE_S = `${BRAND} даёт каждому личного ИИ-преподавателя английского. Звони, когда удобно: он услышит ошибку, объяснит её по-русски и\u00a0построит на\u00a0ней следующий урок.`;
 // the programme: what each level is about
 const ROAD = { A1: 'О себе, семье и\u00a0своём дне', A2: 'О\u00a0прошлом, планах и\u00a0поездках', B1: 'О\u00a0работе, новостях и\u00a0своём мнении', B2: 'Споры, переговоры и\u00a0юмор', C1: 'Тонкости, стиль и\u00a0беглая речь' };
-// between the lessons: a page of the student, its name here, what it is for
+// between the lessons: a page of the student, its name here, what it is for. The bright ones come first, the calm sheet is the last
 const REST = [
   ['today', 'Сегодня', 'Урок, задания и\u00a0слова дня на\u00a0одной странице: остаётся начать.'],
-  ['tasks', 'Задания', 'Домашнее задание из\u00a0твоих ошибок, каждый раз другое, с\u00a0разбором.'],
-  ['stats', 'Статистика', 'Время, навыки и\u00a0карта уроков: видно, что уже получается.']
+  ['plan', 'План', 'Весь путь по урокам: что пройдено, что дальше и\u00a0где остались пробелы.'],
+  ['stats', 'Статистика', 'Время, навыки и\u00a0карта уроков: видно, что уже получается.'],
+  ['words', 'Словарь', 'Слова с\u00a0уроков попадают сюда сами и\u00a0возвращаются, когда пора их\u00a0повторить.'],
+  ['tasks', 'Задания', 'Домашнее задание из\u00a0твоих ошибок, каждый раз другое, с\u00a0разбором.']
 ];
 // The comparison. What is said about the others is what they say about themselves, see the links under it (December 2026).
 // A star: here they are as good as we are, or better
@@ -80,7 +82,7 @@ function edges(tag, parts, cls = '', attrs = '') {
   const word = w => `<span class="sw">${[...w].map(c => { const k = Math.min(i, n - 1 - i); i++; return `<i style="--k:${k}">${esc(c)}</i>`; }).join('')}</span>`;
   // words with a hard space between them stay on one line
   const some = w => /\u00a0/.test(w) ? `<span class="nb">${w.split('\u00a0').map((y, j) => (j ? (i++, '\u00a0') : '') + word(y)).join('')}</span>` : word(w);
-  const html = parts.map(([x, soft]) => { const h = x.split(' ').map((w, j) => (j ? (i++, ' ') : '') + some(w)).join(''); i++; return `<span class="${soft ? 'soft' : 'lit'}">${h}</span>`; }).join(' ');
+  const html = parts.map(([x, soft]) => { const h = x.split(' ').map((w, j) => (j ? (i++, ' ') : '') + some(w)).join(''); i++; return `<span class="${soft ? 'soft' : 'loud'}">${h}</span>`; }).join(' ');
   return `<${tag} class="st ${cls}" ${attrs} aria-label="${esc(all.replace(/\u00a0/g, ' '))}"><span aria-hidden="true">${html}</span></${tag}>`;
 }
 // letters that stand apart lose their kerning: it is measured on the whole word and given back
@@ -290,7 +292,7 @@ class Laptop {
 // words beside the device and not over it: a computer, a tablet or a phone on its side. The same line is in land.css
 const roomy = () => window.innerWidth >= 900 || (window.innerWidth >= 560 && window.innerHeight <= 500);
 const homeNow = () => { const acc = inside(); return { acc, wide: roomy(), go: acc ? ['cab', 'today', 'Перейти к\u00a0урокам', 'К\u00a0урокам'] : ['start', '', 'Начать бесплатно', 'Начать'] }; };
-const goBtn = ({ go }, cls, x, arrow) => `<button class="btn ${cls}" data-act="${go[0]}"${go[1] ? ` data-v="${go[1]}"` : ''}><span>${x || go[2]}</span>${arrow ? IC.arrow : ''}</button>`;
+const goBtn = ({ go }, cls, x, arrow, act = go) => `<button class="btn ${cls}" data-act="${act[0]}"${act[1] ? ` data-v="${act[1]}"` : ''}><span>${x || go[2]}</span>${arrow ? IC.arrow : ''}</button>`;
 function navHTML(h) {
   const links = secs(h, true), { wide } = h, door = h.acc ? '' : 'Войти';
   return `<header class="ln-nav"><div class="ln-w ln-bar"><i class="ln-glass" aria-hidden="true"></i>
@@ -306,19 +308,20 @@ const PH = [330, 717];
 // a phone and a narrow window: lighter pictures, and no living page where it would be too heavy
 const small = () => window.innerWidth < 900 || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600);
 const deviceHTML = (w, h) => `<div class="dv dv-phone" aria-hidden="true"><div class="dv-s"><iframe title="" tabindex="-1" inert scrolling="no" style="width:${w}px;height:${h}px"></iframe><img class="dv-i" alt="" style="width:${w}px;height:${h}px"></div><canvas></canvas><img class="dv-h" alt="" src="img/hand-${small() ? 's' : 'a'}.webp?v=${VERSION}"></div>`;
+// The first button does not ask to sign up at once: it leads down to the first lesson and its price, and the door is there
 function heroHTML(h) {
-  const { wide } = h;
+  const { wide } = h, to = h.acc ? h.go : ['down', 'price'];
   if (!wide) return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.']], 'kin')}
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент</p>
-      <div class="cta rv">${goBtn(h, 'big')}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
+      <div class="cta rv">${goBtn(h, 'big', '', false, to)}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
   return `<div class="tx hero on" data-i="0">
       ${edges('h1', [['Заговори по-английски.'], ['Уверенно.', true]], 'kin')}
       <p class="rv"><span class="nb">ИИ-преподаватель</span>, которому можно позвонить в\u00a0любой момент.<span class="h-2"> 50\u00a0минут живого разговора, объяснения по-русски и\u00a0план под\u00a0тебя.</span></p>
-      <div class="cta rv">${goBtn(h, 'big', '', true)}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
+      <div class="cta rv">${goBtn(h, 'big', '', true, to)}${h.acc ? '' : '<small>Первый урок 10\u00a0минут, карта не\u00a0нужна</small>'}</div></div>`;
 }
-const tourHTML = h => `<section class="ln-tour" id="how" style="--n:${tourOf(h).length}"><div class="ln-stage">
-    <div class="ln-w ln-tx">${heroHTML(h)}${tourOf(h).map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
+const tourHTML = h => `<section class="ln-tour" id="how"><div class="ln-stage">
+    <div class="ln-w ln-tx">${heroHTML(h)}${TOUR.map(([, a, b, c], i) => `<div class="tx" data-i="${i + 1}"><h2>${a}</h2><p>${h.wide ? b : c}</p></div>`).join('')}
       <div class="ln-prog" data-act="tour">${progHTML('ln-p', 'Знакомство с уроком')}</div></div>
     ${deviceHTML(...PH)}<i class="ln-fade"></i></div></section>`;
 // who we are: the words light up one after another while the page moves. Not right after the walk through the lesson, which
@@ -360,7 +363,7 @@ function layers() {
     <ol class="ly-l">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol>`;
 }
 const macHTML = () => `<section class="ln-sec ln-mac" id="rest"><div class="ln-w"><div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="70vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><canvas class="dv-i"></canvas><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div>
-    <div class="rs"><header class="sh">${edges('h2', [['Между уроками'], ['всё уже собрано.', true]])}</header><ol class="rs-l rv">${REST.map(([, a, b], i) => `<li${i ? '' : ' class="on"'}><button data-act="rest" data-v="${i}" aria-pressed="${!i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol></div></div></section>`;
+    <div class="rs"><header class="sh">${edges('h2', [['Между уроками'], ['всё уже собрано.', true]])}</header><ol class="rs-l rv">${REST.map(([, a, b], i) => `<li${i ? '' : ' class="on"'}><button data-act="rest" data-v="${i}" aria-pressed="${!i}"><b>${a}</b><span><span><i>${b}</i></span></span></button></li>`).join('')}</ol></div></div></section>`;
 // The teacher: only he himself, and nothing to choose. What he is like is heard in what he says, one thing after another, and his light
 // moves with the voice. [what he says, the same in Russian]; <b> is the right form, <s> the wrong one
 const HE_SAYS = [
@@ -399,7 +402,7 @@ const linksHTML = h => {
     ['Поддержка', [['Вопросы и\u00a0ответы', '#faq', 'go', 'faq'], ['Написать нам', '#contact'], h.acc ? ['Мои уроки', '#today', 'cab', 'today'] : ['Войти', '#login', 'enter', 'in']]],
     ['Документы', [['Условия', '#terms'], ['Что мы храним', '#privacy']]]
   ];
-  return `<div class="ln-end"><div class="ln-w"><div class="le-a"><button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button><p>ИИ-преподаватель английского. Живой разговор, свой план и\u00a0разбор каждой ошибки.</p></div>
+  return `<div class="ln-end"><div class="ln-w"><div class="le-a"><button class="ln-logo" data-act="top" aria-label="${BRAND}, наверх">${LOGO}</button><p>Личный ИИ-преподаватель английского для\u00a0каждого. Живой разговор, свой план и\u00a0разбор каждой ошибки.</p></div>
     ${list.map(([t, l]) => `<nav aria-label="${t}"><b>${t}</b><ul>${l.map(([x, u, a, v]) => `<li><a href="${u}"${a ? ` data-act="${a}" data-v="${v}"` : ''}>${x}</a></li>`).join('')}</ul></nav>`).join('')}
     <p class="le-z"><span>© 2026 ${BRAND}</span></p></div></div>`;
 };
@@ -416,7 +419,7 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: tourOf(h), ny: 0, id: 0, last: 0, moved: 0, cur: null, step: 0, turn: -1, near: false, bar: -1, said: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], ball: null, heard: false, layer: -1, layT: 0, held: false, roomAt: 0, runs: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
+    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: TOUR, ny: 0, id: 0, last: 0, moved: 0, cur: null, step: 0, turn: -1, near: false, bar: -1, said: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], ball: null, heard: false, layer: -1, layT: 0, held: false, roomAt: 0, runs: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
@@ -513,8 +516,18 @@ const Land = {
     let busy = false;
     const goal = [p, this.lap ? Math.max(0, Math.min(1, (y + this.vh * 0.98 - this.m0) / (this.vh * 0.72))) : 0];
     if (!this.cur || calm) this.cur = goal.slice();
-    this.cur = this.cur.map((v, i) => { const d = goal[i] - v; if (Math.abs(d) < 0.0006) return goal[i]; busy = true; return v + d * (1 - Math.exp(-dt * 9)); });
-    const seen = !!this.phone && !Cover.rests() && y < this.y0 + this.len + this.vh, ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    const near = !!this.phone && y < this.y0 + this.len + this.vh, seen = near && !Cover.rests();
+    // One strong push may move the page past two or three topics. The page goes where it is pushed, nothing holds it, but the topics still
+    // come one after another, each long enough to be noticed. Who has gone on, does not wait for them
+    if (!near) this.cur[0] = p;
+    this.cur = this.cur.map((v, i) => {
+      const d = goal[i] - v, gap = Math.abs(d);
+      if (gap < 0.0006) return goal[i];
+      busy = true;
+      const most = i ? 9 : y > this.y0 + this.len + this.vh * 0.2 ? 9 : v < 1 ? 2.4 : 1.15 + Math.max(0, gap - 1.5) * 1.2;
+      return v + Math.sign(d) * Math.min(gap * (1 - Math.exp(-dt * 9)), most * dt);
+    });
+    const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     if (seen) {
       const turn = ease((this.cur[0] - 0.06) / 0.86), q = this.cur[0] / N;
       if (turn !== this.turn) { this.turn = turn; for (const x of [this.phone.el, this.hero]) x.style.setProperty('--turn', turn.toFixed(4)); }
@@ -526,7 +539,7 @@ const Land = {
       const at = calm ? (this.cur[0] < 0.5 ? 0 : 1) : this.cur[0] < 1 ? turn : Math.floor(this.cur[0]) + between(this.cur[0] % 1);
       this.phone.draw(at * free, { yaw: this.look[0], pitch: this.look[1], calm: this.lite ? CALM : 1 });
       if (this.prog && Math.abs(q - this.q) > 0.0008) this.prog.style.setProperty('--p', (this.q = q).toFixed(4));
-      const s = Math.round(p);
+      const s = Math.round(this.cur[0]);
       if (s !== this.step) this.show(s);
     }
     if (this.phone) this.phone.play(this.step ? this.steps[this.step - 1][0] : 'talk', seen);
@@ -637,7 +650,7 @@ const Land = {
     this.hush();
     const box = $('.ray'), was = box && box.querySelector('.ray-w:not(.go)'), calm = calmMotion();
     if (!was || !this.heard) return;
-    if (calm) { was.classList.add('on'); for (const x of was.querySelectorAll('i')) x.classList.add('on'); return; }
+    if (calm) { was.classList.add('on', 'ru'); for (const x of was.querySelectorAll('i')) x.classList.add('on'); return; }
     let w = was;
     this.said = (this.said + 1) % HE_SAYS.length;
     if (was.classList.contains('on')) {
@@ -646,14 +659,15 @@ const Land = {
       was.classList.add('go');
       setTimeout(() => was.remove(), 700);
     }
-    let s = 0.55;
-    const beats = [...w.querySelectorAll('i')].map((x, j) => { const y = x.textContent, a = s, d = 0.13 + 0.05 * y.length; s += d + (/[.?!]$/.test(y) ? 0.42 : /,$/.test(y) ? 0.2 : 0.03); return [x, a, d, 0.62 + 0.38 * Math.abs(Math.sin(j * 2.4 + y.length))]; });
+    let s = 0.35;
+    const beats = [...w.querySelectorAll('i')].map((x, j) => { const y = x.textContent, a = s, d = 0.075 + 0.034 * y.length; s += d + (/[.?!]$/.test(y) ? 0.26 : /,$/.test(y) ? 0.12 : 0.02); return [x, a, d, 0.62 + 0.38 * Math.abs(Math.sin(j * 2.4 + y.length))]; });
     const begin = performance.now(), step = now => {
       const a = (now - begin) / 1000, o = this.ball, b = beats.find(b => a >= b[1] && a < b[1] + b[2]);
-      if (a > 0.3) w.classList.add('on');
+      if (a > 0.2) w.classList.add('on');
       for (const x of beats) if (a >= x[1] && !x[0].classList.contains('on')) { x[0].classList.add('on'); if (o && o.ok && x[0].firstElementChild && x[0].firstElementChild.localName === 'b') o.flash('near'); }
-      if (o && o.ok) o.set(a > 0.3 && a < s ? 'talk' : 'idle', b ? b[3] * (0.4 + 0.6 * Math.sin((a - b[1]) / b[2] * Math.PI)) : 0);
-      if (a < s) this.sayId = requestAnimationFrame(step); else this.sayT = setTimeout(() => this.say(), 2500);
+      if (o && o.ok) o.set(a > 0.2 && a < s ? 'talk' : 'idle', b ? b[3] * (0.4 + 0.6 * Math.sin((a - b[1]) / b[2] * Math.PI)) : 0);
+      // what it means comes when he has said it, and stays as long as it takes to read
+      if (a < s) this.sayId = requestAnimationFrame(step); else { w.classList.add('ru'); this.sayT = setTimeout(() => this.say(), 1500 + 34 * w.lastElementChild.textContent.length); }
     };
     this.sayId = requestAnimationFrame(step);
   },
@@ -710,6 +724,23 @@ const LAND = {
     const el = document.getElementById(v), m = $('#ln-menu');
     if (m) LAND.menu(null, null, null, false);
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + (v === 'how' ? Land.len / Land.steps.length : -6), behavior: calmMotion() ? 'auto' : 'smooth' });
+  },
+  // Far down in one movement: the first screen leaves upwards and the place itself comes up from below. The page between them is not
+  // run through, and nothing on it is woken for a moment
+  down(b, v, e) {
+    const el = document.getElementById(v), r = document.documentElement, calm = calmMotion();
+    if (!el || r.dataset.vt) return;
+    // all of it in the middle of the screen, or the card with its button from the top down: the button is always seen
+    // all of it in the middle of the screen, or the card with its button from the top down: the button is always seen. Places without the
+    // movement with which the parts appear
+    const card = el.querySelector('.pc') || el, btn = card.querySelector('.btn') || card, at = x => { let t = 0; for (; x; x = x.offsetParent) t += x.offsetTop; return t; }, go = how => {
+      const up = at(el) + parseFloat(getComputedStyle(el).paddingTop), c = at(card), low = Land.slim ? btn : card, all = at(low) + low.offsetHeight - up, H = window.innerHeight, gap = Land.slim ? 20 : 84;
+      window.scrollTo({ top: Math.round(all + gap + 10 < H ? up - Math.max(gap, (H - all) / 2) : c - (Land.slim ? 12 : 84)), behavior: how });
+    };
+    const end = () => { delete r.dataset.vt; if (e && !e.detail) { const x = el.querySelector('.btn'); if (x) x.focus({ preventScroll: true }); } };
+    if (calm || !document.startViewTransition) { go(calm ? 'instant' : 'smooth'); return end(); }
+    r.dataset.vt = 'down';
+    try { document.startViewTransition(() => go('instant')).finished.then(end, end); } catch { go('smooth'); end(); }
   },
   tour(b, v, e) { const r = b.getBoundingClientRect(), n = Land.steps.length, k = Math.max(1, Math.min(n, Math.ceil((e.clientX - r.left) / r.width * n))); window.scrollTo({ top: Land.y0 + Land.len * k / n, behavior: calmMotion() ? 'auto' : 'smooth' }); },
   menu(b, v, e, on = $('#ln-menu').hidden) {
