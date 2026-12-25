@@ -64,6 +64,57 @@ function unglue(words, L) {
     return cut.map((n, i) => { const x = m[2].slice(at, at += n); return { ...w, x: (i ? '' : m[1]) + x + (i === cut.length - 1 ? m[3] : ''), i: w.i + (i ? at - n : 0) }; });
   });
 }
+// A short phrase may come twice in the sound and once in the words. Then it lasts far longer than its words do, has a quiet place in
+// the middle, and what stands on the two sides of it sounds alike. The second where the repeat begins, or 0
+function saidTwice(x, rate, letters) {
+  const h = Math.round(rate * 0.02), r = [];
+  for (let i = 0; i + h <= x.length; i += h) { let q = 0; for (let k = i; k < i + h; k++) q += x[k] * x[k]; r.push(Math.sqrt(q / h)); }
+  const loud = v => v > 0.0076;
+  let a = r.findIndex(loud), b = r.length;
+  while (b > a && !loud(r[b - 1])) b--;
+  const sec = (b - a) * 0.02;
+  if (a < 0 || letters < 6 || letters > 60 || sec < 1.2 || sec > 7 || letters / sec > 7) return 0;
+  // what a stretch sounds like: sixteen bands of its spectrum, every 15 ms
+  const N = 1024, len = Math.round(rate * 0.025), hop = Math.round(rate * 0.015), ed = Array.from({ length: 17 }, (_, i) => 150 * (6500 / 150) ** (i / 16));
+  const look = (from, to) => {
+    const F = [];
+    for (let i = from; i < to - len; i += hop) {
+      const re = new Float64Array(N), im = new Float64Array(N), p = new Array(16).fill(1e-3);
+      for (let k = 0; k < len; k++) re[k] = x[i + k] * (0.5 - 0.5 * Math.cos(2 * Math.PI * k / (len - 1)));
+      for (let k = 1, j = 0; k < N; k++) { let bit = N >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (k < j) { const t = re[k]; re[k] = re[j]; re[j] = t; } }
+      for (let m = 2; m <= N; m <<= 1) for (let k = 0; k < m / 2; k++) {
+        const c = Math.cos(2 * Math.PI * k / m), d = -Math.sin(2 * Math.PI * k / m);
+        for (let o = k; o < N; o += m) { const e = o + m / 2, u = re[e] * c - im[e] * d, v = re[e] * d + im[e] * c; re[e] = re[o] - u; im[e] = im[o] - v; re[o] += u; im[o] += v; }
+      }
+      for (let k = 1; k < N / 2; k++) { const f = k * rate / N, q = f < ed[0] ? -1 : ed.findIndex(e => e > f) - 1; if (q >= 0) p[q] += re[k] * re[k] + im[k] * im[k]; }
+      F.push(p.map(Math.log));
+    }
+    const mid = F.length ? F[0].map((_, q) => F.reduce((s, f) => s + f[q], 0) / F.length) : [];
+    const all = F.flat(), m = all.reduce((s, v) => s + v, 0) / all.length, dev = Math.sqrt(all.reduce((s, v) => s + (v - m) ** 2, 0) / all.length) || 1;
+    return F.map(f => f.map((v, q) => (v - mid[q]) / dev));
+  };
+  // how far apart two stretches are when each may be said a little slower here and there
+  const far = (A, B) => {
+    let was = new Array(B.length + 1).fill(Infinity);
+    was[0] = 0;
+    for (const f of A) {
+      const now = [Infinity];
+      for (let j = 1; j <= B.length; j++) { let q = 0; for (let k = 0; k < 16; k++) q += (f[k] - B[j - 1][k]) ** 2; now[j] = Math.sqrt(q / 16) + Math.min(was[j], now[j - 1], was[j - 1]); }
+      was = now;
+    }
+    return was[B.length] / (A.length + B.length);
+  };
+  let best = 0.38, at = 0;
+  for (let i = a; i < b; i++) {
+    if (loud(r[i])) continue;
+    let j = i;
+    while (!loud(r[j])) j++;
+    const one = i - a, two = b - j;
+    if (j - i >= 4 && one / two > 0.6 && one / two < 1.7) { const d = far(look(a * h, i * h), look(j * h, b * h)); if (d < best) { best = d; at = (i + Math.min(4, j - i)) * 0.02; } }
+    i = j;
+  }
+  return at;
+}
 class Turn {
   constructor() {
     this.parts = [];      // { buf, off, dur, at, skip, src }: pieces of sound; off: their place in the turn, in seconds
@@ -264,6 +315,21 @@ const Snd = {
     const w = turn.words.filter(x => x.t < t), end = w.length ? w[w.length - 1].i + w[w.length - 1].x.length : 0;
     turn.raw = turn.raw.slice(0, end) + (end ? ' ' : '');
     turn.marks = turn.marks.filter(m => m.i < end || !m.i);
+    turn.read();
+  },
+  // a phrase that came twice in the sound: the second one is not heard, the words stay as they are
+  once(turn) {
+    const say = turn.raw.slice(turn.gen).trim(), P = turn.parts.filter(p => p.off >= turn.genAt - 0.001);
+    if (!P.length || turn.state === 'cut' || say.length > 60 || !/[.!?…]$/.test(say) || turn.len - turn.genAt > 8) return;
+    const rate = P[0].buf.sampleRate, x = new Float32Array(P.reduce((s, p) => s + p.buf.length, 0));
+    let o = 0;
+    for (const p of P) { x.set(p.buf.getChannelData(0), o); o += p.buf.length; }
+    const to = saidTwice(x, rate, say.length), t = turn.genAt + to;
+    if (!to || this.at(turn) > t - 0.1) return;
+    const { raw, marks } = turn;
+    this.trim(turn, t);
+    turn.raw = raw;
+    turn.marks = marks.map(m => ({ i: m.i, t: Math.min(m.t, t) }));
     turn.read();
   },
   // quieter while the page makes sure that the student has begun to speak
