@@ -6,7 +6,7 @@ theory('C1', `
 vs помощник: *Have* you eaten? | I *haven't* a clue.; главный глагол: *Do* you *have* time? | We *don't have* lunch here.
 **Haven't a clue, haven't the foggiest** – редкие случаи, где главный **have** обходится без **do**.
 > Спроси о завтраке и о машине: где нужен do?
-? What time [do you have|have you|have you got] lunch as a rule?=Во сколько вы обычно обедаете?
+? What time [do you have|have you|you have] lunch as a rule?=Во сколько вы обычно обедаете?
 ? What was that noise? – I haven't [a clue|clue|idea].=Что это за шум? – Понятия не имею.
 # Have to, have got to, had better
 turn правило, распорядок > I *have to* wear a tie; срочно, лично > I*'ve got to* run; иначе хуже > I*'d better* go
@@ -20,7 +20,7 @@ turn починили по заказу > had it *fixed*; велеть помо�
 ? I'll have the driver [pick|to pick|picked] you up at six.=Водитель заберёт вас в шесть, я распоряжусь.
 # I won't have it
 order I *will not allow* it. > I [won't have] it!
-= Не допущу этого. Не потерплю!
+= Я этого не допущу. Я этого не потерплю!
 **Won't have** + человек + **-ing**: чужое поведение, которому конец.
 > Установи три правила для гостей твоего дома.
 ? I won't have you [speaking|speak to|to speak] to your mother like that.=Не позволю так разговаривать с матерью.
@@ -82,7 +82,7 @@ parts No sooner: едва; had we sat down: инверсия; than: как; the 
 turn сделав > *having finished*, …; рад, что уже > glad *to have met* you; отрицал, что > denied *having seen* it; к тому времени > *will have gone*
 Смысл один: «раньше той точки, о которой речь».
 > Скажи, чему ты рад и о чём жалеешь, с to have.
-? I'm honoured [to have worked|having work|to had worked] with her.=Работа с ней была честью.
+? I'm honoured [to have worked|having work|to had worked] with her.=Для меня честь, что мы с ней работали вместе.
 ? By the time help comes, the ship will [have sunk|sink already|had sunk].=К приходу помощи корабль уже утонет.
 # Где легко ошибиться
 not It's the first time I see snow. > It's the first time I*'ve seen* snow.; No sooner I had sat … > No sooner *had I* sat …; since I have moved > since I *moved*
@@ -102,8 +102,8 @@ order She explained it *clearly*. > She [clearly] explained it.
 vs still not: I *still don't* know. | до сих пор не знаю; not still: You're *not still* here? | неужели ещё здесь
 **I don't really like it** – не очень, **I really don't like it** – терпеть не могу.
 > Скажи мягкое «не очень» и твёрдое «совсем не».
-? I [really don't|don't really|really not] like him. In fact, I hate him.=Он мне совсем не нравится. Честно говоря, ненавижу.
-? I [don't really|not really|really not] like the colour, but it'll do.=Цвет мне не очень нравится, но сойдёт.
+? I [really don't|really not|not real] like him. In fact, I hate him.=Он мне совсем не нравится. Честно говоря, ненавижу.
+? I [don't really|not really|doesn't really] mind the noise. It's a little annoying, that's all.=Шум мне не особо мешает. Чуть раздражает, и всё.
 # Только – кого именно
 turn только он видел > *only he* saw it; он только видел > he *only saw* it; видел только её > he saw *only her*; лишь вчера > he saw it *only yesterday*
 В речи **only** часто стоит у глагола, а смысл показывает ударение.
@@ -163,13 +163,13 @@ order *His calmness* surprises me. > [What surprises me is] his calmness.
 # The reason why, the place where
 turn причина > *The reason why* I left was the noise.; место > *The place where* it works is Japan.; день > *The day* I'll never forget *is* my first.; единственное > *The only thing* I regret *is* time.
 > Скажи о своей жизни четыре такие фразы.
-? The reason I'm calling [is that|is because of|that is] I need advice.=Дело вот в чём: мне нужен совет.
+? The reason I'm calling [is that|is because of|that is] I need advice.=Я звоню, потому что мне нужен совет.
 # It was not until …
 order He *didn't call until Friday*. > [It wasn't until Friday that] he called.
 = Он не звонил до пятницы. Только в пятницу он наконец позвонил.
 **It was** подсвечивает любую деталь: лицо, день, причину.
 > Скажи, что стало ясно слишком поздно: It wasn't until …
-? It wasn't until I left home [that|when|then] I learned to cook.=Готовить пришлось научиться, лишь когда дом остался позади.
+? It wasn't until we left home [that|when|then] we learned to cook.=Только уехав из дома, мы научились готовить.
 q Начни с It was: The silence frightened her.=It was the silence that frightened her.
 # Наоборот: рыба вперёд
 vs обычно: *What I want is* peace.; наоборот: Peace *is what I want*. | A rest *is all I need*. | This *is where we met*.
@@ -216,13 +216,13 @@ x Such great was the demand that they sold out.=So great was the demand that the
 turn спокойно > it's time *to go*; с упрёком > it's time you *went*; давно пора > it's *high time* you *went*; самое время > it's *about time*!
 Прошедшее показывает: ещё не сделано, а надо бы.
 > Скажи, что давно пора сделать правительству, соседу, тебе.
-? It's high time they [repaired|repair|will repair] this road.=Давно пора починить эту дорогу.
+? It's high time they [repaired|repairs|will repair] this road.=Давно пора починить эту дорогу.
 # Предпочёл бы, чтобы другой
 vs сейчас, потом: I'd rather you *stayed*. | I'd sooner you *didn't*.; раньше: I'd rather you *had told* me. | а теперь поздно
 Официальный вариант: **I would prefer it if you didn't**.
 > Скажи коллеге, что стоило обсудить это заранее.
-? I'd rather you [hadn't mentioned|didn't mentioned|haven't mentioned] it at dinner last night.=Лучше бы об этом вчера за ужином не вспоминали.
-? I'd prefer [it if|that if|when it] you knocked.=Лучше бы сначала стучали.
+? I'd rather you [hadn't mentioned|didn't mentioned|haven't mentioned] it at dinner last night.=Лучше бы вы не говорили об этом вчера за ужином.
+? I'd prefer [it if|that if|when it] you knocked.=Мне бы хотелось, чтобы вы стучали.
 # Как будто
 vs похоже на правду: He walks as if he *is* hurt.; игра или сравнение: He walks as if he *were* king. | It was as if time *had stopped*.
 > Опиши важного гостя и странную тишину.
@@ -231,7 +231,7 @@ vs похоже на правду: He walks as if he *is* hurt.; игра или
 turn допустим > *Suppose* he *refused*?; вот бы > *If only* it *were* true!; можно подумать > *Anyone would think* he *was* ill!
 > Возмутись соседом: Anyone would think you …
 ? [Suppose|Wish|As if] we missed the last train. Where would we sleep?=Допустим, мы опоздали на последний поезд. Где ночевать?
-? Anyone would think I [had committed|commit|would commit] a crime!=Можно подумать, на мне преступление!
+? Anyone would think we [had committed|commit|would commit] a crime!=Можно подумать, мы совершили преступление!
 # Где легко ошибиться
 not It's time he goes. > It's time he *went*.; I'd rather you to wait. > I'd rather you *waited*.; as if he would be ill > as if he *were* ill
 x I'd rather you don't call me at work.=I'd rather you didn't call me at work.
@@ -272,17 +272,17 @@ x Unless your advice, I'd have failed.=But for your advice, I'd have failed.|Wit
 turn будь время > *With* more time, I'd …; без тебя > *Without* you, I'd …; на твоём месте > *In your place*, I'd …; будь шанс > *Given* the chance, I'd …
 **If** нет, а **would** всё равно выдаёт условие.
 > Продолжи: With more money, … Without a phone, … In my place, …
-? [With|By|For] a little practice, you'd be excellent.=Чуть больше практики – и вышло бы превосходно.
+? [With|By|For] a little practice, you'd be excellent.=Немного практики – и у тебя получалось бы отлично.
 ? A real friend [would have told|would told|had told] me the truth.=Настоящий друг сказал бы мне правду.
 # If … will – всё-таки бывает
 turn упрямство > If you *will* smoke in bed …; просьба > If you*'ll* follow me, please.; результат > If it*'ll* help, I'll come.
 **Will** здесь – воля, а не будущее.
 > Проводи гостя к столу и отчитай упрямца.
-? If you [will|would to|are] eat so late, of course you sleep badly.=Если упорно наедаться на ночь, неудивительно, что плохо спится.
+? If you [will|would to|are] eat so late, of course you sleep badly.=Если упорно есть так поздно, конечно, будешь плохо спать.
 # Времена смешиваются по смыслу
 turn тогда – сейчас > If he*'d studied*, he*'d know*.; всегда – тогда > If he *were* kind, he*'d have* helped.
 > Возьми одну ошибку и найди её следы сегодня и завтра.
-? If I weren't afraid of heights, I [would have jumped|would jumped|will have jumped] yesterday.=Не бойся я высоты, вчера был бы прыжок.
+? If we weren't afraid of heights, we [would have jumped|would jumped|will have jumped] yesterday.=Если бы мы не боялись высоты, мы бы вчера прыгнули.
 ? If you hadn't lost the tickets, we [would be flying|had flown|will be flying] home tonight.=Не потеряйся билеты, сегодня вечером мы летели бы домой.
 # If so, if not, if anything
 turn если да > *if so*; если нет > *if not*; если уж на то пошло > *if anything*; если вообще > rarely, *if ever*; мало, а то и совсем > few, *if any*
@@ -314,7 +314,7 @@ order If it *failed* … > If it [were to fail] …
 # Шаг за шагом
 turn тогда выходит > *it follows that* …; а это значит > *which would mean that* …; но что, если > *but what if* …?; доведём до конца > *taken to its extreme*, …
 > Проведи мысль о бессмертии через четыре шага.
-? If nobody died, it [follows|goes after|results] that there would be no room.=Если бы никто не умирал, отсюда следует, что места бы не хватило.
+? If nobody died, it [follows|goes after|results] that there would be no room.=Если бы никто не умирал, то, следовательно, места бы не хватило.
 ? Everyone would live forever, [which|what|that] would mean endless queues.=Все жили бы вечно, а это значит – бесконечные очереди.
 # Где легко ошибиться
 not Suppose that you would be king. > Suppose you *were* king.; Let's say that if he goes. > *Let's say* he goes.; under assumption that > *on the* assumption that
@@ -329,7 +329,7 @@ order Coffee *causes* insomnia. > Coffee [seems to] cause insomnia.
 Учёный оставляет дверь открытой: завтра придут новые данные.
 > Смягчи три громких заголовка.
 ? The results [appear|look that|are seemed] to support our theory.=Результаты, по-видимому, подтверждают нашу теорию.
-? Older drivers [tend|are tended|intend] to be more careful.=Водители постарше, как правило, осторожнее.
+? Older drivers [tend|are tended|tending] to be more careful.=Водители постарше, как правило, осторожнее.
 # Лестница осторожности
 scale This proves … 98; This shows … 85; This suggests … 60; This may suggest … 40; This might hint at … 25
 > Скажи о сне и здоровье на трёх ступенях.
@@ -373,7 +373,7 @@ turn похоже > it *would appear* that; казалось бы > it *would se
 order It is thought that he *fled*. > He is thought [to have fled].
 = Полагают, что он бежал.
 > Передай пять слухов об исчезнувшей звезде.
-? The painting is believed to [have been destroyed|be destroyed|have destroyed] in the war.=Считается, что картину уничтожили во время войны.
+? The painting is believed to [have been destroyed|been destroyed|have destroyed] in the war.=Считается, что картину уничтожили во время войны.
 ? Two men are reported to have [escaped|escape|been escaping by].=Сообщают, что двое сбежали.
 # Где легко ошибиться
 not According to my opinion, … > *In my opinion*, …; It is said he to be ill. > *He is said to be* ill.; There is thought to be many. > There *are* thought to be many.
@@ -386,13 +386,13 @@ x She is rumoured that she left him.=She is rumoured to have left him.|It is rum
 vs may well: It *may well* rain. | вполне вероятно; might as well: We *might as well* go home. | всё равно делать нечего
 **Might as well** – не радость, а «почему бы и нет, раз уж так».
 > Поезд отменили: предложи три дела с might as well.
-? The shop's closed, so we [might as well|might well as|might be well] eat here.=Магазин закрыт, так что поедим уж здесь.
-? Don't sell yet. Prices [may well|might as well|may as good] rise.=Пока не продавай. Цены вполне могут вырасти.
+? The shop's closed, so we [might as well|might well as|may as good] eat here.=Магазин закрыт, так что поедим уж здесь.
+? Don't sell yet. Prices [may well|may good|well may to] rise.=Пока не продавай. Цены вполне могут вырасти.
 # Bound, supposed, meant
 turn неизбежно > he's *bound to* win; положено > he's *supposed to* help; задумано судьбой > they're *meant to* meet; наверняка > he's *sure to* come
 **He's sure to come** – уверен говорящий, **he's sure he'll come** – он сам.
 > Скажи о свадьбе друзей четыре фразы.
-? You're not [supposed|supposing|meaning] to feed the animals.=Животных кормить не положено.
+? You're not [supposed|suppose|meaning] to feed the animals.=Животных кормить не положено.
 # Can и will без будущего
 turn иногда бывает > it *can* get cold here; упрямая привычка > he *will* leave the door open; вещь не слушается > the car *won't* start; не посмею > I *wouldn't dream of* it
 > Пожалуйся на компьютер, кота и климат.
@@ -402,7 +402,7 @@ turn иногда бывает > it *can* get cold here; упрямая прив
 turn вообще-то ожидалось > I*'d have thought* you knew; зря сделано > you *needn't have* come; с тем же успехом > I *might as well have* stayed; наверняка > that *will have been* Tom
 > Вечер не удался: пожалуйся тремя фразами.
 ? Nobody listened. I might as well have [talked|talk|talking] to a wall.=Никто не слушал. С тем же успехом можно было говорить со стеной.
-? I [would have thought|would thought|will have think] it was obvious.=А казалось, это очевидно.
+? I [would have thought|would thought|will have think] it was obvious.=Мне казалось, это очевидно.
 # Где легко ошибиться
 not He is bound win. > He's bound *to* win.; We may as well to go. > We may as well *go*.; It can rain tomorrow. > It *may* rain tomorrow.
 x You needn't to have worried.=You needn't have worried.|You didn't need to worry.
@@ -445,7 +445,7 @@ order He claims that he *met* her. > He claims [to have met] her.
 **To meet** – сейчас или потом, **to have met** – уже было.
 > Разоблачи хвастуна: He claims to have …
 ? She seems to [have lost|lost|had lost] a lot of weight.=Похоже, она сильно похудела.
-? I'd like to [have seen|had seen|seen] his face when he found out!=Хотелось бы видеть его лицо в тот момент!
+? I'd like to [have seen|had seen|seen] his face when he found out!=Хотелось бы мне видеть его лицо в тот момент!
 # Having done
 turn признал, что > admitted *having lied*; обвинён в том, что > was accused of *having* sold it; сказав это > *having said that*, …
 **Having said that** в речи значит «впрочем».
@@ -459,7 +459,7 @@ turn когда просят > I hate *being asked*; чтобы позвали >
 ? He deserves to [have been chosen|has been chosen|have chosen by] captain.=Он заслужил, чтобы капитаном выбрали его.
 # Чьё действие
 order I don't mind if *you smoke*. > I don't mind [your smoking].
-= Не против, если вы курите.
+= Я не против, если вы курите.
 **Your, his** – строго, **you, him** – в обычной речи.
 > Скажи, что тебя удивило в поступке друга: his leaving …
 ? I appreciate your [coming|come|to come] at such short notice.=Спасибо, что приехали почти без предупреждения.
@@ -504,12 +504,12 @@ x Built it in 1900, the house needs repair.=Built in 1900, the house needs repai
 turn становиться > *get* old; получать > *get* a letter; добираться > *get* home; понимать > I don't *get* it; доставать > *get* me a towel
 Почти всегда есть точный глагол: **become, receive, arrive, understand, fetch**.
 > Замени get точным словом в пяти своих фразах.
-? I didn't [get|receive|obtain] the joke. Can you explain it?=Шутка не дошла. Можешь объяснить?
+? I didn't [get|receive|obtain] the joke. Can you explain it?=До меня не дошла шутка. Можешь объяснить?
 # Перемена и чужие руки
 turn заболеть, пожениться > *get* ill, *get* married; случилось с нами > we *got* robbed; добиться, чтобы > *get* him *to* listen; начать, приступить > let's *get going*
 > Расскажи о путешествии, где всё шло кувырком.
 ? He got [hit|hitting|to hit] by a ball during the game.=Во время игры в него попали мячом.
-? Come on, let's get [going|to go|gone]! We're late.=Ну, пошли! Опаздываем.
+? Come on, let's get [going|to go|go]! We're late.=Ну, пошли! Опаздываем.
 # С частицей
 turn пережить > *get over* a cold; сойтись > *get on with* her; донести мысль > *get it across*; обойти закон > *get round* a rule; взяться > *get down to* work
 > Скажи о работе и отношениях по фразе с каждым.
@@ -518,7 +518,7 @@ turn пережить > *get over* a cold; сойтись > *get on with* her; �
 # Живые выражения
 turn начинает получаться > *get the hang of* it; понять намёк > *get the message*; отомстить, сквитаться > *get even*; не с той ноги > *get off on the wrong foot*; действовать на нервы > *get on my nerves*
 > Расскажи о новом коллеге с тремя выражениями.
-? Skiing is hard at first, but you'll get the [hang|hand|point] of it.=Лыжи сначала трудны, но скоро дело пойдёт.
+? Skiing is hard at first, but you'll get the [hang|hand|hook] of it.=Лыжи сначала трудны, но скоро дело пойдёт.
 ? That noise is getting on my [nerves|nervous|mind].=Этот шум действует мне на нервы.
 # Где легко ошибиться
 not I got to know that he left. > I *found out* that he left.; get to home > *get home*; I got him go. > I got him *to* go.
@@ -616,8 +616,8 @@ x On the first sight, it looks easy.=At first sight, it looks easy.|At first gla
 @ellipsis
 ~ Do you want to live abroad? Would you like to? | Coming? Ready? Seen it? | Which do you prefer, tea or coffee: the former or the latter?
 # После to – тишина
-order He asked me to help, but I couldn't *help*. > He asked me to, but I [couldn't].
-= Он просил помочь, но не получилось помочь. Он просил, но не получилось.
+order He asked us to help, but we couldn't *help*. > He asked us to, but we [couldn't].
+= Он просил нас помочь, но мы не могли помочь. Он просил, но мы не могли.
 Слушатель сам достроит фразу по **to, can't, haven't, will**.
 > Ответь на пять просьб одним хвостиком.
 ? We haven't told him yet, but we're going [to|to it|so].=Мы ему ещё не сказали, но собираемся.
@@ -626,7 +626,7 @@ order He asked me to help, but I couldn't *help*. > He asked me to, but I [could
 turn первый – второй > *the former* – *the latter*; такой же заказ > I'll have *the same*; делать это > *do so*; если да > *if so*; из тех, кто > *those* who know
 **The former** и **the latter** – только о двух.
 > Сравни Рим и Париж, не повторяя названий.
-? We grow apples and pears; the [latter|later|last ones] sell better.=Мы растим яблоки и груши; вторые продаются лучше.
+? We grow apples and pears; the [latter|later|lately] sell better.=Мы растим яблоки и груши; вторые продаются лучше.
 ? He was told to leave and did [so|such|it so].=Ему велели уйти, и он ушёл.
 # В речи пропадает начало
 turn Have you seen it? > *Seen it?*; Are you coming? > *Coming?*; I don't know. > *No idea.*; It sounds good. > *Sounds good.*; Do you want some? > *Want some?*
@@ -692,7 +692,7 @@ turn событие > *This trend* began in Asia.; мнение > *Such a view* 
 parts Marie Curie: полное имя; she: местоимение; the scientist: роль; her work: принадлежность
 Меняй имя, но не так, чтобы читатель искал нового героя.
 > Расскажи о любимом певце, назвав его четырьмя способами.
-? Tom gave Leo his phone, and [Leo|this|who] dropped it.=Том дал Лео телефон, и тот его уронил.
+? The firm fired its cook. [The man|The soup|Such] had worked there for years.=Фирма уволила повара. Этот человек проработал там много лет.
 # Без лишних связок
 vs перегружено: *Moreover*, it rained. *Furthermore*, it was cold. *Thus*, we left.; плавно: It was cold and wet, *so* we left.
 Если порядок мыслей ясен, связка не нужна.
@@ -749,12 +749,12 @@ turn знания > *a good knowledge of* French; жизнь > *a quiet life*; �
 # В море или у моря
 vs дело, без the: go to *sea* – стать моряком | in *hospital* | at *table*; место, с the: go to *the sea* – на пляж | in *the hospital* | at *the table*
 > Скажи, кто моряк, а кто просто отдыхает.
-? He went to [sea|the sea|a sea] at fifteen and became a captain.=В пятнадцать лет он ушёл в море и стал капитаном.
+? He went to [sea|seas|a sea] at fifteen and became a captain.=В пятнадцать лет он ушёл в море и стал капитаном.
 # Исчезающий артикль
 turn должность > she became *president*; пары > *husband and wife*, *day by day*; заголовок > *Man bites dog*; из … в > from *start to finish*
 > Прочитай заголовок и расскажи его полной фразой.
 ? They sat [face to face|the face to the face|a face to a face] in silence.=Они сидели лицом к лицу в тишине.
-? He was elected [chairman|a chairman|the chairmen] of the club last week.=На прошлой неделе его избрали председателем клуба.
+? He was elected [chairman|to chairman|the chairmen] of the club last week.=На прошлой неделе его избрали председателем клуба.
 # Где легко ошибиться
 not a good advice > *good advice*; The nature needs us. > *Nature* needs us.; I had the good time. > I had *a* good time.
 x What a terrible news!=What terrible news!
@@ -766,7 +766,7 @@ x The society expects too much of women.=Society expects too much of women.
 turn часть из них > *some of whom* stayed; ни один > *none of which* worked; к этому времени > *by which time* it was dark; в этом случае > *in which case* call me
 Всё после запятой, и никакого **them**.
 > Расскажи о вечеринке, где было сто гостей.
-? I tried five keys, [none of which|none of them|none which] fitted.=Было испробовано пять ключей, и ни один не подошёл.
+? We tried five keys, [none of which|none of them|none which] fitted.=Мы попробовали пять ключей, и ни один не подошёл.
 ? He arrived at ten, by [which|what|that] time the food had gone.=Он пришёл в десять, а к этому времени еда кончилась.
 # Whereby, whose, when
 turn по которому > a rule *whereby* we share; чья крыша > a house *whose* roof leaks; когда > a day *when* it all changed; причина, по которой > the reason *why*
@@ -840,7 +840,7 @@ turn присутствующие > *those present*; те, кого это ка�
 Место меняет смысл: **the present king** – нынешний, **those present** – кто здесь.
 > Расскажи о собрании и о виновных в аварии.
 ? Those [responsible|responsibles|are responsible] will be punished.=Виновные будут наказаны.
-? All the people [present|presented|presents] voted yes.=Все присутствующие проголосовали «за».
+? All the people [present|presence|presents] voted yes.=Все присутствующие проголосовали «за».
 # Первый, кто
 order She was the first woman *who flew* solo. > She was the first woman [to fly] solo.
 = Она была первой женщиной, которая летала в одиночку. Она первой из женщин полетела в одиночку.
@@ -897,13 +897,13 @@ turn придумать > *come up with* a plan; сорваться > *fall thro
 # Мысли
 turn дойти, уложиться в голове > *sink in*; прийти в голову > *occur to* me; взвесить > *weigh up*; отмахнуться > *brush aside*; сводиться к > *boil down to*
 > Расскажи о трудной новости: как дошла и к чему свелась.
-? It took a day for the news to sink [in|down|out].=День ушёл, чтобы осознать новость.
+? It took a day for the news to sink [in|down|out].=Новость улеглась в голове только через день.
 ? It all [boils|cooks|burns] down to money.=Всё сводится к деньгам.
 # Буквально и переносно
 vs руками: *pick up* a coin | *turn down* the music | *take in* the washing; в уме: *pick up* a language | *turn down* an offer | *be taken in* by a lie
 Представь картинку, и перенос станет понятным.
 > Угадай переносный смысл: look up to, see through, let down.
-? She turned [down|off|away] a job in Paris because of her cat.=Она отказалась от работы в Париже из-за кота.
+? She turned [down|over|out] a job in Paris because of her cat.=Она отказалась от работы в Париже из-за кота.
 ? We were completely [taken in|taken off|taken on] by his story.=Мы полностью поверили его выдумке.
 # Где легко ошибиться
 not I can't put up it. > I can't put up *with* it.; come up an idea > come up *with* an idea; The plan fell. > The plan fell *through*.
@@ -916,7 +916,7 @@ x It never occurred me that she was lying.=It never occurred to me that she was 
 turn дорога > *cross that bridge* later, *at a crossroads*; погода > *a storm in a teacup*, *on cloud nine*; свет > *shed light on* it, *see the light*; игра > *the ball is in your court*
 Мысль видит картинками: жизнь – дорога, понимание – свет.
 > Опиши свой год через одну из четырёх картин.
-? I've made my offer. The ball is in your [court|yard|field].=Предложение сделано. Теперь твой ход.
+? I've made my offer. The ball is in your [court|yard|garden].=Предложение сделано. Теперь твой ход.
 ? New documents shed [light|lamp|sun] on the case.=Новые документы пролили свет на дело.
 # Смысл не из слов
 turn проболтаться > *let the cat out of the bag*; юлить > *beat about the bush*; два зайца > *two birds with one stone*; капля в море > *a drop in the ocean*
@@ -973,7 +973,7 @@ x We must accept measures at once.=We must take measures at once.|We must take a
 turn благоразумный > *sensible*; чувствительный > *sensitive*; бессмысленный > *senseless*; сенсационный > *sensational*; чувство, смысл > *sense*
 Родня не значит двойники.
 > Опиши трёх людей тремя словами этой семьи.
-? She has very [sensitive|sensible|sensational] skin.=У неё очень чувствительная кожа.
+? She has very [sensitive|sensible|sensing] skin.=У неё очень чувствительная кожа.
 ? It was a [senseless|sensitive|sensible] act of violence.=Это был бессмысленный акт насилия.
 # Отвлечённое имя
 turn strong > *strength*; wise > *wisdom*; free > *freedom*; poor > *poverty*; brave > *bravery*; true > *truth*
@@ -1039,7 +1039,7 @@ talk A: I bought a *car*. | B: A *new* car? | A: No, a very *old* car. | B: How 
 = – У меня машина. – Новая? – Нет, очень старая. – Насколько старая?
 Уже названное слово (**car**) теряет ударение, сильным становится новое.
 > Продолжи диалог о доме по этому же принципу.
-? Tea or coffee? – I'd like [TEA|a CUP|some I], please. I never drink coffee.=Чай или кофе? – Чай, пожалуйста. Кофе не пью.
+? Tea or coffee? In the answer «I'd like tea, please» the strongest word is [tea|please|like].=Чай или кофе? В ответе сильнее всего звучит слово «чай».
 # Мелодия отношения
 turn вниз ↘ > *Really.* – не верю или скучно; вверх ↗ > *Really?* – надо же!; вниз и вверх ↘↗ > *Well …* – есть «но»; ровно → > *Great.* – ирония
 > Скажи Interesting четырьмя мелодиями, а собеседник пусть угадает.
@@ -1132,7 +1132,7 @@ turn приказ > you *are to stay* here; запрет > they *are not to be* 
 turn план > she *was going to* call; судьба > he *was to become* king; обещание > he said he *would* write; вот-вот > we *were about to* leave
 **Was to become** – рассказчик знает конец, герой ещё нет.
 > Расскажи биографию: He was born …, he was to …
-? The shy boy [was to|was|was about] become a famous actor.=Застенчивому мальчику предстояло стать знаменитым актёром.
+? The shy boy [was to|was|were to] become a famous actor.=Застенчивому мальчику предстояло стать знаменитым актёром.
 ? The bridge was to [have opened|opened|be open since] in May, but it isn't finished.=Мост должны были открыть в мае, но он не готов.
 # Насколько близко и верно
 scale is certain to 98; is set to 85; is expected to 75; may yet 30; is unlikely to 12
@@ -1166,7 +1166,7 @@ turn строго, часто в США > I insist *that he go*; по-брита
 # Застывшие
 turn будь что будет > *come what may*; да будет так > *so be it*; будь то А или Б > *be it* a king *or* a cook; если нужно > *if need be*; упаси бог > *God forbid*
 > Дай клятву с двумя такими выражениями.
-? I'll stand by you, come [what may|may what|what comes].=Будь что будет, мы рядом.
+? I'll stand by you, come [what may|may what|what comes].=Будь что будет, я с тобой.
 ? If need [be|is|being], I'll sell the house.=Если понадобится, продадим дом.
 # Где легко ошибиться
 not I suggest him to go. > I suggest that he *go*.; It's essential that he is there early. > It's essential that he *be* there early.; I insist you to stay. > I insist that you *stay*.
@@ -1221,7 +1221,7 @@ turn утверждает, нейтрально > the author *states*; дока�
 Глаголом ты показываешь, как автор к этому относится.
 > Перескажи мнение политика тремя разными глаголами.
 ? The writer never says it directly, but she [implies|states|declares] it.=Автор не говорит этого прямо, но намекает.
-? He [acknowledges|denies|argues against] that the plan has weaknesses, yet supports it.=Он признаёт, что у плана есть слабые места, но поддерживает его.
+? He [acknowledges|knowledges|is acknowledge] that the plan has weaknesses, yet supports it.=Он признаёт, что у плана есть слабые места, но поддерживает его.
 # Сжать и соединить
 turn короче > *in short*; в двух словах > *in a nutshell*; оба источника > *both writers agree that*; один – другой > *while Smith …, Brown …*; в целом > *overall*
 > Сведи вместе два мнения о социальных сетях.
@@ -1249,7 +1249,7 @@ turn зависеть от > depend *on*; причина чего > reason *for*
 # Ложные друзья
 turn magazine > журнал, *не* магазин; decade > десять *лет*, *не* дней; fabric > ткань, *не* фабрика; pathetic > жалкий, *не* пафосный; expertise > опыт, *не* экспертиза
 > Скажи по-английски: магазин, декада, фабрика, пафосный.
-? Your excuse is [pathetic|pompous|sympathetic]. Nobody will believe it.=Твоя отговорка жалкая. Никто не поверит.
+? Your excuse is [pathetic|pathos|sympathetic]. Nobody will believe it.=Твоя отговорка жалкая. Никто не поверит.
 ? The nineties were a difficult [decade|century|week] for the country.=Девяностые были трудным десятилетием для страны.
 # Порядок и пустые слова
 vs так думает русский: *Is* cold today. | In our city *are* many parks. | I like *very much* it.; так говорит англичанин: *It's* cold today. | *There are* many parks in our city. | I like it *very much*.
@@ -1301,7 +1301,7 @@ turn в свете > *in light of* the news; касательно > *with regard
 turn от имени > *on behalf of* the team; за счёт > *at the expense of* quality; в силу > *by virtue of* her age; посредством > *by means of* a rope; вместо > *in lieu of* payment
 > Поблагодари от имени всех и пожалуйся на экономию.
 ? I'm speaking on [behalf|half|the part] of all parents.=Говорю от имени всех родителей.
-? They cut costs at the [expense|expanse|price] of safety.=Они сократили расходы за счёт безопасности.
+? They cut costs at the [expense|expanse|expensive] of safety.=Они сократили расходы за счёт безопасности.
 # В согласии и вопреки
 turn в духе, под стать > *in keeping with* tradition; согласно > *in accordance with* the law; вопреки > *contrary to* what he says; независимо от > *regardless of* the cost; помимо > *in addition to*
 > Опиши праздник: что по традиции, что вопреки ей.
@@ -1369,7 +1369,7 @@ turn непреклонен > *adamant that* he's right; скептически 
 scale statement 20; suggestion 35; claim 55; allegation 75; excuse 95
 Чем выше, тем меньше ты веришь. **Statement** нейтрально, **allegation** – обвинение без доказательств.
 > Перескажи слова опоздавшего пятью словами.
-? He gave us the usual [excuse|statement|belief] about the traffic.=Он выдал обычную отговорку про пробки.
+? He gave us the usual [excuse|refuse|belief] about the traffic.=Он выдал обычную отговорку про пробки.
 ? The minister denies all [allegations|excuses|promises] of corruption.=Министр отрицает все обвинения в коррупции.
 # Где легко ошибиться
 not his refuse to go > his *refusal* to go; the claim of he is ill > the claim *that* he is ill; critical to the plan > critical *of* the plan
@@ -1388,7 +1388,7 @@ turn всё, кроме > everything *except* that; если не считать
 turn ничего, кроме > *nothing but* the truth; никто иной, как > *none other than* the king; кроме как ждать > *no choice but to* wait; последний, кого > *the last* person *I'd* ask
 > Поклянись в суде и расскажи о безвыходном положении.
 ? We had no choice but [to wait|wait to|waiting].=Нам оставалось только ждать.
-? He eats nothing [but|than|without] potatoes.=Он не ест ничего, кроме картошки.
+? He eats nothing [but|than|as] potatoes.=Он не ест ничего, кроме картошки.
 # Не то что …
 order He can't cook an egg *and certainly can't cook* dinner. > He can't cook an egg, [let alone] dinner.
 = Он не может сварить яйцо, а ужин и подавно. Он яйцо не сварит, не то что ужин.
@@ -1459,7 +1459,7 @@ turn при всех недостатках > *for all* his faults; пусть �
 scale but 20; although 40; much as 65; try as I might 80; be that as it may 90
 Внизу – слова для речи и статьи. На кухне хватит **but**.
 > Скажи одно возражение на всех пяти ступенях.
-? In a chat with friends you'd write: «Nice place, [but|be that as it may|albeit] pricey».=В чате с друзьями: «Милое место, но дороговато».
+? In a chat with friends you'd write: «Nice place, [but|be that as it may|nonetheless] pricey».=В чате с друзьями: «Милое место, но дороговато».
 # Где легко ошибиться
 not As tired as I was, but I went. > *Tired as I was*, I went.; Try as he may to, he fails. > *Try as he might*, he fails.; For all he is rich … > *For all his money* …
 x Much I admire her, I disagree.=Much as I admire her, I disagree.
@@ -1469,7 +1469,7 @@ x Strange it may seem as, I like rain.=Strange as it may seem, I like rain.
 ~ Were you wondering what we'd do today? | Why do headlines avoid the past? | Do you tell jokes in the present or in the past?
 # Прошлое – ради такта
 order I *want* to ask you something. > I [was wondering if I could] ask you something.
-= Хочу кое-что спросить. Можно мне кое-что спросить?
+= Я хочу у вас кое-что спросить. Можно у вас кое-что спросить?
 Чем дальше во времени, тем мягче: **I hope – I was hoping – I had hoped**.
 > Попроси в долг, поднимаясь по этой лестнице.
 ? I was [hoping|hope|hoped] you might have a minute.=Надеюсь, у вас найдётся минута.
@@ -1488,7 +1488,7 @@ turn осторожно > I *would say* so; вежливо > *Would* that *be* a
 **He would say that!** – «ну ещё бы он сказал иначе».
 > Отреагируй на слова рекламы, политика и врача.
 ? His car isn't here. – That [would|will to|had] explain why he's not answering.=Машины нет. – Тогда понятно, почему он не отвечает.
-? He says he's innocent. – Well, he [would|will be|did] say that!=Он говорит, что невиновен. – Ещё бы!
+? He says he's innocent. – Well, he [would|will be|wills] say that!=Он говорит, что невиновен. – Ещё бы!
 # Где легко ошибиться
 not So he walks in and said … > So he walks in and *says* …; I was wonder if … > I was *wondering* if …; Yesterday Queen opens … > Yesterday the Queen *opened* …
 Начав сцену в одном времени, не прыгай в другое без причины.

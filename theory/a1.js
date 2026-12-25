@@ -116,7 +116,7 @@ not You are hungry? > *Are you* hungry?; He is your brother? > *Is he* your brot
 По-русски вопрос слышен по голосу. В английском его делает порядок слов.
 > Спроси то же правильно: It is late? They are here?
 x Your parents are here?=Are your parents here?
-# Отвечают коротко: yes или no плюс be
+# Короткий ответ: yes, no и be
 talk A: *Are* you Italian? | B: Yes, I *am*. | A: *Is* he Italian? | B: No, he *isn't*.
 = – Ты из Италии? – Да. – А он из Италии? – Нет.
 Одно **yes** звучит сухо: добавь глагол из вопроса.
