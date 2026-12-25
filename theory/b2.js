@@ -340,7 +340,7 @@ scale we'd have won 95; we could have won 60; we might have won 40
 ? If the doctors had known sooner, they [could have saved|can have saved|could save] him.=Узнай врачи раньше, они могли бы его спасти.
 # В живой речи почти не слышно
 turn I would have gone > *I'd've* gone; she had known > *she'd* known; would not have > *wouldn't've*
-Пишут полностью, а на слух это [айдэв] и [вудэнтэв].
+Пишут полностью, а на слух это «айдэв» и «вудэнтэв».
 > Произнеси быстро: I'd've told you if I'd known.
 ! Read three sentences at natural speed and ask what the student heard.
 ? If I'd [known|knew|know] you were ill, I'd have brought soup.=Знай мы о болезни, принесли бы суп.
@@ -1370,7 +1370,7 @@ turn turn off > *tur-noff*; an apple > *a-napple*; pick it up > *pi-ki-tup*; not
 > Скажи слитно: look at it, come on in, take it off.
 ? The phrase «an ice cube» sounds almost like a [nice|mice|rice] cube.=«An ice cube» на слух почти как «a nice cube».
 # Слабые слова прячутся
-vs громко, важное: I went to *London* for a *week*.; тихо, служебное: to [tə] | for [fə] | and [ən] | of [əv] | can [kən]
+vs громко, важное: I went to *London* for a *week*.; тихо, служебное: to /tə/ | for /fə/ | and /ən/ | of /əv/ | can /kən/
 **Can** почти не слышно, а **can't** звучит громко: так их и различают.
 > Прочитай и выдели два главных слова: a cup of tea and a cake.
 ? You hear «I c'n do it». The speaker says he [can|can't|won't] do it.=Слышно «I c'n do it». Человек говорит, что может.
