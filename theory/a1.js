@@ -242,7 +242,7 @@ x It not a big place.=It isn't a big place.|It's not a big place.
 @jobs-a
 ~ What do your friends do? | Is your work at home or in an office?
 # Перед профессией в английском стоит a
-order He's *driver*. > He's *a* driver.
+not He's driver. > He's *a* driver.
 = Он водитель.
 Один человек – одна **a**. Перед гласным звуком – **an**: an actor.
 > Назови профессии трёх близких людей.
@@ -434,7 +434,7 @@ turn мама > This is my *mum*.; брат > This is my *brother*.; родит�
 ? [These are|This is|This are] my grandparents, Olga and Ivan.=Это мои бабушка и дедушка, Ольга и Иван.
 t Это моя тётя.=This is my aunt.
 # Возраст – это be, а не have
-order She *has* 27 years. > She*'s* 27.
+not She has 27 years. > She*'s* 27.
 = Ей 27.
 По-английски человек «есть» двадцать семь. Слово **years** не нужно.
 > Скажи, сколько лет тебе и двум родным.
@@ -908,7 +908,7 @@ t Сколько это стоит?=How much is it?|How much is this?|How much d
 @taste
 ~ What did you eat today? | Tea or coffee? | Do you like fish?
 # Еда вообще – без the
-order I like *the* cheese. > I like *cheese*.
+not I like the cheese. > I like *cheese*.
 = Я люблю сыр.
 Когда говоришь о еде вообще, **the** не нужно.
 > Назови пять продуктов: I love, I like, I don't like.
@@ -1431,7 +1431,7 @@ turn 1 мая > the *first* of May; 3 июня > the *third* of June; 20 июл�
 @clothes
 ~ What colour are your shoes? | Do you like hats? | What do you wear at home?
 # Одежда на человеке – wearing
-order She wear a dress. > She*'s* wear*ing* a dress.
+not She wear a dress. > She*'s* wear*ing* a dress.
 = На ней платье.
 Сейчас – **is wearing**. Обычно – **wears**: **He wears a suit to work.**
 > Скажи, что сейчас на тебе и на преподавателе.
@@ -1454,7 +1454,7 @@ talk A: *Which one* is Leo? | B: *The one in* the blue shirt. | A: With glasses?
 @call
 ~ Who do you call every day? | Do you like phone calls or messages?
 # По телефону не говорят I am
-order *I'm* Kate. > *It's* Kate. / *This is* Kate.
+not Hello, I'm Kate. > Hello, *it's* Kate.
 = Это Кейт.
 И спрашивают не «Кто ты?», а **Who's calling, please?**
 > Позвони преподавателю и представься.
@@ -1684,7 +1684,7 @@ x In last year we went to Spain.=Last year we went to Spain.|We went to Spain la
 @bio
 ~ Where are your parents from? | Where did you go to school?
 # Родился – только was born
-order I *born* in 1990. > I *was born* in 1990.
+not I born in 1990. > I *was born* in 1990.
 = Я родился в 1990-м.
 С годом и местом – **in**: **in 1990**, **in Kazan**.
 > Скажи, где и когда ты и твои родители появились на свет.
@@ -1838,7 +1838,7 @@ x She is youngest in the class.=She is the youngest in the class.|She's the youn
 @gift
 ~ Do you like buying presents? | What was your best present?
 # Подарок – для человека: for
-order I bought *for* Tom a book. > I bought a book *for* Tom.
+not I bought for Tom a book. > I bought a book *for* Tom.
 = Я купил Тому книгу.
 Можно и короче, без **for**: **I bought Tom a book.**
 > Скажи, что ты даришь маме, другу и коллеге.
@@ -1960,7 +1960,7 @@ talk A: *What's happened?* | B: A man *is hurt*. | A: *Where are you?* | B: At 5
 ? I'm lost. I'm [near|next|opposite of] the river.=Не знаю, где нахожусь. Я возле реки.
 t Мой адрес – Хилл-стрит, 10.=My address is 10 Hill Street.|My address is ten Hill Street.
 # Предупреди о важном: I'm allergic to
-order I have allergy on milk. > I'm *allergic to* milk.
+not I have allergy on milk. > I'm *allergic to* milk.
 = У меня аллергия на молоко.
 > Скажи врачу три важные вещи о себе.
 ? She's allergic [to|on|for] cats.=У неё аллергия на кошек.

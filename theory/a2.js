@@ -65,6 +65,27 @@ turn какой, из каких > *what kind of* films; который из д�
 not Who does live here? > Who *lives* here?; Where from are you? > Where are you *from*?; What means this? > What *does* this *mean*?
 x What means this word?=What does this word mean?
 & We meet for the first time: ask me ten different questions. | Interview me about my job. | Ask about my favourite singer: who, what, where, how long.
+@look
+~ Are you like your mother or your father? | What is the first thing you notice in people?
+# Два похожих вопроса – два разных ответа
+vs внешность: What does she *look like*? | She's tall, with dark hair.; характер: What *is she like*? | She's kind and funny.
+Во втором вопросе **like** – не «любить», а «какой».
+> Опиши друга дважды: сначала внешность, потом характер.
+? What [does|is|do] he look like? – Tall and thin.=Как он выглядит? – Высокий и худой.
+? What's your boss [like|look like|look]? – Very friendly.=Какой у тебя начальник? – Очень дружелюбный.
+# Живой портрет строится на but
+talk A: *What's he like?* | B: He's shy, *but* really clever. | A: *What does he look like?* | B: He's got a beard and glasses.
+= – Какой он? – Застенчивый, но очень умный. – А как выглядит? – У него борода и очки.
+> Опиши трёх родных: одна черта, but, другая черта.
+? She's got [curly hair|a curly hair|curly hairs].=У неё кудрявые волосы.
+t Он ленивый, но добрый.=He's lazy but kind.|He's lazy, but kind.|He's lazy, but he's kind.
+# О неприятном говорят мягко
+turn толстый > *a bit* overweight; грубый > *not very* polite; старый > *in his* seventies
+Прямое **fat** или **old** обижает.
+> Мягко опиши трудного соседа.
+? My uncle is in [his|the|him] sixties.=Моему дяде за шестьдесят.
+x She is looking like her mum.=She looks like her mum.
+& Describe someone we both know: I guess who it is. | What are you like? Use three words and explain them. | Who in your family do you look like?
 @looks
 ~ What smells good in your home? | How does your street sound at night? | Do you look like your parents?
 # Глагол чувства и прилагательное
@@ -96,6 +117,28 @@ not It smells well. > It smells *good*.; She looks like tired. > She looks *tire
 x The milk smells badly.=The milk smells bad.
 x He looks like angry.=He looks angry.
 & Describe a photo on your phone: how do the people look? | What food looks bad but tastes great? | Describe your perfect evening: sounds, smells, tastes.
+@met
+~ Who is your oldest friend? | Where do people meet new friends?
+# Знакомятся один раз, а знают годами
+time .-4 we *met*; >-4..0 we*'ve known* each other
+= Мы познакомились. Мы знаем друг друга.
+**Know** – про отношения, **meet** – про момент знакомства.
+> Расскажи, где и когда началась твоя самая старая дружба.
+? We [met|knew|were met] at a wedding.=Мы познакомились на свадьбе.
+? I've [known|met|knew] him for ten years. We talk every day.=Я знаю его десять лет. Мы общаемся каждый день.
+# Общее – это have … in common
+talk A: *How did you two meet?* | B: At a dance class. | A: *What do you have in common?* | B: We're both crazy about food!
+= – Как вы познакомились? – На танцах. – Что у вас общего? – Мы оба помешаны на еде!
+> Назови три вещи, которые есть у вас с другом общего.
+? We have a lot [in common|common|in general].=У нас много общего.
+? We [both|two|all both] love old films.=Мы оба любим старые фильмы.
+# Дружбу описывают фразовые глаголы
+turn ладить > *get on with* her; поссориться > *have a row*; доверять > *trust* him; близкие друзья > *close* friends
+> Расскажи, с кем ты ладишь, а с кем нет.
+? I get on [with|to|for] my cousins.=Я лажу с двоюродными братьями.
+x I trust to her.=I trust her.
+t Мы близкие друзья.=We're close friends.|We are close friends.
+& Tell me how you met your best friend. | What do you never do to a friend? | Is it easy to make friends when you are an adult?
 @past
 ~ Where did you go on your last trip? | What did you do there every day? | What was the best moment?
 # О поездке рассказывают в Past Simple
@@ -248,6 +291,27 @@ not After we went home. > *After that* we went home.; Because was cold. > Becaus
 **In the end** – «в итоге», **at the end of** – «в конце чего-то».
 x I was hungry because I made a sandwich.=I was hungry, so I made a sandwich.|I made a sandwich because I was hungry.
 & Tell me the story of your worst day in ten sentences. | Start a story: I add a sentence, then you, then I. | Tell me the plot of a film without its name: I guess.
+@story
+~ What was the funniest thing last month? | Do you tell stories to friends?
+# Историю начинают с приманки
+turn не поверишь > *You won't believe* this!; недавно > *The other day* I …; угадай > *Guess what* happened!
+Одна такая фраза – и все уже слушают.
+> Начни три истории тремя разными фразами.
+? The [other|another|second] day we met our old teacher.=На днях мы встретили нашу старую учительницу.
+? You won't [believe|to believe|believing] what we saw!=Ты не поверишь, что мы видели!
+# Фон – was …-ing, событие – прошедшее
+time _-3..-1 we *were cooking*; .-2 the phone *rang*
+= Мы готовили, и тут зазвонил телефон.
+> Расскажи о случае: что шло своим чередом и что вдруг произошло.
+? We were swimming when it [started|was starting|starts] to rain.=Мы плавали, и тут пошёл дождь.
+x I walked home when I found a wallet on the road, so I was still outside.=I was walking home when I found a wallet on the road, so I was still outside.
+# Слушатель помогает рассказу
+talk A: So I opened the door, and there was a horse! | B: *No way!* What did you do? | A: I gave it an apple. | B: *How funny!*
+= – Открываю дверь, а там лошадь! – Не может быть! И что ты? – Угостил её яблоком. – Вот смешно!
+> Послушай историю преподавателя и отзовись четыре раза.
+? A bird stole my lunch! – [No way|No road|Not way]!=Птица украла мой обед! – Да ладно!
+? How [did you feel|you felt|did you felt]? – Really scared.=Ну и как ощущения? – Очень страшно.
+& Tell me a true story about something strange. | Tell me a story, but one thing is false: I'll find it. | When were you really scared?
 @plans
 ~ What are you doing this evening? | Have you got any plans for the summer? | Are you meeting anyone this week?
 # Намерение – going to
@@ -400,6 +464,69 @@ not If it will rain, … > If it *rains*, …; If I'll see him, I tell him. > If
 x If she will ask, I'll say yes.=If she asks, I'll say yes.
 x If we don't leave now, we are late.=If we don't leave now, we'll be late.|If we don't leave now, we will be late.
 & What will you do if you get a day off tomorrow? | Play the chain: If I buy a dog, I'll … If I …, … | A friend is coming to your city: give advice with if.
+@meet
+~ Is your week busy? | How do you plan meetings: calls or messages?
+# Предлагай день: How about, Does … suit you
+turn может, во вторник? > *How about* Tuesday?; вам подходит? > *Does* Tuesday *suit you*?; можете в пять? > *Can you make* five?
+> Назначь три встречи тремя разными вопросами.
+? How [about|is about|do] Friday at three?=Может, в пятницу в три?
+? Does Monday [suit|suits|suit to] you?=Вам подходит понедельник?
+# Не подходит – предложи другое
+talk A: Can you make Monday? | B: *I'm afraid I can't.* What about Tuesday? | A: *That works for me.* | B: Great, *see you then*.
+= – В понедельник сможешь? – Боюсь, нет. Может, во вторник? – Мне подходит. – Отлично, до встречи.
+> Откажись от двух дней и согласись на третий.
+? I'm [afraid|afraid of|fear] I can't come on Friday.=Боюсь, в пятницу я не смогу прийти.
+? Nine is too early. Ten [works|is work|working] for me.=Девять – слишком рано. Десять мне подходит.
+# Перенести или отменить – разные глаголы
+turn перенести > *move* the meeting *to* Friday; отменить > *cancel* the meeting; опаздываю > I'm *running late*
+> Перенеси одну встречу и отмени другую, объясни почему.
+? I'm ill, so I have to [cancel|cancel of|not make] our dinner. Sorry!=Я болею, поэтому ужин придётся отменить. Извини!
+t Давай перенесём это на среду.=Let's move it to Wednesday.
+x I'm run late. Start without me.=I'm running late. Start without me.
+& Let's find time for a meeting this week: look at your real plans. | Cancel a dinner with me politely. | Do your friends come on time?
+@airport
+~ Do you like flying? | What do you do while you wait at the airport?
+# Путь по аэропорту в четырёх словах
+turn стойка > the *check-in desk*; досмотр > *security*; выход > the *gate*; талон > a *boarding pass*
+> Опиши свой путь от входа до самолёта.
+? Show your passport and [boarding pass|boarding ticket pass|board pass] at the gate.=На выходе покажите паспорт и посадочный талон.
+? Our flight leaves [from|out|of] gate 12.=Наш рейс вылетает с выхода 12.
+# У стойки задают одни и те же вопросы
+talk A: *Any bags to check in?* | B: Just one. | A: *Window or aisle?* | B: *Window*, please.
+= – Багаж сдаёте? – Одну сумку. – У окна или у прохода? – У окна, пожалуйста.
+**Aisle** читается «айл», буква **s** молчит.
+> Преподаватель за стойкой: пройди регистрацию.
+? Can I have an [aisle|island|isle's] seat, please?=Можно место у прохода?
+? I only have [hand|arm|handy] luggage.=У меня только ручная кладь.
+# Рейс задержали или отменили – слушай глагол
+turn задерживается > is *delayed*; отменён > is *cancelled*; идёт посадка > is *boarding*; опоздал на рейс > *missed* the flight
+> Объясни другу по телефону, почему ты ещё в аэропорту.
+? The flight is [delayed|delay|delaying] by an hour.=Рейс задерживается на час.
+? We got up late and [missed|lost|passed] our plane.=Мы проспали и опоздали на самолёт.
+t Наш рейс отменён.=Our flight is cancelled.|Our flight has been cancelled.
+& I'm at the check-in desk: get your boarding pass. | Your flight is three hours late: ask me questions. | What was your best or worst flight?
+@report
+~ What did you lose on a trip? | Do you put your name on your suitcase?
+# Потерять, забыть, украли – три разные беды
+turn потерял > I*'ve lost* my bag.; забыл в такси > I *left* it *in* the taxi.; украли > Someone *stole* it.
+Забыть где-то – **leave**, а не **forget**: **I left it on the bus.**
+> Расскажи о трёх пропажах: потерял, забыл, украли.
+? I [left|forgot|let] my umbrella in the café.=Зонт остался в кафе.
+? Someone has [stolen|stole|robbed away] my camera.=Кто-то украл мою камеру.
+# Отвечай по порядку: что, где, когда
+talk A: *What does it look like?* | B: It's a red suitcase, quite big. | A: *When did you last see it?* | B: In London, at check-in.
+= – Как он выглядит? – Красный, довольно большой. – Когда вы видели его в последний раз? – В Лондоне, у стойки.
+> Опиши пропавший чемодан сотруднику аэропорта.
+? It's a black bag [with|has|which] two pockets.=Это чёрная сумка с двумя карманами.
+? It's [made of|made from of|do of] leather.=Она из кожи.
+# Уточни, что будет дальше
+parts Can you: просьба; call me: что сделать; when you find it: когда
+После **when** о будущем говорят в настоящем: **when you find it**.
+> Оставь контакты и задай два вопроса о поиске.
+? Please call me when it [arrives|will arrive|arrived].=Позвоните, пожалуйста, когда он прибудет.
+t Мой чемодан не прилетел.=My suitcase didn't arrive.|My suitcase hasn't arrived.
+x I need fill in this form?=Do I need to fill in this form?
+& Report a lost bag to me: I'm at the desk. | You left your phone in a taxi: call the company. | What do you do so that you don't lose things?
 @move
 ~ How do you get to work? | What do you walk past every day? | Do you like walking or cycling?
 # Движение: into, out of, through
@@ -459,6 +586,46 @@ not the London > *London*; Alps > *the* Alps; in Netherlands > in *the* Netherla
 x The Paris is on the Seine.=Paris is on the Seine.
 x Volga is a very long river.=The Volga is a very long river.
 & Describe your dream trip: countries, rivers, mountains, museums. | Make a quiz about geography with five questions. | Show me your city: streets, parks, theatres.
+@hotel
+~ What do you do first in a hotel room? | Do you prefer hotels or flats?
+# Заселиться – check in, выехать – check out
+talk A: Hello, *I have a reservation*. | B: *Under what name?* | A: Smirnova. *What time is breakfast?* | B: From seven to ten.
+= – Здравствуйте, у меня бронь. – На какое имя? – Смирнова. – Во сколько завтрак? – С семи до десяти.
+> Заселись в отель преподавателя.
+? What time do we have to check [out|off|away]?=Во сколько нам нужно выехать?
+? I have a reservation [under|below|by] the name Brown.=У меня бронь на имя Браун.
+# О поломке: doesn't work и there's no
+vs сломано: The TV *doesn't work*. | The key *isn't working*.; нет: *There's no* hot water. | *There aren't* any towels.
+> Пожалуйся на три проблемы в номере.
+? The heating doesn't [work|works|working].=Отопление не работает.
+? There's [no|not|none] soap in the bathroom.=В ванной нет мыла.
+x The lamp not works.=The lamp doesn't work.|The lamp isn't working.
+# Проси вежливо: Could I, Could you
+turn ещё подушку > *Could I have* another pillow?; другой номер > *Could I* change rooms?; кого-нибудь прислать > *Could you send* someone up?
+> Попроси администратора о трёх вещах.
+? Could I have [another|other|one another] blanket, please?=Можно ещё одно одеяло?
+t Не могли бы вы вызвать такси?=Could you call a taxi?|Could you call me a taxi?|Could you call a taxi for me?|Could you call a taxi, please?
+& Check in to my hotel, then come back with a problem. | It's too noisy to sleep: call reception. | Describe the best or worst hotel in your life.
+@city
+~ What is your city famous for? | When is the best time to visit it?
+# Город представляют тремя фактами
+turn стоит на реке > *It's on* the river.; славится > *It's famous for* its food.; живёт миллион > *It has* a million people.
+> Представь свой город тремя фразами.
+? Paris is famous [for|by|with] its museums.=Париж славится музеями.
+? It's a small town [on|in|at] the coast.=Это маленький город на побережье.
+# Что посмотреть – совет со словом should
+talk A: *What should I see* first? | B: You *should* go to the old town. | A: And the tower? | B: *It isn't worth it.* Too many people!
+= – Что посмотреть сначала? – Сходи в старый город. – А башня? – Не стоит. Слишком много людей!
+> Посоветуй гостю три места и отговори от одного.
+? You [should|should to|are should] try the local cheese.=Попробуй местный сыр.
+? The market is worth [visiting|visit|to visit].=На рынок стоит сходить.
+# Как передвигаться: get around
+turn по городу > *get around* the city; на метро > *by* metro; пешком > *on* foot; сойти > *get off* at the square
+> Объясни, как добраться от вокзала до твоего дома.
+? The easiest way to get [around|across to|over] is by tram.=Проще всего передвигаться на трамвае.
+? Get [off|out|down] the bus at the museum.=Выйди из автобуса у музея.
+t Город лучше смотреть пешком.=It's better to see the city on foot.|The best way to see the city is on foot.|It's best to see the city on foot.
+& You are a guide: tell me about your city in one minute. | I have one day in your city: plan it for me. | Which city surprised you and why?
 @art
 ~ What did you buy last month? | Do you like coffee? | What is the best shop near you?
 # Новое – a, уже знакомое – the
@@ -581,6 +748,49 @@ not an another day > *another* day; I want the green. > I want the green *one*.;
 x There are two rooms. I'll take the big.=There are two rooms. I'll take the big one.
 x Come another days.=Come another day.
 & You are buying clothes: I am the shop assistant. | Compare two phones, two cars or two cafés without repeating the noun. | What do you do and what do other people in your family do on Sundays?
+@return
+~ Do you buy clothes online? | How often do you return things?
+# Вернуть, обменять, получить деньги
+turn вернуть > *return* a jacket; обменять > *exchange* it *for* a bigger one; возврат денег > get a *refund*; чек > a *receipt*
+**Receipt** читается «рисит», буква **p** молчит.
+> Скажи, что ты хочешь вернуть и почему.
+? I'd like to [return|turn|turn to] these shoes.=Я хочу вернуть эти туфли.
+? Can I have a [refund|return money|back money]?=Можно вернуть деньги?
+# В магазине спросят о причине
+talk A: *What's wrong with it?* | B: It's too tight. | A: *Have you got the receipt?* | B: Yes, here it is.
+= – Что с ней не так? – Она тесная. – У вас есть чек? – Да, вот он.
+> Верни преподавателю вещь: причина и чек.
+? These jeans don't [fit|fit to|suit to] me. They're too small.=Эти джинсы мне не подходят. Они малы.
+? There's a hole [in|at|on] the pocket.=В кармане дырка.
+# Fit – размер, suit – к лицу
+vs размер: It doesn't *fit*. | It's too big.; вид: It doesn't *suit* me. | The colour is wrong.
+> Скажи о трёх своих вещах: сидит или идёт.
+? Blue really [suits|fits|goes] you! It's your colour.=Синий тебе очень идёт! Это твой цвет.
+t Они мне велики.=They're too big for me.|They are too big for me.|They're too big.
+x I bought it before two days.=I bought it two days ago.
+& Return a present that you don't like. | Is it better to shop online or in a shop? | Tell me about the worst thing you bought.
+@cook
+~ What can you cook? | Who cooks in your home?
+# Рецепт – это команды по порядку
+turn порезать > *chop* the onion; пожарить > *fry* it in oil; сварить > *boil* the potatoes; добавить > *add* some salt
+> Объясни в пяти командах, как сделать омлет.
+? [Boil|Fry|Bake] the water for the tea.=Вскипяти воду для чая.
+? [Add|Put|Mix to] two eggs to the flour.=Добавь к муке два яйца.
+# Готово, когда …: until
+time _-2..1 Cook it; |1 *until* it's soft
+= Готовь, пока не станет мягким.
+**Until** – до какого момента. **Not** после него не нужно.
+> Скажи, как понять, что рис, мясо и пирог готовы.
+? Bake it until it [is|will be|isn't] golden.=Запекай, пока не станет золотистым.
+x Wait until the water doesn't boil.=Wait until the water boils.
+# Кулинары уточняют: How much, How long
+talk A: *How much* garlic do you put in? | B: Just a little. | A: *How long* do you cook it *for*? | B: About ten minutes.
+= – Сколько чеснока кладёшь? – Совсем чуть-чуть. – Сколько готовишь? – Минут десять.
+> Узнай рецепт любимого блюда преподавателя.
+? How [many|much|long] eggs do I need?=Сколько яиц мне нужно?
+? Put a [little|few|many] sugar in it.=Положи туда немного сахара.
+t Сначала нарежь помидоры.=First, cut the tomatoes.|First cut the tomatoes.|First, chop the tomatoes.
+& Teach me to cook a dish from your country. | You have eggs, bread and cheese: what will you make? | What was your worst dinner?
 @some-one
 ~ Is there anybody at your home now? | Did you do anything special yesterday? | Is there anywhere quiet in your city?
 # Кусочки складываются как конструктор
@@ -708,6 +918,26 @@ not The food tastes well. > The food tastes *good*.; He writes good. > He writes
 После **look, taste, smell, feel** – прилагательное: оно говорит о вещи.
 x Please speak slow and clear.=Please speak slowly and clearly.
 & Describe how three people you know drive, talk and work. | What makes a good teacher? How does he or she explain, listen, speak? | Say one sentence in five ways: quickly, sadly, quietly …
+@wild
+~ Do you like walking in the forest? | What wild animals live near you?
+# Где кто живёт: предлог решает место
+turn в лесу > *in* the forest; на реке > *on* the river; у моря > *by* the sea; в горах > *in* the mountains
+> Назови по животному для каждого места.
+? Wolves live [in|on|at] the forest.=Волки живут в лесу.
+? We had a picnic [by|to|over] the lake.=Мы устроили пикник у озера.
+# Природу сравнивают
+talk A: *Which is more dangerous*, a bear or a hippo? | B: A hippo! It's *much faster than* you think. | A: *The most dangerous* animal is the mosquito!
+= – Кто опаснее, медведь или бегемот? – Бегемот! Он гораздо быстрее, чем кажется. – Самое опасное животное – комар!
+> Сравни трёх животных: скорость, размер, характер.
+? The blue whale is [the biggest|the most big|biggest than] animal in the world.=Синий кит – самое большое животное в мире.
+? Dogs are [friendlier|more friendly as|friendly] than cats.=Собаки дружелюбнее кошек.
+# О прогулке: что видно, слышно, что рядом
+turn мы увидели лису > we *saw* a fox; услышали сову > we *heard* an owl; заблудились > we *got lost*
+> Расскажи о своей прогулке: увидел, услышал, почувствовал.
+? We could [hear|listen|hear to] the birds.=Было слышно птиц.
+t Мы заблудились в горах.=We got lost in the mountains.
+x There is many insects in summer.=There are many insects in summer.|There are a lot of insects in summer.
+& Describe the most beautiful natural place you know. | Which animal are you most like? | Would you like to live in the country?
 @perf
 ~ Have you ever ridden a horse? | What countries have you visited? | What food have you never tried?
 # Опыт в жизни: have + третья форма
@@ -799,6 +1029,70 @@ t Он ушёл обедать.=He's gone to lunch.|He has gone to lunch.|He's g
 not I've gone to Spain last year. > I *went* to Spain last year.; Have you ever gone to India? > Have you ever *been* to India?; She's been to bed. Shh! > She's *gone* to bed. Shh!
 x Tom has been to work. He's coming back at six.=Tom has gone to work. He's coming back at six.
 & What are the three best places you've ever been to? | Where are the people in your family now? | Have you ever been to a place that you never want to see again?
+@dream
+~ What do you want to do before you are sixty? | Do you write lists?
+# Опыт – ever и never, мечта – would like
+vs опыт: *Have you ever* flown? | I'*ve never* skied.; мечта: I'*d love to* fly. | I *want to* learn.
+> Назови три вещи, которых у тебя ещё не было, но хочется.
+? They've [never|ever|not] seen the ocean.=Они никогда не видели океана.
+? I'd love [to visit|visit|visiting] Japan.=Мне бы очень хотелось побывать в Японии.
+# Был опыт? Спроси подробности в прошедшем
+talk A: *Have you ever ridden* a camel? | B: Yes, once! | A: *Where was it?* | B: In Egypt.
+= – Ты когда-нибудь ездил на верблюде? – Да, один раз! – Где это было? – В Египте.
+> Найди необычный опыт преподавателя и расспроси о нём.
+? Have you ever [eaten|ate|eat] snails?=Ты когда-нибудь ел улиток?
+? We've been to Peru. We [went|have gone|go] there in 2018.=Мы были в Перу. Мы ездили туда в 2018-м.
+# Мечту превращают в план
+turn мечтаю о > I *dream of* sail*ing*; всегда хотел > I'*ve always wanted* to; однажды > *one day*
+> Скажи мечту и первый шаг к ней.
+? She dreams of [living|live|to live] by the sea.=Она мечтает жить у моря.
+t Однажды я напишу книгу.=One day I'll write a book.|One day I will write a book.
+x I always wanted to do this and I still want.=I've always wanted to do this and I still do.|I've always wanted to do this and I still want to.
+& Tell me five things on your list and why. | What dream has already come true? | What would you never like to try?
+@film
+~ What did you watch last week? | Cinema or home?
+# Сюжет рассказывают в настоящем
+order It *was* about a boy who *found* a robot. > It*'s about* a boy who *finds* a robot.
+= Это было о мальчике, который нашёл робота. Это о мальчике, который находит робота.
+Так фильм оживает: действие идёт прямо сейчас.
+> Перескажи начало любимого фильма за пять фраз.
+? It's a story [about|of about|from] two sisters who live in a lighthouse.=Это история о двух сёстрах, которые живут на маяке.
+x In the film, a man lose his memory.=In the film, a man loses his memory.
+# Мнение – с причиной
+talk A: *What did you think of it?* | B: The acting was great, *but* the ending was silly. | A: *Is it worth watching?* | B: Yes, if you like comedies.
+= – Как тебе? – Играют отлично, но концовка глупая. – Стоит смотреть? – Да, если любишь комедии.
+> Скажи о последнем фильме один плюс и один минус.
+? What did you think [of|to|on] the music?=Как тебе музыка?
+? It's worth [seeing|see|to see] on a big screen.=Его стоит смотреть на большом экране.
+# Скучный – boring, скучно мне – bored
+vs фильм: It was *boring*. | It was *exciting*.; я: I was *bored*. | I was *excited*.
+> Скажи о двух фильмах и о своих чувствах.
+? The first hour was so [boring|bored|bore] that we fell asleep.=Первый час был таким скучным, что мы уснули.
+? I was really [surprised|surprising|surprise] by the ending.=Концовка меня очень удивила.
+t Я советую этот сериал.=I recommend this series.|I'd recommend this series.
+& Tell me about a film, but not its name: I'll guess. | Recommend me something for tonight. | Is the book always better than the film?
+@chores
+~ What do you hate doing at home? | Who does the cooking?
+# Do – работа по дому, make – результат
+vs do: *do* the shopping | *do* the ironing | *do* the dishes; make: *make* the bed | *make* dinner | *make* a mess
+> Скажи, что ты делаешь каждый день, а что раз в неделю.
+? I [do|make|have] the washing on Saturdays.=По субботам я стираю.
+? Don't [make|do|have] a noise. The baby is asleep.=Не шуми. Малыш спит.
+# Просят мягко: Would you mind …-ing?
+order Take out the rubbish! > *Could you* take out the rubbish? > *Would you mind* tak*ing* out the rubbish?
+= Вынеси мусор! Можешь вынести мусор? Тебе не трудно вынести мусор?
+«Не трудно» отвечают словом **No**: **No, not at all.**
+> Попроси о трёх делах по дому всё вежливее.
+? Would you mind [helping|help|to help] me with the windows?=Тебе не трудно помочь мне с окнами?
+? Would you mind waiting? – [Not at all|Yes, of course I wait|Please].=Не против подождать? – Нисколько.
+# Дела делят по очереди
+talk A: *Whose turn is it* to cook? | B: *It's yours!* I did it yesterday. | A: OK, *if you* do the dishes. | B: Deal!
+= – Чья очередь готовить? – Твоя! Я готовила вчера. – Ладно, если ты помоешь посуду. – Идёт!
+> Раздели с преподавателем пять дел.
+? It's my [turn|queue|time's] to feed the cat.=Моя очередь кормить кота.
+t Чья это очередь?=Whose turn is it?
+x I must to clean the kitchen.=I must clean the kitchen.|I have to clean the kitchen.
+& We live together: share the jobs with me. | Which job do you like and which do you hate? | Should children help at home?
 @perf-past
 ~ Have you ever been to another country? When did you go? | What have you done today? | What did you do yesterday?
 # Опыт или случай
@@ -857,6 +1151,50 @@ not I know him since 2015. > I*'ve known* him since 2015.; since three years > *
 x She has worked here since two months.=She has worked here for two months.
 x I am here since Monday.=I've been here since Monday.|I have been here since Monday.
 & Tell me about your things: how long have you had them? | How long have you known the important people in your life? How did you meet? | What have you wanted to do since childhood?
+@clinic
+~ When were you last at the doctor's? | What do you take when you have a cold?
+# Сколько болит – с have had и for
+time >-3..0 I*'ve had* a cough *for* three days
+= Кашель у меня уже три дня.
+Началось раньше и не прошло – поэтому не **have**, а **have had**.
+> Скажи врачу о двух жалобах и сколько они длятся.
+? My ear has hurt [since|for|from] Monday.=Ухо болит с понедельника.
+x I have a headache for two days.=I've had a headache for two days.|I have had a headache for two days.
+# Врач спрашивает, ты отвечаешь
+talk A: *What seems to be the problem?* | B: I've got *a pain in* my chest. | A: *Does it hurt when* you breathe? | B: Yes, a little.
+= – На что жалуетесь? – У меня боль в груди. – Больно, когда дышите? – Да, немного.
+> Опиши врачу, что болит, где и когда.
+? I've got a pain [in|on|at] my knee.=У меня боль в колене.
+? Does it hurt when you [walk|will walk|walking]?=Больно, когда вы ходите?
+# В аптеке: something for
+turn что-нибудь от кашля > *something for* a cough; рецепт врача > a *prescription*; таблетки > *tablets*; дважды в день > *twice* a day
+По-русски «от кашля», а по-английски **for**.
+> Купи лекарство и спроси, как его принимать.
+? Have you got anything [for|from|against of] a sore throat?=Есть что-нибудь от горла?
+? How often should I [take|drink|eat] these tablets?=Как часто принимать эти таблетки?
+t Мне нужен рецепт?=Do I need a prescription?
+& I'm a doctor: tell me what's wrong. | Go to the pharmacy and buy something for a cold. | What do people in your country do when they are ill?
+@keep-touch
+~ Who haven't you seen for years? | Do you write to old friends?
+# Встреча после долгой разлуки
+turn сто лет! > *Long time no see!*; ты не изменился > You *haven't changed*!; чем занимаешься? > *What have you been up to?*
+> Поздоровайся со старым другом тремя фразами.
+? I haven't [seen|saw|see] you for ages!=Сто лет тебя не видел!
+? What have you been up [to|for|on]?=Как жизнь все эти годы?
+# Новости – в present perfect
+talk A: *So, what's new?* | B: *I've changed* jobs. And you? | A: *We've had* a baby! | B: *Congratulations!*
+= – Ну, что нового? – Я сменил работу. А ты? – У нас родился малыш! – Поздравляю!
+Новость – **I've changed**, а когда – уже **I changed it in May**.
+> Расскажи три новости за последний год.
+? We've [moved|move|moving] to a new flat.=Мы переехали в новую квартиру.
+? She [left|has left|leaves] the company in March.=Она ушла из компании в марте.
+# Не потеряться снова: keep in touch
+turn быть на связи > *keep in touch*; потерять связь > *lose touch*; встретиться > *catch up* over coffee
+> Договорись снова увидеться.
+? Let's [keep|make|hold] in touch!=Давай не теряться!
+? We must meet and catch [up|on|out] soon.=Надо скорее встретиться и поболтать.
+t Мы потеряли связь после школы.=We lost touch after school.
+& We last met ten years ago: talk to me! | What has changed in your life in five years? | How do you keep in touch with friends far away?
 @must
 ~ What do you have to do at work every day? | What mustn't you do on a plane? | Do you have to get up early?
 # Надо по обстоятельствам: have to
@@ -985,6 +1323,48 @@ not It might rains. > It might *rain*.; I might to go. > I might *go*.; Might yo
 x She maybe is ill.=Maybe she is ill.|Maybe she's ill.|She may be ill.|She might be ill.
 x We might to be late.=We might be late.
 & What might happen in your life next year? | A friend isn't answering the phone: guess why. | You are planning a trip but nothing is sure: tell me about it.
+@house-rules
+~ Do your neighbours make noise? | What rules are there in your building?
+# Можно ли: Is it OK to, Are … allowed
+turn можно курить? > *Is it OK to* smoke here?; можно с собакой? > *Are* dogs *allowed*?; можно? > *Do you mind if* I park here?
+> Узнай у хозяина о трёх правилах.
+? Are children [allowed|allow|allowing] in the pool?=Детям можно в бассейн?
+? Is it OK [to use|use|using] the garden?=Можно пользоваться садом?
+# Обязан, нельзя, не обязан
+turn надо > you *have to* pay; нельзя > you *mustn't* smoke; не обязательно > you *don't have to* clean
+**Mustn't** – запрет, **don't have to** – просто не нужно.
+> Назови по два правила каждого вида в своём доме.
+? You [mustn't|don't have to|haven't to] play music at night. People are sleeping.=Ночью нельзя включать музыку. Люди спят.
+? You [don't have to|mustn't|have to] pay for water. It's free.=За воду платить не нужно. Она бесплатная.
+# С соседом говорят мягко
+talk A: Hi. *I'm sorry to bother you.* | B: No problem. What's up? | A: *Could you* turn the music *down a bit*? | B: Of course, sorry!
+= – Привет. Извините за беспокойство. – Ничего. Что такое? – Можете сделать музыку чуть тише? – Конечно, извините!
+> Попроси соседа о двух вещах и не поссорься.
+? Could you turn it [down|off a bit|low], please?=Можно сделать потише?
+? I'm sorry [to|for|that] bother you.=Извините за беспокойство.
+t Здесь можно курить?=Can I smoke here?|Is it OK to smoke here?|Is smoking allowed here?|Can you smoke here?
+& Rent my flat: ask me about the rules. | Your neighbour is noisy: talk to me. | Write three rules for a perfect house.
+@study
+~ Why are you learning English? | When do you study best?
+# Совет учёбы: should, try, it helps
+turn стоит > You *should* read more.; попробуй > *Try* watch*ing* without subtitles.; помогает > *It helps to* write things down.
+> Дай три совета тому, кто начинает учить язык.
+? You should [learn|to learn|learning] whole phrases.=Стоит учить целые фразы.
+? It helps [to|for|–] sleep well before an exam.=Помогает хорошо выспаться перед экзаменом.
+# Учить – learn, study и revise
+vs learn: *learn* ten words | *learn* to swim; study: *study* at university | *study* for an exam; revise: *revise* old rules
+**Learn** – результат, **study** – занятие, **revise** – повторять.
+> Скажи, что ты сейчас учишь, что изучаешь и что повторяешь.
+? He [studies|learns|knows] law at university.=Он изучает право в университете.
+? I want to [learn|study|teach] to drive.=Я хочу научиться водить.
+# О привычках спрашивают How do you …
+talk A: *How do you remember* new words? | B: I say them aloud. *What about you?* | A: I write silly sentences. *It works for me!*
+= – Как ты запоминаешь слова? – Говорю вслух. А ты? – Пишу дурацкие предложения. Мне помогает!
+> Обменяйся с преподавателем тремя способами учёбы.
+? I listen to stories. It works [for|to|with] me.=Я слушаю рассказы. Мне помогает.
+t Я делаю много ошибок.=I make a lot of mistakes.|I make many mistakes.|I make lots of mistakes.
+x I'm learning English since two years.=I've been learning English for two years.|I have been learning English for two years.|I've learned English for two years.
+& How do you learn best? Tell me about your week. | What should schools change? | Give me advice: I want to learn Russian.
 @to-do
 ~ What have you decided to do this year? | What do you often forget to do? | Why are you learning English?
 # После решений и желаний – to
@@ -1147,6 +1527,47 @@ t Я тоже нет.=Me neither.|Neither do I.|Neither am I.|Neither can I.|Nei
 not So I do. > So *do I*.; I don't like it. – Me too. > I don't like it. – Me *neither*.; I am too like tea. > I like tea *too*.
 x I love summer. – So am I.=I love summer. – So do I.|So do I.
 & Find five things we have in common. | What do you, your family and your friends all love? | I say something strange: agree or disagree and tell me why.
+@job
+~ How long is your working day? | Do you work alone or in a team?
+# За что ты отвечаешь: responsible for
+turn отвечаю за > I'm *responsible for* sales.; занимаюсь > I *deal with* customers.; руковожу > I'm *in charge of* a team.
+> Скажи, за что отвечаешь ты и твой коллега.
+? He's in charge [of|for|on] the kitchen.=Он руководит кухней.
+? She's responsible [for|of|about] the website.=Она отвечает за сайт.
+# О работе рассказывают примерами
+talk A: *What does your job involve?* | B: *Mostly* meetings and emails. | A: *What's the best part?* | B: *I get to* travel a lot.
+= – Из чего состоит твоя работа? – В основном встречи и письма. – А что в ней лучшее? – Я много езжу.
+> Опиши свой обычный рабочий день и лучшую его часть.
+? I [get|have|give] to meet interesting people.=Мне удаётся встречать интересных людей.
+? What does your work [involve|involves|consist]?=В чём состоит твоя работа?
+# График: full-time, shifts, overtime
+turn полный день > work *full-time*; по сменам > work *shifts*; сверхурочно > work *overtime*; из дома > work *from* home
+> Расскажи о своём графике: что нравится, что нет.
+? Nurses often work [shifts|in shift|shift]. This week it's nights.=Медсёстры часто работают посменно. На этой неделе – ночью.
+t По пятницам я работаю из дома.=I work from home on Fridays.|On Fridays I work from home.
+x I don't enjoy to work at weekends.=I don't enjoy working at weekends.|I don't enjoy working at the weekend.
+& Describe your job so that I can guess it. | What would you change about your work? | Is it better to work in an office or at home?
+@talk
+~ Do you talk to people in a lift? | What do you say to a taxi driver?
+# Начни с того, что видно обоим
+turn погода > Lovely day, *isn't it?*; дорога > *How was* your journey?; место > *Is this your first time* here?
+Деньги, возраст и политика – не для первой беседы.
+> Начни разговор в лифте, в поезде и на вечеринке.
+? It's cold today, [isn't|doesn't|is] it?=Холодно сегодня, правда?
+? How [was|did|were] your flight?=Как долетели?
+# Каждый ответ – крючок для вопроса
+talk A: How was your weekend? | B: Good, I went *sailing*. | A: *Oh, really? Do you sail* often? | B: Every summer!
+= – Как прошли выходные? – Хорошо, ходил под парусом. – Правда? Часто ходишь? – Каждое лето!
+> Поддержи разговор: к каждому ответу – свой вопрос.
+? I'm from Iceland. – Oh, [really|real|reality]? What's it like?=Я из Исландии. – Правда? Как там?
+? I play in a band. – What [kind of|kind|a kind of] music?=Я играю в группе. – Какую музыку?
+# Уйти красиво: Well, it was nice …
+turn было приятно > *It was nice talking* to you.; мне пора > *I'd better go.*; не буду задерживать > *I'll let you go.*
+> Закончи три разговора тремя разными фразами.
+? It was nice [meeting|meet|to meeting] you.=Было приятно познакомиться.
+t Мне пора идти.=I have to go.|I must go.|I'd better go.|I need to go.
+x How long you are here for?=How long are you here for?
+& We are waiting for a lift: talk to me for two minutes. | What do strangers never ask about in your country? | Find three things we have in common.
 @who-which
 ~ Do you know anyone who speaks five languages? | What is the thing that you use most? | Where is the café where you meet friends?
 # Человек, который – who
@@ -1242,6 +1663,67 @@ not It was build in 1900. > It was *built* in 1900.; The house built last year. 
 x My watch made in Switzerland.=My watch was made in Switzerland.|My watch is made in Switzerland.
 x English is speak here.=English is spoken here.
 & Tell me about a famous building: when, where, by whom? | Look at your things: what are they made of, where were they made? | Make a quiz: Who was it written by? When was it invented?
+@explain
+~ What do you do when you forget a word? | Do you use your hands when you speak?
+# Забытое слово заменяют фразой
+turn предмет > *It's a thing for* open*ing* cans.; человек > *It's a person who* cuts hair.; место > *It's a place where* you buy bread.
+> Объясни без названия три предмета в комнате.
+? It's a thing for [cleaning|clean|to clean] teeth.=Это штука, чтобы чистить зубы.
+? A pilot is a person [who|which|where] flies planes.=Пилот – это человек, который водит самолёты.
+# Помогают вид, материал и сравнение
+talk A: *It's like* a chair, but longer. | B: *What's it made of?* | A: Wood, usually. *It's in the park.* | B: A bench!
+= – Это как стул, только длиннее. – Из чего? – Обычно из дерева. Стоит в парке. – Скамейка!
+> Опиши предмет сравнением, а преподаватель угадает.
+? It's [like|as|how] a spoon, but bigger.=Это как ложка, только больше.
+? It's made [of|in|by] glass.=Это сделано из стекла.
+# Противоположность и пример тоже работают
+turn наоборот > *the opposite of* «hot»; вид, сорт > *a kind of* fruit; например > *for example*, a cat
+> Объясни пять слов, не называя их по-русски.
+? «Cheap» is the opposite [of|to be|from] «expensive».=«Дёшево» – противоположность «дорого».
+t Это вид рыбы.=It's a kind of fish.|It's a type of fish.
+x It's a place which you can swim.=It's a place where you can swim.
+& Explain five things to me without their names. | I explain, you guess: ask me questions. | Which Russian word is impossible to translate? Explain it.
+@tour
+~ Do you like guided tours? | What old building do you like?
+# История здания – в пассиве
+turn построили > It *was built* in 1820.; спроектировал > It *was designed by* an Italian.; сгорело > It *was destroyed by* fire.
+Кто построил, часто неважно – важно само здание.
+> Расскажи о здании: когда построено, кем, что с ним было.
+? The bridge was [built|build|building] in the 1930s.=Мост построили в тридцатых.
+? The church was designed [by|from|with] a famous architect.=Церковь спроектировал известный архитектор.
+# Экскурсию ведут словами-указателями
+talk A: *On your left* is the old palace. | B: *Who lived there?* | A: A rich family. *Follow me*. | B: *What's it used for* now?
+= – Слева старый дворец. – Кто там жил? – Богатая семья. Идите за мной. – А что там сейчас?
+> Проведи преподавателя по своей улице как гид.
+? [On|In|At] your right you can see the theatre.=Справа вы видите театр.
+? It's used [as|for|like] a library now.=Сейчас там библиотека.
+# Легенду начинают с They say
+turn говорят > *They say* a ghost lives here.; давно > *A long time ago* …; до сих пор > It's *still* open today.
+> Расскажи легенду о своём городе.
+? The shop is [still|yet|already] open after 200 years.=Магазин открыт до сих пор, спустя 200 лет.
+t Говорят, здесь жил король.=They say a king lived here.|People say a king lived here.
+x This house built my grandfather.=My grandfather built this house.|This house was built by my grandfather.
+& Take me on a tour of your town. | Tell me about a place with an interesting history. | What should tourists not do there?
+@trade
+~ Have you ever bought something second-hand? | What do you never throw away?
+# О состоянии вещи спрашивают прямо
+turn как новая > *in good condition*; почти не ношенная > *hardly used*; есть царапины? > *Are there any* scratches?; почему продаёте? > *Why are you selling it?*
+> Задай четыре вопроса о чужом велосипеде.
+? The bike is in good [condition|situation|state of]. It works perfectly.=Велосипед в хорошем состоянии. Работает отлично.
+? How long have you [had|have|got it] it?=Давно он у вас?
+# Торгуются вежливо
+talk A: *How much is it?* | B: Fifty. | A: *Would you take* forty? | B: *Let's say* forty-five.
+= – Сколько? – Пятьдесят. – Отдадите за сорок? – Скажем, сорок пять.
+> Купи у преподавателя стол на треть дешевле.
+? Is that your best [price|cost|money]?=Это ваша окончательная цена?
+? I can [give|take|pay for] you thirty for the lamp.=Могу дать вам за лампу тридцать.
+# Sell for, pay for, spend on
+turn продать за £20 > *sell* it *for* £20; платить за стул > *pay for* the chair; потратить на книги > *spend* £20 *on* books; стоить £20 > *cost* £20
+> Скажи о трёх своих вещах: цена покупки и цена продажи.
+? I spent too much [on|for|to] this phone.=Телефон обошёлся мне слишком дорого.
+x How much did you pay the table?=How much did you pay for the table?
+t Он продал машину за две тысячи.=He sold the car for two thousand.|He sold his car for two thousand.
+& Sell me something from your room. | Buy my old car: ask questions and get a discount. | Is it OK to ask for a discount in your country?
 @used
 ~ Where did you use to live as a child? | What did you use to eat a lot? | What games did you use to play?
 # Раньше было, теперь нет
@@ -1273,6 +1755,30 @@ not I use to get up early now. > I *usually* get up early now.; Did you used to 
 x Did he used to have a beard?=Did he use to have a beard?
 x I use to go to the gym every Friday.=I usually go to the gym every Friday.
 & Compare your life now and ten years ago. | What did children use to do before phones? | What did you use to believe when you were small?
+@school
+~ What was your favourite subject? | Did you like your school?
+# Хорош в математике – good at
+turn мне давалось > I was *good at* maths.; не давалось > I was *bad at* PE.; сдать > *pass* an exam; провалить > *fail* an exam
+**Pass an exam** – сдать успешно, просто сдавать – **take**.
+> Скажи, что тебе давалось, а что нет.
+? She was really good [at|in|on] drawing.=Она очень хорошо рисовала.
+? She studied hard and [passed|failed|past] the exam. We had a party!=Она много занималась и сдала экзамен. Мы это отпраздновали!
+# Как было всегда – used to
+time *-4..-1 we *used to* wear a uniform
+= Раньше мы носили форму.
+Было и прошло. Вопрос – **Did you use to …?** без **d**.
+> Назови три своих школьных привычки, которых больше нет.
+? We [used to|use to|were used] play football after class.=После уроков мы играли в футбол.
+? Did you [use to|used to|using to] like homework?=Тебе раньше нравилось делать домашку?
+# Учителей вспоминают с историей
+talk A: *What was your maths teacher like?* | B: Strict! She *made us* stand up. | A: And you *weren't allowed to* talk? | B: Never!
+= – Какой была учительница математики? – Строгой! Заставляла нас вставать. – А разговаривать нельзя было? – Никогда!
+> Расскажи об одном учителе и одном школьном правиле.
+? Our teacher made us [read|to read|reading] aloud.=Учитель заставлял нас читать вслух.
+? We weren't allowed [to|for|–] use phones.=Нам не разрешали пользоваться телефонами.
+t Какой была твоя школа?=What was your school like?
+x I learned in school number five.=I went to school number five.|I studied at school number five.
+& Tell me about the best and the worst teacher. | What were you like at school? | What should children learn at school today?
 @ed-ing
 ~ What films do you find boring? | When was the last time you were surprised? | What makes you tired?
 # Чувство – -ed, причина – -ing
@@ -1335,6 +1841,26 @@ not because the weather > because *of* the weather; because of it was late > *be
 x The flight was cancelled because the storm.=The flight was cancelled because of the storm.
 x Before leave, close the windows.=Before leaving, close the windows.|Before you leave, close the windows.
 & Why did you choose your job or your subject? | Tell me about a plan that changed because of something. | Explain three problems of your city and their causes.
+@healthy
+~ How many hours do you sleep? | What did you eat yesterday?
+# Раньше и теперь: used to … but now
+vs раньше: I *used to* smoke. | I *didn't use to* cook.; теперь: I *don't* smoke. | *Now* I cook a lot.
+> Сравни свои привычки: пять лет назад и сегодня.
+? He [used to|use|is used to] drink six coffees a day. Now he drinks one.=Раньше он пил шесть чашек кофе в день. Теперь одну.
+? She doesn't eat meat any [more|longer than|much].=Она больше не ест мясо.
+# Меняйся словами more, less, fewer
+vs считаем: *fewer* sweets | *more* vegetables; не считаем: *less* sugar | *more* water
+> Скажи, чего тебе нужно больше, а чего меньше.
+? You should eat [less|fewer|little] salt.=Тебе стоит есть меньше соли.
+? I need to do [more|many|most] exercise.=Мне нужно больше двигаться.
+# Начать и бросить: take up, give up
+talk A: You look great! | B: Thanks! *I've given up* sugar and *taken up* swimming. | A: *How do you feel?* | B: *Much better than* before.
+= – Отлично выглядишь! – Спасибо! Бросил сахар и занялся плаванием. – Как себя чувствуешь? – Гораздо лучше, чем раньше.
+> Назови одну брошенную привычку и одну новую.
+? My dad has given [up|out|off] smoking.=Папа бросил курить.
+x I gave up to eat chips.=I gave up eating chips.
+t Я стараюсь больше спать.=I try to sleep more.|I'm trying to sleep more.
+& Compare your life now and ten years ago. | What healthy habit is the hardest for you? | Be my trainer: ask questions and give me advice.
 @cond2
 ~ What would you do with a million dollars? | Where would you live if you could choose? | What would you do if you met your favourite actor?
 # Нереальное: if + прошедшее, would
@@ -1430,4 +1956,132 @@ not Do you know where is he? > Do you know where *he is*?; I know what do you wa
 x Do you know what time is it?=Do you know what time it is?
 x I don't remember where did I put it.=I don't remember where I put it.
 & You are a lost tourist: ask me five polite questions. | What don't you know about your family but want to know? | Quiz: Do you know who …? Do you know when …?
+@phone
+~ How many hours a day do you use your phone? | Which app can't you live without?
+# Что с телефоном: keeps и won't
+turn постоянно выключается > It *keeps* switch*ing* off.; не включается > It *won't* turn on.; завис > It*'s frozen*.; разбит экран > The screen *is broken*.
+**Won't** о вещи значит «никак не хочет».
+> Опиши мастеру три проблемы своего телефона.
+? My laptop keeps [crashing|crash|to crash].=Мой ноутбук всё время зависает.
+? The app won't [open|opens|to open].=Приложение не открывается.
+# Инструкция: turn on, plug in, press
+turn включи > *turn* it *on*; воткни в сеть > *plug* it *in*; скачай > *download* the app; нажми > *press* the button
+**It** всегда встаёт в середину: **turn it on**.
+> Объясни бабушке, как сделать видеозвонок.
+? The TV is on. Can you [turn it off|turn off it|turn it of]?=Телевизор работает. Выключишь его?
+x Press in the green button.=Press the green button.
+# Помогают вопросами: Have you tried …?
+talk A: The wifi *isn't working*. | B: *Try* turn*ing* it off and on. | A: I did, twice. | B: *Is it plugged in?*
+= – Вайфай не работает. – Попробуй выключить и включить. – Уже, дважды. – А он в розетке?
+> Помоги преподавателю починить интернет.
+? Have you tried [charging|charge|to charged] it?=А зарядить его не пробовали?
+t У меня сел телефон.=My phone is dead.|My phone has died.|My phone died.|My battery is dead.
+& Your phone is broken: call me for help. | Explain to me how to use your favourite app. | What was life like before the internet?
+@email
+~ Do you write long messages? | When did you last write a real letter?
+# Письмо другу: начало и конец
+vs начало: *Hi* Ben, | *Thanks for* your email. | *How are things?*; конец: *Write soon!* | *Take care,* | *Love,* Anna
+**Dear Sir** и **Best regards** другу не пишут.
+> Начни и закончи письмо другу в другом городе.
+? It was great to hear [from|about|of] you! Thanks for writing.=Как здорово получить от тебя письмо! Спасибо.
+? I'm looking forward to [seeing|see|saw] you.=Жду нашей встречи.
+# Новости связывают: anyway, by the way
+turn кстати > *By the way*, …; в общем, ладно > *Anyway*, …; к сожалению > *Unfortunately*, …; наконец-то > *At last* …
+> Расскажи три новости и соедини их этими словами.
+? [By|On|In] the way, how's your sister?=Кстати, как твоя сестра?
+? [Unfortunately|Unlucky|Unfortunate], we can't come in May.=К сожалению, в мае мы не сможем приехать.
+# Хорошее письмо спрашивает и отвечает
+talk A: How's your new flat? | B: *You asked about* the flat: it's tiny but sunny! *What about you?* Have you found a job?
+= – Как новая квартира? – Ты спрашивал о квартире: крошечная, но солнечная! А ты? Уже нашёл работу?
+> Ответь на два вопроса друга и задай свои два.
+? Thanks [for|to|of] the photos! They're lovely.=Спасибо за фотографии! Они чудесные.
+t Напиши мне скоро.=Write soon.|Write to me soon.
+x Sorry for not to write earlier.=Sorry for not writing earlier.|Sorry I didn't write earlier.
+& Tell me your answer to this: «Hi! How are you? What's new?» | Write me five sentences about your month. | Do you like voice messages? Why?
+@bank
+~ Do you pay by card or in cash? | When were you last at the post office?
+# В банке: счёт, карта, форма
+turn открыть счёт > *open an account*; заблокирована > My card *is blocked*.; заполнить > *fill in* a form; снять деньги > *take out* money
+> Ты в банке: объясни, что тебе нужно.
+? I'd like to open a bank [account|bill|count].=Я хочу открыть счёт в банке.
+? Please fill [in|on|up of] this form.=Заполните, пожалуйста, эту форму.
+# В окошке спросят данные и срок
+talk A: *Can I see some ID?* | B: Here's my passport. | A: *Sign here, please.* | B: *How long will it take?*
+= – Можно ваш документ? – Вот паспорт. – Распишитесь здесь. – Сколько это займёт?
+> Реши с преподавателем вопрос о заблокированной карте.
+? How long will it [take|takes|be take]?=Сколько времени это займёт?
+? Could you [sign|sing|signal] here, please?=Распишитесь здесь, пожалуйста.
+# На почте: send, by, to
+parts I'd like to send: отправить; this parcel: посылку; to Spain: куда; by air: как
+> Отправь посылку в другую страну.
+? I want to send this letter [to|in|for] Canada.=Я хочу отправить это письмо в Канаду.
+? How much does it cost to send it [by|with|on] air?=Сколько стоит отправить это авиапочтой?
+x My card is not working since Monday.=My card hasn't worked since Monday.|My card hasn't been working since Monday.
+t Мы потеряли ключ.=We've lost the key.|We have lost the key.|We lost the key.|We've lost our key.|We lost our key.
+& Your card doesn't work abroad: call the bank. | Send a parcel to a friend: I'm at the post office. | Do we still need cash?
+@luck
+~ Are you a lucky person? | Do you ever play the lottery?
+# Мечта: What would you do if …
+order If we *win*, we*'ll* travel. > If we *won*, we*'d* travel.
+= Если мы выиграем, поедем путешествовать. Если бы мы выиграли, поехали бы путешествовать.
+Прошедшее здесь – не про вчера, а про «понарошку».
+> У тебя миллион: скажи пять фраз с I'd.
+? If we had a garden, we [would grow|will grow|grew] roses.=Будь у нас сад, мы бы выращивали розы.
+? What would you do if you [lost|would lose|lose] your phone?=Что бы вы сделали, если бы потеряли телефон?
+# Не останавливайся: Why? What if?
+talk A: *What would you do* without the internet? | B: I'd read more. | A: *What if* it was for a year? | B: *I'd go* crazy!
+= – Что бы ты делал без интернета? – Больше читал бы. – А если на целый год? – Сошёл бы с ума!
+> Задай преподавателю невозможный вопрос и продолжай: What if …?
+? What [if|when|would] we lived on the Moon?=А что если бы мы жили на Луне?
+? Where [would you|you would|will you] live if you could choose any country?=Где бы вы жили, если бы могли выбрать любую страну?
+# Отвечать можно неуверенно
+turn точно > I'd *definitely* say no.; наверное > I'd *probably* stay.; может быть > *Maybe* I'd call you.
+> Ответь на три трудных вопроса с разной уверенностью.
+? She'd [probably|probable|probability] buy a boat.=Она бы, наверное, купила лодку.
+t Мы бы жили у моря.=We'd live by the sea.|We would live by the sea.|We'd live near the sea.
+x If I would be you, I'd wait.=If I were you, I'd wait.|If I was you, I'd wait.
+& You can live one day as another person: who and why? | You find a bag of money: what would you do? | Ask me three «What if» questions.
+@problem
+~ Do you like calling customer service? | What problem did you have with an online order?
+# Звонок начинают с причины
+turn по поводу > *I'm calling about* my order.; не пришёл > It *hasn't arrived* yet.; не тот > You sent me *the wrong* size.
+> Позвони в магазин и назови проблему одной фразой.
+? I'm calling [about|for about|of] a delivery.=Я звоню по поводу доставки.
+? My order hasn't come [yet|already|still].=Мой заказ ещё не пришёл.
+# Имя и номер – медленно и по частям
+talk A: *Can I take your order number?* | B: It's 4 – 7 – 0, *A for apple*. | A: *Let me check that.* | B: *Could you repeat* the date, please?
+= – Назовите номер заказа? – 4, 7, 0, A – как apple. – Сейчас проверю. – Повторите, пожалуйста, дату?
+> Продиктуй номер заказа и переспроси дату доставки.
+? S [for|as|like] sugar, M for mother.=S – как sugar, M – как mother.
+? Let me [check|to check|checking] that for you.=Давайте я проверю.
+# Добейся решения: So, will you …?
+turn что вы сделаете? > *What can you do* about it?; когда? > *When will it* arrive?; значит, завтра > *So*, tomorrow before noon?
+В конце повтори, о чём договорились: так меньше ошибок.
+> Доведи разговор до даты и попрощайся.
+? Can you send me a new [one|once|thing one]? This cup is broken.=Можете прислать новую? Эта чашка разбита.
+t Когда он придёт?=When will it arrive?|When will it come?
+x Thank you for your helping.=Thank you for your help.|Thank you for helping.
+& Call me: your new phone doesn't work. | Your hotel has no booking for you: solve it on the phone. | Tell me about good or bad customer service.
+@event
+~ What party do you remember best? | Do you like organising things?
+# Предлагать идеи: пять дверей в разговор
+turn почему бы нет > *Why don't we* dance?; может > *We could* have a picnic.; а если > *How about* a boat trip?; давайте > *Shall we* ask Leo?
+После **how about** – **-ing** или предмет.
+> Предложи пять идей для дня рождения друга.
+? Why don't we [invite|to invite|inviting] the neighbours?=Почему бы не позвать соседей?
+? Shall we [order|to order|ordering] a big cake?=Закажем большой торт?
+# Отклоняй идею, а не человека
+talk A: How about a karaoke night? | B: *That's a nice idea, but* it's expensive. | A: Then a picnic? | B: *Sounds perfect. Let's do it!*
+= – Может, караоке? – Идея хорошая, но дорого. – Тогда пикник? – Идеально. Решено!
+> Отклони две идеи мягко, третью прими.
+? I'm not [sure|sure in|know] about the date.=Насчёт даты у меня сомнения.
+? That's a great idea, [but|so|because] we don't have enough money.=Идея отличная, но у нас не хватит денег.
+# Раздай дела: Who's going to …?
+turn кто купит? > *Who's going to* buy drinks?; я сделаю > *I'll* do it.; ты займёшься? > *Can you deal with* the music?
+Решил прямо сейчас – **I'll**.
+> Раздели пять дел между тобой и преподавателем.
+? We need drinks. – OK, I [will|am|do] get them.=Нужны напитки. – Хорошо, я куплю.
+t Кто приготовит еду?=Who's going to make the food?|Who will make the food?|Who's going to cook?|Who will cook?|Who's going to cook the food?
+x How many guests we have?=How many guests do we have?
+& Plan a party with me: place, food, guests, money. | I don't like any idea: find one I'll accept. | Describe a perfect birthday.
 `);
