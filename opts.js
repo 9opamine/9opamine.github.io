@@ -34,6 +34,8 @@ const manyOf = a => String(a || '').split(/\s*\|\s*/).filter(Boolean);
 const isGood = (it, o) => it.answers.some(a => cmpNorm(a) === cmpNorm(o));
 const goodSet = it => it.options.map((o, i) => isGood(it, o) ? i : -1).filter(i => i >= 0);
 const allGood = (it, sel) => sel.length === it.answers.length && sel.every(i => isGood(it, it.options[i]));
+// the right ones named one after another, «she… and my brother», make one answer
+const withHad = (it, set) => it.state === 'try' && set.length && set.every(i => isGood(it, it.options[i])) ? [...new Set([...(it.sel || []).filter(i => isGood(it, it.options[i])), ...set])].sort((a, b) => a - b) : set;
 const selText = (it, sel) => sel.map(i => it.options[i]).join(', ');
 // after a try the wrong ones are out of the game, the right ones stay chosen; what has been sent is not sent again
 function keepGood(it) {

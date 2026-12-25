@@ -576,7 +576,7 @@ function autoCheck(L, x) {
   if (it && it.k === 'fix' && x && !it.again && ` ${cmpNorm(x)} `.includes(` ${cmpNorm(it.correct)} `)) { it.again = true; cheer('ok'); }
   if (!isTask(it) || !x || answered(it) || it.open || !it.answer) return;
   const parts = answerParts(it, x);
-  if (it.answers) { const set = parts.map(y => saidOptions(it, y)).find(y => allGood(it, y)); if (set) { it.sel = set; verdict(L, it, true, 'app'); } return; }
+  if (it.answers) { const set = parts.map(y => withHad(it, saidOptions(it, y))).find(y => allGood(it, y)); if (set) { it.sel = set; verdict(L, it, true, 'app'); } return; }
   const o = it.options.length ? parts.map(y => saidOption(it, y)).find(Boolean) : null;
   if (!(it.options.length ? o && cmpNorm(o) === cmpNorm(it.answer) : parts.some(y => exactly(it, y)))) return;
   if (o) it.picked = it.options.indexOf(o);
@@ -1039,6 +1039,9 @@ function genOver(L) {
   const p = L.plan;
   // praised, and the reason is asked for: the answer was right in other words than the app knows
   if (p && p.why && p.it === L.on && !answered(p.it) && L.saidAt > p.it.at && !t.tools && isPraise(t.text.slice(0, 200))) { const e = lastS(L); if (e && !p.it.options.length) p.it.said = e.x; verdict(L, p.it, true, 'app'); followPlan(L, p.it); }
+  // the rest was named in other words («мой брат»), and the teacher has said that now it is all
+  const n = L.on;
+  if (isTask(n) && n.answers && n.state === 'try' && L.saidAt > n.doneAt && !t.tools && isPraise(t.text.slice(0, 200)) && /теперь (?:вс[её]|правильно)|вс[её] (?:верно|правильно)|\b(?:both|all) (?:are |of them )?(?:right|correct)|\bnow it(?:'s| is) (?:right|correct)/i.test(t.text)) { n.sel = goodSet(n); verdict(L, n, true, 'app'); followPlan(L, n); }
   spokenCalls(L, t);
   freshen(L);
 }
@@ -1532,7 +1535,7 @@ function runTool(L, name, a) {
       if (it.talk) { const all = L.log.filter(e => e.r === 's' && e.at > it.at).map(e => e.x).join(' '), lv = nEn(all.replace(NO_IDEA, '')) < 4 ? 'A0' : ['A0', ...LV].includes(a.level) ? a.level : ''; verdict(L, it, true, 'teacher', lv); return afterCheck(L, it); }
       // right or wrong is clear when the student picked one of the ready answers
       if (it.answers) {
-        const a1 = saidOptions(it, text), set = a1.length ? a1 : saidOptions(it, said), ok = set.length > 1 || !TRUE(a.correct) ? allGood(it, set) : true;
+        const a1 = saidOptions(it, text), set = withHad(it, a1.length ? a1 : saidOptions(it, said)), ok = set.length > 1 || !TRUE(a.correct) ? allGood(it, set) : true;
         it.sel = ok ? goodSet(it) : set;
         verdict(L, it, ok, 'teacher');
         return `${ok !== TRUE(a.correct) ? `The student named «${selText(it, set)}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
@@ -2121,7 +2124,7 @@ function startDemo(L, own) {
   undoable(L, () => Object.assign(L, was));
   Object.assign(L, { level: lv, pack: demoFor(lv) });
   L.tasks = L.pack.tasks;
-  return `The mini-lesson begins, there is no test and you name no level. The language from now on: ${talkLang(lv)}\nReact to what they have said in a few words, answer a question if there was one, then say in one short sentence what they will be able to do in some minutes: «${L.pack.goal}». ${putCard(L, 'scene')}`;
+  return `The mini-lesson begins, there is no test and you name no level. The language from now on: ${talkLang(lv)}\nWhat you have just said is not said again. If you have not reacted yet, do it in a few words, answer a question if there was one, then say in one short sentence what they will be able to do in some minutes: «${L.pack.goal}». ${putCard(L, 'scene')}`;
 }
 function trialTime(L, left) {
   const on = (i, at) => !L.nudged[i] && L.elapsed >= at && left > 30000 && !L.finishing && (L.nudged[i] = true);
