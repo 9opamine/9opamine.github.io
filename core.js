@@ -53,7 +53,36 @@ const app = $('#app');
 const calmAsk = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 // less of it: as the device asks, or as the student has said in the settings
 let calmNow = false;
-const Calm = { put() { calmNow = calmAsk.matches || wayOf('calm') === 1; document.documentElement.toggleAttribute('data-calm', calmNow); document.dispatchEvent(new Event('cover')); } };
+// ---------- a device that cannot keep up ----------
+// No browser says how strong a phone is, an iPhone least of all: so the page looks at itself, how much time is lost in late frames while something
+// moves. After three bad moments of the last five it goes on without what is there for the eye alone: the light stands, the pages change at once,
+// nothing is blurred. Slow but even frames (a phone that saves its battery) are not bad. It is remembered on this device for a month; whoever
+// switches the movement on again in the profile keeps it
+const Eco = {
+  on: false, no: false, due: false, busy: false, list: [],
+  init() { const x = store.get('eco', null), n = navigator; this.no = !!(x && x.no); this.on = !this.no && (!!x && Date.now() - x.at < 2592e6 || 'deviceMemory' in n && (n.deviceMemory <= 2 || n.hardwareConcurrency <= 2)); },
+  look(ms = 1300) {
+    if (this.on || this.no || this.due || this.busy || PREVIEW || calmNow || S.L || document.hidden || !Late.here || performance.now() < 5000) return;
+    const L = [], f = n => { if (document.hidden) { this.busy = false; return; } if (last) L.push(n - last); else t0 = n; last = n; if (n - t0 < ms) requestAnimationFrame(f); else { this.busy = false; this.weigh(L, n - t0); } };
+    let last = 0, t0 = 0;
+    this.busy = true;
+    requestAnimationFrame(f);
+  },
+  weigh(L, all) {
+    const mid = L.slice().sort((a, b) => a - b)[L.length >> 1] || 99, base = Math.min(34, mid), lost = L.reduce((s, x) => s + (x > 30 && x > base * 1.6 ? x - base : 0), 0) / all;
+    this.list = [...this.list.slice(-4), mid > 45 || lost > 0.35];
+    if (this.list.filter(Boolean).length < 3) return;
+    store.set('eco', { at: Date.now() });
+    // the main page is built for one of the two, and a page that is read must not leap: there it comes with the next page
+    this.due = true;
+    if (document.querySelector('.cab')) this.take();
+  },
+  take() { if (!this.due) return; this.due = false; this.on = true; Calm.put(); },
+  off() { this.on = this.due = false; this.no = true; store.set('eco', { no: 1 }); }
+};
+Eco.init();
+addEventListener('scroll', () => Eco.look(), { passive: true, capture: true });
+const Calm = { put() { calmNow = calmAsk.matches || wayOf('calm') === 1 || Eco.on; document.documentElement.toggleAttribute('data-calm', calmNow); document.documentElement.toggleAttribute('data-eco', Eco.on); document.dispatchEvent(new Event('cover')); } };
 Calm.put();
 if (calmAsk.addEventListener) calmAsk.addEventListener('change', () => Calm.put());
 const calmMotion = () => calmNow;
@@ -197,7 +226,7 @@ window.addEventListener('popstate', () => {
 });
 // the pages of a student have one frame; without it "home" is the main page
 const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score'];
-function screenIn(name) { Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); if (S.screen === 'gauge' && name !== 'gauge') Gauge.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
+function screenIn(name) { Eco.take(); if (name !== 'call') Eco.look(); Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); if (S.screen === 'gauge' && name !== 'gauge') Gauge.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
 // a page of the site knows itself where it opens (the plan at the coming lesson); only the main page comes back where it was left
 function placeBy(own) { try { history.scrollRestoration = own || Fresh.on ? 'manual' : 'auto'; } catch {} }
 // The page was loaded anew by the button of the browser: it begins at its beginning, not where it was left

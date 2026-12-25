@@ -183,7 +183,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-n .pn>*{animation:roIn .72s calc(var(--n,0)*34ms + 70ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
 
 /* ---------- the dictionary ---------- */
-.wdr{content-visibility:auto;contain-intrinsic-size:auto var(--rw)}
+/* a row that is drawn only when it comes to the screen makes a slow phone late with every one of them: so only the far end of a long list waits */
+.wdr:nth-child(n+121){content-visibility:auto;contain-intrinsic-size:auto var(--rw)}
 .wdr .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto;min-height:var(--rw);padding-block:9px}
 .wdr .ro-b b{white-space:normal;overflow-wrap:anywhere}
 .wdr .ro-b>span{text-align:left;white-space:normal;overflow-wrap:anywhere}

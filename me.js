@@ -100,7 +100,7 @@ const Me = (() => {
     start(sub) { at = WAY[sub] || 'you'; all = false; },
     light() {
       if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: `${t.f ? 'Рада' : 'Рад'} тебя видеть`, show: 'ball' }; }
-      if (at === 'look') { const still = wayOf('calm'); return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
+      if (at === 'look') { const still = wayOf('calm') || Eco.on; return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: Eco.on ? 'Так легче твоему устройству' : still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
       if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
       const n = S.history.length, k = S.dict.length, a = Ava.of(), pics = { show: 'none', hero: 'pic', html: '<button class="me-p" type="button" data-act="me-edit" aria-label="Изменить фото"><img alt="" draggable="false"></button>', set: el => { el.querySelector('img').src = a.pic; } };
       const own = { show: 'glass', fit: 1.12, glass: !a.pic && Ava.glass(a), mood: !a.pic && a.c > 0 && calmer(TINTS[a.c].slice(1)), hero: 'me', html: '<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар"></button>', set: el => { el.firstElementChild.innerHTML = Ava.sign(a.s); } };
@@ -185,7 +185,7 @@ Object.assign(ACT, {
     Me.redo(k);
   },
   'me-ans'(b, v) { S.answer = v; save(); Me.segSet(b.parentElement, v); Me.redo('ans'); },
-  'me-calm'() { S.set = { ...S.set, calm: wayOf('calm') ? 0 : 1 }; save(); Calm.put(); Cab.paint(); },
+  'me-calm'() { const still = wayOf('calm') || Eco.on; if (Eco.on) Eco.off(); S.set = { ...S.set, calm: still ? 0 : 1 }; save(); Calm.put(); Cab.paint(); },
   // the ball says a few words in the new voice, when they are recorded
   'me-voice'(b, v) {
     const g = Cab.glow, see = x => { if (g && g.ok) g.voice(x); };
