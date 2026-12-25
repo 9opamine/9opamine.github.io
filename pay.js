@@ -193,19 +193,30 @@ const Till = {
   light() {
     const p = Pay.me;
     if (!p) return { h: 'Уроки', show: 'ball', b: [] };
+    // on a phone the light itself is the price tag: how many, how much, and the row to choose from under it
+    if (!Cab.wide) { const x = Pay.plan(); return { h: `${x.n} ${LESSONS(x.n)}|${Pay.money(x.cost)}`, a: `${Pay.money(x.cost / x.n)} за\u00a0урок${p.left ? `. На\u00a0счёте ещё ${p.left}` : ''}`, show: 'ball', b: [] }; }
     const go = [{ x: 'Начать урок', act: 'start' }];
     if (p.left) return { h: `${p.left === 1 ? 'Остался' : 'Осталось'}|${p.left} ${LESSONS(p.left)}`, show: 'ball', b: go };
     return { h: p.had ? 'Продолжим|заниматься?' : 'Выбери,|сколько уроков', a: !p.had ? `${Pay.money(p.offer[0].cost / p.offer[0].n)} за\u00a0урок` : p.tail ? `Задания и\u00a0словарь открыты до\u00a0${payDay(p.tail)}` : 'Прогресс, слова и\u00a0задания сохранены', show: 'ball' };
   },
+  laid() {
+    this.close();
+    const p = Pay.me, x = p && Pay.plan();
+    if (!p || Cab.wide) return;
+    $('#cb-p').insertAdjacentHTML('beforeend', `<div class="py-w"><div class="en-s" role="radiogroup" aria-label="Сколько уроков" style="--n:${p.offer.length};--i:${p.offer.indexOf(x)}"><b aria-hidden="true"></b>${p.offer.map(o => `<button type="button" role="radio" aria-checked="${o === x}" aria-label="${o.n} ${LESSONS(o.n)}, ${Pay.money(o.cost)}" data-act="pay-pick" data-v="${o.id}">${o.n}</button>`).join('')}</div></div>`);
+  },
+  close() { for (const e of document.querySelectorAll('.py-w')) e.remove(); },
   html() {
     const p = Pay.me;
     if (!p) return '';
-    const x = Pay.plan();
+    const x = Pay.plan(), months = `${p.term}\u00a0${nWord(p.term, 'месяц', 'месяца', 'месяцев')}`;
+    const yes = `<label class="py-y"><input type="checkbox" id="py-yes"${Pay.yes ? ' checked' : ''}><i aria-hidden="true">${IC.check}</i><span><b>Хочу начать сразу</b>14\u00a0дней можно вернуть деньги за\u00a0непройденные уроки, пройденный стоит ${Pay.money(x.cost / x.n)}. Через ${months} остаток сгорит без возврата денег. <a href="#terms">Условия</a></span></label>
+      <button class="en-go" id="py-go" type="button" data-act="pay-go"><span>Оплатить ${Pay.money(x.cost)}</span><i>${IC.arrow}</i></button>`;
+    if (!Cab.wide) return `<div class="py" id="py">${yes}<p class="py-p">Один платёж, это не\u00a0подписка. Карту вводишь на\u00a0странице Stripe</p></div>`;
     const card = o => `<button class="py-o" type="button" role="radio" aria-checked="${o === x}" data-act="pay-pick" data-v="${o.id}"><span class="py-n">${o.n} ${LESSONS(o.n)}</span><b class="py-c">${Pay.money(o.cost)}</b></button>`;
     return `<div class="py" id="py"><div class="py-l" role="radiogroup" aria-label="Сколько уроков">${p.offer.map(card).join('')}</div>
-      <label class="py-y"><input type="checkbox" id="py-yes"${Pay.yes ? ' checked' : ''}><i aria-hidden="true">${IC.check}</i><span>Хочу начать сразу. 14\u00a0дней можно вернуть деньги за\u00a0непройденные уроки, пройденный стоит ${Pay.money(x.cost / x.n)}. Через ${p.term}\u00a0${nWord(p.term, 'месяц', 'месяца', 'месяцев')} остаток сгорит без возврата денег. <a href="#terms">Условия</a></span></label>
-      <button class="en-go" id="py-go" type="button" data-act="pay-go"><span>Оплатить ${Pay.money(x.cost)}</span><i>${IC.arrow}</i></button>
-      <p class="py-p">${Pay.money(x.cost / x.n)} за\u00a0урок в\u00a0любом пакете. Спишется один раз, это не\u00a0подписка. Что не\u00a0пройдено за\u00a0${p.term}\u00a0${nWord(p.term, 'месяц', 'месяца', 'месяцев')}, сгорает без возврата денег, мы напомним письмом заранее. Задания и\u00a0словарь открыты ещё 30\u00a0дней после последнего. Карту вводишь на\u00a0странице Stripe, к\u00a0нам она не\u00a0попадает.</p>
+      ${yes}
+      <p class="py-p">${Pay.money(x.cost / x.n)} за\u00a0урок в\u00a0любом пакете. Спишется один раз, это не\u00a0подписка. Что не\u00a0пройдено за\u00a0${months}, сгорает без возврата денег, мы напомним письмом заранее. Задания и\u00a0словарь открыты ещё 30\u00a0дней после последнего. Карту вводишь на\u00a0странице Stripe, к\u00a0нам она не\u00a0попадает.</p>
       <ul class="py-u">${['50\u00a0минут разговора один на\u00a0один', 'Домашнее задание с\u00a0проверкой', 'Словарь, повторение и\u00a0статистика'].map(t => `<li>${IC.check}<span>${t}</span></li>`).join('')}</ul></div>`;
   }
 };
@@ -252,7 +263,7 @@ Object.assign(LAND, {
   'pay-list'() { Pay.bills(); },
   'pay-undo'(b, v) { Pay.undo(v); },
   'pay-undo-yes'(b, v) { Pay.giveBack(b, v); },
-  'pay-pick'(b, v) { Pay.pick = v; const x = Pay.plan(); for (const o of b.parentElement.children) o.setAttribute('aria-checked', String(o === b)); swapText($('#py-go').firstElementChild, `Оплатить ${Pay.money(x.cost)}`); },
+  'pay-pick'(b, v) { Pay.pick = v; const x = Pay.plan(); const l = [...b.parentElement.querySelectorAll('button')]; for (const o of l) o.setAttribute('aria-checked', String(o === b)); b.parentElement.style.setProperty('--i', l.indexOf(b)); if (!Cab.wide) Cab.paint(); swapText($('#py-go').firstElementChild, `Оплатить ${Pay.money(x.cost)}`); },
   'pay-go'(b) { Pay.go(b); },
   'pay-yes'(b) { b.disabled = true; Pay.done(); },
   'pay-no'() { Pay.fail(''); },
