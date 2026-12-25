@@ -41,8 +41,8 @@ function theory(lv, text) {
     else p.x.push(l);
   }
 }
-// the levels whose theory is written
-const WRITTEN = ['A1'], hasTheory = x => !!topicOf(x.key) && WRITTEN.includes(x.level);
+// The lessons whose theory is written, level by level; '*': all of them. The page offers a theory only where there is one
+const WRITTEN = { A1: 'be be-not be-q wh abc hello' }, hasTheory = x => !!topicOf(x.key) && !!WRITTEN[x.level] && (WRITTEN[x.level] === '*' || WRITTEN[x.level].split(' ').includes(x.key.slice(3)));
 const theoryOf = key => (THEORY[String(key || '').split('.')[0]] || {})[key] || null;
 // the small tasks of the parts, in the shape of the tasks of the material; the right option does not always stand first
 const mixed = o => o.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);

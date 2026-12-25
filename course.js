@@ -5,75 +5,93 @@
 // of the material read it | sets of words | a phrase = its translation | what the student will be able to do | for which aims a topic
 // is of special use (c talk, w work, t travel, m living abroad, s study)
 const PLAN_RAW = {
-A1: `
-# Глагол to be
-be|Кто ты и откуда|I am, you are, he is|verb be in positive sentences with all persons, short forms I'm, you're, he's, we're, they're|countries|I’m Nina. I’m from Georgia.=Я Нина. Я из Грузии.|представиться и сказать, откуда ты
-be-not|Всё наоборот|I’m not, isn’t, aren’t|verb be in negative sentences: I'm not, he isn't, they aren't; correcting wrong information|feelings|We’re not tired. We’re hungry.=Мы не устали. Мы голодные.|сказать «нет» и поправить неверное
-be-q|Угадай, кто я|Are you? Is he?|yes/no questions with be and short answers (Yes, I am. No, she isn't.); the verb goes first|nationalities, jobs|Are you Italian? – Yes, I am.=Ты из Италии? – Да.|спросить о человеке и коротко ответить
-wh|Анкета|What, who, where, how|wh-questions with be: What's your name? Where are you from? How old is she? Who is this?|personal details, numbers|How old is your brother?=Сколько лет твоему брату?|задать главные вопросы новому знакомому
+A1: `# Первые слова | first
+known|Слова, которые ты уже знаешь||international words the student already recognises (taxi, hotel, coffee, internet, music, doctor), their English sound and stress; It's a…|international words|It’s a hotel. It’s a taxi.=Это отель. Это такси.|узнать на слух знакомые слова и сказать первые фразы|
+hello|Первая встреча||greetings and goodbyes, introducing yourself and a friend, How are you?, Nice to meet you, polite words; first name and surname, Mr and Ms|greetings|Nice to meet you, Tom.=Приятно познакомиться, Том.|поздороваться, представить друга и попрощаться|cwt
+be|Кто ты и откуда|I am, you are, he is|verb be in positive sentences with all persons, short forms I'm, you're, he's, we're, they're|countries|I’m Nina. I’m from Georgia.=Я Нина. Я из Грузии.|представиться и сказать, откуда ты|
+class|Если я не понимаю||classroom and rescue phrases: Sorry, I don't understand; Can you repeat that, please?; Slowly, please; What does … mean?; How do you say … in English?|survival phrases|Can you say that again, please?=Повторите, пожалуйста.|остановить собеседника и попросить повторить|
 abc|Имя по буквам||spelling names aloud, the alphabet, email addresses (at, dot), phone numbers, numbers 0-20|numbers, personal details|How do you spell your surname?=Как пишется твоя фамилия?|продиктовать имя, почту и телефон|wmts
-hello|Первая встреча||greetings and goodbyes, introducing yourself and a friend, How are you?, Nice to meet you, polite words|greetings|Nice to meet you, Tom.=Приятно познакомиться, Том.|поздороваться, представить друга и попрощаться|cwt
-# Артикли и местоимения
-a-an|Что в сумке|A, an и много|indefinite article a / an, regular plurals -s, -es, -ies, common irregular plurals (men, women, children, people)|things in a bag|It’s an umbrella. These are keys.=Это зонт. Это ключи.|назвать вещи вокруг себя
-this|Что это?|This, that, these, those|demonstratives this, that, these, those with be; near and far; What's this in English?|things in a bag|How much are those cups?=Сколько стоят вон те чашки?|показать на предмет и спросить о нём
-my|Мои люди|My, your, his, her|possessive adjectives my, your, his, her, its, our, their|family|Her name is Lena.=Её зовут Лена.|рассказать о близких
-poss|Чей это телефон?|Anna’s, whose|possessive 's and s', Whose is this?, It's Anna's|family, things in a bag|Whose phone is this?=Чей это телефон?|сказать, чья это вещь
-adj|Большая красная машина|Прилагательные|adjectives before nouns and after be, no plural form; very, really, quite|colours, adjectives|It’s a very old house.=Это очень старый дом.|описать вещь или место
+# Кто есть кто | people
+be-not|Всё наоборот|I’m not, isn’t, aren’t|verb be in negative sentences: I'm not, he isn't, they aren't; correcting wrong information|feelings|We’re not tired. We’re hungry.=Мы не устали. Мы голодные.|сказать «нет» и поправить неверное|
+be-q|Угадай, кто я|Are you? Is he?|yes/no questions with be and short answers (Yes, I am. No, she isn't.); the verb goes first|nationalities, jobs|Are you Italian? – Yes, I am.=Ты из Италии? – Да.|спросить о человеке и коротко ответить|
+wh|Анкета|What, who, where, how|wh-questions with be: What's your name? Where are you from? How old is she? Who is this?|personal details, numbers, question words|How old is your brother?=Сколько лет твоему брату?|задать главные вопросы новому знакомому|
+itis|Мой город|It is, it isn’t|it's / it isn't for places and things, dropping it is impossible in English: It's cold, It's big; Is it…?; simple adjectives|common adjectives, countries|It’s a small town. It isn’t far.=Это маленький город. Он недалеко.|коротко описать свой город|
+jobs-a|Кто ты по профессии||jobs with a / an after be (I'm an engineer), workplaces in one word, He's a student, They're doctors|jobs|I’m a designer and she’s an engineer.=Я дизайнер, а она инженер.|назвать профессию свою и близких|cw
+# Мои вещи и мои люди | mine
+a-an|Что в сумке|A, an и много|indefinite article a / an, regular plurals -s, -es, -ies, common irregular plurals (men, women, children, people)|things in a bag|It’s an umbrella. These are keys.=Это зонт. Это ключи.|назвать вещи вокруг себя|
+this|Что это?|This, that, these, those|demonstratives this, that, these, those with be; near and far; What's this in English?|things in a bag|How much are those cups?=Сколько стоят вон те чашки?|показать на предмет и спросить о нём|
+my|Мои люди|My, your, his, her|possessive adjectives my, your, his, her, its, our, their|family|Her name is Lena.=Её зовут Лена.|рассказать о близких|
+poss|Чей это телефон?|Anna’s, whose|possessive 's and s', Whose is this?, It's Anna's|family, things in a bag|Whose phone is this?=Чей это телефон?|сказать, чья это вещь|
+adj|Большая красная машина|Прилагательные|adjectives before nouns and after be, no plural form; very, really, quite|colours, adjectives|It’s a very old house.=Это очень старый дом.|описать вещь или место|
 family|Семья на фото||talking about a family photo: who is who, names, ages, jobs; numbers 20-100|family, numbers|This is my sister. She’s 27.=Это моя сестра. Ей 27.|рассказать о семье по фотографии|c
 lost|Потерянная вещь||describing a lost object: what it is, colour, size, whose it is; asking for help at a lost property office|things in a bag, colours|My bag is small and black.=Моя сумка маленькая и чёрная.|описать пропажу и попросить помощи|tm
-# Present Simple
-ps|Мой обычный день|I work, they work|Present Simple with I, you, we, they: habits and facts|daily routine|I get up at seven.=Я встаю в семь.|рассказать, что ты делаешь каждый день
-ps-s|День другого человека|He works, she goes|Present Simple with he, she, it: endings -s, -es, -ies, has; the three sounds of -s|jobs, daily routine|My wife works from home.=Моя жена работает из дома.|рассказать о дне другого человека
-ps-not|Чего мы не делаем|Don’t, doesn’t|Present Simple negatives: don't, doesn't + base verb|free time|He doesn’t eat meat.=Он не ест мясо.|сказать, чего ты и другие не делаете
-ps-q|Вопросы о жизни|Do you? Does he?|Present Simple questions with do and does, short answers, What time / Where / When do you…?|daily routine, workplaces|Where do you work?=Где ты работаешь?|расспросить человека о его жизни
-freq|Как часто|Always, often, never|adverbs of frequency and their place in the sentence; every day, once a week, How often…?|free time, sport|I never drink coffee at night.=Я никогда не пью кофе на ночь.|сказать, как часто ты что-то делаешь
-time|Который час|At, on, in: время|telling the time; prepositions of time at, on, in; from … to|time, days of the week|The meeting is on Monday at ten.=Встреча в понедельник в десять.|назвать время и день
+# Мой обычный день | routine
+ps|Мой обычный день|I work, they work|Present Simple with I, you, we, they: habits and facts|daily routine|I get up at seven.=Я встаю в семь.|рассказать, что ты делаешь каждый день|
+ps-s|День другого человека|He works, she goes|Present Simple with he, she, it: endings -s, -es, -ies, has; the three sounds of -s|jobs, daily routine|My wife works from home.=Моя жена работает из дома.|рассказать о дне другого человека|
+ps-not|Чего мы не делаем|Don’t, doesn’t|Present Simple negatives: don't, doesn't + base verb|free time|He doesn’t eat meat.=Он не ест мясо.|сказать, чего ты и другие не делаете|
+ps-q|Вопросы о жизни|Do you? Does he?|Present Simple questions with do and does, short answers, What time / Where / When do you…?|daily routine, workplaces|Where do you work?=Где ты работаешь?|расспросить человека о его жизни|
+verbs|Двадцать главных глаголов||the most useful verbs with their partners: have breakfast, go home, take a bus, do homework, make coffee, listen to music, watch TV, go to work, get home|main verbs, daily routine|I listen to music on the way home.=По дороге домой я слушаю музыку.|говорить о делах готовыми сочетаниями|c
 job|Моя работа||saying what you do, where and when you work, what you like about it: What do you do?|jobs, workplaces|I work for a small company.=Я работаю в небольшой компании.|рассказать о своей работе|w
+# Время и неделя | week
+time|Который час|At, on, in: время|telling the time; prepositions of time at, on, in; from … to; half past, quarter to; twenty past seven|time, days of the week|The meeting is on Monday at ten.=Встреча в понедельник в десять.|назвать время и день|
+dates|Когда день рождения|In May, on the 5th|months, ordinal numbers, dates and years aloud; in + month and year, on + day and date; When is your birthday?|months and seasons, ordinal numbers|My birthday is on the third of May.=Мой день рождения третьего мая.|назвать дату и спросить о ней|
+freq|Как часто|Always, often, never|adverbs of frequency and their place in the sentence; every day, once a week, How often…?|free time, sport, how often|I never drink coffee at night.=Я никогда не пью кофе на ночь.|сказать, как часто ты что-то делаешь|
+joins|И, но, потому что|And, but, or, because|joining words in simple sentences: and, but, or, because, so; no comma habit from Russian, one clear idea per sentence|little words|I’m tired, but I’m happy.=Я устаю, но мне хорошо.|соединять короткие фразы в одну|
 week|Моя неделя||describing a typical week in order: first, then, after work, before, on Saturdays|daily routine, days of the week|On Saturdays I see my parents.=По субботам я вижусь с родителями.|рассказать о своей неделе по порядку|c
-# Some, any, much, many
-some|Что в холодильнике|A, some, any|countable and uncountable nouns, a / an, some, any in positive sentences, negatives and questions|food, drinks|We don’t have any milk.=У нас нет молока.|сказать, что есть и чего нет дома
-much|Список покупок|How much, how many|how much / how many, a lot of, not much, not many; containers: a bottle of, a packet of|fruit, vegetables, containers|How many eggs do we need?=Сколько яиц нам нужно?|спросить о количестве
-would|Вежливый заказ|I’d like, can I have|polite requests: I'd like, Can I have, Could I have; would like against like|drinks, eating out|I’d like a green tea, please.=Мне, пожалуйста, зелёный чай.|вежливо попросить то, что нужно
+# Еда и покупки | food
+some|Что в холодильнике|A, some, any|countable and uncountable nouns, a / an, some, any in positive sentences, negatives and questions|food, drinks|We don’t have any milk.=У нас нет молока.|сказать, что есть и чего нет дома|
+much|Список покупок|How much, how many|how much / how many, a lot of, not much, not many; containers: a bottle of, a packet of|fruit, vegetables, containers|How many eggs do we need?=Сколько яиц нам нужно?|спросить о количестве|
+would|Вежливый заказ|I’d like, can I have|polite requests: I'd like, Can I have, Could I have; would like against like|drinks, eating out|I’d like a green tea, please.=Мне, пожалуйста, зелёный чай.|вежливо попросить то, что нужно|
 cafe|В кафе||ordering in a café, asking about dishes, asking for the bill, small problems with an order|eating out, food|Can we have the bill, please?=Можно счёт, пожалуйста?|сделать заказ и расплатиться|ct
 price|Цены и размеры||prices, money, sizes and colours in a clothes shop: How much is it?, Can I try it on?|clothes, shopping|Do you have this in a medium?=Есть такое в размере M?|купить одежду и спросить цену|tm
 taste|Любимая еда||talking about meals and tastes: breakfast, lunch, dinner; I love, I don't like, my favourite|meals, food|For breakfast I usually have eggs.=На завтрак я обычно ем яйца.|рассказать, что ты любишь есть|c
-# There is и предлоги места
-there|Моя квартира|There is, there are|there is / there are in positive sentences, negatives and questions with a, some, any|rooms, furniture|There are two rooms in my flat.=В моей квартире две комнаты.|описать комнату и спросить, что в ней есть
-place|Где ключи?|In, on, under, next to|prepositions of place: in, on, under, next to, behind, in front of, between, opposite|furniture, position|Your keys are under the sofa.=Твои ключи под диваном.|сказать, где что лежит
-imper|Поверни налево|Команды и просьбы|imperatives: Turn left, Don't wait, Let's go; making them polite with please|directions|Don’t open the window, please.=Не открывай окно, пожалуйста.|дать простую инструкцию
+# Дом и город | city
+there|Моя квартира|There is, there are|there is / there are in positive sentences, negatives and questions with a, some, any; there is for something new against it is for something known|rooms, furniture|There are two rooms in my flat.=В моей квартире две комнаты.|описать комнату и спросить, что в ней есть|
+place|Где ключи?|In, on, under, next to|prepositions of place: in, on, under, next to, behind, in front of, between, opposite|furniture, position|Your keys are under the sofa.=Твои ключи под диваном.|сказать, где что лежит|
+imper|Поверни налево|Команды и просьбы|imperatives: Turn left, Don't wait, Let's go; making them polite with please|directions|Don’t open the window, please.=Не открывай окно, пожалуйста.|дать простую инструкцию|
 flat|Квартира на неделю||renting a flat for a week: rooms, what there is, rules, price, address|rooms, furniture|Is there a washing machine?=Там есть стиральная машина?|расспросить хозяина о квартире|tm
 way|Как пройти||asking for and giving directions: go straight on, turn, on the right, next to; How far is it?|places in town, directions|Go straight on and turn right.=Иди прямо и поверни направо.|спросить дорогу и понять ответ|t
 town|Мой район||describing your neighbourhood: what there is and isn't, where things are, why you like it|places in town, opposites|There’s a nice park near my house.=Рядом с моим домом хороший парк.|рассказать о своём районе|cm
-# Глаголы can, like, have
-can|Что ты умеешь|Can, can’t|can / can't for ability, permission and requests; the sound of can and can't|actions|I can swim, but I can’t ski.=Я умею плавать, но не умею кататься на лыжах.|рассказать, что ты умеешь
-like-ing|Что тебе нравится|Like doing|like, love, hate, enjoy, don't mind + verb-ing|free time|I love cooking for friends.=Я люблю готовить для друзей.|рассказать о любимых занятиях
-obj|Я их знаю|Me, him, her, them|object pronouns after verbs and prepositions|actions, family|Can you help me? I can’t find them.=Поможешь мне? Я не могу их найти.|говорить о людях и вещах без повторов
-have|Что у тебя есть|Have, have got|have and have got for possession, family and appearance: positive sentences, negatives, questions|animals, things in a bag|Have you got a car?=У тебя есть машина?|сказать, что у тебя есть
-want|Дела на вечер|Want to, need to|want to, need to, would like to + infinitive; want something against want to do something|errands|I need to buy some bread.=Мне нужно купить хлеба.|сказать, чего ты хочешь и что нужно сделать
+# Умею, люблю, хочу | can
+can|Что ты умеешь|Can, can’t|can / can't for ability, permission and requests; the sound of can and can't|actions|I can swim, but I can’t ski.=Я умею плавать, но не умею кататься на лыжах.|рассказать, что ты умеешь|
+like-ing|Что тебе нравится|Like doing|like, love, hate, enjoy, don't mind + verb-ing|free time|I love cooking for friends.=Я люблю готовить для друзей.|рассказать о любимых занятиях|
+obj|Я их знаю|Me, him, her, them|object pronouns after verbs and prepositions|actions, family|Can you help me? I can’t find them.=Поможешь мне? Я не могу их найти.|говорить о людях и вещах без повторов|
+have|Что у тебя есть|Have, have got|have and have got for possession, family and appearance: positive sentences, negatives, questions; have a shower, have lunch|animals, things in a bag|Have you got a car?=У тебя есть машина?|сказать, что у тебя есть|
+want|Дела на вечер|Want to, need to|want to, need to, would like to + infinitive; want something against want to do something|errands|I need to buy some bread.=Мне нужно купить хлеба.|сказать, чего ты хочешь и что нужно сделать|
 hobby|Свободное время||talking about hobbies: how often, where, who with, why you like it; go / play / do + activity|sport, free time, music|I play the guitar twice a week.=Я играю на гитаре два раза в неделю.|рассказать о своём хобби|c
 invite|Пойдём в кино?||inviting, accepting, refusing politely, fixing a time and a place: Do you want to…?, Let's…, Sorry, I can't|free time, time|Are you free on Friday evening?=Ты свободен в пятницу вечером?|пригласить и договориться о встрече|c
-# Present Continuous
-pc|Что происходит|I’m working, she’s working|be + verb-ing for actions happening now, spelling of -ing|actions|I’m waiting for the bus.=Я жду автобус.|сказать, что происходит сейчас
-pc-q|Ты занят?|Are you working?|Present Continuous negatives, questions and short answers; What are you doing?|actions, phone calls|What are you doing? Are you busy?=Что ты делаешь? Ты занят?|узнать, кто чем занят
-ps-pc|Обычно и сейчас|Simple или Continuous|Present Simple for habits against Present Continuous for now and these days; state verbs like, know, want, need|daily routine, actions|I usually drive, but today I’m walking.=Обычно я езжу, но сегодня иду пешком.|не путать «обычно» и «сейчас»
+# Прямо сейчас | now
+pc|Что происходит|I’m working, she’s working|be + verb-ing for actions happening now, spelling of -ing|actions|I’m waiting for the bus.=Я жду автобус.|сказать, что происходит сейчас|
+pc-q|Ты занят?|Are you working?|Present Continuous negatives, questions and short answers; What are you doing?|actions, phone calls|What are you doing? Are you busy?=Что ты делаешь? Ты занят?|узнать, кто чем занят|
+ps-pc|Обычно и сейчас|Simple или Continuous|Present Simple for habits against Present Continuous for now and these days; state verbs like, know, want, need|daily routine, actions|I usually drive, but today I’m walking.=Обычно я езжу, но сегодня иду пешком.|не путать «обычно» и «сейчас»|
+photo|Что на фото||describing a photo in order: who, where, what they are doing, what they are wearing, how they feel; on the left, in the background|clothes, position, actions|On the left a man is reading a map.=Слева мужчина читает карту.|описать фотографию пятью-шестью фразами|cs
 weather|Погода и даты||weather, seasons, months, dates with ordinal numbers; What's the weather like?|weather, months and seasons|It’s cold and it’s snowing.=Холодно, и идёт снег.|поговорить о погоде и назвать дату|t
 clothes|Кто во что одет||clothes and describing people in a photo or in the street: He's wearing…, She's got long hair|clothes, appearance|She’s wearing a red coat.=На ней красное пальто.|описать, как человек выглядит|c
 call|Разговор по телефону||phone calls: Can I speak to…?, This is…, leaving a message, calling back|phone calls|Can I speak to Emma, please?=Можно Эмму, пожалуйста?|позвонить и оставить сообщение|wm
-# Past Simple
-was|Где ты был вчера|Was, were|was / were: positive sentences, negatives, questions; was born; there was|places in town, past time|We were at home last night.=Вчера вечером мы были дома.|сказать, где ты был и как всё прошло
-past|Вчерашний день|Worked, stopped|Past Simple of regular verbs: -ed, its spelling and three sounds; yesterday, last week, two days ago|daily routine, past time|She called two hours ago.=Она звонила два часа назад.|рассказать, что было вчера
-irr|Выходные|Went, had, saw|Past Simple of the 20 most common irregular verbs: go, have, see, get, buy, eat, meet, take, make, come, give, say, tell, think|irregular verbs, free time|We went to the sea and had lunch there.=Мы ездили на море и там пообедали.|рассказать о выходных
-past-q|Как всё прошло?|Did you? Didn’t|Past Simple questions and negatives with did, didn't; wh-questions about the past|irregular verbs, free time|Did you like the film?=Тебе понравился фильм?|расспросить о прошлом
+# Вчера | yesterday
+was|Где ты был вчера|Was, were|was / were: positive sentences, negatives, questions; was born; there was|places in town, past time|We were at home last night.=Вчера вечером мы были дома.|сказать, где ты был и как всё прошло|
+past|Вчерашний день|Worked, stopped|Past Simple of regular verbs: -ed, its spelling and three sounds; yesterday, last week, two days ago|daily routine, past time|She called two hours ago.=Она звонила два часа назад.|рассказать, что было вчера|
+irr|Выходные|Went, had, saw|Past Simple of the 20 most common irregular verbs: go, have, see, get, buy, eat, meet, take, make, come, give, say, tell, think|irregular verbs, free time|We went to the sea and had lunch there.=Мы ездили на море и там пообедали.|рассказать о выходных|
+past-q|Как всё прошло?|Did you? Didn’t|Past Simple questions and negatives with did, didn't; wh-questions about the past|irregular verbs, free time|Did you like the film?=Тебе понравился фильм?|расспросить о прошлом|
+irr2|Ещё двадцать глаголов|Found, left, knew|the next 20 irregular verbs in small groups by sound: know – knew, find – found, leave – left, lose – lost, buy – bought, write – wrote, read – read|irregular verbs, past time|I lost my key, but I found it later.=Ключ потерялся, но потом нашёлся.|рассказывать о прошлом более точно|
 weekend|Рассказ по порядку||telling about a weekend or a day in order: first, then, after that, in the evening; reacting: Really?, That sounds great|free time, past time|First we had breakfast, then we went out.=Сначала мы позавтракали, потом пошли гулять.|рассказать историю по порядку|c
-ticket|Транспорт и билеты||buying a ticket, asking about times, platforms and how long it takes; by bus, on foot|transport|How long does it take?=Сколько времени это занимает?|купить билет и уточнить время|tm
+# Люди и дороги | roads
+ago|Когда это было|Ago, last, in 2015|past time expressions: ago, last week, yesterday morning, in 2015, when I was ten, for two years; their place in the sentence|past time, life events|We met three years ago.=Мы познакомились три года назад.|точно сказать, когда это было|
 bio|Моя история||a short biography in the past: was born, grew up, studied, moved, started work, got married|life events|My parents grew up in a small town.=Мои родители выросли в маленьком городе.|рассказать о своей жизни|cws
-# Going to и сравнения
-going|Планы на лето|Be going to|be going to for plans: positive sentences, negatives, questions; tomorrow, next week, this summer|holidays|We’re going to visit Rome.=Мы собираемся посетить Рим.|рассказать о планах
-comp|Что лучше?|Cheaper, more expensive|comparative adjectives: -er, more, better, worse, than|opposites|This phone is cheaper than that one.=Этот телефон дешевле того.|сравнить две вещи и выбрать
-super|Самое-самое|The cheapest, the best|superlative adjectives: the -est, the most, the best, the worst; in the world|opposites, places in town|It’s the best café in the city.=Это лучшее кафе в городе.|сказать, что лучшее и почему
+ticket|Транспорт и билеты||buying a ticket, asking about times, platforms and how long it takes; by bus, on foot|transport|How long does it take?=Сколько времени это занимает?|купить билет и уточнить время|tm
+askhelp|Просьба о помощи||asking a stranger and a friend for a favour: Can you help me?, Could you hold this?, No problem, Of course, Sorry, I can't; thanking|survival phrases, actions|Could you help me with my bag?=Поможете мне с сумкой?|вежливо попросить и ответить на просьбу|cmt
+# Планы и сравнения | plans
+going|Планы на лето|Be going to|be going to for plans: positive sentences, negatives, questions; tomorrow, next week, this summer|holidays|We’re going to visit Rome.=Мы собираемся посетить Рим.|рассказать о планах|
+comp|Что лучше?|Cheaper, more expensive|comparative adjectives: -er, more, better, worse, than|opposites|This phone is cheaper than that one.=Этот телефон дешевле того.|сравнить две вещи и выбрать|
+super|Самое-самое|The cheapest, the best|superlative adjectives: the -est, the most, the best, the worst; in the world|opposites, places in town|It’s the best café in the city.=Это лучшее кафе в городе.|сказать, что лучшее и почему|
+gift|Подарок||choosing a present for someone: what they like, how much, bigger or smaller, It's perfect for him; paying and wrapping|shopping, party, opposites|She likes music, so this is perfect for her.=Она любит музыку, так что это ей подойдёт.|выбрать подарок и объяснить выбор|ct
 body|Как ты себя чувствуешь||parts of the body, simple health problems and advice: I have a headache, Take…, Drink…, Stay in bed|body, health|I have a headache.=У меня болит голова.|сказать, что болит, и понять совет|m
 trip|Планируем поездку||planning a short trip together: where, when, how, what to take; recycle going to and comparatives|holidays, transport|Let’s take the train, it’s faster.=Давай поедем на поезде, так быстрее.|спланировать поездку вдвоём|t
-party|В гостях||at a party: offering and accepting food and drinks, compliments, gifts, thanking and saying goodbye|food, greetings|Would you like some more cake?=Хочешь ещё торта?|угощать, благодарить и делать комплименты|c`,
+book|Забронировать номер||booking a room or a table by phone or online: for two nights, for four people, a single or a double, breakfast included, my name is|booking words, holidays, ordinal numbers|A double room for two nights, please.=Двухместный номер на две ночи, пожалуйста.|забронировать номер или столик|t
+party|В гостях||at a party: offering and accepting food and drinks, compliments, gifts, thanking and saying goodbye|food, greetings, sweets|Would you like some more cake?=Хочешь ещё торта?|угощать, благодарить и делать комплименты|c
+# Самостоятельный английский | solo
+need-help|Экстренный случай||emergency phrases: Call a doctor, I need the police, I'm lost, My phone is dead, I'm allergic to…; giving an address clearly|survival phrases, health, places in town|I need a doctor. I’m allergic to nuts.=Мне нужен врач. У меня аллергия на орехи.|позвать на помощь и объяснить, где ты|tm
+smalltalk1|Пять минут без остановки||keeping a simple conversation going: And you?, Really?, That's nice, What about…?; asking a question after every answer|free time, weather, food|I love it! And you?=Обожаю! А ты?|поддержать простой разговор пять минут|cwt`,
 A2: `
 # Present и Past Simple
 pres|Жизнь сейчас|Present Simple, Continuous|Present Simple and Present Continuous: habits, facts, now and these days; state verbs (like, know, believe, belong) that stay simple|daily routine, free time|I’m learning to drive these days.=Сейчас я учусь водить.|рассказать, чем ты живёшь сейчас
@@ -402,11 +420,12 @@ talk|Выступление на пять минут||a five-minute talk without
 exam|Как на экзамене||the speaking part of international exams: long turn, comparing pictures, discussion, typical mistakes|formal linkers|Both pictures show people at work.=На обеих картинках люди за работой.|сдать устную часть экзамена|s
 life|Английский в жизни||using English every day after the course: reading, films, people, work; your own plan|habits, study|I catch myself thinking in English.=Ловлю себя на том, что думаю по-английски.|жить с английским дальше|cw`
 };
-// MODS: the modules of a level, COURSE: all its lessons in their order
+// MODS: the modules of a level, COURSE: all its lessons in their order. The key of a module is what a passed check is kept under, so it never changes: a
+// name after a line, «# Первые слова | first» is A1#first, or its number where the modules still stand as they always have
 const MODS = {}, COURSE = {};
 for (const l of LV) {
   MODS[l] = PLAN_RAW[l].trim().split(/^# /m).slice(1).map((part, i) => {
-    const [name, ...rows] = part.trim().split('\n'), key = `${l}#${i + 1}`;
+    const [head, ...rows] = part.trim().split('\n'), [name, id] = head.split(' | '), key = `${l}#${id || i + 1}`;
     return { key, lv: l, n: i + 1, t: name, list: rows.map((row, j) => {
       const [id, t, rule, g, v, say, can, use = ''] = row.split('|');
       return { key: `${l}.${id}`, level: l, mod: i + 1, n: j + 1, no: `${i + 1}.${j + 1}`, t, rule, g, v, say: say.split('='), can, use };

@@ -485,4 +485,153 @@ Help [yourself|you|your]!=Угощайся!
 Thank you [for|about|on] the present!=Спасибо за подарок!
 Your flat is [lovely|love|loving]!=У тебя чудесная квартира!
 No, thanks, I'm [full|fully|fill].=Нет, спасибо, я наелся.
-`);
+@known
+! Слова похожи на русские, но ударение часто другое: hoTEL, но MUsic. С is и артиклем получается целая фраза: It's a hotel.
+We sleep in a [hotel|taxi|menu].=Мы ночуем в отеле.
+It's [a|an|–] taxi.=Это такси.
+The [doctor|coffee|tennis] is in the hospital.=Врач в больнице.
+You can see old paintings in a [museum|bus|pizza].=Старые картины можно увидеть в музее.
+Can I see the [menu|sport|tennis], please? I'm hungry.=Можно меню? Хочется есть.
+Your [passport|pizza|music] is ready. You can travel now.=Ваш паспорт готов. Теперь можно ехать.
+My money is in the [bank|film|radio].=Мои деньги в банке.
+Do you play [tennis|coffee|taxi]?=Ты играешь в теннис?
+@class
+! Не понимаешь – скажи: Sorry, I don't understand. Просьбу смягчает can you и please.
+Sorry, I [don't understand|not understand|no understand].=Извините, я не понимаю.
+Can you [say|speak|tell] that again, please?=Повторите, пожалуйста.
+What does this word [mean|means|meaning]?=Что значит это слово?
+How [do you say|you say|are you say] this in English?=Как это сказать по-английски?
+Can you help [me|I|my], please?=Можешь мне помочь?
+I don't [know|knowing|knows] this word.=Я не знаю этого слова.
+– Can you wait a minute? – Yes, [of course|of course not|you're welcome].=– Подождёшь минуту? – Да, конечно.
+How do you [spell|say me|speak] your name? Is it K-A-T-E?=Как пишется твоё имя? K-A-T-E?
+@itis
+! В английском is не пропускают: It's cold. Отрицание – it isn't, в вопросе is встаёт на первое место: Is it far?
+[It's|It|Is] very cold here in January.=Здесь очень холодно в январе.
+– Is your town big? – No, it [isn't|is|aren't].=– Твой город большой? – Нет.
+[Is it|It|Are it] far from here?=Это далеко отсюда?
+My city [is|he is|are] very beautiful.=Мой город очень красивый.
+It isn't expensive. It's [cheap|quiet|far].=Это не дорого. Это дёшево.
+The street [isn't|not|aren't] noisy at night.=Ночью на улице не шумно.
+– Is it a good hotel? – Yes, it [is|isn't|are].=– Это хороший отель? – Да.
+It's a [small town|town small|small towns].=Это маленький город.
+@jobs-a
+! Перед одной профессией стоит a или an: I'm a designer. Когда людей несколько, артикля нет: They are doctors.
+I'm [an|a|–] engineer.=Я инженер.
+She's [a|an|–] doctor.=Она врач.
+They are [doctors|a doctors|doctor].=Они врачи.
+A [teacher|driver|cook] gives lessons in a school.=Учитель ведёт уроки в школе.
+My father drives a bus. He's a [driver|doctor|teacher].=Мой папа водит автобус. Он водитель.
+He studies at university. He's a [student|driver|waiter].=Он учится в университете. Он студент.
+– What [do you do|are you do|you do]? – I'm a cook.=– Кем ты работаешь? – Я повар.
+Is your brother [a|an|–] pilot?=Твой брат лётчик?
+@verbs
+! Глагол запоминай сразу с соседом: listen to music, go home, have breakfast, do homework.
+I [listen to|listen|listen at] music on the bus.=В автобусе я слушаю музыку.
+We [go home|go to home|go at home] at six.=В шесть мы идём домой.
+They [have|do|go] breakfast at eight.=Они завтракают в восемь.
+The children [do|make|play] their homework in the kitchen.=Дети делают домашнее задание на кухне.
+I [make|do|go] coffee every morning.=Каждое утро я варю кофе.
+You can [take|make|do] a bus to the airport.=До аэропорта можно доехать на автобусе.
+I [go to|go|go in the] work by train.=Я езжу на работу на поезде.
+We [watch|listen|look] TV after dinner.=После ужина мы смотрим телевизор.
+@dates
+! In ставим с месяцем и годом, on – с днём и датой: in May, on the fifth of May.
+My birthday is [in|on|at] July.=Мой день рождения в июле.
+The party is [on|in|at] the third of May.=Вечеринка третьего мая.
+We don't work [on|in|at] Sunday.=В воскресенье мы не работаем.
+She was born [in|on|at] 1995.=Она родилась в 1995 году.
+Today is the [fifth|five|fiveth] of June.=Сегодня пятое июня.
+The first month of the year is [January|March|December].=Первый месяц года – январь.
+– [When|Where|What] is your birthday? – In April.=– Когда у тебя день рождения? – В апреле.
+February is the [second|two|twelfth] month.=Февраль – второй месяц.
+@joins
+! And добавляет, but показывает разницу, or – выбор, because – причину, so – результат.
+I like tea, [but|or|because] I don't like coffee.=Я люблю чай, но не люблю кофе.
+I'm going to bed [because|but|or] I'm tired.=Я иду спать, потому что нет сил.
+Do you want tea [or|so|because] coffee?=Хочешь чай или кофе?
+It's cold today, [so|or|because] I need a coat.=Сегодня холодно, поэтому мне нужно пальто.
+I have a brother [and|because|so] a sister.=У меня есть брат и сестра.
+The flat is small, [but|because|or] I love it.=Квартира маленькая, но мне она очень нравится.
+We can't go to the park [because|so|but] it's raining.=Мы не можем пойти в парк, потому что идёт дождь.
+The shop is closed, [so|because|or] we can't buy milk.=Магазин закрыт, поэтому мы не можем купить молоко.
+@photo
+! In the photo – на фото. Человек что-то делает прямо сейчас: am, is, are и -ing.
+There's a man [in|on|at] the photo.=На фото мужчина.
+The man [is reading|reading|reads now] a map.=Мужчина читает карту.
+[On|In|At] the left there's a big tree.=Слева большое дерево.
+The girl is [wearing|carrying on|dressing] a red dress.=Девочка в красном платье.
+In the photo two boys [are playing|is playing|playing] football.=На фото два мальчика играют в футбол.
+The woman is smiling. She looks [happy|happily|sad].=Женщина улыбается. Она выглядит счастливой.
+[There are|There is|It is] three people in the photo.=На фото три человека.
+There are mountains in the [background|backside|behind].=На заднем плане горы.
+@irr2
+! У этих глаголов своя форма прошедшего: find – found, leave – left, lose – lost, buy – bought. После didn't – начальная форма.
+I [lost|losed|lose] my key yesterday.=Вчера у меня потерялся ключ.
+She [found|finded|find] ten euros in the street last week.=На прошлой неделе она нашла на улице десять евро.
+We [left|leaved|leave] the party at midnight and took a taxi.=Мы ушли с вечеринки в полночь и взяли такси.
+He [bought|buyed|buy] a new phone last month.=В прошлом месяце он купил новый телефон.
+We [wrote|writed|write] you a letter last summer.=Прошлым летом мы написали тебе письмо.
+Did you [find|found|finded] your bag?=Твоя сумка нашлась?
+They didn't [know|knew|knowed] the answer.=Они не знали ответа.
+She [knew|knowed|know] my name when we met yesterday.=Когда мы вчера встретились, она знала моё имя.
+@ago
+! Ago стоит после срока: two years ago. Last и yesterday – без предлога, год – с in, срок – с for.
+We met three years [ago|before|last].=Мы познакомились три года назад.
+They saw him [last week|in last week|last week ago].=Они видели его на прошлой неделе.
+She moved here [in|on|at] 2015.=Она переехала сюда в 2015 году.
+They lived in Rome [for|ago|at] two years.=Они жили в Риме два года.
+[When|Where|Who] I was ten, I had a dog.=Когда мне было десять, у меня была собака.
+What did they do [yesterday|tomorrow|next] morning?=Что они делали вчера утром?
+She started this job a month [ago|last|for].=Она начала эту работу месяц назад.
+It's June now. We met in May. That was [last|next|ago] month.=Сейчас июнь. Мы познакомились в мае. Это было в прошлом месяце.
+@askhelp
+! Просьба: Can you…? или Could you…?, дальше глагол без to. Когда отдаёшь вещь, скажи Here you are.
+Could you [help|helping|to help] me, please?=Вы не могли бы мне помочь?
+Can you [open|to open|opens] the window, please?=Откроешь окно?
+– Can I have your pen? – Yes, [here you are|please you|you're welcome].=– Можно твою ручку? – Да, держи.
+– Thank you for your help! – [You're welcome|Here you are|Yes, please]!=– Спасибо за помощь! – Не за что!
+– Can you help me? – Sorry, I [can't|don't|not]. I'm busy.=– Поможешь мне? – Извини, не могу. У меня дела.
+Could you help me [with|for|on] my bag?=Поможете мне с сумкой?
+Thank you [for|to|on] your help.=Спасибо за помощь.
+Could you [hold|wait|listen] this bag for a minute, please?=Подержите эту сумку минуту, пожалуйста.
+@gift
+! Подарок для кого-то – a present for her. Выбор сделан – I'll take it.
+This is a present [for|to|at] my mother.=Это подарок для моей мамы.
+She loves [music|musical|a music], so I have concert tickets for her.=Она обожает музыку, поэтому у меня для неё билеты на концерт.
+– What does he [like|likes|liking]? – Books and tea.=– Что он любит? – Книги и чай.
+It's perfect! I'll [take|taking|to take] it.=Идеально! Я это возьму.
+This box is too small. I need a [bigger|smaller|big one] one.=Эта коробка слишком маленькая. Мне нужна побольше.
+It's his birthday today. [Happy birthday|Good birthday|Merry birthday], Tom!=У него сегодня день рождения. С днём рождения, Том!
+I'd like [to buy|buying|buy] a gift for a friend.=Я хочу купить подарок другу.
+Can you [wrap|write|wear] it, please? It's a gift.=Заверните, пожалуйста. Это подарок.
+@book
+! На срок – for two nights, на человек – for four people, на имя – under the name.
+I'd like a room [for|on|at] two nights.=Мне нужен номер на две ночи.
+We are two people, so we need a [double|single|half] room.=Нас двое, поэтому нам нужен двухместный номер.
+I'm alone. A [single|double|family] room, please.=Я без компании. Одноместный номер, пожалуйста.
+A table [for|on|to] four, please.=Столик на четверых, пожалуйста.
+Is breakfast [included|including|include] in the price?=Завтрак включён в цену?
+I have a booking [under|on|to] the name Ivanov.=У меня бронь на фамилию Иванов.
+Sorry, we have no free rooms. The hotel is [full|empty|free].=Извините, свободных номеров нет. Отель полон.
+Your room is on the [third|three|thirdth] floor. Here's your key.=Ваш номер на третьем этаже. Вот ключ.
+@need-help
+! Аллергия – I'm allergic to. Звонить – call без to: Call a doctor!
+I'm allergic [to|on|for] nuts.=У меня аллергия на орехи.
+Please [call|call to|say] a doctor!=Пожалуйста, вызовите врача!
+I [need|needs|am need] help!=Мне нужна помощь!
+I'm [lost|lose|losing]. Where is my hotel?=Я не могу найти дорогу. Где мой отель?
+My phone is [dead|die|died]. Can I use yours?=Мой телефон сел. Можно твой?
+Somebody took my bag! Call the [police|doctor|waiter]!=Кто-то взял мою сумку! Вызовите полицию!
+My head [hurts|hurt|is hurt me]. I need some medicine.=У меня болит голова. Мне нужно лекарство.
+The house is on [fire|hot|water]! Everybody, get out!=Дом горит! Все на улицу!
+@smalltalk1
+! Ответил – спроси в ответ: And you? What about you? Удивился – Really?
+– How are you? – Fine, thanks. [And you|And your|And do you]?=– Как дела? – Хорошо, спасибо. А у тебя?
+I love pizza! What [about|on|for] you?=Обожаю пиццу! А ты?
+– I have ten cats. – [Really|Real|Realy]? That's a lot!=– У меня десять кошек. – Правда? Это много!
+– I got a new job! – [Congratulations|Good evening|I'm sorry]!=– У меня новая работа! – Поздравляю!
+– My cat is ill. – Oh, I'm [sorry|happy|fine]. Poor cat!=– Моя кошка болеет. – Ой, как жаль. Бедная!
+What do you [do|does|doing] in your free time?=Что ты делаешь в свободное время?
+Nice weather today, [isn't it|is it not so|isn't he]?=Хорошая погода сегодня, правда?
+What kind [of|for|–] music do you like?=Какую музыку ты любишь?`);

@@ -834,7 +834,7 @@ const PlanPage = {
     const s = this.st, m = this.groups.find(m => m.key === this.mod);
     if (x.lock === 'level') return `Откроется после уровня\u00a0${LV[LV.indexOf(this.lv) - 1]}`;
     if (x.lock === 'mod') return `Откроется после модуля\u00a0${m.n - 1}`;
-    if (x.lock === 'base') return `Откроется после правил модуля: осталось ${m.left} ${nWord(m.left, 'урок', 'урока', 'уроков')}`;
+    if (x.lock === 'base') return `Откроется после правил модуля: осталось ${x.wait} ${nWord(x.wait, 'урок', 'урока', 'уроков')}`;
     const n = s.mods.filter(m => !m.ok).length;
     return `Откроется, когда уровень пройден: осталось ${n} ${nWord(n, 'модуль', 'модуля', 'модулей')}`;
   },
