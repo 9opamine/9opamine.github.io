@@ -1,3 +1,6 @@
 # Постоянные имена модулей по порядку. После выхода на сайт не менять: по ним хранятся пройденные проверки
 A1|first people mine routine week food city can now yesterday roads plans solo
 A2|life happened promises travel amounts compare experience since rules work things before unreal sure
+B1|current stories ahead wishes modals passives reported verbs places talks regrets links details abroad office journey steady
+B2|accents twists futures conditions guesses agents retelling clauses nouns precise fluent idioms shades academic business ideas expert
+C1|tenses emphasis worlds hedging patterns cohesion articles depth registers formal debate style master university leader arts mastery

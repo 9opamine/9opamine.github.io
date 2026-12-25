@@ -131,7 +131,7 @@ February is the [second|two|twelfth] month.=Февраль – второй ме
 @joins
 ! And добавляет, but показывает разницу, or – выбор, because – причину, so – результат.
 I like tea, [but|or|because] I don't like coffee.=Я люблю чай, но не люблю кофе.
-I go to bed at nine [because|but|or] I'm tired.=Я ложусь спать в девять, потому что нет сил.
+I go to bed at nine [because|or|so] I'm tired.=Я ложусь спать в девять, потому что нет сил.
 Do you want tea [or|so|because] coffee?=Хочешь чай или кофе?
 It's cold today, [so|or|because] I need a coat.=Сегодня холодно, поэтому мне нужно пальто.
 I have a brother [and|because|so] a sister.=У меня есть брат и сестра.

@@ -317,7 +317,7 @@ Is it new or [second-hand|two-hand|second-arm]?=Это новое или с ру
 Is there anything wrong [with|to|for] it?=С ним что-нибудь не так?
 I'll [give|giving|to give] you fifty for it.=Дам за это пятьдесят.
 Can I pay [in cash|with cash card|on cash]?=Можно заплатить наличными?
-It's a deal! Where [shall|do|have] we meet?=Договорились! Где встретимся?
+It's a deal! Where [shall|are|have] we meet?=Договорились! Где встретимся?
 @ed-ing
 ! -ed – что чувствует человек: I'm bored. -ing – какая вещь: The film is boring.
 I'm [bored|boring|bore]. Let's go out!=Мне скучно. Пойдём погуляем!
