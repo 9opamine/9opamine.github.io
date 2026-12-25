@@ -111,7 +111,7 @@
   // ---------- the homework ----------
   // a real sheet (hw.js) that lies over the call; the same finger answers on it
   const HOME = [
-    { k: 'gap', q: [{ a: 'We ', z: ' to the park last\u00a0Sunday.', o: ['go', 'went', 'goed'], r: 1, ru: 'В\u00a0прошлое воскресенье мы ходили в\u00a0парк.' }, { a: '', z: ' they go home?', o: ['Did', 'Are', 'Went'], r: 0, ru: 'Они ушли домой?' }] },
+    { k: 'gap', q: [{ a: 'We ', z: ' to the park last\u00a0Sunday.', o: ['go', 'went', 'goed'], r: 1, ru: 'В\u00a0прошлое воскресенье мы ходили в\u00a0парк.' }, { a: '', z: ' they go home?', o: ['Did', 'Are', 'Went'], r: 0, ru: 'Они ушли домой?' }, { a: 'She ', z: ' me last week.', o: ['calls', 'call', 'called'], r: 2, ru: 'Она позвонила мне на\u00a0прошлой неделе.' }, { a: 'I ', z: ' tired yesterday.', o: ['am', 'was', 'were'], r: 1, ru: 'Вчера у\u00a0меня не\u00a0было сил.' }] },
     { k: 'build', ask: 'Собери фразу', q: [{ en: 'We saw a great film.', ru: 'Мы посмотрели отличный фильм.', w: ['film', 'saw', 'a', 'We', 'great'] }] },
     { k: 'trans', q: [0] }, { k: 'words', q: [0] }, { k: 'ear', q: [0] }
   ], ph = document.createElement('div');
@@ -274,10 +274,7 @@
         void ph.offsetWidth;
         over(ph);
         await wait(1.1);
-        await tap('.hq[data-i="0"] .hq-x[data-i="1"]');
-        await wait(0.7);
-        await tap('.hq[data-i="1"] .hq-x[data-i="0"]');
-        await wait(0.6);
+        for (const [i, q] of HOME[0].q.entries()) { await tap(`.hq[data-i="${i}"] .hq-x[data-i="${q.r}"]`); await wait(0.85); }
         await tap('.hw-f .en-go');
         await wait(1.7);
         await tap('.hw-f .en-go');

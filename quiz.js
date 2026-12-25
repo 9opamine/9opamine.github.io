@@ -75,7 +75,7 @@ const tipOf = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
 
 // ---------- a test on its sheets ----------
 // which sheet it is and how many lines stand on it at most; the hand does something else on each next one
-const SHEET = { pick: ['gap', 3], type: ['form', 4], build: ['build', 2], ear: ['ear', 2], spot: ['spot', 3] };
+const SHEET = { pick: ['gap', 8], type: ['form', 7], build: ['build', 5], ear: ['ear', 5], spot: ['spot', 6] };
 // a sentence of the bank with one of its wrong words in it, and where they stand
 function faultLine(x, bad) { const said = saidWith(x, bad), en = saidWith(x), from = said.slice(0, said.length - x.z.length - bad.length).split(' ').length - 1; return { said, en, at: [from, from + bad.split(' ').length, en.split(' ').slice(from, from + x.o[0].split(' ').length).join(' ')] }; }
 // mix: the same order whenever this test is opened
@@ -118,7 +118,7 @@ const Quiz = {
       // every lesson of the module twice, and some of them once more
       if (m) { const L = m.list.map(x => drawn(x.key, Math.ceil(n / m.list.length))); take.push(...L.flatMap(x => x.slice(0, 2)), ...mixUp(L.flatMap(x => x.slice(2))).slice(0, Math.max(0, n - 2 * L.length))); }
       // all modules have the same part of an exam, their rules a larger one than their topics
-      else if (how === 'exam') MODS[lv].forEach((m, i, L) => { const k = Math.floor(n * (i + 1) / L.length) - Math.floor(n * i / L.length), r = mixUp(m.list.filter(x => x.rule)), t = mixUp(m.list.filter(x => !x.rule)); for (const x of [...r.slice(0, Math.max(k - 1, k - t.length)), ...t, ...r].filter((x, i, a) => a.indexOf(x) === i).slice(0, k)) take.push(...drawn(x.key, 1)); });
+      else if (how === 'exam') MODS[lv].forEach((m, i, L) => { const k = Math.floor(n * (i + 1) / L.length) - Math.floor(n * i / L.length), r = mixUp(m.list.filter(x => x.rule)), t = mixUp(m.list.filter(x => !x.rule)); [...r.slice(0, Math.max(k - 1, k - t.length)), ...t, ...r].filter((x, i, a) => a.indexOf(x) === i).slice(0, k).forEach((x, i, a) => take.push(...drawn(x.key, Math.floor(k / a.length) + (i < k % a.length ? 1 : 0)))); });
       else { const each = Math.ceil(n / keys.length); for (const k of mixUp(keys)) take.push(...drawn(k, each)); take.length = Math.min(n, take.length); }
       qs = dealt(m ? mixUp(take).slice(0, n) : take);
     }

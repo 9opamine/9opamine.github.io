@@ -80,7 +80,7 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 :is(.ss-d,.ss-n,.ss-f) u{align-self:center;text-decoration:none;font-size:max(11.2px,calc(12*var(--z)));line-height:1;letter-spacing:-.01em;color:var(--ink3);white-space:nowrap}
 :is(.ss-d,.ss-n) i{aspect-ratio:1;border-radius:29%}
 .ss-d{grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:calc(24*var(--z)) repeat(var(--n),minmax(0,1fr))}
-.ss-n{gap:calc(4*var(--z));grid-template-columns:calc(23*var(--z)) repeat(12,minmax(0,1fr)) calc(22*var(--z))}
+.ss-n{gap:calc(4*var(--z));grid-template-columns:calc(23*var(--z)) repeat(var(--n),minmax(0,1fr)) calc(22*var(--z))}
 .ss-n b{align-self:center;text-align:right;font-size:max(11.2px,calc(14*var(--z)));line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .ss-f{gap:calc(4*var(--z));justify-content:start;grid-template-columns:max-content repeat(var(--n),minmax(0,calc(58*var(--z))))}
 .ss-f i{height:calc(23*var(--z));border-radius:calc(7*var(--z))}

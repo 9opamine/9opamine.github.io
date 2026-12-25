@@ -244,7 +244,7 @@ const Safe = {
   },
   async wipe() {
     if (!(await this.may())) return '';
-    const n = S.history.length, w = S.dict.length, what = [n && `${n} ${nUrok(n)}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`].filter(Boolean).join(' и\u00a0');
+    const n = Diary.all, w = S.dict.length, what = [n && `${n} ${nUrok(n)}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`].filter(Boolean).join(' и\u00a0');
     const a = await Enter.ask({ h: 'Удалить|аккаунт?', sub: `${what ? `Исчезнут ${what}, план и\u00a0память преподавателя.` : 'Исчезнут план и\u00a0память преподавателя.'} Вернуть их будет нельзя.${Acc.me && Acc.me.pay && Acc.me.pay.left ? ' Оплаченные уроки тоже: деньги за\u00a0них сначала верни в\u00a0профиле, в\u00a0«Покупках».' : ''}`, b: 'Удалить навсегда', red: true, low: [['Оставить', 'no']], check: () => Acc.call('wipe') });
     if (a.go) return '';
     if (Enter.orb) Enter.orb.flash();

@@ -125,12 +125,11 @@ const Stats = (() => {
     map: {
       h: 'Карта уроков',
       // a level below the student's own was not gone through here: the test has let them past it
-      of() { const at = LV.indexOf(courseLevel() || 'A1'), list = LV.flatMap((l, i) => standOf(l, S).mods.map(m => ({ l, t: m.t, n: m.pass, all: m.list.length, s: m.ok ? 4 : m.pass ? Math.max(1, Math.min(3, Math.round(m.pass / m.list.length * 3))) : 0, by: i < at && !m.ok && !m.pass }))); return { list, ok: list.filter(x => x.s === 4).length, n: list.reduce((n, x) => n + x.n, 0) }; },
+      of() { const at = LV.indexOf(courseLevel() || 'A1'), list = LV.flatMap((l, i) => standOf(l, S).mods.map(m => ({ l, t: m.t, n: m.pass, all: m.list.length, s: m.ok ? 4 : m.pass ? Math.max(1, Math.min(3, Math.round(m.pass / m.list.length * 3))) : 0, by: i < at && !m.ok && !m.pass }))); return { list, w: Math.max(...LV.map(l => list.filter(x => x.l === l).length)), ok: list.filter(x => x.s === 4).length, n: list.reduce((n, x) => n + x.n, 0) }; },
       say: d => d.ok ? [big([d.ok, nWord(d.ok, 'модуль', 'модуля', 'модулей')]), `пройдено из\u00a0${d.list.length}`] : [big([d.n, nWord(d.n, 'урок', 'урока', 'уроков')]), 'пройдено по\u00a0плану'],
-      draw(d) { let k = 0; return `<div class="ss-n">${LV.map(l => { const row = d.list.filter(x => x.l === l); return `<u>${l}</u>${Array.from({ length: 12 }, (_, i) => row[i] ? `<i class="ss-i q${row[i].s}" data-i="${k++}"></i>` : '<s></s>').join('')}<b>${row.filter(x => x.s === 4).length}</b>`; }).join('')}</div>`; },
+      draw(d) { let k = 0; return `<div class="ss-n" style="--n:${d.w}">${LV.map(l => { const row = d.list.filter(x => x.l === l); return `<u>${l}</u>${Array.from({ length: d.w }, (_, i) => row[i] ? `<i class="ss-i q${row[i].s}" data-i="${k++}"></i>` : '<s></s>').join('')}<b>${row.filter(x => x.s === 4).length}</b>`; }).join('')}</div>`; },
       key: () => [[own('sc'), 'пройден'], [mix(52), 'в\u00a0работе'], ['var(--s0)', 'впереди']],
       tip: (d, i) => { const x = d.list[i]; return [x.l, [[x.t, x.s === 4 ? 'пройден' : x.by ? 'зачтён тестом уровня' : `${x.n} из\u00a0${x.all}`]]]; },
-      across: 12,
       table: d => [['Модуль', 'Уровень', 'Уроки'], d.list.filter(x => x.n || x.s).map(x => [x.t, x.l, x.s === 4 ? 'пройден' : `${x.n} из\u00a0${x.all}`])]
     },
     first: {
@@ -350,7 +349,9 @@ const Stats = (() => {
     if (e.key === 'Escape') { hide(); return; }
     if (!d || !n) return;
     e.preventDefault();
-    const l = [...c.querySelectorAll('.ss-i')].map(x => +x.dataset.i);
+    const cells = [...c.querySelectorAll('.ss-i')], l = cells.map(x => +x.dataset.i);
+    // the levels are of different lengths: up and down go to the cell of the same column
+    if (i >= 0 && c.querySelector('.ss-n') && /^Arrow(Up|Down)$/.test(e.key)) { const x = cells[l.indexOf(i)], same = cells.filter(y => y.offsetLeft === x.offsetLeft), to = same[same.indexOf(x) + (e.key === 'ArrowDown' ? 1 : -1)]; return show(c, to ? +to.dataset.i : i); }
     show(c, i < 0 ? l[0] : l.includes(i + d) ? i + d : Math.abs(d) > 1e5 ? d < 0 ? l[0] : l[l.length - 1] : i);
   }
 

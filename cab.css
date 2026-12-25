@@ -73,7 +73,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-b{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;width:100%;height:var(--rw);padding:0 var(--pd);text-align:left;font-size:var(--fs);line-height:1.2;letter-spacing:-.034em;color:var(--ink)}
 .ro-r:not(.on)>.ro-b,.on>.ro-b{transition:color .3s}
 /* the chosen row of the plan lies on the silk: its words are white by day as well */
-[data-deep] :is(.cab.gl[data-w][data-s=plan]:not([data-f]) .ro-p .on,.ro-r:has(>.cb-p))>.ro-b{--ink:#fff}
+[data-deep] :is(.cab.gl[data-w]:is([data-s=plan],[data-s=work]):not([data-f]) .ro-p .on,.ro-r:has(>.cb-p))>.ro-b{--ink:#fff}
 .ro-b:focus-visible{outline:2px solid var(--ink);outline-offset:-3px;border-radius:calc(var(--rw)/2)}
 .ro-b b{position:relative;display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ro-b>span{position:relative;display:block;text-align:right;color:rgb(from var(--ink) r g b/.52);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -168,8 +168,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .plv>:is(.ro-h,.ro-l){left:var(--zi);right:var(--zi)}
 .plv>:is(.ro-r,.pn){position:relative;z-index:1}
 .zn{position:absolute;z-index:0;transform-origin:50% 0;inset:var(--zg) 0;border-radius:calc(var(--rw)/2 + var(--zi));background:var(--zb);box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
-.cab[data-s=plan] .cb-m{z-index:auto}
-.cab[data-s=plan] .cb-i,.cab[data-s=plan] .ro-p>.on{z-index:1}
+.cab:is([data-s=plan],[data-s=work]:not([data-f])) .cb-m{z-index:auto}
+.cab:is([data-s=plan],[data-s=work]:not([data-f])) :is(.cb-i,.ro-p>.on){z-index:1}
 .pn.in{margin-top:var(--zg);padding-top:3px}
 .pn.in .pn-b{height:var(--rw);font-size:calc(var(--fs)*1.03);color:var(--ink)}
 .pn.in .pn-b b{font-weight:640}
@@ -237,8 +237,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 #app .c-light.kept{animation:none}
 
 /* ---------- a phone and a tablet that stands: the light of the plan lies in its list ---------- */
-.cab:not([data-w])[data-s=plan]{padding-top:calc(var(--m) + var(--sat) + 48px)}
-.cab:not([data-w])[data-s=plan]>.cb-p{position:absolute;visibility:hidden}
+.cab:not([data-w]):is([data-s=plan],[data-s=work]:not([data-f])){padding-top:calc(var(--m) + var(--sat) + 48px)}
+.cab:not([data-w]):is([data-s=plan],[data-s=work]:not([data-f]))>.cb-p{position:absolute;visibility:hidden}
 .cab:not([data-w]) .ro-p{--rw:52px}
 .cab:not([data-w]) .ro-p>.on{margin-block:3px 5px;border-radius:34px}
 .cab:not([data-w]) .plv>.zl.on{margin-bottom:calc(var(--zg) + var(--zi))}
@@ -357,49 +357,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
    Every page has its own place, form and size for it, and the light flows from one to the next. The plan: a tall panel at the right, its
    tongue lies over the chosen topic (the tongue is drawn by the light itself, glow.js) */
 .cab.gl[data-w] .ro-l{visibility:hidden}
-.cab[data-w]:is([data-s=plan],[data-s=test]){--r0:calc(var(--st) + var(--m))}
-.cab[data-w]:is([data-s=plan],[data-s=test]) :is(.cb-w,#cb-main){width:auto;margin:0 calc(22*var(--u)) 0 calc(6*var(--u))}
-/* the homework: a round one with its ring of tasks */
-.cab[data-s=work]:not([data-f]){--dd:min(calc(100vw - 2*var(--m) - 20px),48svh,352px)}
-.cab[data-s=work]:not([data-f]) .cb-p>.en-p{border-radius:50%}
-.cab[data-s=work]:not([data-f]) .cb-o{position:static;container-type:normal}
-.cab[data-s=work]:not([data-f]) .en-u{position:absolute;inset:0;grid-area:auto;width:auto;height:auto}
-.cab[data-s=work]:not([data-f]) .td-o{width:calc(100% - 18px)}
-.cab[data-w][data-s=work]:not([data-f]){--dd:min(calc(540*var(--u)),calc(100dvh - var(--hd) - var(--m) - 60*var(--u)),max(310px,calc(var(--fr) - 650*var(--u))));--cy:calc(var(--hd) + (100dvh - var(--hd) - var(--m))/2)}
-.cab[data-w][data-s=work]:not([data-f]) .cb-p{left:calc(var(--dk) + (var(--fr) - var(--dd))/2);right:auto;top:calc(var(--cy) - var(--dd)/2);bottom:auto;width:var(--dd);height:var(--dd)}
-.cab[data-w][data-s=work] :is(.cb-w,#cb-main){width:auto;margin:0}
-.cab[data-w][data-s=work] .td-o{width:calc(100% - 30*var(--u))}
-.cab[data-w][data-s=work] .td-o path{stroke-width:1.9;transition:opacity .4s,stroke-width .4s var(--ease)}
-.cab[data-w][data-s=work] .td-o .me{stroke-width:3.4;opacity:.5}
-.cab[data-w][data-s=work] .td-o .me.on{opacity:1}
-.cab[data-w][data-s=work]:not([data-f]) .en-h{font-size:calc(var(--dd)*.0926);max-width:8em}
-.cab[data-w][data-s=work]:not([data-f]) .cb-b{padding-bottom:calc(var(--dd)*.135)}
-.cab[data-w][data-s=work]:not([data-f]) .cb-q{padding-bottom:calc(26*var(--u))}
-.cab[data-w][data-s=work]:not([data-f]) .cb-b .en-go:only-child{--h:max(46px,calc(var(--dd)*.118));--hh:max(35px,calc(var(--dd)*.089));width:max(188px,calc(var(--dd)*.485));font-size:max(15px,calc(var(--dd)*.0335))}
-.cab[data-w][data-s=work][data-a=now] .cb-w{justify-content:center}
-.cab[data-w][data-s=work][data-a=now] #cb-main{display:grid;align-content:center;height:calc(100dvh - var(--hd) - var(--m));padding:0}
-.cab[data-w][data-s=work][data-a=now] .ro{--rh:min(calc(120*var(--u)),calc((var(--dd) + 20*var(--u))/var(--hf)));grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(var(--hf),var(--rh));grid-auto-flow:column;column-gap:calc(var(--dd) + 44*var(--u))}
-.cab[data-w][data-s=work][data-a=now] :is(.ro-h,.ro-r)::before,.cab[data-w][data-s=work][data-a=now] .ro-h{display:none}
-.cab[data-w][data-s=work][data-a=now] .ro-r{display:grid;align-items:center;justify-items:end}
-.cab[data-w][data-s=work][data-a=now] .r2{justify-items:start}
-.cab[data-w][data-s=work][data-a=now] [data-odd] .r2{top:calc(var(--rh)/2)}
-.cab[data-w][data-s=work][data-a=now] .ro-b{grid-template:"n m" auto "v m" auto/minmax(0,1fr) auto;gap:calc(4*var(--u)) calc(20*var(--u));width:auto;height:auto;padding:calc(14*var(--u)) calc(16*var(--u)) calc(14*var(--u)) calc(30*var(--u));border-radius:calc(46*var(--u));text-align:right;transition:background-color .25s}
-.cab[data-w][data-s=work][data-a=now] .r2 .ro-b{grid-template:"m n" auto "m v" auto/auto minmax(0,1fr);padding:calc(14*var(--u)) calc(30*var(--u)) calc(14*var(--u)) calc(16*var(--u));text-align:left}
-.cab[data-w][data-s=work][data-a=now] .ro-b b{grid-area:n;font-size:min(calc(26*var(--u)),calc(((var(--fr) - var(--dd))/2 - 142*var(--u))/6.7))}
-.cab[data-w][data-s=work][data-a=now] .ro-b>span{grid-area:v;display:block;font-size:calc(18.5*var(--u));text-align:inherit}
-.cab[data-w][data-s=work][data-a=now] .ro-b i{grid-area:m;place-items:center;width:calc(54*var(--u));height:calc(54*var(--u));border-radius:50%;background:var(--k2);font-size:calc(20*var(--u));color:var(--ink)}
-.cab[data-w][data-s=work][data-a=now] .ok .ro-b i{background:var(--solid);color:var(--on)}
-.cab[data-w][data-s=work][data-a=now] .ro-b i svg{width:calc(22*var(--u));height:calc(22*var(--u))}
-/* the earlier homeworks: it steps aside and gets smaller */
-.cab[data-w][data-s=work][data-a=past]{--dd:min(calc(372*var(--u)),calc(100dvh - 160*var(--u)));--r0:calc(var(--dd) + 150*var(--u))}
-.cab[data-w][data-s=work][data-a=past] .cb-p{left:auto;right:calc(var(--m) + 70*var(--u));top:calc(50dvh - var(--dd)/2)}
-.cab[data-w][data-s=work][data-a=past] :is(.cb-w,#cb-main){max-width:calc(860*var(--u));margin-inline:auto 0}
-.cab[data-w][data-s=work][data-a=past] .en-h{font-size:calc(35*var(--u))}
-.cab[data-w][data-s=work][data-a=past] .cb-b .en-go:only-child{--h:calc(54*var(--u));--hh:calc(40*var(--u));width:calc(220*var(--u));font-size:calc(17*var(--u))}
-.cab[data-w][data-s=work][data-a=past] .cb-b{padding-bottom:calc(var(--dd)*.15)}
-.cab[data-w][data-s=work][data-a=past] .cb-q{padding-bottom:calc(18*var(--u))}
-.cab[data-w][data-s=work][data-a=past] .en-m{display:none}
-.cab[data-w][data-s=work][data-a=past] .td-o path{stroke-width:2.6}
+.cab[data-w]:is([data-s=plan],[data-s=test],[data-s=work]:not([data-f])){--r0:calc(var(--st) + var(--m))}
+.cab[data-w]:is([data-s=plan],[data-s=test],[data-s=work]:not([data-f])) :is(.cb-w,#cb-main){width:auto;margin:0 calc(22*var(--u)) 0 calc(6*var(--u))}
 /* the dictionary: a low strip over the list; the list goes under it, and then the strip is lower still */
 .cab[data-w][data-s=words]{--bh:calc(248*var(--u));--bl:calc(88*var(--u))}
 .cab[data-w][data-s=words]:not([data-f]) .cb-i{z-index:2}
@@ -428,15 +387,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w][data-s=rep] .cb-m{padding-bottom:calc(var(--bh) + var(--m) + 20*var(--u))}
 .cab[data-w][data-s=rep]::after{height:calc(var(--bh) + var(--m) + 74*var(--u));background:linear-gradient(rgb(from var(--gd) r g b/0),var(--gd) calc(74*var(--u)))}
 
-/* on a phone: the round one under the bar */
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-p{width:var(--dd);height:var(--dd);margin:6px auto 0;padding:0}
-/* beside the circle there is room for the sign, not for the word */
-@media (max-width:600px){.cab:not([data-w])[data-s=work]:not([data-f]) .cb-z .wm{display:none}}
-.cab:not([data-w])[data-s=work]:not([data-f]) .en-h{font-size:calc(var(--dd)*.088);max-width:8em}
-.cab:not([data-w])[data-s=work]:not([data-f]) .en-a{margin-top:7px}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-q{padding:0 30px 14px}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-b{grid-template-columns:auto;justify-content:center;padding-bottom:calc(var(--dd)*.15)}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-b .en-go{--h:52px;--hh:38px;width:214px;font-size:17px}
 /* a low strip over the dictionary, the list begins right under it */
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-p{height:auto;grid-template:auto/auto minmax(0,1fr) auto;align-items:center;column-gap:15px;padding:62px 14px 15px 21px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-o{container-type:normal}
@@ -453,9 +403,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-b .en-go>span{width:0;opacity:0;overflow:hidden}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age[data-n="3"]{font-size:clamp(54px,17.4vw,72px)}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age[data-n="4"]{font-size:clamp(42px,13.4vw,56px)}
-/* in the round one the words stand in the middle */
-@media (max-width:599px){.cab:not([data-w])[data-s=work]:not([data-f]) .cb-p{grid-template-rows:0 auto auto;align-content:center}.cab:not([data-w])[data-s=work]:not([data-f]) .cb-o{margin:0}.cab:not([data-w])[data-s=work]:not([data-f]) .cb-b{padding-bottom:0}.cab:not([data-w])[data-s=work]:not([data-f]) .cb-q{padding-bottom:18px}}
-@media (max-width:374px){.vb li{gap:1px 6px}.vb b{font-size:15.6px;letter-spacing:-.036em}.cab:not([data-w])[data-s=work]:not([data-f]) .cb-b .en-go{--h:48px;--hh:36px;width:194px;font-size:15.5px}
+@media (max-width:374px){.vb li{gap:1px 6px}.vb b{font-size:15.6px;letter-spacing:-.036em}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-p{column-gap:11px;padding-left:16px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .en-h{font-size:19.5px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .en-a{font-size:14px}
@@ -463,9 +411,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab:not([data-w])[data-s=words]:not([data-f])[data-m=glass] .cb-o{width:70px;height:70px}}
 /* a tablet that stands: the same places, larger */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
-.cab[data-s=work]:not([data-f]){--dd:min(46svh,480px)}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-p{margin-top:0}
-.cab:not([data-w])[data-s=work]:not([data-f]) .cb-b .en-go{--h:62px;--hh:46px;width:262px;font-size:18.5px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-p{column-gap:30px;padding:80px 22px 24px 32px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age{font-size:148px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age[data-n="3"]{font-size:118px}
@@ -490,26 +435,6 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w] .cb-b:has(>:nth-child(2))>*{font-size:14.5px}
 .cab[data-w] .cb-b:has(>:nth-child(2))>.en-go{--gl:14px;--gr:14px}
 .cab[data-w] .cb-b:has(>:nth-child(2))>.en-go>i{display:none}
-/* the homework: the round one takes all the height, the tasks stand at its sides, the names of the parts over the left ones */
-.cab[data-w][data-s=work]:not([data-f]),.cab[data-w][data-s=work][data-a=past]{--hd:50px;--dd:min(calc(100dvh - 2*var(--m) - 6px),33vw,268px);--cy:50dvh}
-.cab[data-w][data-s=work]:not([data-f]) .en-h,.cab[data-w][data-s=work][data-a=past] .en-h{font-size:calc(var(--dd)*.092)}
-.cab[data-w][data-s=work]:not([data-f]) .en-a{margin-top:4px;font-size:13.5px}
-.cab[data-w][data-s=work]:not([data-f]) .cb-p{grid-template-rows:0 auto auto;align-content:center}
-.cab[data-w][data-s=work]:not([data-f]) .cb-o{margin:0}
-.cab[data-w][data-s=work]:not([data-f]) .cb-q,.cab[data-w][data-s=work][data-a=past] .cb-q{padding:0 24px 13px}
-.cab[data-w][data-s=work]:not([data-f]) .cb-b,.cab[data-w][data-s=work][data-a=past] .cb-b{padding-bottom:0}
-.cab[data-w][data-s=work]:not([data-f]) .cb-b .en-go:only-child,.cab[data-w][data-s=work][data-a=past] .cb-b .en-go:only-child{--h:42px;--hh:32px;width:176px;font-size:15px}
-.cab[data-w][data-s=work]:not([data-f]) .en-m{display:none}
-.cab[data-w][data-s=work][data-a=now] .cb-w{justify-content:start}
-.cab[data-w][data-s=work][data-a=now] .ro{--rh:min(56px,calc((100dvh - var(--hd) - var(--m))/var(--hf)));column-gap:calc(var(--dd) + 26px)}
-.cab[data-w][data-s=work][data-a=now] #cb-main{align-content:start}
-.cab[data-w][data-s=work][data-a=now] .ro-b,.cab[data-w][data-s=work][data-a=now] .r2 .ro-b{gap:1px 11px;padding:0 6px}
-.cab[data-w][data-s=work][data-a=now] .ro-b b{font-size:16.5px}
-.cab[data-w][data-s=work][data-a=now] .ro-b>span{font-size:13px}
-.cab[data-w][data-s=work][data-a=now] .ro-b i{width:35px;height:35px;font-size:14px}
-.cab[data-w][data-s=work][data-a=now] .ro-b i svg{width:16px;height:16px}
-.cab[data-w][data-s=work][data-a=past]{--r0:calc(var(--dd) + 26px)}
-.cab[data-w][data-s=work][data-a=past] .cb-p{right:calc(var(--m) + 4px)}
 /* the dictionary: the strip is low from the start */
 .cab[data-w][data-s=words]{--bh:80px;--bl:62px}
 .cab[data-w] .k-x{width:36px;height:36px}

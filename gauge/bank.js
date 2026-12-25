@@ -216,7 +216,7 @@ const Rate = {
   name(t) { return this.lv[Math.max(0, Math.min(5, Math.floor(t)))]; },
   num(lv) { return Math.max(0, this.lv.indexOf(lv)); },
   // the questions of the first part, by their names: A1.0 to C1.23
-  item(id) { const [lv, n] = String(id).split('.'), l = Object.hasOwn(G_USE, lv) ? G_USE[lv].split('\n')[n] : '', x = l ? l.split('|') : null; return x ? { id, lv, v: x[0] === 'v', p: x[1], o: x.slice(2, 6), key: x[6] } : null; },
+  item(id) { const [lv, n] = String(id).split('.'), l = Object.hasOwn(G_USE, lv) && /^\d+$/.test(n) ? G_USE[lv].split('\n')[n] : '', x = l ? l.split('|') : null; return x ? { id, lv, v: x[0] === 'v', p: x[1], o: x.slice(2, 6), key: x[6] } : null; },
   // where somebody stands who has had the test before: the next one begins there. One that has found nothing yet says nothing
   was: r => r && r.by && r.by.use >= 1 ? { use: r.by.use, read: r.by.read, hear: r.by.hear } : null,
   // done: [[name, number of the option as it stands in the file, -1: not known]…]; had: the questions of the tests before; was: what they have

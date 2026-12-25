@@ -30,9 +30,9 @@ const likesOf = list => arrOf(list).filter(k => LIKES[k]);
 const tasteOf = () => [S.goal, S.aim, likesOf(S.likes).join('+')].filter(Boolean).join(' ');
 // who the student is, as the teacher and the writer of the material read it
 const whoText = () => likesOf(S.likes).length ? `They like ${likesOf(S.likes).map(k => LIKES[k][1]).join(', ')}: take some of the examples from there.` : '';
-// a lesson of the programme by its key, A2.past; a module by its own, A2#3
+// a lesson of the programme by its key, A2.past; a module by its own, A1#first
 const topicOf = key => { const l = String(key).split('.')[0]; return COURSE[l] ? COURSE[l].find(x => x.key === key) || null : null; };
-const modOf = key => { const [l, n] = String(key).split('#'); return MODS[l] ? MODS[l][n - 1] || null : null; };
+const modOf = key => { const L = MODS[String(key).split('#')[0]]; return L ? L.find(m => m.key === key) || null : null; };
 // The name of a lesson as the student reads it: of its rule, or of its topic. x: a lesson or a report on one
 const nameOf = x => { const l = topicOf(x.key) || x; return l.rule || l.t || l.title; };
 // what the questions of the level test tell about the lessons
@@ -51,8 +51,26 @@ const ONCE_KEYS = {
   B2: 'narr,cond3 mixed,passive have-done,reported,fut-perf fut-long,wish,contrast,must-have,prefix,phrasal,meeting,partly,said-to,repair',
   C1: 'inversion,cleft,no-if,hedge,participle,modals,idioms,style,linkers,speech,odds,summary,humour,stories'
 };
+// The modules of a level as they were when they had numbers, and their lessons. Passed then, a module stands for a new one that is made of it by half or more
+const ONCE_MODS = {
+  A1: 'be be-not be-q wh abc hello,a-an this my poss adj family lost,ps ps-s ps-not ps-q freq time job week,some much would cafe price taste,there place imper flat way town,can like-ing obj have want hobby invite,pc pc-q ps-pc weather clothes call,was past irr past-q weekend ticket bio,going comp super body trip party',
+  A2: 'pres q-order past past-did look met,past-cont past-both link story film report,plans will pred cond1 meet airport,art quant enough some-one return cook,comp super adv city hotel wild,perf yet perf-past since dream chores,must should could might clinic house-rules study,to-do doing phrasal so-do job talk,who-which mine move passive explain tour,used cond2 said school phone email',
+  B1: 'state perf-cont perf-two perf-past diet pace,past-perf narr habit tale news sport,future when fut-cont likely career world,cond1 cond2 cond12 wish money choice,oblige able deduct manners health complain,passive passive-mod the process cinema green,reported rep-q rep-to retell interview phone,ger-inf adj-to prep phrasal learn habits,rel ed-ing so-such more-the place people,tags indirect echo both opinion network,cond3 should-have must-have fail crime sorry,words link colloc letter present debate',
+  B2: 'questions do-did perf impress mystery hard-q,narr had-been get-used adverbs journey twist,fut-perf fut-long about-to climate risk goals,cond cond3 mixed wish survive regret,must-have neednt rather senses argue body,passive said-to have-done justice fake repair,rep-verbs reported ger-inf deal music sleep,contrast rel part what-i ads startup,uncount quant articles prefix city science,adj-order phrasal confused register fashion review,markers time-win partly meeting data society,idioms rephrase linked art culture essay',
+  C1: 'have habits perfect self turn generations,inversion cleft front speech critic expert,unreal no-if mixed ethics wealth what-if,hedge distance modals research refuse odds,v-obj having participle get medicine screen,linkers comment ellipsis nominal academic report,nouns articles relative intens wild taste,phrasal idioms colloc family humour language,linked stress accents podcast slang subtitles,impersonal future subj lead crisis pitch,argument summary law progress debate identity,traps style stories talk exam life'
+};
 function renewKeys(know) {
   let n = 0;
+  for (const [lv, was] of Object.entries(ONCE_MODS)) {
+    const of = {}, had = [];
+    was.split(',').forEach((ids, i) => { const key = `${lv}#${i + 1}`; for (const id of ids.split(' ')) of[id] = know[key]; if (know[key]) had.push(key); });
+    if (!had.length) continue;
+    for (const m of MODS[lv]) {
+      const all = m.list.map(x => x.key.slice(3)).filter(id => id in of), ok = all.map(id => of[id]).filter(k => k && k.v >= PASS);
+      if (ok.length && ok.length * 2 >= all.length && !know[m.key]) know[m.key] = { v: Math.max(...ok.map(k => k.v)), n: 0, at: Math.max(...ok.map(k => k.at || 0)) };
+    }
+    for (const key of had) { delete know[key]; n++; }
+  }
   for (const old of Object.keys(know)) {
     const m = /^([ABC][12])\.(\d+)$/.exec(old), to = m && ONCE_KEYS[m[1]].split(',')[m[2] - 1];
     if (!m) continue;
@@ -84,7 +102,7 @@ const firmIn = (know, key) => { const k = know[key]; return !!k && (k.n ? k.v >=
 const levelIn = st => LV.includes(st.level) ? st.level : 'A1';
 // How a level stands: its modules with their lessons, each of which knows what it is now.
 // kind: 'own' added by the teacher or asked for by the student, 'gap' from a level below, 'again' did not settle, 'new', 'sure' passed;
-// ok: passed, or its whole module is. lock: 'base' closed until the rules of the module are firm, 'mod' its module has not come yet, 'level' of a level that has
+// ok: passed, or its whole module is. lock: 'base' closed until the rules before it in the module are firm, 'mod' its module has not come yet, 'level' of a level that has
 // not come yet, 'all' a topic of the student's own while there are modules to be passed
 // at: below or above the level of the student; now: the module they are in; own: topics of one's own are open, asked: the ones there have been
 function standOf(lv, st) {
@@ -94,7 +112,9 @@ function standOf(lv, st) {
   let before = true;
   const mods = MODS[lv].map(m => {
     const over = whole || done(m.key), list = m.list.map(x => make(x)), on = at < 0 || (!at && before) || list.some(x => x.k.n), left = list.filter(x => x.rule && x.kind !== 'sure').length;
-    for (const x of list) { x.ok = over || x.kind === 'sure'; x.lock = x.k.n || at < 0 || over ? '' : at > 0 ? 'level' : !on ? 'mod' : !x.rule && left ? 'base' : ''; }
+    let r = 0, wait = 0;
+    // r: the rule a topic stands after; wait: how many rules before it are not firm yet
+    for (const x of list) { x.ok = over || x.kind === 'sure'; if (x.rule) { r = x.n; if (x.kind !== 'sure') wait++; } x.r = r; x.wait = wait; x.lock = x.k.n || at < 0 || over ? '' : at > 0 ? 'level' : !on ? 'mod' : !x.rule && wait ? 'base' : ''; }
     before = over;
     return { ...m, list, left, ok: over, k: know[m.key] || none, pass: list.filter(x => x.ok).length, lock: at > 0 ? 'level' : on ? '' : 'mod' };
   });
@@ -109,8 +129,8 @@ function standOf(lv, st) {
 // The lessons that are still to come, the first of them is the next one. Closed ones stand after what opens them
 function routeOf(lv, st) {
   const s = standOf(lv, st), goal = st.goal || '', cur = s.now ? s.now.list : [], open = x => !x.ok && !x.lock, seen = x => x.k.at && !x.k.n;
-  // the rules go in their order. The topics after them move up when they serve the aim or were wrong in a test, and wait when a test has shown that they are known
-  const place = x => x.rule ? x.n : 50 + x.n - (x.fit ? 2.6 : 0) + (seen(x) ? x.k.v >= FIRM ? 5 : -3 : 0);
+  // the rules go in their order. The topics between two of them move up when they serve the aim or were wrong in a test, and wait when a test has shown that they are known
+  const place = x => x.rule ? x.n * 100 : x.r * 100 + 50 + x.n - x.r - (x.fit ? 2.6 : 0) + (seen(x) ? x.k.v >= FIRM ? 5 : -3 : 0);
   const own = [...s.asked, ...s.more].filter(x => x.kind === 'own' && !x.lock), fresh = [...cur.filter(x => x.kind === 'new').sort((a, b) => place(a) - place(b)), ...own.filter(x => x.later)];
   // what did not work at all comes back at once, in another way; what worked in part waits for one new lesson
   const had = [...s.gaps, ...s.mods.flatMap(m => m.list), ...s.more, ...s.asked], last = Math.max(0, ...had.map(x => x.k.n ? x.k.at : 0));

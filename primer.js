@@ -10,7 +10,7 @@ const heardLines = box => [...box.querySelectorAll('.fg-order .fg-r:not(.fg-o),.
   return { el, x: (cells ? [...c.children].map(y => y.textContent) : [...c.querySelectorAll('span:not(span span)')].map(y => y.textContent).filter(Boolean)).join(cells ? ', ' : ' ').replace(/\s+/g, ' ').trim() || c.textContent.replace(/\s+/g, ' ').trim() };
 }).filter(l => /[a-z]/i.test(l.x) && !/[а-яё]/i.test(l.x));
 PAPER.rule = {
-  name: 'Теория', own: true, big: 1.32, btn: 'Понятно', redo: 'Показать ещё раз',
+  name: 'Теория', own: true, btn: 'Понятно', redo: 'Показать ещё раз',
   title: P => [bare(P.T.p.t), ''],
   open(P, T) {
     const { p } = T, say = p.say && !/преподавател/i.test(p.say) ? p.say : '';
@@ -58,12 +58,12 @@ PAPER.rule = {
   stop(P) { this.hush(P); P.el.removeAttribute('data-still'); }
 };
 // The tasks of a thought are of different kinds: each line says what is to be done with it
-PAPER.mix = { name: 'Задания', ask: 'Проверь себя', min: 2, big: 1.42, of: q => PAPER[q.k] };
+PAPER.mix = { name: 'Задания', ask: 'Проверь себя', of: q => PAPER[q.k] };
 // a sentence is made into another one: a question, a "no", another person
 PAPER.turn = { ...PAPER.trans, name: 'Перестрой фразу', ask: 'Перестрой фразу', html: q => `<p class="hq-s" lang="en">${esc(q.said)}</p>${hfHTML({ line: true, max: 200 })}` };
 // The whole rule: its thoughts one under the other, each with the line of its drawing in which it can be seen
 PAPER.sum = {
-  name: 'Правило целиком', own: true, big: 1.32, btn: 'Потренироваться',
+  name: 'Правило целиком', own: true, btn: 'Потренироваться',
   title: P => [P.T.h, P.T.kept ? 'Правило сохранено в\u00a0конспектах' : ''],
   open(P, T) { P.w.innerHTML = `<ol class="hq th-l">${T.parts.map(p => { const x = briefly(p); return `<li><b>${marked(p.t)}</b>${x ? `<span class="fg" lang="en">${x}</span>` : ''}</li>`; }).join('')}</ol>`; P.el.setAttribute('data-still', ''); },
   ready: () => true,

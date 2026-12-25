@@ -579,4 +579,303 @@ Use it or [lose|lost|loose] it.=Чем не пользуешься, то тер�
 Practice makes [perfect|perfectly|perfection].=Повторение – мать учения.
 I make a point of [reading|read|to read] in English every day.=Я взял за правило каждый день читать по-английски.
 You never stop [learning|to learn|learn].=Учиться можно бесконечно.
-`);
+@adv-place
+! Clearly в начале – «очевидно», в конце – «ясно, понятно». Место наречия меняет смысл. После Only в начале – порядок вопроса.
+[Clearly|Clear|Clearness], he had no idea what we were talking about.=Очевидно, он понятия не имел, о чём мы говорим.
+Please speak [clearly|clear to|clearness]. The microphone is weak.=Говорите, пожалуйста, чётко. Микрофон слабый.
+Only then [did we understand|we understood|we did understand] the problem.=Только тогда мы поняли, в чём проблема.
+I [only met him|met only he|him only met] yesterday, but it feels like years.=Мы познакомились только вчера, а кажется, что годы назад.
+[Honestly|Honest|In honest], I couldn't care less.=Честно говоря, мне всё равно.
+She [still hasn't|hasn't still been|still not has] replied to my email.=Она до сих пор не ответила на моё письмо.
+Down the hill [came|did come|was come] a line of cyclists.=Вниз с холма мчалась вереница велосипедистов.
+[Naturally|Natural|By nature of], we were upset when we lost.=Мы, естественно, расстроились, когда проиграли.
+@suppose
+! Suppose, imagine и дальше прошедшее: Suppose you lost your job. Маловероятное – if … were to do.
+Suppose the system [were to|was going|would to] fail tomorrow. What would we do?=Представим, что завтра система откажет. Что бы мы делали?
+[Imagine|Imagining|To imagine] you had to choose between the two. Which would you take?=Представьте, что вам надо выбрать одно из двух. Что бы вы взяли?
+[Assuming|Assume to|Assumed] the data is correct, prices will double by 2040.=Если данные верны, к 2040 году цены удвоятся.
+Let's [say|tell|speak], for the sake of argument, that he's right.=Допустим, чисто теоретически, что он прав.
+What if nobody ever [had to|must|would have] work again? How would we spend our days?=А если бы никому больше не надо было работать? Как бы мы проводили дни?
+We went ahead on the [assumption|assume|consumption] that they would pay.=Мы начали, полагая, что они заплатят.
+[Supposing|Supposedly|Supposed] you missed the last train, where would you sleep?=Допустим, последний поезд ушёл без вас. Где бы вы спали?
+If that premise is false, then it [follows|goes after|results] that the conclusion is false too.=Если эта посылка неверна, то отсюда следует, что неверен и вывод.
+@complement
+! Consider him a genius, regard it as a mistake, find it hard to believe – it здесь обязательно.
+I find [it hard|hard|hard it] to believe that nobody noticed.=Мне трудно поверить, что никто не заметил.
+She is widely regarded [as|like|for] the best in her field.=Многие считают её лучшей в своей области.
+We take it for [granted|grant|granting] that water comes out of the tap.=Мы принимаем как должное, что из крана течёт вода.
+He made [it clear|clear it|this clearly] that he wouldn't resign.=Он ясно дал понять, что не уйдёт в отставку.
+The committee deemed the plan [unworkable|unworkably|as to unwork].=Комитет признал план невыполнимым.
+Let's leave the question [open|openly|opening] for now.=Давайте пока оставим вопрос открытым.
+They dismissed the idea [as|like|for] unrealistic.=Они отмели эту идею как нереалистичную.
+I owe [it to you|you it to|to you it] to tell the truth.=Мой долг перед вами – сказать правду.
+@cohesion
+! Начинай с известного, новое ставь в конец. This + слово: this trend, such a view. Former – первый из двух, latter – второй.
+Cities are growing fast. [This trend|This trends|Such trend] worries many experts.=Города быстро растут. Эта тенденция беспокоит многих экспертов.
+Some believe schools should ban phones. [Such a view|Such view|A such view] is hardly new.=Некоторые считают, что школам надо запретить телефоны. Такой взгляд едва ли нов.
+We tested tea and coffee. The former was cheap, while the [latter|later|last of] cost twice as much.=Мы проверили чай и кофе. Первый был дешёвым, а второй стоил вдвое дороже.
+He quit smoking. The [decision|decide|decisive] changed his life.=Он бросил курить. Это решение изменило его жизнь.
+There are two problems. The first is cost; the [second|two|secondly] is time.=Есть две проблемы. Первая – стоимость, вторая – время.
+Prices doubled in a year. As a [result|consequence of|cause], many families moved away.=За год цены удвоились. В результате многие семьи уехали.
+The museum opened in 1890. [It was|There was|It has] designed by a local architect.=Музей открылся в 1890 году. Его спроектировал местный архитектор.
+Many people work from home now. This [shift|shifting of|shifted] has changed our cities.=Многие теперь работают из дома. Этот сдвиг изменил наши города.
+@np-expand
+! Больше смысла в одной фразе: a plan to cut costs, the first to arrive, those present – присутствующие.
+[Those present|Present those|The presents] agreed to the plan.=Присутствующие согласились с планом.
+She was the first woman [to win|winning|won] the prize.=Она первой из женщин получила эту премию.
+His decision [to move|of move|moving to] surprised everyone.=Его решение переехать всех удивило.
+The people [involved|involving|involve] have apologised.=Причастные к этому люди извинились.
+Her ability [to listen|of listen|listening of] makes her a great leader.=Умение слушать делает её отличным руководителем.
+Dr Lee, [a leading expert|a leader expert|she's a leading expert] on sleep, will speak first.=Первой выступит доктор Ли, ведущий эксперт по сну.
+Anyone [wishing|wished|wishes] to leave early should tell the teacher.=Всем, кто хочет уйти раньше, следует сказать преподавателю.
+Their failure [to respond|of respond|responding] cost them the contract.=То, что они не ответили, стоило им контракта.
+@compare2
+! Nowhere near as … as – и близко не. Not so much X as Y – не столько X, сколько Y. More of a … than a….
+He's not so much shy [as|than|but] careful.=Он не столько застенчивый, сколько осторожный.
+The sequel is nowhere [near|close of|next] as good as the original.=Продолжение и близко не так хорошо, как оригинал.
+She's every [bit|piece|part] as talented as her sister.=Она ничуть не менее талантлива, чем её сестра.
+It's more [of a|a|than a] village than a town.=Это скорее деревня, чем город.
+Their pizza is second to [none|nothing|no one's].=Их пицце нет равных.
+This is a far [cry|shout|call] from the hotel we saw in the photos.=Это совсем не похоже на отель с фотографий.
+The older he gets, [the more stubborn|more stubborn|the most stubborn] he becomes.=Чем он старше, тем упрямее.
+The two teams are on a [par|pair|part] with each other.=Две команды равны по силам.
+@metaphor
+! Время – деньги: spend, waste, save, spare. Спор – война: attack, defend. Мысли – еда: food for thought.
+You're [wasting|losing|missing] my time.=Ты зря тратишь моё время.
+Can you [spare|spell|share out] me a minute?=Найдётся для меня минутка?
+She [defended|protected against|defended from] her position with strong arguments.=Она защищала свою позицию сильными доводами.
+His comments gave us food for [thought|thinking|mind].=Его слова дали нам пищу для размышлений.
+I need time to [digest|swallow up|chew it] all this information.=Мне нужно время, чтобы переварить всю эту информацию.
+Our relationship has reached a [crossroads|cross street|corner of road].=Наши отношения на распутье.
+Prices have [soared|flown out|jumped off] this year: they're twice as high as before.=В этом году цены взлетели: они вдвое выше прежних.
+He [shot down|shot up|fired out] every idea I suggested, so I stopped trying.=Он разбил в пух и прах все мои идеи, и пробовать дальше расхотелось.
+@fallacy
+! Отвечай на довод, а не на человека: That doesn't follow. Ложный выбор – a false choice: We can do both.
+That's a [false choice|falsely choice|choice of false]. We can do both.=Это ложный выбор. Можно сделать и то и другое.
+You're attacking the person, not the [argument|arguing|quarrel].=Вы нападаете на человека, а не на довод.
+Just because it's popular doesn't [mean|matter|mind] it's true.=Популярность ещё не значит, что это правда.
+It's a slippery [slope|slip|slide]: one exception, and soon there are no rules.=Это скользкая дорожка: одно исключение – и скоро никаких правил.
+That simply doesn't [follow|go after|come after].=Одно из другого просто не следует.
+You can't judge a whole country [by|on the|from of] one person.=Нельзя судить о целой стране по одному человеку.
+That's not what I said. Please don't [twist|turn over|bend down] my words.=Это не мои слова. Не искажайте их, пожалуйста.
+Two events happened together. That doesn't prove that one [caused|reasoned|resulted] the other.=Два события совпали. Это не доказывает, что одно вызвало другое.
+@prep-high
+! On behalf of – от имени, in light of – с учётом, at the expense of – в ущерб, with regard to – относительно.
+I'm writing on [behalf|half|name] of the residents.=Пишу от имени жителей.
+In [light|sight|lamp] of the new evidence, the case was reopened.=С учётом новых доказательств дело открыли заново.
+He built his career at the [expense|expensive|price tag] of his health.=Он построил карьеру ценой здоровья.
+With [regard|regarded|regarding] to your question, the answer is no.=Что касается вашего вопроса, ответ – нет.
+The design is in [keeping|keep|holding] with the style of the area.=Проект выдержан в стиле района.
+In the [absence|absent|away] of proof, he was released.=За отсутствием доказательств его отпустили.
+She resigned on the [grounds|floor|earth] that she had been treated unfairly.=Она уволилась на том основании, что с ней обошлись несправедливо.
+The two reports are at [odds|even|edges] with each other: one says yes, the other no.=Два отчёта противоречат друг другу: один говорит «да», другой – «нет».
+@it-obj
+! Предложение как подлежащее – через the fact that или it: It strikes me that… See to it that – проследить.
+[The fact that|That fact|The fact what] he came says a lot.=То, что он пришёл, о многом говорит.
+It [strikes me|strikes to me|me strikes] that nobody has asked the students.=Бросается в глаза, что никто не спросил студентов.
+It came as no [surprise|surprising|surprised] that they lost.=Их проигрыш никого не удивил.
+Please see to [it that|that it|it what] the doors are locked.=Проследите, пожалуйста, чтобы двери были заперты.
+It never [occurred|happened|came up] to me that she might be lying.=Мне и в голову не приходило, что она может лгать.
+It is [no wonder|not wonder|none wonder] that he's tired. He works nights.=Неудивительно, что у него нет сил. Он работает по ночам.
+What [matters|is matter|does matter it] is that everyone is safe.=Важно то, что все в безопасности.
+It has yet [to be proved|be proved|to prove] that the method works.=Ещё не доказано, что этот метод работает.
+@rep-noun
+! His promise to come, her refusal to comment – to. His claim that…, the belief that… – целая мысль.
+Her refusal [to comment|of comment|commenting] made headlines.=Её отказ от комментариев попал в заголовки.
+His claim [that|to|of] he was at home that night proved false.=Его утверждение, что в ту ночь он был дома, оказалось ложным.
+They broke their promise [to lower|lowering|of lower] taxes.=Они нарушили обещание снизить налоги.
+She's adamant [that|for|to] she never signed it.=Она стоит на том, что никогда этого не подписывала.
+Scientists are sceptical [about|for|at] the results.=Учёные скептически относятся к этим результатам.
+There's a widespread belief [that|which that|of] cold weather makes you ill.=Широко распространено мнение, что от холода болеют.
+Despite repeated warnings [that|what|to] the bridge was unsafe, nobody closed it.=Несмотря на неоднократные предупреждения, что мост опасен, его никто не закрыл.
+He denied the [allegation|allegory|allegiance] that he had taken money.=Он отверг обвинение в том, что брал деньги.
+@except
+! Except (for) – кроме, минус. Besides, apart from – кроме, плюс. Let alone – не то что. Anything but – вовсе не.
+He can't boil an egg, let [alone|only|lonely] cook dinner.=Он яйцо не сварит, не то что ужин.
+Nobody knew the truth [except|besides of|let alone] her.=Никто, кроме неё, не знал правды.
+The exam was anything [but|than|except of] easy: half the class failed.=Экзамен был вовсе не лёгким: половина класса не сдала.
+She did nothing [but|than|besides of] complain all evening.=Она весь вечер только и делала, что жаловалась.
+It's cold and wet, not to [mention|say of|tell] expensive.=Здесь холодно и сыро, не говоря уже о ценах.
+The project is all [but|except|than] finished: only the title is missing.=Проект почти закончен: не хватает только названия.
+It's difficult, if [not|no|none] impossible, to park here.=Припарковаться здесь трудно, если вообще возможно.
+We had no choice [other than|others than|another than] to sell the house.=Нам не оставалось ничего, кроме как продать дом.
+@past-fut
+! Будущее из прошлого: was to become, would later. Little did he know – порядок как в вопросе.
+Little [did they know|they knew|they did know] what was to come.=Они и не подозревали, что их ждёт.
+The boy from this village [was to|be to|was being] become president thirty years later.=Мальчику из этой деревни через тридцать лет предстояло стать президентом.
+They met in 1920 and [would later|will later|later would to] marry in Paris.=Они встретились в 1920 году и позже поженились в Париже.
+He didn't know that it [would|will|is going to] be his last concert.=Он не знал, что этот концерт станет для него последним.
+She was [about|just|near] to give up when the phone rang.=Она уже была готова сдаться, когда зазвонил телефон.
+The worst was [yet|already|still not] to come.=Худшее было ещё впереди.
+In [hindsight|behind sight|the backsight], it was a mistake.=Задним числом понятно, что это была ошибка.
+It was a decision he [would come|will come|would coming] to regret.=Это было решение, о котором ему предстояло пожалеть.
+@as-though
+! Much as I like him – как ни нравится. Try as he might – как ни старался. For all his faults – при всех недостатках.
+[Much as|How much|As much] I like him, I can't trust him.=Как бы он мне ни нравился, доверять ему нельзя.
+Try as he [might|would to|can], he couldn't open the door.=Как он ни старался, открыть дверь не мог.
+Strange [as|so|how] it may seem, I enjoyed the exam.=Как ни странно, экзамен мне понравился.
+For [all|every|whole] his faults, he's a loyal friend.=При всех своих недостатках он верный друг.
+[Be that|That be|It be] as it may, we still have to pay.=Как бы то ни было, заплатить нам всё равно придётся.
+[Granted|Granting it|Grant], it's expensive, but it will last for years.=Да, это дорого, зато прослужит годы.
+Tired [though|although|despite] she was, she kept walking.=Хотя она и устала, она продолжала идти.
+He's clever. [Even so|Even though|So even], he makes silly mistakes.=Он умный. И всё же он делает глупые ошибки.
+@tense-mix
+! Мягкая просьба – прошедшее: I was hoping, I was wondering. Заголовок – настоящее: Man bites dog.
+I was [wondering|wonder|wondered] if you could help me.=Не могли бы вы мне помочь?
+I was hoping you [might|may to|must] have a minute.=Надеюсь, у вас найдётся минута.
+The minister is believed [to have resigned|to resigned|having resigned] last night.=Считается, что министр вчера вечером ушёл в отставку.
+The headline says: «Local man [wins|has win|winning of] million».=Заголовок гласит: «Местный житель выигрывает миллион».
+So I'm sitting there, and suddenly this man [walks|has walked|walk] in and starts singing.=Сижу я там, и вдруг входит этот мужчина и начинает петь.
+I [would say|will said|would to say] it's a little too early to judge.=На мой взгляд, судить пока рановато.
+He is thought [to be living|living|be living] somewhere in Spain now.=Считается, что сейчас он живёт где-то в Испании.
+[Did you want|Did you wanted|Are you want] anything else, madam?=Желаете что-нибудь ещё, мадам?
+@conf
+! Одна мысль на весь доклад: If you remember one thing… Представить человека – It's my pleasure to introduce.
+If you remember one thing from this talk, let it [be|is|to be] this.=Если запомните из доклада одно, пусть будет это.
+It's my pleasure [to introduce|introduce|of introduce] our next speaker.=С удовольствием представляю следующего докладчика.
+Let me [walk|go|move] you through our method.=Проведу вас по нашему методу шаг за шагом.
+This figure [speaks|says|tells] for itself.=Эта цифра говорит сама за себя.
+Our findings have important [implications|imply|applicants] for schools.=Наши выводы многое значат для школ.
+The take-home [message|letter|homework] is simple: sleep more.=Главное, что стоит запомнить, просто: спите больше.
+Our study has one [limitation|limited|limit of]: the sample was small.=У нашего исследования есть одно ограничение: выборка была маленькой.
+I'll be [happy|happily|happiness] to take questions at the end.=На вопросы отвечу с удовольствием в конце.
+@poster
+! Сначала вопрос и простая версия: In a nutshell. Потом проверь: Does that make sense?
+In a [nutshell|nut|nuts shell], we teach machines to listen.=В двух словах: мы учим машины слушать.
+Does that make [sense|clear|meaning]?=Понятно?
+Have you ever [wondered|wonder|wondering] why we yawn?=Вы когда-нибудь задумывались, почему мы зеваем?
+I can go into more [detail|detailed|details of] if you like.=Могу рассказать подробнее, если хотите.
+What about you? What are you [working on|working at the|work on]?=А вы? Над чем вы работаете?
+To put it in plain [English|language of|speaking], the drug doesn't work.=Говоря простыми словами, лекарство не действует.
+That's [where|what|who] our research comes in.=Вот тут и нужно наше исследование.
+Feel free [to take|taking|take] a copy of the paper.=Не стесняйтесь, берите копию статьи.
+@nego2
+! Проверь, что поняли одно и то же: Let me make sure… Сохранить лицо – save face. Уступить – make a concession.
+Let me make [sure|sense|truth] we mean the same thing by «soon».=Давайте уточним, что каждый из нас понимает под «скоро».
+We need a deal that lets both sides save [face|faces|head].=Нам нужна сделка, при которой обе стороны сохранят лицо.
+We're prepared to [make|do|give up to] a concession on price.=Мы готовы пойти на уступку в цене.
+If you order now, we [could offer|could to offer|offering] a discount.=Если вы закажете сейчас, мы могли бы предложить скидку.
+The talks have reached a [deadlock|dead street|dead line]. Neither side will move.=Переговоры зашли в тупик. Ни одна сторона не уступает.
+There's little [room|place to|ground of] for compromise here.=Для компромисса здесь мало места.
+Let's look for common [ground|floor|earth].=Давайте искать точки соприкосновения.
+When she said «that might be difficult», she [meant|was mean|thought of] no.=Сказав «это может быть сложно», она имела в виду «нет».
+@media-int
+! Мостик к своей мысли: What matters here is… Неверная посылка – Let me correct one thing first.
+Before I answer that, let me [correct|correctly|be correct] one thing.=Прежде чем ответить, поправлю одну вещь.
+I can't discuss that yet, but what I [can tell|can to tell|can say to] you is that everyone is safe.=Обсуждать это пока рано, но скажу главное: все в безопасности.
+That was said off the [record|recording|report], so please don't print it.=Это было сказано не для печати, так что не публикуйте, пожалуйста.
+I'd like to set the record [straight|right on|direct]: we never received that letter.=Хочу внести ясность: мы не получали этого письма.
+She refused to [speculate|spectacle|special] about the cause of the fire.=Она отказалась строить догадки о причине пожара.
+My words were taken out of [context|content|contest].=Мои слова вырвали из контекста.
+The [spokesperson|speaking person|speech man] confirmed that the talks had failed.=Официальный представитель подтвердил, что переговоры провалились.
+He [dodged|dodged from|jumped] the question and talked about the weather.=Он уклонился от вопроса и заговорил о погоде.
+@facil
+! Отложить вопрос – park it. Остановить мягко – Can I pause you there? Разговорить тихих – draw out.
+I'm conscious [of|about to|on] time, so let's move on.=Времени мало, так что пойдём дальше.
+Let's [park|stop at|garage] that question and come back to it after lunch.=Отложим этот вопрос и вернёмся к нему после обеда.
+Can I [pause|silence|break up] you there for a second?=Можно прервать вас на секунду?
+Let's hear from someone who hasn't [spoken|spoke|speaking] yet.=Давайте послушаем того, кто ещё не говорил.
+A good host draws [out|up|off] the quiet people.=Хороший ведущий помогает разговориться тихим.
+We're getting [sidetracked|side tracked by|sideways]. Back to the budget, please.=Мы отвлеклись. Вернёмся к бюджету, пожалуйста.
+Who's going to take care [of|for|about] that, and by when?=Кто этим займётся и к какому сроку?
+To wrap [up|out|on], here are the three things we agreed on.=В завершение – три вещи, о которых мы договорились.
+@mentor
+! Спроси, прежде чем советовать: What have you tried? What led you to that? Один следующий шаг.
+What would success look [like|as|alike] to you?=Как для вас выглядел бы успех?
+What have you [tried|try|been tried] so far?=Что вы уже попробовали?
+What's holding you [back|behind|down of]?=Что вам мешает?
+I've noticed a [pattern|patron|partner]: you apologise before every idea.=Заметна закономерность: вы извиняетесь перед каждой мыслью.
+What led you [to|for|at] that decision?=Что привело вас к этому решению?
+Don't be so hard [on|to|with] yourself. Everybody makes mistakes.=Не будьте к себе так строги. Все ошибаются.
+What's one small step you [could take|could make it|could to take] this week?=Какой один маленький шаг вы могли бы сделать на этой неделе?
+She helped me see the problem in a new [light|lamp|sight].=Она помогла мне увидеть проблему в новом свете.
+@teach
+! Объясняй через знакомое: Think of it as… Проверяй делом: Can you show me how you'd do it?
+Think of it [as|like it|for] a very long shopping list.=Представь, что это очень длинный список покупок.
+Can you show me how [you'd do|would you do|you do would] it?=Покажешь, как это сделать?
+Let's break it [down|up of|out] into three simple steps.=Разобьём это на три простых шага.
+Once you [get|will get|getting] the hang of it, it's easy.=Когда наловчишься, это легко.
+It's a bit like [riding|ride|to riding] a bike.=Это немного похоже на езду на велосипеде.
+Don't worry [if|that if|unless] you don't get it the first time.=Не страшно, если не получится с первого раза.
+Let's [go over|go out|go off] the last step again.=Давай ещё раз пройдём последний шаг.
+Now try it [on your own|on your self|by your own].=Теперь попробуй без моей помощи.
+@badnews
+! Скажи первым и прямо: We missed our target, and here is why. Не дотянули – fall short of.
+We [missed|lost|failed] our target, and here is why.=Мы не достигли цели, и вот почему.
+Sales fell [short|shortly|small] of what we had expected.=Продажи не дотянули до наших ожиданий.
+We take full [responsibility|responsible|responsibly] for the mistake.=Мы полностью берём ответственность за ошибку на себя.
+In the second quarter we [lost|loose|losed] two major clients.=Во втором квартале мы потеряли двух крупных клиентов.
+What we learnt [from|by the|out] this is that speed isn't everything.=Мы вынесли из этого урок: скорость – ещё не всё.
+We expect to be back on [track|road|line of] by the autumn.=К осени мы рассчитываем вернуться в график.
+We'll have to cut [back|out of|in] on travel this year.=В этом году придётся сократить расходы на поездки.
+Costs went over [budget|the bill of|balance], partly because of the delay.=Расходы превысили бюджет, отчасти из-за задержки.
+@mind
+! Предвзятость – bias, поспешный вывод – jump to conclusions, психологический – mental или psychological.
+We see what we expect [to see|see|seeing].=Мы видим то, что ожидаем увидеть.
+Don't [jump|run|fly] to conclusions. You haven't heard her side.=Не делай поспешных выводов. Ты ещё не знаешь её точки зрения.
+He's terrible [with|on|for] names, but he never forgets a face.=У него ужасная память на имена, но лица он не забывает.
+My memory must be [playing|making|doing] tricks on me.=Кажется, память меня подводит.
+The more often we hear a lie, [the more|more|the most] we believe it.=Чем чаще мы слышим ложь, тем больше в неё верим.
+We all have a blind [spot|point|place]: something we can't see in ourselves.=У каждого есть слепое пятно: то, чего мы в себе не видим.
+First impressions are hard [to change|changing|change].=Первое впечатление трудно изменить.
+I could have [sworn|swear|swore] I locked the door.=Готов поклясться чем угодно: дверь была заперта.
+@archi
+! Удобный для жизни – comfortable, удобно расположенный – convenient. Вписываться – blend in, снести – tear down.
+It was built to impress, not to be [lived in|lived|living in].=Его строили, чтобы впечатлять, а не чтобы в нём жить.
+The new library blends [in|on|out] well with the old houses.=Новая библиотека хорошо вписывается в ряд старых домов.
+They tore [down|off|out of] the old cinema and built a car park.=Старый кинотеатр снесли и построили парковку.
+The flat is very [convenient|comfort|convenience] for the station: it's two minutes away.=Квартира удобно расположена: до вокзала две минуты.
+Many people consider the tower an [eyesore|eye pain|eyesight]. It's really ugly.=Многие считают, что башня портит вид. Она очень уродливая.
+The room is flooded [with|of|by the] light in the morning.=Утром комната залита светом.
+The house [dates|dated from|is date] back to the 1700s.=Дом построен ещё в восемнадцатом веке.
+The building has been [turned|returned|changed in] into flats.=Здание переделали под квартиры.
+@justice2
+! Справедливость в жизни – fairness, в суде – justice. Зависит от – depends on. Заслуживать – deserve.
+Is it fair to treat everyone the [same|equal|similar]?=Справедливо ли относиться ко всем одинаково?
+It depends [on|of|from] what you mean by «fair».=Зависит от того, что понимать под «справедливо».
+She worked hard, so she [deserves|reserves|serves] the prize.=Она много работала, так что премию она заслужила.
+Why should the rich pay more [than|as|then] the poor?=Почему богатые должны платить больше бедных?
+Do we have a duty [to|for|at] people we will never meet?=Есть ли у нас долг перед людьми, которых мы никогда не встретим?
+He got the job on [merit|merits of|deserve], not because of his father.=Он получил место по заслугам, а не благодаря отцу.
+Two wrongs don't make a [right|rights|truth].=Злом зла не исправишь.
+Everyone is equal [before|in front|under of] the law.=Все равны перед законом.
+@future-hum
+! Через сто лет – in a hundred years. Человечество – humanity, без the. К тому времени – by then, will have done.
+What will life be like [in|after|through] a hundred years?=Какой будет жизнь через сто лет?
+[Humanity|The humanity|A humanity] has survived worse.=Человечество переживало и не такое.
+By 2100 the climate [will have changed|will changed|has changed] completely.=К 2100 году климат полностью изменится.
+What will they find hardest to [forgive|forgive for|forget to] us for?=Что им будет труднее всего нам простить?
+Some languages will have [died out|died off it|dead out] by then.=Некоторые языки к тому времени вымрут.
+Will people [still be|be yet|still being] reading paper books?=Будут ли люди всё ещё читать бумажные книги?
+Our grandchildren may [look|to look|looking] back on us in horror.=Возможно, наши внуки будут вспоминать о нас с ужасом.
+Sooner or [later|late|latest], we'll run out of oil.=Рано или поздно нефть у нас закончится.
+@mediate
+! Передавай смысл, а не слова: What she means is… Проверь: So what you're saying is…
+What she [means|is mean|thinks of], I think, is that she needs time.=Думаю, она имеет в виду, что ей нужно время.
+So what you're [saying|telling|speaking] is that the price is too high?=То есть вы хотите сказать, что цена слишком высокая?
+Let me put it [another|other|the others] way.=Скажу по-другому.
+He didn't mean to [offend|offence|defend] you. It's just his way of joking.=Он не хотел вас обидеть. Просто он так шутит.
+In other [words|speech|word], they're not interested.=Другими словами, им это неинтересно.
+There's no exact [equivalent|equal of|equality] for this word in English.=Точного соответствия этому слову в английском нет.
+Try to see it from her [point|place|side view] of view.=Попробуй взглянуть на это с её точки зрения.
+A mediator shouldn't take [sides|parts|a hand].=Посредник не должен вставать на чью-то сторону.
+@master
+! Объясни своё дело чужому: Let me walk you through it. A common misconception is… Покажи, почему это важно.
+A common [misconception|conception|misconceive] is that bees die every winter.=Распространённое заблуждение – что пчёлы каждую зиму умирают.
+What fascinates me [most|the more|mostly of] is how simple it is.=Больше всего меня поражает, как это просто.
+You don't have to be an expert [to enjoy|for enjoy|enjoying] it.=Не обязательно быть экспертом, чтобы получать от этого удовольствие.
+It all comes [down|out|over] to practice.=Всё сводится к практике.
+People outside the field often confuse the two [terms|terminals|deadlines].=Люди не из этой области часто путают два термина.
+The devil is in the [detail|small|part].=Дьявол в деталях.
+I've been [hooked on|hooking to|hook at] chess since I was six.=Шахматы – моя страсть с шести лет.
+Strictly [speaking|saying|to speak], a tomato is a fruit.=Строго говоря, помидор – это фрукт.
+@final
+! Свой вопрос, свои источники, свой голос. Защита: That's a fair point, but… Вернись к вопросу в конце.
+This project began with a question I couldn't shake [off|out of|up].=Этот проект начался с вопроса, который не давал покоя.
+The deeper I dug, [the less|less|the least] certain I became.=Чем глубже поиски, тем меньше уверенности.
+That's a fair [point|dot|mark], but the data says otherwise.=Замечание справедливое, но данные говорят обратное.
+Had I known this earlier, I [would have started|would start|will have started] differently.=Знай мы это раньше, начало было бы другим.
+My argument rests [on|at|by] three interviews.=Моя аргументация держится на трёх интервью.
+Which [brings|carries|takes on] me back to my first question.=Что возвращает меня к первому вопросу.
+There's no easy answer, and that's exactly [the point|a point of|pointing].=Простого ответа нет, и в этом весь смысл.
+I'd like to thank everyone who [made|did|has make] this possible.=Спасибо всем, благодаря кому это стало возможным.`);

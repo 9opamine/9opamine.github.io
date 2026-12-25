@@ -153,46 +153,62 @@ const partsHTML = (n, done, twin) => {
 const holdWords = el => { for (const x of el.querySelectorAll('.sx:not(.go)')) x.classList.add('still'); return el; };
 
 // ---------- the homework ----------
-// The light is round here, with a ring that has a part for every task of the last lesson. On a computer the tasks stand on both sides of
-// it, each beside its part, on a phone under it; a tap begins the one that is touched. The homeworks of earlier lessons have a list
-// of their own, the light steps aside for it
+// The tasks of the last lesson are a list as the plan is one, and the light lies on the one that comes next: another one is touched, and
+// it begins from there. When all of them are done, the mistakes stand over them. The homeworks of earlier lessons are such a list too
 // a record without its list of parts (cut off on the way) is as good as none
 const workSum = r => r && r.hwk && r.hwk.sum && r.hwk.sum.list ? r.hwk.sum : null;
 // of one task: [id, done, answers given, answers in all, right at once, minutes]; an older one knows only the first two
 const workRow = ([id, done, n = 0, all = 0, ok = 0, min = 0]) => ({ id, name: HWK[id] || '', done: !!done, n, all, ok, one: id === 'text' || id === 'talk', min });
 const percent = (a, b) => `${Math.round(b ? a / b * 100 : 0)}\u00a0%`;
+// what the lines of a task are called
+const HWN = { pairs: ['пара', 'пары', 'пар'], words: ['слово', 'слова', 'слов'], ear: ['запись', 'записи', 'записей'], story: ['пропуск', 'пропуска', 'пропусков'], tf: ['утверждение', 'утверждения', 'утверждений'] };
+const linesOf = (id, n) => `${n}\u00a0${nWord(n, ...(HWN[id] || ['фраза', 'фразы', 'фраз']))}`;
 const Tasks = {
-  s: 'now',
+  s: 'now', key: '',
   get list() { return S.history.filter(h => !h.trial && (h.homework || h.hwk || h.min >= 5)); },
   // is there one to be done
   get due() { const r = lastWork(), s = workSum(r); return !!r && !(s && s.done === s.parts); },
-  subs() { return this.list.length ? [['now', 'Сейчас'], ['past', 'Прошлые']] : []; },
+  subs() { return this.list.length > 1 ? [['now', 'Сейчас'], ['past', 'Прошлые']] : []; },
   get at() { return this.s; },
-  start(sub) { this.s = sub === 'past' && this.list.length ? 'past' : 'now'; },
+  start(sub) { this.s = sub === 'past' && this.list.length > 1 ? 'past' : 'now'; const L = this.rows(); this.key = (L.find(x => !x.ok) || L[0] || {}).key || ''; },
+  // the rows of the open part: { key, mark, t, val, ok, h: what the light says, a, go: what the button says, act, v }
+  rows() {
+    if (this.s === 'past') return this.list.slice(1).map(r => this.old(r));
+    const r = lastWork(), s = workSum(r);
+    if (!r) return [];
+    // it is put together when it is opened for the first time
+    if (!s) return [{ key: 'all', t: esc(nameOf(r)), val: '', h: 'Домашнее|задание', a: 'Соберём его по\u00a0твоему уроку', go: 'Начать', act: 'hw', v: '' }];
+    const L = s.list.map(workRow).map((x, i) => ({
+      key: x.id, mark: x.done ? IC.check : i + 1, t: x.name, ok: x.done, val: x.done ? x.one || !x.all ? 'готово' : `${x.ok} из\u00a0${x.all}` : x.n ? `осталось ${x.all - x.n}` : x.min ? minOf(x.min) : '',
+      h: x.id === 'text' ? 'Напиши|о\u00a0себе' : x.id === 'talk' ? 'Расскажи|вслух' : x.done ? x.all ? `|${x.ok}\u00a0из\u00a0${x.all}` : '|Готово' : x.n ? `Осталось|${linesOf(x.id, x.all - x.n)}` : `|${x.all ? linesOf(x.id, x.all) : x.name}`,
+      a: x.done ? x.one || !x.all ? 'Задание выполнено' : 'Верно с\u00a0первого раза' : `К\u00a0уроку «${esc(nameOf(r))}»`,
+      go: x.done ? 'Посмотреть' : x.n ? 'Продолжить' : 'Начать', soft: x.done, act: 'hw', v: x.id
+    }));
+    if (s.done === s.parts) L.unshift({ key: 'end', mark: SIGNS.level, t: 'Итог', val: s.all ? percent(s.ok, s.all) : '', h: s.all ? `|${s.ok}\u00a0из\u00a0${s.all}` : '|Всё готово', a: 'Верно с\u00a0первого раза', go: 'К\u00a0разбору', act: 'hw', v: 'end', mood: 'done' });
+    return L;
+  },
+  old(r) {
+    const s = workSum(r), end = s && s.done === s.parts, val = end ? s.all ? percent(s.ok, s.all) : 'готово' : s && s.begun ? `${s.done} из\u00a0${s.parts}` : 'не\u00a0начато';
+    return { key: 'h' + r.at, t: esc(nameOf(r)), val, ok: true, h: end && s.all ? `|${s.ok}\u00a0из\u00a0${s.all}` : end ? '|Всё готово' : s && s.begun ? `Осталось|${s.parts - s.done}\u00a0${nWord(s.parts - s.done, 'задание', 'задания', 'заданий')}` : 'Ещё|не\u00a0начато', a: end && s.all ? 'Верно с\u00a0первого раза' : whenOf(r.at), go: end ? 'К\u00a0разбору' : s && s.begun ? 'Продолжить' : 'Начать', act: 'work', v: String(r.at), mood: end ? 'done' : '' };
+  },
   light() {
-    const r = lastWork(), s = workSum(r), n = s ? s.parts : 0, k = s ? s.done : 0, on = s ? s.list.map(x => !!x[1]) : [], two = Cab.wide, ring = { hero: n ? `ring${two ? 2 : 1}${on.map(Number).join('')}` : '', html: partsHTML(n, on, two), set() {}, show: !lying() && roomier() ? 'glass' : 'none', fit: !n ? 1 : two ? 0.7 : 0.58 };
-    if (!r) return { h: 'Задания|после урока', a: 'Преподаватель соберёт их по\u00a0твоим ошибкам и\u00a0новым словам', show: 'glass', mood: 'work', full: true, b: [{ x: 'Начать урок', act: 'start' }] };
-    if (s && k === n) return { ...ring, h: '|Всё готово', a: s.all ? `С\u00a0первого раза верно ${s.ok}\u00a0из\u00a0${s.all}` : '', mood: 'done', b: [{ x: 'К\u00a0разбору', act: 'hw', v: 'end' }] };
-    return { ...ring, h: 'Домашнее задание', a: !s ? `К\u00a0уроку «${nameOf(r)}»` : s.begun ? `Осталось ${n - k} из\u00a0${n}` : `${n} ${nWord(n, 'задание', 'задания', 'заданий')}, ${minOf(s.min)}`, mood: 'work', b: [{ x: s && s.begun ? 'Продолжить' : 'Начать', act: 'hw' }] };
+    const x = this.rows().find(x => x.key === this.key);
+    if (!x) return { h: 'Задания|после урока', a: 'Преподаватель соберёт их по\u00a0твоим ошибкам и\u00a0новым словам', show: 'glass', mood: 'work', full: true, b: [{ x: 'Начать урок', act: 'start' }] };
+    return { h: x.h, a: x.a, show: Cab.wide ? 'glass' : 'none', mood: x.mood || 'work', b: [{ x: x.go, act: x.act, v: x.v, soft: !!x.soft }] };
   },
   html() {
-    if (!this.list.length) return '';
-    const past = this.s === 'past', L = past ? this.list.slice(1).map(r => this.old(r)) : this.now();
-    return L.length ? `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, L.length)};--hf:${Math.ceil(L.length / 2)}"${L.length % 2 ? ' data-odd' : ''}>${mouse() ? '<i class="ro-h" aria-hidden="true"></i>' : ''}${L.join('')}</ol>` : past ? '<p class="ro-e">Здесь останутся задания прошлых уроков</p>' : '';
+    const L = this.rows();
+    return L.length ? `<ol class="ro ro-p" id="ro" style="--nr:${Math.max(11, Math.min(15, L.length))}">${Cab.wide ? '<i class="ro-h" aria-hidden="true"></i><i class="ro-l" aria-hidden="true"></i>' : ''}${L.map(x => this.row(x)).join('')}</ol>` : '';
   },
-  // the part of the ring beside the row under the hand
-  under(li) { const P = $('#cb-o .td-o'), i = li ? [...li.parentElement.querySelectorAll('.ro-r')].indexOf(li) : -1; if (P && this.s === 'now') [...P.children].forEach((p, k) => p.classList.toggle('me', k === i)); },
-  now() {
-    const s = workSum(lastWork());
-    return s ? s.list.map(workRow).map((x, i) => this.row(x.id, x.done ? IC.check : i + 1, x.name, x.done ? x.one || !x.all ? 'готово' : `${x.ok} из\u00a0${x.all}` : x.n ? `осталось ${x.all - x.n}` : x.min ? minOf(x.min) : '', 'hw', x.id, `${i < s.list.length / 2 ? '' : ' r2'}${x.done ? ' ok' : ''}`)) : [];
-  },
-  old(r) { const s = workSum(r), end = s && s.done === s.parts; return this.row('h' + r.at, '', esc(nameOf(r)), end ? s.all ? percent(s.ok, s.all) : 'готово' : s && s.begun ? `${s.done} из\u00a0${s.parts}` : 'не\u00a0начато', 'work', r.at); },
-  row: (k, mark, name, val, act, v, cls = '') => `<li class="ro-r${cls}" data-k="${k}"><button class="ro-b" type="button" data-act="${act}" data-v="${v}">${mark ? `<i>${mark}</i>` : ''}<b>${name}</b><span>${val}</span></button></li>`
+  row(x) { const on = x.key === this.key; return `<li class="ro-r${x.ok && x.mark ? ' ok' : ''}${on ? ' on' : ''}" data-k="${x.key}"><button class="ro-b" type="button" data-act="tk-at"${on ? ' aria-current="true"' : ''}>${x.mark ? `<i>${x.mark}</i>` : ''}<b>${x.t}</b><span>${x.val}</span></button></li>`; },
+  // the rows answer as those of the plan do; the chosen one begins when it is touched once more
+  laid() { this.back = false; PlanPage.laid.call(this); },
+  pick(key) { if (key === this.key) return Cab.wide ? void $('#cb-go').click() : undefined; PlanPage.pick.call(this, key); }
 };
 
 // ---------- the frame ----------
 // The light is one and the same on all pages, but every page has its own place, form and size for it: all of the page today; in the plan
-// a tall panel whose tongue lies over the chosen topic, on a phone the row itself; a round one between the tasks; a low strip over
+// and among the tasks a tall panel whose tongue lies over the chosen row, on a phone the row itself; a low strip over
 // the dictionary; one tile among the figures; a small round one with the letter of the student. From place to place it flows, it
 // never blinks. Where it stands is said in cab.css, the light only fills its .en-p
 const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)').matches;
@@ -322,7 +338,7 @@ const Cab = {
     this.next = null;
     if (!this.wide) this.here(p.of || s, now === true);
     document.title = (s === 'today' ? '' : (p.name || SECT.find(x => x[0] === s)[1]) + ' · ') + BRAND;
-    main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = full ? '' : p.html(); this.laid(now, s === 'plan' ? null : 0);
+    main.style.setProperty('--in', lag + 'ms'); this.head(now, lag); main.innerHTML = full ? '' : p.html(); this.laid(now, s === 'plan' || s === 'work' ? null : 0);
     this.paint(now, l, true);
     if (p.open) p.open();
     this.size(now);
@@ -338,7 +354,7 @@ const Cab = {
     this.far = 0;
     this.next = null;
     if (p.close) p.close();
-    const y = !this.wide && Math.min(window.scrollY, Math.ceil($('#cb-m').offsetTop - this.edge())), P = $('#cb-p'), inner = main.contains(P), goes = !calm && (inner || this.wide && this.s === 'work'), b = goes && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = goes && this.panel().getBoundingClientRect();
+    const y = !this.wide && Math.min(window.scrollY, Math.ceil($('#cb-m').offsetTop - this.edge())), P = $('#cb-p'), inner = main.contains(P), goes = !calm && inner, b = goes && $('#cb-go'), from = b && b.getBoundingClientRect(), r0 = goes && this.panel().getBoundingClientRect();
     if (inner) this.back();
     if (!calm) { this.still([goes && !inner ? P : null, deep ? w : null], main, !!from); if (goes) this.blank(); }
     main.style.removeProperty('--in');
@@ -443,11 +459,11 @@ const Cab = {
     if (!this.wide || !P) return;
     const k = this.s === 'words' && !this.full ? Math.round(m.scrollTop) : 0;
     if (k !== this.k) { this.k = k; P.style.setProperty('--bk', k + 'px'); if (!soft) this.size(!!g && g.still); }
-    if (!soft && this.s === 'plan' && g && g.to) { const t = this.tongue(); if (t.tl && g.to.tl) g.slide(t.ta - g.to.ta); else if (!t.tl !== !g.to.tl) this.size(); }
+    if (!soft && (this.s === 'plan' || this.s === 'work') && g && g.to) { const t = this.tongue(); if (t.tl && g.to.tl) g.slide(t.ta - g.to.ta); else if (!t.tl !== !g.to.tl) this.size(); }
   },
   // on a computer the light reaches out over the chosen row of the plan
   tongue() {
-    const ul = this.wide && this.s === 'plan' && !this.full && $('#ro'), li = ul && ul.querySelector('.on'), r = li && ul.getBoundingClientRect(), b = r && { left: r.left + li.offsetLeft, top: r.top + li.offsetTop, bottom: r.top + li.offsetTop + li.firstElementChild.offsetHeight, height: li.firstElementChild.offsetHeight }, y = $('#cb-light').getBoundingClientRect().top;
+    const ul = this.wide && (this.s === 'plan' || this.s === 'work') && !this.full && $('#ro'), li = ul && ul.querySelector('.on'), r = li && ul.getBoundingClientRect(), b = r && { left: r.left + li.offsetLeft, top: r.top + li.offsetTop, bottom: r.top + li.offsetTop + li.firstElementChild.offsetHeight, height: li.firstElementChild.offsetHeight }, y = $('#cb-light').getBoundingClientRect().top;
     return b && b.top > $('#cb-w').getBoundingClientRect().bottom - b.height / 2 && b.top < innerHeight - b.height / 2 ? { tl: this.panel().getBoundingClientRect().left - b.left, ta: b.top - y, tb: b.bottom - y } : { tl: 0 };
   },
   // the words of the light begin anew, the next ones come from below
@@ -587,8 +603,8 @@ const Cab = {
   size(now) {
     const g = this.glow, box = $('.cab'), c = $('#cb-light'), m = $('#cb-m');
     if (!box || !c) return;
-    // on a phone the card on top makes room for the picture of the student in its corner. Not a round one, and not one that stands in the list
-    const cut = !this.wide && this.s !== 'pay' && $('#cb-p').parentElement === box && !(this.s === 'work' && !this.full);
+    // on a phone the card on top makes room for the picture of the student in its corner. Not one that stands in the list
+    const cut = !this.wide && this.s !== 'pay' && $('#cb-p').parentElement === box;
     box.toggleAttribute('data-cut', cut);
     // the sign over that card is white, on the bare page it is black
     if (!this.wide) Lit.over($('.cb-z'), cut);
@@ -818,7 +834,7 @@ const PlanPage = {
     const s = this.st, m = this.groups.find(m => m.key === this.mod);
     if (x.lock === 'level') return `Откроется после уровня\u00a0${LV[LV.indexOf(this.lv) - 1]}`;
     if (x.lock === 'mod') return `Откроется после модуля\u00a0${m.n - 1}`;
-    if (x.lock === 'base') return `Откроется после правил модуля: осталось ${m.left} ${nWord(m.left, 'урок', 'урока', 'уроков')}`;
+    if (x.lock === 'base') return `Откроется после правил модуля: осталось ${x.wait} ${nWord(x.wait, 'урок', 'урока', 'уроков')}`;
     const n = s.mods.filter(m => !m.ok).length;
     return `Откроется, когда уровень пройден: осталось ${n} ${nWord(n, 'модуль', 'модуля', 'модулей')}`;
   },
@@ -1049,6 +1065,7 @@ document.addEventListener('news', renewPage);
 Object.assign(LAND, {
   cab(b, v) { const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.tap(b, v, sub); },
   row(b) { openRow(b.closest('.ro-r')); },
+  'tk-at'(b) { Tasks.pick(b.closest('.ro-r').dataset.k); },
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
   'pl-mod'(b) { PlanPage.turn(b.closest('.pn').dataset.m); },
   'pl-un'(b, v) { PlanPage.unfold(v); },
