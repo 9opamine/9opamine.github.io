@@ -39,7 +39,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cb-b:has(#cb-tri){grid-template-columns:1fr 1fr}
 .cb-b:has(#cb-tri)>.en-go{grid-column:1/-1}
 .cb-b .en-v{height:var(--h);border-radius:calc(var(--h)/2);background:var(--eb);box-shadow:var(--es);font-size:17.5px}
-.cb-b .en-go:disabled{background:var(--eb);box-shadow:var(--es)}
+.cb-b .en-go:is(:disabled,.soft){background:var(--eb);box-shadow:var(--es)}
 .td-o{position:relative;width:min(96cqh,66cqw);height:auto;aspect-ratio:1;overflow:visible}
 .td-o path{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;opacity:.15;transition:opacity .5s calc(var(--n)*60ms)}
 .td-o .on{opacity:1}
@@ -54,10 +54,9 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 
 /* the parts of a page: a line of large words, the open one is dark */
 .cb-m{position:relative;z-index:1;min-width:0}
-.cb-w{position:sticky;z-index:3;top:0;display:flex;align-items:baseline;gap:clamp(13px,4.6vw,20px);padding:24px var(--pd) 12px}
+.cb-w{position:sticky;z-index:3;top:calc(var(--sat) - 10px);display:flex;align-items:baseline;gap:clamp(13px,4.6vw,20px);padding:24px var(--pd) 12px}
 .cb-w:empty{display:none}
-.cb-w::before{content:"";position:absolute;z-index:-1;inset:0 0 -14px;background:linear-gradient(var(--gd) calc(100% - 18px),rgb(from var(--gd) r g b/0));opacity:0;transition:opacity .2s}
-.sc .cb-w{padding-top:calc(14px + var(--sat))}
+.cb-w::before{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--sat)) 0 -14px;background:linear-gradient(var(--gd) calc(100% - 18px),rgb(from var(--gd) r g b/0));opacity:0;transition:opacity .2s}
 .sc .cb-w::before{opacity:1}
 .cb-w button{position:relative;font-size:var(--fh);line-height:1.2;font-weight:520;letter-spacing:-.045em;white-space:nowrap;color:rgb(from var(--ink) r g b/.27);transition:color .35s}
 .cb-w button::after{content:"";position:absolute;inset:-9px -8px}
@@ -69,7 +68,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro,.ro-z{position:relative;display:grid;margin:0;padding:0;list-style:none}
 .ro-r{position:relative;min-width:0;scroll-margin:calc(84px + var(--sat)) 0 calc(var(--nb) + var(--h) + 26px);transition:opacity .3s}
 .ro-r::before{content:"";position:absolute;z-index:1;left:var(--pd);right:var(--pd);top:0;height:1px;background:rgb(from var(--ink) r g b/calc(.09*var(--lk)));transition:opacity .3s;pointer-events:none}
-.ro>.ro-r:first-of-type::before,.on::before,.on+.ro-r::before{opacity:0}
+.ro>.ro-r:first-of-type::before,.ro-r.on::before,.ro-r.on+.ro-r::before{opacity:0}
 .ro-b{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;width:100%;height:var(--rw);padding:0 var(--pd);text-align:left;font-size:var(--fs);line-height:1.2;letter-spacing:-.034em;color:var(--ink)}
 .ro-r:not(.on)>.ro-b,.on>.ro-b{transition:color .3s}
 /* the chosen row of the plan lies on the silk: its words are white by day as well */
@@ -167,7 +166,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .plv .ro-r::before{display:none}
 .plv>:is(.ro-h,.ro-l){left:var(--zi);right:var(--zi)}
 .plv>:is(.ro-r,.pn){position:relative;z-index:1}
-.zn{position:absolute;z-index:0;inset:var(--zg) 0;border-radius:calc(var(--rw)/2 + var(--zi));background:var(--zb);box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
+.zn{position:absolute;z-index:0;transform-origin:50% 0;inset:var(--zg) 0;border-radius:calc(var(--rw)/2 + var(--zi));background:var(--zb);box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
 .cab[data-s=plan] .cb-m{z-index:auto}
 .cab[data-s=plan] .cb-i,.cab[data-s=plan] .ro-p>.on{z-index:1}
 .pn.in{margin-top:var(--zg);padding-top:3px}
@@ -184,7 +183,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .ro-n .pn>*{animation:roIn .72s calc(var(--n,0)*34ms + 70ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
 
 /* ---------- the dictionary ---------- */
-.wdr{content-visibility:auto;contain-intrinsic-size:auto var(--rw)}
+/* a row that is drawn only when it comes to the screen makes a slow phone late with every one of them: so only the far end of a long list waits */
+.wdr:nth-child(n+121){content-visibility:auto;contain-intrinsic-size:auto var(--rw)}
 .wdr .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto;min-height:var(--rw);padding-block:9px}
 .wdr .ro-b b{white-space:normal;overflow-wrap:anywhere}
 .wdr .ro-b>span{text-align:left;white-space:normal;overflow-wrap:anywhere}
@@ -313,7 +313,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab[data-w][data-f] .cb-m{pointer-events:none}
 .cab[data-w] :is(.cb-w,#cb-main){width:min(100% - 64*var(--u),780*var(--u));margin-inline:auto}
 .cab[data-w] #cb-main{padding-bottom:calc(26*var(--u))}
-.cab[data-w] .cb-w{gap:calc(26*var(--u));padding:calc(36*var(--u)) var(--pd) calc(15*var(--u))}
+.cab[data-w] .cb-w{top:0;gap:calc(26*var(--u));padding:calc(36*var(--u)) var(--pd) calc(15*var(--u))}
 .cab[data-w] .cb-w::before{inset:0 0 calc(-10*var(--u))}
 .cab[data-w] .cb-w button{transition:color .35s}
 .cab[data-w] .ro-b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(20*var(--u))}
@@ -446,7 +446,8 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-q{justify-items:start;padding:0;text-align:left}
 .cab:not([data-w])[data-s=words]:not([data-f]) .en-h{font-size:clamp(22px,6.5vw,27px);line-height:1.1}
 .cab:not([data-w])[data-s=words]:not([data-f]) .en-a{margin-top:4px;font-size:15px}
-.cab:not([data-w])[data-s=words]:not([data-f]) .cb-b{grid-template-columns:auto;padding:0}
+/* the place of the round button has a width of its own: whatever the button does on its way, the words are not squeezed */
+.cab:not([data-w])[data-s=words]:not([data-f]) .cb-b{grid-template-columns:auto;width:var(--h);padding:0}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-b .en-go{width:var(--h);min-width:0;--gl:0px;--gr:0px}
 .cab:not([data-w])[data-s=words]:not([data-f]) .cb-b .en-go>span{width:0;opacity:0;overflow:hidden}
 .cab:not([data-w])[data-s=words]:not([data-f]) .qa-age[data-n="3"]{font-size:clamp(54px,17.4vw,72px)}
@@ -642,7 +643,7 @@ position:relative;min-height:100svh;padding:calc(var(--m) + var(--sat)) var(--m)
 .wl-s{position:relative;z-index:1;grid-area:2/1/3/2;justify-self:start;align-self:end;display:flex;align-items:center;gap:calc(3*var(--z));margin-left:calc(var(--pd) + 33*var(--z));padding:max(6px,calc(5*var(--z))) 0 max(12px,calc(12*var(--z)));font-size:max(11.2px,calc(14.5*var(--z)));line-height:1.2;letter-spacing:-.012em;color:rgb(from var(--ink) r g b/.5);transition:color .2s}
 .wl-s svg{width:calc(13*var(--z));height:calc(13*var(--z));opacity:.7}
 /* a new page comes when the one before it has nearly gone */
-.rise :is(.ws-h,.ws-t,.ws-n .nt,.wl-r,.wl-n,.ws-e),.wq.in{animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards}
+.cab[data-w] :is(.rise :is(.ws-h,.ws-t,.ws-n .nt,.wl-r,.wl-n,.ws-e),.wq.in){animation:wsIn .7s calc(var(--in,0ms) + 90ms + var(--t,0ms)) cubic-bezier(.16,1,.3,1) backwards}
 @keyframes wsIn{from{opacity:0;transform:translate3d(0,26px,0)}}
 .rise .ws:nth-child(2){--t:60ms}.rise .ws:nth-child(3){--t:110ms}.rise .ws:nth-child(n+4){--t:150ms}
 /* out of a topic: the way back stands where the names of the parts were */

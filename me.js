@@ -38,9 +38,9 @@ const Me = (() => {
   const FIRM = [['I was so', ''], ['boring', 'k0'], ['at home, because Anna', ''], ['don’t came', 'k1'], ['', ''], ['in the Monday.', 'k2']];
   const TILE = {
     lv: {
-      h: 'Уровень', top: () => '<button type="button" data-act="retrial">Определить заново</button>',
+      h: 'Уровень', top: () => `<button type="button" data-act="gauge">${halfGauge() ? 'Продолжить тест' : S.gauge ? 'Пройти тест заново' : 'Пройти тест уровня'}</button>`,
       // what is not reached yet is opened by the test
-      html() { const l = ['A0', ...LV], up = l.indexOf(topLevel()), n = l.indexOf(S.level); return `${fig(n < 0 ? '?' : n ? S.level : '0', n < 0 ? 'узнаем на\u00a0первом уроке' : LV_NAME[S.level].toLowerCase())}<div class="mt-l" role="group" aria-label="Уровень">${l.map((x, i) => `<button type="button" data-act="me-lv" data-v="${x}" style="--k:${i}" aria-label="${x}, ${LV_NAME[x].toLowerCase()}" aria-pressed="${i === n}"${i <= n ? ' data-on' : ''}${i > Math.max(1, up) ? ' disabled' : ''}><i></i><span>${i ? x : '0'}</span></button>`).join('')}</div>`; }
+      html() { const l = ['A0', ...LV], up = l.indexOf(topLevel()), n = l.indexOf(S.level); return `${fig(n < 0 ? '?' : n ? S.level : '0', n < 0 ? 'покажет тест или первый урок' : LV_NAME[S.level].toLowerCase() + (S.gauge ? `, <button type="button" data-act="gauge" data-v="end">${S.gauge.lv === S.level ? '' : S.gauge.lv + ' '}по\u00a0тесту</button>` : ''))}<div class="mt-l" role="group" aria-label="Уровень">${l.map((x, i) => `<button type="button" data-act="me-lv" data-v="${x}" style="--k:${i}" aria-label="${x}, ${LV_NAME[x].toLowerCase()}" aria-pressed="${i === n}"${i <= n ? ' data-on' : ''}${i > Math.max(1, up) ? ' disabled' : ''}><i></i><span>${i ? x : '0'}</span></button>`).join('')}</div>`; }
     },
     day: { h: 'Цель на\u00a0день', html() { const l = days(), v = Number(tuneOf('day')[0]); return `${fig(v, 'минут, чтобы замкнуть кольцо')}${rulerHTML('me-day', 'Минут в день', l.length, l.indexOf(v), l[0], l[l.length - 1])}`; } },
     goal: { h: 'Для чего английский', html: () => chips('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal) },
@@ -100,7 +100,7 @@ const Me = (() => {
     start(sub) { at = WAY[sub] || 'you'; all = false; },
     light() {
       if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: `${t.f ? 'Рада' : 'Рад'} тебя видеть`, show: 'ball' }; }
-      if (at === 'look') { const still = wayOf('calm'); return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
+      if (at === 'look') { const still = wayOf('calm') || Eco.on; return { h: still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: Eco.on ? 'Так легче твоему устройству' : still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
       if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
       const n = S.history.length, k = S.dict.length, a = Ava.of(), pics = { show: 'none', hero: 'pic', html: '<button class="me-p" type="button" data-act="me-edit" aria-label="Изменить фото"><img alt="" draggable="false"></button>', set: el => { el.querySelector('img').src = a.pic; } };
       const own = { show: 'glass', fit: 1.12, glass: !a.pic && Ava.glass(a), mood: !a.pic && a.c > 0 && calmer(TINTS[a.c].slice(1)), hero: 'me', html: '<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар"></button>', set: el => { el.firstElementChild.innerHTML = Ava.sign(a.s); } };
@@ -185,7 +185,7 @@ Object.assign(ACT, {
     Me.redo(k);
   },
   'me-ans'(b, v) { S.answer = v; save(); Me.segSet(b.parentElement, v); Me.redo('ans'); },
-  'me-calm'() { S.set = { ...S.set, calm: wayOf('calm') ? 0 : 1 }; save(); Calm.put(); Cab.paint(); },
+  'me-calm'() { const still = wayOf('calm') || Eco.on; if (Eco.on) Eco.off(); S.set = { ...S.set, calm: still ? 0 : 1 }; save(); Calm.put(); Cab.paint(); },
   // the ball says a few words in the new voice, when they are recorded
   'me-voice'(b, v) {
     const g = Cab.glow, see = x => { if (g && g.ok) g.voice(x); };

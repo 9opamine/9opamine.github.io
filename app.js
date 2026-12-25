@@ -63,6 +63,11 @@ function openTheory(key) {
   const lv = key.slice(0, 2), put = () => { if (theoryOf(key)) Primer.open(key); else Cab.open('plan', lv); };
   if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
+// the test of the level
+const loadGauge = () => Promise.all([loadStyle('gauge.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('gauge/bank.js')]).then(() => loadScript('gauge.js'));
+// a test that has been left goes on for a day and a half (gauge.js: FRESH)
+const halfGauge = () => { const d = store.get('gz', null); return !!d && !!arrOf(d.use).length && Date.now() - d.at < 40 * 3600000; };
+const openGauge = end => inside() ? openPart(loadGauge, () => Gauge.open(end), 'gauge', 'Открываю тест') : openEnter({ mode: 'new' });
 const openReport = (rep, fresh = false, sub = '') => !fresh && Pay.bar(rep) ? 0 : openPart(loadReport, () => Recap.show(rep, fresh, sub), 'report', 'Готовлю итоги урока', S.screen === 'call' ? 30 : 160);
 const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand ? Enter.hand(o.hand) : Enter.in(o.mode, o.note)), 'enter', 'Открываю вход', 260);
 // the numbers of the owner. Whose page this is, the server knows: for everybody else the address is the main page, and nothing more is loaded
@@ -95,6 +100,7 @@ const ACT = {
   theme(b) { Theme.flip(b); },
   // a check, an exam or a practice
   test(b, v) { openQuiz(v); },
+  gauge(b, v) { openGauge(v === 'end'); },
   theory(b, v) { openTheory(v); },
   acc(b) { toggleAcc(b); },
   // the test that was asked for once more can be left as well
@@ -374,6 +380,9 @@ const Keyb = {
     if (h === this.h && top === this.top) return void (mid && mid());
     this.h = h; this.top = top;
     const r = document.documentElement.style, set = () => { r.setProperty('--vvh', h + 'px'); r.setProperty('--vvt', top + 'px'); };
+    // Only the pages that fill the screen are as high as what is seen of it. While another one is scrolled, the bar of the browser comes and
+    // goes: with these two on the root everything would be counted anew in the middle of the scroll
+    if (!$('.ent,.hs,.hw,.call,.lg,.gz')) { for (const x of ['--vvh', '--vvt']) if (r.getPropertyValue(x)) r.removeProperty(x); return void (mid && mid()); }
     if ($('.ent') && typeof Enter !== 'undefined') Enter.bend(set, mid); else { set(); if (mid) mid(); }
     if (S.L && Caps.v) { Caps.size(); placeLight(); if (typeOn()) sizeType(); }
   },

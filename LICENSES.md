@@ -31,6 +31,7 @@
 | [Animated Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler) | смена темы | `core.js`, `app.css` | Magic UI, MIT |
 | [Confetti](https://magicui.design/docs/components/confetti) | конец урока | `report.js`, `confetti.js` | Magic UI, MIT; canvas-confetti, ISC |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | понимает, что человек говорит | `ear.js`, `vad.bin` | Silero Team, MIT |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | голоса записей в тесте уровня | `gauge/*.mp3` | hexgrad, Apache-2.0 |
 | [TinySDF](https://github.com/mapbox/tiny-sdf) | край гелевого логотипа | `hills.js` | Mapbox, BSD-2-Clause |
 | [Simple Icons](https://simpleicons.org) | значки соцсетей и Apple | `data.js`, `enter.js` | CC0 1.0 |
 | [Lucide](https://lucide.dev) | значки входа и интервью | `enter.js`, `meet.js` | Lucide Icons, ISC |

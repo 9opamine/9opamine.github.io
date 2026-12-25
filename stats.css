@@ -8,7 +8,7 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss[data-t=task]{--sc:var(--s2)}
 .ss[data-t=word]{--sc:var(--s3)}
 .ss-t{display:flex;flex-direction:column;min-width:0;padding:calc(19*var(--z)) calc(20*var(--z)) calc(20*var(--z));border-radius:30px;background:var(--sg);box-shadow:inset 0 0 0 1px var(--edge);animation:ssIn .8s calc(var(--i)*55ms + var(--in,0ms)) cubic-bezier(.16,1,.3,1) backwards}
-.ss.still .ss-t{animation:none}
+:is(.ss.still,.cab:not([data-w])) .ss-t{animation:none}
 @keyframes ssIn{from{opacity:0;transform:translate3d(0,34px,0)}}
 .ss-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 .ss-h h2{font-size:calc(17*var(--z));line-height:1.25;font-weight:520;letter-spacing:-.034em}

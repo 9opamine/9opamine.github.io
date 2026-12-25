@@ -10,7 +10,7 @@ const Today = {
     const next = upNext(), x = next.lesson, one = x === TRIAL, test = next.check ? next.check.key : next.exam ? next.exam + '!' : '', m = Cab.wide && !lying() && this.mod(next), top = m ? { hero: `mod${m.key}${m.pass}`, html: this.scale(m), set() {} } : {};
     // the lessons of the module are passed: its check comes next, a lesson on what was the hardest stands beside it
     if (test) return { ...top, h: next.check ? `Проверка|${next.check.t}` : `Экзамен|уровня ${next.exam}`, a: halfTest(test) ? PlanPage.left(halfTest(test)) : `${testLen(test)}\u00a0${nWord(testLen(test), 'задание', 'задания', 'заданий')}, ${testTime(test)}`, show: 'ball', b: [{ x: halfTest(test) ? 'Продолжить' : 'Начать', act: 'test', v: test }, { x: 'Урок на\u00a0закрепление', act: 'start' }] };
-    return { ...top, h: one ? S.trial ? 'Проверка|уровня' : 'Знакомство|и\u00a0уровень' : `|${nameOf(x)}`, a: Pay.note(`${x.no ? `Урок\u00a0${x.no}, ` : ''}${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`), show: 'ball', b: [{ x: one ? 'Начать урок' : Pay.word('Начать урок'), act: 'start' }] };
+    return { ...top, h: one ? S.gauge ? '|Первый урок' : 'Знакомство|и\u00a0уровень' : `|${nameOf(x)}`, a: Pay.note(`${x.no ? `Урок\u00a0${x.no}, ` : ''}${minOf(one ? 10 : 50)} с\u00a0${teacher().ins}`), show: 'ball', b: [{ x: one ? 'Начать урок' : Pay.word('Начать урок'), act: 'start' }, ...(one && !S.gauge ? [{ x: halfGauge() ? 'Продолжить тест уровня' : 'Тест уровня', act: 'gauge', soft: true }] : [])] };
   },
   // the module the next step belongs to, and how much of it is done
   mod(next = upNext()) { const x = next.lesson, s = standOf(courseLevel() || 'A1', S); return next.check ? s.mods.find(m => m.key === next.check.key) : x && x !== TRIAL && s.mods.find(m => m.list.some(y => y.key === x.key)) || null; },
@@ -63,7 +63,8 @@ const Today = {
   // before there is anything to count: where the student stands
   level() {
     const lv = courseLevel() || 'A1', s = standOf(lv, S), k = s.mods.filter(m => m.ok).length;
-    if (!S.trial) return this.tile('stat', 'Уровень', { act: 'start', say: 'Уровень узнаем на первом уроке. Начать урок', html: '<p class="ds-n"><b class="t">Узнаем<br>на\u00a0уроке</b></p>' });
+    if (!S.gauge && !S.trial) return this.tile('stat', 'Уровень', { act: 'gauge', say: `Тест уровня: грамматика, чтение, слух, письмо и речь. ${halfGauge() ? 'Продолжить' : 'Начать'}`, html: `<p class="ds-n"><b class="t">${halfGauge() ? 'Тест<br>не\u00a0закончен' : 'Пройди<br>тест'}</b></p><p class="ds-s">${halfGauge() ? 'Ответы сохранены' : 'Около 20\u00a0минут'}</p>` });
+    if (!S.trial) return this.tile('stat', 'Уровень', { act: 'gauge', v: 'end', say: `Уровень ${S.gauge.lv}. К результату теста`, html: this.num(S.gauge.lv === 'A0' ? 0 : S.gauge.lv, `${LV_NAME[S.gauge.lv].toLowerCase()}<br>по\u00a0тесту`) });
     return this.tile('stat', 'Уровень', { act: 'cab', v: 'plan', say: `Уровень ${lv}: пройдено ${k} из ${s.mods.length} модулей. К плану`, html: this.num(lv, `${k} из\u00a0${s.mods.length}<br>модулей`) + this.foot('', k, s.mods.length) });
   },
   // the words that are due, their names stand in the tile

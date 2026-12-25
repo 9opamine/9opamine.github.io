@@ -152,4 +152,5 @@
 .cab[data-w] .rc-p{grid-template-columns:repeat(auto-fill,minmax(calc(210*var(--u)),1fr))}
 .cab[data-w] .rc-p figcaption{font-size:calc(16*var(--u))}
 @media (hover:hover){.rc-w .ro-b:hover u{color:var(--ink)}.rc-e .en-b:hover{background:var(--k3)}}
+.cab:not([data-w]) .mend .rc-m b{animation-delay:calc(var(--g)*130ms + 640ms)}
 [data-calm] :is(.ro-n .rc-t>p,.ro-n .rc-k>*,.mend .rc-m b){animation:none}

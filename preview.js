@@ -8,7 +8,7 @@
 
   // ---------- the line of the lesson ----------
   // Each part has its own stretch of it: another part, and the line glides there; inside a part it goes on with the talk, slower and slower
-  const WAY = { talk: [0.04, 0.26], theory: [0.3, 0.58], task: [0.62, 0.92], home: [1, 1] };
+  const WAY = { talk: [0.04, 0.16], theory: [0.2, 0.36], task: [0.4, 0.56], scene: [0.6, 0.78], notes: [0.82, 0.95], home: [1, 1] };
   let since = 0, told = -1;
   paintStages = () => {
     const el = $('#c-prog'), [a, b] = WAY[name] || WAY.talk, k = a + (b - a) * (1 - Math.exp((since - clock) / 16));
@@ -120,6 +120,9 @@
   const loadSheet = () => tools || (tools = Promise.all([loadStyle('hw.css'), ['pen.js', 'right.js', 'train.js', 'hw.js'].reduce((p, x) => p.then(() => loadScript(x)), Promise.resolve())]));
   // it lies over the call, or it does not
   const over = el => ph.classList.toggle('on', el === ph);
+  // under a sheet that covers it the light of the teacher rests
+  let under = false;
+  const rest = yes => { under = yes; const o = S.L.orb, me = run; if (!o) return; if (!yes) { if (on) o.start(); } else wait(0.7).then(() => { if (under && me === run) o.stop(); }); };
 
   // ---------- the parts of the lesson ----------
   const L0 = () => S.L;
@@ -127,6 +130,7 @@
   function clean(keep) {
     const L = S.L;
     over(null);
+    rest(false);
     mouth = null;
     if (L.turn && !L.turn.done) { if (Snd.at(L.turn) > 1) stopTurn(L, L.turn); else dropTurn(L, L.turn); }
     L.fx = [];
@@ -208,9 +212,55 @@
         clean();
       }
     },
+    // a scene of everyday life: the teacher plays the other side
+    async scene() {
+      clean();
+      loadSheet().catch(() => { tools = null; });
+      setStage(L0(), 'demo');
+      for (;;) {
+        await says('Теперь по ролям: ты в отеле, а я за стойкой.', { 'теперь': s => show(L0(), { k: 'role', scene: 'Отель. Ты заселяешься поздно вечером', start: 'Good evening! Do you have a reservation?', phrases: ['I booked a room for …', 'Is breakfast included?', 'What time is check-out?'] }, s) });
+        await wait(0.4);
+        await says('Good evening! Do you have a reservation?');
+        await wait(0.35); await answers('Yes, I booked a room for two nights.');
+        await says('Great! May I see your passport, please?');
+        await wait(0.35); await answers('Sure, here you are.');
+        await says('Thank you. Your room is on the third floor.');
+        await wait(0.4); await answers('Is breakfast included?');
+        await says('Yes, it is! From seven to ten.');
+        await wait(0.4); await answers('Great, thank you!');
+        await says('Отлично, ты справишься в любом отеле.');
+        await wait(1.4);
+      }
+    },
+    // the notebook: what was on the screen is already there, and the newest thing comes while he speaks
+    async notes() {
+      clean('notes');
+      setStage(L0(), 'demo');
+      rest(true);
+      const L = L0();
+      Object.assign(L, { lesson: { ...L.lesson, t: 'Отель' }, elapsed: 3.6 * 60000 });
+      const open = i => { const b = document.querySelectorAll('#drawer .nc > h3 > button')[i]; if (b && b.getAttribute('aria-expanded') !== 'true') { press(b.parentElement.parentElement); b.click(); } };
+      for (;;) {
+        L.notes = []; S.notes = []; L.nopen = undefined;
+        pinNote(L, { k: 'table', title: 'Глаголы в прошлом', cols: PACK.table.cols, rows: PACK.table.rows.slice(0, 4) });
+        if (!drawerTab()) openDrawer('notes'); else paintDrawer(true);
+        await wait(1.7);
+        L.nopen = undefined;
+        pinNote(L, { k: 'words', words: [['reservation', 'бронь'], ['breakfast', 'завтрак'], ['third floor', 'третий этаж'], ['check-out', 'выезд']].map(([en, ru]) => ({ en, ru })) });
+        paintDrawer();
+        await wait(2.2);
+        L.nopen = undefined;
+        pinNote(L, { k: 'fixes', title: 'Исправления', list: [{ said: 'I goed to the park.', correct: 'I went to the park.', note: 'go → went' }] });
+        paintDrawer();
+        await wait(2.6);
+        open(1); await wait(2.4); open(2); await wait(3);
+      }
+    },
     // the homework: its answers are given, checked, and the next sheet comes
     async home() {
       if (mouth) mouth = null;
+      if (drawerTab()) setTimeout(closeDrawer, 420);
+      rest(true);
       const me = run;
       await loadSheet();
       if (me !== run) return;
@@ -270,7 +320,7 @@
     run(yes) {
       if (on === yes) return;
       on = yes;
-      if (on) { last = performance.now(); requestAnimationFrame(frame); if (S.L.orb) S.L.orb.start(); } else if (S.L.orb) S.L.orb.stop();
+      if (on) { last = performance.now(); requestAnimationFrame(frame); if (S.L.orb && !under) S.L.orb.start(); } else if (S.L.orb) S.L.orb.stop();
     },
     theme() { Theme.put(); if (!on) pose(); },
     pose,

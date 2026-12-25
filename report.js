@@ -44,7 +44,7 @@ const Recap = {
   light() {
     const { rep, fresh } = this, n = rep.total || 0, k = Math.min(n, rep.right || 0), full = lessonFull(rep), by = minOf(rep.min), s = rep.hwk && rep.hwk.sum, num = (x, h, a, b) => ({ ...WordsPage.num(x, h, a), b, mood: 'done' });
     if (rep.trial) return rep.level ? num(rep.level, 'Твой|уровень', LV_NAME[rep.level], [{ x: 'К\u00a0плану', act: 'cab', v: 'plan' }])
-      : { h: 'Уровень|не\u00a0определён', a: 'Урок закончился раньше проверки', show: 'ball', b: [{ x: 'Начать заново', act: 'rc-again' }] };
+      : { h: 'Уровень|не\u00a0определён', a: 'Урок закончился раньше проверки', show: 'ball', b: [{ x: 'Начать заново', act: 'rc-again' }, ...(S.gauge ? [] : [{ x: 'Тест уровня', act: 'gauge', soft: true }])] };
     const go = lessonWork(rep) ? [{ x: s && s.done === s.parts ? 'Разбор задания' : s && s.begun ? 'Продолжить задание' : 'Домашнее задание', act: 'rc-hw' }] : fresh ? [{ x: 'Начать заново', act: 'start' }] : [];
     if (rep.up) return num(rep.up, `Уровень ${LV[LV.indexOf(rep.up) - 1] || 'A0'}|пройден`, `Дальше темы ${rep.up}`, go);
     const score = n ? `${k} из ${n} верно` : '';
@@ -122,11 +122,11 @@ const Recap = {
   // ---------- the page ----------
   // the pen comes when the lines have come: it goes over the main words, or it crosses out what was wrong, one line after another
   laid(now) {
-    const t = [...document.querySelectorAll(this.tab === 'bad' ? '#ro .rc-e' : '#ro .rc-t')].filter(x => x.querySelector('.mrk')), play = !now && !calmMotion() && !(this.tab === 'bad' && this.seen), ol = $('#ro');
+    const t = [...document.querySelectorAll(this.tab === 'bad' ? '#ro .rc-e' : '#ro .rc-t')].filter(x => x.querySelector('.mrk')), play = now !== true && !calmMotion() && !(this.tab === 'bad' && this.seen), ol = $('#ro');
     if (!t.length) return;
     const draw = first => t.forEach((x, i) => Pen.draw(x, !!first && play, i * 170));
     if (this.tab === 'bad') { ol.classList.toggle('mend', play); this.seen = true; }
-    setTimeout(() => { if (!ol.isConnected) return; draw(true); new ResizeObserver((_, o) => { if (ol.isConnected) draw(); else o.disconnect(); }).observe(ol); }, play ? 760 + (parseFloat($('#cb-main').style.getPropertyValue('--in')) || 0) : 0);
+    setTimeout(() => { if (!ol.isConnected) return; draw(true); new ResizeObserver((_, o) => { if (ol.isConnected) draw(); else o.disconnect(); }).observe(ol); }, play ? now ? 420 : 760 + (parseFloat($('#cb-main').style.getPropertyValue('--in')) || 0) : 0);
   },
   open() {
     const x = $('#rc-x'), put = () => { const { rep } = this; if (rep.pulse && rep.pulse.x !== x.value.trim()) { rep.pulse.x = x.value.trim().slice(0, 300); save(); } };
