@@ -152,10 +152,12 @@ function screenText(L) {
   const f = frontOf(L) && !L.fx.length && !L.ahead.length ? frontOf(L) : L.on, pins = L.wins.map(w => w.it).filter(x => x !== f);
   return `On the screen now: ${cardText(f)}.${pins.length ? ` The student keeps in sight: ${pins.map(cardText).join('; ')}.` : ''}`;
 }
+// «no Russian, please»: it holds to the end of the lesson, or until Russian is asked for again
+const EN_ONLY = 'The student has asked for English only: not one Russian word from you. What is written in Russian on the screen you say in English.';
 // where the lesson is: the teacher reads it with every answer of a tool
 function where(L) {
   const list = stageList(L), i = list.findIndex(x => x[0] === L.stage);
-  return `Step ${i + 1} of ${list.length}, "${L.stage}"; minute ${Math.min(L.len, Math.floor(L.elapsed / 60000) + 1)} of ${L.len} of the lesson.`;
+  return `Step ${i + 1} of ${list.length}, "${L.stage}"; minute ${Math.min(L.len, Math.floor(L.elapsed / 60000) + 1)} of ${L.len} of the lesson.${L.enOnly ? ' ' + EN_ONLY : ''}`;
 }
 // What stands on a card, for the teacher alone. A line knows only the cards it has shown itself or found on the screen
 function cardHolds(L, it) {
@@ -165,7 +167,7 @@ function cardHolds(L, it) {
     case 'theory': return partHolds(L.th, it.part);
     case 'rule': return it.own ? '' : `On the card: ${it.lines.join(' / ')}${it.example ? ` Example: ${it.example}` : ''}${it.hook ? ` Memory trick: ${it.hook}` : ''}`;
     case 'table': return `The table: ${it.cols.join(' | ')} / ${it.rows.map(r => r.join(' | ')).join(' / ')}`;
-    case 'words': return `The words: ${it.words.map(w => `${w.en} (${w.ru})`).join(', ')}.`;
+    case 'words': return S.L && S.L.enOnly ? `The words: ${it.words.map(w => w.en).join(', ')}. Say what each means in a few English words.` : `The words: ${it.words.map(w => `${w.en} (${w.ru})`).join(', ')}.`;
     case 'role': return `Your first line: "${it.start}" Phrases the student can use: ${it.phrases.join('; ')}.`;
     case 'talk': return `The card says to the student: ${it.x}`;
   }
@@ -1019,7 +1021,8 @@ function keepFact(L, f) {
 // The teacher slips into the wrong language now and then: it reads once more which one is for what. «Speak English», «speak Russian» threw it
 // from one end to the other
 function langWatch(L) {
-  const lv = levelNow(L), now = Date.now();
+  const lv = levelNow(L), now = Date.now(), last = L.log[L.log.length - 1];
+  if (L.enOnly && last && last.r === 't' && /[а-яё]{3}/i.test(last.x) && now - (L.langAt || 0) > 20000) { L.langAt = now; L.notesTo.push(EN_ONLY); return; }
   if (lv === 'P' || L.stage === 'test' || now - (L.langAt || 0) < 150000) return;
   const list = L.log.filter(e => e.r === 't' && e.x && e.at > (L.langAt || 0)).slice(-4);
   if (list.length < 4) return;
@@ -1218,8 +1221,15 @@ const TOO_EASY = /скучно|слишком (?:легк|прост|элеме�
 const ABOUT_US = /\b(?:for me|my level|level|lesson|tasks?|exercises?|drills?|questions?|grammar)\b|для меня|уров(?:ень|ня)|задан|урок|упражнен/i;
 const TOO_HARD = /слишком (?:сложн|трудн)|\btoo (?:hard|difficult)\b|(?:дай|можно|давай)[^.?!]{0,20}(?:полегче|попроще)/i;
 const HAD_IT = /(?:это|такое|такой|этот|вопрос|задани\S*|предложени\S*) (?:уже |только что )?(?:был[оаи]?|делали|разбирали|спрашивал\S*|говорил\S*)(?![а-яё])|(?:опять|снова) (?:то же|тот же|одно и то же|это же)|ты повторяешься|\byou(?:'ve| have)? (?:already|just) (?:asked|said|gave|did)|\bwe(?:'ve| have)? (?:already|just) (?:did|done|had|discussed)|\bthe same (?:task|question|sentence|exercise)\b|\byou (?:are |keep )?repeat/i;
+const NO_RU = /\b(?:stop|avoid|quit)\b[^.?!]{0,40}\brussian\b|\bno more russian\b|\bno russian(?: words)?(?:,? please)?\s*(?:[.!?,]|$)|\bwithout (?:any )?russian\b|\bdon'?t (?:mix|use|speak) [^.?!]{0,20}\brussian\b[^.?!]{0,12}\b(?:to|with) me\b|\b(?:speak|talk|explain)\b[^.?!]{0,25}\bonly (?:in )?english\b|\bonly (?:in )?english,? please\b|без русского|(?:говори|говорите|объясняй|объясняйте|давай|давайте)[^.?!]{0,20}только (?:по-английски|на английском)|не говорите? со мной по-русски/i;
+const RU_BACK = /\b(?:in|speak|use) russian(?:,? please)?\s*(?:[.!?]|$)|по-русски|на русском/i;
 function moodOf(L, e, task) {
   const x = e.x, w = nEn(x) + (x.match(/[а-яё]{2,}/gi) || []).length;
+  // a beginner gets more English, but not English alone: they would not follow
+  if (NO_RU.test(x) && !L.enOnly) {
+    if (['A0', 'A1'].includes(L.level || L.lesson.level)) L.notesTo.push(changePlan(L, 'more_english'));
+    else { L.enOnly = true; L.notesTo.push(EN_ONLY); }
+  } else if (L.enOnly && !NO_RU.test(x) && RU_BACK.test(x)) L.enOnly = false;
   if (L.trial || L.stage === 'warmup' && w < 3) return;
   if (HAD_IT.test(x)) { const it = L.on; if (isTask(it) && !answered(it) && it.k !== 'q') it.left = true; L.notesTo.push('The student is right: this was there already. No excuses: leave it and bring something new, about something else.'); }
   else if (TOO_EASY.test(x) && (!task || ABOUT_US.test(x))) {
@@ -1423,7 +1433,7 @@ const EASIER = 'From now on take smaller steps: shorter sentences, more help and
 const setPace = n => { S.set = { ...S.set, pace: PACES[Math.max(0, Math.min(2, PACES.indexOf(wayOf('pace')) + n))] }; save(); };
 function changePlan(L, what, topic = '') {
   const left = L.len - L.elapsed / 60000, list = stageList(L), i = list.findIndex(x => x[0] === L.stage), mixed = n => { S.mix = Math.max(-2, Math.min(2, (S.mix || 0) + n)); save(); return `Do it from the next sentence on, without a word about it. ${talkLang(S.level === 'A0' ? 'A0' : courseLevel() || L.lesson.level)}`; };
-  if (what === 'more_russian') return mixed(-1);
+  if (what === 'more_russian') { L.enOnly = false; return mixed(-1); }
   if (what === 'more_english') return mixed(1);
   if (what === 'slower' || what === 'faster') { setPace(what === 'faster' ? 1 : -1); return `Do it from the next sentence on, without a word about it. ${PACE[wayOf('pace')]}`; }
   if (L.trial) return 'The trial goes by its own plan. Say in one sentence that the next lessons can be changed in any way, and go on.';
@@ -2017,7 +2027,7 @@ const blankLesson = (lesson, trial, text) => ({
 // ---------- a lesson that was cut off by the page itself ----------
 // The page was opened anew, the phone has thrown it out of its memory: a lesson that is paid for goes on from the same place. This is what has to
 // be known for that; it lies in the browser (keep in wire.js), and the server lets the lesson in again by its number
-const KEPT = ['len', 'elapsed', 'stage', 'stageAt', 'extra', 'stepOk', 'planAt', 'pack', 'thAt', 'tasks', 'sum', 'mistakes', 'words', 'parked', 'notes', 'facts', 'added', 'strengths', 'focus', 'right', 'wrong', 'row', 'run', 'ease', 'mores', 'swaps', 'scenes', 'astray', 'stayAsked', 'proofs', 'wished', 'roleAt', 'roleDone', 'bits', 'summed', 'warned', 'first', 'review', 'seq', 'till'];
+const KEPT = ['len', 'elapsed', 'stage', 'stageAt', 'extra', 'stepOk', 'planAt', 'pack', 'thAt', 'tasks', 'sum', 'mistakes', 'words', 'parked', 'notes', 'facts', 'added', 'strengths', 'focus', 'right', 'wrong', 'row', 'run', 'ease', 'enOnly', 'mores', 'swaps', 'scenes', 'astray', 'stayAsked', 'proofs', 'wished', 'roleAt', 'roleDone', 'bits', 'summed', 'warned', 'first', 'review', 'seq', 'till'];
 const CARD_KEPT = ['state', 'tries', 'picked', 'sel', 'bad', 'sent', 'said', 'again', 'left', 'paced', 'late', 'by', 'doneAt'];
 const snapOf = L => L.trial || !L.live || L.finishing || L.ending ? null : {
   lesson: L.lesson, at: Date.now(), from: L.from || (L.from = Date.now() - L.elapsed), ...Object.fromEntries(KEPT.map(k => [k, L[k]])),
