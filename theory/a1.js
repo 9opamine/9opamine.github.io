@@ -1442,7 +1442,7 @@ vs is: He*'s* tall. | She*'s* young.; has got: He*'s got* a beard. | She*'s got*
 Какой человек – **is**, что у него есть – **has got**.
 > Опиши друга: рост, волосы, глаза.
 ? Anna [has got|is|is got] green eyes.=У Анны зелёные глаза.
-x He has tall.=He's tall.|He is tall.
+x They have tall.=They're tall.|They are tall.
 # Человека узнают по одной детали
 talk A: *Which one* is Leo? | B: *The one in* the blue shirt. | A: With glasses? | B: Yes, that's him.
 = – Который из них Лео? – Тот, что в синей рубашке. – В очках? – Да, это он.
