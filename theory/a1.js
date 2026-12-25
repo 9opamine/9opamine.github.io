@@ -127,7 +127,7 @@ talk A: *Are* you Italian? | B: Yes, I *am*. | A: *Is* he Italian? | B: No, he *
 not Yes, I'm. > Yes, I *am*.; Yes, she's. > Yes, she *is*.
 Короткое «да» держится на глаголе. А с «нет» сжимать можно: **No, he isn't**.
 > Ответь «да» на каждый вопрос: Yes, I am. Yes, it is.
-? Are you from here? – Yes, [I am|I'm|am].=Ты отсюда? – Да.
+? Are you from here? – Yes, [I am|I are|am].=Ты отсюда? – Да.
 ? Is it far? – Yes, it [is|'s|are].=Это далеко? – Да.
 & I am thinking of a famous person. Ask me questions: Is it a man? Is he alive? | Now you think of a person and I ask. | Is your family big? Are you all from one city?
 @wh
@@ -305,7 +305,7 @@ t Это машина Тома.=This is Tom's car.|It's Tom's car.
 vs один: my friend*'s* flat | the boy*'s* room; несколько: my friends*'* flat | the boys*'* room
 На слух разницы нет. Если слово не кончается на **s**, снова ставят **'s**: **the children's room**.
 > Расскажи, где живут родители и друзья: my parents' house …
-? It's my [parents'|parents|parent] house. They live here.=Это дом моих родителей. Они здесь живут.
+? It's my [parents'|parent|of parents] house. They live here.=Это дом моих родителей. Они здесь живут.
 x The childrens' toys are here.=The children's toys are here.
 # «Чей» по-английски – whose
 order *Whose* bag is this? > It's *Anna's*.
