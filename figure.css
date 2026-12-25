@@ -100,11 +100,13 @@
 .fg-vs p{font-size:.86em;line-height:1.36}
 .fg-vs p+p{margin-top:.5em}
 /* a sentence taken apart */
+/* on a narrow phone the parts go on to a second row and stay readable */
+.fg-parts{font-size:clamp(17px,calc((100cqi - 2px)/(var(--l)*.545)),var(--fz,22px))}
 .fg-parts>.fg-g{display:flex;flex-wrap:wrap;gap:.8em .7em}
 .fg-parts .fg-c{justify-items:stretch;gap:0;text-align:left}
 .fg-parts .fg-c>i{height:2px;border-radius:1px;background:var(--fa,var(--acc));margin:.18em 0 .34em}
 .fg-parts .no>i{background:var(--fill3,var(--fill))}
-.fg-parts small{font-size:.64em;line-height:1.25;color:var(--ink3);letter-spacing:-.005em}
+.fg-parts small{font-size:max(.64em,11.5px);line-height:1.25;color:var(--ink3);letter-spacing:-.005em}
 /* two people talk */
 .fg-talk{display:grid;gap:.42em;width:min(100cqi,22em);font-size:min(var(--fz,22px),18.5px)}
 .fg-b{justify-self:start;max-width:92%;padding:.46em .85em .5em;border-radius:1.1em 1.1em 1.1em .35em;background:var(--fill)}
