@@ -388,7 +388,7 @@ order The plane *lands* at nine. > The plane [is due to] land at nine.
 = Самолёт садится в девять. По расписанию самолёт должен сесть в девять.
 «Должен» здесь – про график, а не про долг. Официально говорят и просто **is to**: **The president is to visit Rome**.
 > Сообщи новости вокзала: три поезда.
-? The new law is [due|about|up] to come into force on 1 March.=Новый закон должен вступить в силу 1 марта.
+? The new law is [due|verge|up] to come into force on 1 March.=Новый закон должен вступить в силу 1 марта.
 # Неизбежно: be bound to
 scale is bound to fail 98; is likely to fail 75; may well fail 60; is unlikely to fail 15
 **Bound to** – «обязательно, иначе и быть не может».
@@ -1765,7 +1765,7 @@ turn сильный дождь > *heavy* rain; сильный ветер > *stro
 turn крайне вероятно > *highly* likely; горячо благодарен > *deeply* grateful; совершенно другой > *completely* different; тяжело болен > *seriously* ill
 > Усиль три своих мнения этими наречиями.
 ? It's [highly|deeply|heavily] likely that they'll win.=Очень вероятно, что они победят.
-? She was [seriously|highly|heavily] injured in the crash.=Она серьёзно пострадала в аварии.
+? She was [seriously|highly|strongly] injured in the crash.=Она серьёзно пострадала в аварии.
 # Глагол тоже не любой
 turn делать успехи > *make* progress; уделить внимание > *pay* attention; принять во внимание > *take into account*; нарушить обещание > *break* a promise
 > Расскажи о своей учёбе с тремя из этих сочетаний.

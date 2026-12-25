@@ -801,7 +801,7 @@ talk A: Honey *cured* my flu in a week! | B: *Flu goes away in a week anyway.* |
 # Как огурчик: сравнения о здоровье
 turn здоров как бык > *as fit as a fiddle*; бледный как смерть > *as white as a sheet*; слепой как крот > *as blind as a bat*
 > Опиши трёх родственников этими сравнениями.
-? At eighty, she's as fit as a [fiddle|cucumber|horse].=В восемьдесят она здорова как бык.
+? At eighty, she's as fit as a [fiddle|cucumber|table].=В восемьдесят она здорова как бык.
 ? He came out as white as a [sheet|ship|shirt of].=Он вышел белый как полотно.
 t Лучше предупредить, чем лечить.=Prevention is better than cure.
 x The doctor wrote me out an antibiotic.=The doctor prescribed me an antibiotic.|The doctor gave me a prescription for an antibiotic.
@@ -2478,7 +2478,7 @@ turn на секунду > *Sleep on it.*; а если нет? > *What would cha
 ? I had a gut [feeling|sense of|thinking] that something was wrong.=Чутьё подсказывало, что что-то не так.
 ? Don't [jump|run|fly] to conclusions.=Не делай поспешных выводов.
 t Мы все думаем, что мы умнее среднего.=We all think we're smarter than average.|We all think we are smarter than average.|We all think we're cleverer than average.
-x It didn't came to my mind.=It didn't occur to me.|It didn't cross my mind.|It didn't come to mind.
+x It didn't occur me.=It didn't occur to me.
 & Trick me with a question that fools the mind. | Which of your opinions has changed completely? | Is intuition knowledge or luck?
 @archi
 ~ Which building do you hate? | Where do you feel small?
