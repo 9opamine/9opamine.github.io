@@ -201,7 +201,8 @@ const Nav = {
     // back from Google or Apple: what they have sent stays neither in the address nor in the history
     if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
     if (h === '#login' && !inside()) return void openEnter();
-    if (h === '#pay' && inside()) return Cab.open(Pay.me ? 'pay' : 'today');
+    // #paid: back from the page of Stripe after a payment. It only makes us ask the server
+    if (/^#(?:pay|paid)$/.test(h) && inside()) { if (h === '#paid' && Pay.me) Pay.returned(); return Cab.open(Pay.me ? 'pay' : 'today'); }
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#owner' && inside()) return void openOwner();
     if (h === '#level') return void openGauge(!!S.gauge && !store.get('gz', null));
