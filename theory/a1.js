@@ -1405,7 +1405,7 @@ vs стороны: *on the* left | *on the* right; глубина: *in the* midd
 С **left** и **right** – **on**, с остальными – **in**.
 > Пройди по фото слева направо, а потом назови фон.
 ? There are mountains [in|on|at] the background.=На заднем плане горы.
-? The dog is [on|in|to] the right.=Собака справа.
+? The dog is [on|in|at] the right.=Собака справа.
 & Describe a photo from your phone in six sentences. | How do the people in it feel? Why? | I describe a picture: draw it or repeat it.
 @weather
 ~ Is it cold today? | What is your favourite season? | When is your birthday?

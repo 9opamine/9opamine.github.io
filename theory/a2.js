@@ -131,7 +131,7 @@ talk A: *How did you two meet?* | B: At a dance class. | A: *What do you have in
 = – Как вы познакомились? – На танцах. – Что у вас общего? – Мы оба помешаны на еде!
 > Назови три вещи, которые есть у вас с другом общего.
 ? We have a lot [in common|common|in general].=У нас много общего.
-? We [both|two|all both] love old films.=Мы оба любим старые фильмы.
+? We [both|both of|all both] love old films.=Мы оба любим старые фильмы.
 # Дружбу описывают фразовые глаголы
 turn ладить > *get on with* her; поссориться > *have a row*; доверять > *trust* him; близкие друзья > *close* friends
 > Расскажи, с кем ты ладишь, а с кем нет.
@@ -1062,7 +1062,7 @@ x In the film, a man lose his memory.=In the film, a man loses his memory.
 talk A: *What did you think of it?* | B: The acting was great, *but* the ending was silly. | A: *Is it worth watching?* | B: Yes, if you like comedies.
 = – Как тебе? – Играют отлично, но концовка глупая. – Стоит смотреть? – Да, если любишь комедии.
 > Скажи о последнем фильме один плюс и один минус.
-? What did you think [of|to|on] the music?=Как тебе музыка?
+? What did you think [of|from|on] the music?=Как тебе музыка?
 ? It's worth [seeing|see|to see] on a big screen.=Его стоит смотреть на большом экране.
 # Скучный – boring, скучно мне – bored
 vs фильм: It was *boring*. | It was *exciting*.; я: I was *bored*. | I was *excited*.
@@ -1720,7 +1720,7 @@ talk A: *How much is it?* | B: Fifty. | A: *Would you take* forty? | B: *Let's s
 # Sell for, pay for, spend on
 turn продать за £20 > *sell* it *for* £20; платить за стул > *pay for* the chair; потратить на книги > *spend* £20 *on* books; стоить £20 > *cost* £20
 > Скажи о трёх своих вещах: цена покупки и цена продажи.
-? I spent too much [on|for|to] this phone.=Телефон обошёлся мне слишком дорого.
+? I spent too much [on|in|to] this phone.=Телефон обошёлся мне слишком дорого.
 x How much did you pay the table?=How much did you pay for the table?
 t Он продал машину за две тысячи.=He sold the car for two thousand.|He sold his car for two thousand.
 & Sell me something from your room. | Buy my old car: ask questions and get a discount. | Is it OK to ask for a discount in your country?
