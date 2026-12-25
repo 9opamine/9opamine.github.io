@@ -456,33 +456,39 @@ PAPER.text = {
     st.better = hasRu(s(r.better, 200)) ? '' : s(r.better, 200);
     let at = 0;
     st.fixes = arrOf(r.fixes).map(f => ({ was: s(f && f.was, 160), now: s(f && f.now, 180), why: s(f && f.why, 200) })).filter(f => { if (!f.was || !f.now || hasRu(f.now) || weigh(f.was, f.now).ok) return false; const i = st.x.indexOf(f.was, at) >= 0 ? st.x.indexOf(f.was, at) : -1; if (i < 0) return false; f.at = i; at = i + f.was.length; return true; }).slice(0, 8);
+    st.good = st.good.replace(/!+/g, '.');
     st.lv = [1, 2, 3, 4].includes(r.ok) ? r.ok : st.fixes.length ? 2 : 1;
     // the whole text without a mistake, when it is really this text
     st.clean = String(r.clean || '').trim().slice(0, 2400);
     if (hasRu(st.clean) || near(st.clean, st.x) * 2 < new Set(norm(st.x).split(/\s+/)).size) st.clean = '';
     // no text at all: it is written once more
     if (st.lv === 4) { delete st.fixes; delete st.lv; save(); this.write(P, w.text, st); P.title('Это пока не\u00a0похоже на\u00a0рассказ', st.good || 'Напиши несколько фраз по\u00a0теме', true); return P.help(); }
-    if (!st.fixes.length) st.ok = true;
+    // the model puts several mistakes into one piece: each place gets its own, and what nobody could guess is shown put right
+    let n = 0;
+    st.fixes = st.fixes.flatMap((f, g) => { const l = splitFix(f), hide = st.lv === 3 || l.some(x => x.hard) || (n && n + l.length > 9); if (!hide) n += l.length; return hide ? l.length ? [{ ...f, g, st: 3, show: 1 }] : [] : l.map(({ hard, ...x }) => ({ ...x, g })); });
+    const G = [...new Set(st.fixes.map(f => f.g))];
+    for (const f of st.fixes) f.g = G.indexOf(f.g);
+    if (st.fixes.every(f => f.st)) st.ok = true;
     sumWork(rep);
     save();
     this.read(P, true);
   },
   // the text with its places; soft: it has just been read
   read(P, soft) {
-    const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacher();
+    const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacher(), told = !!left || F.length > 0 && F.every(f => f.show);
     P.part = 0.8;
     P.okNow = false;
     // first of all what the text is like, then what there is to do
     if (st.later) P.title('Проверить пока не\u00a0получилось', `Текст сохранён. Нажми «Проверить ещё раз» или иди дальше: ${t.ru} разберёт его на\u00a0уроке`, soft);
-    else P.title(left ? st.lv === 3 ? 'Местами трудно понять' : st.lv === 1 ? 'Хороший текст' : 'Понятно, но\u00a0есть ошибки' : F.length ? 'Ошибки исправлены' : 'Хороший текст, ошибок нет', st.good, soft);
-    P.w.innerHTML = `<div class="hq ht" data-st="${left ? 'mend' : 'end'}">${left ? `<p class="ht-d">Исправь ${left} ${nWord(left, 'место', 'места', 'мест')} в\u00a0тексте</p>` : ''}<p class="ht-r" lang="en">${markedText(st, true)}</p>${st.later ? '<button class="hq-m" type="button" data-act="hw-reread">Проверить ещё раз</button>' : ''}${left ? `<ol class="ht-w">${F.map((f, i) => f.st ? '' : `<li value="${i + 1}" data-i="${i}">${txt(f.why)}</li>`).join('')}</ol>` : this.more(st)}</div>`;
+    else P.title(told ? st.lv === 3 ? 'Местами трудно понять' : st.lv === 1 ? 'Хороший текст' : 'Понятно, но\u00a0есть ошибки' : F.length ? 'Ошибки исправлены' : 'Хороший текст, ошибок нет', st.good, soft);
+    P.w.innerHTML = `<div class="hq ht" data-st="${left ? 'mend' : 'end'}">${left ? `<p class="ht-d">Исправь ${left} ${nWord(left, 'место', 'места', 'мест')} в\u00a0тексте</p>` : ''}<p class="ht-r" lang="en">${markedText(st, true)}</p>${st.later ? '<button class="hq-m" type="button" data-act="hw-reread">Проверить ещё раз</button>' : ''}${told ? `<ol class="ht-w">${F.map((f, i) => i && F[i - 1].g === (f.g ?? i) && f.g != null || F.every(y => (y.g ?? -1) !== (f.g ?? i) || y.st && !y.show) && f.st ? '' : `<li value="${(f.g ?? i) + 1}" data-g="${f.g ?? i}">${txt(f.why)}</li>`).join('')}</ol>` : ''}${left ? '' : this.more(st)}</div>`;
     P.m.scrollTop = 0;
     for (const f of P.w.querySelectorAll('.hf')) {
       const i = Hf.of(f), v = i.value;
       writeIt.wire(f, { st: 'ask', el: $('.ht', P.w) }, P);
       Hf.mark(f, [{ a: 0, b: v.length, m: 'wave' }]);
       i.addEventListener('input', () => this.see(P));
-      i.addEventListener('focus', () => { for (const li of P.w.querySelectorAll('.ht-w li')) li.classList.toggle('cur', li.dataset.i === f.dataset.i); });
+      i.addEventListener('focus', () => { for (const li of P.w.querySelectorAll('.ht-w li')) li.classList.toggle('cur', +li.dataset.g === (F[f.dataset.i].g ?? +f.dataset.i)); });
       i.addEventListener('blur', () => { for (const li of P.w.querySelectorAll('.ht-w li')) li.classList.remove('cur'); });
     }
     if (soft) [...$('.ht', P.w).children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 80 + i * 60, fill: 'backwards' }));
@@ -501,12 +507,12 @@ PAPER.text = {
     const { rep } = P.o, st = rep.hwk.st.text;
     let left = 0;
     for (const f of this.open_(P)) {
-      const x = st.fixes[+f.dataset.i], c = cutFix(x), r = weigh(Hf.val(f), c.now), li = $(`.ht-w li[data-i="${f.dataset.i}"]`, P.w);
+      const x = st.fixes[+f.dataset.i], c = cutFix(x), r = weigh(Hf.val(f), c.now), g = x.g ?? +f.dataset.i, li = $(`.ht-w li[data-g="${g}"]`, P.w);
       x.t = (x.t || 0) + 1;
       if (r.ok) { x.st = x.t > 1 ? 2 : 1; Hf.end(f, esc(c.now), 'ok'); }
       else if (x.t < 2) { left++; f.dataset.was = Hf.val(f); Hf.mark(f, r.marks.length ? r.marks : [{ a: 0, b: Hf.val(f).length, m: 'wave' }]); shakeIt(f); }
       else { x.st = 3; Hf.end(f, `<b>${esc(c.now)}</b>`, 'mend'); }
-      if (li && x.st) li.classList.add('ok');
+      if (li && st.fixes.every((y, i) => (y.g ?? i) !== g || y.st)) li.classList.add('ok');
     }
     if (st.fixes.every(f => f.st)) st.ok = true;
     sumWork(rep);
@@ -519,6 +525,20 @@ PAPER.text = {
   },
   stop() { clearTimeout(this.t); }
 };
+// One correction of the model by its places: only the words that change, each with the piece of the text it stands on. hard: nobody can guess it
+function splitFix(f) {
+  const cut = x => [...x.matchAll(/\S+/g)].map(m => ({ x: m[0], i: m.index })), A = cut(f.was), B = cut(f.now), P = common(A, B, (a, b) => bareWord(a.x) === bareWord(b.x)), R = [];
+  let i = 0, j = 0;
+  for (const [p, q] of [...P, [A.length, B.length]]) { if (p > i || q > j) R.push([i, p, j, q]); i = p + 1; j = q + 1; }
+  // a word that is missing or is one too many takes its neighbour along
+  for (const r of R) { r.hard = r[1] - r[0] + r[3] - r[2] > 4 || r[3] - r[2] - (r[1] - r[0]) > 1; if (r[0] === r[1] || r[2] === r[3]) { if (r[1] < A.length && r[3] < B.length) { r[1]++; r[3]++; } else if (r[0] && r[2]) { r[0]--; r[2]--; } } }
+  const J = [];
+  for (const r of R) { const l = J[J.length - 1]; if (l && (r[0] <= l[1] && r[0] < l[1] || r[2] < l[3])) { l[1] = r[1]; l[3] = r[3]; l.hard = l.hard || r.hard; } else J.push(r); }
+  return J.filter(r => r[1] > r[0] && r[3] > r[2]).map(r => {
+    const a = A[r[0]], z = A[r[1] - 1], was = f.was.slice(a.i, z.i + z.x.length), end = /[.!?,;:]+$/.exec(was), s = was.slice(0, end ? -end[0].length : undefined);
+    return { was: s, now: B.slice(r[2], r[3]).map(w => w.x).join(' ').replace(/[.!?,;:]+$/, ''), why: f.why, at: f.at + a.i, ...(r.hard ? { hard: 1 } : {}) };
+  });
+}
 // of a place only the words that change: the same beginning and the same end stay in the text
 function cutFix(f) {
   const A = f.was.split(' '), B = f.now.split(' '), eq = (a, b) => norm(a) === norm(b) && /[,;:]$/.test(a) === /[,;:]$/.test(b);
@@ -537,7 +557,7 @@ function markedText(st, live) {
     const from = f.at + c.from;
     if (from < at || !c.was) return;
     h += esc(st.x.slice(at, from));
-    h += f.st || !live ? `<b>${esc(c.now)}</b>` : `<span class="${c.was.length > 24 ? '' : 'ht-m'}">${hfHTML({ max: 90, v: c.was, line: c.was.length > 24, label: 'Исправь это место' }).replace('data-pen', `data-pen data-i="${i}" data-was="${esc(c.was)}"`)}<sup>${i + 1}</sup></span>`;
+    h += f.show && live ? `<s>${esc(c.was)}</s> <b>${esc(c.now)}</b><sup>${(f.g ?? i) + 1}</sup>` : f.st || !live ? `<b>${esc(c.now)}</b>` : `<span class="${c.was.length > 24 ? '' : 'ht-m'}">${hfHTML({ max: 90, v: c.was, line: c.was.length > 24, label: 'Исправь это место' }).replace('data-pen', `data-pen data-i="${i}" data-was="${esc(c.was)}"`)}<sup>${(f.g ?? i) + 1}</sup></span>`;
     at = from + c.was.length;
   });
   return (h + esc(st.x.slice(at))).replace(/\n+/g, '<br>');
