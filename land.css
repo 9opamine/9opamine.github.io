@@ -440,6 +440,8 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .pc-a .btn{grid-area:2/1;justify-self:start;align-self:end}
 .pc small{font-size:max(14px,calc(17*var(--s)))}
 .pc-n b{margin-top:calc(16*var(--s));font-size:calc(150*var(--s))}
+/* a price with cents is wider: a little smaller, on the same line as the first one */
+.pc-b .pc-n b{font-size:calc(130*var(--s));line-height:calc(150*var(--s))}
 .pc-n p{margin-top:calc(14*var(--s));font-size:max(15px,calc(19*var(--s)));line-height:1.4}
 .lay{--u:calc(206*var(--s));grid-area:1/2;align-self:start;justify-self:center;width:100%}
 .ly-l{grid-area:2/2;align-self:end;justify-items:center}
