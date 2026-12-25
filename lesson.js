@@ -770,7 +770,7 @@ function spot(L, t) {
     const it = L.taskCards[n];
     if (L.on === it && it || it && it.state === 'ok' || !told(L, L.tasks[n - 1])) continue;
     let i = cueAt(win, L.tasks[n - 1].p);
-    if (i < 0 && L.tasks[n - 1].k === 'pick') { const at = L.tasks[n - 1].o.filter(o => nWords(o) > 2).map(o => cueAt(win, o)).filter(k => k >= 0); if (at.length > 1) i = Math.min(...at); }
+    if (i < 0 && L.tasks[n - 1].k === 'pick') { const at = L.tasks[n - 1].o.filter(o => o.split(' ').length > 2).map(o => cueAt(win, o)).filter(k => k >= 0); if (at.length > 1) i = Math.min(...at); }
     if (i >= 0) { if (!passOn(L, t, base + i)) showTask(L, n, at(i)); return; }
   }
   const pk = L.pack;
