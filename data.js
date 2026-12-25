@@ -85,10 +85,10 @@ const VOICE = {};
 const LEVELS = [{ id: '?', chip: 'Не знаю' }, { id: 'A0', chip: 'С нуля' }, { id: 'A1', chip: 'A1' }, { id: 'A2', chip: 'A2' }, { id: 'B1', chip: 'B1' }, { id: 'B2', chip: 'B2' }, { id: 'C1', chip: 'C1' }];
 const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const LV_NAME = { A0: 'С нуля', A1: 'Начальный', A2: 'Элементарный', B1: 'Средний', B2: 'Выше среднего', C1: 'Продвинутый' };
-// the free trial: 10 minutes in five steps
-const TRIAL = { key: 'TRIAL', level: '?', n: 0, t: 'Пробный урок', g: 'знакомство, тест и мини-урок', v: '' };
+// the free first lesson: 10 minutes, without a test. The level is a separate test (gauge.js)
+const TRIAL = { key: 'TRIAL', level: '?', n: 0, t: 'Первый урок', g: 'знакомство, маленькая тема и разговор', v: '' };
 const STAGES = {
-  trial: [['hello', 'Знакомство'], ['test', 'Тест'], ['level', 'Уровень'], ['demo', 'Урок'], ['questions', 'Вопросы']],
+  trial: [['hello', 'Знакомство'], ['demo', 'Урок'], ['questions', 'Вопросы']],
   lesson: [['warmup', 'Начало'], ['review', 'Повторение'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
   // the first regular lesson: there is nothing to review yet, so it begins with getting to know each other
   first: [['warmup', 'Знакомство'], ['new', 'Новая тема'], ['practice', 'Практика'], ['speaking', 'Разговор'], ['wrapup', 'Итоги']],
