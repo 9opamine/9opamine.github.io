@@ -77,12 +77,12 @@
 .ds-u span{color:rgb(from var(--ink) r g b/.6);font-variant-numeric:tabular-nums}
 .ds-u i{grid-column:1/-1;height:calc(4*var(--z));border-radius:4px;background:linear-gradient(90deg,var(--c) calc(100%*var(--k)),var(--c0) 0)}
 /* the thing for the day lies on the dark, with a glow of its own colour */
-.ds-t[data-c=day]{--c:#5a8bff;--ink:#fff;--eb:rgba(255,255,255,.14);--es:inset 0 1px .5px rgba(255,255,255,.34),inset 0 -1px .5px rgba(255,255,255,.14);color:#fff;background:radial-gradient(110% 120% at 50% 142%,rgb(from var(--c) r g b/.95),rgb(from var(--c) r g b/.32) 46%,transparent 74%),#0b0b10}
+.ds-t[data-c=day]{--c:#5a8bff;--ink:#fff;--eb:rgba(255,255,255,.16);--es:none;color:#fff;background:radial-gradient(110% 120% at 50% 142%,rgb(from var(--c) r g b/.95),rgb(from var(--c) r g b/.32) 46%,transparent 74%),#0b0b10}
 .ds-t[data-c=day][data-k=i]{--c:#ff8a3d}.ds-t[data-c=day][data-k=x]{--c:#2fb2f2}.ds-t[data-c=day][data-k=t]{--c:#16c2a3}.ds-t[data-c=day][data-k=f]{--c:#3f78ff}
 .ds-t[data-c=day] .ds-e{color:#fff}
 .ds-t[data-c=day] .ds-s{color:rgb(255 255 255/.72)}
 .ds-v{position:absolute;right:calc(14*var(--z));top:calc(14*var(--z));z-index:2;display:flex;gap:calc(6*var(--z))}
-.ds-v .en-b{width:calc(40*var(--z));height:calc(40*var(--z));margin:0;color:var(--ink)}
+.ds-v .en-b{width:calc(40*var(--z));height:calc(40*var(--z));margin:0;color:var(--ink);background:var(--eb)}
 .ds-v .en-b svg{width:calc(18*var(--z));height:calc(18*var(--z))}
 .ds-t:not([data-c=day]) .ds-v .en-b{background:var(--kb);box-shadow:none}
 .ds-v .wadd[aria-pressed=true]{color:var(--ok)}

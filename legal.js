@@ -4,7 +4,7 @@
 // code: the test of the server looks for a voice, a password and an address in the storage itself
 const Legal = (() => {
   // From the owner: the address for questions and who stands behind the school. While they are empty, their line is not shown
-  const MAIL = '', WHO = '', SINCE = '23 декабря 2026';
+  const MAIL = '', WHO = '', SINCE = '25 декабря 2026';
   const link = (x, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${x}${IC.arrow}</a>`;
   const nums = list => `<ul class="lg-n" style="--n:${list.length}">${list.map(([n, u, t]) => `<li><b>${n}${u ? `<small>${u}</small>` : ''}</b><span>${t}</span></li>`).join('')}</ul>`;
   // what lies here about this very person
@@ -29,10 +29,10 @@ const Legal = (() => {
     terms: {
       name: 'Условия', h: 'Как мы|работаем', sub: 'Коротко о главном',
       rows: () => [
-        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, один на человека'], ['$0', '', 'тест уровня: грамматика, чтение, слух, письмо и\u00a0речь'], ['$9', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием']])],
+        ['Главное', '', nums([['$0', '', 'первый урок, 10\u00a0минут, один на человека'], ['$0', '', 'первый тест уровня: грамматика, чтение, слух, письмо и\u00a0речь'], ['$9.95', '', 'урок курса, 50\u00a0минут, вместе с домашним заданием']])],
         ['Оплата', 'Появится позже.', 'До этого ничего платить не нужно, и карту мы не просим.'],
         ['Преподаватель', 'Это искусственный интеллект, а не человек.', 'Он может ошибиться. Переспрашивай и проверяй то, от чего многое зависит.'],
-        ['Результат', 'Уровень на сайте – наша оценка по урокам и проверкам.', 'Официальный сертификат она не заменяет. Сроков не обещаем: у каждого свой темп.'],
+        ['Результат', 'Уровень на сайте – наша оценка по урокам и проверкам.', 'Официальный сертификат она не заменяет. Тест можно повторить сразу один раз, дальше раз в\u00a0месяц. Сроков не обещаем: у каждого свой темп.'],
         ['Аккаунт', 'Он для одного человека.', 'Пароль и коды из писем не передавай никому: мы их не спрашиваем. Сервис рассчитан на взрослых, от 18\u00a0лет.'],
         ['Правила', 'Нельзя вредить людям и сервису:', 'взламывать, перегружать, обходить лимиты, выдавать себя за другого. За это аккаунт можно потерять.'],
         ['Изменения', 'О важных предупредим здесь заранее.', 'Иногда сервис останавливается: на обновление или из-за сбоя у нас либо у Google.']
@@ -75,7 +75,7 @@ const Legal = (() => {
       window.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; ev.stopPropagation(); ev.preventDefault(); this.close(); }, { ...s, capture: true });
       // the wheel over the light scrolls the text beside it
       e.addEventListener('wheel', ev => { if (!this.side || ev.ctrlKey || ev.target.closest('.lg-r')) return; ev.preventDefault(); this.roll.scrollTop += ev.deltaY * (ev.deltaMode ? 30 : 1); }, { ...s, passive: false });
-      e.addEventListener('scroll', () => { const y = e.scrollTop; e.classList.toggle('lg-dn', y > 24); e.classList.toggle('lg-on', y > e.querySelector('.lg-r').offsetTop - 28); }, { ...s, passive: true });
+      e.addEventListener('scroll', () => { const y = e.scrollTop; e.classList.toggle('lg-dn', y > 24); e.classList.toggle('lg-on', y > e.querySelector('.lg-r').offsetTop - 28); this.head(); }, { ...s, passive: true });
       Theme.tone = ['#e6e7ec', '#000000']; Theme.put();
       this.show(k, true);
       this.light();
@@ -84,6 +84,8 @@ const Legal = (() => {
       if (come) come.onfinish = hush; else hush();
       for (const [q, d, y] of [['.lg-l', 0, 26], ['.lg-r', 60, 44]]) move(e.querySelector(q), [{ opacity: 0, transform: `translate3d(0,${y}px,0)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: d, fill: 'backwards' });
     },
+    // what stands over the light is white; when the text has come under the bar it is as the text. On a computer only the way out stands on the light
+    head() { const t = this.el && this.el.querySelector('.lg-t'); if (!t) return; const up = !this.el.classList.contains('lg-on'); Lit.over(t, up && !this.side); Lit.over(t.firstElementChild, !!this.side); },
     // one of the three
     show(k, first) {
       const e = this.el, p = PAGES[k], r = e.querySelector('.lg-r'), was = r.firstElementChild;
@@ -96,7 +98,7 @@ const Legal = (() => {
       const put = () => {
         r.innerHTML = p.rows ? `<dl class="lg-d">${p.rows().map(([t, b, x]) => `<div><dt>${t}</dt><dd>${b ? `<b>${b}</b> ` : ''}${x}</dd></div>`).join('')}</dl><footer class="lg-f">${last()}</footer>` : letter();
         if (p.rows) tidy(r); else this.form(r.firstElementChild);
-        this.roll.scrollTop = 0; e.classList.remove('lg-dn', 'lg-on');
+        this.roll.scrollTop = 0; e.classList.remove('lg-dn', 'lg-on'); this.head();
         [...r.firstElementChild.children].slice(0, 7).forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: (first ? 180 : 30) + i * 45, fill: 'backwards' }));
       };
       const a = first ? null : move(was, [{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in' });
@@ -150,6 +152,7 @@ const Legal = (() => {
       }, () => {});
     },
     size() {
+      this.head();
       const g = this.glow, e = this.el;
       if (!g || !g.ok || !e) return;
       const p = e.querySelector('.lg-l').getBoundingClientRect(), o = e.querySelector('.lg-o').getBoundingClientRect(), k = Math.min(o.height / 150, p.width * 0.5 / 126, 3.4);

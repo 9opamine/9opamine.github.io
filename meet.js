@@ -112,7 +112,7 @@ const Meet = {
   // ---------- the programme ----------
   // What it is made of, each on a panel of its own: { ic, x, sub, en: what the light writes, open: nobody has said it yet }.
   // Nothing is chosen for the student: what has been skipped is asked in the first lesson, see beginBeat in lesson.js, and stands
-  // here as open. The first lesson finds the level anyway, so the level has a panel when there is room for it
+  // here as open. The level is found by a test of its own, so it has a panel when there is room for it
   parts() {
     const lv = S.trial && S.level !== '?' ? S.level : '', aim = aimOf(S.aim), g = goalOf(S.goal), t = teacher(), k = likesOf(S.likes), name = x => x === 'film' ? 'Кино' : LIKES[x][0];
     return [
@@ -120,7 +120,7 @@ const Meet = {
       aim && { ic: SIGNS[aim.id], x: aim.one, sub: 'Упор', en: IN_EN[aim.id] },
       g && aim ? null : { open: true, ic: SIGNS.c, x: 'Решим на\u00a0уроке', sub: g ? 'Упор' : aim ? 'Цель' : 'Цель и\u00a0упор', en: 'HELLO' },
       k.length ? { ic: k.slice(0, 3).map(x => SIGNS[x]).join(''), x: k.slice(0, 2).map((x, i) => i ? name(x).toLowerCase() : name(x)).join(', '), sub: k.length > 2 ? `и\u00a0ещё ${k.length - 2}` : 'Интересы', en: IN_EN[k[0]] }
-        : { open: !lv, ic: SIGNS.level, x: lv || 'Узнаем на\u00a0уроке', sub: 'Уровень', en: lv || 'LEVEL' },
+        : { open: !lv, ic: SIGNS.level, x: lv || 'Покажет тест', sub: 'Уровень', en: lv || 'LEVEL' },
       { ic: orbHTML(t), x: t.ru, sub: 'Преподаватель', en: t.name.toUpperCase() }
     ].filter(Boolean);
   },

@@ -18,13 +18,13 @@ const TOUR = [
 const HOLD = { theory: 'rule', scene: 'talk', notes: 'rule', home: 'talk' };
 const FIRST = [
   ['Знакомство', 'Расскажи, зачем тебе английский и что тебе интересно: на\u00a0этом построится твой план.'],
-  ['Диагностика', 'Тест голосом: каждый вопрос подбирается по предыдущему ответу.'],
-  ['Мини-урок', 'Одна тема твоего уровня: правило, таблица и практика вслух.'],
-  ['Результат', 'Уровень, разбор ошибок и план под твою цель.']
+  ['Маленькая тема', 'Правило с\u00a0примерами и\u00a0несколько заданий вслух.'],
+  ['Сцена по ролям', 'Короткий разговор из\u00a0жизни: одна роль твоя, другая у\u00a0преподавателя.'],
+  ['Итог', 'Разбор ошибок и\u00a0план под твою цель. Точный уровень покажет отдельный бесплатный тест.']
 ];
 // who we are, in one breath, and three figures about it
 const WE = `${BRAND} даёт каждому личного ИИ-преподавателя английского. Звони ему, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
-const THREE = [['50', 'минут разговора один\u00a0на\u00a0один'], ['24/7', 'без записи и\u00a0переносов'], ['$9', 'за\u00a0урок с\u00a0домашним заданием']];
+const THREE = [['50', 'минут разговора один\u00a0на\u00a0один'], ['24/7', 'без записи и\u00a0переносов'], ['$9.95', 'за\u00a0урок с\u00a0домашним заданием']];
 const WE_S = `${BRAND} даёт каждому личного ИИ-преподавателя английского. Звони, когда удобно: он услышит ошибку, объяснит её по-русски и\u00a0построит на\u00a0ней следующий урок.`;
 // the programme: what each level is about
 const ROAD = { A1: 'О себе, семье и\u00a0своём дне', A2: 'О\u00a0прошлом, планах и\u00a0поездках', B1: 'О\u00a0работе, новостях и\u00a0своём мнении', B2: 'Споры, переговоры и\u00a0юмор', C1: 'Тонкости, стиль и\u00a0беглая речь' };
@@ -46,7 +46,7 @@ const DUEL = [
   ['Ошибки', 'Разбор сразу и\u00a0по-русски', '*Разбор сразу', 'Подсказка к\u00a0ответу', 'Общий разбор'],
   ['План', 'Меняется после каждого урока', 'Зависит от\u00a0репетитора', 'Один на\u00a0всех', 'Один на\u00a0группу'],
   ['Между уроками', 'Свои задания, словарь и\u00a0конспект', 'Как договоритесь', '*Упражнения каждый день', 'Общие материалы'],
-  ['Цена', '$9 за\u00a050\u00a0минут', 'В\u00a0среднем $20–28 за\u00a0час', '*Бесплатно, с\u00a0рекламой', 'От\u00a0€10 за\u00a0занятие']
+  ['Цена', '$9.95 за\u00a050\u00a0минут', 'В\u00a0среднем $20–28 за\u00a0час', '*Бесплатно, с\u00a0рекламой', 'От\u00a0€10 за\u00a0занятие']
 ];
 const PROOF = [['Preply', 'https://preply.com/en/online/english-tutors'], ['Duolingo', 'https://blog.duolingo.com/video-call/'], ['Lingoda', 'https://www.lingoda.com/en/sprint/prices/'], ['British Council', 'https://englishonline.britishcouncil.org/']];
 // a phone shows the first five, the rest on request
@@ -54,7 +54,7 @@ const FAQ = [
   ['Как проходит урок?', 'Ты звонишь преподавателю, и 50 минут вы разговариваете: разминка, повторение, новая тема, практика и свободная беседа. Правила, таблицы и задания появляются на экране, когда о них заходит речь, а конспект складывается сам.'],
   ['С какого уровня можно начать?', 'С любого. Свой уровень покажет бесплатный тест: грамматика, чтение, слух, письмо и речь, около 20 минут. Тем, кто начинает с нуля, преподаватель объясняет всё по-русски и вводит английский постепенно, слово за словом. С уровня B1 урок идёт в основном на английском. Правила всегда объясняются на русском, если не попросить иначе.'],
   ['Чем это отличается от обычного ИИ-чата?', 'Чат отвечает на вопросы, а вести занятие приходится самому. Здесь урок ведёт преподаватель: держит план, проверяет каждый ответ, возвращается к ошибкам и помнит прошлые занятия.'],
-  ['Сколько стоит обучение?', 'Первый урок и тест уровня бесплатные. Дальше $9 за урок на 50 минут, домашнее задание входит. Оплата появится позже.'],
+  ['Сколько стоит обучение?', 'Первый урок и\u00a0первый тест уровня бесплатные. Дальше $9.95 за урок на 50 минут, домашнее задание входит. Оплата появится позже.'],
   ['Нужна ли регистрация?', 'Да, это почта с паролем или вход через Google. Преподаватель сразу знает твоё имя и цель, а уровень, план и словарь открываются на любом устройстве. Карта не нужна.'],
   ['Как план подстраивается под меня?', 'Уровень разбит на модули. В модуле сначала правила, потом темы из жизни, где они нужны, и первыми идут те, что полезны для твоей цели. В конце короткая проверка: она открывает следующий модуль, и сдать её можно сразу, без уроков, если тема знакома. Понятное проходим быстрее, к сложному возвращаемся.'],
   ['Можно ли заниматься без микрофона?', 'Да. Отвечай письменно, а преподаватель продолжит говорить вслух. Письмо и рисунок тоже есть: в уроке бывают задания, где нужно написать сообщение или нарисовать услышанное.'],
@@ -300,7 +300,7 @@ function navHTML(h) {
     <nav class="ln-links" aria-label="Разделы">${links.map(([id, x]) => `<a class="sp" href="#${id}" data-act="go" data-v="${id}">${spx(x)}</a>`).join('')}</nav>
     <div class="ln-acts">${wide && window.innerHeight > 500 ? themeBtn() : ''}<button class="ib ln-more" data-act="menu" aria-label="Меню" aria-expanded="false" aria-controls="ln-menu">${IC.menu}</button>${door && wide && window.innerHeight > 500 ? `<button class="ln-in" data-act="enter" data-v="in">${door}</button>` : ''}${goBtn(h, 'ln-go', h.go[3])}</div>
     <div class="ln-mn glass" id="ln-menu" hidden><nav aria-label="Разделы">${links.map(([id, x]) => `<button data-act="go" data-v="${id}"><span>${x}</span>${IC.chevR}</button>`).join('')}</nav>
-      <div class="ln-mb">${door ? `<button class="btn big" data-act="enter" data-v="in">${door}</button>` : goBtn(h, 'big')}${themeBtn()}</div></div>
+      <div class="ln-mb">${door ? `<button class="btn big" data-act="enter" data-v="in">${door}</button>` : goBtn(h, 'big')}</div></div>
   </div></header>`;
 }
 // the size of the lesson in the phone: narrower than a real one, so that everything on it is large enough to be seen
@@ -355,9 +355,9 @@ const roadHTML = ({ wide }) => {
 function layers() {
   const t = teacher(), d = DEMO.A2, inside = [
     `<b>Hi! I’m ${t.name}.</b><span>And what’s your name?</span>`,
-    `<b>She <u></u> in Paris.</b><span class="o"><i>live</i><i class="on">lives</i><i>living</i></span>`,
     `<b>${d.rule.title.split(':')[0]}</b><span class="g">${d.table.rows.slice(0, 3).map(r => `<i>${r[0]}</i><i>${r[1]}</i>`).join('')}</span>`,
-    `<b class="xl">A2</b><span>Твой уровень</span>`
+    `<b>Can I help you?</b><span>Yes, I’m looking for…</span>`,
+    `<b>She <s>live</s> lives in Paris.</b><span>Разбор ошибок</span>`
   ];
   return `<figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
     <ol class="ly-l">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol>`;
@@ -382,14 +382,14 @@ const vsHTML = h => { const { wide } = h; const cell = x => x[0] === '*' ? [x.sl
       <div class="vs-r vs-h" role="row"><span role="columnheader"></span><b role="columnheader" aria-label="${BRAND}">${LOGO}</b>${RIVALS.map(([, x], i) => `<span role="columnheader" data-i="${i}">${x}</span>`).join('')}</div>
       ${DUEL.filter(x => wide || x[0] !== 'Между уроками').map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
     <p class="vs-n rv">Условия и цены сервисов на декабрь 2026: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p>${wide ? '' : `<div class="cta rv vs-go">${goBtn(h, 'big')}</div>`}</div></section>`; };
-const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Первый урок бесплатно.'], ['Дальше $9 за\u00a0урок.', true]] : [['Первый урок'], ['бесплатно.']])}</header>
+const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Первый урок бесплатно.'], ['Дальше $9.95 за\u00a0урок.', true]] : [['Первый урок'], ['бесплатно.']])}</header>
     <div class="pc rv"><div class="pc-a lp ${Lit.on}"><i class="en-p"></i><div class="pc-n"><small>Первый урок</small><b>$0</b><p>10\u00a0минут, карта не\u00a0нужна</p></div>${layers()}${goBtn(h, 'big', '', true)}</div>
-      <div class="pc-b"><div class="pc-n"><small>Урок курса</small><b>$9</b><p>50 минут один на\u00a0один</p></div>${wide ? `<ul>${['Конспект и\u00a0новые слова', 'Домашнее задание с\u00a0проверкой', 'План под\u00a0тебя'].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<small>Оплата появится позже</small></div></div></div></section>`; };
+      <div class="pc-b"><div class="pc-n"><small>Урок курса</small><b>$9.95</b><p>50\u00a0минут один\u00a0на\u00a0один</p></div>${wide ? `<ul>${['Конспект и\u00a0новые слова', 'Домашнее задание с\u00a0проверкой', 'План под\u00a0тебя'].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<small>Оплата появится позже</small></div></div></div></section>`; };
 // rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
 // the open one grows a little, its plus turns into a minus
 const accHTML = (items, cls = '') => `<div class="acc ${cls}">${items.map(([q, a], i) => a ? `<section class="ac"><h3><button data-act="acc" aria-expanded="false"><span>${q}</span><i class="ac-i"></i></button></h3><div class="ac-p" inert><div><div class="ac-b">${a}</div></div></div></section>` : '').join('')}</div>`;
 const faqHTML = ({ wide }) => `<section class="ln-sec ln-faq" id="faq"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Вопросы'], ['и ответы.', true]] : [['Вопросы.']])}</header><div class="rv" id="faq-l">${accHTML(FAQ.map(([q, a]) => [q, `<p>${a}</p>`]))}<button class="tps-m" data-act="all" data-v="faq-l"><span>Все вопросы</span>${IC.chevD}</button></div></div></section>`;
-const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.acc ? '' : 'Начать первый урок', true)}${h.acc ? '' : `<small>${h.wide ? '10 минут, чтобы узнать свой уровень' : '10\u00a0минут, карта не\u00a0нужна'}</small>`}</div></div></section>`;
+const lastHTML = h => `<section class="ln-sec ln-last"><div class="ln-w">${edges('h2', [['Let’s talk.']], 'xl', 'lang="en"')}<div class="cta rv">${goBtn(h, 'big', h.acc ? '' : 'Начать первый урок', true)}${h.acc ? '' : `<small>10\u00a0минут, карта не\u00a0нужна</small>`}</div></div></section>`;
 // the very bottom: hills, the name in gel and the social networks ("Social Selector" of smoothui, MIT)
 function socHTML(i) {
   const s = SOCIAL[i];

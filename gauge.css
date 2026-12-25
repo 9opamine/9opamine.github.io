@@ -11,6 +11,16 @@
 .gz[data-end]:not([data-full]) .gz-p{height:min(250px,32svh)}
 
 /* the head: out of the test, what it is about, light and dark; how far the whole test has come */
+.gz-no1[hidden]{display:grid;visibility:hidden}
+.gz-from0 .gz-t .prog{visibility:hidden}
+.gz-t [data-act=gz-x]{grid-column:3;grid-row:1;place-self:start end}
+.gz-ls{list-style:none;display:grid;margin:14px 0 20px;padding:0;text-align:left}
+.gz-ls li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:46px;font-size:17px;letter-spacing:-.024em;color:var(--ink3)}
+.gz-ls b{font-weight:480}.gz-ls span{font-size:14.5px;color:var(--ink3)}
+.gz-ls i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.gz-ls svg{width:14px;height:14px;opacity:0;color:#fff}
+.gz-ls :is(.ok,.on){color:var(--ink)}.gz-ls .on b{font-weight:580}
+.gz-ls .on i{box-shadow:inset 0 0 0 7px #1b42ff}.gz-ls .ok i{background:#1b42ff;box-shadow:none}.gz-ls .ok svg{opacity:1}
 .gz-t{grid-area:1/1;z-index:3;align-self:start;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:12px 12px 0}
 .gz-t .prog{grid-column:1/-1;height:4px;margin:5px 14px 0;background:rgb(from var(--ink) r g b/.2)}
 .gz-t .prog i{background:var(--ink)}
@@ -19,7 +29,7 @@
 .gz-n b{font-size:17px;font-weight:560}
 .gz-n span{font-size:14px;color:rgb(from var(--ink) r g b/.72);font-variant-numeric:tabular-nums}
 .gz-n span:empty{display:none}
-.gz[data-end]:not([data-full]) :is(.gz-n,.gz-t .prog),.gz[data-full] .gz-n{visibility:hidden}
+.gz[data-end]:not([data-full]) :is(.gz-n,.gz-no1,.gz-t .prog),.gz[data-full] .gz-n{visibility:hidden}
 .gz-w,.gz-s{display:none}
 .gz-bl{display:none}
 .gz[data-p=talk]:not([data-full],[data-end]) .gz-bl{grid-area:1/1;display:block;margin:78px 0 8px;pointer-events:none}
@@ -82,7 +92,6 @@ article.gz-r::after{content:"";position:sticky;bottom:-24px;display:block;height
 .gz-u{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;overflow:auto;scrollbar-width:none}
 .gz-u.go{position:absolute;inset:0}
 .gz-k{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding:0 10px;font-size:14.5px;letter-spacing:-.016em;color:var(--ink2);font-variant-numeric:tabular-nums}
-.gz-k button{padding:6px 0;color:var(--ink);font-weight:480}
 .gz-j{align-self:center;padding:0 10px 6px;font-size:clamp(21px,6.2vw,26px);line-height:1.24;font-weight:500;letter-spacing:-.036em;text-wrap:balance;overflow-wrap:anywhere}
 .gz-u .gz-a button{min-height:54px}
 
@@ -169,6 +178,7 @@ article.gz-r::after{content:"";position:sticky;bottom:-24px;display:block;height
 .gz-fx del{color:var(--red);text-decoration-thickness:1.5px}
 .gz-fx b{font-weight:560;color:var(--ok)}
 .gz-fx span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35;color:var(--ink2)}
+.gz-nf{display:none}
 .gz-nt{padding:6px 20px 12px;font-size:13.5px;line-height:1.4;color:var(--ink3);text-wrap:balance}
 
 /* a small phone, and the keyboard of a phone */
@@ -183,7 +193,7 @@ article.gz-r::after{content:"";position:sticky;bottom:-24px;display:block;height
 .gz-i[inert]{inset:var(--m)}
 .gz-t{grid-template-columns:calc(50*var(--u)) minmax(0,1fr) calc(50*var(--u));padding:calc(14*var(--u)) calc(14*var(--u)) 0}
 .gz[data-full] .gz-t{grid-area:1/1/2/3}
-.gz-n,.gz-t .prog{visibility:hidden}
+.gz-n,.gz-no1,.gz-t .prog{visibility:hidden}
 .gz-c{grid-area:1/2}
 .gz:not([data-full]) .gz-w{grid-area:1/1;display:flex;flex-direction:column;gap:calc(8*var(--u));justify-content:flex-start;align-items:flex-start;padding:calc(96*var(--u)) calc(34*var(--u)) 0;text-align:left;font-size:calc(19*var(--u));letter-spacing:-.026em;color:rgb(from var(--ink) r g b/.72);font-variant-numeric:tabular-nums}
 .gz-w>*{position:relative}
@@ -252,20 +262,34 @@ article.gz-r::after{bottom:calc(-44*var(--u));height:calc(96*var(--u));margin:ca
 .gz-mr{max-width:none;grid-template-columns:minmax(0,1fr) calc(112*var(--u)) minmax(0,1fr);gap:calc(22*var(--u))}
 .gz-mi{width:calc(112*var(--u));height:calc(112*var(--u))}
 .gz-mi svg:last-child{width:calc(38*var(--u));height:calc(38*var(--u))}
-.gz-q:has(>.gz-re0){padding:0;grid-template-rows:minmax(0,1fr) auto}
-.gz-re0{grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;border-radius:var(--rad)}
-.gz-ca{padding:calc(34*var(--u)) calc(36*var(--u));border-radius:var(--rad)}
-.gz-co:has(+.gz-co:empty){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gz-q:has(>.gz-re0){padding:calc(44*var(--u)) calc(50*var(--u)) calc(30*var(--u));grid-template-rows:minmax(0,1fr) auto;gap:calc(18*var(--u));border-radius:var(--rad);background:var(--fc)}
+/* one sheet: the parts go over its whole width, under them what has been found stands side by side, the last line is the way on */
+.gz-re0{grid-row:1;grid-template:auto minmax(0,1fr)/repeat(var(--n),minmax(0,1fr));align-content:start;gap:calc(42*var(--u)) calc(54*var(--u));border-radius:0;padding-bottom:calc(22*var(--u))}
+.gz-re0 .gz-co{display:contents}
+.gz-ca{padding:0;border-radius:0;background:none}
+.gz-sk{grid-column:1/-1}
 .gz-ca h2{font-size:calc(25*var(--u))}
-.gz-ca>p{font-size:calc(18*var(--u))}
-.gz-sk ul{gap:calc(19*var(--u));margin-top:calc(26*var(--u))}
-.gz-sk li,.gz-to button{font-size:calc(18*var(--u))}
-.gz-to button{min-height:calc(56*var(--u))}
-.gz-fx p{font-size:calc(19*var(--u))}
+.gz-ca>p{font-size:calc(17.5*var(--u))}
+.gz-sk ul{gap:calc(16*var(--u));margin-top:calc(24*var(--u))}
+.gz-sk li{grid-template-columns:calc(218*var(--u)) minmax(0,1fr) calc(112*var(--u));align-items:center;gap:0;font-size:calc(18*var(--u))}
+.gz-sk li b{grid-area:1/3;text-align:right}.gz-sk li.off b{font-size:calc(16*var(--u))}
+.gz-ba{grid-area:1/2;height:calc(10*var(--u));border-radius:calc(5*var(--u))}.gz-ba i{border-radius:calc(5*var(--u))}
+.gz-ax{margin:calc(12*var(--u)) calc(112*var(--u)) 0 calc(218*var(--u));font-size:calc(14.5*var(--u))}
+.gz-to{margin:calc(12*var(--u)) -10px 0!important}
+.gz-to button{min-height:calc(50*var(--u));font-size:calc(18*var(--u))}
+.gz-fx p{font-size:calc(18.5*var(--u))}
 .gz-fx span,.gz-to span{font-size:calc(16*var(--u))}
-.gz-ax{font-size:calc(14*var(--u))}
-.gz-nt{grid-column:1/-1;font-size:calc(15*var(--u));padding:calc(6*var(--u)) calc(36*var(--u))}
-.gz-re0+.gz-b{grid-row:2;justify-self:end}
+/* nothing but the parts: they take the whole sheet */
+.gz-lone{grid-template-rows:minmax(0,1fr)}
+.gz-lone .gz-sk{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.gz-lone h2{font-size:calc(31*var(--u))}
+.gz-lone ul{grid-auto-rows:1fr;gap:0;margin-top:calc(10*var(--u))}
+.gz-lone li{grid-template-columns:calc(262*var(--u)) minmax(0,1fr) calc(130*var(--u));font-size:calc(23*var(--u))}.gz-lone li.off b{font-size:calc(18*var(--u))}
+.gz-lone .gz-ba{height:calc(16*var(--u));border-radius:calc(8*var(--u))}.gz-lone .gz-ba i{border-radius:calc(8*var(--u))}
+.gz-lone .gz-ax{margin:0 calc(130*var(--u)) 0 calc(262*var(--u));font-size:calc(17*var(--u))}
+.gz-re0 .gz-nt{display:none}
+.gz-re0+.gz-b{grid-row:2;width:100%;grid-template-columns:minmax(0,1fr) calc(330*var(--u));align-items:center;gap:calc(40*var(--u))}
+.gz-nf{display:block;font-size:calc(15*var(--u));line-height:1.42;color:var(--ink3);text-wrap:balance}
 }
 @media (hover:hover){.gz-a button:hover:not([aria-pressed=true]){box-shadow:inset 0 0 0 1.5px var(--k3)}.gz-a button:hover:not([aria-pressed=true]) i{background:var(--k3)}.gz-to button:hover{background:var(--k2)}.gz-no:hover{background:var(--k2)}.gz-y:hover:not(:disabled),.gz-mi:hover{transform:scale(1.04)}.gz-k button:hover{color:var(--bl)}}
 @media (prefers-reduced-motion:reduce){.gz-y i{animation:none}}

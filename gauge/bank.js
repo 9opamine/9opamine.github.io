@@ -5,7 +5,7 @@
 // model, which gives a level for them.
 
 // Grammar (g) and words (v). The first option is the right one, and it is the only one also for somebody who does not read Russian. The key after
-// it: the lesson that teaches it. Twelve on a level, so a second test is another one
+// it: the lesson that teaches it. Twenty-four on a level, so a second test is another one
 const G_USE = {
   A1: `g|My parents ___ at home now.|are|is|am|be|A1.be
 g|___ your brother speak English?|Does|Do|Is|Has|A1.ps-q
@@ -18,7 +18,19 @@ v|I usually have ___ at eight in the morning.|breakfast|dinner|lunch|evening|A1.
 v|It’s very cold today. Put on your ___.|coat|sandals|sunglasses|swimsuit|A1.clothes
 v|My mother’s sister is my ___.|aunt|uncle|cousin|daughter|A1.family
 v|I’m thirsty. Can I have some ___, please?|water|bread|cheese|soap|A1.cafe
-v|The shop is closed now. It ___ at nine tomorrow.|opens|arrives|begins|wakes|A1.time`,
+v|The shop is closed now. It ___ at nine tomorrow.|opens|arrives|begins|wakes|A1.time
+g|My brother ___ coffee. He only drinks tea.|doesn’t drink|don’t drink|isn’t drink|not drinks|A1.ps-not
+g|___ do you live? – In a small flat near the park.|Where|When|Who|Why|A1.ps-q
+g|I can ___ very well, but I can’t dance.|sing|to sing|singing|sings|A1.can
+g|These are my friends. Do you know ___?|them|they|their|theirs|A1.obj
+g|We ___ to the cinema last Saturday.|went|go|goed|gone|A1.irr
+g|Is there ___ milk in the fridge?|any|many|a|few|A1.some
+g|A train is ___ than a bike.|faster|fast|fastest|more fast|A1.comp
+v|Saturday and Sunday are the ___.|weekend|holiday|week|month|A1.week
+v|My ___ is big: I have three brothers and two sisters.|family|flat|table|class|A1.family
+v|Can you open the ___, please? It’s hot in here.|window|floor|wall|chair|A1.imper
+v|It’s late and I’m tired. I want to go to ___.|bed|table|shower|sofa|A1.want
+v|He works in a restaurant. He’s a ___.|cook|doctor|teacher|pilot|A1.job`,
   A2: `g|We ___ a great film last night.|saw|see|have seen|seen|A2.past
 g|My new flat is ___ than the old one.|bigger|big|biggest|more big|A1.comp
 g|I ___ TV when you called.|was watching|watch|am watching|have watched|A2.past-both
@@ -30,7 +42,19 @@ v|Excuse me, how can I ___ to the station?|get|arrive|reach|visit|A1.way
 v|I forgot my keys, so I had to ___ for my husband.|wait|expect|attend|stay|A2.story
 v|I like these shoes. Can I ___ them on? I’m not sure about the size.|try|take|wear|test|A2.return
 v|The bus was late, so I ___ the beginning of the film.|missed|lost|passed|failed|A2.film
-v|Don’t forget to ___ the lights when you leave.|turn off|put off|get off|take off|A2.phrasal`,
+v|Don’t forget to ___ the lights when you leave.|turn off|put off|get off|take off|A2.phrasal
+g|Have you ever ___ sushi?|eaten|ate|eat|eating|A2.perf
+g|This is the ___ restaurant in the whole city.|best|better|good|most good|A2.super
+g|It’s cold in here. – Wait, I ___ the window for you.|will close|close|closed|closing|A2.will
+g|If it ___ tomorrow, we’ll stay at home.|rains|will rain|rained|is rain|A2.cond1
+g|The soup is ___ hot to eat. Let’s wait a bit.|too|enough|very|so|A2.enough
+g|She speaks English very ___.|well|good|nice|fluent|A2.adv
+g|I enjoy ___ in the sea.|swimming|swim|to swim|swam|A2.doing
+v|I can’t find my keys. Can you help me ___ for them?|look|see|find|watch|A2.report
+v|Our plane was late, so we sat at the ___ for three hours.|airport|station|hotel|museum|A2.airport
+v|I’d like to ___ a table for two for tonight, please.|book|buy|keep|rent|A2.meet
+v|I have a terrible toothache. I must see a ___.|dentist|lawyer|waiter|driver|A2.clinic
+v|My sister and I ___ on very well. We never argue.|get|go|take|make|A2.met`,
   B1: `g|I ___ him since we were at school.|have known|know|knew|am knowing|A2.since
 g|If I ___ more time, I would learn to play the piano.|had|have|would have|will have|B1.cond2
 g|The letter ___ yesterday.|was sent|sent|is sent|has sent|B1.passive
@@ -42,7 +66,19 @@ v|The film was so ___ that I fell asleep.|boring|bored|exciting|interested|B1.ed
 v|Can you ___ me a favour?|do|make|give|help|B1.colloc
 v|We’ve ___ out of milk. Could you buy some?|run|gone|come|got|B1.phrasal
 v|I can’t ___ to buy a new car this year. It’s too expensive.|afford|spend|pay|cost|B1.money
-v|She ___ down a good job offer because she didn’t want to move.|turned|put|let|broke|B1.phrasal`,
+v|She ___ down a good job offer because she didn’t want to move.|turned|put|let|broke|B1.phrasal
+g|When I got to the station, the train ___, so I took the next one.|had left|has left|leaves|is leaving|B1.past-perf
+g|I ___ for this company since 2019.|have been working|am working|work|was working|B1.perf-cont
+g|He isn’t answering the phone. He ___ be asleep.|must|can|has|ought|B1.deduct
+g|It was ___ a good book that I read it in one night.|such|so|very|too|B1.so-such
+g|You like jazz, ___ you?|don’t|aren’t|isn’t|haven’t|B1.tags
+g|I wish I ___ how to cook. I eat out every day.|knew|know|will know|have known|B1.wish
+g|The doctor told me ___ more water.|to drink|drink|drinking|that drink|B1.rep-to
+v|He’s very ___: he always says what he really thinks.|honest|shy|lazy|generous|B1.people
+v|The traffic was very ___, so we arrived an hour late.|heavy|strong|large|thick|B1.colloc
+v|If the coat doesn’t fit, take it back to the shop and get a ___.|refund|salary|fine|loan|B1.complain
+v|I’m trying to ___ up smoking, but it isn’t easy.|give|stop|leave|finish|B1.habits
+v|She has a lot of ___: she has worked in five countries.|experience|experiment|exercise|expression|B1.interview`,
   B2: `g|If you ___ me earlier, I would have helped you.|had told|told|would have told|have told|B2.cond3
 g|By the time we arrived, the film ___.|had already started|has already started|already starts|will already start|B2.narr
 g|I’d rather ___ at home tonight.|stay|to stay|staying|stayed|B2.rather
@@ -54,7 +90,19 @@ v|The meeting has been ___ until next Monday.|put off|put out|taken off|called u
 v|The new law will come into ___ in January.|force|power|act|work|B2.justice
 v|I’m afraid I can’t ___ up with this noise any longer.|put|get|hold|make|B2.phrasal
 v|Sales have risen ___ this year: they’ve almost doubled.|sharply|hardly|slightly|deeply|B2.data
-v|He ___ the impression of being very confident.|gives|does|takes|brings|B2.impress`,
+v|He ___ the impression of being very confident.|gives|does|takes|brings|B2.impress
+g|By this time next year I ___ my degree.|will have finished|have finished|had finished|am finishing|B2.fut-perf
+g|He ___ to be one of the richest people in the country.|is said|says|is saying|said|B2.said-to
+g|I need to ___ before the wedding.|have my hair cut|have my hair cutting|get cut my hair|have my hair to cut|B2.have-done
+g|If she had studied medicine, she ___ a doctor now.|would be|would have been|will be|had been|B2.mixed
+g|I’m not used to ___ up so early.|getting|get|got|be getting|B2.get-used
+g|___ I like most about this city is its parks.|What|That|Which|It|B2.what-i
+g|She suggested ___ a taxi.|taking|to take|take|us to take|B2.rep-verbs
+v|When you plan the trip, take the weather into ___.|account|mind|view|thought|B2.risk
+v|The company made a huge ___ last year and gave everyone a bonus.|profit|benefit|advantage|salary|B2.startup
+v|I’m sorry I broke your cup. I did it by ___.|accident|purpose|fault|reason|B2.argue
+v|The new manager is easy to talk to. She’s very ___.|approachable|stubborn|distant|demanding|B2.impress
+v|Scientists have ___ out several experiments to check the theory.|carried|brought|held|given|B2.science`,
   C1: `g|Not until I got home ___ that I had lost my keys.|did I realise|I realised|I did realise|had I realised|C1.inversion
 g|___ I known about the delay, I would have taken a later train.|Had|If|Should|Were|C1.no-if
 g|It’s essential that every visitor ___ a badge.|wear|wearing|wore|to wear|C1.subj
@@ -66,7 +114,19 @@ v|His argument doesn’t ___ water: the facts prove him wrong.|hold|keep|take|be
 v|The evidence is far from ___: more research is needed.|conclusive|concluded|conclusion|exclusive|C1.research
 v|She has a ___ for remembering names: she never forgets one.|knack|trick|habit|hold|C1.colloc
 v|The company is trying to ___ the damage caused by the scandal.|mitigate|migrate|litigate|imitate|C1.crisis
-v|I’d take his promises with a ___ of salt.|pinch|glass|spoon|piece|C1.idioms`
+v|I’d take his promises with a ___ of salt.|pinch|glass|spoon|piece|C1.idioms
+g|Rarely ___ such a moving speech.|have I heard|I have heard|I heard|heard I|C1.inversion
+g|___ it not been for your help, we would have failed.|Had|If|Was|Should|C1.no-if
+g|The manager insisted that he ___ the room at once.|leave|leaving|to leave|be leave|C1.subj
+g|I don’t mind ___ what to do, as long as it’s done politely.|being told|to be told|be told|having told|C1.having
+g|It was only when she spoke ___ I recognised her.|that|what|which|and|C1.cleft
+g|There’s nothing to do here today, so you ___ as well take the day off.|might|should|would|must|C1.modals
+g|The new stadium is ___ to be finished by May.|set|put|made|held|C1.future
+v|The politician tried to ___ the question by talking about something else.|dodge|dig|dump|drag|C1.debate
+v|Her excuse was so ___ that nobody believed it.|flimsy|sturdy|sound|genuine|C1.critic
+v|The two studies ___ each other: one calls coffee harmful, the other says the opposite.|contradict|confirm|complement|compile|C1.research
+v|The book was so good that I ___ track of time.|lost|missed|dropped|left|C1.idioms
+v|He’s not lazy. On the ___, he works harder than anyone.|contrary|opposite|reverse|other|C1.linkers`
 };
 
 // Reading: two texts on a level, four questions about each. h: what kind of text it is; the first answer is the right one
@@ -155,40 +215,44 @@ const Rate = {
   sd(p) { const m = this.mean(p); return Math.sqrt(p.reduce((a, x, i) => a + x * (this.grid[i] - m) ** 2, 0)); },
   name(t) { return this.lv[Math.max(0, Math.min(5, Math.floor(t)))]; },
   num(lv) { return Math.max(0, this.lv.indexOf(lv)); },
-  // the questions of the first part, by their names: A1.0 to C1.11
+  // the questions of the first part, by their names: A1.0 to C1.23
   item(id) { const [lv, n] = String(id).split('.'), l = Object.hasOwn(G_USE, lv) ? G_USE[lv].split('\n')[n] : '', x = l ? l.split('|') : null; return x ? { id, lv, v: x[0] === 'v', p: x[1], o: x.slice(2, 6), key: x[6] } : null; },
-  // done: [[name, number of the option as it stands in the file, -1: not known]…]
-  use(done) { return this.after(this.start(), done.map(([id, a]) => [this.num(id.slice(0, 2)), a === 0, a < 0 ? 0.05 : 0.25])); },
+  // where somebody stands who has had the test before: the next one begins there. One that has found nothing yet says nothing
+  was: r => r && r.by && r.by.use >= 1 ? { use: r.by.use, read: r.by.read, hear: r.by.hear } : null,
+  // done: [[name, number of the option as it stands in the file, -1: not known]…]; had: the questions of the tests before; was: what they have
+  // found. A question that was seen before may be answered from memory, so it counts neither for nor against
+  use(done, had = [], was = null) { return this.after(was ? this.start(was.use, 1.2) : this.start(), done.filter(x => !had.includes(x[0])).map(([id, a]) => [this.num(id.slice(0, 2)), a === 0, a < 0 ? 0.05 : 0.25])); },
   // the next one: of the level that tells the most now, never more than one level away from the last, rules and words by turns. null: enough is known
-  next(done, had = [], rnd = Math.random) {
-    const p = this.use(done), n = done.length, t = this.mean(p);
+  next(done, had = [], was = null, rnd = Math.random) {
+    const p = this.use(done, had, was), n = done.length, t = this.mean(p);
     if (n >= 16 || (n >= 11 && this.sd(p) < 0.34) || (n >= 6 && t < 0.75)) return null;
     let k = Math.max(1, Math.min(5, Math.round(t - 0.25)));
     if (n) { const was = this.num(done[n - 1][0].slice(0, 2)); k = Math.max(was - 1, Math.min(was + 1, k)); }
-    const asked = new Set(done.map(x => x[0])), pool = lv => Array.from({ length: 12 }, (_, i) => this.item(`${lv}.${i}`)).filter(x => x && !asked.has(x.id)), want = n % 5 === 2 || n % 5 === 4;
-    const all = [k, k - 1, k + 1, k - 2, k + 2].filter(i => i > 0 && i < 6).map(i => pool(this.lv[i])).find(x => x.length) || [], kind = all.filter(x => x.v === want), list = kind.length ? kind : all, fresh = list.filter(x => !had.includes(x.id)), L = fresh.length ? fresh : list;
+    const asked = new Set(done.map(x => x[0])), pool = lv => G_USE[lv].split('\n').map((_, i) => this.item(`${lv}.${i}`)).filter(x => x && !asked.has(x.id)), want = n % 5 === 2 || n % 5 === 4;
+    // a new one of a near level tells more than one that was seen before
+    const near = [k, k - 1, k + 1, k - 2, k + 2].filter(i => i > 0 && i < 6).map(i => pool(this.lv[i])), all = near.map(l => l.filter(x => !had.includes(x.id))).find(l => l.length) || near.find(l => l.length) || [], kind = all.filter(x => x.v === want), L = kind.length ? kind : all;
     return L.length ? L[Math.floor(rnd() * L.length)] : null;
   },
   // reading and listening. done: [[id, [numbers of the options]]…]; from: the level of the first part
   sheets: what => what === 'read' ? G_READ : G_HEAR,
-  part(what, done, from) { return this.after(this.start(from, 1.1), done.flatMap(([id, a]) => { const x = this.sheets(what).find(s => s.id === id); return x ? x.q.map((_, i) => [this.num(x.lv), a[i] === 0, a[i] == null || a[i] < 0 ? 0.05 : 0.33]) : []; })); },
+  part(what, done, from, had = [], was = null) { return this.after(this.start(was && was[what] != null ? (from + was[what]) / 2 : from, 1.1), done.filter(x => !had.includes(x[0])).flatMap(([id, a]) => { const x = this.sheets(what).find(s => s.id === id); return x ? x.q.map((_, i) => [this.num(x.lv), a[i] === 0, a[i] == null || a[i] < 0 ? 0.05 : 0.33]) : []; })); },
   // two sheets, and a third one when they say different things
-  sheet(what, done, from, had = [], rnd = Math.random) {
-    const p = this.part(what, done, from), t = this.mean(p), last = done.length && this.sheets(what).find(s => s.id === done[done.length - 1][0]);
+  sheet(what, done, from, had = [], was = null, rnd = Math.random) {
+    const p = this.part(what, done, from, had, was), t = this.mean(p), last = done.length && this.sheets(what).find(s => s.id === done[done.length - 1][0]);
     if (done.length >= 3 || (done.length === 2 && (this.sd(p) < 0.6 || what === 'read'))) return null;
     let k = Math.max(1, Math.min(5, Math.floor(done.length ? t + 0.1 : from)));
     // never the same level twice in a row when there is another one that tells more
     if (last && this.num(last.lv) === k) { const a = done[done.length - 1][1], ok = last.q.filter((_, i) => a[i] === 0).length; k = Math.max(1, Math.min(5, k + (ok > last.q.length / 2 ? 1 : -1))); }
-    const used = done.map(x => x[0]), at = d => this.sheets(what).filter(s => this.num(s.lv) === d && !used.includes(s.id)), L = at(k).length ? at(k) : [...at(k - 1), ...at(k + 1)], fresh = L.filter(s => !had.includes(s.id)), M = fresh.length ? fresh : L;
+    const used = done.map(x => x[0]), at = d => this.sheets(what).filter(s => this.num(s.lv) === d && !used.includes(s.id)), near = [at(k), [...at(k - 1), ...at(k + 1)]], M = near.map(l => l.filter(s => !had.includes(s.id))).find(l => l.length) || near.find(l => l.length) || [];
     return M.length ? M[Math.floor(rnd() * M.length)] : null;
   },
   // what the model says about a text or a speech: the level and where in it, low, middle or high
   heard: r => r && Rate.lv.includes(r.level) ? Math.min(5.9, Rate.num(r.level) + ({ low: 0.2, mid: 0.5, high: 0.8 }[r.place] || 0.5)) : null,
   // r: { use, read, hear: what was answered, write, talk: what the model says }. A part that was left out does not count
-  all(r) {
-    const by = {}, use = this.mean(this.use(r.use || []));
+  all(r, had = [], was = null) {
+    const by = {}, use = this.mean(this.use(r.use || [], had, was)), of = c => had.filter(x => x[0] === c).map(x => x.slice(1));
     if ((r.use || []).length) by.use = use;
-    for (const k of ['read', 'hear']) if ((r[k] || []).length) by[k] = this.mean(this.part(k, r[k], use));
+    for (const k of ['read', 'hear']) if ((r[k] || []).length) by[k] = this.mean(this.part(k, r[k], use, of(k === 'read' ? 'r' : 'h'), was));
     for (const k of ['write', 'talk']) { const t = this.heard(r[k]); if (t != null) by[k] = t; }
     const ks = Object.keys(by), sum = ks.reduce((a, k) => a + this.w[k], 0), t = sum ? ks.reduce((a, k) => a + by[k] * this.w[k], 0) / sum : 0;
     return { t: Math.round(t * 100) / 100, lv: this.name(t), by: Object.fromEntries(ks.map(k => [k, Math.round(by[k] * 100) / 100])) };

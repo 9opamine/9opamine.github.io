@@ -18,10 +18,10 @@
 :where(.ent) .en-w,:where(.ent) .en-x{grid-column:1;grid-row:1}
 :where(.ent) .en-w svg{margin-left:-2px}
 :where(.ent) .en-w[hidden]{display:none}
-:where(.ent) .en-x{grid-area:t;align-self:end;margin-left:10px;z-index:2}
-.en-bk .en-x{visibility:hidden}
+/* the way out is always on the right, the way back on the left, and only where there is one */
+:where(.ent) .en-x{grid-area:t;align-self:end;justify-self:end;margin-right:10px;z-index:2}
 :where(.ent) .en-c{grid-column:2;grid-row:1;display:grid;justify-items:center}
-:where(.ent) .en-r{display:grid;align-items:center;width:100%;height:48px;padding:0 20px;border-radius:24px;background:var(--eb);box-shadow:var(--es)}
+:where(.ent) .en-r{display:grid;align-items:center;width:100%;height:48px;padding:0 6px}
 :where(.ent) .en-r .prog{height:4px;background:rgb(from var(--ink) r g b/calc(.16*var(--lk)))}
 :where(.ent) .en-r .prog i{background:var(--ink)}
 
@@ -135,7 +135,7 @@
 .ent[data-low="2"]{--h:46px;--hh:36px;--gp:5px;--rad:30px;--m:7px;padding-top:calc(7px + var(--sat));padding-bottom:7px}
 .ent[data-low="2"] .en-t{grid-template-columns:44px minmax(0,1fr) 44px;margin:6px}
 .ent[data-low="2"] .en-b{width:44px;height:44px}
-.ent[data-low="2"] .en-x{margin:0 0 6px 6px}
+.ent[data-low="2"] .en-x{margin:0 6px 6px 0}
 .ent[data-low="2"] .en-s,.ent[data-low="2"] .en-r{height:44px}
 .ent[data-low="2"] .en-q{display:none}
 .ent[data-low="2"] .en-q:has(.bad){display:grid;grid-area:t;align-self:center;padding:0 58px;z-index:3}
@@ -146,7 +146,7 @@
 
 /* a tablet that stands: the light goes from side to side, the answer keeps its width */
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
-:where(.ent) .en-t{margin:14px 14px 0}:where(.ent) .en-x{margin-left:14px}
+:where(.ent) .en-t{margin:14px 14px 0}:where(.ent) .en-x{margin-right:14px}
 :where(.ent) .en-q{padding-bottom:40px}
 :where(.ent) .en-f{width:min(100%,560px);justify-self:center;margin-top:14px}
 :where(.ent) .otp i{height:92px}
@@ -162,11 +162,10 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 :where(.ent) .en-t,:where(.ent) .en-q,:where(.ent) .en-f,:where(.ent) .en-n{width:min(100% - 2*var(--pad),calc(540*var(--u)));justify-self:center}
 :where(.ent) .en-t{grid-template-columns:minmax(0,1fr) auto;margin:calc(24*var(--u)) 0 0}
 .en-bk .en-t{grid-template-columns:auto minmax(0,1fr) auto}
-:where(.ent) .en-t .en-b,:where(.ent) .en-s,:where(.ent) .en-r{background:var(--k2);box-shadow:none}
+:where(.ent) .en-s{background:var(--k2);box-shadow:none}
 :where(.ent) .en-t .thb{grid-column:auto}
 :where(.ent) .en-c{grid-column:auto;justify-items:stretch}
 :where(.ent) .en-x{grid-area:o;align-self:start;justify-self:start;margin:calc(24*var(--u)) 0 0 calc(24*var(--u))}
-.en-bk .en-x{visibility:visible}
 :where(.ent) .en-r{width:100%;height:calc(50*var(--u));border-radius:calc(25*var(--u))}
 [data-theme=light] :where(.ent) .en-s b{box-shadow:0 1px 2px rgba(0,0,0,.07),0 3px 10px -3px rgba(0,0,0,.14)}
 :where(.ent) .en-r{padding:0 calc(22*var(--u))}
@@ -207,13 +206,12 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 :where(.ent) .en-p{grid-area:1/1/-1/2}
 :where(.ent) .en-t{margin:0;grid-template-columns:minmax(0,1fr) auto}
 .en-bk .en-t{grid-template-columns:auto minmax(0,1fr) auto}
-:where(.ent) .en-t .en-b,:where(.ent) .en-s,:where(.ent) .en-r{background:var(--k1);box-shadow:none}
+:where(.ent) .en-s{background:var(--k1);box-shadow:none}
 :where(.ent) .en-t .thb{grid-column:auto}
 :where(.ent) .en-c{grid-column:auto;justify-items:stretch}
 :where(.ent) .en-r{width:100%;height:44px}
 :where(.ent) .en-t:has(.en-z){grid-template-columns:44px minmax(0,1fr) 44px}:where(.ent) .en-t:has(.en-z)>.en-c{grid-column:2}:where(.ent) .en-t:has(.en-z)>.thb{grid-column:3}
 :where(.ent) .en-x{grid-area:o;align-self:start;justify-self:start;margin:8px 0 0 8px}
-.en-bk .en-x{visibility:visible}
 :where(.ent) .en-q{padding:0 14px 18px}
 :where(.ent) .en-a.bad::before{inset:-4px -16px;border-radius:18px}
 :where(.ent) .en-a.bad{margin-top:11px}
@@ -262,10 +260,8 @@ grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b 
 .ent[data-full=end] .en-d{grid-column:1/-1;align-self:end;padding:0 12px 12px}
 .ent[data-full] .en-t{grid-area:1/1/2/-1;align-self:start;width:auto;justify-self:stretch;margin:10px 10px 0;grid-template-columns:48px minmax(0,1fr) 48px}
 .ent[data-full] .en-c{grid-column:2;justify-items:center}
-.ent[data-full] .en-t .thb{grid-column:3}
-.ent[data-full] :is(.en-t .en-b,.en-r){background:var(--eb);box-shadow:var(--es)}
-.ent[data-full] .en-x{grid-area:1/1;align-self:start;justify-self:start;margin:10px 0 0 10px}
-.ent[data-full].en-bk .en-x{visibility:hidden}
+.ent[data-full] .en-t .thb{display:none}
+.ent[data-full] .en-x{grid-area:1/1/2/-1;align-self:start;justify-self:end;margin:10px 10px 0 0}
 .ent[data-full] .en-q{width:auto;justify-self:stretch;padding:16px 16px 0}
 .ent[data-full=mid] .en-q{padding:12px 10px 16px}
 .ent[data-full=end] .en-q{align-self:center;margin-top:0;padding:0 18px}
@@ -274,7 +270,7 @@ grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b 
 .ent[data-full] .en-y,.ent[data-full] .en-n{display:none}
 @media (min-width:600px) and (max-width:899px) and (min-height:520px){
 .ent[data-full]{--pi:12px;--lo:16px;--pr:42px;--pw:min(100% - 56px,700px)}
-.ent[data-full] .en-t{margin:16px 16px 0}.ent[data-full] .en-x{margin:16px 0 0 16px}
+.ent[data-full] .en-t{margin:16px 16px 0}.ent[data-full] .en-x{margin:16px 16px 0 0}
 .ent[data-full] .en-r{width:320px}
 .ent[data-full=end] .en-d{justify-self:center;width:300px;padding:0 0 16px}
 .ent[data-full] .en-q{padding-top:26px}
@@ -283,7 +279,7 @@ grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b 
 .ent[data-full]{--pi:calc(12*var(--u));--lo:calc(26*var(--u));--pr:calc(40*var(--u));--pw:calc(872*var(--u))}
 .ent[data-full] .en-t{grid-template-columns:calc(50*var(--u)) minmax(0,1fr) calc(50*var(--u));margin:calc(26*var(--u)) calc(26*var(--u)) 0}
 .ent[data-full] .en-r{width:calc(320*var(--u))}
-.ent[data-full] .en-x{margin:calc(26*var(--u)) 0 0 calc(26*var(--u))}
+.ent[data-full] .en-x{margin:calc(26*var(--u)) calc(26*var(--u)) 0 0}
 .ent[data-full] .en-q{padding-top:calc(30*var(--u))}
 .ent[data-full=mid] .en-q{padding:calc(18*var(--u)) calc(20*var(--u)) calc(24*var(--u))}
 .ent[data-full=end] .en-q{padding:0 calc(34*var(--u))}
@@ -293,7 +289,7 @@ grid-template:"t t t" auto "q q q" auto "o o o" minmax(0,1fr) ". g ." auto ". b 
 .ent[data-full]{--pi:7px;--lo:8px;--pr:26px;--pw:min(100% - 30px,760px)}
 .ent[data-full] .en-t{margin:8px 8px 0;grid-template-columns:44px minmax(0,1fr) 44px}
 .ent[data-full] .en-r{width:240px}
-.ent[data-full] .en-x{margin:8px 0 0 8px}
+.ent[data-full] .en-x{margin:8px 8px 0 0}
 .ent[data-full] .en-q{padding-top:8px}
 .ent[data-full=mid] .en-q{padding:6px 10px 10px}
 /* the panel in the middle leaves the line of the buttons free; the last scene keeps more room for its title than for its button */
