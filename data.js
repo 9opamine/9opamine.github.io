@@ -176,14 +176,9 @@ const planCard = () => ({ k: 'rule', title: 'Как пройдут заняти�
 // ---------- the material of a course lesson: written by Google's text model before the lesson ----------
 const KINDS = ['choose', 'pick', 'fill', 'translate', 'fix', 'answer', 'write', 'draw'], FREE = ['answer', 'write', 'draw'];
 // what the text model wrote, checked: a task that cannot work is left out; too few tasks and there is no material
-function cleanPack(j) {
-  if (!j || typeof j !== 'object') return null;
+function cleanTasks(list) {
   const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
-  const r = j.rule && typeof j.rule === 'object' ? j.rule : {};
-  const rule = { title: s(r.title, 80), lines: a(r.lines, 5).map(x => s(x, 220)).filter(Boolean), example: s(r.example, 220), hook: s(r.hook, 160) };
-  const sc = j.scene && typeof j.scene === 'object' ? { title: s(j.scene.title, 80), lines: a(j.scene.lines, 7).map(x => s(x, 220)).filter(Boolean) } : null;
-  const t = j.table && typeof j.table === 'object' ? { title: s(j.table.title, 80), cols: tableCols(j.table.columns), rows: tableRows(j.table.rows) } : null;
-  const tasks = a(j.tasks, 12).map(x => {
+  return a(list, 12).map(x => {
     if (!x || typeof x !== 'object') return null;
     const k = KINDS.includes(x.kind) ? x.kind : 'answer', p = s(x.prompt, 220), ans = s(x.answer, 220);
     const o = k === 'choose' || k === 'pick' ? a(x.options, 6).map(y => s(y, 60)).filter(Boolean) : [];
@@ -193,6 +188,15 @@ function cleanPack(j) {
     if ((k === 'choose' || k === 'fill') && !/_{2,}/.test(p)) return null;
     return { k, p, o, a: ans, h: s(x.hint, 160) };
   }).filter(Boolean);
+}
+function cleanPack(j) {
+  if (!j || typeof j !== 'object') return null;
+  const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
+  const r = j.rule && typeof j.rule === 'object' ? j.rule : {};
+  const rule = { title: s(r.title, 80), lines: a(r.lines, 5).map(x => s(x, 220)).filter(Boolean), example: s(r.example, 220), hook: s(r.hook, 160) };
+  const sc = j.scene && typeof j.scene === 'object' ? { title: s(j.scene.title, 80), lines: a(j.scene.lines, 7).map(x => s(x, 220)).filter(Boolean) } : null;
+  const t = j.table && typeof j.table === 'object' ? { title: s(j.table.title, 80), cols: tableCols(j.table.columns), rows: tableRows(j.table.rows) } : null;
+  const tasks = cleanTasks(j.tasks);
   if (!rule.title || !rule.lines.length || tasks.length < 5) return null;
   const ro = j.role && typeof j.role === 'object' ? { scene: s(j.role.scene, 200), start: s(j.role.first_line, 220), phrases: a(j.role.phrases, 6).map(x => s(x, 100)).filter(Boolean) } : null;
   return { goal: s(j.goal, 200), rule, table: t && t.cols.length >= 2 && t.rows.length >= 2 ? t : null, words: a(j.words, 10).map(wordOf).filter(w => w.en && w.ru), tasks, role: ro && ro.scene && ro.start ? ro : null, scene: sc && sc.lines.length >= 2 ? sc : null };

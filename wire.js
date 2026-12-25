@@ -89,6 +89,8 @@ const Wire = {
     if (r.pack && (!L.pack || of(L.pack) !== of(r.pack))) { S.packs[packKey(L.lesson)] = r.pack; setPack(L, r.pack); if (!L.on) stageCards(L, L.stage); }
     // written here and unknown there: it goes along with the next line (lineState in lesson.js)
     L.packOut = !!L.pack && !r.has;
+    // how long the server keeps the lesson from now on, with all its pauses
+    if (r.rest > 0) L.till = Date.now() + r.rest;
     if (L.wire) return;
     L.wire = r.id;
     // a lesson that was cut off here before this one
@@ -104,8 +106,14 @@ const Wire = {
   },
   // the lesson so far: when the browser is closed in the middle, it is not lost
   keep(L) {
-    if (Acc.s && L.wire && !L.ended) store.set('wl', { t: Date.now(), x: this.how(L, { at: Date.now(), log: L.log.filter(e => e.x).slice(-120).map(e => ({ r: e.r, x: e.x })), mistakes: L.mistakes, words: L.words, notes: L.notes, facts: L.facts, added: L.added, parked: L.parked, strengths: L.strengths, focus: L.focus, how: 'left' }) });
+    const k = snapOf(L);
+    if (Acc.s && L.wire && !L.ended) store.set('wl', { t: Date.now(), x: this.how(L, { at: Date.now(), log: L.log.filter(e => e.x).slice(-120).map(e => ({ r: e.r, x: e.x })), mistakes: L.mistakes, words: L.words, notes: L.notes, facts: L.facts, added: L.added, parked: L.parked, strengths: L.strengths, focus: L.focus, how: 'left' }), k: k && { ...k, id: L.wire } });
   },
+  // the lesson of before has gone on in this page: the signs go on, too
+  goesOn(L) { clearInterval(this.t); this.t = setInterval(() => this.beat(L), 20000); },
+  // Is the lesson of the storage going on in another tab? Whoever holds it answers
+  room: typeof BroadcastChannel === 'function' ? new BroadcastChannel('studella') : null,
+  held(id) { return !this.room ? Promise.resolve(false) : new Promise(r => { const on = e => { if (e.data && e.data.here === id) { this.room.removeEventListener('message', on); r(true); } }; this.room.addEventListener('message', on); this.room.postMessage({ who: id }); setTimeout(() => { this.room.removeEventListener('message', on); r(false); }, 500); }); },
   // why there is no line, in the words the page has for it already: a refusal looks like a line that was shut with this reason
   no(L, r) {
     if (r.err === 'off' && OLD_HOME) { this.heard(false, true); return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
@@ -160,12 +168,22 @@ const Wire = {
     if (news) Acc.sync();
   },
   // the lesson of a page that is gone: another tab may still be in it
-  lost() {
+  async lost() {
     const x = store.get('wl', null), wait = x ? 90000 - (Date.now() - x.t) : 0;
     if (!x || !Acc.s || S.L) return;
+    // it can go on: the student decides. Without an answer it waits as long as the server does
+    if (canGoOn(x.k)) {
+      if (!this.asked && S.screen === 'home' && $('#veil') && $('#veil').hidden && !await this.held(x.k.id) && !S.L) { this.asked = true; this.offer(x.k); }
+      return void setTimeout(() => this.lost(), 60000);
+    }
     if (wait > 0) return void setTimeout(() => this.lost(), wait + 1000);
     store.set('wl', null);
     this.put('lesson/done', x.x);
+  },
+
+  offer(k) {
+    const m = Math.max(1, Math.round((k.len * 60000 - k.elapsed) / 60000));
+    openVeil(sheet('alertdialog', 'Урок прервался', `«${esc(k.lesson.t)}»: осталось ${m} ${plural(m, 'минута', 'минуты', 'минут')}. Преподаватель продолжит с\u00a0того\u00a0же места, второй раз урок не\u00a0спишется.${holdLine(k)}`, '<button class="btn wide" type="button" data-act="wire-on">Продолжить урок</button><button class="btn glass wide" type="button" data-act="wire-off">Завершить урок</button>'));
   },
 
   // ---------- tests ----------
@@ -212,10 +230,20 @@ const Wire = {
 if (!PREVIEW) document.addEventListener('DOMContentLoaded', () => (typeof Late === 'undefined' ? Promise.resolve() : Late.all).then(() => {
   // whoever has only passed by is not a visitor
   setTimeout(() => { if (!inside()) Wire.seen('visit'); }, 1500);
-  setTimeout(() => { Wire.flush(); Wire.lost(); }, 2500);
+  setTimeout(() => { Wire.flush(); Wire.lost(); }, 1200);
   window.addEventListener('online', () => Wire.flush());
   document.addEventListener('visibilitychange', () => { if (document.hidden && S.L) Wire.keep(S.L); });
+  window.addEventListener('pagehide', () => { if (S.L) Wire.keep(S.L); });
+  if (Wire.room) Wire.room.addEventListener('message', e => { if (S.L && S.L.wire && e.data && e.data.who === S.L.wire) Wire.room.postMessage({ here: S.L.wire }); });
   Object.assign(ACT, {
+    'wire-on'() {
+      const x = store.get('wl', null);
+      hideVeil();
+      if (!x || !canGoOn(x.k)) return void Wire.lost();
+      closePop();
+      startLesson(null, S.answer === 'type', x.k);
+    },
+    'wire-off'() { const x = store.get('wl', null); hideVeil(); store.set('wl', null); if (x) { Wire.put('lesson/done', x.x); afterCall('Урок завершён', 'Итоги, ошибки и\u00a0домашнее задание уже сохранены в\u00a0истории уроков.'); } },
     'wire-plan'() { endLesson('quit'); ACT.cab(null, 'plan'); }
   });
 }));
