@@ -122,11 +122,11 @@ const Recap = {
   // ---------- the page ----------
   // the pen comes when the lines have come: it goes over the main words, or it crosses out what was wrong, one line after another
   laid(now) {
-    const t = [...document.querySelectorAll(this.tab === 'bad' ? '#ro .rc-e' : '#ro .rc-t')].filter(x => x.querySelector('.mrk')), play = !now && !calmMotion() && !(this.tab === 'bad' && this.seen), ol = $('#ro');
+    const t = [...document.querySelectorAll(this.tab === 'bad' ? '#ro .rc-e' : '#ro .rc-t')].filter(x => x.querySelector('.mrk')), play = now !== true && !calmMotion() && !(this.tab === 'bad' && this.seen), ol = $('#ro');
     if (!t.length) return;
     const draw = first => t.forEach((x, i) => Pen.draw(x, !!first && play, i * 170));
     if (this.tab === 'bad') { ol.classList.toggle('mend', play); this.seen = true; }
-    setTimeout(() => { if (!ol.isConnected) return; draw(true); new ResizeObserver((_, o) => { if (ol.isConnected) draw(); else o.disconnect(); }).observe(ol); }, play ? 760 + (parseFloat($('#cb-main').style.getPropertyValue('--in')) || 0) : 0);
+    setTimeout(() => { if (!ol.isConnected) return; draw(true); new ResizeObserver((_, o) => { if (ol.isConnected) draw(); else o.disconnect(); }).observe(ol); }, play ? now ? 420 : 760 + (parseFloat($('#cb-main').style.getPropertyValue('--in')) || 0) : 0);
   },
   open() {
     const x = $('#rc-x'), put = () => { const { rep } = this; if (rep.pulse && rep.pulse.x !== x.value.trim()) { rep.pulse.x = x.value.trim().slice(0, 300); save(); } };

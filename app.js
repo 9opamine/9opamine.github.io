@@ -377,6 +377,9 @@ const Keyb = {
     if (h === this.h && top === this.top) return void (mid && mid());
     this.h = h; this.top = top;
     const r = document.documentElement.style, set = () => { r.setProperty('--vvh', h + 'px'); r.setProperty('--vvt', top + 'px'); };
+    // Only the pages that fill the screen are as high as what is seen of it. While another one is scrolled, the bar of the browser comes and
+    // goes: with these two on the root everything would be counted anew in the middle of the scroll
+    if (!$('.ent,.hs,.hw,.call,.lg,.gz')) { for (const x of ['--vvh', '--vvt']) if (r.getPropertyValue(x)) r.removeProperty(x); return void (mid && mid()); }
     if ($('.ent') && typeof Enter !== 'undefined') Enter.bend(set, mid); else { set(); if (mid) mid(); }
     if (S.L && Caps.v) { Caps.size(); placeLight(); if (typeOn()) sizeType(); }
   },
