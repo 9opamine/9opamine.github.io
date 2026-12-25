@@ -64,19 +64,18 @@
 :where(.ent) .en-d{display:grid;gap:var(--gp)}
 :where(.ent) .en-d:empty{display:none}
 :where(.ent) .en-v[data-v=apple] svg{margin-top:-2px}
-/* where the letter may lie: a capsule of glass under the line that says where it was sent */
-:where(.ent) .en-tip{display:inline-flex;align-items:center;gap:9px;height:42px;margin-top:16px;padding:0 17px 0 6px;border-radius:21px;background:rgb(from var(--k1) r g b/.66);font-size:15.5px;font-weight:480;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+/* on the dark card the colour of the card itself would hide it */
+[data-theme=dark] .ent .en-v[data-act=ent-way]{background:#2b2c31}
+@media (hover:hover){[data-theme=dark] .ent .en-v[data-act=ent-way]:hover{background:#36373d}}
+/* where the letter may lie: one more quiet line under the one that says where it was sent */
+:where(.ent) .en-tip{margin-top:8px;font-size:14.5px;line-height:1.35;letter-spacing:-.016em;color:var(--ink3)}
 :where(.ent) .en-tip[hidden]{display:none}
-:where(.ent) .en-tip i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--on);background:var(--solid)}
-:where(.ent) .en-tip svg{width:16px;height:16px}
 :where(.ent) .en-n{display:none}
 /* what a new student agrees to: one quiet line under the button */
 :where(.ent) .en-n a{color:rgb(from var(--ink) r g b/.78);font-weight:480;text-decoration:none}
 :where(.ent) .en-n span{display:block}
-:where(.ent) .en-n1{margin-bottom:6px}
 @media (max-width:899px) and (min-height:480px),(max-width:559px){
 :where(.ent) .en-n:has(.en-n2){display:block;margin:10px 0 -2px;font-size:clamp(12px,3.35vw,13.5px);line-height:1.35;letter-spacing:-.014em;text-align:center;text-wrap:balance;color:var(--ink3)}
-:where(.ent) .en-n1{display:none}
 .ent[data-low="1"] .en-n,.ent[data-low="2"] .en-n{display:none!important}
 }
 
@@ -125,8 +124,7 @@
 .ent[data-low="1"] .en-h{font-size:27px;white-space:nowrap}
 .ent[data-low] .en-h br{display:revert}.ent[data-low="1"] .en-h br{display:none}
 .ent[data-low="1"] .en-a{margin-top:4px;font-size:15px}
-.ent[data-low="1"] .en-tip{height:36px;margin-top:9px;padding:0 15px 0 5px;font-size:14.5px}
-.ent[data-low="1"] .en-tip i{width:26px;height:26px}.ent[data-low="1"] .en-tip svg{width:14px;height:14px}
+.ent[data-low="1"] .en-tip{margin-top:5px;font-size:13.5px}
 .ent[data-low="1"] .en-q:has(.bad) .en-tip{display:none}
 .ent[data-low="1"] .en-a.bad{margin-top:14px}
 .ent[data-low="1"] .en-j[id=ent-j]{display:none}
@@ -154,6 +152,8 @@
 
 /* a computer: the light has two thirds of the window, the card with the question and the answer has the rest */
 @media (min-width:900px) and (min-height:520px){
+/* the dark theme in kit.css says --fc more firmly, and it would be the colour of the card itself */
+[data-theme=dark] .ent:not([data-full]){--fc:var(--k2)}
 .ent{--fc:var(--k2);--to:0;--qo:0;
 grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(0,1fr) "o n" auto/minmax(0,65fr) minmax(calc(410*var(--u)),35fr);column-gap:calc(10*var(--u));padding:var(--m)}
 :where(.ent) .en-l{height:100%}
@@ -176,8 +176,7 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 :where(.ent) .en-q{padding:0 0 calc(30*var(--u))}
 :where(.ent) .en-a{color:var(--ink2)}
 :where(.ent) .en-a::before{background:rgb(from var(--red) r g b/.09)}
-:where(.ent) .en-tip{height:calc(48*var(--u));margin-top:calc(20*var(--u));padding:0 calc(20*var(--u)) 0 calc(7*var(--u));gap:calc(11*var(--u));border-radius:calc(24*var(--u));background:var(--k2);font-size:calc(16.5*var(--u))}
-:where(.ent) .en-tip i{width:calc(34*var(--u));height:calc(34*var(--u))}:where(.ent) .en-tip svg{width:calc(18*var(--u));height:calc(18*var(--u))}
+:where(.ent) .en-tip{margin-top:calc(10*var(--u));font-size:calc(15*var(--u))}
 :where(.ent) .en-f{margin:0}
 :where(.ent) .en-e svg{width:calc(22*var(--u));height:calc(22*var(--u))}
 :where(.ent) .en-aid .en-v{height:calc(46*var(--u));padding:0 calc(24*var(--u))}
@@ -215,14 +214,12 @@ grid-template:"o t" auto "o a" minmax(0,1fr) "o q" auto "o f" auto "o z" minmax(
 :where(.ent) .en-q{padding:0 14px 18px}
 :where(.ent) .en-a.bad::before{inset:-4px -16px;border-radius:18px}
 :where(.ent) .en-a.bad{margin-top:11px}
-:where(.ent) .en-tip{height:36px;margin-top:9px;padding:0 15px 0 5px;font-size:14px}
-:where(.ent) .en-tip i{width:26px;height:26px}:where(.ent) .en-tip svg{width:14px;height:14px}
+:where(.ent) .en-tip{margin-top:5px;font-size:13.5px}
 :where(.ent) .en-f{align-content:center;margin:0}
 .en-ask .en-f{align-content:stretch;grid-template-rows:minmax(0,1fr) auto}
 .en-ask .en-g{align-content:center}
 :where(.ent) .otp i{height:60px;border-radius:18px;font-size:28px}
 :where(.ent) .en-n:has(.en-n2){display:block;grid-area:f;align-self:end;margin:0;font-size:12.5px;line-height:1.35;letter-spacing:-.012em;text-align:center;color:var(--ink3)}
-:where(.ent) .en-n .en-n1{display:none}
 .ent:has(.en-n2) .en-f{padding-bottom:14px}
 /* with its keyboard only the question, the fields and the button are left */
 .ent[data-low="3"]{--h:46px;--hh:36px;--gp:6px;grid-template:"q f" minmax(0,1fr)/minmax(0,.62fr) minmax(0,1fr)}
