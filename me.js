@@ -3,7 +3,7 @@
 // today and the statistics. A choice shows what it changes: a phrase at the chosen pace, a mistake that is corrected at once or at the end,
 // the words of two languages in their share. All of it is chosen in its place, only the name and the picture have a sheet
 const Me = (() => {
-  const NB = '\u00a0', PART = { you: ['lv', 'day', 'goal', 'aim', 'mem', 'like'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['lit', 'theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
+  const NB = '\u00a0', PART = { you: ['les', 'lv', 'day', 'goal', 'aim', 'mem', 'like'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['lit', 'theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
   const WAY = { set: 'less', who: 'less', less: 'less', look: 'look', acc: 'acc', safe: 'acc' };
   let at = 'you', eye = null, tint = 0, pic = '', all = false, side = 0;
 
@@ -37,6 +37,8 @@ const Me = (() => {
   };
   const FIRM = [['I was so', ''], ['boring', 'k0'], ['at home, because Anna', ''], ['don’t came', 'k1'], ['', ''], ['in the Monday.', 'k2']];
   const TILE = {
+    // the lessons that are paid for (pay.js)
+    les: Pay.tile0,
     lv: {
       h: 'Уровень', top: () => !halfGauge() && gaugeRest() ? `<span class="me-rs">Новый тест с\u00a0${gaugeRest()}</span>` : `<button type="button" data-act="gauge">${halfGauge() ? 'Продолжить тест' : S.gauge ? 'Пройти тест заново' : 'Пройти тест уровня'}</button>`,
       // what is not reached yet is opened by the test
@@ -68,7 +70,7 @@ const Me = (() => {
 
     // these are drawn by the file of the protection, until then their rows are only outlined
     way: { h: 'Вход', html: wait }, dev: { h: 'Устройства', html: wait }, guard: { h: 'Дополнительная защита', html: wait }, log: { h: 'Последние события', html: wait }, data: { h: 'Твои данные', html: wait },
-    info: { h: '', html: () => `<ul class="mt-u">${[...(Pay.me ? [['pay-see', 'Уроки и\u00a0оплата']] : []), ['about', `О\u00a0${BRAND}`], ['me-mail', 'Написать нам'], ['leave', 'Выйти']].map(([a, x]) => `<li><button type="button" data-act="${a}"><b>${x}</b>${IC.arrow}</button></li>`).join('')}</ul>` }
+    info: { h: '', html: () => `<ul class="mt-u">${[['about', `О\u00a0${BRAND}`], ['me-mail', 'Написать нам'], ['leave', 'Выйти']].map(([a, x]) => `<li><button type="button" data-act="${a}"><b>${x}</b>${IC.arrow}</button></li>`).join('')}</ul>` }
   };
   const likeN = () => { const n = likesOf(S.likes).length; return n ? `${n} из\u00a012` : 'до\u00a012'; };
   const body = k => `<div class="mt-b">${TILE[k].html()}</div>`;
@@ -171,7 +173,7 @@ const Me = (() => {
       return { h: `|${S.name || 'Как тебя зовут?'}`, a: '', b: [{ x: 'Изменить', act: 'me-edit' }], ...(a.pic || Ava.plain(a) ? flat : own), mood: of && calmer(of) };
     },
     html() {
-      const l = PART[at].filter(k => k !== 'size' || Sizer.can), one = k => { const T = TILE[k]; return `<section class="mt-t" data-c="${k}" style="--i:${l.indexOf(k)};grid-area:${k}">${T.h ? `<header class="mt-h"><h2>${T.h}</h2>${T.top ? T.top() : ''}</header>` : ''}${body(k)}${T.seg ? T.seg() : ''}</section>`; };
+      const l = PART[at].filter(k => (k !== 'size' || Sizer.can) && (k !== 'les' || Pay.me)), one = k => { const T = TILE[k]; return `<section class="mt-t" data-c="${k}" style="--i:${l.indexOf(k)};grid-area:${k}">${T.h ? `<header class="mt-h"><h2>${T.h}</h2>${T.top ? T.top() : ''}</header>` : ''}${body(k)}${T.seg ? T.seg() : ''}</section>`; };
       // the tiles of the account are of any height: on a computer they stand in two columns of their own
       return `<div class="mt" id="mt" data-t="${at}">${at === 'acc' ? [0, 1].map(n => `<div class="mt-2">${l.filter((k, i) => i % 2 === n).map(one).join('')}</div>`).join('') : l.map(one).join('')}</div>`;
     },

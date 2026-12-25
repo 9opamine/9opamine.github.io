@@ -93,7 +93,7 @@ const WAY_NAME = { google: 'Google', apple: 'Apple' };
 // the lock of this device: a face, a finger or a code, as the device itself calls it
 const KEY_WORD = KEY_AS[0] === 'ключу' ? 'Вход без\u00a0пароля' : `Вход по\u00a0${KEY_AS[0]}`;
 const HAPPENED = {
-  made: () => 'Аккаунт создан', pay: x => ['Оплата', x], 'pay-end': () => 'Деньги возвращены', in: x => ['Вход', x], out: x => x === 'others' ? 'Остальные сеансы завершены' : ['Сеанс завершён', x], pw: () => 'Пароль изменён', 'pw-off': () => 'Пароль убран', totp: () => 'Приложение с\u00a0кодами подключено', 'totp-off': () => 'Приложение с\u00a0кодами отключено',
+  made: () => 'Аккаунт создан', pay: x => ['Оплата', x], 'pay-end': x => x ? ['Возврат', x] : 'Деньги возвращены', in: x => ['Вход', x], out: x => x === 'others' ? 'Остальные сеансы завершены' : ['Сеанс завершён', x], pw: () => 'Пароль изменён', 'pw-off': () => 'Пароль убран', totp: () => 'Приложение с\u00a0кодами подключено', 'totp-off': () => 'Приложение с\u00a0кодами отключено',
   ask: () => 'Код из\u00a0письма: при\u00a0каждом входе', 'ask-off': () => 'Код из\u00a0письма: на\u00a0новом устройстве',
   spare: () => 'Вход по запасному коду', 'spare-new': () => 'Созданы новые запасные коды', key: x => [`${KEY_WORD} включён`, x], 'key-off': x => [`${KEY_WORD} отключён`, x], mail: x => ['Почта изменена', x], link: x => `Добавлен вход через ${WAY_NAME[x] || x}`, 'link-off': x => `Вход через ${WAY_NAME[x] || x} отключён`
 };
@@ -245,7 +245,7 @@ const Safe = {
   async wipe() {
     if (!(await this.may())) return '';
     const n = S.history.length, w = S.dict.length, what = [n && `${n} ${nUrok(n)}`, w && `${w} ${nWord(w, 'слово', 'слова', 'слов')}`].filter(Boolean).join(' и\u00a0');
-    const a = await Enter.ask({ h: 'Удалить|аккаунт?', sub: `${what ? `Исчезнут ${what}, план и\u00a0память преподавателя.` : 'Исчезнут план и\u00a0память преподавателя.'} Вернуть их будет нельзя.${Acc.me && Acc.me.pay && Acc.me.pay.left ? ' Оплаченные уроки сгорят.' : ''}`, b: 'Удалить навсегда', red: true, low: [['Оставить', 'no']], check: () => Acc.call('wipe') });
+    const a = await Enter.ask({ h: 'Удалить|аккаунт?', sub: `${what ? `Исчезнут ${what}, план и\u00a0память преподавателя.` : 'Исчезнут план и\u00a0память преподавателя.'} Вернуть их будет нельзя.${Acc.me && Acc.me.pay && Acc.me.pay.left ? ' Оплаченные уроки тоже: деньги за\u00a0них сначала верни в\u00a0профиле, в\u00a0«Покупках».' : ''}`, b: 'Удалить навсегда', red: true, low: [['Оставить', 'no']], check: () => Acc.call('wipe') });
     if (a.go) return '';
     if (Enter.orb) Enter.orb.flash();
     Enter.say('Аккаунт удалён');

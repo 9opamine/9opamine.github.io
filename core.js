@@ -179,7 +179,7 @@ const keepCard = (c, gone, back) => {
 // results: "back" never returns into a lesson that is over, but it does return to what came out of it
 const Nav = {
   // the results have an address of their own for every lesson
-  paths: { home: '', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', gauge: '#level', score: '#score', stats: '#stats', me: '#profile', pay: '#pay', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
+  paths: { home: '', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', gauge: '#level', score: '#score', stats: '#stats', me: '#profile', pay: '#pay', paid: '#paid', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
@@ -205,7 +205,7 @@ const Nav = {
     if (h.startsWith('#in=')) { try { history.replaceState({ s: 'enter' }, '', location.pathname + location.search + '#login'); } catch {} return void openEnter({ hand: h.slice(4) }); }
     if (h === '#login' && !inside()) return void openEnter();
     // #paid: back from the page of Stripe after a payment. It only makes us ask the server
-    if (/^#(?:pay|paid)$/.test(h) && inside()) { if (h === '#paid' && Pay.me) Pay.returned(); return Cab.open(Pay.me ? 'pay' : 'today'); }
+    if (/^#(?:pay|paid)$/.test(h) && inside()) { return h === '#paid' && Pay.me ? Pay.returned() : Cab.open(Pay.me ? 'pay' : 'today'); }
     if (h === '#guard' && inside()) return Cab.open('me', 'safe');
     if (h === '#owner' && inside()) return void openOwner();
     if (h === '#level') return void openGauge(!!S.gauge && !store.get('gz', null));
@@ -230,7 +230,7 @@ window.addEventListener('popstate', () => {
   Nav.route();
 });
 // the pages of a student have one frame; without it "home" is the main page
-const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score', 'pay'];
+const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score', 'pay', 'paid'];
 function screenIn(name) { Eco.take(); if (name !== 'call') Eco.look(); Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); if (S.screen === 'gauge' && name !== 'gauge') Gauge.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
 // a page of the site knows itself where it opens (the plan at the coming lesson); only the main page comes back where it was left
 function placeBy(own) { try { history.scrollRestoration = own || Fresh.on ? 'manual' : 'auto'; } catch {} }
