@@ -12,7 +12,7 @@ const TOOLS = (() => {
   const say = d => ({ ...STR, description: d }), list = d => ({ ...STRS, description: d }), pick = (all, d) => ({ type: 'STRING', format: 'enum', enum: all, ...(d ? { description: d } : {}) });
   // what the lesson leaves behind: the report, the homework and the plan are made of it
   const end = {
-    summary: say('two or three Russian sentences: what we practised and how it went; == on both sides of the two or three most important words'), homework: say('a short written task in Russian: two to five English sentences with the words or rules of this lesson'),
+    summary: say('two or three Russian sentences to the student, with «ты»: what we practised and how it went, never the names of the steps of the lesson; == on both sides of the two or three most important words'), homework: say('a short written task in Russian, with «ты»: two to five English sentences with the words or rules of this lesson'),
     next_time: say('one short Russian sentence: what to begin with next time'), unclear: say('a topic that is still not clear, in Russian; empty if there is none'),
     mastery: pick(['solid', 'partly', 'weak'], 'can the student use today\'s topic now: solid, without help; partly, with hints; weak, not yet. Judge honestly, the next lessons depend on it')
   };
