@@ -17,7 +17,7 @@ const TOOLS = (() => {
     mastery: pick(['solid', 'partly', 'weak'], 'can the student use today\'s topic now: solid, without help; partly, with hints; weak, not yet. Judge honestly, the next lessons depend on it')
   };
   return {
-    show_task: ['Put a task on the screen, before you read it aloud. A task of the material: only its number. A task of your own: prompt, answer, and options for ready answers.', { number: INT, prompt: say('___ stands for a missing word'), options: list('2 to 6 short answers; none for an open task'), answer: say('the right one; several with " | " between them'), by: pick(['voice', 'write', 'draw'], 'how an open task is answered') }],
+    show_task: ['Put a task of the material on the screen, before you read it aloud: only its number. There are no other tasks, you never make one up.', { number: INT }, ['number']],
     check: ['First of all, before any word, when the student has answered the task on the screen, unless the app has said that it marks the answer itself. The screen marks it, and you hear what comes next.', { correct: BOOL, said: say('their words exactly, mistakes included') }, ['correct', 'said']],
     take_back: ['First of all, before any word, when the student says that you heard them wrong («я не так сказал», «я сказал went»).', { said: say('what they really said, if they have told you') }],
     show_theory: ['Show the next part of today\'s theory: one thought with a drawing. Call it before you speak about the part. The parts go in their order, one at a time.', { part: { ...INT, description: 'only to show an earlier part again' } }],
@@ -134,7 +134,7 @@ const BROWNS = 'Your scenes have a cast the student gets to know, the Browns. To
 const SCREEN_RULES = talk => [
   '# The screen',
   'The student sees one card. The app tells you what is on it, in square brackets and with the answers of your tools; nothing else is there.',
-  '- Speak of a card or a task only when the app has said that it is on the screen. Never ask a task that is not there: no sentence with a gap, no choice of answers, no sentence of your own to translate or to put right. When you need one, call show_task first.',
+  '- Speak of a card or a task only when the app has said that it is on the screen. Never ask a task that is not there: no sentence with a gap, no choice of answers, no sentence of your own to translate or to put right. The app has enough of them.',
   ...(talk ? [] : [
     '- One task at a time: read it aloud exactly as it stands, once, then stop and wait. Never say the answer yourself, and not the number of the task.',
     '- Three dots stand for a missing word: be silent there for half a second. Never say "blank", "gap", "dots" or «пропуск», and put no word of your own there.',
@@ -253,7 +253,7 @@ const STEP_TEXT = {
   meet: () => 'The beginning of your first lesson together, about five minutes: you greet the student by name and ask how they are, then get to know them, one question at a time, each following from what they have just said. Then the app puts the plan of the lesson on the screen, and you tell it in a few words.',
   review: L => `Go back over the last lessons: ${reviewRest(L)}. The student answers in sentences of their own. Nothing new yet.`,
   new: () => 'Teach today\'s grammar one part at a time, waiting for the student after each: a short scene with the Browns (show_scene) and one question about it; a short rule (show_rule) with one example and a memory trick; a table of forms (show_table) when it helps; the new words (show_words); three or four short questions; three sentences of the student\'s own.',
-  practice: () => 'Exercises that get harder, one show_task each: choose the form, finish the sentence, translate from Russian, find the mistake, a short text to write, a sentence of their own. After an answer sometimes ask why.',
+  practice: () => 'Exercises that get harder; the app brings each of them. In between, sentences of the student\'s own about their life. After an answer sometimes ask why.',
   speaking: () => 'A conversation or a role-play on today\'s topic in which the student uses the new grammar and words.',
   mend: () => 'Look back at the talk: take the two or three mistakes that matter most (mark_mistake) and one or two places where a phrase could sound more natural. Say the better version, explain in one sentence why, and let the student say it again in a new sentence of their own.',
   wrapup: () => 'The end of the lesson: two or three quick questions on the main points of today, one at a time. Then the app gives you the words for the summary and the homework; after that call finish_lesson and say goodbye.'

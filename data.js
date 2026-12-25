@@ -194,6 +194,8 @@ function cleanTasks(list) {
 }
 function cleanPack(j) {
   if (!j || typeof j !== 'object') return null;
+  // a lesson written beforehand by people (plays.js on the server) is taken as it stands
+  if (j.play) return j;
   const s = (v, n = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n), a = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
   const r = j.rule && typeof j.rule === 'object' ? j.rule : {};
   const rule = { title: s(r.title, 80), lines: a(r.lines, 5).map(x => s(x, 220)).filter(Boolean), example: s(r.example, 220), hook: s(r.hook, 160) };
