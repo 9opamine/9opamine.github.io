@@ -900,7 +900,7 @@ const MSG = {
   // another way each time: the same question asked again helps nobody. n: how often this student has gone silent
   silent: (s, n = 1) => `[The student has been silent for ${s} seconds. ${['Help gently: ask the same in simpler words, in Russian, and give the beginning of the answer.', 'Do not repeat the question: offer two ready answers to choose from, and let them say one.', 'Ask something that takes one word, about themselves, in Russian; then make one English sentence of it for them to repeat.', 'Say the answer yourself, kindly, let them only repeat it, and go on to something easier and livelier.'][(n - 1) % 4]} Never say your last sentence again.]`,
   short: '[Three answers of one word in a row: open questions do not work now. Do not ask «why» and do not ask for a long sentence. Offer a choice of two whole sentences and let them say the one that is true for them, or begin a sentence and let them finish it. Take something of their own life, with light humour.]',
-  slip: x => `Earlier the student said «${x.said}» and it was not put right: it is «${x.correct}» (${x.note}). Say so in one short sentence, kindly, without asking to repeat it, and go straight on.`,
+  slip: (...a) => `Earlier the student said ${a.map(x => `«${x.said}»: it is «${x.correct}» (${x.note})`).join('; and ')}. It was not put right. Say the right ${a.length > 1 ? 'sentences' : 'sentence'} aloud in one short phrase, kindly, without asking to repeat, and go straight on.`,
   translate: x => `[The student asks for a Russian translation of your line: «${x}». Translate it briefly and go on.]`
 };
 
@@ -1205,7 +1205,21 @@ function settle(L, t) {
 // teacher puts it right with the next answer; in a role-play it waits for the look back
 const slipKey = m => norm(m.said).split(' ').filter(w => w.length > 1);
 const sameSlip = (a, b) => { const x = slipKey(a), y = new Set(slipKey(b)); return x.length > 0 && x.filter(w => y.has(w)).length / Math.min(x.length, y.size || 1) >= 0.6; };
+// Two mistakes in a row: the second one is not lost, it waits for the next answer. Two at a time at most, and nothing older than a minute and a half
+function slipTell(L) {
+  const now = Date.now(), left = (L.slipLeft || []).filter(x => now - x.at < 90000);
+  L.slipLeft = left;
+  if (!left.length || L.roleAt && !L.roleDone || L.finishing || L.ending || now - (L.slipAt || 0) < 12000) return;
+  L.slipAt = now;
+  L.notesTo.push(MSG.slip(...left.splice(0, 2).map(x => x.y)));
+}
 function slipWatch(L, t) {
+  slipLook(L, t);
+  // what the teacher has put right meanwhile is not said again
+  if (t.text && L.slipLeft) { const told = ` ${norm(t.text)} `; L.slipLeft = L.slipLeft.filter(x => !told.includes(` ${norm(x.y.good)} `)); }
+  slipTell(L);
+}
+function slipLook(L, t) {
   const e = lastS(L);
   if (!e || e.slips || !t.text || e.card || L.trial && !L.pack || e.at > Date.now()) return;
   e.slips = true;
@@ -1214,7 +1228,7 @@ function slipWatch(L, t) {
     const old = L.mistakes.some(m => sameSlip(m, y));
     const bad = new Set(norm(y.bad).split(' ')), fresh = norm(y.good).split(' ').filter(w => !bad.has(w)), done = fresh.length ? fresh.every(w => told.includes(` ${w} `)) : told.includes(` ${norm(y.good)} `);
     // the same kind of mistake once more: it is not written down twice, but the teacher does not let it pass either
-    if (old) { if (!done && !role && !L.finishing && !L.ending && !fixedOtherwise(t.text, y.bad, y.said) && Date.now() - (L.slipAt || 0) > 20000) { L.slipAt = Date.now(); L.notesTo.push(MSG.slip(y)); } continue; }
+    if (old) { if (!done && !role && !fixedOtherwise(t.text, y.bad, y.said)) (L.slipLeft = L.slipLeft || []).push({ y, at: Date.now() }); continue; }
     // the teacher has put it right in another way («I am work» → «I work»): a second version would only confuse. What the teacher has said is written down
     const own = !done && fixedOtherwise(t.text, y.bad, y.said);
     if (own) {
@@ -1223,7 +1237,7 @@ function slipWatch(L, t) {
     }
     L.mistakes.push({ said: y.said, correct: y.correct, note: y.note, app: 1, ...(e.w ? { w: 1 } : {}) });
     noteFixes(L);
-    if (!done && !role && !L.finishing && !L.ending && Date.now() - (L.slipAt || 0) > 20000) { L.slipAt = Date.now(); L.notesTo.push(MSG.slip(y)); }
+    if (!done && !role) (L.slipLeft = L.slipLeft || []).push({ y, at: Date.now() });
   }
 }
 const FIXING = /(?:нужно|надо|лучше|правильн\S*|правильнее)[^.!?]{0,30}["«“']|(?:скажи|говорим|мы говорим|только)[^.!?]{0,25}["«“']|не забудь|нуж(?:ен|на|на форма|ны)|\b(?:we say|say|should be|it's better to say|better)\b[^.!?]{0,12}["«“':]/i;
