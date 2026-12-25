@@ -179,7 +179,7 @@ const PACE = {
 };
 const FIX_WHAT = {
   soft: 'Correct only the mistakes that make the student hard to understand or break today\'s rule, and kindly; the others go without a word.',
-  even: 'Correct every mistake in grammar and every wrong word, kindly, one or two in an answer, the most important first. Never praise a sentence with a mistake in it as if it were right: say what was good, then put it right. Only slips of sound and style pass.',
+  even: 'Correct every mistake in grammar and every wrong word, kindly, one or two in an answer, the most important first. Never praise a sentence with a mistake in it as if it were right: say what was good, then put it right. A question to you counts too: answer it in a few words, then show how to ask it, «What does unwind mean?». Only slips of sound and style pass.',
   firm: 'Correct every mistake, kindly, the small ones too: an article, an ending, a preposition, the order of words.'
 };
 const FIX_WHEN = {
