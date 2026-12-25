@@ -55,7 +55,7 @@ const Pay = {
     // the card is typed on the page of Stripe; nothing else is opened from here
     if (r.url) { let u = null; try { u = new URL(r.url); } catch {} if (!u || u.origin !== 'https://checkout.stripe.com') return this.fail(''); try { sessionStorage.setItem('live.paid', String(Date.now())); } catch {} return void location.assign(u.href); }
     // the last payment was found only now: it is shown, and nothing is sold once more
-    if (r.err === 'have') { await Acc.sync(); const x = this.news(); return x ? Won.win(x) : void (Cab.s === 'pay' && renewPage()); }
+    if (r.err === 'have') { hideVeil(); await Acc.sync(); const x = this.news(); return x ? Won.win(x) : void (Cab.s === 'pay' && renewPage()); }
     if (r.test) { this.ask = r.test; const x = this.plan(); return void openVeil(sheet('dialog', 'Пробная касса', `Здесь деньги не\u00a0списываются. На\u00a0этом месте откроется страница банка: ${this.money(x.cost)}.`, '<button class="btn wide" type="button" data-act="pay-yes">Оплата прошла</button><button class="btn glass wide" type="button" data-act="pay-no">Банк отказал</button>')); }
     this.fail(r.err);
   },
@@ -156,7 +156,7 @@ const Pay = {
       : { net: ['Нет соединения', 'Проверь интернет и\u00a0попробуй ещё раз.'], bank: ['Вернуть не\u00a0получилось', 'Уроки остались на\u00a0счёте. Попробуй завтра или напиши\u00a0нам.'], late: ['Прошло больше 14\u00a0дней', 'Напиши\u00a0нам, и\u00a0мы разберёмся.'], none: ['Возвращать нечего', 'Все уроки этой покупки уже пройдены или возвращены.'] }[r.err] || ['Не\u00a0получилось', 'Уроки остались на\u00a0счёте. Попробуй ещё раз через минуту.'];
     openVeil(sheet('alertdialog', h, a, '<button class="btn wide" type="button" data-act="sheet-close">Понятно</button>'));
   },
-  plan() { const l = this.me.offer; return l.find(x => x.id === this.pick) || l[0]; },
+  plan() { const l = this.me.offer; return l.find(x => x.id === this.pick) || l[1] || l[0]; },
 
   // Closed again: the server gives nothing of it out any more, and what lies in this browser goes too. It is all kept there, and it
   // refuses to delete or change what a closed page does not see; after a payment it sends everything anew
@@ -185,39 +185,76 @@ const Pay = {
 const LESSONS = n => nWord(n, 'урок', 'урока', 'уроков');
 const LOCKED = ['lock', c => { c.scale(7, 7); c.translate(-12, -12); c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.roundRect(5.6, 10.6, 12.8, 9.2, 2.6); c.fill(); c.lineWidth = 2.5; c.beginPath(); c.moveTo(8.3, 11); c.lineTo(8.3, 8.4); c.arc(12, 8.4, 3.7, Math.PI, 0); c.lineTo(15.7, 11); c.stroke(); }, ''];
 
+// The number of the lessons as a thing of glass
+const PACK_SIGN = n => ['n' + n, c => { c.font = `500 ${n > 9 ? 150 : 190}px Studella`; c.letterSpacing = '-8px'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; const m = c.measureText(n); c.fillText(n, -3, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); }, String(n)];
+
 // The page of the lessons that are paid for: what there is on the light, what can be taken beside it
 const Till = {
   name: 'Оплата', of: 'me', at: '',
   start() { Pay.yes = false; },
-  open() { const y = $('#py-yes'); if (y) y.addEventListener('change', () => { Pay.yes = y.checked; y.closest('.py-y').classList.remove('ask'); }); },
   light() {
     const p = Pay.me;
     if (!p) return { h: 'Уроки', show: 'ball', b: [] };
-    // on a phone the light itself is the price tag: how many, how much, and the row to choose from under it
-    if (!Cab.wide) { const x = Pay.plan(); return { h: `${x.n} ${LESSONS(x.n)}|${Pay.money(x.cost)}`, a: `${Pay.money(x.cost / x.n)} за\u00a0урок${p.left ? `. На\u00a0счёте ещё ${p.left}` : ''}`, show: 'ball', b: [] }; }
-    const go = [{ x: 'Начать урок', act: 'start' }];
-    if (p.left) return { h: `${p.left === 1 ? 'Остался' : 'Осталось'}|${p.left} ${LESSONS(p.left)}`, show: 'ball', b: go };
-    return { h: p.had ? 'Продолжим|заниматься?' : 'Выбери,|сколько уроков', a: !p.had ? `${Pay.money(p.offer[0].cost / p.offer[0].n)} за\u00a0урок` : p.tail ? `Задания и\u00a0словарь открыты до\u00a0${payDay(p.tail)}` : 'Прогресс, слова и\u00a0задания сохранены', show: 'ball' };
+    const x = Pay.plan(), each = `${Pay.money(x.cost / x.n)} за\u00a0урок`, a = `${each}${p.left ? `, на\u00a0счёте ещё\u00a0${p.left}` : ''}`;
+    // one thing shines on the page: what is chosen, and its price. On a computer it is the light itself, on a phone the card in the middle
+    if (Cab.wide) return { h: `${x.n} ${LESSONS(x.n)}|${Pay.money(x.cost)}`, a, show: 'glass', glass: PACK_SIGN(x.n), fit: 1.3, b: [] };
+    return { h: this.say(p), a, show: 'none', b: [] };
   },
+  say: p => p.had ? 'Продолжим|говорить?' : 'Хватит молчать|по-английски',
+  // a phone: the cards go sideways, and the one in the middle is the one that is taken
   laid() {
-    this.close();
-    const p = Pay.me, x = p && Pay.plan();
-    if (!p || Cab.wide) return;
-    $('#cb-p').insertAdjacentHTML('beforeend', `<div class="py-w"><div class="en-s" role="radiogroup" aria-label="Сколько уроков" style="--n:${p.offer.length};--i:${p.offer.indexOf(x)}"><b aria-hidden="true"></b>${p.offer.map(o => `<button type="button" role="radio" aria-checked="${o === x}" aria-label="${o.n} ${LESSONS(o.n)}, ${Pay.money(o.cost)}" data-act="pay-pick" data-v="${o.id}">${o.n}</button>`).join('')}</div></div>`);
+    const box = $('.py-l');
+    if (!box || Cab.wide) return;
+    const l = [...box.children], to = (x, smooth) => box.scrollTo({ left: x.offsetLeft + x.offsetWidth / 2 - box.clientWidth / 2, behavior: smooth && !calmNow ? 'smooth' : 'instant' });
+    let wait = 0;
+    const look = () => {
+      wait = 0;
+      const m = box.scrollLeft + box.clientWidth / 2;
+      let best = null, far = 1e9;
+      for (const x of l) { const d = (x.offsetLeft + x.offsetWidth / 2 - m) / x.offsetWidth; x.style.setProperty('--d', Math.max(-1, Math.min(1, d)).toFixed(3)); if (Math.abs(d) < far) { far = Math.abs(d); best = x; } }
+      if (best && best.dataset.v !== Pay.plan().id) this.take(best.dataset.v);
+    };
+    to(l.find(x => x.dataset.v === Pay.plan().id) || l[0]); look();
+    box.addEventListener('scroll', () => { wait = wait || requestAnimationFrame(look); }, { passive: true });
+    this.to = v => to(l.find(x => x.dataset.v === v), true);
   },
-  close() { for (const e of document.querySelectorAll('.py-w')) e.remove(); },
+  to: null,
+  take(v) {
+    Pay.pick = v;
+    const x = Pay.plan();
+    for (const o of document.querySelectorAll('#py [data-act=pay-pick]')) o.setAttribute('aria-checked', String(o.dataset.v === x.id));
+    for (const b of document.querySelectorAll('.py-go>span')) b.textContent = `Взять ${x.n} ${LESSONS(x.n)}`;
+    if (Cab.wide) Cab.paint();
+  },
   html() {
     const p = Pay.me;
     if (!p) return '';
-    const x = Pay.plan(), months = `${p.term}\u00a0${nWord(p.term, 'месяц', 'месяца', 'месяцев')}`;
-    const yes = `<label class="py-y"><input type="checkbox" id="py-yes"${Pay.yes ? ' checked' : ''}><i aria-hidden="true">${IC.check}</i><span><b>Хочу начать сразу</b>14\u00a0дней можно вернуть деньги за\u00a0непройденные уроки, пройденный стоит ${Pay.money(x.cost / x.n)}. Через ${months} остаток сгорит без возврата денег. <a href="#terms">Условия</a></span></label>
-      <button class="en-go" id="py-go" type="button" data-act="pay-go"><span>Оплатить ${Pay.money(x.cost)}</span><i>${IC.arrow}</i></button>`;
-    if (!Cab.wide) return `<div class="py" id="py">${yes}<p class="py-p">Один платёж, это не\u00a0подписка. Карту вводишь на\u00a0странице Stripe</p></div>`;
-    const card = o => `<button class="py-o" type="button" role="radio" aria-checked="${o === x}" data-act="pay-pick" data-v="${o.id}"><span class="py-n">${o.n} ${LESSONS(o.n)}</span><b class="py-c">${Pay.money(o.cost)}</b></button>`;
-    return `<div class="py" id="py"><div class="py-l" role="radiogroup" aria-label="Сколько уроков">${p.offer.map(card).join('')}</div>
-      ${yes}
-      <p class="py-p">${Pay.money(x.cost / x.n)} за\u00a0урок в\u00a0любом пакете. Спишется один раз, это не\u00a0подписка. Что не\u00a0пройдено за\u00a0${months}, сгорает без возврата денег, мы напомним письмом заранее. Задания и\u00a0словарь открыты ещё 30\u00a0дней после последнего. Карту вводишь на\u00a0странице Stripe, к\u00a0нам она не\u00a0попадает.</p>
-      <ul class="py-u">${['50\u00a0минут разговора один на\u00a0один', 'Домашнее задание с\u00a0проверкой', 'Словарь, повторение и\u00a0статистика'].map(t => `<li>${IC.check}<span>${t}</span></li>`).join('')}</ul></div>`;
+    const x = Pay.plan(), [h1, h2] = this.say(p).split('|');
+    const card = o => `<button class="py-o" type="button" role="radio" aria-checked="${o === x}" aria-label="${o.n} ${LESSONS(o.n)}, ${Pay.money(o.cost)}" data-act="pay-pick" data-v="${o.id}">${Cab.wide ? '' : `<i class="py-0" aria-hidden="true">${o.n}</i><img src="img/card/n${o.n}.webp" alt="" width="660" height="991" decoding="async">`}<span class="py-n">${Cab.wide ? `${o.n} ` : ''}${LESSONS(o.n)}</span><b class="py-c">${Pay.money(o.cost)}</b></button>`;
+    const go = `<button class="en-go py-go" type="button" data-act="pay-take"><span>Взять ${x.n} ${LESSONS(x.n)}</span><i>${IC.arrow}</i></button>`;
+    const gets = [
+      ['<b>50</b> минут', 'Говорите только вы двое', 'Живой разговор голосом, один на\u00a0один. Ни\u00a0группы, ни\u00a0чужих глаз.'],
+      ['<span lang="en">I <s>go</s> <em>went</em> home</span>', 'Ошибку слышат сразу', 'Преподаватель поправит и\u00a0даст сказать ещё раз, уже как надо.'],
+      ['<span lang="en">to figure out</span>', 'Слова не\u00a0уходят по-английски', 'Они остаются в\u00a0твоём словаре и\u00a0возвращаются, когда почти забыты.'],
+      ['<span lang="en">She <u></u> to work</span>', 'Домашнее по\u00a0твоим ошибкам', 'Собрано из\u00a0того, на\u00a0чём споткнулся сегодня. И\u00a0проверено.'],
+      ['<b>24/7</b>', 'Урок, когда удобно тебе', 'Преподаватель – ИИ. Он не\u00a0занят, не\u00a0спит и\u00a0помнит, о\u00a0чём вы говорили.']
+    ];
+    return `<div class="py" id="py">${Cab.wide ? `<h2 class="py-h">${h1}<b>${h2}</b></h2>` : ''}<div class="py-l" role="radiogroup" aria-label="Сколько уроков">${p.offer.map(card).join('')}</div>
+      ${Cab.wide ? '' : `<div class="py-d" aria-hidden="true">${p.offer.map(o => `<button type="button" tabindex="-1" aria-checked="${o === x}" data-act="pay-pick" data-v="${o.id}">${o.n}</button>`).join('')}</div>`}
+      ${go}
+      <ul class="py-g">${gets.map(([v, h, t]) => `<li><p class="py-v" aria-hidden="true">${v}</p><div><h3>${h}</h3><p>${t}</p></div></li>`).join('')}</ul></div>`;
+  },
+  // The last step before the page of Stripe: what is taken, till when it can be given back, till when it lasts. It is agreed to here
+  ask() {
+    const p = Pay.me, x = Pay.plan(), d = new Date(), k = d.getDate(), back = Date.now() + 14 * 864e5;
+    d.setDate(1); d.setMonth(d.getMonth() + p.term); d.setDate(Math.min(k, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+    const row = (a, b) => `<li><span>${a}</span><span>${b}</span></li>`;
+    openVeil(`<div class="sheet py-s" role="dialog" aria-modal="true" aria-labelledby="shh"><button class="ib" type="button" data-act="sheet-close" aria-label="Закрыть">${IC.x}</button><h3 id="shh">${x.n} ${LESSONS(x.n)}<b>${Pay.money(x.cost)}</b></h3>
+      <ul>${row('Один урок', `50\u00a0минут, ${Pay.money(x.cost / x.n)}`)}${row('Платёж', 'Разовый, без\u00a0подписки')}${row('Передумаешь', `До\u00a0${payDay(back)} вернём за\u00a0непройденные`)}${row('Срок', `До\u00a0${payDay(d.getTime())}. Потом сгорят без\u00a0возврата денег`)}</ul>
+      <label class="py-y"><input type="checkbox" id="py-yes"${Pay.yes ? ' checked' : ''}><i aria-hidden="true">${IC.check}</i><span>Начинаю сразу, <a href="#terms">условия</a> подходят</span></label>
+      <button class="en-go" id="py-go" type="button" data-act="pay-go"><span>Оплатить ${Pay.money(x.cost)}</span><i>${IC.arrow}</i></button></div>`);
+    const y = $('#py-yes');
+    y.addEventListener('change', () => { Pay.yes = y.checked; y.closest('.py-y').classList.remove('ask'); });
   }
 };
 
@@ -263,7 +300,8 @@ Object.assign(LAND, {
   'pay-list'() { Pay.bills(); },
   'pay-undo'(b, v) { Pay.undo(v); },
   'pay-undo-yes'(b, v) { Pay.giveBack(b, v); },
-  'pay-pick'(b, v) { Pay.pick = v; const x = Pay.plan(); const l = [...b.parentElement.querySelectorAll('button')]; for (const o of l) o.setAttribute('aria-checked', String(o === b)); b.parentElement.style.setProperty('--i', l.indexOf(b)); if (!Cab.wide) Cab.paint(); swapText($('#py-go').firstElementChild, `Оплатить ${Pay.money(x.cost)}`); },
+  'pay-pick'(b, v) { Cab.wide || !Till.to ? Till.take(v) : Till.to(v); },
+  'pay-take'() { Till.ask(); },
   'pay-go'(b) { Pay.go(b); },
   'pay-yes'(b) { b.disabled = true; Pay.done(); },
   'pay-no'() { Pay.fail(''); },

@@ -588,7 +588,7 @@ const Cab = {
     const g = this.glow, box = $('.cab'), c = $('#cb-light'), m = $('#cb-m');
     if (!box || !c) return;
     // on a phone the card on top makes room for the picture of the student in its corner. Not a round one, and not one that stands in the list
-    const cut = !this.wide && $('#cb-p').parentElement === box && !(this.s === 'work' && !this.full);
+    const cut = !this.wide && this.s !== 'pay' && $('#cb-p').parentElement === box && !(this.s === 'work' && !this.full);
     box.toggleAttribute('data-cut', cut);
     // the sign over that card is white, on the bare page it is black
     if (!this.wide) Lit.over($('.cb-z'), cut);
