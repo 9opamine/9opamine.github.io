@@ -92,10 +92,10 @@ It's [worth|cost|price] trying, even if we fail.=Стоит попробоват
 ! Whatever – что бы ни, wherever – где бы ни, however + прилагательное – как бы ни: however hard it is.
 [Whatever|What|However] you do, don't open that door.=Делай что угодно, только не открывай эту дверь.
 [However|How|Whatever] hard it is, she never gives up.=Как бы трудно ни было, она никогда не сдаётся.
-I'll find you, [wherever|whatever|whoever] you are.=Найду тебя где угодно.
+I'll find you, [wherever|whatever|whichever] you go.=Найду тебя где угодно.
 No [matter|mind|problem] what they say, trust yourself.=Что бы они ни говорили, верь себе.
 [Whoever|Who|Whatever] broke the window has to pay for it.=Кто бы ни разбил окно, ему придётся за это заплатить.
-Come [whenever|however|whoever] you like. We're always at home.=Приходи когда захочешь. Мы всегда дома.
+Come [whenever|whatever|whoever] you like. We're always at home.=Приходи когда захочешь. Мы всегда дома.
 There are two buses. Take [whichever|however|whoever] comes first.=Есть два автобуса. Садись на тот, что придёт первым.
 No matter [how|what|that] much he earns, it's never enough.=Сколько бы он ни зарабатывал, ему всегда мало.
 @seem
@@ -147,11 +147,11 @@ I can [hardly|hard|quite] hear you. Could you speak up?=Тебя почти не
 The exam was [absolutely|very|slightly] impossible. Nobody passed.=Экзамен был абсолютно невозможный. Никто не сдал.
 She's [just|even|quite] left. If you run, you'll catch her.=Она только что ушла. Если побежишь, догонишь.
 He's [a bit|absolutely|a bit of] tired, but he can still drive.=Он немного устал, но водить ещё может.
-It's not [even|only|quite] ten o'clock, and you're already hungry again!=Ещё даже нет десяти, а ты уже опять хочешь есть!
+It's not [even|only|hardly] ten o'clock, and you're already hungry again!=Ещё даже нет десяти, а ты уже опять хочешь есть!
 @seminar
 ! Опирайся на чужую мысль: Building on what she said. Спорь с идеей, а не с человеком: I see it differently.
 Building [on|at|over] what Maria said, I'd add one thing.=В продолжение слов Марии добавлю одно.
-Could I come [in|up|at] here for a moment?=Можно мне сейчас вставить слово?
+Could I come [in|at|of] here for a moment?=Можно мне сейчас вставить слово?
 What evidence is there [for|to|at] that claim?=Какие есть доказательства этого утверждения?
 I see it slightly [differently|different|difference].=Мне это видится немного по-другому.
 According [to|with|for] the author, cities will keep growing.=По словам автора, города будут расти и дальше.
@@ -164,7 +164,7 @@ As you can see [from|off|of] the chart, the trend is clear.=Как видно и
 This slide [shows|is showing us of|tells] how sales changed over ten years.=На этом слайде видно, как продажи менялись за десять лет.
 We carried [out|on out|over] a survey of 200 students.=Мы провели опрос 200 студентов.
 Our results [suggest|are suggest|suggest to] that sleep matters more than diet.=Наши результаты говорят о том, что сон важнее питания.
-Let's [turn|turn over|get] to the next question.=Перейдём к следующему вопросу.
+Let's [turn|turn over|turning] to the next question.=Перейдём к следующему вопросу.
 Sales went up [by|on|at] ten per cent.=Продажи выросли на десять процентов.
 In [conclusion|the conclude|concluding of], small changes can make a big difference.=В заключение: небольшие изменения могут многое изменить.
 What does this mean [in practice|on practice|by practice]?=Что это значит на практике?
@@ -254,16 +254,16 @@ Money can't buy time, or [can|does|is] it?=Деньги не купят врем
 We can't [afford|allow|permit] a new car this year. It's too expensive.=Новая машина в этом году нам не по карману. Это слишком дорого.
 She spends a lot of money [on|for|at] travelling.=Она тратит много денег на путешествия.
 They're saving [up|on|off] for a house.=Они копят на дом.
-He owes me fifty euros. He [borrowed|lent|spent] it last month.=Он должен мне пятьдесят евро. Он занял их в прошлом месяце.
+He owes me fifty euros. He [borrowed|lent|paid] it last month.=Он должен мне пятьдесят евро. Он занял их в прошлом месяце.
 Would you be happier if you [earned|earn|would earn] twice as much?=Вы были бы счастливее, если бы зарабатывали вдвое больше?
 We're in [debt|depth|doubt]: we owe the bank thousands.=Мы в долгах: мы должны банку тысячи.
 That coat was a real [bargain|expense|loss]. It cost only ten euros!=Это пальто – настоящая находка. Всего десять евро!
 @tech2
 ! Зависеть от – dependent on. Избавиться от привычки – give up. Обойтись без – do without.
 We've become far too dependent [on|from|of] our phones.=Мы стали слишком зависимы от телефонов.
-I couldn't [do|make|go on] without the internet for a week.=Мне и недели не прожить без интернета.
+I couldn't [do|make|take] without the internet for a week.=Мне и недели не прожить без интернета.
 The app keeps [crashing|to crash|crash]. I have to restart it all the time.=Приложение постоянно вылетает. Всё время приходится его перезапускать.
-Are you [worried|worrying|worry] about your privacy?=Вас беспокоит, что о вас знают в сети?
+Are you [worried|worry|worries] about your privacy?=Вас беспокоит, что о вас знают в сети?
 My phone has run out of [battery|electric|charging]. Do you have a charger?=У меня сел телефон. Есть зарядка?
 Children are [addicted|additional|adding] to these games. They can't stop playing.=Дети зависимы от этих игр. Они не могут остановиться.
 Robots will never [replace|displace of|instead] teachers completely.=Роботы никогда полностью не заменят учителей.

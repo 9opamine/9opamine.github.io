@@ -20,7 +20,7 @@ We went ahead on the [assumption|assume|consumption] that they would pay.=Мы �
 If that premise is false, then it [follows|goes after|results] that the conclusion is false too.=Если эта посылка неверна, то отсюда следует, что неверен и вывод.
 @complement
 ! Consider him a genius, regard it as a mistake, find it hard to believe – it здесь обязательно.
-I find [it hard|hard|that hard] to believe.=Мне трудно в это поверить.
+I find [it hard|hard|hard it] to believe that nobody noticed.=Мне трудно поверить, что никто не заметил.
 She is widely regarded [as|like|for] the best in her field.=Многие считают её лучшей в своей области.
 We take it for [granted|grant|granting] that water comes out of the tap.=Мы принимаем как должное, что из крана течёт вода.
 He made [it clear|clear it|this clearly] that he wouldn't resign.=Он ясно дал понять, что не уйдёт в отставку.
@@ -38,16 +38,6 @@ There are two problems. The first is cost; the [second|two|secondly] is time.=Е
 Prices doubled in a year. As a [result|consequence of|cause], many families moved away.=За год цены удвоились. В результате многие семьи уехали.
 The museum opened in 1890. [It was|There was|It has] designed by a local architect.=Музей открылся в 1890 году. Его спроектировал местный архитектор.
 Many people work from home now. This [shift|shifting of|shifted] has changed our cities.=Многие теперь работают из дома. Этот сдвиг изменил наши города.
-@punct
-! Перед that запятой нет: I know that he's right. Два предложения не соединяют запятой: нужны so, and или точка с запятой.
-I [know that he|know, that he|know that, he] is right.=Я знаю, что он прав.
-The plan is [simple: we|simple we|simple, we] wait.=План прост: ждём.
-It's [late, so we|late, we|late we] should go.=Уже поздно, так что нам пора.
-My [brother, who lives in Rome,|brother who lives, in Rome,|brother, who lives in Rome] is a chef.=Мой брат, который живёт в Риме, – шеф-повар.
-The company has lost [its|it's|its'] licence.=Компания лишилась лицензии.
-The [children's|childrens'|childrens] toys were everywhere.=Детские игрушки были повсюду.
-She loves [it; he|it, he|it he] hates it.=Она это обожает, он это ненавидит.
-[However, the|However the|How ever, the] results were poor.=Однако результаты были слабыми.
 @np-expand
 ! Больше смысла в одной фразе: a plan to cut costs, the first to arrive, those present – присутствующие.
 [Those present|Present those|The presents] agreed to the plan.=Присутствующие согласились с планом.
@@ -55,7 +45,7 @@ She was the first woman [to win|winning|won] the prize.=Она первой из
 His decision [to move|of move|moving to] surprised everyone.=Его решение переехать всех удивило.
 The people [involved|involving|involve] have apologised.=Причастные к этому люди извинились.
 Her ability [to listen|of listen|listening of] makes her a great leader.=Умение слушать делает её отличным руководителем.
-Dr Lee, [a leading expert|leading expert|she's a leading expert] on sleep, will speak first.=Первой выступит доктор Ли, ведущий эксперт по сну.
+Dr Lee, [a leading expert|a leader expert|she's a leading expert] on sleep, will speak first.=Первой выступит доктор Ли, ведущий эксперт по сну.
 Anyone [wishing|wished|wishes] to leave early should tell the teacher.=Всем, кто хочет уйти раньше, следует сказать преподавателю.
 Their failure [to respond|of respond|responding] cost them the contract.=То, что они не ответили, стоило им контракта.
 @compare2
@@ -83,7 +73,7 @@ He [shot down|shot up|fired out] every idea I suggested, so I stopped trying.=О
 That's a [false choice|falsely choice|choice of false]. We can do both.=Это ложный выбор. Можно сделать и то и другое.
 You're attacking the person, not the [argument|arguing|quarrel].=Вы нападаете на человека, а не на довод.
 Just because it's popular doesn't [mean|matter|mind] it's true.=Популярность ещё не значит, что это правда.
-It's a slippery [slope|slip|road]: one exception, and soon there are no rules.=Это скользкая дорожка: одно исключение – и скоро никаких правил.
+It's a slippery [slope|slip|slide]: one exception, and soon there are no rules.=Это скользкая дорожка: одно исключение – и скоро никаких правил.
 That simply doesn't [follow|go after|come after].=Одно из другого просто не следует.
 You can't judge a whole country [by|on the|from of] one person.=Нельзя судить о целой стране по одному человеку.
 That's not what I said. Please don't [twist|turn over|bend down] my words.=Это не мои слова. Не искажайте их, пожалуйста.
@@ -93,7 +83,7 @@ Two events happened together. That doesn't prove that one [caused|reasoned|resul
 I'm writing on [behalf|half|name] of the residents.=Пишу от имени жителей.
 In [light|sight|lamp] of the new evidence, the case was reopened.=С учётом новых доказательств дело открыли заново.
 He built his career at the [expense|expensive|price tag] of his health.=Он построил карьеру ценой здоровья.
-With [regard|regards|regarding] to your question, the answer is no.=Что касается вашего вопроса, ответ – нет.
+With [regard|regarded|regarding] to your question, the answer is no.=Что касается вашего вопроса, ответ – нет.
 The design is in [keeping|keep|holding] with the style of the area.=Проект выдержан в стиле района.
 In the [absence|absent|away] of proof, he was released.=За отсутствием доказательств его отпустили.
 She resigned on the [grounds|floor|earth] that she had been treated unfairly.=Она уволилась на том основании, что с ней обошлись несправедливо.
@@ -162,7 +152,7 @@ He is thought [to be living|living|be living] somewhere in Spain now.=Счита
 ! Одна мысль на весь доклад: If you remember one thing… Представить человека – It's my pleasure to introduce.
 If you remember one thing from this talk, let it [be|is|to be] this.=Если запомните из доклада одно, пусть будет это.
 It's my pleasure [to introduce|introduce|of introduce] our next speaker.=С удовольствием представляю следующего докладчика.
-Let me [walk|go|step] you through our method.=Проведу вас по нашему методу шаг за шагом.
+Let me [walk|go|move] you through our method.=Проведу вас по нашему методу шаг за шагом.
 This figure [speaks|says|tells] for itself.=Эта цифра говорит сама за себя.
 Our findings have important [implications|imply|applicants] for schools.=Наши выводы многое значат для школ.
 The take-home [message|letter|homework] is simple: sleep more.=Главное, что стоит запомнить, просто: спите больше.
@@ -180,7 +170,7 @@ That's [where|what|who] our research comes in.=Вот тут и нужно на�
 Feel free [to take|taking|take] a copy of the paper.=Не стесняйтесь, берите копию статьи.
 @nego2
 ! Проверь, что поняли одно и то же: Let me make sure… Сохранить лицо – save face. Уступить – make a concession.
-Let me make [sure|sense|clear] we mean the same thing by «soon».=Давайте уточним, что каждый из нас понимает под «скоро».
+Let me make [sure|sense|truth] we mean the same thing by «soon».=Давайте уточним, что каждый из нас понимает под «скоро».
 We need a deal that lets both sides save [face|faces|head].=Нам нужна сделка, при которой обе стороны сохранят лицо.
 We're prepared to [make|do|give up to] a concession on price.=Мы готовы пойти на уступку в цене.
 If you order now, we [could offer|could to offer|offering] a discount.=Если вы закажете сейчас, мы могли бы предложить скидку.
@@ -233,7 +223,7 @@ Now try it [on your own|on your self|by your own].=Теперь попробуй
 We [missed|lost|failed] our target, and here is why.=Мы не достигли цели, и вот почему.
 Sales fell [short|shortly|small] of what we had expected.=Продажи не дотянули до наших ожиданий.
 We take full [responsibility|responsible|responsibly] for the mistake.=Мы полностью берём ответственность за ошибку на себя.
-In the second quarter we [lost|missed|lose] two major clients.=Во втором квартале мы потеряли двух крупных клиентов.
+In the second quarter we [lost|loose|losed] two major clients.=Во втором квартале мы потеряли двух крупных клиентов.
 What we learnt [from|by the|out] this is that speed isn't everything.=Мы вынесли из этого урок: скорость – ещё не всё.
 We expect to be back on [track|road|line of] by the autumn.=К осени мы рассчитываем вернуться в график.
 We'll have to cut [back|out of|in] on travel this year.=В этом году придётся сократить расходы на поездки.

@@ -222,7 +222,7 @@ C1.sceptic|hear|Подкаст скептика
 C1.complement|rule|Считать, назвать, оставить
 C1.med-read|read|Статья о здоровье
 C1.cohesion|rule|Старое – новое
-C1.punct|rule|Знаки, которые меняют смысл
+C1.punct|write|Знаки, которые меняют смысл
 C1.np-expand|rule|Больше смысла в одной фразе
 C1.compare2|rule|Сравнение с характером
 C1.metaphor|say|Время – деньги
