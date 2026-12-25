@@ -1211,8 +1211,10 @@ function slipWatch(L, t) {
   e.slips = true;
   const told = ` ${norm(t.text)} `, role = L.roleAt && !L.roleDone;
   for (const y of slipsIn(e.x)) {
-    if (L.mistakes.some(m => sameSlip(m, y))) continue;
+    const old = L.mistakes.some(m => sameSlip(m, y));
     const bad = new Set(norm(y.bad).split(' ')), fresh = norm(y.good).split(' ').filter(w => !bad.has(w)), done = fresh.length ? fresh.every(w => told.includes(` ${w} `)) : told.includes(` ${norm(y.good)} `);
+    // the same kind of mistake once more: it is not written down twice, but the teacher does not let it pass either
+    if (old) { if (!done && !role && !L.finishing && !L.ending && !fixedOtherwise(t.text, y.bad, y.said) && Date.now() - (L.slipAt || 0) > 20000) { L.slipAt = Date.now(); L.notesTo.push(MSG.slip(y)); } continue; }
     // the teacher has put it right in another way («I am work» → «I work»): a second version would only confuse. What the teacher has said is written down
     const own = !done && fixedOtherwise(t.text, y.bad, y.said);
     if (own) {
@@ -1221,7 +1223,7 @@ function slipWatch(L, t) {
     }
     L.mistakes.push({ said: y.said, correct: y.correct, note: y.note, app: 1, ...(e.w ? { w: 1 } : {}) });
     noteFixes(L);
-    if (!done && !role && !L.finishing && !L.ending && Date.now() - (L.slipAt || 0) > 30000) { L.slipAt = Date.now(); L.notesTo.push(MSG.slip(y)); }
+    if (!done && !role && !L.finishing && !L.ending && Date.now() - (L.slipAt || 0) > 20000) { L.slipAt = Date.now(); L.notesTo.push(MSG.slip(y)); }
   }
 }
 const FIXING = /(?:нужно|надо|лучше|правильн\S*|правильнее)[^.!?]{0,30}["«“']|(?:скажи|говорим|мы говорим|только)[^.!?]{0,25}["«“']|не забудь|нуж(?:ен|на|на форма|ны)|\b(?:we say|say|should be|it's better to say|better)\b[^.!?]{0,12}["«“':]/i;
@@ -1240,6 +1242,8 @@ const TOO_EASY = /скучно|слишком (?:легк|прост|элеме�
 // in an answer to a task the same words must be about the lesson itself, not a part of the answer
 const ABOUT_US = /\b(?:for me|my level|level|lesson|tasks?|exercises?|drills?|questions?|grammar)\b|для меня|уров(?:ень|ня)|задан|урок|упражнен/i;
 const TOO_HARD = /слишком (?:сложн|трудн)|\btoo (?:hard|difficult)\b|(?:дай|можно|давай)[^.?!]{0,20}(?:полегче|попроще)/i;
+// the warm-up and the review are for the student: one who asks to go past them does so, without a proof
+const GO_PAST = /\bskip\b|\b(?:move|jump|go) (?:straight |right |ahead |on )*to (?!the (?:shop|park|cinema|office)|work\b|bed\b)[^.?!]*\b(?:grammar|topic|new material|advanced|harder|practice|instead)\b|\breview is (?:\w+ )?(?:redundant|useless|unnecessary)|(?:пропусти|давай(?:те)? (?:сразу|без повтор)|(?:сразу|быстрее) к (?:делу|теме|новому)|повторени\S* не нужн|не (?:хочу|надо) повтор)/i;
 const HAD_IT = /(?:это|такое|такой|этот|вопрос|задани\S*|предложени\S*) (?:уже |только что )?(?:был[оаи]?|делали|разбирали|спрашивал\S*|говорил\S*)(?![а-яё])|(?:опять|снова) (?:то же|тот же|одно и то же|это же)|ты повторяешься|\byou(?:'ve| have)? (?:already|just) (?:asked|said|gave|did)|\bwe(?:'ve| have)? (?:already|just) (?:did|done|had|discussed)|\bthe same (?:task|question|sentence|exercise)\b|\byou (?:are |keep )?repeat/i;
 const NO_RU = /\b(?:stop|avoid|quit)\b[^.?!]{0,40}\brussian\b|\bno more russian\b|\bno russian(?: words)?(?:,? please)?\s*(?:[.!?,]|$)|\bwithout (?:any )?russian\b|\bdon'?t (?:mix|use|speak) [^.?!]{0,20}\brussian\b[^.?!]{0,12}\b(?:to|with) me\b|\b(?:speak|talk|explain)\b[^.?!]{0,25}\bonly (?:in )?english\b|\bonly (?:in )?english,? please\b|без русского|(?:говори|говорите|объясняй|объясняйте|давай|давайте)[^.?!]{0,20}только (?:по-английски|на английском)|не говорите? со мной по-русски/i;
 const RU_BACK = /\b(?:in|speak|use) russian(?:,? please)?\s*(?:[.!?]|$)|по-русски|на русском/i;
@@ -1253,6 +1257,10 @@ function moodOf(L, e, task) {
     else { L.enOnly = true; L.notesTo.push(EN_ONLY); }
   } else if (L.enOnly && !NO_RU.test(x) && RU_BACK.test(x)) L.enOnly = false;
   if (L.trial || L.stage === 'warmup' && w < 3) return;
+  if (!L.trial && !L.past && ['warmup', 'review'].includes(L.stage) && GO_PAST.test(x)) {
+    L.past = true;
+    L.notesTo.push(() => ['warmup', 'review'].includes(L.stage) && stageList(L).some(q => q[0] === 'new') ? `The student has asked to leave out the review, and so it is. Agree in two or three words, without defending it. ${stepOn(L, 'new')}` : '');
+  }
   if (HAD_IT.test(x)) { const it = L.on; if (isTask(it) && !answered(it) && it.k !== 'q') it.left = true; L.notesTo.push('The student is right: this was there already. No excuses: leave it and bring something new, about something else.'); }
   else if (TOO_EASY.test(x) && (!task || ABOUT_US.test(x))) {
     if (L.ease < 1) { setEase(L, L.ease + 1); L.notesTo.push(HARDER); } else if (Date.now() - (L.hardAt || 0) > 150000) { L.hardAt = Date.now(); L.notesTo.push(HARDEST); }
