@@ -1243,6 +1243,8 @@ const TOO_HARD = /слишком (?:сложн|трудн)|\btoo (?:hard|difficu
 const HAD_IT = /(?:это|такое|такой|этот|вопрос|задани\S*|предложени\S*) (?:уже |только что )?(?:был[оаи]?|делали|разбирали|спрашивал\S*|говорил\S*)(?![а-яё])|(?:опять|снова) (?:то же|тот же|одно и то же|это же)|ты повторяешься|\byou(?:'ve| have)? (?:already|just) (?:asked|said|gave|did)|\bwe(?:'ve| have)? (?:already|just) (?:did|done|had|discussed)|\bthe same (?:task|question|sentence|exercise)\b|\byou (?:are |keep )?repeat/i;
 const NO_RU = /\b(?:stop|avoid|quit)\b[^.?!]{0,40}\brussian\b|\bno more russian\b|\bno russian(?: words)?(?:,? please)?\s*(?:[.!?,]|$)|\bwithout (?:any )?russian\b|\bdon'?t (?:mix|use|speak) [^.?!]{0,20}\brussian\b[^.?!]{0,12}\b(?:to|with) me\b|\b(?:speak|talk|explain)\b[^.?!]{0,25}\bonly (?:in )?english\b|\bonly (?:in )?english,? please\b|без русского|(?:говори|говорите|объясняй|объясняйте|давай|давайте)[^.?!]{0,20}только (?:по-английски|на английском)|не говорите? со мной по-русски/i;
 const RU_BACK = /\b(?:in|speak|use) russian(?:,? please)?\s*(?:[.!?]|$)|по-русски|на русском/i;
+// a question or a wish said over a task is not an answer to it: its mistakes are looked at, too
+const ASKED_OVER = /^(?:(?:oh|ok|okay|and|but|so|sorry|teacher|yes|no|well)[ ,.!]+)*(?:(?:why|what|how|where|when|who|can (?:i|you)|could you)\b[^?]*\?|i want\b)/i;
 function moodOf(L, e, task) {
   const x = e.x, w = nEn(x) + (x.match(/[а-яё]{2,}/gi) || []).length;
   // a beginner gets more English, but not English alone: they would not follow
@@ -1392,7 +1394,7 @@ function studentSaid(L, u, x) {
   L.confused = 0;
   seen(L, true);
   // what a phrase was: an answer to a task and the words of a role say nothing about the student's own life
-  if (first) { const c = L.on, task = isTask(c) && !answered(c); if (!u.log.k) u.log.k = task ? 'answer to a task' : L.roleAt && !L.roleDone ? 'in a role-play' : ''; u.log.slips = task && !c.open; moodOf(L, u.log, task); }
+  if (first) { const c = L.on, task = isTask(c) && !answered(c); if (!u.log.k) u.log.k = task ? 'answer to a task' : L.roleAt && !L.roleDone ? 'in a role-play' : ''; u.log.slips = task && !c.open && !ASKED_OVER.test(u.log.x); moodOf(L, u.log, task); }
   if (heardWrong(L, u)) return paintCaps();
   if (first) autoCheck(L, u.full);
   // the phrase stopped in the middle: the teacher waits a little longer with the answer
