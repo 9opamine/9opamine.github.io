@@ -56,7 +56,8 @@ for (const x of all) {
 }
 for (const m of mods) if (m.list.length < 6 || m.list.length > 8) warn.push(`${m.l}#${m.n}: ${m.list.length} lessons`);
 // way: core = everybody, aim = only if the aim of the student matches
-for (const x of all) x.way = x.rule || x.kind || x.use.includes('c') ? 'core' : 'aim';
+const BASIC = ['A2.clinic', 'A2.city', 'A2.return', 'A2.phone', 'A2.study', 'A2.house-rules'];
+for (const x of all) x.way = x.rule || x.kind || x.l === 'A1' || BASIC.includes(x.key) || !x.use || x.use.includes('c') || x.use.length > 3 ? 'core' : 'aim';
 // back: rules to bring back in the warm-up, further and further away, and the same rule one level lower
 const rules = all.filter(x => x.rule);
 for (const x of all) {
