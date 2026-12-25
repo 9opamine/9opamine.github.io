@@ -79,7 +79,10 @@ for (const v in used) { if (!words[v]) bad.push(`new set without words: ${v} (${
 for (const v in words) if (!used[v]) warn.push('set not used ' + v);
 // output
 fs.mkdirSync(path.join(dir, 'out'), { recursive: true });
-for (const l of LV) fs.writeFileSync(path.join(dir, 'out', l + '.txt'), mods.filter(m => m.l === l).map(m => `# ${m.t}\n` + m.list.map(x => [x.id, x.t, x.rule, x.g, x.v, x.say, x.can, x.use, x.kind, x.err, x.back.join(' '), x.role, x.way].join('|')).join('\n')).join('\n') + '\n');
+const NAMES = Object.fromEntries(fs.readFileSync(path.join(dir, 'names.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => [l.split('|')[0], l.split('|')[1].split(' ')]));
+for (const l in NAMES) if (NAMES[l].length !== mods.filter(m => m.l === l).length || new Set(NAMES[l]).size !== NAMES[l].length) throw Error('names of modules ' + l);
+const named = m => NAMES[m.l] ? ' | ' + NAMES[m.l][mods.filter(x => x.l === m.l).indexOf(m)] : '';
+for (const l of LV) fs.writeFileSync(path.join(dir, 'out', l + '.txt'), mods.filter(m => m.l === l).map(m => `# ${m.t}${named(m)}\n` + m.list.map(x => [x.id, x.t, x.rule, x.g, x.v, x.say, x.can, x.use, x.kind, x.err, x.back.join(' '), x.role, x.way].join('|')).join('\n')).join('\n') + '\n');
 fs.writeFileSync(path.join(dir, 'out/modules.txt'), mods.map(m => `${m.l}#${m.n}|${m.t}|${m.goal}|${m.not}|${m.src}`).join('\n') + '\n');
 fs.writeFileSync(path.join(dir, 'out/moved.txt'), Object.keys(moved).map(k => `${k} ${oldMod[k]} -> ${Object.entries(moved[k]).map(([n, c]) => `${k.slice(0, 3)}${n} (${c})`).join(', ')}`).join('\n') + '\n');
 fs.writeFileSync(path.join(dir, 'out/new.txt'), all.filter(x => !x.old).map(x => `${x.key}|${x.kind || (x.rule ? 'rule' : 'say')}|${x.t}`).join('\n') + '\n');
