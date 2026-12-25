@@ -594,6 +594,22 @@ function autoCheck(L, x) {
   followPlan(L, it);
 }
 
+// What the app can say of the words before the teacher answers them. Right is marked already (autoCheck); a wrong option and a missing article
+// need nobody's judgement either: check is done here, and the teacher only says what came of it
+function wordsMark(L) {
+  const it = L.on, u = L.utt, x = u && u.text ? u.full : '', c = L.lastCheck;
+  if (!x || u.redo) return '';
+  if (c && c.by === 'app' && c.log === u.log && c.it.state === 'ok') return 'The app has compared the words: the answer is right, and the screen shows it. Do not call check, do not correct anything, go on as you were told.';
+  if (!isTask(it) || it.k !== 'task' || answered(it) || it.open || !it.answer || it.answers || L.trial || /\?/.test(x) || Hear.cutOff(x)) return '';
+  const o = it.options.length ? saidOption(it, x) : null;
+  if (!(o ? cmpNorm(o) !== cmpNorm(it.answer) : plainSlip(it, x))) return '';
+  L.toolAt = Date.now();
+  turnNow(L).tools = true;
+  const out = runTool(L, 'check', { correct: false, said: x });
+  L.told = screenText(L);
+  return `The app has called check itself, do not call it for this answer. ${out} ${L.told}`;
+}
+
 // ---------- «я не так сказал»: an answer is taken back ----------
 // the answer that was marked last, while it is still the last thing the student did
 function lastDone(L, now) {
@@ -921,7 +937,7 @@ function freshen(L, quiet) {
   const tag = lineTag(L), s = Live.spare;
   // the lesson has moved on while it waited, or Google does not answer
   if (s && (s.tag && s.tag !== tag || !s.ok && Date.now() - s.at > 12000)) Live.drop();
-  if (Live.tag === tag && Live.sec < (L.cl ? 14 : LINE_SEC) && !Live.rotate) return;
+  if (Live.tag === tag && Live.sec < (Live.mind ? 280 : L.cl ? 14 : LINE_SEC) && !Live.rotate) return;
   digest(L);
   Live.prepare();
   if (!quiet || !Live.spare || !Live.spare.ok || L.soft.length || !calm(L) || L.utt && !L.utt.over || L.ear && L.ear.state !== 'idle') return;

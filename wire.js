@@ -69,7 +69,10 @@ const Wire = {
       const m = typeof ev.data === 'string' && ev.data.startsWith('{"studella":') ? JSON.parse(ev.data).studella : null;
       if (!m || ws !== Live.ws) return;
       // the next line to Google is open there, or could not be opened: see prepare and swap in voice.js
-      if ('next' in m) Live.far(m.next); else { Live.compat = m.compat; Live.slim = !!m.slim; }
+      if ('next' in m) Live.far(m.next);
+      // a teacher that answers only after the app has looked at the words of the student
+      else if (m.said) { let x = ''; try { x = S.L === L ? wordsMark(L) : ''; } catch (e) { console.error(e); } Live.send({ studella: { said: m.said, mark: x } }); }
+      else { Live.compat = m.compat; Live.slim = !!m.slim; Live.mind = !!m.mind; }
     });
     Live.connect(ws);
     if (L.packOut) Live.tag = '';
