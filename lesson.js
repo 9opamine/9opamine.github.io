@@ -932,6 +932,17 @@ async function digest(L) {
     save();
   } catch {} finally { L.summing = false; }
 }
+// The last phrases never leave the talk, so nobody would read them over: it is done when the lesson comes to its end, and again at the goodbye
+async function readTail(L, at) {
+  if (L.trial || L.tail === at) return;
+  L.tail = at;
+  const end = L.log.filter(e => e.x && !e.sum && (e.r === 's' || e.done)).slice(-26);
+  if (end.filter(e => e.r === 's').length < 2) return;
+  try {
+    const j = JSON.parse(await askText('sum', { was: '', name: S.name, lines: end.map(e => e.r === 't' ? `Teacher: ${dots(e.x).slice(0, 90)}` : `Student${e.k ? ` (${e.k})` : ''}: ${dots(e.x).slice(0, 200)}`).join('\n') }));
+    if (!L.ended) { readSlips(L, j.slips, end); save(); }
+  } catch {}
+}
 // The mistakes as somebody sees them who reads the talk over again: whole sentences, put right to the end. What the app has only guessed gives way
 // to them; what the teacher has written on the board stays
 function readSlips(L, list, old) {
@@ -2098,6 +2109,7 @@ function tick() {
   if (!L.timeUp && left <= 0) { L.timeUp = true; if (!L.finishing) appSay(L, () => MSG.timeUp(L)); }
   if (L.timeUp && left <= -75000) return endLesson('time');
   const now = Date.now(), quiet = calm(L) && L.lastEnd && now - L.lastEnd > 1500;
+  if (L.finishing || L.ending || L.stage === 'wrapup') readTail(L, L.finishing || L.ending ? 'bye' : 'end');
   if (L.finishing && ((quiet && L.lastEnd > L.finishing) || now - L.finishing > 30000)) return endLesson('finished');
   if (L.ending && ((quiet && L.lastEnd > L.ending && now - L.lastEnd > 4000) || now - L.ending > 40000)) return endLesson('ended');
   freshen(L, true);

@@ -184,6 +184,7 @@ const SLIP_RULES = [
   [/\b(?:an? )(information|advice|furniture|equipment|homework|money|knowledge|work to do)\b(?! \w+(?:er|or|ing|ment|desk|check)\b)/i, m => m[1], 'это слово не считают, a не нужно'],
   [/\bmany (information|advice|money|homework|work|furniture|water)\b/i, m => `a lot of ${m[1]}`, 'это слово не считают: a lot of или much'],
   [new RegExp(`\\b(two|three|four|five|six|seven|ten|many|several|few|some of my|a lot of) (${SING})${STOPS}`, 'i'), m => `${m[1]} ${/y$/.test(m[2]) && !/[aeiou]y$/.test(m[2]) ? m[2].slice(0, -1) + 'ies' : m[2] + 's'}`, 'предметов несколько: нужно -s'],
+  [/\bfor (speak|eat|read|buy|see|go|do|have|write|meet|make|get|give|take|learn|understand|improve|become|pay|talk(?= (?:to|with)\b)|be)\b(?!['’-])/i, (m, was) => /\b(?:wait|ask|word|verb|stand|short|go|look)(?:s|ed|ing)?$/i.test(was) ? '' : `to ${m[1]}`, 'о цели говорят to и глагол, без for'],
   [/\b(depends?) (?:from|of)\b/i, m => `${m[1]} on`, 'depend всегда с on'],
   [/\b(listen(?:s|ed|ing)?) (music|songs|radio|podcasts|audiobooks|him|her|them|me)\b/i, m => `${m[1]} to ${m[2]}`, 'после listen нужно to'],
   [/\b(go|goes|went|going|come|came) to home\b/i, m => `${m[1]} home`, 'с home предлог to не нужен'],
