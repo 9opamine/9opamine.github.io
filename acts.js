@@ -13,7 +13,7 @@
 // need: what has to be there. hush: what the teacher says is not written on the screen until it is over: it is to be heard
 const MEND = 'say what was good, then put right the one or two mistakes that matter most (mark_mistake) and let the student say it right';
 const JUST = 'put it right if it needs that, in one short sentence';
-const wordsIn = (L, n) => mixed(L.pack.words.map(w => w.en)).slice(0, n);
+const someWords = (L, n) => mixed(L.pack.words.map(w => w.en)).slice(0, n);
 const GAMES = {
   // ----- between the tasks -----
   snow: { at: 'p', lv: ['A1', 'C1'], t: 'Снежный ком', x: 'Рэй начинает фразу, ты повторяешь её и добавляешь пару слов. Потом снова Рэй. Фраза растёт, пока её можно запомнить.', en: [], say: [
@@ -35,7 +35,7 @@ const GAMES = {
   finish: { at: 'p', lv: ['A1', 'C1'], t: 'Закончи фразу', x: 'Рэй начинает, ты заканчиваешь. Можно правду, можно выдумку.', en: [], say: [
     'you begin a sentence {topic} and break it off in the middle; the student ends it as they like, truth or fancy. Say so in one sentence and give the first beginning. Wait.',
     ...Array(3).fill(`react to their ending like a friend, ${JUST}, and give another beginning, about another part of life.`), 'say which ending you liked best and why.'] },
-  mood: { at: 'p', lv: ['A1', 'C1'], t: 'Одна фраза, три настроения', x: 'Скажи одну и ту же фразу радостно, удивлённо и сердито. Рэй угадает настроение.', en: [], say: L => [
+  mood: { at: 'p', lv: ['A0', 'C1'], t: 'Одна фраза, три настроения', x: 'Скажи одну и ту же фразу радостно, удивлённо и сердито. Рэй угадает настроение.', en: [], say: L => [
     `a game with the voice: the sentence is «${ownPhrase(L)}». Say it once in a neutral way. The student says it in a mood of their own choice, happy, surprised or angry, without naming the mood. Wait.`,
     'guess the mood you have heard and say what in the voice told you so. Ask for the same sentence in another mood.', 'guess again. Then you say it in one strong mood, and the student guesses.', 'say whether it was right and praise one thing in how they speak.'] },
   dog: { at: 'p', lv: ['A2', 'C1'], t: 'О чём думает Макс', x: 'Макс – пёс, который крадёт еду. Рэй рассказывает, что происходит, ты говоришь мысли Макса.', en: ['I think…', 'I want…', 'Why does he…?'], say: [
@@ -48,21 +48,21 @@ const GAMES = {
     'a guessing game: you think of an everyday thing whose English word the student knows. They ask questions with yes or no for an answer. Say so and ask for the first question. Wait.',
     ...Array(4).fill('if the question was built wrong, say it right in passing. Answer with yes or no and one small hint, and ask for the next question. If they have guessed it, say so and let them think of a thing: then you ask.'), 'tell them what it was if it is still a secret, and name their best question.'] },
   three: { at: 'p', lv: ['A2', 'C1'], need: L => L.pack && L.pack.words.length > 4, t: 'История из трёх слов', x: 'Три слова урока и одна маленькая история. Чем страннее, тем лучше.', en: ['One day…', 'Suddenly…'], say: L => [
-    `give the student three words of today: ${wordsIn(L, 3).join(', ')}. They make a tiny story of two or three sentences with all of them. Say so and wait.`, 'react to the story, ask what happened next, and wait.', `end it with a sentence of your own, and ${JUST}.`] },
+    `give the student three words of today: ${someWords(L, 3).join(', ')}. They make a tiny story of two or three sentences with all of them. Say so and wait.`, 'react to the story, ask what happened next, and wait.', `end it with a sentence of your own, and ${JUST}.`] },
   catchme: { at: 'p', lv: ['A2', 'C1'], hush: true, t: 'Поймай нелепость', x: 'Рэй рассказывает о своём дне. Где-то спрятана нелепость. Найди её и скажи, как на самом деле.', en: ['That can’t be right!', 'You can’t… , because…'], say: [
     'tell in four short sentences about a day of Tom Brown, with one thing that cannot be true (he swam to work in a taxi). Say before that they should catch it. Ask what was wrong, and wait.',
     'say whether they have caught it. Tell another one, and hide it better. Wait.', 'confirm it. Now the student tells you two or three sentences with something impossible: ask for them.', `catch it, and ${JUST}.`] },
   answerq: { at: 'p', lv: ['A1', 'C1'], t: 'Ответ есть, вопроса нет', x: 'Рэй даёт ответ, ты придумываешь к нему вопрос.', en: ['What…?', 'Where…?', 'How often…?'], say: [
     'you give an answer, the student finds a question that fits it. Example: «At seven.» – «When do you get up?» Say so, give the first answer {topic}, and wait.',
     ...Array(3).fill('if the question is built wrong, say it right and let it be said once more. If it is fine, answer it with a wink and give another answer, of another kind (a place, a reason, a number, a person).'), 'name their best question.'] },
-  quickru: { at: 'p', lv: ['A1', 'C1'], need: L => lines(L).length > 4, t: 'Молния', x: 'Пять коротких фраз по-русски. Говори по-английски сразу, не раздумывая: мелкие ошибки не в счёт.', en: [], say: L => {
-    const q = lines(L).slice(0, 5);
+  quickru: { at: 'p', lv: ['A1', 'C1'], need: L => ownLines(L).length > 4, t: 'Молния', x: 'Пять коротких фраз по-русски. Говори по-английски сразу, не раздумывая: мелкие ошибки не в счёт.', en: [], say: L => {
+    const q = ownLines(L).slice(0, 5);
     return [`five quick translations by ear. Say so in one sentence, then say in Russian: «${q[0].ru}» Wait.`, ...q.slice(1).map((x, i) => `two words only: right, or the right version «${q[i].en}». At once the next one in Russian: «${x.ru}» Wait.`), `two words: right, or «${q[4].en}». Say how many went at once.`];
   } },
-  grow: { at: 'p', lv: ['A1', 'C1'], t: 'Повтори в ритме', x: 'Фраза растёт с конца: повторяй за Рэем, с тем же ритмом и мелодией.', en: [], say: L => [
+  grow: { at: 'p', lv: ['A0', 'C1'], t: 'Повтори в ритме', x: 'Фраза растёт с конца: повторяй за Рэем, с тем же ритмом и мелодией.', en: [], say: L => [
     `a game for the tongue: the sentence is «${ownPhrase(L)}». You build it from its end: first only the last word or two, the student repeats with the same rhythm. Say so and begin.`,
     'praise or show the sound that was not clear, then a longer end of the sentence. Wait.', 'the whole sentence at the speed of a native speaker. Wait.', 'say what sounds natural already. Then let them say it once more, about themselves, with one word changed.', 'react in a few words.'] },
-  sorts: { at: 'p', lv: ['A1', 'B1'], t: 'Туда или сюда', x: 'Рэй называет слова, ты раскладываешь их по двум группам. Быстро!', en: [], say: [
+  sorts: { at: 'p', lv: ['A0', 'B1'], t: 'Туда или сюда', x: 'Рэй называет слова, ты раскладываешь их по двум группам. Быстро!', en: [], say: [
     'a sorting game: choose two groups that fit today\'s lesson and that leave no doubt (a or an, one or many, was or were, he or they, before or after). Name the two groups, then the first two words, and wait.',
     'say whether it is right, then three more words at once. Wait.', 'say whether it is right, then ask for two words of their own for each group.', `react, and ${JUST}.`] },
   family: { at: 'p', lv: ['B1', 'C1'], t: 'Слово и его родня', x: 'Рэй говорит слово, ты – его родственников: decide, decision, decisive.', en: [], say: [
@@ -137,18 +137,24 @@ const GAMES = {
     'you two plan a day in the student\'s town for twenty euros. You are afraid of heights and do not like museums. Say so and ask how the day begins. Wait.', 'like it, but find a small problem. Wait.', 'offer an idea that is far too expensive, and let them talk you out of it. Wait.', 'ask how the day ends. Wait.', 'say the whole plan in two sentences. {mend}.'] }
 };
 // a phrase of the lesson that can be said in many ways
-const ownPhrase = L => { const x = lines(L).find(y => y.en.split(' ').length > 3 && y.en.split(' ').length < 10); return x ? x.en : (L.lesson.say || [])[0] || 'I will see you tomorrow.'; };
+const ownPhrase = L => { const x = ownLines(L).find(y => y.en.split(' ').length > 3 && y.en.split(' ').length < 10); return x ? x.en : (L.lesson.say || [])[0] || 'I will see you tomorrow.'; };
+const sayable = b => b.filter(x => !/^[–-]/.test(x.a) && !x.o[0].includes('–') && saidWith(x).split(' ').length > 2).map(x => ({ x, en: saidWith(x), ru: x.ru }));
 // Our own checked sentences of this lesson, in an order that stays the same as long as the lesson lasts
-function lines(L) {
+function ownLines(L) {
   if (L.own && L.own.key === L.lesson.key && L.own.list.length) return L.own.list;
   const b = typeof bankOf === 'function' && topicOf(L.lesson.key) && BANK[L.lesson.level] ? bankOf(L.lesson.key).list : [];
-  L.own = { key: L.lesson.key, list: mixed(b.filter(x => !/^[–-]/.test(x.a) && !x.o[0].includes('–') && saidWith(x).split(' ').length > 2).map(x => ({ x, en: saidWith(x), ru: x.ru }))) };
+  L.own = { key: L.lesson.key, list: mixed(sayable(b)) };
   return L.own.list;
+}
+// the same of the lessons that came before it: they are known, and good for the ear
+function before(L) {
+  const all = COURSE[L.lesson.level] || [], i = all.findIndex(y => y.key === L.lesson.key);
+  return i > 0 && typeof bankOf === 'function' && BANK[L.lesson.level] ? mixed(all.slice(Math.max(0, i - 5), i).flatMap(y => sayable(bankOf(y.key).list))) : [];
 }
 // four sentences, two or three of them with a mistake that can be heard
 function falseOnes(L) {
   if (L.falses) return L.falses;
-  const all = lines(L), bad = all.filter(y => slipsOf(y.x).length).slice(0, 2), good = all.filter(y => !bad.includes(y)).slice(0, 2);
+  const all = ownLines(L), bad = all.filter(y => slipsOf(y.x).length).slice(0, 2), good = all.filter(y => !bad.includes(y)).slice(0, 2);
   return bad.length && good.length ? (L.falses = mixed([...bad.map(y => ({ say: saidWith(y.x, slipsOf(y.x)[0]), right: y.en })), ...good.map(y => ({ say: y.en, ok: true }))])) : [];
 }
 
@@ -166,7 +172,7 @@ const Acts = {
     const k = 'deck' + at, all = [...(at === 's' ? Object.keys(TALKS) : []), ...Object.keys(GAMES).filter(id => GAMES[id].at === at)];
     if (L[k]) return L[k];
     // a mixed order that is the same for everybody, begun at another place each time
-    const list = all.map((id, i) => [id, (i * 7919 + 13) % 101]).sort((a, b) => a[1] - b[1]).map(x => x[0]), n = S.history.filter(h => !h.trial).length * 3 % list.length;
+    const list = all.map((id, i) => [id, (i * 7919 + 13) % 101]).sort((a, b) => a[1] - b[1]).map(x => x[0]), n = S.history.filter(h => !h.trial).length * 5 % list.length;
     const r = [...list.slice(n), ...list.slice(0, n)], last = id => TALKS[id] && TALKS[id].last;
     return L[k] = [...r.filter(id => !last(id)), ...r.filter(last)];
   },
@@ -185,13 +191,13 @@ const Acts = {
   },
   card(L, id, r) {
     const f = id.startsWith('f:') ? Form.act(L, id.slice(2)) : null, x = f || this.of(id), m = r ? x.more : null, en = typeof x.en === 'function' ? x.en(L) : x.en || [];
-    return { k: 'talk', id, title: m ? m[0] : x.t, x: m ? m[1] : x.x, en, hush: !!x.hush, game: x.at === 'p', ...(f ? { text: f.text, own: false, form: true } : {}) };
+    return { k: 'talk', id, title: m ? m[0] : x.t, x: m ? m[1] : x.x, en, hush: !!x.hush, game: x.at === 'p', ...(f ? { text: f.text, still: f.still, shown: f.show } : {}) };
   },
-  // Between the tasks: a game after every four of them, as long as there is time to play it to its end
+  // Between the tasks: a game after every three of them, as long as there is time to play it to its end
   due(L) {
     if (L.trial || L.stage !== 'practice' || L.lesson.form || !L.pack) return false;
     const at = L.bit && L.bit.stage === 'practice' ? L.bit.at : L.stepAt, n = L.taskLog.filter(it => it.k === 'task' && it.at > at && (answered(it) || it.left)).length;
-    return n >= 4 && stepEnd(L) - L.elapsed / 60000 > 2.6 && !!this.pick(L, 'p');
+    return n >= 3 && stepEnd(L) - L.elapsed / 60000 > 2.6 && !!this.pick(L, 'p');
   },
   // the part that is open: what comes after the coming answer. Nothing when it is over
   beat(L) {
@@ -207,7 +213,7 @@ const Acts = {
   mix(L) {
     if (L.trial || L.mixed || L.lesson.form || !L.pack) return;
     L.mixed = true;
-    const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = lines(L).filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
+    const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = [...ownLines(L), ...before(L)].filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
     const take = (n, kind, f) => { const out = []; for (const [y, k] of can) { if (out.length === n) break; if (used.has(y) || kind && !k.includes(kind)) continue; const t = f(y); if (t) { used.add(y); out.push(t); } } return out; };
     const more = [
       ...take(2, 'build', y => { const w = y.en.replace(/[.!?]$/, '').split(' ').map((x, i) => i ? x : /^I\b/.test(x) || NAMES_UP.test(x) ? x : lowFirst(x)); let m = mixed(w); if (m.join() === w.join()) m = [...w].reverse(); return { k: 'order', p: m.join(' / '), o: [], a: y.en, h: '' , ru: '' }; }),
@@ -217,21 +223,22 @@ const Acts = {
     const free = L.tasks.map((t, i) => i).filter(i => !L.taskCards[i + 1] && !L.tasks[i].review && !L.tasks[i].th), bag = [...free.map(i => L.tasks[i]), ...more], out = [];
     const open = t => /answer|write/.test(t.k);
     let left = [...bag.filter(t => !open(t)), ...bag.filter(open)];
-    // the easy ones first, the open ones at the end, and never two of a kind
+    // the easy ones first, the open ones at the end; never two of a kind side by side, and never two where one only taps
+    const hand = t => /choose|pick|heard/.test(t.k) ? 'tap' : t.k;
     left = left.filter(t => t.nw).concat(woven(left.filter(t => !t.nw && !open(t)), more), left.filter(t => !t.nw && open(t)));
-    while (left.length) { const i = Math.max(0, left.findIndex(t => !out.length || t.k !== out[out.length - 1].k)); out.push(...left.splice(i, 1)); }
+    while (left.length) { const i = Math.max(0, left.findIndex(t => !out.length || hand(t) !== hand(out[out.length - 1]))); out.push(...left.splice(i, 1)); }
     const list = L.tasks.slice();
     free.forEach((i, n) => { list[i] = out[n]; });
     L.tasks = [...list, ...out.slice(free.length)];
   },
-  // Is a line of the teacher only for the ear: the phrase of a task that is still open, or a story that has not been told to its end
+  // Is a line of the teacher only for the ear. 2: the phrase of a task that is still open, it cannot be looked at; 1: a story, a tap shows its words
   mute(L, e, t) {
-    if (!L || e.r === 's') return false;
+    if (!L || e.r === 's') return 0;
     const it = L.on, now = !e.at || !!t && !t.done;
-    if (isTask(it) && it.say && !answered(it)) return now || e.at >= it.at;
-    if (L.quietAt) return now || e.at >= L.quietAt;
+    if (isTask(it) && it.say && !answered(it)) return now || e.at >= it.at ? 2 : 0;
+    if (L.quietAt) return now || e.at >= L.quietAt ? 1 : 0;
     const p = L.bit;
-    return !!(p && p.it.hush && L.on === p.it && talkStep(L, nth(L, p.at) + 1) && (now || e.at >= p.at));
+    return p && p.it.hush && L.on === p.it && (now || e.at >= p.at) ? 1 : 0;
   }
 };
 const NAMES_UP = /^(?:Tom|Anna|Mia|Max|Joe|Nina|Mr|Mrs|Ms|London|Moscow|Russia|English|Russian|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/;
@@ -241,3 +248,127 @@ function woven(list, more) {
   a.forEach((t, i) => { out.push(t); if ((i + 1) % gap === 0 && b.length) out.push(b.shift()); });
   return [...out, ...b];
 }
+
+// ---------- the lessons with a shape of their own ----------
+// FORMS[key]: what stands in forms/<level>.js. A lesson is a row of items: a: a part with a card, n: the next task of the material, w: the words.
+// What has been done is seen by the lesson itself (L.bits, L.taskCards), so it goes on at the same place after a break
+const FORMS = {};
+const forms = (lv, all) => { for (const k in all) FORMS[`${lv}.${k}`] = all[k]; };
+const FORM_NAME = { write: 'Письмо', read: 'Чтение', hear: 'Аудирование', sound: 'Произношение', review: 'Повторение', check: 'Итоговый разговор' };
+const FORM_CAN = { write: 'Пишем текст вместе: образец, черновик, вторая версия', read: 'Читаем, разбираем и обсуждаем', hear: 'Слушаем дважды, разбираем и обсуждаем', sound: 'Различаем на слух и говорим', review: 'Сценки и задания на то, что уже пройдено', check: 'Несколько разговоров подряд, без подсказок' };
+const askQ = q => ({ k: 'choose', p: q.q, o: mixed(q.o), a: q.o[0], h: '' });
+const Form = {
+  load: lv => FORMS[lv] ? Promise.resolve() : loadScript(`forms/${lv.toLowerCase()}.js`).then(() => { FORMS[lv] = true; }),
+  // the material of such a lesson, in the shape every lesson has; nobody has to write it
+  async pack(ls) {
+    await Promise.all([this.load(ls.level), loadQuiz([ls.level]).catch(() => {})]);
+    const f = FORMS[ls.key];
+    if (!f) return null;
+    const tasks = this.tasks(ls, f), words = (f.v || []).slice(0, 10).map(([en, ru]) => ({ en, ru }));
+    return { goal: ls.can ? `Сможешь ${lowFirst(ls.can)}` : '', rule: { title: ls.t, lines: f.r && f.f !== 'check' ? f.r : (f.c && f.f === 'write' ? f.c : [f.g]), example: '', hook: '' }, table: null, words, tasks, role: null, scene: null, mine: true, form: f };
+  },
+  tasks(ls, f) {
+    // one is chosen, the next one is answered in one's own words
+    if (f.f === 'read' || f.f === 'hear') return [...f.q1, ...f.q2, ...f.q3].map((q, i) => i % 2 && !/^(?:Which|Choose|True)|\.\.\.|…/.test(q.q) ? { k: 'ask', p: q.q, o: [], a: q.o[0], h: '' } : askQ(q));
+    if (f.f === 'sound') return f.u.map(u => ({ k: 'heard', p: u.q, o: mixed(u.o), a: u.o[0], say: u.say, h: '' }));
+    if (f.f === 'write') { const [a, b] = f.n.split('-'), size = `${a}–${b} слов`; return [{ k: 'write', p: `${f.w} (${size})`, o: [], a: '', h: f.p.map(x => x[0]).join(' · '), long: true }, { k: 'write', p: `Напиши вторую версию целиком: возьми свой текст и внеси всё, что мы нашли. (${size})`, o: [], a: '', h: f.c.join(' · '), long: true }]; }
+    if (f.f === 'review') {
+      // the weakest topics first; what has not been taught yet is left out
+      const all = f.k[0] === '*' ? COURSE[ls.level].filter(x => x.rule).map(x => x.key) : f.k.map(x => /\./.test(x) ? x : `${ls.level}.${x}`), keys = mixed(all.filter(key => topicOf(key) && bankOf(key).list.length)).sort((x, y) => ((S.know[x] || { v: 0.5 }).v) - ((S.know[y] || { v: 0.5 }).v)).slice(0, 6), out = [], kinds = [{ fix: 1 }, { translate: 1 }, { fill: 1 }];
+      keys.forEach((key, i) => out.push(...[0, 1].flatMap(j => fromBank(key, kinds[(i + j) % 3], out.map(t => t.a)).map(t => ({ ...t, mix: key })))));
+      return mixed(out).slice(0, 10);
+    }
+    return [];
+  },
+  // ---------- the row of the lesson ----------
+  row(L) {
+    const f = L.pack && L.pack.form;
+    if (!f) return [];
+    if (L.fRow) return L.fRow;
+    const A = id => ({ a: id }), out = [], n = L.tasks.length, words = L.pack.words.length ? [{ w: 1 }] : [];
+    let k = 0;
+    const tasks = x => { for (let i = 0; i < x && k < n; i++) out.push({ n: ++k }); };
+    if (f.f === 'read') { out.push(A('before'), ...words, A('text')); tasks(f.q1.length + f.q2.length); out.push(A('aloud')); tasks(n); out.push(A('about'), A('retell')); }
+    if (f.f === 'hear') { out.push(A('before'), ...words, A('listen')); tasks(f.q1.length); out.push(A('listen2')); tasks(n); out.push(A('script'), A('about')); }
+    if (f.f === 'sound') { out.push(A('rules')); tasks(2); out.push(A('pairs')); tasks(2); out.push(A('stress')); tasks(n); out.push(A('aloud'), A('game')); }
+    if (f.f === 'write') { out.push(A('sample')); if (f.t) out.push(A('source')); out.push(A('plan')); tasks(1); out.push(A('look')); tasks(1); out.push(A('say')); }
+    if (f.f === 'review') { const per = Math.max(1, Math.round(n / (f.s.length + 1))); f.s.forEach((x, i) => { out.push(A('s' + i)); tasks(per); }); out.push(A('turn')); tasks(n); out.push(A('last')); }
+    if (f.f === 'check') { out.push(A('open')); f.p.forEach((x, i) => out.push(A('p' + i))); out.push(A('end')); }
+    return L.fRow = out;
+  },
+  // what comes next: the first thing of the row that has not been there
+  next(L) {
+    const x = this.row(L).find(y => y.a ? !L.bits.includes('f:' + y.a) : y.w ? !L.boards.some(b => b.k === 'words') : (c => !c || !answered(c) && !c.left && !c.tries && c !== L.on)(L.taskCards[y.n]));
+    return !x ? null : x.a ? { card: 'talk', id: 'f:' + x.a } : x.w ? { card: 'words' } : { n: x.n };
+  },
+  act(L, id) {
+    const f = L.pack.form, m = id.match(/^([a-z]+?)(\d+)$/), x = this[f.f][m ? m[1] : id];
+    return x ? x(f, L, m ? Number(m[2]) : 0) : null;
+  },
+  talkOf: list => list.map((q, i) => i ? `react to what they say like someone who listens, ${JUST}, then ask: «${q}» Wait.` : `ask: «${q}» Wait.`),
+
+  read: {
+    before: f => ({ t: 'Перед чтением', x: f.b, say: [`the lesson is about reading. The situation: «${f.g}». Say in one sentence what kind of text comes, without telling what is in it, then ask the question of the card: «${f.b}» Wait.`, 'react to it, collect their guesses in one sentence, and ask for one more guess.'] }),
+    text: (f, L) => ({ t: f.x[0].h || 'Текст', x: 'Прочитай про себя. Не всё понятно? Это нормально, сначала поймай главное.', text: f.x[0].h ? f.x.slice(1) : f.x, say: [
+      `the text is on the screen. Do not read it out and do not tell what is in it. Ask the student to read it silently and to say when they are ready. Then wait in silence, however long it takes. The text, for you: ${f.x.map(y => y.h || y.m).join(' / ').slice(0, 2600)}`,
+      'ask what it is about, in one or two sentences of their own. Wait.'] }),
+    aloud: () => ({ t: 'Прочитай вслух', x: 'Открой карточку с текстом и выбери абзац. Читай не быстро, а так, чтобы слушателю было интересно.', say: [
+      'ask the student to open the card with the text again, to choose a paragraph or some lines and to read them aloud. Wait.', 'say what sounded good, then take the two words that were said worst: say each once and let them repeat. Wait.', 'now the same lines once more, as if they told the news to a friend. Wait.'] }),
+    about: f => ({ t: 'О чём этот текст для тебя', x: 'Верных ответов нет. Говори, что думаешь.', en: /^(B|C)/.test(f.lv) ? ['It reminds me of…', 'What surprised me is…', 'I’d say…'] : ['I think…', 'For me…', 'In my town…'], say: Form.talkOf(f.d).concat(MEND + '.') }),
+    retell: () => ({ t: 'Расскажи другу', x: 'Перескажи текст тому, кто его не читал. Без карточки, своими словами.', en: ['It’s about…', 'The most interesting thing is…'], say: [
+      'you have not read the text and you are curious: the student tells you about it in their own words, without looking. Wait.', 'ask a question of somebody who has not read it. Wait.', `react to it. Then ${MEND}.`] })
+  },
+
+  hear: {
+    voices: f => f.a.map(([n, s, pace, how]) => `${n}: ${s === 'f' ? 'a woman' : 'a man'}, ${[pace, how].filter(Boolean).join(', ')}`).join('; '),
+    play: f => f.x.map(([n, x]) => `${n}: ${x}`).join(' / '),
+    before: f => ({ t: 'Перед прослушиванием', x: f.b, say: [`the lesson is about listening. The situation: «${f.g}». Say it in one sentence, then ask the question of the card: «${f.b}» Wait.`, 'react to it and ask what words they expect to hear. Wait.'] }),
+    listen: f => ({ t: 'Слушаем первый раз', x: 'Без текста на экране: лови главное. Кто говорит и о чём?', hush: true, still: true, say: [
+      `say that they will hear it twice and that now only the main thing matters. Then play it like a radio play, word for word, without the names, each person in a manner of their own (${Form.hear.voices(f)}); what stands in [ ] is a manner or a noise and is not said. The play: ${Form.hear.play(f)} When it is over, ask who is speaking and what about. Wait.`,
+      'say neither right nor wrong: collect what they have understood in one sentence.'] }),
+    listen2: f => ({ t: 'Слушаем ещё раз', x: 'Теперь лови подробности: имена, числа, кто чего хочет.', hush: true, still: true, say: [
+      `play the same thing once more in the same manner, word for word, a little slower for the levels A1 and A2: ${Form.hear.play(f)} Then ask what new they have heard this time. Wait.`, 'react in one sentence.'] }),
+    script: f => ({ t: 'Трудные места', x: 'Вот весь текст. Найди места, которые на слух звучали не так, как пишутся.', text: f.x.map(([n, x]) => ({ who: n, m: x.replace(/\[[^\]]*\]\s*/g, '') })), show: true, say: [
+      `now the words are on the screen. Ask which place was hard to hear. Wait. ${f.l.length ? `The hard places, for you: ${f.l.map(([x, y]) => `«${x}» – ${y}`).join('; ')}.` : ''}`,
+      ...f.l.slice(0, 3).map(([x, y]) => `say «${x}» at its natural speed, explain in one sentence what makes it hard (${y}), and let the student say it the same way. Wait.`),
+      `now you read it in roles: the student takes ${f.a[0][0]}, you take the others. Let them begin. Go on as long as four or five lines.`, `say what sounded natural, and let them say one line once more.`] }),
+    about: f => ({ t: 'А у тебя?', x: 'Теперь о своём. Говори, что думаешь.', say: Form.talkOf(f.d).concat(MEND + '.') })
+  },
+
+  sound: {
+    rules: f => ({ t: 'Как это звучит', x: f.g, text: f.r.map(m => ({ m })), say: [
+      'one sentence on why this matters. Then the first line of the card: show the sound with your own voice, slowly, with one example, and let the student repeat. Wait.', ...f.r.slice(1).map((x, i) => `say honestly how it sounded, with one piece of advice for the mouth or the voice. Then line ${i + 2} of the card in the same way. Wait.`), 'say honestly how it sounded and praise what is new.'] }),
+    pairs: f => ({ t: 'Пара за парой', x: 'Повторяй за Рэем. Потом выбери слово и скажи его, а Рэй ответит, какое слово прозвучало.', en: f.p.map(x => x.join(' – ')).slice(0, 8), say: [
+      `say the first two pairs of the card, each slowly and then at its natural speed, and let the student repeat. The pairs: ${f.p.map(x => x.join(' – ')).join('; ')}. Wait.`, 'say what you have heard. Then the next two pairs. Wait.', 'now the student chooses one word of any pair and says it; you say which one you have heard. Wait.', 'say which word you have heard. If it was the other one, show the difference and let them try once more. Wait.', 'one word of praise, honest.'] }),
+    stress: f => ({ t: 'Мелодия фразы', x: 'Большими буквами – сильные слоги. Между ними всё быстро и тихо.', en: f.y.map(x => x[0]), say: f.y.slice(0, 5).map(([x], i) => `${i ? 'say in a few words how it sounded, then the next one' : 'the capital letters show the strong syllables'}: say «${x}» with its rhythm, let the student say it. Wait.`).concat('say which of them sounded best and why.') }),
+    aloud: f => ({ t: 'Прочитай вслух', x: 'Сначала медленно, потом как рассказ.', text: [{ m: f.z }], say: ['the student reads the text of the card aloud, slowly. Wait.', 'take the two or three words with the sound of today that were not clear: say each, let them repeat. Wait.', 'now the whole text once more, lively, like a story for a friend. Wait.', 'say what has got better since the beginning of the lesson.'] }),
+    game: f => ({ t: 'Игра', x: f.i[0], say: [`the game of the card: «${f.i[0]}». Explain it in one sentence and begin: «${f.i[1]}» Wait.`, ...Array(4).fill('react, say what you have heard, and give the next one. Wait.'), 'now they lead the game for one round. Wait.', 'end the game with a word of praise.'] })
+  },
+
+  write: {
+    sample: f => ({ t: 'Образец', x: f.g, text: f.x, say: [
+      `the student will write a text of their own: ${f.g}. First the sample on the card. Ask them to read it aloud. Wait. The sample, for you: ${f.x.map(y => y.m).join(' / ').slice(0, 2200)}`, 'put right only what hinders understanding. Ask who writes to whom, and what for. Wait.', 'ask what each part of the text does: how it begins, what comes then, how it ends. Wait.', 'ask which two phrases are worth taking for a text of one\'s own. Wait.', 'name one more phrase that is worth taking, and why.'] }),
+    source: f => ({ t: 'Исходные данные', x: 'С этим ты будешь работать.', text: f.t.map(m => ({ m })), say: [`the student works with this material: ${f.t.join(' / ').slice(0, 1600)} Ask them to read it silently and to tell you what is most important in it. Wait.`, 'react, ask what can be left out. Wait.', 'react in one sentence.'] }),
+    plan: f => ({ t: 'План', x: 'Сначала вслух: по одной фразе на каждый шаг.', text: f.p.map(([a, b]) => ({ who: a, m: b })), say: [
+      `now their own text, aloud first. The task: «${f.w}». Go through the plan: ask for a sentence for the first step, «${f.p[0][0]}». Wait.`, ...f.p.slice(1, 7).map(([a]) => `${JUST}, then the step «${a}»: ask for their sentence. Wait.`), 'say that everything is there for the text, and that they write it now.'] }),
+    look: f => ({ t: 'Смотрим вместе', x: 'Черновик есть, это самое трудное. Теперь сделаем его лучше.', text: f.c.map(m => ({ m })), say: [
+      'say what works in the draft: one thing about the thought, one about the language, with their own words. Then the first line of the card: let the student check their text for it and say what they would change. Wait.', ...f.c.slice(1).map((x, i) => `say whether it is so. Then line ${i + 2} of the card, «${x}»: let them find the place in their text themselves; help only if they do not see it. Wait.`), 'give one phrase that would make the text more natural, and say that now comes the second version.'] }),
+    say: f => ({ t: 'Прочитай вслух', x: 'Прочитай вторую версию так, будто читаешь её тому, кому она написана.', say: ['the student reads the second version aloud, as if to the person it is written for. Wait.', 'answer as this person would, in two sentences, with a question. Wait.', 'react to it as this person. Then say what has changed from the first version to the second, with one example.'] })
+  },
+
+  review: {
+    s: (f, L, i) => ({ t: f.s[i][0].split(/[:?]/)[0].slice(0, 40), x: `${f.g}. ${f.s[i][0]}`, say: [
+      `${i ? 'the story goes on' : `a story in scenes: «${f.g}». Say it in one sentence`}. The scene: «${f.s[i][0]}». Play it, begin with: «${f.s[i][1]}» Wait.`, 'in your role: react and ask a question that follows from it. Wait.', 'in your role: make it a little harder, something is not as they expected. Wait.', `end the scene in one sentence, step out of the role, and ${JUST}.`] }),
+    turn: f => ({ t: 'Неожиданный поворот', x: f.i[0], say: [`something happens in the story: «${f.i[0]}». Play it, begin with: «${f.i[1]}» Wait.`, 'in your role: do not make it easy, ask for a detail. Wait.', 'end the story with a twist in one sentence, step out of the role.'] }),
+    last: f => ({ t: 'И о тебе', x: 'Последний вопрос уже не из истории.', say: [`ask: «${f.e}» Wait.`, 'react and ask one question more about it. Wait.', `react. Name two topics that sit well and one that is worth coming back to, with examples from today. Then ${MEND}.`] })
+  },
+
+  check: {
+    open: (f, L) => ({ t: 'Как всё пройдёт', x: 'Несколько разговоров подряд. Ошибки разберём в самом конце, а пока просто говори.', en: f.h.map(x => x[0]), say: [
+      `this is the last talk of the level. Say in two warm sentences: there are ${f.p.length} short talks, nothing is corrected on the way, there are no marks, and the phrases on the card help when a word is missing. Ask whether they are ready. Wait.`] }),
+    p: (f, L, i) => { const p = f.p[i], see = !!p.i, q = see ? ['Where are you now? Describe the place around you: what can you see, and where is it?', 'What is the most interesting thing there?', 'What would a stranger guess about you from this place?'] : p.q; return { t: see ? 'Опиши, что вокруг' : p.t, x: see ? 'Представь, что Рэй видит только твоими глазами. Где ты, что рядом, что происходит?' : 'Говори столько, сколько хочется: Рэй слушает.', en: see ? ['On my left…', 'Next to…', 'It looks as if…'] : [], say: [
+      `${i ? 'go over to the next talk in one short sentence. ' : ''}You are now: ${p.r}. Begin with: «${see ? q[0] : p.o}» Wait. Do not correct anything in this lesson until its end; remember the mistakes.`, ...(see ? q.slice(1) : q).map(x => `react in your role to what they have said, in a few words, and ask: «${x}», unless they have told it already; then ask what follows from their words. If they are silent, help with: ${p.e.map(y => `«${y}»`).join(' or ')}. Wait.`), 'thank them for this part in one sentence.'] }; },
+    end: f => ({ t: 'Что получилось', x: 'Разговор закончен. Теперь честно и по делу.', say: [
+      `step out of the roles. Give the student, with their own phrases as examples: ${f.r.join('; ')}. What to look at: ${f.c.map(x => x[0]).join('; ')}. Three or four sentences, warm and honest, no marks and no promises. Then ask what was easier than they thought. Wait.`, `react to it. ${f.o ? `Then say: «${f.o}»` : ''} Then take the one mistake that came up most often and let them say it right in a new sentence. Wait.`, 'react in one sentence.'] })
+  }
+};

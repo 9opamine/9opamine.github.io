@@ -77,24 +77,21 @@ const TALKS = (() => {
       `finish the role-play in one sentence, step out of it, say what was good, then ${mend}.`] }
   };
 })();
-// the parts that suit this lesson, in an order of its own
-function talkDeck(L) {
-  const lv = LADDER.indexOf(S.level === 'A0' ? 'A0' : L.lesson.level), all = Object.keys(TALKS).filter(id => { const x = TALKS[id]; return lv >= LADDER.indexOf(x.lv[0]) && lv <= LADDER.indexOf(x.lv[1]); });
-  return L.deck || (L.deck = mixed(all.filter(id => !TALKS[id].last)).concat(all.filter(id => TALKS[id].last)));
-}
 const hadTalk = (L, id) => L.bits.filter(x => x === id).length;
-// first every part once, then those that have something new to offer
-const nextTalk = L => { const list = talkDeck(L).filter(id => !TALKS[id].if || TALKS[id].if(L)); return list.find(id => !hadTalk(L, id)) || list.find(id => TALKS[id].more && hadTalk(L, id) < 2) || ''; };
-const talkCard = (L, id) => { const x = TALKS[id], m = hadTalk(L, id) ? x.more : null; return { k: 'talk', id, title: m ? m[0] : x.t, x: m ? m[1] : x.x, en: x.en(L) }; };
+// Which part comes next: of a lesson with a shape of its own the next one of its row, else one of the pool of acts.js, first those that have not been there
+const nextTalk = L => { const x = L.lesson.form && L.stage === 'speaking' ? Form.next(L) : null; return x && x.id || Acts.pick(L, L.stage === 'practice' ? 'p' : 's'); };
+const talkCard = (L, id) => Acts.card(L, id, hadTalk(L, id));
 // what the teacher does after so many answers; nothing when the part is over
-const talkStep = (L, n) => L.bit ? TALKS[L.bit.id].say(L, L.bit.r)[n] || '' : '';
+const talkStep = (L, n) => L.bit ? Acts.steps(L, L.bit.id, L.bit.r)[n] || '' : '';
 // the next part begins: its card comes to the screen
 function openTalk(L, off) {
   const id = nextTalk(L), was = { bit: L.bit, bits: L.bits };
   if (!id) return null;
   const it = talkCard(L, id), r = hadTalk(L, id);
   show(L, it, off);
-  L.bit = { id, at: it.at, it, r };
+  L.bit = { id, at: it.at, it, r, stage: L.stage };
+  // a recording is not written down before its text comes to the screen
+  if (it.still) L.quietAt = L.quietAt || it.at; else if (it.shown) L.quietAt = 0;
   L.bits = [...L.bits, id];
   undoable(L, () => Object.assign(L, was));
   return it;

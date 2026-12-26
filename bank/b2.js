@@ -918,4 +918,305 @@ The two articles contradict [each other|themselves both|one other]: one says yes
 This question [matters|is matter|matter] to me because I moved twice.=Этот вопрос важен для меня, потому что за плечами два переезда.
 The figures come [from|out|of the] a government report.=Цифры взяты из правительственного отчёта.
 There's still a lot we [don't know|not know|doesn't know] about this.=Мы ещё многого об этом не знаем.
-If we did this project again, we [would talk|will talk|talked] to more people.=Если бы мы делали этот проект снова, мы бы поговорили с большим числом людей.`);
+If we did this project again, we [would talk|will talk|talked] to more people.=Если бы мы делали этот проект снова, мы бы поговорили с большим числом людей.
+@story-w2
+! Чувство видно по поступку: her hands were cold on the rail. В диалоге герои молчат о главном.
+She [slammed|slipped|slid down] the door so hard that the glass shook.=Она так хлопнула дверью, что задрожало стекло.
+He was [terrified|terrifying|terrify]: his hands wouldn't stop shaking.=Он был в ужасе: руки не переставали дрожать.
+"You're late," she [whispered|said him|told].=«Ты опоздал», – прошептала она.
+She climbed the stairs, [counting|counted|and counting] every step.=Она поднималась по лестнице, считая каждую ступеньку.
+He [glanced|glimpsed|watched] at his watch and said nothing.=Он взглянул на часы и ничего не сказал.
+Not a [single|only|one] light was on in the village.=Во всей деревне не горело ни одного огня.
+[Having locked|Have locked|Had locking] the door, she sat down on the floor.=Заперев дверь, она села на пол.
+The silence was worse [than any|as any|than none] question.=Молчание было хуже любого вопроса.
+@forecast-w
+! Are likely to rise – скорее всего. Might – может быть. Рост на пять процентов – by five per cent.
+Prices are [likely|probably|possible] to go up before the summer.=Цены, скорее всего, вырастут до лета.
+Sales rose [by|on|for] five per cent in March.=В марте продажи выросли на пять процентов.
+A sharper rise is possible but [less likely|less probably|unlike].=Более резкий рост возможен, но менее вероятен.
+By the end of the year the market [will have become|will has become|becomes have] calmer.=К концу года рынок станет спокойнее.
+The next harvest is [expected|expecting|expect] to be better.=Ожидается, что следующий урожай будет лучше.
+There are two [main|mainly|mean] risks.=Есть два основных риска.
+We recommend [waiting|to wait|wait for] until the autumn.=Мы рекомендуем подождать до осени.
+Transport costs are [bound|likely for|bind] to increase if fuel gets more expensive.=Перевозки неизбежно подорожают, если подорожает топливо.
+@complaint-w
+! Факты, даты и одно требование. Пассив держит дистанцию: two cupboards have not been fitted.
+I am writing to [express|say out|press] my disappointment with your service.=Пишу, чтобы выразить недовольство вашим обслуживанием.
+The work was [due|owed|meaning] to be finished in May.=Работы должны были закончить в мае.
+I [was told|was said|told] that someone would call me back.=Мне сказали, что мне перезвонят.
+The floor was scratched while the fridge [was being moved|was moving it|has been moved].=Пол поцарапали, когда двигали холодильник.
+I expect a full [refund|refunding|refunded].=Я жду полного возврата денег.
+Please reply [within|during|until] five days.=Пожалуйста, ответьте в течение пяти дней.
+I would like the work [to be completed|be completed|completing] by 14 June.=Прошу закончить работы к 14 июня.
+Despite two phone calls, nothing [has been done|has done|is doing].=Несмотря на два звонка, ничего не сделано.
+@essay-pc
+! Во вступлении нет мнения: While some see it as …, others … Позиция – в конце: On balance, …
+[While|Despite|However] some see it as progress, others fear it.=Одни видят в этом прогресс, другие этого боятся.
+The strongest argument [in favour of|in favour to|on favour of] this idea is rest.=Главный довод в пользу этой идеи – отдых.
+[What is more|That is more|More of], it saves money.=Более того, это экономит деньги.
+It can be [argued|argue|arguing] that children need more freedom.=Можно возразить, что детям нужно больше свободы.
+Not everyone would benefit [from|of|with] a shorter week.=Короткая неделя пошла бы на пользу не всем.
+[On balance|In balance|By the balance], I believe it is worth trying.=В целом я считаю, что стоит попробовать.
+This saves time; [however|although|despite], it creates new problems.=Это экономит время, однако создаёт новые проблемы.
+There are strong arguments [on both sides|in both sides of|by both sides].=Сильные доводы есть у обеих сторон.
+@chart-w
+! By – на сколько, to – до скольких, from … to … – от и до. Сначала общая картина, потом цифры.
+The figure rose [from 31 to|of 31 to|from 31 by] 58 per cent.=Показатель вырос с 31 до 58 процентов.
+[Overall|Over all of|In whole], the car remained the most popular choice.=В целом машина осталась самым популярным выбором.
+The number of cyclists increased [sharply|sharp|sharpness].=Число велосипедистов резко выросло.
+There was a slight [fall in|fall of in|falling on] the number of passengers.=Число пассажиров немного снизилось.
+The [proportion|portion|part number] of people who walk hardly changed.=Доля тех, кто ходит пешком, почти не изменилась.
+Bus travel fell, [whereas|despite|instead] cycling became more popular.=Поездок на автобусе стало меньше, а велосипед стал популярнее.
+Spending on food [remained|remained at|has remain] stable for ten years.=Расходы на еду оставались стабильными десять лет.
+The share of drivers had dropped to 41 per cent [by|until|since] 2025.=К 2025 году доля водителей упала до 41 процента.
+@rev-b2a
+! Could have done – возможно, сделал. He is said to have left – говорят, что он ушёл.
+The guard is said [to have left|to left|having left] at nine.=Говорят, охранник ушёл в девять.
+He [can't have taken|can't took|mustn't have take] the painting: he was in Rome.=Он не мог взять картину: он был в Риме.
+If the camera had been working, we [would have seen|would see then|had seen] everything.=Если бы камера работала, мы бы всё увидели.
+The director [denied|refused|rejected] knowing anything about the letter.=Директор отрицал, что знает что-либо о письме.
+By eight o'clock the alarm [had been|has been|was been] switched off.=К восьми часам сигнализация уже была отключена.
+[What|That|Which] surprised me was the open window.=Удивило меня открытое окно.
+They needn't [have called|called|to have called] the police.=Полицию можно было и не вызывать.
+The director had the locks [changed|change|to change] last week.=Директор на прошлой неделе поменял замки.
+@summary-w
+! Чужая мысль, свои слова, без мнения. Автор argues, claims, points out, suggests.
+The author [argues|tells|speaks] that sleep is undervalued.=Автор утверждает, что сон недооценивают.
+[According to|In according with|According] the author, lost sleep cannot be made up.=По словам автора, потерянный сон не вернуть.
+The author points [out|in|up] that tired people make mistakes.=Автор отмечает, что уставшие люди ошибаются.
+The article [deals with|deals about|deals on] rest and work.=Статья посвящена отдыху и работе.
+The writer [criticises employers|criticises to employers|critics employers] for sending messages at night.=Автор критикует работодателей за ночные сообщения.
+As a first step, the author suggests [banning|to ban|ban of] late emails.=Для начала автор предлагает запретить поздние письма.
+Drivers are given [as|like|how] an example.=В пример приведены водители.
+The text can be [summed up|summed on|made sum] in one sentence.=Текст можно изложить одной фразой.
+@statement
+! Не I am responsible, а случай, который это показывает. Один конкретный момент вместо «с детства».
+What [draws|pulls out|drives in] me to this course is its practical focus.=Этот курс привлекает меня практической направленностью.
+I am particularly interested [in|by|on] your work with small towns.=Мне особенно интересна ваша работа с малыми городами.
+I have wanted to be an engineer [ever since|since ever|from ever].=С тех пор я мечтаю быть инженером.
+I would like to apply [for|on|at] a scholarship.=Я хочу подать заявку на стипендию.
+This experience taught me [to work|working|work] under pressure.=Этот опыт научил меня работать в напряжённой обстановке.
+I graduated [from|at the end|out of] university in 2022.=Диплом университета у меня с 2022 года.
+I would [bring|fetch|carry out] practical experience to your group.=Вашей группе пригодится мой практический опыт.
+My [long-term|long-time from|length-term] goal is to open my own school.=Моя долгосрочная цель – открыть свою школу.
+@mistakes
+! Перед that запятой нет. Сначала смысл, потом глаголы, артикли и связки. Читай вслух.
+I think [that it|, that it|that, it] is a good idea.=Думаю, это хорошая идея.
+Everyone who [works|work|are working] from home needs a few rules.=Каждому, кто работает из дома, нужны правила.
+My friend, [who|which|that he] is a designer, gets up at nine.=Мой друг, он дизайнер, встаёт в девять.
+[Firstly|In first|At firstly], it saves time.=Во-первых, это экономит время.
+The news [is|are|were] good today.=Сегодня хорошие новости.
+You'll feel much [better|more better|more good] in a week.=Через неделю тебе станет намного лучше.
+She often [answers|answers on|answers to the] emails at night.=Она часто отвечает на письма ночью.
+I need to [proofread|proof of read|read proof] my essay before I send it.=Перед отправкой мне нужно вычитать эссе.
+@email-diff
+! I'm afraid смягчает отказ, причина и другой вариант его объясняют. В конце – следующий шаг.
+I'm [afraid|fear|scary] we won't be able to meet this deadline.=Боюсь, мы не успеем к этому сроку.
+Would it be possible [to move|moving|move] the date to 17 April?=Можно ли перенести дату на 17 апреля?
+[In the meantime|In the mean of time|At the meantime of], we could send you the finished pages.=А пока мы могли бы прислать вам готовые страницы.
+I apologise for not [telling|to tell|tell] you earlier.=Прошу прощения, что сообщаю об этом так поздно.
+This is just a friendly [reminder|remember|reminding of] about the invoice.=Просто дружеское напоминание о счёте.
+We would rather [fix|to fix|fixing] it now than after the launch.=Лучше исправить это сейчас, чем после запуска.
+Unfortunately, this goes [beyond|over than|outside from] what we agreed.=К сожалению, это выходит за рамки договорённостей.
+I'd be happy to [discuss it|discuss about it|discuss on it] by phone.=С радостью обсужу это по телефону.
+@report-w
+! Цель в первой строке: The aim of this report is to … Дальше факты, варианты и одна рекомендация.
+The [aim|aiming|target to] of this report is to compare two options.=Цель отчёта – сравнить два варианта.
+The report is based [on|at|from] a survey of forty employees.=Отчёт основан на опросе сорока сотрудников.
+We recommend signing the contract [on condition that|in condition of|with condition] the menu changes.=Рекомендуем подписать договор при условии, что меню изменится.
+[On the negative side|From the minus side|In negative], the price may go up.=Из минусов: цена может вырасти.
+The findings [show|say about|are show] that lunch breaks became shorter.=Результаты показывают, что перерывы на обед стали короче.
+The [majority|most|more] of staff prefer the café.=Большинство сотрудников предпочитает кафе.
+It would be [advisable|advice|advising] to test the system first.=Было бы разумно сначала проверить систему.
+Both options were [taken into|taken on|got into] account.=Учли оба варианта.
+@article-w
+! Говори с читателем: Have you ever …? Сцена и шутка вместо Nowadays и доводов.
+[Have you ever tried|Did you ever tried|Have you ever try] a week without your phone?=Вы пробовали прожить неделю без телефона?
+Was it practical? [Not at all|At all not|No at all].=Было ли это удобно? Вовсе нет.
+It all [began with|began from|started of] a flat battery.=Всё началось с севшей батареи.
+My friends got tired of [waiting|wait|to wait] for me.=Друзьям надоело меня ждать.
+Places that [used to be|use to be|were used be] dots became real streets.=Места, которые были точками на карте, стали улицами.
+Something odd [happened|was happened|has happen]: the city grew.=Случилось странное: город вырос.
+Once in a [while|moment|when] I leave my phone at home.=Время от времени я оставляю телефон дома.
+If you end [up|in|out] next to him, say hello from me.=Если окажешься рядом с ним, передай от меня привет.
+@rev-b2b
+! Вместо very с прилагательным – одно точное слово: very tired – exhausted, very small – tiny.
+After the night shift he was [exhausted|exhausting|exhaust].=После ночной смены он валился с ног.
+I tend to [overuse|use over|overusing] the word interesting.=У меня слишком часто звучит слово interesting.
+The room was [tiny|tinily|the tiny]: a bed and nothing else.=Комната была крошечная: кровать, и всё.
+It's high time we [left|leave|are leaving].=Нам давно пора идти.
+I'd rather you [didn't|don't|won't] tell anyone.=Лучше никому не рассказывай.
+She made me [promise|to promise|promising] to stay in touch.=Она взяла с меня слово не пропадать.
+There were [hardly any|hardly no|hardly some] mistakes in the second draft.=Во втором черновике почти не было ошибок.
+He speaks English much [more fluently|more fluent|fluentlier] than a year ago.=Он говорит по-английски гораздо свободнее, чем год назад.
+@profile-r
+! Famous – знаменитый, notorious – печально известный. Отношение автора видно по прилагательным.
+She never planned [to become|becoming to|become] famous.=Она никогда не планировала стать знаменитой.
+The town is [notorious|noted good|famously] for its terrible traffic.=Город печально известен ужасными пробками.
+By all [accounts|counts of|account], the silence lasted a minute.=По общему мнению, молчание длилось минуту.
+He was, she admits, [quite|quiet|quit] right.=Он был, признаёт она, совершенно прав.
+Most articles leave [out|off to|over] the parts that don't fit.=Большинство статей опускает то, что не вписывается.
+She's a woman [of|with having|from] few words.=Она немногословна.
+He has taught there ever [since|from|after that].=С тех пор он там и преподаёт.
+Her early life is [less well known|less good known|little well known].=Её ранние годы известны меньше.
+@fut-hear
+! Will – уверен, is likely to – вероятно, may well – вполне возможно. Отмечай это в заметках.
+Some cities will have doubled in size [by|until|till] 2060.=К 2060 году некоторые города вырастут вдвое.
+Trees are likely [to become|become|becoming] as important as pipes.=Деревья, вероятно, станут так же важны, как трубы.
+Some of them [may well|may good|can well to] live alone.=Вполне возможно, что некоторые из них будут жить одни.
+There's very little [doubt|doubtful|question of] about it.=В этом почти нет сомнений.
+I wouldn't [bet|bat|beat] my house on it.=Дом на это не поставлю.
+[Two thirds|Two third|The two of third] of us will live in towns or cities.=Две трети из нас будут жить в городах.
+A bench might [turn out|turn over|turn off] to be the cheapest medicine.=Скамейка может оказаться самым дешёвым лекарством.
+My main [point|dot|sense] is that ordinary things matter.=Главная мысль: важны обычные вещи.
+@dilemma-hear
+! In her place – на её месте. Conscience – совесть, conscious – осознанный, в сознании.
+I'd have done the same [in|on|at] her place.=На её месте любой поступил бы так же.
+My [conscience|conscious|consciousness] is clear.=Моя совесть чиста.
+If it isn't yours, you hand it [in|on to|by].=Если это не твоё, это сдают.
+[Suppose|Supposing that if|Suppose if] everyone did it.=Представь, что так сделали бы все.
+Would you feel differently if it [had been|would be|has been] thirty euros?=Чувства были бы другими, будь там тридцать евро?
+She was behind [with|on the|for] the rent.=Она задолжала за квартиру.
+She couldn't [have known|had known|knew] that at the time.=Тогда она не могла этого знать.
+That [does change|does changes|is change] things a bit.=Это и правда немного меняет дело.
+@news-read
+! Заголовок Minister resigns – это «ушёл в отставку». Critic – человек, criticism – критика.
+Mistakes [were made|made|have made], says the minister.=Были допущены ошибки, говорит министр.
+The plan has met with strong [criticism|critic|criticise].=План вызвал резкую критику.
+The film [critic|critique|criticism] gave it one star.=Кинокритик поставил фильму одну звезду.
+The work was [carried out|carried off|carried over] before seven.=Работы провели до семи утра.
+[According to|Accordingly|In according to] the council, the trees were diseased.=По данным совета, деревья были больны.
+The plan was approved [in March|at March|on March].=План одобрили в марте.
+The mayor [refused|denied|rejected] to answer our questions.=Мэр отказался отвечать на наши вопросы.
+[It has been admitted|It has admitted|There has been admitted] that the letter was late.=Было признано, что письмо опоздало.
+@meeting-hear
+! Discuss the plan, mention the price – без about. Suggest – с глаголом на -ing.
+Anna suggested [postponing|to postpone|postpone of] the launch.=Анна предложила отложить запуск.
+Victor [mentioned|mentioned about|mentioned of] the cost twice.=Виктор дважды упомянул расходы.
+We're ready, [provided|provide|providing for] that the checks are finished.=Мы готовы при условии, что проверки закончены.
+Priya [offered|suggested|proposed us] to check every battery.=Прия предложила проверить каждую батарею.
+Victor agreed [to lend|lending|for lending] four people.=Виктор согласился выделить четырёх человек.
+Is there anything [in between|between in|at between]?=Есть ли что-то среднее?
+I'd like it [written|to write|writing] down.=Прошу это записать.
+She expressed doubts [about|for|at] the date.=Она выразила сомнения насчёт даты.
+@style-r
+! Официально: We regret to inform you, owing to, no later than. Другу: Sorry, it's off!
+We regret [to inform|informing|to information] you that the event is cancelled.=С сожалением сообщаем, что мероприятие отменено.
+The concert is cancelled [owing to|owing|owed for] illness.=Концерт отменён по болезни.
+[Should you wish|Should you to wish|You should wish if] to receive a refund, please complete the form.=Если вы хотите вернуть деньги, заполните форму.
+Please return the form no [later|late|latest] than 31 March.=Верните форму не позднее 31 марта.
+The concert will not [take place|take part|have a place] on Friday.=В пятницу концерт не состоится.
+[Fancy|Fancy to|Do you fancy of] a pizza instead?=Может, лучше пиццу?
+We apologise for any [inconvenience|unconvenience|inconvenient] caused.=Приносим извинения за неудобства.
+Bad news: tonight's concert is [off|away|out of].=Плохие новости: сегодняшний концерт отменили.
+@debate-hear
+! With all due respect – вежливое несогласие. I'll give you that – тут вы правы.
+With all due [respect|respects|respectful], that's not what we're discussing.=При всём уважении, мы обсуждаем не это.
+You haven't [answered|answered to|answered on] my question.=Вы не ответили на мой вопрос.
+It's not [as simple as that|so simple that|as simple like that].=Всё не так просто.
+Let me just [finish|to finish|finishing].=Дайте мне закончить.
+It would [cost|cost to|be cost] a fifth of that.=Это стоило бы в пять раз меньше.
+I'll take that [as|like|for being] a maybe.=Приму это как «может быть».
+[Nobody should|Nobody shouldn't|Should nobody] have to walk home at night.=Никто не должен ходить домой пешком по ночам.
+He keeps [avoiding|to avoid|avoid] the question.=Он всё время уходит от вопроса.
+@film-hear
+! Hardly – едва, почти не. Tone важнее слов: That explains so much может быть насмешкой.
+Tell me you're [joking|joke|being joke].=Скажи, что ты шутишь.
+It's tiny. It [hardly|hard|harder] counts.=Он крошечный. Почти не считается.
+We were [meant|mean|meaning] to be found here.=Нас здесь и должны были найти.
+He [forgot to mention|forgot mention|forgot to mention about] it.=Он забыл об этом сказать.
+Somebody rang the police [in advance|in advanced|at advance].=Кто-то заранее позвонил в полицию.
+Put it [back|behind|again]!=Положи на место!
+The chair came out of [nowhere|anywhere|nothing where].=Стул возник из ниоткуда.
+That [explains|explains me|is explaining to] so much.=Это многое объясняет.
+@lecture
+! Give a lecture on – читать лекцию о. Turn to – перейти к, to sum up – подводя итог.
+Let's turn [to|on|at] the second cause.=Перейдём ко второй причине.
+She gave a [lecture on|lecture in|lecture for] the Great Fire.=Она прочитала лекцию о Великом пожаре.
+[To sum up|To sum|For summing], there were four causes.=Подводя итог: причин было четыре.
+On [top of|top to|the top] that, a strong wind was blowing.=Вдобавок дул сильный ветер.
+Keep that word in [mind|memory of|your head of].=Запомните это слово.
+The fire [turned out|turned off|turned in] to be impossible to stop.=Оказалось, что остановить огонь невозможно.
+The houses were made [largely|large|at large] of wood.=Дома были в основном из дерева.
+Most of the city [had been destroyed|had destroyed|was been destroyed].=Большая часть города была уничтожена.
+@text-read
+! Одно исследование suggests, а не proves. Skim – пробежать глазами, scan – искать нужное.
+The study [followed|followed after|followed up of] 500 people for ten years.=Исследование десять лет следило за 500 людьми.
+The results [suggest|suggest us|are suggest] that testing works better.=Результаты говорят о том, что самопроверка работает лучше.
+He learned the list by [heart|head|memory of].=Он выучил список наизусть.
+[The more|More|The most] you recall, the better you remember.=Чем больше вспоминаешь, тем лучше запоминаешь.
+We forget [a large part|a big deal part|large part] of it within an hour.=Большую часть этого мы забываем за час.
+One [explanation|explaining|explain] is that memory is a path.=Одно из объяснений: память – это тропа.
+Reading again [feels|is feeling|feels like] useful, but it isn't enough.=Перечитывать кажется полезным, но этого мало.
+The method works best when you find out [what you got wrong|what did you get wrong|what got you wrong].=Способ лучше всего работает, когда узнаёшь, где ошибка.
+@client-hear
+! Проверь, что понял верно: Have I got that right? If I understand you correctly, …
+So, if I understand you [correctly|correct|in correct], speed matters most.=То есть, если я правильно понимаю, важнее всего скорость.
+Have I got that [right|true|rightly]?=Всё верно?
+I've been on [hold|held|holding] for fifteen minutes.=Я пятнадцать минут жду на линии.
+I'll [ring you back|ring back you|ring to you back] by noon.=Я перезвоню вам до полудня.
+Is there a date you need it [by|until|to]?=К какому числу вам это нужно?
+The oven will arrive [no later than|not late than|no latest than] Friday.=Духовка приедет не позже пятницы.
+She was [promised|promising|promise] a discount.=Ей обещали скидку.
+Nobody has told me when [the oven is coming|is the oven coming|does the oven come].=Мне никто не сказал, когда привезут духовку.
+@book-club
+! Warm to a character – проникнуться симпатией. Tell the story of – рассказывать историю.
+I couldn't warm [to|with|up on] the main character.=Главный герой так и не вызвал симпатии.
+The novel [tells the story|tells about the story|says the story] of a family house.=Роман рассказывает историю семейного дома.
+I read it in [the original|original|an original].=Эту книгу мне довелось прочитать в оригинале.
+Vera [hesitated|hesitated herself|was hesitate] before she opened the diary.=Вера помедлила, прежде чем открыть дневник.
+The first chapter [grabs|catches at|grips on] your attention.=Первая глава сразу захватывает.
+I couldn't put it [down|off of|away from].=От книги было не оторваться.
+The narrator isn't [entirely|entire|the entire] honest with us.=Рассказчица с нами не совсем честна.
+The ending left me [cold|coldly|with cold]: I felt nothing.=Финал не тронул меня: ничего внутри не дрогнуло.
+@doc-hear
+! What nobody expected was … – так выделяют неожиданное. К новому голосу привыкают секунд десять.
+What nobody expected [was|it was|were] the silence.=Чего никто не ожидал, так это тишины.
+The villagers were [given|giving|gave] two years to leave.=Жителям деревни дали два года, чтобы уехать.
+You have to read [between|among|through of] the lines.=Надо читать между строк.
+She kept the bucket [till|by|for] the day she died.=Она хранила ведро до самой смерти.
+The church wall appears when the water [falls|is fallen|fells].=Стена церкви появляется, когда вода спадает.
+People come from miles [around|round of|about to] to see it.=Посмотреть на это съезжаются со всей округи.
+The gate [leads|brings|is leading to] nowhere.=Калитка никуда не ведёт.
+The last [to leave|leaving|for leave] was the teacher.=Последней уехала учительница.
+@snd-prom
+! Выдели голосом только новое или исправленное слово, остальное скажи низко и ровно.
+We ordered tea, [not|no|don't] coffee.=Мы заказывали чай, а не кофе.
+It isn't his car, it's [hers|her|she's].=Это не его машина, а её.
+I [did lock|did locked|do locked] the door, I promise.=Дверь точно заперта, честное слово.
+No, not on the first floor, [on the second|on second|the two].=Нет, не на первом этаже, а на втором.
+It's not what she said, it's [how|as|like] she said it.=Дело не в том, что она сказала, а в том, как.
+He [does know|does knows|is know]. He just won't say so.=Он знает. Просто не говорит.
+Nobody [else|other|another] ordered soup, only me.=Суп больше никто не заказывал, только я.
+Which one do you want: this one or [that one|that ones|the that]?=Который тебе нужен: этот или тот?
+@snd-chunk
+! Пауза стоит между мыслями, а не внутри них: When we got there, | everyone had gone.
+When we [got there|got to there|arrived to there], the shop had closed.=Когда мы добрались, магазин уже закрылся.
+If you ask [me|to me|for me], it was a mistake.=По-моему, это была ошибка.
+As [far|long|much] as I know, she's still in Rome.=Насколько мне известно, она всё ещё в Риме.
+What I really need [is|it is|are] a long holiday.=Что мне действительно нужно, так это долгий отпуск.
+My cousins, [who|that|which] live in Spain, are coming in May.=Мои двоюродные братья, которые живут в Испании, приедут в мае.
+Once [upon|on|at] a time, there lived a bear.=Жил-был медведь.
+On the one hand, it's cheap. On the [other|another|second], it's ugly.=С одной стороны, это дёшево. С другой – некрасиво.
+He opened the door, looked [around|about to|round at] and smiled.=Он открыл дверь, огляделся и улыбнулся.
+@snd-elide
+! Звук пропал, а грамматика осталась: слышно ask yesterday – значит, asked. Next week звучит как nex week.
+We [asked|ask|asking] them yesterday, and they agreed.=Мы спросили их вчера, и они согласились.
+I'll see you [next|the next|nearest] week.=Увидимся на следующей неделе.
+What did you watch [last|the last|past] night?=Что вы смотрели вчера вечером?
+Would you [like|liked|liking] some more soup?=Хотите ещё супа?
+I must have [left|leave|leaving] it on the bus.=Должно быть, это осталось в автобусе.
+[Don't you|Aren't you|Haven't you] remember her?=Разве ты её не помнишь?
+She [finished|finish|finishing] the book on Sunday.=Она закончила книгу в воскресенье.
+He used [to live|live|living] in an old house by the river.=Раньше он жил в старом доме у реки.
+@talk-b2
+! Сначала ясно, потом сложно: короткий тезис, пример, условие. И хотя бы в одном не соглашайся.
+I'd never thought of it [that way|by that way|on this way].=Это неожиданный взгляд.
+That's [partly|part|a partly] true, but it isn't the whole story.=Отчасти это верно, но это ещё не всё.
+[Suppose|Supposing we if|Suppose that if] we split the cost. Would that help?=Предположим, мы разделим расходы. Это поможет?
+Going [back to|back at|again for] what you said about cities, I'm not convinced.=Возвращаясь к твоим словам о городах: меня это не убедило.
+If you [finished|will finish|would finish] by nine, we'd all be happy.=Если бы вы заканчивали к девяти, все были бы довольны.
+What [exactly have we|we have exactly|exactly we have] agreed on?=О чём именно мы договорились?
+The strongest argument [against|versus to|opposite] my view is the cost.=Самый сильный довод против моего мнения – цена.
+People tend [to think|thinking|think] that small talk is useless.=Люди обычно думают, что болтовня о пустяках бесполезна.
+`);

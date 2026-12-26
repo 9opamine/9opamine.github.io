@@ -6,7 +6,7 @@
 
 const typeHTML = () => `<form class="type" data-form="type" hidden>
         <canvas class="ty-d" aria-hidden="true"></canvas>
-        <textarea id="c-text" rows="1" maxlength="700" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Ответ текстом"></textarea>
+        <textarea id="c-text" rows="1" maxlength="2800" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Ответ текстом"></textarea>
         <div class="ty-b">
           <span class="ty-l"><button class="ib" type="button" data-act="ink" aria-label="Нарисовать" title="Нарисовать">${IC.draw}</button><button class="ib" type="button" data-act="confused" aria-label="Непонятно" title="Непонятно">${IC.help}</button></span>
           <p class="ty-h" id="ty-h"></p>
