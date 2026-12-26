@@ -24,9 +24,94 @@ void main(){
  else v.x=gn(vec3((k*2.-1.)*2.2,T*.9));
  o=vec4(v*.5+.5,1.);
 }`;
+  // ---------- what the light can turn into ----------
+  // A shape is a small picture of distances to its edge, in radii of the ball: whatever can be drawn, a word too, becomes light, and two
+  // pictures are mixed point by point, so each shape flows into each other one
+  const GRID = 128, SPAN = 3.4, TAU = Math.PI * 2;
+  const dots = (g, n, f) => { g.beginPath(); for (let i = 0; i < n; i++) { const [a, r] = f(i), x = Math.sin(a) * r, y = -Math.cos(a) * r; if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); };
+  // soft corners: the line around the shape is round
+  const soft = (g, w) => { g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.fill(); g.stroke(); };
+  const disc = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  const FORMS = {
+    square: g => { g.beginPath(); g.rect(-0.66, -0.66, 1.32, 1.32); soft(g, 0.36); },
+    triangle: g => { dots(g, 3, i => [i * TAU / 3, 1.0]); g.translate(0, 0.16); soft(g, 0.36); },
+    sun: g => { disc(g, 0, 0, 0.62); g.lineWidth = 0.15; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const a = i * TAU / 12, z = i % 2 ? 1.1 : 1.24; g.beginPath(); g.moveTo(Math.sin(a) * 0.88, Math.cos(a) * 0.88); g.lineTo(Math.sin(a) * z, Math.cos(a) * z); g.stroke(); } },
+    moon: g => { disc(g, -0.05, 0, 1.02); g.globalCompositeOperation = 'destination-out'; disc(g, 0.44, -0.2, 0.84); },
+    star: g => { dots(g, 10, i => [i * TAU / 10, i % 2 ? 0.5 : 1.12]); soft(g, 0.16); },
+    heart: g => { g.beginPath(); g.moveTo(0, 0.92); g.bezierCurveTo(-1.5, -0.1, -0.95, -1.15, 0, -0.52); g.bezierCurveTo(0.95, -1.15, 1.5, -0.1, 0, 0.92); g.closePath(); soft(g, 0.14); },
+    drop: g => { g.beginPath(); g.moveTo(0, -1.22); g.bezierCurveTo(0.2, -0.6, 0.8, -0.25, 0.8, 0.32); g.arc(0, 0.32, 0.8, 0, Math.PI); g.bezierCurveTo(-0.8, -0.25, -0.2, -0.6, 0, -1.22); g.closePath(); soft(g, 0.06); },
+    cloud: g => { for (const [x, y, r] of [[-0.68, 0.22, 0.44], [-0.22, -0.18, 0.58], [0.42, -0.04, 0.5], [0.78, 0.28, 0.38]]) disc(g, x, y, r); g.beginPath(); g.rect(-0.68, 0.1, 1.46, 0.56); g.fill(); },
+    bolt: g => { g.beginPath(); [[0.22, -1.2], [-0.62, 0.16], [-0.06, 0.16], [-0.24, 1.2], [0.62, -0.24], [0.06, -0.24]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); soft(g, 0.13); },
+    flower: g => { for (let i = 0; i < 6; i++) disc(g, Math.sin(i * TAU / 6) * 0.6, Math.cos(i * TAU / 6) * 0.6, 0.46); disc(g, 0, 0, 0.6); },
+    check: g => { g.lineWidth = 0.4; g.lineJoin = g.lineCap = 'round'; g.beginPath(); g.moveTo(-0.8, 0.08); g.lineTo(-0.24, 0.62); g.lineTo(0.84, -0.58); g.stroke(); },
+    house: g => { g.beginPath(); [[0, -1.02], [1, -0.16], [0.7, -0.16], [0.7, 0.8], [-0.7, 0.8], [-0.7, -0.16], [-1, -0.16]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); soft(g, 0.16); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.rect(-0.2, 0.24, 0.4, 0.8); g.fill(); },
+    // a thought rolls about
+    pebble: g => { dots(g, 90, i => { const a = i * TAU / 90; return [a, 0.94 + 0.09 * Math.sin(a * 2 + 0.6) + 0.06 * Math.sin(a * 3)]; }); g.fill(); },
+    // displeasure: the light sinks down and the top is pressed flat, like a brow
+    heavy: g => { g.beginPath(); g.moveTo(-0.62, -0.46); g.lineTo(0.62, -0.46); g.bezierCurveTo(1.12, -0.46, 1.2, 0.02, 1.0, 0.36); g.bezierCurveTo(0.74, 0.84, -0.74, 0.84, -1.0, 0.36); g.bezierCurveTo(-1.2, 0.02, -1.12, -0.46, -0.62, -0.46); g.closePath(); soft(g, 0.1); },
+    lens: g => { g.scale(1.16, 0.7); disc(g, 0, 0, 1); }
+  };
+  const word = x => g => { const n = [...x].length; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 100px "Golos Text", Inter, Arial, sans-serif'; const m = g.measureText(x), h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, k = Math.min(2.9 / m.width, (n > 1 ? 1.7 : 2.1) / h); g.scale(k, k); g.fillText(x, (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); };
+  // the distance to the edge for every point of a drawing (Felzenszwalb and Huttenlocher), the half-covered points at the edge count in part
+  function far1(f, at, step, n, d, v, z) {
+    let k = 0; v[0] = 0; z[0] = -1e20; z[1] = 1e20;
+    for (let q = 0; q < n; q++) d[q] = f[at + q * step];
+    for (let q = 1; q < n; q++) { let s; do { const p = v[k]; s = (d[q] - d[p] + q * q - p * p) / (q - p) / 2; } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = 1e20; }
+    for (let q = 0, j = 0; q < n; q++) { while (z[j + 1] < q) j++; const p = v[j]; f[at + q * step] = d[p] + (q - p) * (q - p); }
+  }
+  const BALL = new Float32Array(GRID * GRID * 2), LAG = new Float32Array(GRID * GRID), drawn = new Map();
+  for (let i = 0; i < LAG.length; i++) { const x = ((i % GRID + 0.5) / GRID - 0.5) * SPAN, y = ((Math.floor(i / GRID) + 0.5) / GRID - 0.5) * SPAN; BALL[i * 2] = Math.hypot(x, y) - 1; BALL[i * 2 + 1] = Math.max(0, 1 - x * x - y * y); LAG[i] = 0.5 + 0.25 * Math.sin(x * 1.7 + y * 1.1) + 0.25 * Math.sin(y * 2.1 - x * 0.8 + 1); }
+  function shapeOf(name) {
+    if (!name) return BALL;
+    if (drawn.has(name)) return drawn.get(name);
+    const c = document.createElement('canvas'), n = GRID; c.width = c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.translate(n / 2, n / 2); g.scale(n / SPAN, n / SPAN);
+    (FORMS[name] || word(name))(g);
+    const a = g.getImageData(0, 0, n, n).data, out = new Float64Array(n * n), inn = new Float64Array(n * n), d = new Float64Array(n), z = new Float64Array(n + 1), v = new Uint16Array(n), res = new Float32Array(n * n * 2);
+    for (let i = 0; i < n * n; i++) { const p = a[i * 4 + 3] / 255, e = 0.5 - p; out[i] = p >= 1 ? 0 : p <= 0 ? 1e20 : e > 0 ? e * e : 0; inn[i] = p <= 0 ? 0 : p >= 1 ? 1e20 : e < 0 ? e * e : 0; }
+    for (const f of [out, inn]) { for (let x = 0; x < n; x++) far1(f, x, n, n, d, v, z); for (let y = 0; y < n; y++) far1(f, y * n, 1, n, d, v, z); }
+    for (let i = 0; i < n * n; i++) res[i * 2] = (Math.sqrt(out[i]) - Math.sqrt(inn[i])) * SPAN / n;
+    // the thickness: like a skin blown up from inside, so there is no crease; for a circle this is a ball. Over-relaxed, a few milliseconds
+    const u = new Float32Array(n * n), hh = 4 * (SPAN / n) ** 2, ins = []; let top = 1e-6;
+    for (let i = n; i < n * n - n; i++) if (a[i * 4 + 3] > 127) ins.push(i);
+    for (let t = 0; t < 110; t++) for (const i of ins) u[i] += 1.9 * ((u[i - 1] + u[i + 1] + u[i - n] + u[i + n] + hh) / 4 - u[i]);
+    for (const i of ins) top = Math.max(top, u[i]);
+    for (let i = 0; i < n * n; i++) res[i * 2 + 1] = Math.max(0, u[i] / top);
+    if (drawn.size > 40) drawn.delete(drawn.keys().next().value);
+    drawn.set(name, res);
+    return res;
+  }
+  // ---------- how it feels ----------
+  // f: the shape. The colours are always those of the teacher. full: a full light also while nobody speaks. live(t): what the body does
+  // all the time: q pressed or stretched, x and y in radii, a turned, k size. kick: the push at the beginning
+  const wave = (t, f, p = 0) => Math.sin(t * f * TAU + p);
+  const hop = t => { const u = t * 1.15 % 1, up = Math.max(0, Math.sin(u * TAU)), down = Math.max(0, -Math.sin(u * TAU)); return { y: 0.2 * up, q: 0.09 * up - 0.13 * down * down }; };
+  const FEEL = {
+    '': { live: t => ({ q: 0.012 * wave(t, 0.16), k: 1 + 0.008 * wave(t, 0.16, 1) }) },
+    listen: { live: t => ({ k: 1.05, a: 0.02 * wave(t, 0.1), q: 0.02 + 0.01 * wave(t, 0.22), y: 0.03 }) },
+    think: { f: 'pebble', live: t => ({ a: t * 0.75, k: 0.97 + 0.015 * wave(t, 0.3), x: 0.05 * wave(t, 0.17), y: 0.04 * wave(t, 0.23) }) },
+    joy: { full: 1, kick: -3, live: hop },
+    sun: { f: 'sun', full: 1, live: t => ({ a: t * 0.16, k: 1.06 + 0.02 * wave(t, 0.35) }) },
+    wow: { full: 1, kick: 6, live: t => ({ k: 1.1 + 0.2 * Math.exp(-t * 2.5), q: 0.13 + 0.02 * wave(t, 0.7), y: 0.08 + 0.02 * wave(t, 0.5) }) },
+    frown: { f: 'heavy', full: 1, live: t => ({ y: -0.07, x: 0.006 * wave(t, 6.1), k: 1 + 0.02 * wave(t, 0.5), q: 0.02 * wave(t, 0.5) }) },
+    angry: { full: 1, spike: 1, kick: 5, live: t => ({ x: 0.012 * wave(t, 9.1) + 0.007 * wave(t, 13.7), y: 0.01 * wave(t, 11.3), k: 0.92 + 0.05 * Math.max(0, wave(t, 1.9)) }), wild: 1 },
+    sad: { f: 'drop', full: 1, live: t => ({ y: -0.1 - 0.05 * wave(t, 0.14), q: 0.03 * wave(t, 0.28), k: 0.9, a: 0.04 * wave(t, 0.14, 1) }) },
+    sleep: { f: 'lens', live: t => ({ y: -0.2, q: 0.05 * wave(t, 0.13), k: 0.9 + 0.03 * wave(t, 0.13) }) }
+  };
+  // one movement and back: yes, no, a wink of the whole body, a small jump
+  const MOVE = {
+    yes: [0.95, u => ({ y: -0.13 * Math.sin(u * TAU * 2) * (1 - u), q: -0.05 * Math.sin(u * TAU * 2) * (1 - u) })],
+    no: [0.95, u => ({ x: 0.17 * Math.sin(u * TAU * 2.5) * (1 - u), a: -0.1 * Math.sin(u * TAU * 2.5) * (1 - u) })],
+    jump: [0.8, u => ({ y: 0.34 * Math.max(0, Math.sin((u - 0.18) / 0.64 * Math.PI)), q: u < 0.18 ? -0.22 * Math.sin(u / 0.18 * Math.PI / 2) : u < 0.82 ? 0.14 * Math.sin((u - 0.18) / 0.64 * Math.PI) : -0.16 * Math.sin((1 - u) / 0.18 * Math.PI) })]
+  };
+  const NONE = { q: 0, x: 0, y: 0, a: 0, k: 1 };
   const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 R;uniform vec4 K;uniform vec2 G;uniform float T,W,LV,RG,HR,TH,DK,U;uniform vec3 A,B,C,D,F,Q[4];uniform highp sampler2D N;out vec4 o_;
+#define LIM ${(SPAN / 2 - 0.02).toFixed(3)}
+#define SPAN ${SPAN.toFixed(3)}
+#define GRD ${GRID.toFixed(1)}
+uniform vec2 R;uniform vec4 K,V,M;uniform vec2 G;uniform float T,W,LV,RG,HR,TH,DK,U;uniform vec3 A,B,C,D,F,Q[4];uniform highp sampler2D N,S;out vec4 o_;
 vec3 flow(vec2 k,float i){k=clamp(k,0.,1.)*${SIDE - 1}.+.5;return texture(N,vec2(k.x+i*${SIDE}.,k.y)/vec2(${SIDE * 3}.,${SIDE}.)).rgb*2.-1.;}
 float top(vec3 c){return max(c.r,max(c.g,c.b));}
 // on a light page the horizon has deeper colours: it is thin, and white swallows it
@@ -34,11 +119,32 @@ vec3 hue(vec3 a,vec3 b,vec3 c,vec3 e,vec3 m){vec3 h=mix(mix(mix(c,b,m.x),e,m.y),
 void main(){
  // K: the middle, the radius and how much of the ball itself is seen; G: how far the light reaches, and 1 when it is a horizon
  vec2 f=gl_FragCoord.xy,p=f-K.xy;
- float r=length(p),rad=K.z,d=r/rad,aa=1.3/rad,up=p.y/max(r,1.)*.5+.5,hx=(f.x-K.x)/R.x,in_=(1.-smoothstep(1.-aa,1.+aa,d))*K.w;
+ float l0=length(p),r=l0,rad=K.z;vec3 nv=vec3(0.,0.,1.);
+ if(G.y<.999){
+  // V: how the body is pressed, turned and grown. M: how much it is another shape than a ball, how its edge trembles with a voice, how much
+  // it is a body in the light and not only a light, and how long its thorns are
+  vec2 q=vec2(V.x*p.x+V.y*p.y,V.z*p.x+V.w*p.y)/rad;float lq=length(q),e=lq-1.,hi=1.-min(lq*lq,1.);vec2 gr=q;
+  if(M.x>.0){
+   vec2 k=clamp(q,-LIM,LIM),h=vec2(SPAN/GRD,0.);vec2 uv=vec2(.5+k.x/SPAN,.5-k.y/SPAN);vec2 a=texture(S,uv).rg;
+   e=a.r+length(q-k);hi=a.g;h/=SPAN;
+   gr=-vec2(texture(S,uv+h.xy).g-texture(S,uv-h.xy).g,texture(S,uv-h.yx).g-texture(S,uv+h.yx).g)*GRD/SPAN*.25;
+  }
+  if(M.w>.002){
+   // thorns of a liquid in a magnet: each has its own height, and it changes
+   float a=atan(q.y,q.x),h=pow(1.-abs(sin(a*7.5+.35*sin(a*2.+T*.9))),1.7)*(.62+.38*sin(a*3.-T*2.6)*sin(a*2.+T*1.7))+.10*sin(a*4.+T*3.1),k=1.+M.w*.42*h;
+   e-=k-1.;hi=mix(hi,1.-min(lq*lq/k/k,1.),min(1.,M.w*1.6));
+   float da=.02,h2=pow(1.-abs(sin((a+da)*7.5+.35*sin((a+da)*2.+T*.9))),1.7);gr+=vec2(-q.y,q.x)/max(lq,.1)*clamp((h-h2)/da*.10,-1.,1.)*M.w*smoothstep(.45,1.,lq);
+  }
+  if(M.y>.0005)e-=M.y*flow(clamp(q,-1.,1.)*.5+.5,2.).x*smoothstep(-.7,.0,e);
+  // back from the turned shape to the page: the light always comes from the same side
+  vec2 w=vec2(V.x*gr.x+V.z*gr.y,V.y*gr.x+V.w*gr.y);nv=normalize(vec3(w,sqrt(max(hi,.0))+.06));
+  r=mix(max(0.,rad*(1.+e)),r,G.y);
+ }
+ float d=r/rad,aa=1.3/rad,up=p.y/max(l0,1.)*.5+.5,hx=(f.x-K.x)/R.x,in_=(1.-smoothstep(1.-aa,1.+aa,d))*K.w;
  // the ball shines only outwards. The horizon also a little inwards, it moves with the voice and goes out at the sides
  float y=(r-rad)/G.x;
  // the way round the ball, or along the horizon: a direction and not an angle, so there is no seam while one becomes the other
- vec2 dv=mix(p/max(r,1.),vec2(sin(hx*4.4),cos(hx*4.4)),G.y);
+ vec2 dv=mix(p/max(l0,1.),vec2(sin(hx*4.4),cos(hx*4.4)),G.y);
  float run=TH<.001?1.:mix(1.,.14+1.25*pow(max(0.,.5+.5*dot(dv,vec2(sin(T*2.5),cos(T*2.5)))),2.2),TH);
  // F: the mark of an answer: how strong, how far it has gone out from the middle, how much it lifts the light
  float fl=F.x*mix(1.,1.-smoothstep(F.y-.34,F.y,abs(hx)-.05*clamp(y,0.,2.)),G.y),up_=F.z*fl;
@@ -68,12 +174,27 @@ void main(){
   }
  }
  if(in_>.001){
-  float z=sqrt(max(0.,1.-min(d,1.)*min(d,1.)));vec2 s=p/rad,v=s*mix(1.05,.72,z);vec3 n=flow(v/2.2+.5,1.);
+  float z=mix(sqrt(max(0.,1.-min(d,1.)*min(d,1.))),nv.z,M.z);vec2 s=p/rad,v=s*mix(1.05,.72,z);vec3 n=flow(v/2.2+.5,1.);
   // a quiet ball: one soft fall of the colours of the teacher from above, the flow only bends it a little and the voice lifts it
   float l=.52+.46*(s.y+n.x*.30)+n.z*.16+LV*.20;
   vec3 x=mix(mix(c_,b_,smoothstep(.02,.56,l)),a_,smoothstep(.46,1.05,l));
   x=mix(x,x*x,.20*smoothstep(.5,1.,dot(s,s))*(1.-l));
   x+=pow(1.-z,4.)*a_*(.04+.20*smoothstep(.3,1.,up));
+  if(M.z>.001){
+  // a body of glass with light in it: the light enters above on the left, gathers on the other side and runs along the edge
+  vec3 L=normalize(vec3(-.42,.72,.62));float nz=clamp(nv.z,0.,1.),fr=pow(1.-nz,1.7),bk=pow(clamp(.5-.62*dot(nv.xy,L.xy),0.,1.),2.2),tp=clamp(dot(nv,L),0.,1.);
+  vec3 g=flow(s*.27+.5+nv.xy*.05,1.);float in2=smoothstep(-.30,.42,g.x+.45*g.z+.10)*nz,sp=pow(max(0.,dot(reflect(-L,nv),vec3(0.,0.,1.))),60.);
+  vec3 y;
+  if(DK>.5){
+   y=c_*(.24+.30*tp)+mix(c_,b_,.55)*in2*(.62+.5*LV)+mix(b_,e_,.35)*bk*(.34+.85*fr)+mix(b_,a_,.30+.5*up)*fr*(.62+.35*LV);
+   y+=a_*pow(1.-nz,4.5)*.55+mix(a_,vec3(1.),.5)*sp*.38;
+  }else{
+   // on a light page a clear stone: white where the light comes in, full colour where it gathers
+   vec3 w=mix(vec3(1.),a_,.40);y=mix(w,b_,clamp(.10+.30*in2+.62*bk+.55*fr-.16*tp,0.,1.));y=mix(y,mix(c_,b_,.25),clamp(1.3*fr*(.40+.9*bk)+.22*bk,0.,.92));
+   y=mix(y,vec3(1.),sp*.75);
+  }
+  x=mix(x,y,M.z);
+  }
   if(RG>.001){
   // listening: the light goes to the edge and moves there with the voice
   float wob=flow(s*.5+.5,2.).x*HR*.9,e=pow(clamp(1.-z+wob*.35*(1.-z),0.,1.),2.2);
@@ -121,6 +242,9 @@ void main(){
       this.n = 0;
       this.col = colors.slice(0, 4).map(rgb);
       this.want = this.col;
+      // the body: its shape now, the one it goes to, and how it moves
+      this.feel = ''; this.form = { from: BALL, to: BALL, now: new Float32Array(BALL), q: 1, ball: true, fresh: false };
+      this.body = { ...NONE }; this.push = { q: 0, v: 0 }; this.since = 0; this.act = null; this.wob = this.vol = this.spike = 0;
       this.on = false;
       this.seen = true;
       if (!this.setup()) return;
@@ -143,7 +267,7 @@ void main(){
       this.c.style.visibility = 'hidden';
       const box = this.c.parentElement;
       keepCard(this.c, () => { if (!this.ok) return false; this.stop(); this.gone = true; if (box) box.classList.remove('gl'); }, n => { if (!this.ok) return; this.c = n; if (!this.setup()) return this.fail(); if (this.io) { this.io.disconnect(); this.io.observe(n); } if (box) box.classList.add('gl'); this.start(); });
-      this.sh = new Shaders(gl, [[VERT, FLOW, ['R', 'X', 'U', 'T', 'W']], [VERT, FRAG, ['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'F', 'A', 'B', 'C', 'D', 'Q', 'N']]]);
+      this.sh = new Shaders(gl, [[VERT, FLOW, ['R', 'X', 'U', 'T', 'W']], [VERT, FRAG, ['R', 'K', 'G', 'U', 'T', 'W', 'LV', 'RG', 'HR', 'TH', 'DK', 'F', 'A', 'B', 'C', 'D', 'Q', 'N', 'S', 'M', 'V']]]);
       return true;
     }
     // true when the card is ready to draw
@@ -156,6 +280,12 @@ void main(){
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB10_A2, SIDE * 3, SIDE, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null);
       const t = gl.getParameter(gl.TEXTURE_BINDING_2D);
+      // the shape, on a place of its own
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, GRID, GRID, 0, gl.RG, gl.FLOAT, this.form.now);
+      gl.activeTexture(gl.TEXTURE0);
       this.fb = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
@@ -174,6 +304,42 @@ void main(){
     }
     // another teacher: the colours flow over
     colors(list) { this.want = list.slice(0, 4).map(rgb); this.start(); }
+    // How it feels, or what it is: a name of FEEL, of FORMS, or up to four letters. sec: then it is a ball again. Nothing: a ball at once
+    mood(name = '', sec = 0) {
+      clearTimeout(this.back);
+      if (sec) this.back = setTimeout(() => this.mood(), sec * 1000);
+      name = String(name || '');
+      if (MOVE[name]) { if (!calm()) this.act = { f: MOVE[name], t: 0 }; return this.start(); }
+      if (!FEEL[name] && !FORMS[name]) name = [...name.trim()].slice(0, 4).join('');
+      if (name === this.feel) return;
+      const f = FEEL[name], o = this.form, to = shapeOf(f ? f.f : name);
+      this.feel = name; this.since = 0;
+      if (o.to !== to) { o.from = new Float32Array(o.now); o.to = to; o.q = calm() ? 0.999 : 0; }
+      if (!calm()) this.push.v += f && f.kick || (name ? -2.6 : 2);
+      this.start();
+    }
+    // the shape flows, not everywhere at once; then what the body does, and the push it was given, dies away like in something soft
+    alive(d) {
+      const o = this.form, f = FEEL[this.feel] || {}, b = this.body, p = this.push;
+      if (o.q < 1) {
+        o.q = Math.min(1, o.q + d / 0.75);
+        const { from, to, now } = o, q = o.q * 1.45;
+        for (let i = 0, j = 0; j < now.length; i++, j += 2) { const u = Math.max(0, Math.min(1, q - 0.45 * LAG[i])), e = u * u * (3 - 2 * u); now[j] = from[j] + (to[j] - from[j]) * e; now[j + 1] = from[j + 1] + (to[j + 1] - from[j + 1]) * e; }
+        o.fresh = true; o.ball = o.q === 1 && to === BALL;
+      }
+      const kv = calm() ? 1 : 1 - Math.exp(-d * 6);
+      this.vol += ((this.feel && (!FEEL[this.feel] || f.full) ? 1 : 0) - this.vol) * kv;
+      this.spike += ((f.spike || 0) - this.spike) * kv;
+      if (calm()) { Object.assign(b, NONE); return; }
+      this.since += d;
+      for (let left = d; left > 0; left -= 0.012) { const h = Math.min(0.012, left); p.v += (-190 * p.q - 11 * p.v) * h; p.q += p.v * h; }
+      const w = { ...NONE, ...(f.live || (this.feel ? t => ({ a: 0.03 * wave(t, 0.2), k: 1.04 + 0.012 * wave(t, 0.3), y: 0.02 * wave(t, 0.24) }) : FEEL[''].live))(this.since) }, k = 1 - Math.exp(-d * (f.wild ? 60 : 12));
+      if (this.act) { const a = this.act, u = Math.min(1, (a.t += d) / a.f[0]), x = a.f[1](u); for (const n in x) w[n] += x[n]; if (u === 1) this.act = null; }
+      // what turns goes back the short way
+      if (Math.abs(w.a - b.a) > Math.PI) b.a += Math.round((w.a - b.a) / TAU) * TAU;
+      for (const n in NONE) b[n] += (w[n] - b[n]) * k;
+      this.wob += ((this.mode === 'talk' ? 0.2 * this.v.lv : this.mode === 'hear' ? 0.09 * this.v.hr : 0) - this.wob) * k;
+    }
     // where the light is, in CSS pixels of the canvas: the middle, the radius, how far it reaches, how much of the ball
     // is seen, and 1 when it is a horizon. The first place is taken at once, the next ones smoothly.
     place(o, now) {
@@ -196,7 +362,7 @@ void main(){
     stop() { this.on = false; cancelAnimationFrame(this.id); }
     // sixty pictures a second are enough on any screen, and half of that while nobody speaks: the device stays cool
     early(now) { const d = now - this.last; return !!this.last && d >= 0 && d < (this.quiet ? 29 : 10); }
-    end() { this.stop(); this.ok = false; window.removeEventListener('resize', this.fresh); if (this.io) this.io.disconnect(); for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    end() { clearTimeout(this.back); this.stop(); this.ok = false; window.removeEventListener('resize', this.fresh); if (this.io) this.io.disconnect(); for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     frame(now) {
       if (!this.c.isConnected) return this.end();
       // the first picture is the slow one, so it is drawn even before the light comes into sight
@@ -214,7 +380,9 @@ void main(){
       const d = dt + (this.late || 0), m = MOOD[this.mode] || MOOD.idle, v = this.v, k = 1 - Math.exp(-d * 5), kl = 1 - Math.exp(-d * (this.level > v.lv ? 16 : 6));
       this.late = 0;
       v.speed += (m[0] - v.speed) * k;
-      v.rg += (m[1] - v.rg) * (1 - Math.exp(-d * 7));
+      this.alive(d);
+      const full = (FEEL[this.feel] || { full: 1 }).full;
+      v.rg += ((full ? 0 : m[1]) - v.rg) * (1 - Math.exp(-d * 7));
       v.th += (m[2] - v.th) * k;
       v.hr += (m[3] + (this.mode === 'hear' ? 0.7 * Math.min(1, this.level * 1.5) : 0) - v.hr) * (1 - Math.exp(-d * 11));
       this.age = Math.min(SEEN, this.age + d);
@@ -243,7 +411,7 @@ void main(){
       this.t += d * slowly;
       this.w += d * (v.speed + v.lv * 0.9) * slowly;
       this.draw();
-      this.quiet = !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl < 0.01 && this.age >= SEEN && Math.abs(m[1] - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
+      this.quiet = !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl < 0.01 && this.age >= SEEN && !this.act && this.form.q === 1 && Math.abs(this.push.v) < 0.02 && !/^(?:joy|angry|wow)$/.test(this.feel) && Math.abs((full ? 0 : m[1]) - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
     }
     draw() {
       const { gl, v, c, flow, look } = this, u = look.u;
@@ -253,6 +421,7 @@ void main(){
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       const m = Math.min(cw, ch) / 2, at = this.at || { x: cw / 2, y: ch / 2, r: m * 0.7, g: m * 0.3, b: 1, h: 0 }, q = w / Math.max(1, cw);
       const far = (this.at ? 210 : m * 1.4) * q;
+      if (this.form.fresh) { this.form.fresh = false; gl.activeTexture(gl.TEXTURE1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GRID, GRID, gl.RG, gl.FLOAT, this.form.now); gl.activeTexture(gl.TEXTURE0); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
       gl.viewport(0, 0, SIDE * 3, SIDE);
       gl.useProgram(flow.p);
@@ -262,7 +431,12 @@ void main(){
       gl.viewport(0, 0, w, h);
       gl.useProgram(look.p);
       gl.uniform2f(u.R, w, h);
-      gl.uniform4f(u.K, at.x * q, h - at.y * q, at.r * (1 + (0.035 * v.lv + 0.02 * v.hr) * (1 - at.h)) * q, at.b);
+      // pressed one way it grows the other, so it seems to weigh the same all the time
+      const b = this.body, fl = 1 - at.h, sy = Math.max(0.5, 1 + (b.q + this.push.q) * fl), z = 1 + (b.k - 1) * fl, sx = z / Math.sqrt(sy), zy = z * sy, ca = Math.cos(b.a), sa = Math.sin(b.a);
+      gl.uniform4f(u.V, ca / sx, sa / zy, -sa / sx, ca / zy);
+      gl.uniform4f(u.M, this.form.ball ? 0 : 1, this.wob * (1 - this.spike), this.vol, this.spike);
+      gl.uniform1i(u.S, 1);
+      gl.uniform4f(u.K, (at.x + b.x * at.r * fl) * q, h - (at.y - b.y * at.r * fl) * q, at.r * (1 + (0.035 * v.lv + 0.02 * v.hr) * (1 - at.h)) * q, at.b);
       gl.uniform2f(u.G, at.g * (1 + 0.22 * v.lv) * q, at.h);
       gl.uniform1f(u.U, far);
       gl.uniform1f(u.T, this.t);
@@ -278,5 +452,6 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   }
+  Orb.feels = Object.keys(FEEL).filter(Boolean); Orb.forms = Object.keys(FORMS); Orb.moves = Object.keys(MOVE);
   window.Orb = Orb;
 })();
