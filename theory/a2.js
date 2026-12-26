@@ -129,7 +129,7 @@ time .-4 we *met*; >-4..0 we*'ve known* each other
 # Общее – это have … in common
 talk A: *How did you two meet?* | B: At a dance class. | A: *What do you have in common?* | B: We're both crazy about food!
 = – Как вы познакомились? – На танцах. – Что у вас общего? – Мы оба помешаны на еде!
-> Назови три вещи, которые есть у вас с другом общего.
+> Назови три вещи, которые у вас с другом общие.
 ? We have a lot [in common|common|in general].=У нас много общего.
 ? We [both|both of|all both] love old films.=Мы оба любим старые фильмы.
 # Дружбу описывают фразовые глаголы
@@ -669,7 +669,7 @@ scale a lot of 100; some 55; a few, a little 30; not many, not much 15; none 0
 **None** говорят в ответе без вещи: **How many? – None.**
 > Ответь полной фразой: How many books do you have? How much money?
 ? How many eggs have we got? – [None|No|Any].=Сколько у нас яиц? – Ни одного.
-t У нас не много времени.=We don't have much time.|We haven't got much time.|We don't have a lot of time.
+t У нас мало времени.=We don't have much time.|We haven't got much time.|We don't have a lot of time.|We have little time.
 # Без a смысл мрачнее
 vs хватает: I have *a few* friends here. | *a little* hope; не хватает: I have *few* friends here. | *little* hope
 **Few** и **little** без **a** – «мало, почти нет». В речи чаще говорят **not many, not much**.
@@ -1040,7 +1040,7 @@ vs опыт: *Have you ever* flown? | I'*ve never* skied.; мечта: I'*d love
 talk A: *Have you ever ridden* a camel? | B: Yes, once! | A: *Where was it?* | B: In Egypt.
 = – Ты когда-нибудь ездил на верблюде? – Да, один раз! – Где это было? – В Египте.
 > Найди необычный опыт преподавателя и расспроси о нём.
-? Have you ever [eaten|ate|eat] snails?=Ты когда-нибудь ел улиток?
+? Have you ever [swum|swam|swim] with dolphins?=Тебе доводилось плавать с дельфинами?
 ? We've been to Peru. We [went|have gone|go] there in 2018.=Мы были в Перу. Мы ездили туда в 2018-м.
 # Мечту превращают в план
 turn мечтаю о > I *dream of* sail*ing*; всегда хотел > I'*ve always wanted* to; однажды > *one day*
@@ -1439,7 +1439,7 @@ turn get > *get up* > вставать; look > *look for* > искать; find >
 Маленькое слово меняет всё, поэтому учи пару целиком.
 > Скажи о своём утре фразы с get up, put on, turn off.
 ? I'm looking [for|at|up] my glasses. Where are they?=Я ищу свои очки. Где они?
-t Во сколько ты встаёшь?=What time do you get up?|When do you get up?
+t Надень шапку.=Put on your hat.|Put your hat on.|Put on a hat.|Put a hat on.
 # Противоположности
 vs on, up: turn *on* | put *on* | turn *up* | get *on*; off, down: turn *off* | take *off* | turn *down* | get *off*
 **Put on** – надеть, **take off** – снять. **Get on, get off** – сесть в автобус и выйти.
@@ -2039,7 +2039,7 @@ turn точно > I'd *definitely* say no.; наверное > I'd *probably* st
 > Ответь на три трудных вопроса с разной уверенностью.
 ? She'd [probably|probable|probability] buy a boat.=Она бы, наверное, купила лодку.
 t Мы бы жили у моря.=We'd live by the sea.|We would live by the sea.|We'd live near the sea.
-x If I would be you, I'd wait.=If I were you, I'd wait.|If I was you, I'd wait.
+x If I would live there, I'd be happy.=If I lived there, I'd be happy.|If I lived there, I would be happy.
 & You can live one day as another person: who and why? | You find a bag of money: what would you do? | Ask me three «What if» questions.
 @problem
 ~ Do you like calling customer service? | What problem did you have with an online order?

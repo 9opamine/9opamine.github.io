@@ -23,7 +23,15 @@ const AIMS = [
   { id: 'word', one: 'Слова', ru: 'Знать больше\u00a0слов', sum: 'упор на\u00a0новые слова', part: 'words', en: 'a larger vocabulary', how: 'They want more words: use every new word in two different situations, add one or two natural phrases of your own with show_words, and come back to all of them at the end.', pack: 'Give 10 words or phrases in place of 7, and use most of them in the scene and the tasks.' },
   { id: 'write', one: 'Письмо', ru: 'Писать без\u00a0ошибок', sum: 'упор на\u00a0письмо', part: 'text', en: 'writing without mistakes', how: 'They want to write well: twice in the lesson give a task of the kind write (a message, three to five sentences) and go over the text with them sentence by sentence.', pack: 'Make two of the tasks of the kind "write" in place of one "choose" and "draw".' }
 ];
-const aimOf = id => AIMS.find(a => a.id === id) || null;
+// one or several, kept in one line: "talk,word"
+const aimsOf = v => { const l = String(v || '').split(','); return AIMS.filter(a => l.includes(a.id)); };
+const aimPut = (v, id) => AIMS.filter(a => (a.id === id) !== aimsOf(v).includes(a)).map(a => a.id).join(',');
+// several of them are one aim whose words are put together
+const aimOf = v => {
+  const l = aimsOf(v), all = k => l.map(a => a[k]).join(' '), low = x => x[0].toLowerCase() + x.slice(1);
+  if (l.length < 2) return l[0] || null;
+  return { id: l.map(a => a.id).join(','), one: l.map((a, i) => i ? low(a.one) : a.one).join(', '), sum: `упор на\u00a0${l.map(a => a.sum.replace(/^упор на\s/, '')).join(', ')}`, en: l.map(a => a.en).join(', '), how: `They have chosen several things: share the lesson out among them, none of them is left out and none takes it over. ${all('how')}`, pack: all('pack') };
+};
 const LIKES = { film: ['Кино и\u00a0сериалы', 'films and series'], music: ['Музыка', 'music'], sport: ['Спорт', 'sport'], tech: ['Технологии', 'technology'], games: ['Игры', 'games'], books: ['Книги', 'books'], food: ['Еда', 'food and cooking'], trip: ['Путешествия', 'travelling'], biz: ['Бизнес', 'business'], science: ['Наука', 'science'], art: ['Искусство', 'art and design'], mind: ['Психология', 'psychology'], nature: ['Природа', 'nature'], auto: ['Авто', 'cars'], style: ['Стиль', 'fashion and style'], history: ['История', 'history'] };
 const likesOf = list => arrOf(list).filter(k => LIKES[k]);
 // what the material is written for: other answers, other material
