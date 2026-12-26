@@ -268,7 +268,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .vs-p{position:absolute;left:var(--a);width:var(--b)}
 .vs-r{position:relative;display:grid;grid-template-columns:var(--a) var(--b) repeat(3,var(--c));align-items:center}
 .vs-r+.vs-r{border-top:.5px solid var(--line)}
-.vs-r b{font-weight:530;letter-spacing:-.026em}
+.vs-r b{font-weight:530;letter-spacing:-.026em;text-wrap:balance}
 /* what stands over the silk is white by day as well */
 [data-deep] .vs-r>b{--ink:#fff;color:#fff}
 .vs-k,.vs-o{color:var(--ink3)}
