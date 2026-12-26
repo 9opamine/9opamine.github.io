@@ -1,5 +1,5 @@
 # Objects for lessons and the profile, own renders in Blender (pip install bpy into its own environment).
-# python things.py <work|talk|film|trip|sci|book> <pixels> <samples> [folder]
+# python things.py <work|talk|film|trip|sci|book|level|day|note> <pixels> <samples> [folder]
 import bpy,sys,math
 from math import radians as R
 from mathutils import Vector
@@ -16,7 +16,7 @@ def mat(n,c,m=0,r=.4,coat=0,tr=0,em=None,es=0):
     return M
 BLK=mat('blk',(.012,.013,.016),.0,.34,.35);SAT=mat('sat',(.03,.032,.038),.6,.32)
 ALU=mat('alu',(.78,.8,.84),1,.24);DARK=mat('dal',(.16,.17,.2),1,.3);WHT=mat('wht',(.86,.87,.9),0,.42,.2)
-BLU=mat('blu',(.012,.09,.95),.15,.3,.4);GLS=mat('gls',(.75,.87,1),0,.08,0,1);LIQ=mat('liq',(.01,.1,1),0,.12,0,.55);RUB=mat('rub',(.006,.006,.008),0,.62)
+BLU=mat('blu',(.012,.09,.95),.15,.3,.4);GLS=mat('gls',(.75,.87,1),0,.08,0,1);LIQ=mat('liq',(.01,.1,1),0,.12,0,.55);LIT=mat('lit',(.02,.2,1),0,.3,0,0,(.05,.3,1),3.2);RUB=mat('rub',(.006,.006,.008),0,.62)
 def fin(o,m,bev=0,seg=5,smooth=True):
     o.data.materials.append(m)
     if bev:
@@ -109,6 +109,24 @@ elif name=='book':
         for o in(box((0,0,z+.16),(2.1,1.5,.05),m,.02),box((0,0,z-.16),(2.1,1.5,.05),m,.02),box((-1.04,0,z),(.06,1.5,.36),m,.025),box((.0,0,z),(2.0,1.4,.28),WHT,.01)):o.parent=e
         e.rotation_euler=(0,0,R(a))
     rot=(0,0,R(30))
+elif name=='level': # six steps, three of them walked
+    for i in range(6):
+        h=.34+i*.34;box((-1.25+i*.5,0,h/2-1),(.46,1.0,h),BLU if i<3 else BLK,.07,seg=8)
+    rot=(0,0,R(-32))
+elif name=='day': # a timer
+    cyl((0,0,0),1.15,.42,BLK,.12,(R(90),0,0));tor((0,-.2,0),1.06,.055,ALU,(R(90),0,0))
+    n=60
+    for i in range(n):
+        a=2*math.pi*i/n;on=i<36
+        box((math.sin(a)*.86,-.215,math.cos(a)*.86),(.035,.03,.17 if i%5 else .24),LIT if on else ALU,.008,(0,a,0),2)
+    cyl((0,-.23,0),.5,.06,SAT,.025,(R(90),0,0));cyl((0,0,1.27),.13,.24,ALU,.04);cyl((0,0,1.17),.19,.07,DARK,.02)
+    rot=(0,0,R(-24))
+elif name=='note': # what Ray writes down
+    box((0,0,0),(1.7,.34,2.3),BLK,.09,seg=8);box((.05,0,0),(1.7,.24,2.2),WHT,.03);box((.62,0,0),(.1,.37,2.33),BLU,.03)
+    k=R(16);a=Vector((math.sin(k),0,math.cos(k)));c=Vector((-.12,-.32,.02))
+    cyl(c,.085,1.7,ALU,.02,(0,k,0));cyl(c+a*.78,.09,.3,SAT,.03,(0,k,0))
+    bpy.ops.mesh.primitive_cone_add(radius1=.012,radius2=.085,depth=.22,location=c-a*.95,rotation=(0,k,0),vertices=64);fin(bpy.context.object,SAT)
+    rot=(0,0,R(-26))
 root=bpy.data.objects.new('root',None);bpy.context.collection.objects.link(root)
 for o in list(S.objects):
     if o is not root and o.parent is None and o.type in('MESH','CURVE','EMPTY'):o.parent=root
