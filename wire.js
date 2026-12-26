@@ -72,6 +72,8 @@ const Wire = {
       if ('next' in m) Live.far(m.next);
       // a teacher that answers only after the app has looked at the words of the student
       else if (m.said) { let x = ''; try { x = S.L === L ? wordsMark(L) : ''; } catch (e) { console.error(e); } Live.send({ studella: { said: m.said, mark: x } }); }
+      // it thinks ahead: what will the app say of these words?
+      else if (m.guess) { let x = null; try { x = S.L === L ? foresee(L, String(m.x || '')) : null; } catch (e) { console.error(e); } Live.send({ studella: { guess: m.guess, mark: x } }); }
       else { Live.compat = m.compat; Live.slim = !!m.slim; Live.mind = !!m.mind; }
     });
     Live.connect(ws);

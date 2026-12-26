@@ -108,9 +108,9 @@
 
   // ---------- where a phrase begins and ends ----------
   // idle → maybe (someone may be talking over the teacher: the teacher gets quieter while the page makes sure) → speech → idle
-  const VOICE = 0.5, QUIET = 0.35;
+  const VOICE = 0.5, QUIET = 0.35, HUSH = 288; // ms of silence after which the phrase may be over
   class Ear {
-    // on: { start({barge}), audio(Int16Array), end({voiced, ms, barge}), maybe(on), far() }
+    // on: { start({barge}), audio(Int16Array), end({voiced, ms, barge}), maybe(on), far(), hush(on): it may be over, or it goes on after all }
     constructor(vad, on) {
       this.vad = vad;
       this.on = on;
@@ -270,9 +270,11 @@
     hear(fr) {
       this.on.audio(fr.pcm);
       this.len++;
+      const was = this.sil * FRAME >= HUSH;
       if (fr.voice) { this.voiced++; this.loudest += fr.mic; this.sil = 0; } else if (fr.p < QUIET || !fr.near) this.sil++; else this.sil += 0.5;
       const ms = this.voiced * FRAME, lim = typeof this.pause === 'function' ? this.pause(ms) : this.pause;
-      if (this.sil * FRAME >= lim || this.len * FRAME > 90000) this.finish();
+      if (this.sil * FRAME >= lim || this.len * FRAME > 90000) return this.finish();
+      if (was !== this.sil * FRAME >= HUSH && this.on.hush) this.on.hush(!was);
     }
     finish() {
       if (this.loudest && this.voiced >= 5) { const v = this.loudest / this.voiced; this.own = this.own ? this.own + (v - this.own) * 0.3 : v; this.far = 0; }

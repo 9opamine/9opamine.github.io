@@ -615,10 +615,11 @@ function wordsMark(L) {
   const c = L.utt && L.utt.cut, was = c && L.log.filter(e => e.r === 't').pop();
   return [was && was.x ? `The student began to speak while you were speaking and heard you only up to here: «${was.x.slice(-120)}».` : '', answerMark(L)].filter(Boolean).join(' ');
 }
+const APP_RIGHT = 'The app has compared the words: the answer is right, and the screen shows it. Do not call check, do not correct anything, go on as you were told.';
 function answerMark(L) {
   const it = L.on, u = L.utt, x = u && u.text ? u.full : '', c = L.lastCheck;
   if (!x || u.redo) return '';
-  if (c && c.by === 'app' && c.log === u.log && c.it.state === 'ok') return 'The app has compared the words: the answer is right, and the screen shows it. Do not call check, do not correct anything, go on as you were told.';
+  if (c && c.by === 'app' && c.log === u.log && c.it.state === 'ok') return APP_RIGHT;
   if (!isTask(it) || it.k !== 'task' || answered(it) || it.open || !it.answer || it.answers || L.trial || /\?/.test(x) || Hear.cutOff(x)) return '';
   const o = it.options.length ? saidOption(it, x) : null;
   if (!(o ? cmpNorm(o) !== cmpNorm(it.answer) : plainSlip(it, x))) return '';
@@ -627,6 +628,23 @@ function answerMark(L) {
   const out = runTool(L, 'check', { correct: false, said: x });
   L.told = screenText(L);
   return `The app has called check itself, do not call it for this answer. ${out} ${L.told}`;
+}
+
+// a teacher that reads the words does not hear the tone they were said in
+GAMES.mood.if = () => !Live.mind;
+// The same ahead of time, while the student may still go on: what wordsMark is going to say of these words. Nothing is marked and nothing changes
+// here. null: that is known only when the phrase is over
+function foresee(L, raw) {
+  const it = L.on, u = L.utt;
+  if (!u || u.over || u.more || u.cut || (L.trial && L.clips)) return null;
+  const r = Hear.heardText(raw, { voiced: Date.now() - u.at, barge: u.barge, teacher: L.lastSaid || '' }), x = r.text;
+  if (r.why || !x || misheard(x) || Hear.cutOff(x)) return null;
+  if (!isTask(it) || answered(it) || it.open || !it.answer) return '';
+  const parts = answerParts(it, x);
+  if (it.answers) return parts.some(y => allGood(it, withHad(it, saidOptions(it, y)))) ? APP_RIGHT : '';
+  const o = it.options.length ? parts.map(y => saidOption(it, y)).find(Boolean) : null;
+  if (it.options.length ? o && cmpNorm(o) === cmpNorm(it.answer) : parts.some(y => exactly(it, y))) return APP_RIGHT;
+  return it.k === 'task' && !L.trial && !/\?/.test(x) && (it.options.length ? o : plainSlip(it, x)) ? null : '';
 }
 
 // ---------- «я не так сказал»: an answer is taken back ----------
@@ -1367,6 +1385,8 @@ function makeEar(L, vad) {
     start: i => studentStarts(L, i),
     audio: pcm => { const u = L.utt; if (!u || u.over) return; if (u.frames.length < 1500) u.frames.push(pcm); if (u.sent) Live.audio(pcm); },
     end: i => studentEnds(L, i),
+    // the teacher who reads the words may think ahead while the student is silent
+    hush: on => { if (S.L === L && Live.mind && L.utt && L.utt.sent && !L.utt.over) { Live.flush(); Live.send({ studella: { hush: on } }); } },
     far: () => { if (S.L === L) toast('Плохо слышно. Сядь ближе к микрофону', 4200); }
   });
   ear.pause = ms => pauseMs(L, ms);
