@@ -4,6 +4,7 @@
 
 | Что | Где на сайте | Файл | Автор и лицензия |
 | --- | --- | --- | --- |
+| [Step Layers](https://smoothui.dev/docs/components/step-layers) | слои первого урока | `land.js`, `land.css` | smoothui, MIT |
 | [Stagger From Edges](https://smoothui.dev/docs/components/stagger-from-edges) | заголовки главной | `land.js`, `land.css` | smoothui, MIT |
 | [Spectrum Link](https://smoothui.dev/docs/components/spectrum-link) | ссылки в шапке | `land.js` | smoothui, MIT |
 | [Gel Type](https://smoothui.dev/docs/components/gel-type) | надпись Studella внизу | `hills.js` | smoothui, MIT |

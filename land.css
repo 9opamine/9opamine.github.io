@@ -152,19 +152,23 @@
 .sh{margin-bottom:40px}
 @media (min-width:900px),(min-width:560px) and (max-height:500px){.ln-sec{padding-top:calc(180*var(--s))}.sh .st{font-size:clamp(38px,min(5.1vw,9.6svh),170px)}.sh p{margin-top:calc(26*var(--s));font-size:calc(20*var(--s))}.sh{margin-bottom:calc(70*var(--s))}.sh.mid{text-align:center;margin-bottom:calc(50*var(--s))}.sh.mid p{margin-inline:auto}}
 
-/* the first lesson: its four things stand in a ring that turns, the front one is large and speaks. The card is dark in both themes, so
-   the colours are told here and not taken from the theme */
-.lay{position:relative;height:calc(var(--u)*1.3)}
-.lay-o{position:absolute;left:50%;bottom:calc(var(--u)*.03);width:calc(var(--u)*1.36);height:calc(var(--u)*.46);margin-left:calc(var(--u)*-.68);border-radius:50%;border:1.5px solid rgba(255,255,255,.2);background:radial-gradient(closest-side,rgba(255,255,255,.3),rgba(255,255,255,.07) 60%,transparent)}
-.ly{position:absolute;left:50%;bottom:calc(var(--u)*.14);width:calc(var(--u)*.86);height:calc(var(--u)*.86);margin-left:calc(var(--u)*-.43);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.5,0,.15,1),opacity .6s;cursor:pointer}
-.ly .th{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
-.ly[data-p="0"]{z-index:3}.ly[data-v="2"],.ly[data-v="3"]{height:calc(var(--u)*.74)}
-.ly[data-p="1"]{z-index:2;opacity:.62;transform:translate3d(calc(var(--u)*.61),calc(var(--u)*-.1),0) scale(.36)}
-.ly[data-p="2"]{z-index:1;opacity:0;transform:translate3d(0,calc(var(--u)*-.3),0) scale(.26);pointer-events:none}
-.ly[data-p="3"]{z-index:2;opacity:.62;transform:translate3d(calc(var(--u)*-.61),calc(var(--u)*-.1),0) scale(.36)}
-.ly>b{position:absolute;left:50%;bottom:calc(100% + var(--u)*.04);padding:.42em .8em .5em;border-radius:1.2em 1.2em 1.2em .3em;background:#fff;color:#0b0b0d;font-size:max(15px,calc(var(--u)*.098));font-weight:520;line-height:1.2;letter-spacing:-.035em;white-space:nowrap;opacity:0;transform:translate3d(-50%,14px,0) scale(.8);transform-origin:20% 100%;transition:opacity .2s,transform .25s}
-.ly[data-p="0"]>b{opacity:1;transform:translate3d(-50%,0,0);transition:opacity .3s .5s,transform .7s var(--spring) .5s}
-.ly>b u{text-decoration:none;color:#1f4fe8}.ly>b s{color:#c62f27;text-decoration-thickness:.09em}
+/* the first lesson: four sheets of glass in a true isometric view, and under them what the lit one is. The stack does not move: a sheet is
+   lit, those over it turn into clear glass, so the thing that stands on the lit one is seen through them. The card is dark in both themes,
+   so the colours are told here and not taken from the theme */
+.lay{display:grid;justify-items:center;height:calc(var(--u)*1.62)}
+.lay>div{position:relative;width:var(--u)}
+.ly{--ed:rgba(255,255,255,.3);--pl:rgba(255,255,255,.13);position:absolute;left:0;right:0;top:calc(var(--u)*(.02 + var(--i)*.215));aspect-ratio:1.07;cursor:pointer;pointer-events:none}
+.ly3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(54.7356deg) rotateZ(45deg);pointer-events:auto}
+.ly3>i{position:absolute;inset:0;border-radius:calc(var(--u)*.11);border:1px solid var(--ed);background:var(--pl);transition:background-color .5s,border-color .5s}
+.ly3>:nth-child(1){transform:translateZ(calc(var(--u)*-.034))}
+.ly3>:nth-child(2){transform:translateZ(calc(var(--u)*-.017))}
+.ly.over{--ed:rgba(255,255,255,.36);--pl:rgba(255,255,255,.02)}.ly.over .ly3>i:not(:last-child){opacity:0}
+.ly.on{--ed:#fff;--pl:#dfe6f7}.ly.on .ly3>:last-child{background:#fff}
+/* rings of light on the white sheet, where the thing stands */
+.ly3>:last-child::after{content:"";position:absolute;inset:11%;border-radius:50%;background:repeating-radial-gradient(closest-side,rgba(47,91,255,.17) 0 1.5px,transparent 2px 17%),radial-gradient(closest-side,rgba(47,91,255,.3),rgba(47,91,255,.07) 62%,transparent);opacity:0;transform:scale(.5);transition:opacity .35s,transform .9s var(--ease)}
+.ly.on .ly3>:last-child::after{opacity:1;transform:none}
+.ly .th{position:absolute;left:21%;bottom:37%;width:58%;height:62%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translate3d(0,calc(var(--u)*.06),0) scale(.5);transform-origin:50% 92%;transition:opacity .25s,transform .35s var(--ease)}
+.ly.on .th{opacity:1;transform:none;transition:opacity .2s .1s,transform .8s var(--spring) .1s}
 .ly-l{display:grid;text-align:center}
 .ly-l li{grid-area:1/1;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s,transform .5s var(--ease);pointer-events:none}
 .ly-l li.on{opacity:1;transform:none;transition-delay:.12s}
@@ -423,7 +427,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 /* a price with cents is wider: a little smaller, on the same line as the first one */
 .pc-b .pc-n b{font-size:calc(130*var(--s));line-height:calc(150*var(--s))}
 .pc-n p{margin-top:calc(14*var(--s));font-size:max(15px,calc(19*var(--s)));line-height:1.4}
-.lay{--u:calc(262*var(--s));grid-area:1/2;align-self:start;justify-self:center;width:100%}
+.lay{--u:calc(216*var(--s));grid-area:1/2;align-self:start;justify-self:center;width:100%}
 .ly-l{grid-area:2/2;align-self:end;justify-items:center}
 .ly-l button{gap:calc(4*var(--s))}
 .ly-l b{font-size:calc(21*var(--s))}.ly-l span{font-size:max(14px,calc(15.5*var(--s)))}
@@ -441,7 +445,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .pc-a,.pc-b{height:max(270px,76svh);padding:20px 22px;border-radius:28px}
 .pc-a{grid-template-columns:minmax(0,1fr) minmax(0,34vw)}
 .pc-n b{margin-top:4px;font-size:min(22svh,84px)}.pc-n p{margin-top:6px;font-size:14.5px}.pc small{font-size:13px}
-.lay{--u:min(31svh,17vw)}.ly>b{font-size:13.5px}
+.lay{--u:min(29svh,17vw)}
 .ly-l b{font-size:16px}.ly-l span{font-size:13px;line-height:1.35}
 .pc-b ul{margin:10px 0}.pc-b li{padding:7px 0;font-size:13.5px}
 }
@@ -465,7 +469,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .pc small{font-size:15px}
 .pc-n b{font-size:88px;margin:0 0 0 -.05em}.pc-a .pc-n small{display:none}
 .pc-n p{margin-top:6px;font-size:16px}
-.lay{--u:min(210px,55vw,31svh);width:100%;margin-top:18px}
+.lay{--u:min(196px,54vw,28svh);margin-top:12px}
 .ly-l b{font-size:19px}.ly-l span{max-width:19em;font-size:15px}
 .pc-a .btn{width:100%;margin-top:20px}
 .pc-b{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:20px 22px 20px 24px;border-radius:30px}
@@ -479,7 +483,7 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .vs{font-size:19px}.vs-k{font-size:16px}.vs-r:not(.vs-h)>b{font-size:20px}.vs-n{font-size:15px}
 .en-s.vs-s{max-width:520px}
 .ln-road .sh p{font-size:20px}.rd{gap:18px}.rd li{grid-template-columns:86px 1fr}.rd b{font-size:48px}.rd svg{height:74px}.rd span{font-size:19px}
-.lay{--u:230px}.ly-l b{font-size:24px}.ly-l span{font-size:18px}
+.lay{--u:220px}.ly-l b{font-size:24px}.ly-l span{font-size:18px}
 .pc-n b{font-size:120px}.pc-n p,.pc-b .pc-n p{font-size:20px}.pc-b .pc-n b{font-size:84px}.pc small,.pc-b>small{font-size:17px}
 }
 /* the narrowest phones: the long word of our own column needs room */
