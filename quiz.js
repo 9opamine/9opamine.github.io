@@ -47,8 +47,8 @@ const slipsOf = x => x.o.slice(1).filter(w => w !== '–' && !x.soft.includes(w)
 function kindsOf(x, voice) {
   const en = saidWith(x), n = en.split(' ').length, plain = !/^–|[«»“”():;/]/.test(en), names = en.split(/[^A-Za-z]+/).some(w => NAMES.has(w)), b = baseOf(x);
   return ['pick', b && b !== x.o[0].toLowerCase() ? 'type' : '',
-    // the words of the sentence may stand in one order only
-    plain && n > 2 && n < 10 && !LOOSE.test(en.replace(/^\S+/, '')) ? 'build' : '',
+    // the words of the sentence may stand in one order only; put together it is one line, on a phone too
+    plain && n > 2 && n < 10 && en.length <= ONE_LINE && !LOOSE.test(en.replace(/^\S+/, '')) ? 'build' : '',
     plain && voice && n > 2 && n < 9 && !names && heardWell(en) ? 'ear' : '', slipsOf(x).length ? 'spot' : ''].filter(Boolean);
 }
 // how large a part of a test each kind has
