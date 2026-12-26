@@ -8,7 +8,7 @@
 - **Движок Safari:** `webkit.py` (WebKitGTK; нужен `python3 -m http.server 8123` в корне): `PAUSE=2300 xvfb-run -a -s "-screen 0 1600x1000x24" /usr/bin/python3 webkit.py 393x695 dark имя "код||код" http://127.0.0.1:8123/`. Баг со словарём виден только в нём, в Chromium его нет.
 - **Страницы ученика:** `dash daily cabn learn quizt quizr quizw bankt cardgap lowhelp flowstrip btns docktap stt sttest res resway guest hs2`, случайные нажатия `monkey.cjs <число> <размер> тема [с] [guest|student|lesson] ['#адрес']`.
 - **Вход:** `en sign spam safe safe_tr meet film_ent film_nogl hurry finp`.
-- **Урок:** `shot flows adapt course lines smoke chat thl gate deny theme wins nocredit sys mkpack navt`, без браузера `t_plan t_level t_answers t_gap t_text t_ear`.
+- **Урок:** `shot flows adapt course lines smoke chat thl gate deny theme wins nocredit sys mkpack navt addr`, без браузера `t_plan t_level t_answers t_gap t_text t_ear`.
 - **Главная:** `landt menu calmland strip grid perf tourt`.
 - **Код:** `dup.py` (одно имя в двух файлах), `deadcss.py`, `gridsheet.py`, `sheet.py`, `theory-check.cjs`, `theory-sheet.cjs`.
 

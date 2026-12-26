@@ -10,7 +10,7 @@ const ST = { trial: true, level: 'A2', name: 'Саша', goal: 'w', aim: 'talk',
     const ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch, colorScheme: th, deviceScaleFactor: +E.DPR || 1, reducedMotion: E.CALM ? 'reduce' : 'no-preference' }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(tab + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|GPU/.test(m.text())) errs.push(tab + ': ' + m.text().slice(0, 300)); });
     await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, ...ST }));
-    await p.goto('https://9opamine.github.io/');
+    await p.goto('https://9opamine.github.io/#today');
     await p.waitForSelector('.cab.gl', { timeout: 15000 }).catch(() => errs.push(tab + ': no light'));
     await sleep(200);
     await p.evaluate(`${J}; { const j = journal(Date.now(), topicOf); ${E.EMPTY ? 'j.past = []; j.days = {}; j.know = {}; j.dict = [];' : E.FEW ? 'j.past = j.past.slice(0, 1); j.days = {}; j.dict = j.dict.slice(0, 3); j.know = {};' : ''} Object.assign(S, j); S.history = j.past.slice(0, 8).filter(x => !x.trial).map(x => ({ at: x.at, key: x.key, title: x.t, level: x.lv, min: 48, homework: 'x', teacher: 'emma', words: [], notes: [], log: [], mistakes: [{ said: 'I go to Turkey last summer', correct: 'I went to Turkey last summer.' }, { said: 'He is teacher', correct: 'He is a teacher.' }, { said: 'It depends from the weather', correct: 'It depends on the weather.' }] })); ${E.FLAT ? 'loadStats().then(() => {});' : ''} } Cab.open('stat', '${tab}')`);

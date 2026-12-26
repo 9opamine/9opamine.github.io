@@ -36,7 +36,7 @@ let ok = 0, bad = 0, n = 0; const T = (m, v, x = '') => { v ? ok++ : bad++; if (
   await p.waitForFunction(() => document.querySelector('.ent') && document.querySelector('.ent').dataset.f === 'sum');
   const t0 = Date.now(); await sleep(700); await fits('sum'); for (const ms of [900, 1700, 2600, 3300, 4100, 4900, 5700, 6500]) { const d = ms - (Date.now() - t0); if (d > 0) await sleep(d); await shot('sum' + ms); }
   await p.waitForFunction(() => document.querySelector('.ent[data-full=end] #ent-go'), null, { timeout: 12000 }); await sleep(900); await fits('ready'); await shot('ready'); await tap('#ent-go');
-  await p.waitForFunction(() => S.screen === 'home' && document.querySelector('.cab')); console.log('home after, ms', Date.now() - t0); await sleep(300); await shot('home-in'); await sleep(1700); await shot('home');
+  await p.waitForFunction(() => S.screen === 'today' && document.querySelector('.cab')); console.log('home after, ms', Date.now() - t0); await sleep(300); await shot('home-in'); await sleep(1700); await shot('home');
   T('the answers are kept', await p.evaluate(() => S.met && S.goal === 'w' && S.aim === 'talk' && S.likes.join() === 'film,tech,trip' && S.age >= 18), await p.evaluate(() => [S.met, S.goal, S.aim, S.likes, S.age, S.teacher]));
   await sleep(1600);
   T('and are on the server', await p.evaluate(async () => { const r = await Acc.call('sync', { since: 0, put: [] }), m = Object.fromEntries((r.items || r.got || []).filter(x => x[0] === 'pref').map(x => [x[1], x[2]])); return m.met === true && m.aim === 'talk' && m.age >= 18 && m.likes.length === 3 ? 1 : JSON.stringify(r).slice(0, 300); }) === 1, 'see sync');

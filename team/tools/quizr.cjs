@@ -10,7 +10,7 @@ const CASES = { check: ['A2#1', 2, firm(0.86, ...R)], fail: ['A2#1', 6, firm(0.7
     const [key, bad, know] = CASES[k], ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch, colorScheme: th, deviceScaleFactor: +process.env.DPR || 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(k + ': ' + e.message + (e.stack || '').split('\n')[1])); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|GPU/.test(m.text())) errs.push(k + ': ' + m.text().slice(0, 300)); });
     await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, trial: true, level: 'A2', name: 'Саша', know, history: [], met: true }));
-    await p.goto('https://9opamine.github.io/');
+    await p.goto('https://9opamine.github.io/#today');
     await p.waitForSelector('.cab', { timeout: 15000 });
     await sleep(300);
     await p.evaluate(`loadQuiz(['A1', 'A2']).then(() => { openQuiz('${key}'); setTimeout(() => { const Q = Quiz; Q.list = Q.qs.map((q, i) => { const x = bankOf(q[0]).list[q[1]]; return i % Math.floor(Q.qs.length / ${bad || 1e-9}) === 1 && ${bad} ? [false, q[2] === 'build' ? 'was yesterday at the sea they' : q[2] === 'ear' ? 'I was going to school' : x.o[1]] : [true, x.o[0]]; }); Q.end(); }, 900); })`);

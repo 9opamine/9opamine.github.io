@@ -116,7 +116,9 @@ async function open(o = {}) {
     window.__tool = (name, args = {}) => { const id = 'c' + (++k); window.__ws.push({ toolCall: { functionCalls: [{ id, name, args }] } }); const r = window.__sent.filter(m => m.toolResponse).pop(); return r && r.toolResponse.functionResponses[0].response.result; };
     window.__heard = text => window.__ws.push({ serverContent: { inputTranscription: { text } } });
   }, { clips, real: !!o.real, store: o.guest ? o.store : inside(o.store), voices: o.voices !== false, once: !!o.once });
-  await p.goto('https://9opamine.github.io/');
+  // the bare address is the main page for everybody; the pages of a student begin at #today. at: any other address
+  const st = o.guest ? o.store : inside(o.store);
+  await p.goto('https://9opamine.github.io/' + (o.at !== undefined ? o.at : st && st.acc ? '#today' : ''));
   await p.waitForFunction(() => typeof Late === 'undefined' || Late.here, null, { timeout: 15000 }).catch(() => {});
   await p.evaluate(() => { window.S = S; window.Snd = Snd; window.Live = Live; if (typeof Caps !== 'undefined') window.Caps = Caps; });
   return { b, ctx, p, errs };

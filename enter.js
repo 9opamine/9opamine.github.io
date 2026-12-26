@@ -726,7 +726,7 @@ const Enter = {
     if (at && !(window.Dust && Dust.blow([$('#ent-k'), ...$('#ent-f').querySelectorAll('li')]))) this.fade([$('#ent-k'), $('#ent-f')]);
     if (lit) this.orb = null;
     this.stop();
-    try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
+    try { history.replaceState({ s: 'today' }, '', location.pathname + location.search + Nav.paths.today); } catch {}
     S.screen = '';
     if (!lit) return Cab.open('today');
     if (at) { Cab.lit = { c: $('#ent-l'), orb: lit, at }; return Cab.open('today'); }

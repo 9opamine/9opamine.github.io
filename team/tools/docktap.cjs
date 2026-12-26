@@ -6,7 +6,7 @@ const [, , size, th] = process.argv, [w, h] = size.split('x').map(Number), tag =
   const b = await launch(), ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, colorScheme: th, deviceScaleFactor: 2, hasTouch: true, isMobile: true }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, ...S.WITH }));
-  await p.goto('https://9opamine.github.io/'); await p.waitForSelector('.cab.gl', { timeout: 15000 });
+  await p.goto('https://9opamine.github.io/#today'); await p.waitForSelector('.cab.gl', { timeout: 15000 });
   await sleep(900);
   const tap = i => p.evaluate(i => { const r = document.querySelectorAll('.dk-i')[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, i).then(([x, y]) => p.touchscreen.tap(x, y));
   let n = 0;

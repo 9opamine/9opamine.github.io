@@ -46,7 +46,7 @@ const STEPS = {
     const [who, steps] = STEPS[g], ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch, colorScheme: th }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(g + ': ' + e.message)); if (!who) await p.route(/(hand|hills|preview)\.js/, r => r.abort());
     await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, who ? inside({ theme: th, ...ME, ...(who === 'meet' ? { met: false, name: '', goal: '', aim: '', likes: [], age: 0, history: [], dict: [] } : {}) }) : { theme: th });
-    await p.goto('https://9opamine.github.io/'); await sleep(1300);
+    await p.goto('https://9opamine.github.io/#today'); await sleep(1300);
     for (const [js, ms] of steps) { if (js) await p.evaluate(`(() => { ${js} })()`).catch(e => errs.push(g + ' ' + js.slice(0, 40) + ': ' + e.message.slice(0, 120))); await sleep(ms); const [, n, out] = await p.evaluate(AUDIT, g); if (out.length) console.log(`${g} ${js.slice(0, 46)}\n   ${out.join('\n   ')}`); }
     await ctx.close();
   };
