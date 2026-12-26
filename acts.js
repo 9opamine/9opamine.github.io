@@ -187,8 +187,10 @@ const Acts = {
     if (L.says && L.says.id === id && L.says.r === r) return L.says.list;
     const f = id.startsWith('f:') ? Form.act(L, id.slice(2)) : null, x = f || this.of(id), topic = L.lesson.rule ? 'with today\'s rule' : `close to today's topic, «${L.lesson.t}»`;
     if (!x) return [];
+    // as long as nobody knows whether the student is a man or a woman, every reaction is said so that it does not matter
+    const plain = saysHe(ownWords(L)) ? '' : ' In Russian praise the answer, not the person: «Точно!», «Отлично получилось!», never «ты справился» or «ты не мог».';
     // a game is announced: its name and its rule come first, then it begins
-    const list = (typeof x.say === 'function' ? x.say(L, r) : x.say).map((y, i) => `${!i && x.at === 'p' ? `first of all say the name of the game, «${x.t}», and its rule in one short sentence, then begin. The game: ` : ''}${y.replaceAll('{topic}', topic).replaceAll('{mend}', MEND)}`);
+    const list = (typeof x.say === 'function' ? x.say(L, r) : x.say).map((y, i) => `${!i && x.at === 'p' ? `first of all say the name of the game, «${x.t}», and its rule in one short sentence, then begin. The game: ` : ''}${y.replaceAll('{topic}', topic).replaceAll('{mend}', MEND)}${i ? plain : ''}`);
     L.says = { id, r, list };
     return list;
   },
