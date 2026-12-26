@@ -82,7 +82,7 @@ const SECT = [
 const whenOf = at => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Сегодня' : d === 1 ? 'Вчера' : fmtDate(at); };
 const minOf = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`;
 // the parts of a homework, as every screen calls them
-const HWK = { gap: 'Верное слово', pairs: 'Пары', words: 'Слова', tf: 'Верно или нет', ear: 'Диктант', story: 'История', form: 'Нужная форма', spot: 'Найди ошибку', fix: 'Свои ошибки', build: 'Порядок слов', trans: 'Перевод', text: 'Свой текст', talk: 'Рассказ вслух' };
+const HWK = { gap: 'Верное слово', pairs: 'Пары', words: 'Слова', tf: 'Верно или нет', ear: 'Диктант', story: 'История', form: 'Нужная форма', spot: 'Найди ошибку', fix: 'Свои ошибки', build: 'Порядок слов', trans: 'Перевод', heard: 'Что звучит', mean: 'Смысл фразы', miss: 'Пропавшее слово', text: 'Свой текст', talk: 'Рассказ вслух' };
 
 // ---------- the picture of a student ----------
 // Their own photo, or one of ours: a sign on a colour, c1…c99, nine colours with eleven signs each. The first sign is the first letter of the
@@ -161,7 +161,7 @@ const workSum = r => r && r.hwk && r.hwk.sum && r.hwk.sum.list ? r.hwk.sum : nul
 const workRow = ([id, done, n = 0, all = 0, ok = 0, min = 0]) => ({ id, name: HWK[id] || '', done: !!done, n, all, ok, one: id === 'text' || id === 'talk', min });
 const percent = (a, b) => `${Math.round(b ? a / b * 100 : 0)}\u00a0%`;
 // what the lines of a task are called
-const HWN = { pairs: ['пара', 'пары', 'пар'], words: ['слово', 'слова', 'слов'], ear: ['запись', 'записи', 'записей'], story: ['пропуск', 'пропуска', 'пропусков'], tf: ['утверждение', 'утверждения', 'утверждений'] };
+const HWN = { pairs: ['пара', 'пары', 'пар'], words: ['слово', 'слова', 'слов'], ear: ['запись', 'записи', 'записей'], heard: ['запись', 'записи', 'записей'], story: ['пропуск', 'пропуска', 'пропусков'], tf: ['утверждение', 'утверждения', 'утверждений'] };
 const linesOf = (id, n) => `${n}\u00a0${nWord(n, ...(HWN[id] || ['фраза', 'фразы', 'фраз']))}`;
 const Tasks = {
   s: 'now', key: '',

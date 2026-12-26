@@ -16,7 +16,7 @@ const tried = it => answered(it) || it.tries > 0 || !!it.again;
 // open: only the teacher can say whether the answer is good
 function taskCard(t, n, of) {
   const all = t.k === 'pick' ? manyOf(t.a) : null;
-  return { k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answers: all, answer: all ? all.join(', ') : t.a || '', also: arrOf(t.also), hint: t.h || '', ru: t.ru || '', kick: t.kick || '', open: FREE.includes(t.k) || !t.a, review: !!t.review, mix: t.mix || '', word: !!t.word, state: null, tries: 0, picked: null, sel: [], bad: [], sent: '' };
+  return { k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answers: all, answer: all ? all.join(', ') : t.a || '', also: arrOf(t.also), hint: t.h || '', ru: t.ru || '', kick: t.kick || '', open: FREE.includes(t.k) || !t.a, review: !!t.review, ...(t.say ? { say: t.say } : {}), mix: t.mix || '', word: !!t.word, state: null, tries: 0, picked: null, sel: [], bad: [], sent: '' };
 }
 const goalCard = L => L.trial ? { k: 'goal', goal: L.pack.goal, title: 'Мини-урок' } : { k: 'goal', goal: L.pack.goal, title: L.lesson.t, n: L.lesson.n };
 const roleCard = (pk, L) => ({ k: 'role', scene: pk.role.scene, start: roleStart(pk.role, L), phrases: pk.role.phrases.slice() });
@@ -48,7 +48,7 @@ function mapRows(L) {
     test: ['Короткий тест', 'Несколько вопросов, и станет ясен твой уровень'], demo: ['Мини-урок', 'Сценка, одно правило и задания на него'], questions: ['Твои вопросы', 'И как пойдут занятия дальше'],
     review: ['Повторение', [faults ? num(faults, 'прошлая ошибка', 'прошлые ошибки', 'прошлых ошибок') : '', wds ? `${num(wds, 'слово', 'слова', 'слов')} из словаря` : ''].filter(Boolean).join(' и ') || (last ? `Прошлый урок: ${lowFirst(last.title)}` : 'То, что уже знакомо')],
     new: ['Новая тема', L.lesson.t], practice: ['Практика', own ? num(own, 'задание', 'задания', 'заданий') + ', от простых к сложным' : 'Задания по теме, от простых к сложным'],
-    speaking: ['Разговор', L.lesson.talk ? L.lesson.t : pk && pk.role ? pk.role.scene : 'Говорим о твоей жизни с новой темой'], mend: ['Разбор', 'Две-три ошибки, которые важнее всего'], wrapup: ['Итоги', 'Что получилось и домашнее задание']
+    speaking: [L.lesson.form ? FORM_NAME[L.lesson.form] : 'Разговор', L.lesson.form ? FORM_CAN[L.lesson.form] : L.lesson.talk ? L.lesson.t : pk && pk.role ? pk.role.scene : 'Говорим о твоей жизни с новой темой'], mend: ['Разбор', 'Две-три ошибки, которые важнее всего'], wrapup: ['Итоги', 'Что получилось и домашнее задание']
   };
   return stageList(L).filter(x => say[x[0]]).map(([id]) => [id, ...say[id], L.trial ? 0 : Math.round(stepMin(L, id))]);
 }
@@ -91,7 +91,7 @@ function place(list, it) {
   return out.sort((a, b) => at(a) - at(b));
 }
 function show(L, it, off) {
-  it.slot = it.own ? 'info' : it.part ? 'theory' + it.part : SLOT[it.k] || 'info';
+  it.slot = it.own ? 'info' : it.text ? 'scene' : it.part ? 'theory' + it.part : SLOT[it.k] || 'info';
   it.uid = it.uid || ++cardSeq;
   it.at = Date.now();
   const desk = L.desk, on = L.on, t = L.turn;
@@ -162,7 +162,7 @@ function where(L) {
 // What stands on a card, for the teacher alone. A line knows only the cards it has shown itself or found on the screen
 function cardHolds(L, it) {
   switch (it && it.k) {
-    case 'task': return it.answer && !it.open ? `The right answer, for you alone: «${it.answer}».${rightOnes(it)}${it.hint ? ` The hint: ${it.hint}.` : ''}` : '';
+    case 'task': return it.say ? `Only to be heard, never to be shown or spelled: «${it.say}». ${it.kind === 'dictate' ? '' : `The right answer, for you alone: «${it.answer}».`}${EAR(it)}` : it.answer && !it.open ? `The right answer, for you alone: «${it.answer}».${rightOnes(it)}${it.hint ? ` The hint: ${it.hint}.` : ''}` : '';
     case 'scene': return `The scene, the point between ** and **: ${it.lines.join(' / ')}${it.lines.some(x => /^\(/.test(x)) ? '. What stands in brackets is only to be seen, do not read it out.' : ''}`;
     case 'theory': return partHolds(L.th, it.part);
     case 'rule': return it.own ? '' : `On the card: ${it.lines.join(' / ')}${it.example ? ` Example: ${it.example}` : ''}${it.hook ? ` Memory trick: ${it.hook}` : ''}`;
@@ -191,8 +191,14 @@ const READ = {
   translate: it => it.word ? 'A word of their own dictionary: say it in Russian and ask how it is in English.' : 'It is a translation: say the Russian sentence and ask for it in English.',
   fix: () => 'There is a mistake in this sentence: read it out as it stands, say that something in it is wrong, and let the student say the whole sentence right.',
   turn: it => `The student changes the sentence${it.kick ? ` (${it.kick})` : ''}: say what to do, then read the sentence.`,
-  answer: () => 'It is a question to the student: ask it and wait for a whole sentence.'
+  answer: () => 'It is a question to the student: ask it and wait for a whole sentence.',
+  order: () => 'The words of a sentence lie on the card in disorder. Do not read them and do not say the sentence: ask the student to put it together aloud.',
+  ask: it => `A question about the text or the recording: ask it, the student answers in their own words. Right is whatever says the same as «${it.answer}»; the words may be others, and a short answer is enough.`,
+  heard: it => `Say «${it.say}» clearly at its natural speed, then once more. Its words are not on the screen, so do not explain or translate it. Then ask the question of the card.`,
+  dictate: it => `Say in a few words that they write down what they hear. Then say «${it.say}» at its natural speed, and once more, slower. If they ask for it again, say it again; do not spell it and do not translate it before they have answered.`
 };
+// what a phrase for the ear needs besides: the manner in [ ] is not read out, and without sound the app leaves the task
+const EAR = it => it.say ? `${/\[/.test(it.say) ? ' What stands in [ ] is how to say it: do not read it out.' : ''} If the student has no sound or cannot listen now, say that it does not matter: the app goes on without it.` : '';
 const readIt = it => it.k === 'task' && READ[it.kind] && (it.n || /draw|write/.test(it.kind)) ? `${it.mix ? `It is of an earlier topic, «${topicOf(it.mix).t}», say so in a few words. ` : ''}${READ[it.kind](it)}${/draw|write/.test(it.kind) ? '' : ' Then stop and wait for the answer.'}`
   : `Read it aloud${quiet(it)}${it.options.length ? `; then name the options${it.kind === 'pick' ? ' and say that more than one is right' : ''}` : ''}. Then stop and wait for the answer.`;
 
@@ -219,7 +225,7 @@ function beat(L) {
   if (id === 'questions') return { say: `Answer the question if there is one, in one or two sentences, and ask whether there is anything else. If there are no questions, say in two or three sentences what went well today and how the next lessons go, call ${endTool(L)} and say goodbye.` };
   if (stepDue(L)) return stepBeat(L, role ? 'End the role-play in your role in one sentence' : 'React to it in one sentence');
   if (id === 'mend') return mendBeat(L);
-  return cardBeat(L) || (id === 'speaking' || role ? talkBeat(L) : nextBeat(L));
+  return Acts.beat(L) || cardBeat(L) || (id === 'speaking' || role ? talkBeat(L) : nextBeat(L));
 }
 const stepBeat = (L, how) => ({ step: true, now: true, say: `${how}; the app goes on to the next step.`, run: () => { L.stepOk = L.stage; return `${ASKED}${how}. Then: ${nextStep(L)}`; } });
 // ---------- the answer to an open task ----------
@@ -310,7 +316,7 @@ function talkBeat(L) {
   // the role-play comes first and lasts for some answers
   if (L.roleAt && !L.roleDone) return nth(L, L.roleAt) < (L.trial ? ROLE_TRIAL : ROLE_LEN) ? { say: 'You are in the role-play: answer in your role in one or two short sentences and keep it going with a question. Correct nothing now, remember the mistakes for afterwards.', short: 'go on in your role, one or two short sentences and a question.' }
     : { id: 'roleEnd', say: 'The role-play ends here: finish it in your role in one sentence and step out of it. Say what was good, correct the one or two mistakes that matter most (mark_mistake) and let the student say them right.' };
-  if (L.trial) return nextBeat(L);
+  if (L.trial || L.lesson.form && Form.next(L)) return nextBeat(L);
   // the part of the talk that is open
   if (p && !n) return { say: capital(talkStep(L, 0)) };
   if (step) return { say: `This is the part «${p.it.title}»: ${step}`, short: step };
@@ -477,14 +483,16 @@ function afterCheck(L, it) {
   const pace = paceOf(L, it);
   if (it.state === 'ok') return `Marked right.${pace} ${soon || (it.k === 'task' && !it.open && !pace ? goOnTask(L) : `A few words about the answer. ${onFrom(L)}`)}`;
   if (it.state === 'try' && it.answers) return `Marked as a first try. ${it.bad.length ? 'The screen shows which of the chosen ones do not fit. ' : `Right so far, but ${it.answers.length - it.sel.length} more fit. `}Give a hint in your own words, do not name the answer, and wait: the student corrects it.`;
+  if (it.state === 'try' && it.say) return `Marked as a first try. Say «${it.say}» once more, a little slower, and wait. Do not translate it, do not spell it and do not name the answer${it.kind === 'dictate' ? '; say only which part of the sentence to listen to' : ''}.`;
   if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words, let the student try once more, and wait.`;
   if (it.open) return `Marked.${soon ? ` Say in one sentence how it would sound right. ${soon}` : ` Say how it would sound right, let the student say it once, and wait.${pace}`}`;
   L.whyAt = Date.now();
+  if (it.say && it.kind !== 'dictate') return `Marked wrong; the screen shows the right answer «${it.answer}». Say «${it.say}» once more and name the word that was hard to catch${soon ? `. ${soon}` : `, ask the student to repeat the English sentence once, and wait.${pace}`}`;
   return `Marked wrong; the screen shows the right answer «${it.answer}». Say it and explain why in one short sentence${soon ? `. ${soon}` : `, ask the student to say it once, and wait.${pace}`}`;
 }
 // The tasks follow the student: after four right answers at once the simplest ones are left out, after two wrong ones in a
 // row the hardest. ease: 1 more is asked, -1 less
-const TASK_LV = { choose: 0, pick: 0, fill: 1, answer: 1, draw: 1, turn: 2, translate: 2, fix: 2, write: 2 };
+const TASK_LV = { choose: 0, pick: 0, fill: 1, answer: 1, draw: 1, turn: 2, translate: 2, fix: 2, write: 2, order: 1, heard: 1, dictate: 1, ask: 1 };
 function setEase(L, v) { const was = L.ease; L.ease = Math.max(-1, Math.min(1, v)); L.run = 0; undoable(L, () => { L.ease = was; }); }
 function paceOf(L, it) {
   // old mistakes and old words say nothing about today's topic
@@ -499,7 +507,7 @@ function paceOf(L, it) {
 }
 // a task of the theory waits for its part
 const told = (L, t) => !t.th || t.th <= L.thAt;
-const fits = (L, t) => told(L, t) && (t.review || t.nw && L.stage === 'new' && L.ease < 1 || !L.ease || (L.ease > 0 ? (TASK_LV[t.k] ?? 1) > 0 : (TASK_LV[t.k] ?? 1) < 2));
+const fits = (L, t) => told(L, t) && !(L.noEar && t.say) && (t.review || t.nw && L.stage === 'new' && L.ease < 1 || !L.ease || (L.ease > 0 ? (TASK_LV[t.k] ?? 1) > 0 : (TASK_LV[t.k] ?? 1) < 2));
 // one thing in a turn: a card or a task that has only just come is not pushed aside by the next one
 function justPut(L, it) {
   const t = L.turn, p = t && !t.done && !L.fresh ? t.put : null;
@@ -518,6 +526,9 @@ function nextUp(L) {
   if (!L.trial && id === 'warmup') return { say: '' };
   if (stepDue(L)) return { step: true };
   if (L.th && id === 'new') return nextPart(L);
+  // a lesson with a shape of its own goes along its row; in the practice a game comes between the tasks
+  if (L.lesson.form && id === 'speaking') return Form.next(L) || { say: '' };
+  if (Acts.due(L)) return { card: 'talk' };
   const early = !L.trial && id === 'review', quick = id === 'new';
   const weak = c => !!c && !c.again && !c.open && !c.left && c !== L.on && (c.state === 'bad' || c.state === 'try'), first = f => L.tasks.findIndex((t, k) => f(t, L.taskCards[k + 1]));
   const card = own ? cardNext(L, ['scene', 'rule']) : '';
@@ -562,8 +573,8 @@ function goOn(L) {
   if (up.step) { L.stepOk = L.stage; return `Then: ${nextStep(L)}`; }
   if (up.n) { const it = showTask(L, up.n, off); return `Then the next task ${now} ${lowEn(readIt(it))} ${cardHolds(L, it)}`; }
   if (up.part) { showPart(L, up.part, off); return `Then part ${up.part} of the theory ${now} ${partText(L.th, up.part)}`; }
-  const it = up.card ? materialCard(L, up.card) : null;
-  if (it) { show(L, it, off); return `Then ${cardText(it)} ${now} ${lowEn(cardHow(it))} ${cardHolds(L, it)}`; }
+  const it = up.card ? materialCard(L, up.card, off) : null;
+  if (it) { if (it.k !== 'talk') show(L, it, off); return `Then ${cardText(it)} ${now} ${lowEn(cardHow(it))} ${cardHolds(L, it)}`; }
   return up.card ? nextTask(L) : up.say;
 }
 // After a clear right answer the next task comes by itself: no silence between two tasks, and one message to Google less.
@@ -736,9 +747,13 @@ function spot(L, t) {
   const f = isTask(L.on) ? L.fx.find(x => x.t === t && x.ahead) : null, c = f ? cueAt(win, L.on.prompt) : -1;
   if (c >= 0) { const was = f.off; for (const x of L.fx) if (x.t === t && x.off === was) { x.off = at(c); x.ahead = false; } }
   if (f || L.trial && L.stage === 'hello') return;
+  // a recording or a story is being played: its words are no task and no card, though a question about it may begin the same way
+  if (L.on && L.on.k === 'talk' && L.on.hush) return;
+  // two tasks may begin with the same words («Послушай. Что это значит?»): the one on the screen is meant
+  const same = isTask(L.on) && !answered(L.on) ? String(cueOf(L.on.prompt)) : '';
   for (let n = 1; n <= L.tasks.length; n++) {
     const it = L.taskCards[n];
-    if (L.on === it && it || it && it.state === 'ok' || !told(L, L.tasks[n - 1])) continue;
+    if (L.on === it && it || it && it.state === 'ok' || !told(L, L.tasks[n - 1]) || same && same === String(cueOf(L.tasks[n - 1].p))) continue;
     let i = cueAt(win, L.tasks[n - 1].p);
     if (i < 0 && L.tasks[n - 1].k === 'pick') { const at = L.tasks[n - 1].o.filter(o => o.split(' ').length > 2).map(o => cueAt(win, o)).filter(k => k >= 0); if (at.length > 1) i = Math.min(...at); }
     if (i >= 0) { if (!passOn(L, t, base + i)) showTask(L, n, at(i)); return; }
@@ -801,15 +816,15 @@ function quotedTask(win) {
 }
 function ownTask(L, t, win, at) {
   const x = spokenTask(win, t.over) || !L.trial && L.stage !== 'warmup' && quotedTask(win);
-  if (!x || isTask(L.on) && !answered(L.on) && sameTask(L.on, x) || L.taskLog.some(y => sameAnswer(x.p, y.prompt)) || L.pack && L.pack.scene && L.on && L.on.k === 'scene') return;
+  if (!x || isTask(L.on) && !answered(L.on) && sameTask(L.on, x) || L.taskLog.some(y => sameAnswer(x.p, y.prompt)) || L.on && (L.on.k === 'talk' || L.pack && L.pack.scene && L.on.k === 'scene')) return;
   if (passOn(L, t, t.raw.length - win.length + x.i)) return;
   const it = taskCard({ k: x.k || (x.o.length === 3 ? 'choose' : 'fill'), p: x.p, o: x.o, a: '' }, 0, 0);
   L.taskLog.push(it);
   undoable(L, () => { L.taskLog = L.taskLog.filter(y => y !== it); });
   show(L, it, at(x.i));
 }
-function materialCard(L, card) {
-  if (card === 'talk') return openTalk(L);
+function materialCard(L, card, off) {
+  if (card === 'talk') return openTalk(L, off);
   const pk = L.pack;
   if (!pk) return null;
   const have = L.desk.find(x => x.k === card && !x.back);
@@ -1146,6 +1161,8 @@ function follows(a, b) {
 // the first words of a repeat may stand in the captions already
 const unsay = (t, i) => { if (i < t.raw.length) { t.raw = t.raw.slice(0, i); t.marks = t.marks.filter(m => m.i < i); t.read(); } };
 function again(L, t, said) {
+  // a phrase for the ear is said twice on purpose
+  if (isTask(L.on) && L.on.say && !answered(L.on)) return false;
   // a whole answer that begins once more in one breath: the second one is not heard
   if (!t.rep) {
     const x = t.raw.slice(t.gen) + said, w = norm(x), k = w.length > 70 ? w.indexOf(w.slice(0, 32), 32) : -1;
@@ -1184,7 +1201,7 @@ function settle(L, t) {
   runFx(L, t, Infinity);
   const cut = t.state === 'cut', x = (cut ? t.upTo(t.stopAt - 0.05) : t.text).trim(), show = x && cut && t.text.length > x.length + 1 ? x.replace(/[,.;:–—-]+$/, '') + '…' : x;
   // the plan, a scene, the level and the summary take their time
-  if (x.length > 340 && !L.finishing && !['scene', 'map', 'level', 'sum', 'role'].includes((L.on || {}).k) && L.stage !== 'questions') L.notesTo.push(MSG.long);
+  if (x.length > 340 && !L.finishing && !['scene', 'map', 'level', 'sum', 'role'].includes((L.on || {}).k) && !(L.on && (L.on.hush || L.on.text)) && L.stage !== 'questions') L.notesTo.push(MSG.long);
   if (show) { if (!t.log) t.log = addLog('t', show); else t.log.x = show; t.log.turn = t; t.log.el = t.el || null; t.log.done = true; if (t.open) t.log.open = true; if (t.log.wantTr) translateEntry(t.log); else if (wayOf('tr') === 1) ownTr(L, t.log); }
   t.done = true;
   t.undo = [];
@@ -1252,6 +1269,15 @@ const ABOUT_US = /\b(?:for me|my level|level|lesson|tasks?|exercises?|drills?|qu
 const TOO_HARD = /слишком (?:сложн|трудн)|\btoo (?:hard|difficult)\b|(?:дай|можно|давай)[^.?!]{0,20}(?:полегче|попроще)/i;
 // the warm-up and the review are for the student: one who asks to go past them does so, without a proof
 const GO_PAST = /\bskip\b|\b(?:move|jump|go) (?:straight |right |ahead |on )*to (?!the (?:shop|park|cinema|office)|work\b|bed\b)[^.?!]*\b(?:grammar|topic|new material|advanced|harder|practice|instead)\b|\breview is (?:\w+ )?(?:redundant|useless|unnecessary)|(?:пропусти|давай(?:те)? (?:сразу|без повтор)|(?:сразу|быстрее) к (?:делу|теме|новому)|повторени\S* не нужн|не (?:хочу|надо) повтор)/i;
+// «я не могу сейчас слушать», «нет звука»: tasks for the ear make no sense then. «Не расслышал» is only a wish to hear it once more
+const NO_SOUND = /(?:нет|без|пропал)\s+звука?(?![а-яё])|звук\S* (?:нет|не\s?работает|выключен\S*|пропал)|не (?:могу|получится)(?: \S+){0,2} (?:слушать|послушать)|\bno sound\b|\b(?:can'?t|cannot|can not) listen\b/i;
+function noEar(L, x) {
+  const it = L.on;
+  if (!NO_SOUND.test(x) || !isTask(it) || !it.say || answered(it)) return false;
+  it.left = L.noEar = true;
+  L.notesTo.push(`The student has no sound now: that does not matter, say so in two words. Leave the task for the ear and do not write its phrase out. ${goOn(L)}`);
+  return true;
+}
 const HAD_IT = /(?:это|такое|такой|этот|вопрос|задани\S*|предложени\S*) (?:уже |только что )?(?:был[оаи]?|делали|разбирали|спрашивал\S*|говорил\S*)(?![а-яё])|(?:опять|снова) (?:то же|тот же|одно и то же|это же)|ты повторяешься|\byou(?:'ve| have)? (?:already|just) (?:asked|said|gave|did)|\bwe(?:'ve| have)? (?:already|just) (?:did|done|had|discussed)|\bthe same (?:task|question|sentence|exercise)\b|\byou (?:are |keep )?repeat/i;
 const NO_RU = /\b(?:stop|avoid|quit)\b[^.?!]{0,40}\brussian\b|\bno more russian\b|\bno russian(?: words)?(?:,? please)?\s*(?:[.!?,]|$)|\bwithout (?:any )?russian\b|\bdon'?t (?:mix|use|speak) [^.?!]{0,20}\brussian\b[^.?!]{0,12}\b(?:to|with) me\b|\b(?:speak|talk|explain)\b[^.?!]{0,25}\bonly (?:in )?english\b|\bonly (?:in )?english,? please\b|без русского|(?:говори|говорите|объясняй|объясняйте|давай|давайте)[^.?!]{0,20}только (?:по-английски|на английском)|не говорите? со мной по-русски/i;
 const RU_BACK = /\b(?:in|speak|use) russian(?:,? please)?\s*(?:[.!?]|$)|по-русски|на русском/i;
@@ -1270,6 +1296,7 @@ function moodOf(L, e, task) {
     L.past = true;
     L.notesTo.push(() => ['warmup', 'review'].includes(L.stage) && stageList(L).some(q => q[0] === 'new') ? `The student has asked to leave out the review, and so it is. Agree in two or three words, without defending it. ${stepOn(L, 'new')}` : '');
   }
+  noEar(L, x);
   if (HAD_IT.test(x)) { const it = L.on; if (isTask(it) && !answered(it) && it.k !== 'q') it.left = true; L.notesTo.push('The student is right: this was there already. No excuses: leave it and bring something new, about something else.'); }
   else if (TOO_EASY.test(x) && (!task || ABOUT_US.test(x))) {
     if (L.ease < 1) { setEase(L, L.ease + 1); L.notesTo.push(HARDER); } else if (Date.now() - (L.hardAt || 0) > 150000) { L.hardAt = Date.now(); L.notesTo.push(HARDEST); }
@@ -1639,7 +1666,7 @@ function runTool(L, name, a) {
       demoOn(L);
       if (a.card === 'talk') {
         const n = L.bit ? nth(L, L.bit.at) : 0, step = L.bit && !/card with talk/.test(L.beat) ? talkStep(L, n) : '';
-        if (L.trial || L.stage !== 'speaking' || L.roleAt && !L.roleDone) return 'Not now: there is no such card yet. Do not mention it and go on.';
+        if (L.trial || L.stage !== 'speaking' && !Acts.due(L) || L.roleAt && !L.roleDone) return 'Not now: there is no such card yet. Do not mention it and go on.';
         if (step) return `Not yet: the part on the screen is not over. ${capital(step)}`;
       }
       const it = materialCard(L, String(a.card || ''));
@@ -1850,6 +1877,7 @@ function stageCards(L, st, off) {
   }
   if (!pk) return;
   if (st === 'new' && (pk.scene || !L.th)) show(L, materialCard(L, pk.scene ? 'scene' : 'rule'), off);
+  if (st === 'practice') Acts.mix(L);
   if (st === 'practice') { const rule = materialCard(L, 'rule'), k = L.tasks.findIndex((t, i) => !t.review && !t.th && !L.taskCards[i + 1]) + 1; if (rule && !L.desk.includes(rule)) show(L, rule, off); if (k) showTask(L, k, off); }
 }
 // ---------- the notes: rules, tables and words from the board, kept for later lessons ----------
@@ -2051,7 +2079,7 @@ const blankLesson = (lesson, trial, text) => ({
 // ---------- a lesson that was cut off by the page itself ----------
 // The page was opened anew, the phone has thrown it out of its memory: a lesson that is paid for goes on from the same place. This is what has to
 // be known for that; it lies in the browser (keep in wire.js), and the server lets the lesson in again by its number
-const KEPT = ['len', 'elapsed', 'stage', 'stageAt', 'extra', 'stepOk', 'planAt', 'pack', 'thAt', 'tasks', 'sum', 'mistakes', 'words', 'parked', 'notes', 'facts', 'added', 'strengths', 'focus', 'right', 'wrong', 'row', 'run', 'ease', 'enOnly', 'mores', 'swaps', 'scenes', 'astray', 'stayAsked', 'proofs', 'wished', 'roleAt', 'roleDone', 'bits', 'summed', 'warned', 'first', 'review', 'seq', 'till'];
+const KEPT = ['len', 'elapsed', 'stage', 'stageAt', 'extra', 'stepOk', 'planAt', 'pack', 'thAt', 'tasks', 'sum', 'mistakes', 'words', 'parked', 'notes', 'facts', 'added', 'strengths', 'focus', 'right', 'wrong', 'row', 'run', 'ease', 'enOnly', 'mores', 'swaps', 'scenes', 'astray', 'stayAsked', 'proofs', 'wished', 'roleAt', 'roleDone', 'bits', 'mixed', 'summed', 'warned', 'first', 'review', 'seq', 'till'];
 const CARD_KEPT = ['state', 'tries', 'picked', 'sel', 'bad', 'sent', 'said', 'again', 'left', 'paced', 'late', 'by', 'doneAt'];
 const snapOf = L => L.trial || !L.live || L.finishing || L.ending ? null : {
   lesson: L.lesson, at: Date.now(), from: L.from || (L.from = Date.now() - L.elapsed), ...Object.fromEntries(KEPT.map(k => [k, L[k]])),
@@ -2285,13 +2313,15 @@ function watch(L, now) {
   if (!L.live || (!L.hold && !L.mic && !L.text) || !$('#veil').hidden || pop || L.peek && L.peek.k !== 'ink' || L.soft.length || L.soon.length) return;
   // the teacher has announced a task and has not read it, or stopped in the middle of a sentence: it is not the student who is silent
   if (now - Math.max(L.lastEnd, L.lastIn) > 2600 && L.halfAt !== L.lastEnd && halfSaid(L)) { L.halfAt = L.lastEnd; return say(L, `[You stopped before you had asked anything. ${isTask(L.on) && !answered(L.on) ? `Read the task on the screen now, only that, and wait. ${readIt(L.on)}` : 'Finish the sentence and ask one short question.'}]`); }
-  const lv = levelNow(L), slow = isTask(L.on) && !answered(L.on) && (L.on.kind === 'write' || L.on.kind === 'draw') || !!L.peek, wait = (slow ? 50000 : L.hold || L.text ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
+  // a long text is read in silence: nobody is hurried before there was time for it, about a hundred words a minute
+  const text = L.on && L.on.text, read = text && L.bit && L.bit.it === L.on && /^f:(?:text|source)$/.test(L.on.id) && !repliesOf(L, L.on.at) ? text.reduce((n, x) => n + String(x.m || '').split(/\s+/).length, 0) * 600 : 0;
+  const lv = levelNow(L), slow = isTask(L.on) && !answered(L.on) && (L.on.kind === 'write' || L.on.kind === 'draw' || L.on.kind === 'dictate') || !!L.peek || !!(L.on && L.on.text), wait = (slow ? Math.max(50000, read) : L.hold || L.text ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
   if (now - Math.max(since, L.pokeAt) < wait) return;
   if (L.pokes >= 3) return pauseLesson('away');
   L.pokes++;
   L.pokeAt = now;
   const n = L.pokes;
-  say(L, MSG.silent(Math.round((now - since) / 1000), L.quiets = (L.quiets || 0) + 1));
+  say(L, read ? '[The student is reading in silence, that is as it should be. Ask in one short sentence whether they need more time or help with a word. Do not tell what the text says.]' : MSG.silent(Math.round((now - since) / 1000), L.quiets = (L.quiets || 0) + 1));
   L.pokes = n;
 }
 function setMic(on) {

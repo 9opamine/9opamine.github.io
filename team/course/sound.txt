@@ -1,0 +1,457 @@
+# Материал уроков на звуки. g – ситуация, r – как это произносится, p – пары для сравнения (слева и справа; /…/ – транскрипция, британская норма; после двоеточия – пояснение, вслух не читать; ‖ – пауза),
+# u – слушаем: [манера, вслух не читать] фраза|вопрос? [верно|неверно|неверно] (фразу на экране не показывать до ответа; верный ответ первый, варианты перемешать),
+# y – говорим: ЗАГЛАВНЫЕ – ударный слог, вслух как обычные слова=перевод, z – короткий текст прочитать вслух, x – игра|первая реплика Рэя=перевод.
+
+@A1.snd-long
+g Два слова отличаются одним звуком, и это уже другой смысл
+r /iː/ в sheep: тяни звук и улыбнись. /ɪ/ в ship: коротко и расслабленно, между «и» и «ы»
+r /uː/ в fool: губы вперёд, звук длинный. /ʊ/ в full: коротко, губы почти не работают
+r /æ/ в bad: рот открыт широко, почти «а». /e/ в bed: рот открыт меньше, как «э»
+r В слове из двух слогов один слог сильнее. Скажи его громче и дольше: TAble, hoTEL
+p ship /ʃɪp/|sheep /ʃiːp/
+p sit /sɪt/|seat /siːt/
+p live /lɪv/|leave /liːv/
+p full /fʊl/|fool /fuːl/
+p pull /pʊl/|pool /puːl/
+p bed /bed/|bad /bæd/
+p men /men/|man /mæn/
+p TAble /ˈteɪbl/|hoTEL /həʊˈtel/
+u Look at that sheep!|What can you see? [an animal|a big boat|a shop]
+u The ship is very old.|What is old? [a boat|an animal|a shop]
+u The men are in the car.|How many people are there? [two or more|one|nobody]
+u They leave on Monday.|What do they do on Monday? [They go away.|They stay at home.|They come back.]
+u Is there a pool here?|What does the person want to do? [swim|open a door|eat]
+u This is a bad table.|What is wrong? [the table isn't good|the table is next to the bed|the bed is small]
+y This SEAT is FREE. Please SIT here.=Это место свободно. Садитесь сюда.
+y I LIVE in a big CIty.=Я живу в большом городе.
+y We LEAVE at THREE.=Мы уезжаем в три.
+y The POOL is FULL.=В бассейне полно людей.
+y My BED is BAD.=У меня плохая кровать.
+y The hoTEL is near the STAtion.=Гостиница рядом с вокзалом.
+z Three sheep sit on a ship. The ship is full. The sheep are not happy. Please leave the ship, sheep!
+x Одно слово из пары: какая это картинка? Потом поменяйтесь|Listen: sheep. Is it an animal or a boat?=Слушай: sheep. Это животное или корабль?
+
+@A1.snd-s
+g Одна маленькая буква s, а звучит тремя способами
+r После глухих звуков /p/, /t/, /k/, /f/ окончание тоже глухое, /s/: works, eats
+r После звонких звуков и гласных окончание звонкое, /z/: goes, plays, reads
+r После шипящих и свистящих появляется ещё один слог, /ɪz/: washes, watches, closes
+p work /wɜːk/|works /wɜːks/
+p eat /iːt/|eats /iːts/
+p go /ɡəʊ/|goes /ɡəʊz/
+p play /pleɪ/|plays /pleɪz/
+p read /riːd/|reads /riːdz/
+p wash /wɒʃ/|washes /ˈwɒʃɪz/
+p watch /wɒtʃ/|watches /ˈwɒtʃɪz/
+p close /kləʊz/|closes /ˈkləʊzɪz/
+u washes|How many syllables do you hear? [two|one|three]
+u works|How many syllables do you hear? [one|two|three]
+u My brother works here.|How many brothers? [one|two or more|none]
+u My brothers work here.|How many brothers? [two or more|one|none]
+u goes|What is the last sound? [/z/ as in zoo|/s/ as in sun|/ɪz/, a new syllable]
+u eats|What is the last sound? [/s/ as in sun|/z/ as in zoo|/ɪz/, a new syllable]
+y She WAtches FILMS.=Она смотрит фильмы.
+y He GOES to WORK by BUS.=Он ездит на работу на автобусе.
+y My SISter READS a LOT.=Моя сестра много читает.
+y The SHOP CLOses at SIX.=Магазин закрывается в шесть.
+y He WAshes his CAR on SUNdays.=По воскресеньям он моет машину.
+y Tom WORKS at NIGHT and SLEEPS in the DAY.=Том работает ночью, а днём спит.
+z Anna works in a café. She opens the door at seven, makes coffee and washes the cups. She closes the café at four, goes home and watches TV. Her cat eats, sleeps and plays.
+x Эстафета: Рэй говорит о себе, ты повторяешь о нём со словом Ray|I watch films. Now you: Ray…=Я смотрю фильмы. Теперь ты: Рэй…
+
+@A1.snd-can
+g Плохая связь: человек сказал, что может прийти или что не может?
+r В утверждении can слабое и короткое, /kən/. Сильный – следующий глагол: I can COME
+r Can't сильное и долгое: в Британии /kɑːnt/, в Америке /kænt/. Звук t в конце часто почти не слышен
+r Слушай ритм: один сильный удар на глаголе – can, два сильных удара подряд – can't
+r В коротком ответе can сильное: Yes, I can /kæn/
+p I can COME /kən ˈkʌm/|I CAN'T COME /ˈkɑːnt ˈkʌm/
+p She can DRIVE /kən ˈdraɪv/|She CAN'T DRIVE /ˈkɑːnt ˈdraɪv/
+p We can STAY /kən ˈsteɪ/|We CAN'T STAY /ˈkɑːnt ˈsteɪ/
+p You can SIT here /kən ˈsɪt/|You CAN'T SIT here /ˈkɑːnt ˈsɪt/
+p Can you SWIM? /kən ju ˈswɪm/|Yes, I CAN. /aɪ ˈkæn/
+p He can HEAR you /kən ˈhɪə/|He CAN'T HEAR you /ˈkɑːnt ˈhɪə/
+u I can come on Friday.|Is the person coming? [yes|no|only on Monday]
+u We can't stay for dinner.|Are they staying? [no|yes|only for coffee]
+u Tom can drive.|Can you ask Tom to drive? [yes|no|only his brother]
+u You can't park here.|What do you do with the car? [go to another place|leave it here|leave it here for an hour]
+u She can hear you.|Is it OK to speak quietly? [yes, she hears you|no, she hears nothing|no, she isn't there]
+u I can't see the bus.|What does the person say? [The bus isn't in sight.|The bus is in sight.|The bus is full.]
+y I can COME, but I CAN'T STAY.=Прийти получится, остаться – нет.
+y She can COOK, but she CAN'T SING.=Готовить она умеет, а петь нет.
+y Can you HELP me? – YES, I CAN.=Поможешь? – Да.
+y We can MEET at FIVE.=Можем встретиться в пять.
+y I CAN'T FIND my KEYS.=Не могу найти ключи.
+y You can PAY by CARD.=Можно заплатить картой.
+z Hi, it's Kate. I can come to the party, but I can't come at six. I can bring a cake, but I can't bring drinks. Can you call me? I can't find your address!
+x Рэй звонит гостям: понять, кто придёт, а кто нет|Hello! It's Ben. I can't come tomorrow. Is Ben coming?=Привет! Это Бен. Завтра прийти не смогу. Бен придёт?
+
+@A1.snd-ed
+g Прошедшее время слышно по одному звуку в конце слова
+r После глухих звуков -ed звучит как /t/: worked, watched, stopped, asked
+r После звонких звуков и гласных – как /d/: played, lived, cleaned
+r Только после t и d появляется новый слог /ɪd/: wanted, needed
+p work /wɜːk/|worked /wɜːkt/
+p watch /wɒtʃ/|watched /wɒtʃt/
+p stop /stɒp/|stopped /stɒpt/
+p play /pleɪ/|played /pleɪd/
+p live /lɪv/|lived /lɪvd/
+p clean /kliːn/|cleaned /kliːnd/
+p want /wɒnt/|wanted /ˈwɒntɪd/
+p need /niːd/|needed /ˈniːdɪd/
+u They played in the park.|When? [in the past|every day|tomorrow]
+u They play in the park.|When? [usually|yesterday|last week]
+u watched|How many syllables do you hear? [one|two|three]
+u needed|How many syllables do you hear? [two|one|three]
+u We lived near the sea.|Is it their home now? [We don't know, but it was in the past.|Yes, now.|It's their plan for next year.]
+u I want a big house.|When? [now|last year|a long time ago]
+y We WATCHED a FILM and CLEANED the FLAT.=Мы посмотрели фильм и убрали квартиру.
+y She WORKED in a BANK.=Она работала в банке.
+y The BUS STOPPED HERE.=Автобус остановился здесь.
+y I WANted some TEA.=Мне хотелось чаю.
+y They PLAYED CARDS all EVEning.=Они весь вечер играли в карты.
+y We ASKED a poLICEman.=Мы спросили полицейского.
+z Last Sunday we stayed at home. We cleaned the kitchen, washed the windows and cooked soup. Then we watched an old film and laughed a lot. Our dog wanted a walk, so we walked in the rain.
+x Рэй говорит фразу, ты решаешь: now или yesterday|We walk to work. Now or yesterday?=Мы ходим на работу пешком. Сейчас или вчера?
+
+@A2.snd-was
+g Подруга быстро рассказывает, что случилось вчера. Половина слов почти не слышна
+r В рассказе was слабое, /wəz/, were тоже слабое, /wə/. Губы почти не двигаются
+r Did you в быстрой речи сливается в /dɪdʒu/. And часто превращается в /ən/, to – в /tə/
+r В конце короткого ответа was, were и did сильные: Yes, I WAS. Yes, we WERE
+r Were /wɜː/ – это не where /weə/
+p was: слабо /wəz/|was: сильно /wɒz/
+p were: слабо /wə/|were: сильно /wɜː/
+p wasn't /ˈwɒznt/|weren't /wɜːnt/
+p were /wɜː/|where /weə/
+p did you: чётко /dɪd ju/|did you: быстро /dɪdʒu/
+p bread and butter: чётко /bred ænd ˈbʌtə/|bread and butter: быстро /bred n ˈbʌtə/
+u The man was waiting outside.|How many men were waiting? [one|two or more|nobody]
+u The kids weren't sleeping.|Were they asleep? [no|yes|only one of them]
+u Did you see Anna?|Is the person asking about the past or the future? [the past|the future|every day]
+u Where were you?|What does the person want to know? [the place|the time|the reason]
+u We were at the station and it was raining.|What was the weather like? [wet|sunny|snowy]
+u She wasn't angry.|How did she feel? [not angry|very angry|angrier than before]
+y What were they DOing? – They were SLEEPing.=Что они делали? – Спали.
+y He was COOKing when we CALLED.=Он готовил, когда мы позвонили.
+y Did you HEAR that?=Тебе было слышно?
+y Was it COLD? – YES, it WAS.=Было холодно? – Да.
+y We were TIRED and HUNgry.=Мы устали и проголодались.
+y It was RAINing, so we STAYED at HOME.=Шёл дождь, и мы остались дома.
+z It was late, and we were walking home. The street was dark. Suddenly there was a noise behind us. Were we afraid? Yes, we were! But it was only a cat, and it was hungry.
+x Одну и ту же фразу сказать шёпотом, как секрет и как большую новость|They were dancing on the roof! Now you: whisper it.=Они танцевали на крыше! Теперь ты: шёпотом.
+
+@A2.snd-schwa
+g Самый частый звук английского – почти не звук
+r /ə/ – короткий ленивый звук, похож на последний гласный в слове «комната»: рот расслаблен
+r Он живёт в слабых слогах: teacher, about, banana, и в маленьких словах: a, the, to, than, of
+r Сначала найди ударный слог: он чёткий и длинный. Остальные звучат слабо, но не пропадают
+p teach /tiːtʃ/|teacher /ˈtiːtʃə/
+p photo /ˈfəʊtəʊ/|photographer /fəˈtɒɡrəfə/
+p than: чётко /ðæn/|than: в речи /ðən/
+p to: чётко /tuː/|to: в речи /tə/
+p of: чётко /ɒv/|of: в речи /əv/
+p comFORtable: так не говорят|COMfortable /ˈkʌmftəbl/
+p a cup, of, tea: по словам|a cup of tea /ə ˈkʌp əv ˈtiː/
+u banana|Which part is strong? [the second|the first|the last]
+u comfortable|Which part is strong? [the first|the second|the last]
+u about|Which part is strong? [the second|the first|both are the same]
+u It's bigger than a car.|What is it like? [larger than a car|smaller than a car|as big as a car]
+u I'd like a cup of tea and a sandwich.|How many things does the person want? [two|one|three]
+u He's a doctor's assistant.|Is he a doctor? [No, he helps a doctor.|Yes, he is.|No, he's a patient.]
+y It's BETter than the Other one.=Это лучше, чем другое.
+y She's a TEAcher and a phoTOgrapher.=Она учительница и фотограф.
+y a CUP of COFfee and a SANDwich=чашка кофе и сэндвич
+y I'm GOing to the SHOP.=Я иду в магазин.
+y This SOfa is COMfortable.=Этот диван удобный.
+y toDAY, toMOrrow and the DAY after toMOrrow=сегодня, завтра и послезавтра
+z I need a bottle of milk, a kilo of bananas, a loaf of bread and some tomatoes. And a box of chocolates for the teacher. It's a better present than a banana!
+x Список покупок: сначала как робот, потом как живой человек|I am a robot. I need A. Bottle. Of. Milk. Now say it like a human.=Я робот. Мне нужна. Бутылка. Молока. Теперь скажи по-человечески.
+
+@A2.snd-ive
+g Сплетни на кухне: кто что уже сделал? Весь смысл в коротком 've, 's и 'll
+r I've /aɪv/, we've /wiːv/, they've /ðeɪv/: одно слово и один слог, конец – звонкий v
+r He's – это he is или he has. Подсказывает следующее слово: he's eating – сейчас, he's eaten – уже
+r Won't /wəʊnt/ – это will not, а want /wɒnt/ – «хотеть». I'll /aɪl/ очень короткое
+r Последний звук переходит к следующему слову: I've eaten звучит как «ай-ви-тн»
+p I have /aɪ hæv/|I've /aɪv/
+p he's eating (is) /hiːz ˈiːtɪŋ/|he's eaten (has) /hiːz ˈiːtn/
+p won't /wəʊnt/|want /wɒnt/
+p I work /aɪ wɜːk/|I'll work /aɪl wɜːk/
+p we /wiː/|we've /wiːv/
+p haven't /ˈhævnt/|hasn't /ˈhæznt/
+u He's eating the cake.|Is there any cake now? [Yes, he's still eating it.|No, it's finished.|There was never a cake.]
+u He's eaten all the cake.|Is there any cake now? [no|yes, all of it|yes, half of it]
+u They won't come.|Are they coming? [no|yes|They want to come.]
+u They want to come.|How do they feel about it? [They'd like to come.|They said no.|They're already here.]
+u I'll call you.|When? [later, in the future|every day|yesterday]
+u She's gone to the bank.|Where is she? [at the bank or on her way|here|She's already back.]
+y I've LOST my KEYS!=Ключи пропали!
+y He's EATen ALL the CAKE!=Он съел весь торт!
+y We've JUST arRIVED.=Мы только что приехали.
+y She WON'T TELL us.=Она нам не скажет.
+y I'll DO it toMOrrow.=Сделаю это завтра.
+y They HAVEn't PAID yet.=Они ещё не заплатили.
+z Have you heard? Tom's bought a boat! He's never seen the sea, and he can't swim. His wife's gone to her mother's. She says she won't come back, but I think she will. They've already named it: Banana.
+x Сплетня в одну фразу: поймай, кто что уже сделал|She's sold her car, and he's bought it! Who has bought what?=Она продала машину, а он её купил! Кто что купил?
+
+@A2.snd-link
+g Запиши голосовое сообщение: слова идут одной лентой, без пробелов
+r Согласный в конце слова прилипает к гласному в начале следующего: get up звучит как ge-tup
+r Между двумя гласными появляется лёгкий звук: go out – go-w-out, see it – see-y-it
+r Между согласными /t/ и /d/ часто пропадают: next day – nex day, old man – ol man
+p get up: по словам /ɡet ʌp/|get up: слитно /ɡe ˈtʌp/
+p turn it off: по словам /tɜːn ɪt ɒf/|turn it off: слитно /tɜː nɪ ˈtɒf/
+p an apple: по словам /æn ˈæpl/|an apple: слитно /ə ˈnæpl/
+p go out: по словам /ɡəʊ aʊt/|go out: слитно /ɡəʊ ˈwaʊt/
+p see it: по словам /siː ɪt/|see it: слитно /ˈsiː jɪt/
+p next day: по словам /nekst deɪ/|next day: слитно /neks ˈdeɪ/
+u Turn it off, please.|How many words do you hear? [four|three|two]
+u I'd like an ice cream.|What does the person want? [something cold and sweet|a nice dream|a hot drink]
+u Pick it up at eight.|What time? [at 8|at 10|at 6]
+u We're going out at ten.|Will they be at home at half past ten? [no|yes|They're at home all evening.]
+u Call us next Tuesday.|Which day? [Tuesday|Thursday|today]
+u Put it on.|How many words do you hear? [three|two|one]
+y TURN it OFF and COME over HERE.=Выключи и иди сюда.
+y PICK it UP and PUT it aWAY.=Подними и убери на место.
+y I GET up at EIGHT.=Я встаю в восемь.
+y LET'S go OUT toNIGHT.=Давай сходим куда-нибудь вечером.
+y An APple and an Orange, please.=Яблоко и апельсин, пожалуйста.
+y See you NEXT WEEK.=До встречи на следующей неделе.
+z Hi, it's Emma. I'm out at a meeting, but I'll be in at eight. There's a pie in the oven, so turn it off at a quarter to six. Take it out, eat as much as you like, and leave a bit for our uncle. Bye!
+x Рэй диктует сообщение в обычном темпе, ты повторяешь смысл и точные слова|Write this down: put it on at eight and take it off at ten.=Запиши: надень это в восемь и сними в десять.
+
+@B1.snd-stress
+g Плохая связь: до собеседника доходят только сильные слова. Каких хватит, чтобы понять тебя?
+r Сильно звучат слова со смыслом: существительные, глаголы, прилагательные, отрицания
+r Слабо звучат служебные: a, the, to, of, was, have, and. Они ужимаются между сильными
+r Чем длиннее слово, тем важнее ударение, и оно может ездить: PHOtograph, phoTOgrapher, photoGRAPHic
+r Новое слово сильнее старого: I have a CAR. It's a RED car
+p PHOtograph /ˈfəʊtəɡrɑːf/|phoTOgraphy /fəˈtɒɡrəfi/
+p eCOnomy /ɪˈkɒnəmi/|ecoNOmic /ˌiːkəˈnɒmɪk/
+p POlitics /ˈpɒlətɪks/|poliTIcian /ˌpɒləˈtɪʃn/
+p a REcord /ˈrekɔːd/|to reCORD /rɪˈkɔːd/
+p a PREsent /ˈpreznt/|to preSENT /prɪˈzent/
+p DOGS EAT BONES: три удара|The DOGS have been EATing the BONES: тоже три удара
+u I've been working all day.|Which words are the strongest? [working, day|I've, been|been, all]
+u photographer|Which syllable is strong? [the second|the first|the last]
+u economic|Which syllable is strong? [the third|the first|the second]
+u They want to record it.|What is "record" here? [something they'll do|a thing they'll buy|the best result]
+u She gave me a present.|What is "present" here? [a gift|an action|a time]
+u The train to Leeds was cancelled.|Which words are the strongest? [train, Leeds, cancelled|the, to, was|to, Leeds, was]
+y I've been WORking all DAY.=Я весь день работаю.
+y She's a phoTOgrapher, and she LOVES her JOB.=Она фотограф и любит свою работу.
+y The MEEting's been MOVED to THURSday.=Встречу перенесли на четверг.
+y I DON'T KNOW what to SAY.=Не знаю, что сказать.
+y We've been LIving here for TEN YEARS.=Мы живём здесь десять лет.
+y They're reCORding a new REcord.=Они записывают новую пластинку.
+z I've been waiting for the results since Monday. My boss says they'll be ready by the end of the week. She's been saying that for a month. I've started learning photography while I wait, and I've taken four hundred photographs of the same door.
+x Одна новость трижды: как хорошая, как плохая и как невероятная|Our boss has bought an elephant. Tell me that as good news.=Наш начальник купил слона. Расскажи это как хорошую новость.
+
+@B1.snd-phr
+g Ленивый робот слушается, только если ударение верное
+r Во фразовом глаголе сильнее вторая часть: turn it OFF, pick it UP. Слово it не бывает сильным
+r Если из глагола сделали существительное, ударение уходит на первое слово: a BREAKdown, a TAKEaway
+r В составных существительных сильнее первое слово: BUS driver, COFfee machine
+r Десятки – ударение в начале: THIRty. Числа с -teen отдельно – в конце: thirTEEN
+p to break DOWN|a BREAKdown
+p to take aWAY|a TAKEaway
+p to log IN|a LOGin
+p a BUS driver /ˈbʌs ˌdraɪvə/|a good DRIver /ɡʊd ˈdraɪvə/
+p a GREENhouse: теплица|a green HOUSE: зелёный дом
+p THIRty /ˈθɜːti/|thirTEEN /ˌθɜːˈtiːn/
+u The car had a breakdown.|What happened? [It stopped working.|It was sold.|It was washed.]
+u He works in a greenhouse.|Where does he work? [in a glass building for plants|in a house painted green|in a shop that sells paint]
+u The answer is thirteen.|Which number is it? [13|30|33]
+u We need thirty chairs.|How many? [30|13|33]
+u Put it away.|Which word is the strongest? [away|put|it]
+u Is there a coffee machine?|Which word is the strongest? [coffee|machine|there]
+y Pick it UP and put it aWAY.=Подними и убери.
+y Can you turn it DOWN?=Можешь сделать потише?
+y The BUS driver told us to get OFF.=Водитель автобуса попросил нас выйти.
+y I've filled it IN and sent it BACK.=Анкета заполнена и отправлена обратно.
+y Let's get a TAKEaway.=Давай возьмём еду навынос.
+y The COFfee machine has broken DOWN.=Кофемашина сломалась.
+z Our washing machine broke down on Monday, so I looked up a repair shop. The repairman turned up at eight, took the back off, put it on again and gave up. He filled in a form, handed it over and drove off. The breakdown is still going on.
+x Рэй – робот: выполняет команду, только если сильное слово верное|I am a robot. I hear only good stress. Give me an order!=Я робот. Я слышу только верное ударение. Дай мне команду!
+
+@B1.snd-inton
+g Одно слово really – и пять разных смыслов
+r В утверждении голос в конце падает: мысль закончена. Если остаётся наверху, от тебя ждут продолжения
+r В вопросе да/нет голос обычно растёт. В вопросе с what, where, why – чаще падает
+r В списке: вверх, вверх, вверх, вниз. Последний пункт закрывает список
+r Вежливость и интерес слышны по высоте: начни выше обычного и не держи голос на одной ноте
+p Really? ↗ удивление|Really. ↘ скука
+p Sorry? ↗ не слышно, повторите|Sorry. ↘ прошу прощения
+p You're leaving. ↘ это факт|You're leaving? ↗ это вопрос
+p Tea, coffee ↗ … список не закончен|Tea, coffee ↗ or juice ↘ список закончен
+p Thank you! высоко и живо: искренне|Thank you. низко и ровно: по обязанности
+u [rising voice] You've finished.|Is it a question? [yes|no|It's an order.]
+u [falling voice] You've finished.|Is it a question? [no|yes|It's a request.]
+u [flat, bored voice] Really.|How does the speaker feel? [not interested|very surprised|frightened]
+u [high start, big rise] Really?|How does the speaker feel? [surprised and interested|bored|tired]
+u [rising voice] Sorry?|What does the speaker want? [to hear it again|to say sorry|to leave]
+u [voice stays up on the last word] We need eggs, milk, bread …|Has the speaker finished the list? [no|yes|There's only one thing on it.]
+y REALly? ↗ That's aMAzing! ↘=Правда? Потрясающе!
+y COULD you OPen the WINdow, please? ↗=Не могли бы вы открыть окно?
+y WHAT do you THINK? ↘=Что ты думаешь?
+y We've got APples, ↗ PEARS ↗ and PLUMS. ↘=У нас есть яблоки, груши и сливы.
+y You're NOT COming? ↗=Ты не придёшь?
+y THAT'S a GREAT iDEa! ↘=Отличная мысль!
+z – I've got some news. – Really? – I'm moving to Iceland. – You're moving to Iceland? When? – On Friday. – This Friday? – I've sold the car, the bed and the piano. – And the cat? – The cat's coming with me. – Oh, good.
+x Скажи одно слово really с пятью смыслами, а Рэй угадает каждый|Say "really" to me. I'll guess what you feel.=Скажи мне «really», а я угадаю, что ты чувствуешь.
+
+@B1.snd-weak
+g Диктант в живом темпе: половину грамматики приходится угадывать по ритму
+r Have после should, could, must звучит как /əv/, похоже на of. Но пишется только have
+r Слабые формы: can /kən/, for /fə/, at /ət/, them /ðəm/, her /ə/. Звук h в her и him часто пропадает
+r A lot of – «əlɒtə», kind of – «kaɪndə». Не жди каждого слова: лови сильные, остальное подскажет грамматика
+p should have: чётко /ʃʊd hæv/|should've: в речи /ˈʃʊdəv/
+p must have been: чётко /mʌst hæv biːn/|must have been: в речи /ˈmʌstəv bɪn/
+p tell her: чётко /tel hɜː/|tell her: в речи /ˈtelə/
+p give him: чётко /ɡɪv hɪm/|give him: в речи /ˈɡɪvɪm/
+p a lot of: чётко /ə lɒt ɒv/|a lot of: в речи /əˈlɒtə/
+p for them: чётко /fɔː ðem/|for them: в речи /fə ðəm/
+u I should have asked her.|Did the speaker ask her? [no|yes|We can't say anything about it.]
+u I should ask her.|Is it still possible? [yes|no, it's too late|It has already happened.]
+u He must have left early.|Is the speaker talking about the past? [Yes, it's a guess about the past.|No, it's a rule.|No, it's a plan.]
+u Give them a call.|Who should you call? [more than one person|one woman|one man]
+u Did you tell her?|Who is the question about? [a woman|a man|a group of people]
+u We could have taken a taxi.|Did they take a taxi? [no|yes|They're in it now.]
+y I should have ASKED her for some HELP.=Надо было попросить её о помощи.
+y There were a LOT of PEOple at the STAtion.=На вокзале было много народу.
+y It must have been HARD.=Наверное, было тяжело.
+y GIVE him a CHANCE.=Дайте ему шанс.
+y I've LEFT it for them.=Это оставлено для них.
+y He could have TOLD us.=Мог бы и сказать нам.
+z I should have called her at the weekend. She must have been waiting for a lot of news, and I had plenty of it. I could have told her about the job, the flat and the parrot. Instead I sent her a photo of a sandwich.
+x Диктант: Рэй говорит в живом темпе, потом меняетесь ролями|Ready? One time only: they should have told him at the start.=Начали? Только один раз: им надо было сказать ему в самом начале.
+
+@B2.snd-prom
+g Самый плохой официант в городе. Поправляй каждую ошибку только голосом
+r Обычно сильнее всего последнее важное слово. Сдвинешь силу – изменишь смысл
+r Поправка: сильным становится верное слово, всё после него идёт низко и ровно
+r Старое, уже названное слово звучит слабо: I don't LIKE tea, а не I don't like TEA, если о чае уже говорили
+r Громче – это не вся фраза, а один слог: выше, длиннее и чуть громче
+p I ordered TEA: а не кофе|I ORdered tea: а не просто хотелось чаю
+p SHE paid for it: а не кто-то другой|She PAID for it: это не подарок
+p I didn't say he STOLE it: он сделал с этим что-то другое|I didn't say HE stole it: это был кто-то другой
+p It's on the SEcond floor: не на первом|It's on the second FLOOR: просто сообщаю, где
+p I LIKE this one: этот нравится|I like THIS one: этот, а не тот
+u [strong: Friday] The meeting's on FRIDAY.|What did the other person probably get wrong? [the day|the place|the event]
+u [strong: meeting] The MEETING's on Friday.|What did the other person probably get wrong? [the event|the day|the year]
+u [strong: I] I didn't break it.|What does the speaker suggest? [Someone else broke it.|It isn't broken.|They broke something else.]
+u [strong: break] I didn't BREAK it.|What does the speaker suggest? [They did something else to it.|Another person did it.|It was a different thing.]
+u [strong: two] I asked for TWO coffees.|What is wrong? [the number|the drink|the table]
+u [strong: did] I DID lock the door.|What does the speaker do? [insists that it's true|asks for the key|says sorry for forgetting]
+y We ordered TEA, not COFfee.=Мы заказывали чай, а не кофе.
+y No, it's HER car, not HIS.=Нет, это её машина, а не его.
+y I said FIFteen, not FIFty.=Было сказано пятнадцать, а не пятьдесят.
+y I don't MIND rain. I LOVE rain.=Дождь мне не то что не мешает: дождь – это прекрасно.
+y It's not WHAT she said, it's HOW she said it.=Дело не в том, что она сказала, а в том, как.
+y He DOES know. He just won't SAY so.=Он знает. Просто не говорит.
+z – One coffee and one onion pie. – No, two coffees. – Two onion pies. – Two coffees. And tomato soup. – Two tomato soups. – One tomato soup! – For the lady? – For me. – And the pie? – There is no pie. – We've plenty of pie, sir. – I don't want it! – I'll bring you a small one.
+x Рэй – официант и всё путает; поправляй ударением, не повышая голос|Here you are: a cold tea for the gentleman and a hot beer for the lady!=Прошу: холодный чай для господина и горячее пиво для дамы!
+
+@B2.snd-chunk
+g Записываешь сказку на ночь. Без пауз ребёнок не уснёт, с лишними – тоже
+r Речь делится на куски по смыслу: от двух до семи слов, и в каждом одно сильное слово
+r Пауза стоит между мыслями, а не внутри: не отрывай the от существительного и to от глагола
+r Перед паузой голос чуть поднимается, если мысль продолжается, и падает, если она закончена
+r Нужно время подумать – останавливайся на границе куска, а не посреди него
+p When we GOT there, ‖ everyone had GONE.|When we ‖ got there everyone ‖ had gone.
+p My BROther, ‖ who lives in LEEDS, ‖ is a COOK.|My brother who ‖ lives in Leeds is a ‖ cook.
+p "LET'S EAT, ‖ GRANDma!": бабушку зовут к столу|"LET'S EAT GRANDma!": бабушку собираются съесть
+p He THANKED his parents, ‖ ANna ‖ and PEter: четверо|He THANKED his parents, ‖ Anna and PEter: двое, их так зовут
+u [pause after "eating"] Stop eating, Leo.|Who is the speaker talking to? [Leo|someone who is eating Leo|nobody]
+u [pause after "well"] She dances well, for a beginner.|How good is she? [good, if we remember she's new|the best of all|very bad]
+u [voice stays up at the end] When the rain stopped …|Has the speaker finished? [no|yes|It was a question.]
+u [voice falls at the end] And then the rain stopped.|Has the speaker finished the thought? [yes|no|It was a question.]
+u [pauses around "who live abroad"] My cousins, who live abroad, are coming.|Which cousins are coming? [all of them; they all live abroad|only some of them|none of them]
+u [no pauses] My cousins who live abroad are coming.|Which cousins are coming? [only the ones from abroad|all the cousins I have|none of them]
+y When we GOT there, ‖ EVeryone had GONE.=Когда мы приехали, все уже ушли.
+y If you ASK me, ‖ it was a misTAKE.=Если хочешь знать моё мнение, это была ошибка.
+y On the ONE hand, ‖ it's CHEAP. ‖ On the OTHer, ‖ it's UGly.=С одной стороны, это дёшево. С другой – некрасиво.
+y What I REALly need ‖ is a LONG HOliday.=Что мне действительно нужно, так это долгий отпуск.
+y As FAR as I KNOW, ‖ she's STILL in ROME.=Насколько мне известно, она всё ещё в Риме.
+y He OPened the DOOR, ‖ looked aROUND ‖ and SMILED.=Он открыл дверь, огляделся и улыбнулся.
+z Once upon a time, in a house at the edge of a forest, there lived a bear who couldn't sleep. All winter, while the other bears were snoring, he lay awake and counted snowflakes. When he got to nine thousand, he heard a small voice. "Excuse me," it said, "but you've counted me twice."
+x Записать сказку, послушать себя и рассказать ещё раз лучше|Tell me about the bear. I'm five years old, and I'm nearly asleep.=Расскажи мне про медведя. Мне пять лет, и я почти сплю.
+
+@B2.snd-elide
+g Сериал без субтитров: слова знакомые, а звуков не хватает
+r /t/ и /d/ между согласными выпадают: next week – nex week, last night – las night
+r Перед губными /n/ часто звучит как /m/: ten people – tem people, handbag – hambag
+r /d/ и /j/ сливаются в /dʒ/, /t/ и /j/ – в /tʃ/: did you – didju, don't you – donchu
+r Пропавший звук восстанавливает грамматика: слышно «I ask him yesterday» – значит, было asked
+p next week: чётко /nekst wiːk/|next week: в речи /neks ˈwiːk/
+p last night: чётко /lɑːst naɪt/|last night: в речи /lɑːs ˈnaɪt/
+p handbag: чётко /ˈhændbæɡ/|handbag: в речи /ˈhæmbæɡ/
+p ten people: чётко /ten ˈpiːpl/|ten people: в речи /tem ˈpiːpl/
+p would you: чётко /wʊd ju/|would you: в речи /ˈwʊdʒu/
+p don't you: чётко /dəʊnt ju/|don't you: в речи /ˈdəʊntʃu/
+u We asked them yesterday, and they agreed.|Which form of "ask" is it? [asked, the past|ask, the present|asking]
+u I'll see you next week.|When will they meet? [in the week after this one|this week|every week]
+u Would you like some more?|What is this? [an offer|an order|a story about the past]
+u They finished before lunch.|Is the work done? [yes|no|It starts after lunch.]
+u Don't you remember her?|What does the speaker expect? [that you remember her|that you've never met her|that she'll come soon]
+u She left her handbag on the bus.|What did she lose? [a bag|a ham sandwich|a book]
+y Did you CALL her last NIGHT?=Вы звонили ей вчера вечером?
+y See you NEXT WEEK, then.=Тогда до следующей недели.
+y WOULD you MIND if I sat HERE?=Не возражаете, если я сяду здесь?
+y I must've LEFT it at the LAST STOP.=Должно быть, это осталось на последней остановке.
+y DIDn't you SEE the RED LIGHT?=Тебе что, не видно красный свет?
+y He asked me to HOLD his SANDwich.=Он попросил меня подержать его сэндвич.
+z – Did you phone the landlord last night? – I asked him to call back. – And didn't he? – He did, but I must've missed it. I was holding ten bags. – Would you mind trying again? – Next week, perhaps. – It's the roof, Sam. I can see the moon from my bed.
+x Повторяй диалог вслед за Рэем с отставанием в полсекунды|Stay half a second behind me. Ready? Did you phone the landlord last night?=Держись на полсекунды позади меня. Начали? Хозяину вчера вечером звонили?
+
+@C1.snd-rhet
+g Тридцать секунд, чтобы тебя услышал зал. Без крика
+r Уверенность звучит медленнее и ниже, а не громче. Перед главным словом – тишина
+r Правило трёх: вверх, вверх, вниз. Третий пункт самый длинный или самый неожиданный
+r Повтор начала строит лестницу: каждая фраза чуть выше прежней, последняя – вниз и тихо
+r Новая мысль начинается выше, пояснение в скобках – ниже и быстрее
+p We WAITed. ↗ ‖ We HOPED. ↗ ‖ And then we ACTed. ↘|We waited we hoped and then we acted, на одной ноте
+p This is not a PROblem. ‖ [пауза] It's a CHOICE.|This is not a problem it's a choice, без паузы
+p SLOWer. LOWer. Then the key word.|FASTER AND LOUDER UNTIL THE END
+p The plan, (which nobody has read), is excellent: вставка ниже и быстрее|The plan which nobody has read is excellent: шутка пропала
+u [long pause before the last word] What we need now is … courage.|What does the pause do? [It makes the last word important.|It shows that the speaker forgot the word.|It ends the speech.]
+u [each sentence steps up] We can wait. We can complain.|What do you expect next? [a third sentence that finishes the idea|a goodbye|a question about the time]
+u [three items, the last one falls] It's cheap, it's simple and it works.|Has the speaker finished the point? [yes|no|The speaker isn't sure.]
+u [suddenly quiet and slow] And nobody told them.|Why does the speaker lower the voice? [to make us lean in and listen|because the point doesn't matter|to change the subject]
+u [lower and faster in the middle] The report, all ninety pages of it, says nothing.|What is the middle part? [a side comment|the main point|a question]
+u [flat, very fast] I'm completely sure about this.|Why don't we believe it? [The voice doesn't match the words.|The sentence is too short.|The speaker uses the wrong word.]
+y We WAITed. ‖ We HOPED. ‖ And THEN ‖ we ACTed.=Мы ждали. Мы надеялись. А потом начали действовать.
+y It's not about MOney. ‖ It's about TIME.=Дело не в деньгах. Дело во времени.
+y NOT one STREET, ‖ not one SCHOOL, ‖ not one FAmily ‖ was LEFT beHIND.=Ни одна улица, ни одна школа, ни одна семья не осталась без помощи.
+y ASK yourSELF ‖ one SIMple QUEStion: ‖ who's MISsing?=Задайте себе один простой вопрос: кого здесь нет?
+y SOME will say it's too LATE. ‖ It WAS too late ‖ TEN YEARS ago.=Кто-то скажет, что уже поздно. Поздно было десять лет назад.
+y So LET me be CLEAR: ‖ we STAY.=Поэтому скажу ясно: мы остаёмся.
+z They told us that the library was too old. They told us that it was too small. They told us that nobody reads any more. Last winter, when the heating failed in half the town, four hundred people came here every day. Some came for the warmth. Some came for the light. And some, I'm told, even opened a book.
+x Одни и те же полминуты: как руководитель, как комик и как врач|You've got thirty seconds: tell us why the lift is broken. First, as a leader.=У тебя тридцать секунд: объясни, почему сломан лифт. Сначала как руководитель.
+
+@C1.snd-att
+g «I'm fine»: три человека услышали три разных ответа
+r Падение и подъём ↘↗ на одном слове – сомнение или вежливое «но»: It's NICE… ↘↗
+r Ровный голос там, где ждут радости, – ирония или обида
+r Тепло – это широкий размах: высоко начать, мягко опустить
+r Пауза перед оценкой сама по себе оценка: It's… interesting
+p FINE! высоко, падает: и правда хорошо|Fine. ровно и коротко: совсем не хорошо
+p INteresting! высоко: искренний интерес|It's … interesting. пауза и ↘↗: вежливая критика
+p I SEE. ↘ понимаю, вопрос закрыт|I SEE … ↗ продолжайте, слушаю
+p I LIKE it. ↘ нравится|I LIKE it … ↘↗ нравится, но есть «но»
+p Oh, GREAT! живо: радость|Oh, great. ровно: только этого не хватало
+u [flat voice after bad news] Oh, great.|How does the speaker feel? [annoyed|delighted|curious]
+u [fall-rise on "food"] The food was good …|What comes next, probably? [a criticism of something else|more praise|a thank-you]
+u [wide, warm fall] I'm so glad you came.|How does the speaker sound? [sincere|ironic|doubtful]
+u [short, flat] No, no. I'm fine.|What does the listener understand? [Something is wrong.|Everything is perfect.|The speaker didn't hear.]
+u [pause, then fall-rise] It's … an unusual colour.|What does the speaker really think? [They don't like it much.|They love it.|They can't see it.]
+u [rising, soft] I see …|What does the speaker want? [for you to go on|for you to stop|for you to leave]
+y WELL, ‖ that's … INteresting. ↘↗=Что ж, это… любопытно.
+y I'd LOVE to, ↘↗ ‖ but I'm WORking.=С радостью, но у меня работа.
+y You COULD say that. ↘↗=Можно и так сказать.
+y Oh, WONderful. ‖ It's RAINing aGAIN. ↘=Чудесно. Опять дождь.
+y It's NOT that I don't TRUST you. ↘↗=Не то чтобы я тебе не доверяю.
+y THANK you. ↘ ‖ I REALly MEAN it.=Спасибо. Это от всей души.
+z – How was the play? – Well, the seats were comfortable. – I see. – And the interval was excellent. – I was in it, Claire. – In the interval? – In the play. – Oh. Were you the tree? – I was the king. – Of course you were. You were … very tall.
+x Скажи I'm fine так, чтобы три слушателя отреагировали по-разному|How are you today? Answer "I'm fine", and make me worry.=Как ты сегодня? Ответь «I'm fine» так, чтобы стало тревожно.

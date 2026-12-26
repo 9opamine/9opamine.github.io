@@ -321,6 +321,14 @@ mark{color:var(--acc);background:none}
 .was{font-size:clamp(17px,min(5cqi,6cqh),27px);line-height:1.3;color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
 .k-fix .bd{gap:12px}
 .can{font-size:clamp(18px,min(5.2cqi,6.4cqh),26px);line-height:1.38;font-weight:390;letter-spacing:-.024em;color:var(--ink2);max-width:24em;text-wrap:pretty}
+/* a text to work with: a reading, a sample, the words of a recording */
+.tk-t{text-align:left;margin:.9em 0 .2em;display:grid;gap:.62em;max-width:36em;font-size:clamp(17px,min(2.6cqi,4.2cqh),20px);line-height:1.5;letter-spacing:-.012em;color:var(--ink)}
+.tk-t h4{font-size:1.08em;font-weight:600;line-height:1.3;margin-top:.3em}
+.tk-t p{overflow-wrap:break-word}
+.tk-t b{font-weight:600}
+.tk-t details{font-size:.92em;color:var(--ink2)}
+.tk-t details p{margin-top:.5em}
+.tk-t summary{cursor:pointer;color:var(--ink3);padding:.25em 0;width:fit-content}
 .can.big{font-size:clamp(25px,min(7.6cqi,9cqh),44px);line-height:1.18;font-weight:470;letter-spacing:-.04em;color:var(--ink);max-width:18em}
 .lv{font-size:clamp(110px,min(44cqi,50cqh),270px);line-height:.8;font-weight:560;letter-spacing:-.075em;padding-bottom:.06em}
 /* the plan of the lesson: a way from sign to sign. What is behind is filled, the step of now has the teacher's light */

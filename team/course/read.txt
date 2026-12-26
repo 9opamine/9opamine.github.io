@@ -1,0 +1,946 @@
+# Материал уроков чтения. g – ситуация, b – вопрос перед чтением, h – заголовок (может быть несколько), m – абзац,
+# v – слово=перевод, q1 – общий смысл, q2 – детали, q3 – между строк (верный ответ первый), d – вопросы для разговора.
+
+@A1.form
+g Анкета в гостинице и визитка новой знакомой
+b Какие слова ты ждёшь в анкете?
+h Hotel registration form
+m First name: Paula
+m Surname: Costa
+m Date of birth: 14 / 03 / 1990
+m Nationality: Portuguese
+m Address: 12 River Street, Porto, Portugal
+m Phone number: 555 0142
+m Passport number: P 204 881
+m Are you here on holiday or on business? On business.
+m Signature: P. Costa
+h Business card
+m Paula Costa. Photographer. Costa & Silva Studio. 8 Garden Road, Porto. paula@costa.example
+v surname=фамилия
+v date of birth=дата рождения
+v nationality=гражданство
+v signature=подпись
+v on business=по работе
+q1 What are these two texts? [a form and a business card|a letter and a menu|a ticket and a map]
+q2 What's her family name? [Costa|Paula|Porto]
+q2 Where is she from? [Portugal|Spain|Brazil]
+q2 What's her job? [She's a photographer.|She's a teacher.|She's a hotel manager.]
+q2 What's the address of the studio? [8 Garden Road|12 River Street|14 March Road]
+q3 Is she at the hotel on holiday? [No, she isn't.|Yes, she is.|The form doesn't say.]
+d What's your first name? What's your surname? Can you spell it?
+d What's on your business card?
+
+@A1.table
+g Плакат у входа в музей и расписание автобуса
+b Что важно узнать, прежде чем ехать в музей?
+h City Museum: opening hours
+m Monday: closed
+m Tuesday to Friday: 10 a.m. to 6 p.m.
+m Saturday and Sunday: 11 a.m. to 8 p.m.
+m The café is open every day until 5 p.m.
+m Tickets: 9 euros. Children under 12: free.
+h Bus 14: Station – Museum
+m Monday to Friday: every ten minutes from 7 a.m. to 9 p.m.
+m Saturday and Sunday: every twenty minutes from 9 a.m. to 10 p.m.
+m The journey takes 15 minutes.
+v closed=закрыто
+v until=до
+v free=бесплатно
+v every ten minutes=каждые десять минут
+v journey=поездка
+q1 What can you learn here? [when you can visit the museum and how to get there|what you can see in the museum and in the café|where the station is and when it opens]
+q2 When is the museum closed? [on Mondays|on Sundays|on Fridays]
+q2 What time does it open on Saturday? [at eleven|at ten|at nine]
+q2 How often does the bus go on Tuesday? [every ten minutes|every twenty minutes|every fifteen minutes]
+q2 How much is a ticket for a child of ten? [nothing|nine euros|twelve euros]
+q3 It's 7 p.m. on Sunday. What can't you do? [have a coffee in the café|visit the museum|take bus 14]
+d When are the shops near your home open?
+d Which museum do you like? What day do you usually go there?
+
+@A1.menu
+g Меню небольшого кафе у моря
+b Что можно узнать из меню, кроме цены?
+h The Blue Boat. Lunch menu
+m STARTERS. Tomato soup (v) 5.50. Fish soup with bread 7.00. Green salad with nuts (v) 6.00
+m MAIN COURSES. Fish and chips 12.00. Chicken with rice 11.50. Pasta with tomatoes and cheese (v) 9.50. All main courses come with a side dish: potatoes, vegetables or salad.
+m DESSERTS. Apple cake with cream 4.50. Chocolate ice cream 4.00. Fruit salad 4.00
+m DRINKS. Water 2.00. Tea or coffee 2.50. Orange juice 3.50
+m (v) = vegetarian. Do you have an allergy? Please ask us. Our apple cake contains eggs and nuts.
+v starter=закуска
+v main course=главное блюдо
+v side dish=гарнир
+v contains=содержит
+v nuts=орехи
+v allergy=аллергия
+q1 What kind of menu is it? [a lunch menu|a breakfast menu|a drinks menu]
+q2 What's in the pasta? [tomatoes and cheese|fish and rice|chicken and nuts]
+q2 How much is a fish soup and a water? [nine euros|seven euros|nine fifty]
+q2 What do you get with chicken? [a side dish|a dessert|a free drink]
+q2 Which soup is for vegetarians? [the tomato soup|the fish soup|both soups]
+q3 Your friend can't eat nuts. Which dessert is not OK? [the apple cake|the ice cream|the fruit salad]
+d What would you like from this menu?
+d Order a lunch for a friend who doesn't eat meat or fish.
+
+@A1.signs
+g Таблички, которые встречаются за один день в чужом городе
+b Какие таблички ты видишь каждый день?
+h At the station
+m Mind the gap. Keep left. Way out. No entry. Lift out of order: please use the stairs.
+h At the shop
+m Push. Pull. Open. Back in 10 minutes. Please pay here. Staff only.
+h At the museum
+m Please don't touch. No photos. No food or drinks. Silence, please. Toilets: first floor.
+h In the park
+m Keep off the grass. No swimming. Dogs welcome. The park closes at 9 p.m.
+v mind the gap=осторожно, зазор между поездом и платформой
+v way out=выход
+v out of order=не работает
+v staff only=только для сотрудников
+v keep off the grass=по газону не ходить
+v stairs=лестница
+q1 Where can you see these signs? [in different places in a city|only in a museum|only at an airport]
+q2 The lift is out of order. What do you do? [take the stairs|wait for the lift|call a taxi]
+q2 The door says "Pull". What do you do? [pull it towards you|push it|go to a different door]
+q2 Can you bring your dog to the park? [Yes, you can.|No, you can't.|Only after nine.]
+q2 "Staff only" is on the door. Who can go in? [people who work there|everybody|children]
+q3 "Back in 10 minutes." What does it mean? [The shop is closed for a short time.|The shop is very small.|The shop closes at ten.]
+d What signs are there in your street?
+d What can't you do in a museum? And in a cinema?
+
+@A1.story-read
+g Короткая история об одном вечере
+b Прочитай название. Чья это собака, как ты думаешь?
+h The dog at the door
+m It was Friday evening. Nora was at home. It was cold and dark, and she was tired. She made some tea and sat down on the sofa.
+m Suddenly she heard a noise at the door. She opened it and saw a dog. It was big, black and very wet. The dog looked at Nora, walked into the kitchen and sat down next to the fridge.
+m "Hello," said Nora. "Who are you?"
+m The dog didn't answer, but it ate two sausages and drank a lot of water. Then it went to the sofa and slept.
+m On Saturday morning Nora saw a small paper on the dog's neck. She read: "My name is Max. I live at number 12. I visit all my neighbours. Please don't give me sausages!"
+m Nora laughed. She took Max home and met his family. Now she always has sausages in the fridge, but nobody at number 12 knows.
+v noise=шум
+v wet=мокрый
+v sausage=сосиска
+v neck=шея
+v neighbour=сосед
+v laugh=смеяться
+q1 What is the story about? [a dog who visits people|a woman who loses her dog|a dog who lives in a shop]
+q2 When did the dog come? [on Friday evening|on Saturday morning|on Sunday night]
+q2 What did the dog eat? [sausages|bread|fish]
+q2 Where did Nora find the paper? [on the dog's neck|on the door|in the fridge]
+q2 Where does Max live? [at number 12|in Nora's flat|in the park]
+q3 What does Nora do now? [She gives Max sausages in secret.|She doesn't open the door.|She writes to Max's family every day.]
+d What did you do last Friday evening?
+d Change the end: Max has no home. What did Nora do?
+
+@A1.order
+g Экран приложения доставки, шаг за шагом
+b Что приложение спросит у тебя, прежде чем принять заказ?
+h Pizza Now
+m Welcome! Please sign in or create an account.
+m Your basket: 1 large pizza with mushrooms, 9.90. 2 lemonades, 5.00. Delivery: free. Total: 14.90.
+m Delivery address: 27 Park Street, flat 8. Door code: 4512. Note for the courier: Please don't ring the bell. The baby is asleep.
+m Pay by card or cash?
+m Thank you! Your order is on its way. Your courier is Leo. He is five minutes away. Track your order on the map.
+m Your order is here! Your code is 73. Please give it to the courier.
+m How was your order? Leave a review.
+v sign in=войти в свой аккаунт
+v basket=корзина
+v delivery=доставка
+v track=следить за
+v courier=курьер
+v review=отзыв
+q1 What is this person doing? [ordering a pizza|making a pizza|working as a courier]
+q2 How much is the delivery? [It's free.|It's five euros.|It's nine ninety.]
+q2 How many drinks are there? [two|one|eight]
+q2 What is 4512? [the door code|the price|the code for the courier]
+q2 Where can you see the courier? [on the map|in the basket|in a review]
+q3 Why is the bell a problem? [There's a small child at home.|It's out of order.|The courier can't find it.]
+d What do you usually order? How often?
+d The courier can't find your house. What do you say?
+
+@A2.short-read
+g Рассказ на одну страницу: письмо, которое долго шло
+b Прочитай название. Почему письмо могло опоздать?
+h Forty years late
+m Martin was a postman in a small town. One morning he was moving an old cupboard at the post office when he saw a letter behind it. The envelope was yellow, and the date on it was 12 May 1984. It was for Miss Alice Green, 5 Church Lane.
+m Martin knew the house. Other people lived there now, but an old man called Peter still lived next door. "Alice?" said Peter. "She was my neighbour's daughter. She moved to the next village years ago. I still see her at the market."
+m After work Martin drove to the village and gave Alice the letter. She was a small woman with white hair and quick eyes. She looked at the envelope for a long time. Then she sat down on the garden bench and opened it.
+m "Dear Alice," she read, "I'm too shy to say this to your face. Will you come to the summer dance with me? If the answer is yes, wear something blue on Saturday. Peter."
+m Alice started to laugh, and then she cried a little.
+m "All these years I thought that he didn't like me," she said. "On that Saturday I wore green."
+m The next market day was a Saturday. Martin went there to buy apples. Peter was standing next to the flowers, as usual. And there was Alice, coming slowly across the square in a bright blue coat.
+v envelope=конверт
+v cupboard=шкаф
+v neighbour=сосед
+v shy=застенчивый
+v dance=танцы
+v bench=скамейка
+q1 What is the story about? [an answer that came after many years|a postman who lost his job|two neighbours who had an argument]
+q2 Where was the letter? [behind a cupboard|under a bench|in Peter's house]
+q2 Who wrote it? [Peter|Martin|Alice's father]
+q2 What did Peter ask Alice to do? [go to a dance|move to the village|buy a blue coat]
+q2 What did Alice think all those years? [Peter didn't like her.|Peter was married.|Peter was in another country.]
+q3 Why did Alice wear blue at the end? [It was her answer.|It was cold.|She didn't have a green coat.]
+q3 How did Alice feel when she read the letter? [happy and sad at the same time|angry with Martin|bored]
+d Why didn't Peter just ask her, do you think?
+d What happened next at the market? Tell the story.
+
+@A2.reviews
+g Три гостиницы в одном городе. Вас двое, у вас две ночи
+b Что для тебя важнее в гостинице: место, тишина, завтрак или цена?
+h Hotel Central ★★★★
+m "Great location! It's two minutes from the main square, and the staff are very friendly. But our room was tiny: we couldn't open both suitcases. It was also noisy until 2 a.m. because there's a bar downstairs. Breakfast was good, but it isn't included." Hanna, 90 euros a night
+h Garden House ★★★★★
+m "This is the quietest place I've ever stayed in. The room was big and very clean, and we had breakfast in the garden. It's a bit far from the centre, about 25 minutes by bus, and the last bus is at eleven. The owner gave us a map and a cake!" Luis, 75 euros a night, breakfast included
+h Station Hostel ★★★
+m "Cheap and cheerful. The beds are comfortable, and there's a kitchen, so you can cook. However, the bathroom is shared, and the wifi didn't work on our floor. OK for one night, but not for a week." Mina, 30 euros a night
+v location=место, расположение
+v tiny=крошечный
+v noisy=шумный
+v included=входит в цену
+v owner=хозяин
+v shared=общий
+q1 What do the three people do in these texts? [say what was good and bad|ask for their money back|advertise their own hotels]
+q2 Which place is the quietest? [Garden House|Hotel Central|Station Hostel]
+q2 Why was it noisy at Hotel Central? [There was a bar in the building.|It was next to the station.|There was music in the garden.]
+q2 Where can you cook? [at Station Hostel|at Garden House|at Hotel Central]
+q2 Where do you pay extra for breakfast? [at Hotel Central|at Garden House|You never pay extra.]
+q3 You want to dance in the centre until midnight. What's the problem with Garden House? [You can't get back by bus.|The owner is too strict.|The rooms are too small.]
+q3 "Cheap and cheerful" means it's … [simple but nice|dirty but cheap|funny and expensive]
+d Which place would you choose? Why?
+d Write or say a short review of the last place you stayed in.
+
+@A2.ads-read
+g Три объявления о жилье. Бюджет – 700 в месяц вместе со счетами
+b Что обычно не говорят в объявлении о квартире?
+h Sunny one-bedroom flat
+m One bedroom, living room, small kitchen. Third floor, no lift. Furnished. Five minutes' walk from the metro. 650 a month plus bills (about 90). Deposit: one month's rent. No pets, please.
+h Room in a friendly shared house
+m Large room in a house with two students and a cat. Shared kitchen and bathroom, big garden. 25 minutes from the centre by bus. 420 a month, bills included. You can stay for three months or longer.
+h Modern studio near the university
+m One room with a kitchen corner and a new bathroom. Unfurnished. Quiet street, bike parking. Next to a supermarket. 600 a month, bills included. Deposit: two months' rent. Free from 1 September.
+v furnished=с мебелью
+v bills=счета за свет, воду и газ
+v deposit=залог
+v rent=арендная плата
+v shared=общий
+v studio=квартира-студия
+q1 Who are these adverts for? [people who need a place to live|people who want to buy a house|people who sell furniture]
+q2 How much is the first flat with bills? [about 740|650|about 560]
+q2 Where do you need your own furniture? [in the studio|in the first flat|in the shared house]
+q2 Which place has the biggest deposit? [the studio|the first flat|the shared house]
+q2 How many people live in the shared house now? [two|three|one]
+q3 You have a dog, 700 a month and no furniture. Which advert should you call first and ask about the dog? [the room in the shared house|the sunny flat|none of them]
+q3 "A kitchen corner" means the kitchen is … [part of the room|on the next street|in the hall]
+d Which place would you choose? What would you ask the owner?
+d Write an advert for the place where you live now.
+
+@A2.pharm
+g Этикетка лекарства от простуды. Прочитай внимательно, как для себя
+b Что ты всегда проверяешь на упаковке лекарства?
+h Coldaway. 20 tablets
+m For headache, sore throat and high temperature.
+m How to take it: adults and children over 12, one tablet twice a day after meals. Take it with a glass of water. Do not take more than two tablets in 24 hours. Do not give it to children under 12.
+m Be careful: these tablets can make you sleepy. Do not drive after you take them. Do not drink alcohol. If you take other medicines, ask your doctor first.
+m Possible side effects: dry mouth, stomach ache. If you have a rash, stop taking the tablets and see a doctor.
+m If you do not feel better after three days, see your doctor.
+m Keep in a cool, dry place. Keep away from children. Use before: 08 / 2028.
+v sore throat=боль в горле
+v twice a day=два раза в день
+v sleepy=сонный
+v side effect=побочное действие
+v rash=сыпь
+v cool=прохладный
+q1 What is this medicine for? [a cold|a broken leg|a bad back]
+q2 How many tablets can an adult take in a day? [two|one|three]
+q2 When do you take it? [after you eat|before you eat|only at night]
+q2 What must you not do after a tablet? [drive|sleep|drink water]
+q2 What do you do if you have a rash? [stop and see a doctor|take another tablet|drink more water]
+q3 It's day four and you still have a temperature. What does the label tell you? [to see a doctor|to take three tablets|to wait for three more days]
+q3 Where is a bad place for this medicine? [a hot, wet bathroom|a cool cupboard|a high shelf in the bedroom]
+d What do you usually do when you have a cold?
+d Explain to a friend how to take these tablets.
+
+@A2.rules-read
+g Правила студенческого дома. Ты въезжаешь завтра
+b Какие правила ты ждёшь в таком доме?
+h River House: rules for residents
+m 1. Quiet hours are from 11 p.m. to 7 a.m. Loud music is not allowed at any time.
+m 2. Guests are welcome, but they must leave before 11 p.m. If a guest wants to stay the night, you must tell the office at least one day in advance. A guest can stay for up to three nights a month.
+m 3. The kitchen must be clean after you use it. Food without a name on it will be thrown away on Sundays.
+m 4. Smoking is not allowed anywhere in the building. You can smoke in the garden, behind the bike shed.
+m 5. You don't have to clean your own window: we do it twice a year. You have to clean everything else.
+m 6. Carry your card at all times. If you lose it, a new one costs 15 euros.
+m 7. Pets are not allowed. (Yes, fish are pets.)
+v resident=жилец
+v be allowed=быть разрешённым
+v in advance=заранее
+v up to=не больше, до
+v at all times=всегда
+v throw away=выбрасывать
+q1 What is this text? [a list of house rules|an advert for a hotel|a letter from a guest]
+q2 When is the quiet time? [from eleven at night to seven in the morning|from seven to eleven in the evening|only on Sundays]
+q2 How long can a guest stay? [up to three nights a month|one night a month|as long as you like]
+q2 What happens to food without a name? [They throw it away.|Everybody can eat it.|It costs 15 euros.]
+q2 Do you have to clean your window? [No, you don't have to.|Yes, twice a year.|Yes, every Sunday.]
+q3 Your sister arrives today and wants to stay tonight. What's the problem? [You had to tell the office yesterday.|Guests can never stay the night.|She must pay 15 euros.]
+q3 Why is there a note about fish? [Somebody probably asked about it.|There is fish for dinner.|The river is near the house.]
+d Which rule is the most useful? Which one would you change?
+d What rules are there in your home or office?
+
+@A2.jobad
+g Вакансия в велосипедном магазине. Подходит ли она тебе?
+b Что ты читаешь в вакансии первым?
+h Shop assistant, City Bikes
+m City Bikes is a busy shop in the centre of town. We sell and repair bikes, and we're looking for a friendly person to join our team.
+m The job: helping customers, answering the phone, keeping the shop tidy. You don't have to repair bikes, but you should like them!
+m You need: at least one year's experience in a shop, good English and basic computer skills. A second language is a plus.
+m We offer: 13 euros an hour, training in the first two weeks, 25 days' holiday and a cheap bike for you and one friend.
+m Hours: part-time, 20 hours a week, including every Saturday.
+m How to apply: send your CV and tell us in five sentences about your favourite journey. Please write to jobs@citybikes.example by 15 April. We'll call you before the end of the month.
+v customer=покупатель
+v repair=чинить
+v experience=опыт
+v training=обучение
+v part-time=неполный рабочий день
+v apply=подать заявку
+q1 Who are they looking for? [a person to help customers|a person to repair bikes|a manager for a new shop]
+q2 How much experience do you need? [one year or more|two weeks|none]
+q2 When do you always work? [on Saturdays|on Sundays|on Mondays]
+q2 What do they want with your CV? [a short text about a journey|a photo of your bike|a letter from your boss]
+q2 When is the last day to apply? [15 April|30 April|15 May]
+q3 How much do they pay for a normal week? [260 euros|130 euros|520 euros]
+q3 A student has lessons from Monday to Friday until two. Can they do this job? [Probably yes, but they should ask about the hours.|No, it's full-time.|Yes, because they don't work on Saturday.]
+d Would you like this job? Why or why not?
+d Call the shop. What two things does the advert not tell you?
+
+@A2.old-read
+g Как жила обычная семья сто с лишним лет назад
+b Чего не было в домах в 1900 году?
+h A day in 1900
+m Imagine a normal family in a European town in 1900. There is no fridge in the kitchen, no television in the living room, and usually no bathroom. How did people live?
+m The day started early. Somebody had to light the fire, because there was no other way to cook or to warm the room. Water was often carried from a pump in the street.
+m Monday was washing day in many homes. Clothes were washed by hand in hot water, and it took all day. That's why people used to have only a few clothes, and they wore them for a long time.
+m Children used to leave school much earlier than today. Many of them started work at twelve or thirteen, and they gave the money to their parents.
+m People didn't travel much. Most of them walked to work, and a trip to the sea was something you remembered for years. News came in newspapers and letters.
+m In the evening families sat together near the lamp. They talked, sang, read aloud or repaired things. They worked harder than we do and had less. But they knew the names of all the people in their street.
+v light the fire=разжечь огонь
+v carry=носить
+v pump=колонка с водой
+v by hand=вручную
+v aloud=вслух
+v used to=раньше (делали)
+q1 What is the article about? [everyday life in the past|famous people of 1900|the first television]
+q2 Why did somebody light the fire in the morning? [to cook and to warm the room|to wash the street|to read the newspaper]
+q2 How long did washing take? [the whole day|an hour|a week]
+q2 What did many children do at thirteen? [They worked.|They went to university.|They travelled.]
+q2 How did most people get to work? [on foot|by car|by bus]
+q3 What does the writer think was better in 1900? [People knew their neighbours.|People had more money.|Children had more free time.]
+q3 Why did people have only a few clothes? [Washing them was hard work.|They didn't like clothes.|They bought new ones every month.]
+d What did your grandparents' home use to look like?
+d Which thing in your kitchen would surprise a person from 1900 most?
+
+@A2.long-read
+g Глава из книги. Не останавливайся на каждом незнакомом слове
+b Что бы тебе захотелось сделать, найди ты ключ от чужой двери?
+h The key to number nine
+m When Sam moved into the old house on Hill Road, there were nine doors on the top floor, but only eight of them had numbers.
+m "What's behind the last one?" he asked Mrs Bell, the owner.
+m "Nothing," she said quickly. "It's an old cupboard. I lost the key years ago."
+m Sam forgot about it. He had a new job in a hospital kitchen, and he came home so tired that he usually fell asleep with his shoes on. But one night in November he woke up at three o'clock. Somebody was playing the piano.
+m It was very quiet, just a few notes, again and again, like a question. Sam opened his door and listened. The music was coming from behind the last door. He knocked. The music stopped at once.
+m The next morning he asked the other people on his floor. Nobody had heard anything. "You work too much," said the student from number six.
+m That week the piano played every night. Always at three, always the same few notes. On Friday Sam couldn't wait any more. While Mrs Bell was at the market, he went into her kitchen. On the wall there was a board with small keys on it, and under each key there was a number. One, two, three … eight. And then one more key, without a number.
+m His hands were cold when he put it into the lock. The door opened easily, as if someone used it every day.
+m It wasn't a cupboard. It was a small, clean room with a window, a chair and a piano. On the piano there was a photo of a young man in a cook's white jacket. He was smiling. There was a cup of tea next to the photo, and it was still warm.
+m "He was my son," said a voice behind him.
+m Sam turned round. Mrs Bell was standing at the door with her shopping bag. She didn't look angry. She just looked very tired.
+m "He worked nights in the same hospital as you," she said. "He always came home at three, and he played this song before bed. It never had an end. He said he was still writing it." She put the bag on the floor. "I play it so I don't forget. I'm sorry I woke you up."
+m Sam didn't know what to say. He looked at the piano. Then he remembered his own grandmother's living room, and the lessons he had hated when he was ten.
+m "Could you play it again?" he asked. "I think I can hear how it ends."
+v owner=хозяйка
+v knock=стучать
+v at once=сразу
+v lock=замок
+v as if=как будто
+v still=всё ещё
+q1 What did Sam find behind the door? [a room that somebody still used|an old cupboard|a door to the street]
+q2 When did the music play? [at three in the morning|at midnight|when Sam was at work]
+q2 Where did Sam find the key? [on a board in the kitchen|in Mrs Bell's bag|under the piano]
+q2 Who was the man in the photo? [Mrs Bell's son|Sam's grandfather|the student from number six]
+q2 Why did Mrs Bell play the song? [to remember her son|to wake Sam up|to learn the piano]
+q3 Why did she say that it was only a cupboard? [She didn't want to talk about it.|She had really lost the key.|She was playing a joke on Sam.]
+q3 What will Sam probably do next? [help to finish the song|leave the house|tell the police]
+d Was Sam right to take the key? What would you do?
+d What happened after that night? Continue the story.
+
+@B1.story-r
+g Рассказ с секретом: следи за тем, чего рассказчица не говорит
+b Почему человек может годами не говорить правду о мелочи?
+h The best swimmer in town
+m Every summer the town held a swimming race across the lake, and every summer my sister Ruth won it. She was seventeen, and she swam as if the water belonged to her. Her photo hung in the baker's window. I was fifteen, and I carried her towel.
+m In the year of the storm, Ruth got up on the morning of the race and couldn't stand on her left foot. She had fallen on the stairs the night before. Nobody knew except me. "Don't tell Dad," she said. Our father had already told everyone at work that she was going to win for the fifth time.
+m I should explain that we looked very much alike. People who met us on the street used to call me Ruth all the time. With a swimming cap on, even our grandmother got it wrong.
+m You can probably guess what we did.
+m I remember how cold the water was, and how loud. I had never swum across the lake in front of people, though I had swum it alone, early in the morning, when I was supposed to be at my piano lessons. I hadn't told anyone about that either. Halfway across, it started to rain, and I couldn't see the other swimmers. I thought that they had all passed me. So I swam faster.
+m When my feet touched the ground, there was nobody else on the beach. Then I heard the shouting. The clock said eleven minutes and four seconds. Ruth had never swum it in less than twelve.
+m They put the medal around my neck and called me by my sister's name. My father cried. He held my wet face in his hands and said, "Ruth, I've never been so proud." I looked for her over his shoulder. She was sitting at the back with my towel on her knees, wearing my jacket. She was clapping. I have thought about her face many times since then, and I still can't describe it.
+m Ruth never raced again. She told everyone that she wanted to stop while she was the best. Later she became a teacher, had three children and moved to the coast. The record is still on the wall of the swimming club: Ruth Hale, 11.04. Nobody has beaten it.
+m Last week my niece found the medal in a box and brought it to me. "Mum says this is yours," she said. "She says you'll know why."
+m There was a piece of paper under the ribbon. It was in my sister's handwriting, and the ink was old and brown. It said: "I saw you every morning from the window. I didn't fall on the stairs."
+v race=заплыв, гонка
+v swimming cap=шапочка для плавания
+v shout=кричать
+v proud=гордый
+v clap=хлопать
+v record=рекорд
+v niece=племянница
+v handwriting=почерк
+q1 What is the big secret of the story? [The younger sister swam in Ruth's place.|Ruth never learned to swim.|Their father paid for the medal.]
+q2 Why did Ruth say she couldn't race? [She had hurt her foot.|She was afraid of the storm.|She had an exam.]
+q2 Where was the narrator supposed to be when she swam alone? [at piano lessons|at school|at the baker's]
+q2 How long did it take her to cross the lake? [11 minutes and 4 seconds|just over 12 minutes|5 minutes]
+q2 What did Ruth do later? [She became a teacher.|She won the race again.|She opened a swimming club.]
+q3 What do we learn from the note? [Ruth had planned it to give her sister a chance.|Ruth was angry about the medal.|Ruth had really fallen on the stairs.]
+q3 When did Ruth write the note? [many years ago|last week|on the day of the race, in the water]
+q3 Why does the writer mention the piano lessons early? [They explain how she could win.|They show that she loved music.|They show that she was often ill.]
+d Was Ruth kind, or was it a lie that went too far?
+d Tell the page that is missing: what did the sisters say to each other that evening?
+
+@B1.form-read
+g Чайник сломался через три недели. Найди строку, которая тебе поможет
+b Что ты делаешь с инструкцией к новой вещи: читаешь или убираешь?
+h Your new QuickTea kettle: before you start
+m Make sure the kettle is on a flat, dry surface. Fill it with water and boil it twice before the first use. Pour this water away. Never fill the kettle above the MAX line, in case hot water comes out.
+m Do not put the kettle or its base in water. In case of fire, do not use water: unplug the kettle first. Keep the cable away from children.
+h Guarantee
+m This kettle is guaranteed for two years from the date on your receipt. If it stops working during this time, we will repair or replace it free of charge.
+m The guarantee does not cover: damage caused by dropping the kettle; damage caused by hard water, unless you clean the kettle every month; kettles that were opened or repaired by anyone except our service centre.
+h Returns
+m You can return an unused kettle within 14 days, in its original box, for a full refund. After 14 days, or if the box is missing, we can only offer an exchange. Keep your receipt: without it we cannot help you.
+v make sure=убедиться
+v receipt=чек
+v free of charge=бесплатно
+v replace=заменить
+v damage=повреждение
+v within=в течение
+v refund=возврат денег
+v unless=если не
+q1 What does this text tell you? [how to use the kettle and what to do if there's a problem|how to make good tea and which tea to buy|why this kettle is better than all the others]
+q2 What should you do before the first cup of tea? [boil water twice and pour it away|wash the kettle in the sink|call the service centre]
+q2 How long is the guarantee? [two years|fourteen days|one month]
+q2 When can you get your money back? [in the first two weeks, if you haven't used it|any time in two years|only if it's broken]
+q2 What must you always keep? [the receipt|the box|a photo]
+q3 It stopped working after three weeks. You have the receipt, but not the box. What can you ask for? [a free repair or a new kettle|a full refund|nothing]
+q3 You dropped it. What will the shop probably say? [The guarantee doesn't cover this.|We'll replace it.|Bring the box.]
+d Your kettle has died, and the assistant says "No refunds". What do you say?
+d Explain in simple words how to use something in your kitchen.
+
+@B1.facts-r
+g Статья о том, что течёт из крана. Факты в ней настоящие
+b Сколько воды нужно, чтобы вырастить хлопок на одну футболку?
+h The blue planet is thirsty
+h Lots of water, little to drink
+m From space the Earth looks like a ball of water. About 71 per cent of its surface is covered by oceans, seas and lakes. But don't fill your glass yet. Around 97 per cent of all this water is salty. Of the small part that is fresh, more than two thirds is frozen in glaciers and ice sheets, and most of the rest is hidden under the ground. The water in rivers and lakes, which we actually see and use most easily, is less than one per cent of all fresh water.
+h Where does it go?
+m When we think about using water, we usually think of showers and washing machines. In fact, homes use only a small share. Around 70 per cent of the fresh water that people take from nature goes to farming. Industry uses most of what is left.
+m That is why a lot of the water we use is invisible. It takes about 2,700 litres to grow the cotton for one T-shirt. That's enough drinking water for one person for more than two years. A cup of coffee needs about 130 litres if you count the water that the coffee plant drank. Scientists call this a "water footprint".
+h An old problem with new numbers
+m According to the United Nations, more than two billion people still don't have safe drinking water at home. In many places water is carried by hand, and it is usually women and girls who carry it. An hour on the road with a heavy bucket is an hour without school or work.
+m Climate change makes things harder. Dry places are often becoming drier, while in wet places the rain is becoming heavier. Too much water at once is not much better than too little.
+h What can be done?
+m Some answers are high-tech. In several dry countries, sea water is turned into drinking water, although this needs a lot of energy. Other answers are surprisingly simple. In some cities, up to a third of the water is lost through old, broken pipes before it reaches a single tap. Repairing them isn't exciting, but it works.
+m And at home? A shorter shower helps a little. Wearing the same T-shirt for a few more years helps more.
+v surface=поверхность
+v fresh water=пресная вода
+v glacier=ледник
+v share=доля
+v invisible=невидимый
+v footprint=след
+v pipe=труба
+v tap=кран
+q1 What is the main idea of the article? [There is a lot of water on Earth, but little that we can easily use.|People don't drink enough water, and it's bad for their health.|All the rivers and lakes will soon disappear because of farming.]
+q2 Which part of all the water on Earth is salty? [about 97 per cent|about 71 per cent|about a third]
+q2 What uses the most fresh water? [farming|homes|industry]
+q2 What is a "water footprint"? [all the water needed to make something|the water in a bathroom|water under the ground]
+q2 Why is water a problem for girls in some countries? [They spend time carrying it instead of studying.|They have to pay for it with their own money.|They aren't allowed to drink it at school.]
+q2 How much water do some cities lose through old pipes? [up to a third|less than one per cent|about 70 per cent]
+q3 What does the writer think about shorter showers? [They're fine, but they won't change much.|They are the best answer.|They are a bad idea.]
+q3 Why does the writer say repairing pipes "isn't exciting"? [to show that useful things can be boring|to say it's a waste of money|to make us laugh at engineers]
+d Which fact surprised you most? Ask me three questions about the article.
+d What would you change at home after reading this?
+
+@B1.contract-r
+g Три письма за одно утро: банк, хозяин квартиры и энергокомпания
+b Что ты ищешь в письме от банка в первую очередь?
+h Letter 1: North Bank
+m Dear Mr Silva,
+m We are writing to tell you that your bank card will no longer work after 30 June. We will send you a new card on 12 June, to the address we have for you: 8 Hill Street. If you have moved, please update your address by 10 June. You do not need to do anything else. Please remember that we never ask for your PIN by phone or email.
+h Letter 2: from the landlord
+m Dear Pedro,
+m As you know, your contract ends on 31 August. I would be happy for you to stay for another year. However, the rent will go up from 700 to 740 euros a month from 1 September, as my own costs have risen. Please let me know by the end of June whether you would like to stay. If I don't hear from you by then, I'll assume that you're leaving and start looking for a new tenant.
+m Also, somebody will come to check the heating on 12 June between 9 and 12. Please make sure someone is at home.
+m Best wishes, Carol Dean
+h Letter 3: BrightHome Energy. FINAL REMINDER
+m Dear customer,
+m According to our records, your bill of 184.20 euros was due on 15 May. We have not received your payment. Please pay the full amount within seven days. Otherwise, we may charge an extra 20 euros. If you have already paid, please ignore this letter. If you are having difficulty paying, contact us as soon as possible: we may be able to offer monthly payments.
+v landlord=хозяин квартиры
+v rent=арендная плата
+v tenant=жилец, съёмщик
+v assume=считать, предполагать
+v be due=подлежать оплате к сроку
+v otherwise=иначе
+v charge=брать плату
+v ignore=не обращать внимания
+q1 Which letter can cost Pedro money this week? [the energy company's|the bank's|the landlord's]
+q2 What must Pedro do if he has moved? [give the bank his new address|ask for a new PIN|call the landlord]
+q2 How much will the rent go up? [by 40 euros a month|by 740 euros a year|by 70 euros a month]
+q2 When does the landlord need an answer? [by the end of June|by 12 June|by 1 September]
+q2 What happens if he doesn't pay the bill in a week? [He may have to pay 20 euros more.|They will turn off the light.|He will lose his flat.]
+q3 Pedro paid the bill yesterday. What should he do with letter 3? [nothing|pay again|pay 20 euros]
+q3 What happens if he forgets to answer Carol? [She'll look for someone else.|He'll stay for another year.|The rent won't change.]
+q3 Someone phones and asks for his PIN. What does letter 1 tell us? [It isn't the bank.|He should give only two numbers.|He should write an email.]
+d Phone the energy company: the bill is twice as big as usual.
+d Answer Carol: you'd like to stay, but not for 740.
+
+@B1.mail-chain
+g Рабочая переписка перед ярмаркой. Коллега вернулся из отпуска и просит объяснить, что было
+b Какие слова в рабочем письме звучат вежливо, но значат «я сержусь»?
+h Subject: Brochure for the Friday fair
+m Monday, 9:12. Hi Tom, could you send me the photos for the brochure by the end of today? The printer needs everything tomorrow at noon. Thanks! Irene
+m Monday, 9:40. Sure, no problem! Tom
+m Tuesday, 8:30. Morning, Tom. Just a quick reminder about the photos. Irene
+m Tuesday, 10:55. Hi Tom, as I mentioned in my last email, the printer needs the files at noon. That's in an hour. Is everything OK? Irene (Copy: Helen)
+m Tuesday, 11:20. Sorry, sorry! I thought you meant noon on Wednesday. I'm on a train and the photos are on my office computer. Sam, are you in the office? Could you send Irene the folder called FAIR NEW? Tom
+m Tuesday, 11:34. Hi both. There are three folders: FAIR NEW, FAIR NEW 2 and FAIR FINAL. Which one? Sam
+m Tuesday, 11:36. FINAL! No, wait. NEW 2. Tom
+m Tuesday, 11:52. Sent. Irene, could you check them, please? One of them is a photo of a dog. Sam
+m Tuesday, 11:58. Got them, thank you so much, Sam. You saved the day. Irene
+m Tuesday, 14:10. Hi all. I've spoken to the printer, and the brochures will be here on Thursday morning. Well done, everyone. Tom, let's have a quick chat when you're back. Nothing serious. Helen
+m Wednesday, 9:05. Irene, I'm really sorry about yesterday. Next time I'll check the date twice. Coffee's on me. By the way, can I have the dog back? Tom
+v brochure=брошюра
+v printer=типография
+v reminder=напоминание
+v mention=упоминать
+v folder=папка
+v You saved the day=ты всех спас
+v Coffee's on me=кофе с меня
+q1 What was the problem? [Tom didn't send the photos on time.|The printer lost the files.|Nobody wanted to go to the fair.]
+q2 When did the printer need the files? [on Tuesday at noon|on Monday evening|on Wednesday at noon]
+q2 Why couldn't Tom send the photos himself? [He was on a train.|He was ill.|He was on holiday.]
+q2 Which folder was the right one? [FAIR NEW 2|FAIR FINAL|FAIR NEW]
+q2 When will the brochures arrive? [on Thursday|on Friday|on Tuesday]
+q3 What does "as I mentioned in my last email" really tell Tom? [Irene is annoyed but polite.|Irene is happy with him.|Irene has forgotten the date.]
+q3 Why did Irene send a copy to Helen? [so that the boss could see there was a problem|because Helen had the photos on her computer|because Helen was on the train with Tom]
+q3 What will Helen talk to Tom about? [being on time|the dog|his holiday]
+d You were on holiday. Ask me what happened, then tell it to someone else.
+d Write Irene's 10:55 email again, but warmer.
+
+@B1.guide-r
+g Один город: путеводитель, блог и предупреждение. У тебя один день
+b Чему ты веришь больше: путеводителю, блогу или таксисту?
+h From a guidebook
+m Old Harbour is one of the most charming corners of the coast. Its narrow streets, white houses and small fishing boats have attracted painters since the nineteenth century. Don't miss the lighthouse (open daily, 5 euros), which offers a wonderful view over the bay. The Harbour Museum tells the story of the town's fishermen. The town gets busy in July and August.
+h From a travel blog
+m OK, let's be honest: in summer Old Harbour is packed. By eleven you can't see the white houses because of the people taking photos of them. So here's my plan. Get up early. At seven the streets are empty, the fishermen are coming home, and the bakery by the bridge sells warm cheese bread for two euros. Skip the lighthouse: the queue is an hour long, and you get the same view from the church hill for free. The restaurants on the harbour have pretty tables and sad food. Walk three streets back and eat where the bus drivers eat. The museum? It's tiny and a bit dusty, and I loved it. Ask the old man at the door about the whale.
+h From the town website
+m Please note: the lighthouse is closed for repairs until 15 September. The coast path is closed after heavy rain. Parking in the old town is for residents only. Visitors can use the car park at the station (free bus every fifteen minutes). Swimming in the harbour is not allowed.
+v charming=очаровательный
+v attract=привлекать
+v lighthouse=маяк
+v packed=битком набитый
+v skip=пропустить
+v queue=очередь
+v dusty=пыльный
+v resident=местный житель
+q1 How are the three texts different? [One praises, one gives honest tips, one gives rules.|They describe three different towns on the same coast.|They say the same things in different words.]
+q2 When is the best time to walk in the streets, says the blogger? [early in the morning|at eleven|late in the evening]
+q2 Where can you see the bay without paying? [from the church hill|from the lighthouse|from the museum]
+q2 What does the blogger say about restaurants on the harbour? [The food isn't good.|They're too far away.|They're closed in summer.]
+q2 Where can visitors park? [at the station|in the old town|at the harbour]
+q3 The guidebook says "the town gets busy". What does the blog show? [That's a soft way to say it's full of people.|The guidebook is about another town.|Nobody goes there in summer.]
+q3 It's 1 September. Which part of the guidebook is out of date? [the lighthouse|the museum|the streets]
+q3 How does the blogger feel about the museum? [They like it although it isn't perfect.|They think it's a waste of time.|They haven't been there.]
+d Plan a day for two people: one loves quiet, the other loves photos.
+d Write three honest sentences about your own town for visitors.
+
+@B1.article-r
+g Колонка в журнале: автор уверен, что опаздывать полезно. Найди слабое место
+b Опоздать на десять минут – это грубость или норма?
+h In praise of being late
+m I am writing this on a bench outside my dentist's office. I'm twelve minutes late, and I've never felt better.
+m We live in a world that worships being on time. Our phones shake to remind us of meetings. Trains apologise for ninety seconds. There are apps that tell you when to leave, when to breathe and when to go to bed. And yet I don't know a single person who feels that they have enough time. I'd like to suggest that the two things are connected.
+m When you plan every minute, there's no room for anything you haven't planned. Last month I missed a train by a few seconds. I was furious. Then I sat down next to a woman who was carrying a cello, and we talked for forty minutes about her father, who builds them. It was the best conversation of my year. If I'd been on time, I would have spent those forty minutes reading emails.
+m People who are always on time will say that lateness is rude. "You're stealing my time," a friend once told me. I see his point. If ten people are waiting for one, that's not freedom, that's bad manners. But I'm not talking about surgeons or pilots. I'm talking about dinners, walks and birthday parties, where nobody dies if the soup is served at a quarter past.
+m In some countries, if you're invited for eight and arrive at eight, you'll find your host in the shower. There, being a little late is the polite thing to do. It means: take your time, I'm not in a hurry, you're more important than the clock. I don't think these people are less serious than we are. They just count something else.
+m Of course, it's easier to be relaxed about time when you don't have a boss who counts your minutes. I'm a writer, and nobody looks at the clock when I sit down to work. I know that a nurse or a waiter can't choose to miss a train and enjoy it.
+m Still, I believe most of us could give away ten minutes a day without asking for them back. Leave a hole in your plan. Don't fill it. Something will fall into it: a cello, a cloud, an old friend on the other side of the street.
+m The dentist's assistant has just come out to look for me. She isn't angry. She says the dentist is running late.
+v worship=поклоняться
+v and yet=и всё же
+v furious=в ярости
+v cello=виолончель
+v rude=грубый
+v bad manners=невоспитанность
+v host=хозяин, который принимает гостей
+v be running late=опаздывать, задерживаться
+q1 What does the writer want to say? [Leave some free time for surprises.|Never plan anything.|Dentists should work faster.]
+q2 What happened when the writer missed a train? [They met an interesting person.|They lost an important job.|They bought a cello.]
+q2 When does the writer agree that lateness is rude? [when many people wait for one|when the soup is cold|always]
+q2 What happens in some countries if you arrive exactly on time? [Your host isn't ready.|Your host is angry.|You get the best food.]
+q2 Who can't choose to be late, says the writer? [nurses and waiters|painters|musicians]
+q3 What is the weak point of the writer's argument? [It's written by someone with a very free job.|There are no examples.|The writer never mentions other opinions.]
+q3 Why is the end funny? [The dentist is late too.|The writer has no toothache.|The assistant is angry.]
+q3 "You're stealing my time" means the friend was … [annoyed|joking about a watch|asking for help]
+d Do you agree with the writer? Say what's true and what isn't.
+d You're the friend who waited. Interview the writer.
+
+@B2.profile-r
+g Очерк в журнале. Следи не только за фактами, но и за тем, как автор относится к героине
+b По каким словам видно, что автору нравится или не нравится его герой?
+h The woman who says no
+m Agnes Moll does not look like someone who has annoyed three governments. When I arrive at her flat, on the fourth floor of a building with no lift, she is on her knees, trying to get a neighbour's cat out from behind the washing machine. "He comes here when he wants to think," she explains. The cat, it turns out, is called Minister.
+m Moll, 74, is an interpreter. For twenty years she sat in small glass boxes at international meetings and turned other people's sentences into her own language, usually half a second after they had been spoken. It is a job in which, if you do it well, nobody remembers you were there. Then, one afternoon in the autumn of 1998, she stopped in the middle of a speech, switched her microphone back on and said, very politely, "I'm sorry. The next sentence isn't true, and I'm not going to say it."
+m There was, by all accounts, a long silence. The sentence concerned a factory, a river and a number of sick children, a number which the speaker had just made considerably smaller. Moll had grown up beside that river.
+m She lost her job, of course. She never planned to become famous, and she is still visibly uncomfortable with the word. "Famous for what?" she says, putting the kettle on. "For closing my mouth?" A newspaper called her the conscience of the profession. A former colleague, who asked me not to use his name, called her something else. "An interpreter is a window," he told me. "You don't want a window that has opinions." When I repeat this to her, she laughs so hard that Minister leaves the room. "He's quite right," she says. "I was a very good window for twenty years. Then somebody threw a stone."
+m It would be easy to write about Agnes Moll as a saint, and several people have done so. They tend to leave out the parts that don't fit. She did not speak to her sister for eleven years after an argument about a table. She can be merciless about other people's grammar, including, in the course of our conversation, mine. She admits that she waited two weeks before the famous meeting, knowing perfectly well what the speech would say, and told no one. "I hoped I would be ill that day," she says. "People prefer the story where I wasn't afraid. I was afraid the whole time. I'm afraid of that kettle."
+m What happened next is less well known, because it is less dramatic. With no income, she began to teach evening classes in the school at the end of her street: dockers, cleaners, two nuns, and a boxer who wanted to write to his son. She has done it ever since, three times a week, and has never been paid for it. The factory was closed in 2003. Moll does not claim that this had anything to do with her, and when I suggest that it might have, she changes the subject to my shoes.
+m On the wall above her desk, where other people would hang a prize (there have been two; she uses one as a doorstop), there is a handwritten list with the title "Words I still can't translate". It has forty-one entries. I ask which one is the hardest. She thinks about it for longer than she has thought about any of my other questions.
+m "Sorry," she says at last. "Every language has a word for it. But they never mean quite the same thing."
+m As I leave, she is back on her knees by the washing machine. I offer to help. She says no.
+v conscience=совесть
+v by all accounts=по общему мнению
+v considerably=значительно
+v saint=святая
+v merciless=беспощадный
+v leave out=опускать, не упоминать
+v income=доход
+v doorstop=упор для двери
+q1 Why did Agnes Moll become known? [She refused to translate a lie.|She translated for three governments.|She closed a factory.]
+q2 What was the sentence about? [how many children were ill|the price of a factory|her own family]
+q2 What did her former colleague think? [An interpreter shouldn't have opinions.|She was a bad interpreter.|She should have spoken earlier.]
+q2 What did she do after losing her job? [She taught evening classes for free.|She moved to another country.|She worked at the factory.]
+q2 What does she use a prize for? [to keep a door open|to decorate her desk|to feed the cat]
+q3 What is the writer's attitude to Moll? [warm, but not blind to her faults|cold and critical|full of uncritical admiration]
+q3 Why does the writer mention the argument about a table? [to show she isn't a saint|to explain why she lost her job|to describe her flat]
+q3 "She changes the subject to my shoes." What does this show? [She doesn't want to be praised.|She's interested in fashion.|She's getting tired.]
+q3 Why does the last line work so well? [It echoes the title and her whole life.|It shows that she's rude.|It tells us the cat is safe.]
+d Which side are you on: should an interpreter be "a window"?
+d You're Agnes, and you hate one line in this article. Which one, and why?
+
+@B2.news-read
+g Одно событие, два издания. Кто здесь виноват – и кто об этом молчит?
+b Чем заголовок может обмануть, не солгав ни в одном слове?
+h The Morning Voice: PARENTS FURIOUS AS CITY KILLS HUNDRED-YEAR-OLD TREES
+m City bosses sent in workers with chainsaws at dawn yesterday and destroyed eleven healthy trees outside Park Lane School. Children arriving for lessons were in tears. "They murdered our trees while we were asleep," said mother-of-three Tina Walsh, 38. "Nobody asked us."
+m The trees, some of which were planted more than a century ago, are being sacrificed for a car park. The mayor, who cycles to work, refused to answer our questions. More than 2,000 angry residents have already signed a petition.
+h The City Gazette: Eleven trees removed as school crossing is made safer
+m Eleven trees were removed from Park Lane on Tuesday as part of a road safety project which was approved in March. According to the city council, an inspection had found that seven of them were diseased and could fall. The work was carried out before 7 a.m. in order to avoid the school run.
+m The project includes a new crossing, a wider pavement and eight parking spaces for disabled drivers. Thirty young trees will be planted in October.
+m Some residents have criticised the decision. A public meeting on the plan was held in February and was attended by nine people. It has been admitted that information about the exact date was sent out late. "Mistakes were made in the way we communicated," a spokesperson said.
+v furious=в ярости
+v dawn=рассвет
+v sacrifice=приносить в жертву
+v approve=одобрить
+v diseased=больной (о дереве)
+v school run=время, когда детей везут в школу
+v disabled=с инвалидностью
+v spokesperson=официальный представитель
+q1 What happened in Park Lane? [Eleven trees were cut down.|A school was closed.|A car park was opened.]
+q2 What does the Voice not tell its readers? [that some trees were ill|that children go to the school|that there were eleven trees]
+q2 What does the Gazette not mention? [the petition and the crying children|the parking spaces|the late information]
+q2 How many people came to the meeting in February? [nine|two thousand|thirty]
+q2 Why was the work done early, says the council? [to avoid the time when children arrive|to hide the plan from angry parents|to finish before the heat of the day]
+q3 "Mistakes were made." What does this form hide? [who made them|when they happened|that there were any]
+q3 Which words show the feelings of the Voice? [furious, murdered, sacrificed|removed, planted, approved|crossing, pavement, spaces]
+q3 Both papers use "car park" or "parking spaces". What's the difference? [One sounds like a big car park, the other says it's eight places.|One is about cars, the other is about bicycles.|There is no difference: both give the same picture.]
+d Which report would you trust more, and why? What would you still like to know?
+d Write two headlines about your breakfast: one for each paper.
+
+@B2.style-r
+g Концерт отменили. Три текста об одном и том же
+b Как сообщить плохую новость другу, читателям и покупателям билетов?
+h A message
+m Hey! Bad news, it's off :( The singer's lost her voice, poor thing. We'll get our money back though. Fancy a pizza instead? Same time, my place? Xx
+h A news item
+m Friday's concert by the singer Mara Lind at the Old Theatre has been cancelled because of illness, the organisers said on Thursday. About 1,200 tickets had been sold. Ticket holders can choose between a refund and a seat at a new concert, which is planned for May.
+h An official letter
+m Dear Ms Novak,
+m We regret to inform you that the performance scheduled for Friday, 14 March, will not take place owing to the sudden illness of the artist.
+m Should you wish to receive a refund, please complete the attached form and return it no later than 31 March. Alternatively, your ticket will remain valid for the rescheduled performance on 16 May. No further action is required in this case.
+m We apologise for any inconvenience caused and would like to thank you for your understanding.
+m Yours sincerely,
+m P. Grant, Customer Relations
+v be off=отменяться
+v fancy=хочешь?
+v refund=возврат денег
+v regret=сожалеть
+v owing to=вследствие
+v valid=действительный
+v reschedule=перенести
+v inconvenience=неудобство
+q1 What do all three texts say? [A concert won't happen.|A singer has a new album.|Tickets are getting cheaper.]
+q2 Which text gives the number of tickets? [the news item|the message|the letter]
+q2 What should Ms Novak do if she wants to go in May? [nothing|fill in a form|buy a new ticket]
+q2 What does the friend suggest? [eating pizza together|going to another concert|calling the singer]
+q2 When must the form be back? [by 31 March|by 16 May|by 14 March]
+q3 "Should you wish to receive a refund" means … [if you want your money back|you should want a refund|you must ask for a refund]
+q3 Which of these belongs in the message, not in the letter? [Sorry, what a shame!|owing to unforeseen circumstances|no later than Friday]
+q3 Why does the news item have no "sorry" in it? [It reports facts and doesn't take part.|The journalist doesn't like the singer.|There was no space.]
+d Tell your boss, your best friend and a stranger that you'll be late.
+d Read the friend's message aloud as if you were a tax office.
+
+@B2.text-read
+g Научно-популярная статья. Опыты в ней настоящие, и она поможет тебе учиться
+b Как лучше запомнить текст: перечитать его ещё раз или закрыть и вспомнить?
+h Close the book: why forgetting helps you learn
+m In the early 1880s a German scholar called Hermann Ebbinghaus shut himself up with thousands of meaningless syllables: ZOF, KEB, DUT. He learned lists of them by heart, waited, and then measured how much he had to relearn. He was both the scientist and the only person in the experiment, which today would raise a few eyebrows. But the curve he drew is still in every textbook. We forget fast. A large part of what we learn is gone within an hour, more within a day, and after that the loss slows down.
+m For more than a century, students have looked at that curve and drawn the obvious conclusion: read it again. And again. Ask a class how they prepare for an exam, and most hands will go up for the same method, often with a yellow pen. It feels right. On the third reading the page seems friendly, familiar, almost easy.
+m That feeling, it turns out, is part of the problem.
+h Reading against remembering
+m In 2006 two American psychologists, Henry Roediger and Jeffrey Karpicke, gave students short texts to learn. Some read a text twice. Others read it once and then, with the text taken away, wrote down everything they could remember. Nobody told them whether they had been right.
+m Five minutes later the ones who had read twice did better. That is hardly surprising: the words were still warm. But when the students came back after a week, the picture had turned upside down. Those who had tested themselves remembered clearly more than those who had read the text again.
+m Even more interesting was what the students expected. In a related experiment, the ones who had only reread were the most confident that they would remember the text. They were also the ones who had forgotten the most.
+h The useful struggle
+m Why should an empty page beat a full one? One explanation is that memory is not a cupboard but a path. Each time you pull a fact out, you walk the path again, and it becomes easier to find. Looking at the fact, on the other hand, is like looking at a photo of the path. It's pleasant, but your feet learn nothing.
+m The struggle itself seems to matter. Researchers speak of "desirable difficulties": small obstacles that make learning slower today and stronger tomorrow. Spacing is another of them. Ten minutes a day for six days generally beats an hour on Sunday, even though the hour feels far more serious. Forgetting a little between two sessions isn't a sign of failure. It gives you something to pull on.
+h Before you throw away your yellow pen
+m A word of caution. Most of these studies used short texts or lists of words, and many of the participants were university students, who are not exactly typical of the human race. Testing works best when you find out afterwards what you got wrong; otherwise you may practise your own mistakes. And nobody suggests that you can remember what you never understood. Reading comes first. It just shouldn't come second, third and fourth.
+m So here is a small experiment, and this time you are the scientist and the only person in it. Don't scroll up. Take a piece of paper, or simply look out of the window, and answer three questions. Who learned meaningless syllables? What did the students do after they had read the text once? And what is a "desirable difficulty"?
+m If that felt uncomfortable, good. That was the learning.
+v scholar=учёный
+v syllable=слог
+v by heart=наизусть
+v curve=кривая
+v obvious=очевидный
+v confident=уверенный
+v obstacle=препятствие
+v caution=осторожность
+q1 What is the main idea of the article? [Trying to remember teaches more than reading again.|Reading three times is the best method.|Our memory gets worse every year.]
+q2 What did Ebbinghaus find out? [We forget quickly at first and then more slowly.|We forget at the same speed all the time.|We never forget what we learn by heart.]
+q2 Which group did better after five minutes? [the ones who had read twice|the ones who had written down what they remembered|neither]
+q2 Which group did better after a week? [the ones who had tested themselves|the ones who had read twice|neither]
+q2 Who felt most confident? [students who had only reread the text|students who had tested themselves|the psychologists]
+q2 What is better than one hour on Sunday? [ten minutes on six different days|two hours on Saturday|reading at night]
+q3 What does "the words were still warm" mean? [They had been read very recently.|The room was hot.|The text was exciting.]
+q3 Why does the writer list the limits of the studies? [to be fair and help us not to exaggerate|to show that the studies are useless|to advertise other studies]
+q3 Why does the article end with questions? [It makes you do what it has just described.|The writer has forgotten the answers.|It's an exam for students.]
+d How do you usually learn new words? What will you change after this article?
+d What one question would you like to ask the author?
+
+@B2.book-club
+g Глава из романа для книжного клуба. Готовься спорить о главной героине
+b Что должно случиться, чтобы тебе захотелось читать вторую главу?
+h Chapter one. The inventory
+m By the time the lawyer had finished reading the list, it was dark, and nobody had thought of turning on the light.
+m "One grandfather clock, not working," he said again, as if we might have missed it. "To my son Edward. One set of silver spoons, eleven pieces. To my daughter Claire. The house and everything else in it." He took off his glasses. "To Miss Vera Stone."
+m Nobody looked at me. That's how I knew that they had all heard.
+m I should say that I had worked for Mr Aldous for four years, and that for the last two of them I had been, more or less, his eyes. He couldn't read any more. I read him the newspaper in the mornings and his own diaries in the afternoons. He had kept a diary since he was nineteen, sixty-one green notebooks, and he wanted to hear them all, in order, before he died. We had got as far as 1987.
+m "There must be some mistake," said Claire. She said it kindly. Claire said everything kindly; it was how you knew you should be careful.
+m "There's no mistake," said the lawyer.
+m Edward got up and went to the window. He had his father's back, straight and slightly offended. "What did you read to him, Miss Stone?" he asked the garden. "I'm curious. What does one read to a man, to get a house?"
+m I could have told him. I could have said: your eighth birthday, when you were sick on the carpet and he wrote that he had never loved anyone so much. I could have said: the winter of 1974, Claire, which you think he forgot. I knew these two people better than anybody in the world, and I had met them four times.
+m "The newspaper," I said.
+m This was true, and it was also the first lie.
+m After they had gone, I went round the house and turned on every lamp. I had never done that before; it wasn't my electricity. In the study the notebooks stood on their shelf, sixty-one green backs, and the armchair still had the shape of him in it. I'm not sentimental. I sat down in it because my feet hurt.
+m I'd like to be able to write that I hesitated. A better person would have, and I've noticed that people who tell their own story are usually better people than the rest of us. I didn't hesitate. I took down 1988, which we hadn't read yet, and opened it at the first page.
+m There were only four lines, in handwriting that I knew as well as my own.
+m "If you are reading this to me, stop here, please, and go home early. If you are reading it alone, then I'm dead, and you have waited about three hours. I would have guessed two. Look behind the clock, Vera. And don't let Edward have it until you've done so."
+m Downstairs, in the hall, someone was trying a key in the front door, very quietly, the way you do when you have been told that the house is empty.
+v lawyer=юрист
+v inventory=опись имущества
+v grandfather clock=напольные часы
+v diary=дневник
+v offended=обиженный
+v curious=любопытно
+v sentimental=сентиментальный
+v hesitate=колебаться
+q1 What has just happened? [An old man has left his house to the woman who read to him.|A lawyer has bought an old house from the family.|A family has found a diary which was lost for years.]
+q2 What did Vera do for Mr Aldous? [She read to him.|She cooked for him.|She wrote his diary for him.]
+q2 What did Edward get? [a clock that doesn't work|the silver spoons|the green notebooks]
+q2 Which year had they reached in the diaries? [1987|1988|1974]
+q2 What does the note tell Vera to do? [look behind the clock|go home early|call Edward]
+q3 "Claire said everything kindly; it was how you knew you should be careful." What do we learn? [Claire's kindness hides something.|Claire is a truly kind person.|Vera and Claire are friends.]
+q3 Why does Vera call "The newspaper" a lie? [She hides that she read the diaries too.|She never read the newspaper.|She was reading novels.]
+q3 Can we fully trust Vera as a narrator? [Not quite: she tells us that she hides things.|Yes, she tells everybody everything.|No, she wasn't in the house.]
+q3 Who may be at the door? [Edward, who wants the clock|Mr Aldous|the lawyer's assistant with the spoons]
+d Do you like Vera? Which line made you decide?
+d What's behind the clock? Give two versions: a sad one and a funny one.
+
+@C1.essay-r
+g Гилберт Честертон, «О беготне за шляпой» (1908), отрывки. Следи не за тем, что он говорит, а за тем, как
+b Можно ли радоваться, что ты опоздал на поезд?
+h On Running After One's Hat. G. K. Chesterton (extracts)
+m We often hear grown-up people complaining of having to hang about a railway station and wait for a train. Did you ever hear a small boy complain of having to hang about a railway station and wait for a train? No; for to him to be inside a railway station is to be inside a cavern of wonder and a palace of poetical pleasures. Because to him the red light and the green light on the signal are like a new sun and a new moon. Because to him when the wooden arm of the signal falls down suddenly, it is as if a great king had thrown down his staff as a signal and started a shrieking tournament of trains.
+m There is a current impression that it is unpleasant to have to run after one's hat. Why should it be unpleasant to the well-ordered and pious mind? Not merely because it is running, and running exhausts one. The same people run much faster in games and sports. The same people run much more eagerly after an uninteresting little leather ball than they will after a nice silk hat. There is an idea that it is humiliating to run after one's hat; and when people say it is humiliating they mean that it is comic. It certainly is comic; but man is a very comic creature, and most of the things he does are comic – eating, for instance.
+m Now a man could, if he felt rightly in the matter, run after his hat with the manliest ardour and the most sacred joy. He might regard himself as a jolly huntsman pursuing a wild animal, for certainly no animal could be wilder.
+m When last I saw an old gentleman running after his hat in Hyde Park, I told him that a heart so benevolent as his ought to be filled with peace and thanks at the thought of how much unaffected pleasure his every gesture and bodily attitude were at that moment giving to the crowd.
+m A gentleman trying to get a fly out of the milk or a piece of cork out of his glass of wine often imagines himself to be irritated. Let him think for a moment of the patience of anglers sitting by dark pools, and let his soul be immediately irradiated with gratification and repose. Again, I have known some people of very modern views driven by their distress to the use of theological terms to which they attached no doctrinal significance, merely because a drawer was jammed tight and they could not pull it out. A friend of mine was particularly afflicted in this way. Every day his drawer was jammed, and every day in consequence it was something else that rhymes to it. But I pointed out to him that this sense of wrong was really subjective and relative; it rested entirely upon the assumption that the drawer could, should, and would come out easily. "But if," I said, "you picture to yourself that you are pulling against some powerful and oppressive enemy, the struggle will become merely exciting and not exasperating. Imagine that you are tugging up a lifeboat out of the sea. Imagine that you are roping up a fellow-creature out of an Alpine crevasse. Imagine even that you are a boy again and engaged in a tug-of-war between French and English." Shortly after saying this I left him; but I have no doubt at all that my words bore the best possible fruit. I have no doubt that every day of his life he hangs on to the handle of that drawer with a flushed face and eyes bright with battle, uttering encouraging shouts to himself, and seeming to hear all round him the roar of an applauding ring.
+m An adventure is only an inconvenience rightly considered. An inconvenience is only an adventure wrongly considered.
+v hang about=слоняться, околачиваться
+v humiliating=унизительный
+v ardour=пыл
+v pursue=преследовать
+v benevolent=доброжелательный
+v jammed=заклинивший
+v exasperating=выводящий из себя
+v flushed=раскрасневшийся
+q1 What is the author's main idea? [Small troubles can be enjoyed if we look at them differently.|Modern life has made people lazy and impatient.|Real pain is only a matter of imagination.]
+q2 Why does a small boy enjoy waiting at a station? [To him it's a place of wonder.|He doesn't know how long he'll wait.|He is going on holiday.]
+q2 What does he compare a hat to? [a wild animal|a football|a lifeboat]
+q2 What was wrong with his friend's drawer? [It wouldn't open easily.|It was empty.|It had no handle.]
+q2 What did he advise the friend to imagine? [that he was fighting a strong enemy|that the drawer was already open|that somebody else would open it]
+q3 "I have no doubt at all that my words bore the best possible fruit." How should we take this? [He is smiling: the friend is probably still furious.|He has visited the friend and is certain.|He is sorry that he ever gave advice.]
+q3 Why does he describe a fly in the milk or a stuck drawer in such grand words? [The gap between big words and small things is comic.|He wants to sound like a scholar.|He thinks drawers are important.]
+q3 What makes the last two sentences easy to remember? [The second one turns the first one round.|They rhyme.|They contain a surprising fact.]
+d Take one annoyance from your week and describe it Chesterton's way.
+d Does his advice help with serious trouble? Where would you draw the line?
+
+@C1.med-read
+g Газетная статья о здоровье и разбор врача. История придумана, но приёмы в ней настоящие
+b Заголовок обещает: «вдвое опаснее». Какой вопрос нужно задать первым?
+h The newspaper: LATE DINNERS DOUBLE YOUR RISK, SCIENTISTS WARN
+m If you like to eat after nine, you may want to sit down, though preferably not at the table. A shocking new study has found that people who dine late are twice as likely to develop Marlow's disease, a painful condition of the joints.
+m Researchers followed 20,000 adults for eight years. "The results are striking," said the lead author. "We can no longer ignore the clock." Experts now advise families to finish dinner by seven. A new range of early-evening meal kits, developed by the company which supported the research, goes on sale next month.
+h The blog: Twice as much of what? By Dr Ada Finch
+m Three patients have rung me since Tuesday, one of them in tears, because her husband works nights. So let's take that headline apart.
+m First question: from what to what? I read the paper, all thirty-one pages of it. Among those who ate early, one person in ten thousand developed the disease. Among those who ate late, it was two in ten thousand. That is indeed twice as many. It is also a difference of one person in ten thousand. "Risk doubles" and "9,998 people out of 10,000 are fine" describe exactly the same figures. Only one of them sells newspapers.
+m Second question: who is being compared with whom? Nobody was told when to eat. The researchers simply asked. But people who dine at ten are not the same people as those who dine at six, moved four hours along. They are more likely to work shifts, to sleep badly and to smoke, and any of these might be the real culprit. The authors say so themselves, on page nineteen, in a sentence which didn't make it into the newspaper. What the study shows is a link. What the headline shows is a cause.
+m Third question: how many people are we talking about? With so rare a disease, there were only three cases in the whole study: one among the early diners and two among the late ones. If a single person had moved from one group to the other, the headline would have had to read "Late dinners protect you". I wouldn't cancel a restaurant booking on the strength of that.
+m And finally: who paid? The study was funded by a firm that sells early dinners. That doesn't make it false. Industry pays for plenty of good research. But it is a reason to wait until somebody without a frozen lasagne to sell has repeated it.
+m None of this means that late meals are good for you. If they give you heartburn, eat earlier; you didn't need 20,000 people to tell you that. But if your family can only sit down together at nine, then sit down at nine. There is decent evidence that lonely people fare worse than sociable ones, and I have yet to see the study in which the soup was to blame.
+v risk=риск
+v joint=сустав
+v culprit=виновник
+v on the strength of=на основании
+v fund=финансировать
+v heartburn=изжога
+v fare worse=чувствовать себя хуже, жить хуже
+v I have yet to see=я ещё не видела
+q1 What does Dr Finch want to show? [The headline makes a tiny risk look large.|The study is completely false.|Late dinners are healthy.]
+q2 How large is the difference in risk? [one person in ten thousand|one person in ten|twice in a lifetime]
+q2 Why can't the study prove a cause? [Late diners may differ in other ways too.|It lasted only eight years.|The researchers asked too few questions about soup.]
+q2 How many cases of the disease were there? [three|two in every hundred|twenty thousand]
+q2 What does Dr Finch say about the company's money? [It's a reason to be careful, not proof of a lie.|It proves that the study is wrong.|It doesn't matter at all.]
+q3 What does the newspaper do with the authors' own doubts? [It leaves them out.|It puts them in the headline.|It explains them badly.]
+q3 "A frozen lasagne to sell" is a way of saying … [a financial interest|a cooking hobby|a cold personality]
+q3 "I have yet to see the study in which the soup was to blame." What is her point? [Eating together probably does more good than late hours do harm.|Soup is more dangerous in the evening than in the morning.|She has not had enough time to read all the studies.]
+d Your aunt has read the headline and is frightened. Calm her down in four sentences.
+d Find a health headline you've seen lately. Ask it Dr Finch's questions.
+
+@C1.poem
+g Стихотворение Уильяма Блейка (1794) и народная песня. Прочитай вслух, потом ещё раз медленнее
+b Что происходит со злостью, о которой молчат?
+h A Poison Tree. William Blake
+m I was angry with my friend: / I told my wrath, my wrath did end. / I was angry with my foe: / I told it not, my wrath did grow.
+m And I watered it in fears, / Night and morning with my tears; / And I sunned it with smiles, / And with soft deceitful wiles.
+m And it grew both day and night, / Till it bore an apple bright; / And my foe beheld it shine, / And he knew that it was mine,
+m And into my garden stole / When the night had veiled the pole: / In the morning glad I see / My foe outstretched beneath the tree.
+h The Water Is Wide. A traditional song
+m The water is wide, I cannot get o'er, / And neither have I wings to fly. / Give me a boat that can carry two, / And both shall row, my love and I.
+m There is a ship, and she sails the sea, / She's loaded deep as deep can be, / But not so deep as the love I'm in: / I know not if I sink or swim.
+v wrath=гнев
+v foe=враг
+v deceitful=обманчивый
+v wiles=уловки
+v bear, bore=приносить плоды
+v behold, beheld=увидеть
+v steal, stole=прокрасться
+v outstretched=распростёртый
+q1 What is Blake's poem about? [anger that grows because it is hidden|how to look after a garden|a friend who steals fruit]
+q2 What happened when he spoke about his anger? [It ended.|It grew.|His friend became an enemy.]
+q2 What does he water the tree with? [tears|poison|rain]
+q2 Why does the enemy come at night? [to take the apple|to say sorry|to cut down the tree]
+q2 What does the singer of the song need? [a boat for two|a bridge|a pair of wings for a friend]
+q3 "In the morning glad I see." What is disturbing about this line? [He is happy that his enemy is dead or destroyed.|He is glad the sun is shining.|He is pleased that they are friends again.]
+q3 The simple rhythm of Blake's poem sounds like … [a children's rhyme, which makes the end colder|a news report|a love letter]
+q3 "I know not if I sink or swim." What is the water in the song? [love and its danger as well as a real sea|only a river on the map|the singer's tears of joy]
+d Which word in Blake's poem is the key for you? Why?
+d Translate the first verse into your language. What did you have to lose?
+
+@C1.contract
+g Страница договора аренды. Подпишешь? Найди пункт, который обойдётся дороже всего
+b Какие слова в договоре настораживают тебя больше всего?
+h Lease agreement (extract)
+m 1. Term. This Agreement shall commence on 1 September and shall continue for a period of twelve months.
+m 2. Rent. The Tenant shall pay the sum of 850 euros on or before the first day of each month. Any payment received more than five days late shall be subject to a charge of 25 euros.
+m 3. Deposit. The Tenant shall pay a deposit equal to two months' rent. The deposit shall be returned within thirty days of the end of the Term, less the cost of repairing any damage, fair wear and tear excepted.
+m 4. Repairs. The Landlord shall keep the heating, the roof and the pipes in good working order. The Tenant shall be liable for any damage caused by the Tenant or the Tenant's guests.
+m 5. Termination. Either party may terminate this Agreement by giving the other not less than one month's notice in writing.
+m 6. Access. The Landlord may enter the Property at any reasonable time, provided that at least twenty-four hours' notice has been given, save in an emergency.
+m 7. Renewal. Notwithstanding clause 1, unless the Tenant gives notice in writing no later than ninety days before the end of the Term, this Agreement shall be renewed automatically for a further twenty-four months, during which clause 5 shall not apply to the Tenant, and the Landlord may increase the rent by up to fifteen per cent.
+m 8. General. No change to this Agreement shall be valid unless made in writing and signed by both parties.
+v shall=обязан (в договоре)
+v commence=начинаться
+v be liable=нести ответственность
+v wear and tear=естественный износ
+v terminate=расторгнуть
+v notice=уведомление
+v notwithstanding=несмотря на
+v save=за исключением
+q1 Which clause is the most dangerous for the tenant? [clause 7|clause 3|clause 6]
+q2 How much is the deposit? [1,700 euros|850 euros|875 euros]
+q2 In the first year, how can the tenant leave? [with one month's written notice|only after twelve months|with a phone call to the landlord]
+q2 Who pays if the roof leaks? [the landlord|the tenant|both of them]
+q2 When can the landlord come in without warning? [in an emergency|at any reasonable time|on the first day of the month]
+q3 You do nothing before June. What happens on 1 September? [You're tied in for two more years.|The agreement simply ends.|You can leave with a month's notice.]
+q3 "Fair wear and tear excepted" means you don't pay for … [things that got old in normal use|a window your guest broke|the last month]
+q3 The landlord says, "Don't worry, we never use clause 7." What should you do? [ask him to cross it out in writing|trust him and sign the agreement|sign now and talk about it in June]
+d Explain clause 7 to a friend in two plain sentences.
+d You're the tenant, I'm the landlord. Get clause 7 changed.
+
+@C1.sources
+g Три источника о короткой рабочей неделе. Авторы придуманы, спор настоящий. Собери их в один абзац
+b О чём могут спорить экономист, врач и директор завода?
+h Source A. Lee, an economist, in a business journal
+m The enthusiasm for the four-day week rests largely on trials in offices, where a good deal of the working day was being wasted in the first place. Cut the meetings and you can indeed cut Friday. But most people don't work in such offices. In a hospital, in a factory or on a bus, an hour less is an hour that someone else must be paid to cover. My estimate is that extending the scheme to public services would raise staff costs by between twelve and eighteen per cent. Supporters rarely mention who will foot the bill.
+h Source B. Khan, a sociologist, in a book
+m The question is usually put the wrong way round. We ask whether we can afford a shorter week, never whether everyone will be able to share in it. If clerks get Fridays off while cleaners don't, we shall have turned free time into another privilege of the well paid. In my interviews with 140 workers, what people resented was not long hours as such but the feeling that others' time was worth more. A reform which ignores fairness will be hated, even by those whom it helps.
+h Source C. Ortega, a factory manager, in an interview
+m We tried it for six months, with two hundred people on three production lines. In the first month output fell by nine per cent, and I thought, that's that. By the fourth month it was back where it had been, chiefly because people stopped being ill on Mondays. Would it work elsewhere? I have no idea. Our orders are steady. If I ran a restaurant, I'd be a good deal more nervous.
+v trial=пробный запуск
+v cover=подменить
+v extend=распространить
+v foot the bill=оплатить счёт
+v resent=возмущаться
+v privilege=привилегия
+v output=выпуск продукции
+v steady=стабильный
+q1 What do the three sources disagree about? [whether a shorter week would work well for everyone|whether offices waste time|whether cleaners are paid enough]
+q2 What does Lee stress? [the cost for public services|the health of workers|the opinion of clerks]
+q2 What worries Khan most? [that only some people would benefit|that people would earn less|that factories would close]
+q2 What happened in Ortega's factory? [Output fell and then recovered.|Output rose at once.|Output fell and stayed low.]
+q2 Which source is based on interviews with workers? [Khan|Lee|Ortega]
+q3 Which source partly answers Lee's doubts? [Ortega: it worked outside an office|Khan: she counted the costs|none of them]
+q3 Why should we be careful with Ortega's result? [It's one factory with steady orders.|He refuses to give figures.|He is against the idea.]
+q3 Which sentence combines the sources best? [While Lee stresses cost, Khan asks who would benefit at all.|Lee says and Khan says and Ortega says different things.|According to Lee, he thinks it is expensive.]
+d Write or say one paragraph with your own line and all three sources in it.
+d The three authors meet in a café. You chair. What's your first question?
+
+@C1.novel
+g Форд Мэдокс Форд, «Солдат всегда солдат» (1915), отрывки из первой главы. Рассказчик говорит много, но верить ли ему?
+b Когда человек повторяет «клянусь, это правда», веришь ли ты ему больше или меньше?
+h The Good Soldier. Ford Madox Ford (extracts from Part I, Chapter I)
+m This is the saddest story I have ever heard. We had known the Ashburnhams for nine seasons of the town of Nauheim with an extreme intimacy – or, rather with an acquaintanceship as loose and easy and yet as close as a good glove's with your hand. My wife and I knew Captain and Mrs Ashburnham as well as it was possible to know anybody, and yet, in another sense, we knew nothing at all about them. This is, I believe, a state of things only possible with English people of whom, till today, when I sit down to puzzle out what I know of this sad affair, I knew nothing whatever. Six months ago I had never been to England, and, certainly, I had never sounded the depths of an English heart. I had known the shallows.
+m Permanence? Stability? I can't believe it's gone. I can't believe that that long, tranquil life, which was just stepping a minuet, vanished in four crashing days at the end of nine years and six weeks. Upon my word, yes, our intimacy was like a minuet, simply because on every possible occasion and in every possible circumstance we knew where to go, where to sit, which table we unanimously should choose; and we could rise and go, all four together, without a signal from any one of us, always to the music of the Kur orchestra, always in the temperate sunshine, or, if it rained, in discreet shelters.
+m No, by God, it is false! It wasn't a minuet that we stepped; it was a prison – a prison full of screaming hysterics, tied down so that they might not outsound the rolling of our carriage wheels as we went along the shaded avenues of the Taunus Wald.
+m And yet I swear by the sacred name of my creator that it was true. It was true sunshine; the true music; the true splash of the fountains from the mouth of stone dolphins. For, if for me we were four people with the same tastes, with the same desires, acting – or, no, not acting – sitting here and there unanimously, isn't that the truth? If for nine years I have possessed a goodly apple that is rotten at the core and discover its rottenness only in nine years and six months less four days, isn't it true to say that for nine years I possessed a goodly apple?
+m I know nothing – nothing in the world – of the hearts of men. I only know that I am alone – horribly alone.
+v intimacy=близость
+v acquaintanceship=знакомство
+v sound the depths=измерить глубину
+v shallows=мель, мелководье
+v tranquil=безмятежный
+v vanish=исчезнуть
+v unanimously=единодушно
+v rotten at the core=гнилой в сердцевине
+q1 What has the narrator discovered? [His happy friendship was not what it seemed.|His friends have moved to England.|He has always known the truth about them.]
+q2 How long had the two couples known each other? [about nine years|six months|four days]
+q2 What does he compare their friendship to first? [a dance|a ship in a storm|a school]
+q2 What does he then say it really was? [a prison|a concert|a garden]
+q2 What was wrong with the "goodly apple"? [It was rotten inside.|It was too small.|It belonged to someone else.]
+q3 "This is the saddest story I have ever heard." What is odd about "heard"? [It's his own story, yet he speaks as if someone had told it to him.|He has never heard any other stories in his life.|He is repeating what his wife has just told him.]
+q3 First he says "nine years and six weeks", then "nine years and six months less four days". What does this do? [It makes us doubt how reliable he is.|It proves that he keeps a careful diary.|It shows that two different people are speaking.]
+q3 It was a minuet; no, a prison; and yet it was true. What does this tell us? [He is still arguing with himself about the past.|He never really learned to dance the minuet.|He is telling the police a false story.]
+d Do you trust him? Point to the exact words that made you decide.
+d Retell the story in three sentences as the wife of the other man might tell it.

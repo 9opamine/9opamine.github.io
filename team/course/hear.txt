@@ -1,0 +1,1583 @@
+# Материал уроков аудирования. g – ситуация, b – вопрос перед слушанием, a – имя|m или f|slow, calm или fast|возраст и манера, m – имя: реплика,
+# v – слово=перевод, q1 – общий смысл, q2 – детали, q3 – между строк (верный ответ первый),
+# l – место, которое слушают третий раз|что в нём трудно услышать, d – вопросы для разговора. [ ] – звук или пауза, вслух не читать.
+
+@A1.num
+g Рынок: цены, возраст и номера телефона
+b Какие числа ты слышишь каждый день?
+a Seller|f|calm|50, бодро
+a Tom|m|calm|30, вежливо
+m Tom: Good morning! How much are the apples?
+m Seller: They're two fifty a kilo.
+m Tom: And the oranges?
+m Seller: Three euros. They're very good today!
+m Tom: Is that bag thirteen euros or thirty?
+m Seller: Thirteen! It's an old bag. How old are you, young man?
+m Tom: I'm thirty.
+m Seller: Well, the bag is forty years old!
+m Tom: OK, one kilo of apples and the bag, please.
+m Seller: That's fifteen fifty. And here's my phone number: five five five, oh one, nine two.
+v a kilo=за килограмм
+v bag=сумка
+v young man=молодой человек
+q1 Where are they? [at a market|at a hotel|at a school]
+q2 How much is a kilo of apples? [two euros fifty|two euros fifteen|five euros]
+q2 How much is the bag? [thirteen euros|thirty euros|forty euros]
+q2 How old is Tom? [thirty|thirteen|forty]
+q2 How much does Tom pay? [15.50|50.50|13.50]
+q3 What's the seller's phone number? [555 01 92|555 91 02|505 01 92]
+l Is that bag thirteen euros or thirty?|thirTEEN: сильный конец; THIRty: сильное начало
+l oh one|ноль в номере телефона читают как oh
+d How old is your oldest bag or jacket?
+d What's your phone number? Say it slowly, then fast.
+
+@A1.meet-hear
+g Языковая школа, первый день: два новых студента говорят о себе
+b Что обычно говорят о себе в первый день?
+a Marco|m|calm|28, весело, лёгкий итальянский акцент
+a Yuki|f|calm|35, спокойно
+m Marco: Hi, everyone! My name's Marco. I'm from Italy, from a small town near Naples. I'm twenty-eight, and I'm a cook. My favourite food is not pizza. It's fish! I'm not married. My English is … well, I'm here!
+m Yuki: Hello. I'm Yuki. Y, U, K, I. I'm from Japan, but my home is in London now. I'm thirty-five. I'm a nurse, and my husband is a teacher. We're new here, and London is very big! Nice to meet you all.
+v cook=повар
+v nurse=медсестра
+v married=женат, замужем
+v near=рядом с
+q1 Who are these people? [new students|old friends|two teachers]
+q2 Where is Marco from? [Italy|Spain|Japan]
+q2 What's his job? [He's a cook.|He's a teacher.|He's a doctor.]
+q2 How old is Yuki? [thirty-five|twenty-five|fifty-three]
+q2 Where is Yuki's home now? [in London|in Japan|in Naples]
+q3 Who isn't married? [Marco|Yuki|the teacher]
+l My name's Marco.|name is сливается: neimz
+l I'm a nurse, and my husband is a teacher.|and звучит коротко: ən
+d Who are Marco and Yuki? Tell a friend.
+d Now you. Say five things about yourself.
+
+@A1.day-hear
+g Радио: пекарь рассказывает о своём дне
+b Когда начинается день у пекаря?
+a Host|f|calm|40, приветливо
+a Ben|m|slow|45, неторопливо
+m Host: Ben, you're a baker. What time do you get up?
+m Ben: I get up at half past two.
+m Host: In the afternoon?
+m Ben: No, in the morning! I start work at three. First I make the bread. The shop opens at seven, and people come before work.
+m Host: And when do you finish?
+m Ben: At eleven. Then I go home, and I have lunch with my wife. She doesn't work on Mondays and Tuesdays.
+m Host: Do you sleep after lunch?
+m Ben: Yes, from one to three. Then I walk with the dog, or I play the guitar. I go to bed at eight.
+m Host: So early! And what do you have for breakfast?
+m Ben: Not bread!
+v baker=пекарь
+v half past two=половина третьего
+v finish=заканчивать
+v early=рано
+q1 What is special about Ben's day? [It starts at night.|He never sleeps.|He works at home.]
+q2 What time does he get up? [at 2:30|at 3:30|at 1:30]
+q2 When does the shop open? [at seven|at three|at eleven]
+q2 What does he do from one to three? [He sleeps.|He makes bread.|He plays the guitar.]
+q2 When does he go to bed? [at eight|at eleven|at ten]
+q3 Why does he say "Not bread"? [He sees bread all day.|He has no bread at home.|His bread is bad.]
+l I get up at half past two.|half past звучит как «ha:pa:st», t в конце past почти не слышно
+l What do you have for breakfast?|do you звучит как «dju»
+d What does Ben do in the morning? And in the evening?
+d Is your day like Ben's? What's different?
+
+@A1.prices
+g Касса большого магазина: быстрая речь и цены
+b Что кассир обычно говорит каждому покупателю?
+a Cashier|f|fast|25, быстро
+a Man|m|calm|60, спокойно
+a Girl|f|fast|18, торопится
+m Cashier: Next, please! Hello. Do you need a bag?
+m Man: No, thanks. Are the T-shirts half price?
+m Cashier: The blue ones, yes. They're seven fifty. And socks are two for five.
+m Man: OK, one blue T-shirt and two pairs of socks.
+m Cashier: That's twelve fifty. Card or cash?
+m Man: Cash. Here you are, twenty.
+m Cashier: And seven fifty change. Have a nice day! Next!
+m Girl: Hi! Just this hat. Is it fifteen or fifty?
+m Cashier: One-five. Fifteen. Is it the right size? It's a small.
+m Girl: Oh! Do you have a medium?
+m Cashier: Yes, but the medium is nineteen ninety-nine.
+m Girl: OK. Card, please.
+v half price=за полцены
+v pair=пара
+v change=сдача
+v cash=наличные
+v size=размер
+q1 Where are they? [in a clothes shop|in a café|at a bank]
+q2 How much is a blue T-shirt? [7.50|15.00|5.70]
+q2 How much does the man pay for the socks? [5.00|2.00|12.50]
+q2 What does he get back? [7.50|12.50|20.00]
+q2 How does the girl pay? [by card|with cash|She doesn't pay.]
+q3 How much does the girl pay in the end? [19.99|15.00|50.00]
+l That's twelve fifty. Card or cash?|вопрос звучит как одно слово: cardorcash
+l Is it fifteen or fifty?|fifTEEN – сильный конец, FIFty – сильное начало
+d You're at the checkout. Buy two things and check the price.
+d What's cheap in your town? What's expensive?
+
+@A1.way-hear
+g Ты ищешь музей, прохожая говорит быстро
+b Какие слова помогают найти дорогу?
+a Dan|m|calm|25, вежливо
+a Woman|f|fast|55, быстро и дружелюбно
+m Dan: Excuse me, how do I get to the City Museum?
+m Woman: The museum? It's easy, love. Go straight on, past the bank. You'll see a big church at the traffic lights.
+m Dan: OK, straight on, past the bank …
+m Woman: That's right. Turn left at the church. Then take the second right. That's Mill Street.
+m Dan: The second right. Is it far?
+m Woman: No, ten minutes on foot. The museum's opposite the park, next to a small café.
+m Dan: So, straight on, left at the church, second right.
+m Woman: Perfect! But it's Monday, you know. It's closed!
+m Dan: Oh no! And the café?
+m Woman: The café's open. And the cakes are great!
+v straight on=прямо
+v past=мимо
+v traffic lights=светофор
+v church=церковь
+v opposite=напротив
+q1 What does Dan want to find? [the museum|the bank|the church]
+q2 Where does he turn left? [at the church|at the bank|at the park]
+q2 What does he do after that? [He takes the second right.|He takes the second left.|He goes straight on.]
+q2 What is opposite the museum? [a park|a café|a bank]
+q2 How far is it? [ten minutes on foot|ten minutes by bus|two minutes on foot]
+q3 Where will Dan probably go now? [to the café|to the museum|to the church]
+l You'll see a big church at the traffic lights.|you'll звучит как «jəl»
+l take the second right|это вторая улица направо, а не два поворота
+d Explain Dan's way again. Start at the bank.
+d How do I get from your home to the nearest shop?
+
+@A1.station
+g Объявления на вокзале. Твой поезд – в Бат
+b Что важнее всего услышать в объявлении?
+a Voice|f|calm|диктор, чётко
+a Announcer|m|fast|диктор, быстрее
+a Kate|f|calm|20, растерянно
+m Voice: Good morning. The 10:15 train to Bath is ten minutes late. The train to Bath now leaves at 10:25 from platform four.
+m Announcer: The 10:20 train to Oxford is cancelled. We are sorry. Passengers for Oxford, please take the 10:50 from platform two.
+m Kate: Sorry, is this the platform for Bath?
+m Voice: Platform change! The 10:25 train to Bath now leaves from platform six. Platform six for the train to Bath.
+m Kate: Six! Quick!
+m Announcer: Passengers for Bristol, please change at Bath. Please keep your bags with you.
+v platform=платформа
+v late=опаздывает
+v cancelled=отменён
+v passenger=пассажир
+v change=пересадка, изменение
+q1 What's happening? [Some trains have problems.|The station is closed.|All the trains are on time.]
+q2 What time does the train to Bath leave now? [at 10:25|at 10:15|at 10:50]
+q2 Which platform is it? [platform six|platform four|platform two]
+q2 What happens to the 10:20 to Oxford? [There's no train.|It's ten minutes late.|It goes from platform six.]
+q2 You're going to Bristol. What do you do? [change at Bath|change at Oxford|wait for the 10:50]
+q3 Why does Kate say "Quick"? [She's at the wrong platform.|Her train is cancelled.|She has no ticket.]
+l now leaves from platform six|главное слово – номер, он всегда сильный и часто звучит дважды
+l The 10:20 train to Oxford is cancelled.|cancelled – поезда не будет, late – будет позже
+d Explain to Kate what happened with her train.
+d Do you like trains? Where did you go by train?
+
+@A1.dialog
+g Два друга вечером решают, что делать
+b Как друзья обычно решают, куда пойти?
+a Alex|m|fast|27, быстро, весело
+a Mia|f|slow|26, усталая, но с юмором
+m Alex: Hey, Mia! What are you doing?
+m Mia: I'm sitting on my sofa. It was a long day.
+m Alex: So, what are you doing tonight?
+m Mia: I'm sitting on my sofa tonight too.
+m Alex: Come on! It's Friday! There's a new film at the Star. It starts at eight.
+m Mia: What kind of film?
+m Alex: It's about a man and his car.
+m Mia: Oh no. You love cars. I don't.
+m Alex: OK, OK. Do you want to go to the Italian place? You like pasta.
+m Mia: I went there yesterday with my sister. It was very busy, and we waited for an hour.
+m Alex: Hmm. What about the park? It's warm, and there's music at seven.
+m Mia: Music? What music?
+m Alex: My brother's band.
+m Mia: Is your brother good?
+m Alex: No, he's terrible. But he's very happy when people come.
+m Mia: That's sweet. OK, I'm coming! But first I need food.
+m Alex: I can bring sandwiches.
+m Mia: Cheese, please. No tomatoes. See you there at ten to seven?
+m Alex: Great! And Mia? Bring something for your ears.
+v band=музыкальная группа
+v busy=много людей
+v terrible=ужасный
+v sweet=мило
+v ears=уши
+q1 What do they decide to do? [go to the park|see a film|eat at the Italian place]
+q2 What's the film about? [a man and his car|a band|a cook]
+q2 When was Mia at the Italian place? [yesterday|last Friday|this morning]
+q2 What does Alex bring? [sandwiches|pasta|music]
+q2 When do they meet? [at 6:50|at 7:10|at 8:00]
+q3 Why does Mia need something for her ears? [The band is very bad.|It's cold in the park.|She doesn't like Alex.]
+q3 Why does Mia say yes? [She thinks it's nice to help his brother.|She loves cars.|She isn't tired now.]
+l So, what are you doing tonight?|what are you звучит как «wotəjə»
+l See you there at ten to seven?|ten to seven – без десяти семь, а не «десять и семь»
+d You're the third friend. Call Alex: where are they going, what can you bring?
+d What are you doing tonight?
+
+@A2.who-hear
+g Вечеринка: подруга рассказывает новенькому, кто есть кто
+b Как описать человека, чтобы его нашли в толпе?
+a Sara|f|calm|30, вполголоса, весело
+a Omar|m|calm|29, любопытно
+m Sara: Omar! You came! Sorry, it's so loud in here. Do you know anyone?
+m Omar: Only you. Who are all these people?
+m Sara: OK. See the tall man with a beard, near the window? That's Greg, my boss.
+m Omar: The one in the yellow shirt? He looks serious.
+m Sara: He isn't at all! He's the funniest person in the office. And the woman next to him, with short grey hair, is his wife, Linda. She's a pilot.
+m Omar: A pilot! Wow. And who's the girl in the green dress? She's looking at us.
+m Sara: That's my cousin Eva. She's quite shy, so say hello to her. She doesn't like big parties.
+m Omar: And the man who's eating everything?
+m Sara: With the glasses? That's Tim. He lives upstairs. Nobody invited him, but he always comes, and he always brings his guitar.
+m Omar: Is he any good?
+m Sara: He knows two songs. You'll hear both of them. Twice.
+m Omar: And whose party is it? I should give them these flowers.
+m Sara: It's Linda's! It's her birthday. Didn't I tell you?
+v beard=борода
+v loud=громко
+v cousin=двоюродная сестра
+v shy=застенчивый
+v upstairs=этажом выше
+v invite=приглашать
+q1 What is Sara doing? [telling Omar about the guests|looking for her boss|asking Omar about his friends]
+q2 Who has a beard? [Greg|Tim|Omar]
+q2 What does Linda look like? [She has short grey hair.|She has long dark hair.|She's wearing glasses.]
+q2 Who is Eva? [Sara's cousin|Greg's wife|the neighbour]
+q2 Who lives upstairs? [Tim|Greg|Eva]
+q3 Who should get the flowers? [the pilot|the girl in green|Sara]
+q3 What does Sara think about Tim's music? [It isn't very good, but she's used to it.|It's the best part of the party.|She's never heard it.]
+l See the tall man with a beard|начало Do you … пропало: в разговоре так можно
+l You'll hear both of them. Twice.|пауза перед twice – это и есть шутка
+d Describe a friend so that I can find them at a station.
+d Do you like big parties? Who do you usually talk to?
+
+@A2.forecast
+g Местное радио: прогноз и три новости. Когда устраивать пикник?
+b Какие дни ты обычно слушаешь в прогнозе внимательнее?
+a Presenter|f|calm|35, бодро
+a Weatherman|m|slow|50, размеренно
+m Presenter: Good morning, it's eight o'clock, and here's the local news. The bridge in Mill Road is closed until Monday, so please use the station road. The library is opening again on Saturday, with free coffee for the first hundred visitors. And a cow walked into a supermarket in the north of the town yesterday. Nobody was hurt, and the cow is fine. Now, the weather. Jack?
+m Weatherman: Thanks. Well, take an umbrella today. There'll be heavy rain in the north this morning, and it'll move south after lunch. It'll be windy too, and quite cold, about nine degrees.
+m Weatherman: Tomorrow, Friday, will be better: dry but cloudy, with a few sunny spells in the afternoon.
+m Weatherman: The best day will be Saturday. It'll be sunny and warm all day, up to twenty-one degrees. But don't put your umbrella away! On Sunday the rain is coming back, and there might be a storm in the evening.
+m Presenter: Thank you, Jack. So, coffee at the library on Saturday, everyone!
+v heavy rain=сильный дождь
+v sunny spells=временами солнце
+v dry=сухо
+v storm=гроза, буря
+v degree=градус
+v bridge=мост
+q1 What did you hear? [local news and the weather|an advert for a supermarket|a story about a farmer]
+q2 Until when is the bridge closed? [until Monday|until Saturday|until Friday]
+q2 What will the weather be like today? [wet and windy|dry and cloudy|sunny and warm]
+q2 How warm will it be on Saturday? [21 degrees|12 degrees|9 degrees]
+q2 When might there be a storm? [on Sunday evening|on Friday afternoon|this morning]
+q3 Which day is the best for a picnic? [Saturday|Friday|Sunday]
+q3 What day is it today? [Thursday|Friday|Wednesday]
+l There'll be heavy rain|there'll звучит как «ðəl», почти как the
+l with a few sunny spells|spell здесь – недолгое время, а не «писать по буквам»
+d Plan the weekend with a friend after this forecast.
+d What will the weather be like in your city tomorrow?
+
+@A2.announce
+g Аэропорт: у твоего друга наушники, слушать придётся тебе
+b Что случается, если пропустить объявление?
+a Voice|f|calm|диктор аэропорта, лёгкое эхо
+a Crew|m|fast|экипаж, быстро
+a Friend|m|calm|25, громко, потому что в наушниках
+m Voice: Good afternoon. This is a gate change for flight 208 to Madrid. Passengers for Madrid, please go to gate 15. That's gate one-five, not gate 50.
+m Friend: What did she say?
+m Voice: Passengers for flight 316 to Oslo: your flight is delayed because of fog. The next information will be at half past four.
+m Voice: This is the final call for flight 208 to Madrid. Please go to gate 15 immediately. The gate will close in five minutes.
+m Friend: Are we OK? I'm just getting a sandwich!
+m Crew: Ah, here are our last two passengers. Good afternoon, and welcome on board! Please put your bags under the seat in front of you, and please have your phones in flight mode. We're ready to leave now.
+v gate=выход на посадку
+v delayed=задерживается
+v fog=туман
+v final call=последнее приглашение на посадку
+v immediately=немедленно
+v on board=на борту
+q1 Where are the friends flying? [to Madrid|to Oslo|to London]
+q2 Which gate is it? [gate 15|gate 50|gate 5]
+q2 Why is the flight to Oslo late? [because of fog|because of a missing passenger|because of a gate change]
+q2 When will the gate close? [in five minutes|at half past four|in fifteen minutes]
+q2 Where must the bags go on the plane? [under the seat in front|next to the door|over your head]
+q3 Who are the last two passengers? [probably you and your friend|the pilots|people from Oslo]
+l please go to gate 15 immediately|fifteen и fifty путают даже в аэропорту: поэтому one-five
+l This is the final call|final call – не звонок, а последняя возможность сесть
+d Your friend didn't hear anything. Tell them what to do, quickly.
+d Have you ever missed a flight or a train? What happened?
+
+@A2.cafe-hear
+g Ресторан: всё идёт не так, но все остаются вежливыми
+b Что может пойти не так за ужином в ресторане?
+a Waiter|m|calm|22, первый день на работе
+a Nina|f|calm|40, терпеливо
+a Paul|m|calm|42, голоден
+m Waiter: Good evening. Do you have a booking?
+m Nina: Yes, a table for two at eight. The name is Harris.
+m Waiter: Harris … I'm sorry, I can't find it. Ah, here it is. It's for tomorrow!
+m Nina: Oh no. I'm sure I said Friday.
+m Waiter: Don't worry. There's a table by the kitchen. Is that all right?
+m Paul: Anywhere, please. I'm so hungry.
+m Waiter: Here you are. One steak and one fish soup.
+m Nina: I'm sorry, but I didn't order this. I ordered the vegetable soup. I don't eat fish.
+m Waiter: I'm terribly sorry. It's my first day. I'll change it right away.
+m Paul: And could I have some salt, please? When you have a moment.
+m Waiter: Of course. And the desserts are free tonight, to say sorry.
+m Nina: That's very kind. Thank you.
+m Paul: Can we have the bill, please? Hmm. Nina, look. Excuse me, I think there's a mistake in the bill. There are three desserts here.
+m Waiter: Oh dear. And they should be free!
+m Nina: Really, it's fine. You're doing very well. Everybody has a first day.
+v booking=бронь
+v steak=стейк
+v right away=сейчас же
+v bill=счёт
+v mistake=ошибка
+q1 What kind of evening was it? [a lot went wrong, but everyone was nice|everything was perfect|the guests got angry and left]
+q2 What was wrong with the booking? [It was for another day.|It was for another restaurant.|It was for three people.]
+q2 What did the waiter bring Nina by mistake? [fish soup|vegetable soup|steak]
+q2 What did Paul ask for? [salt|water|a different table]
+q2 What was wrong with the bill? [It had three desserts on it.|It had no soup on it.|It was for another table.]
+q3 What day is it? [Friday|Saturday|Thursday]
+q3 Why does Nina say "Everybody has a first day"? [to help the waiter feel better|to complain about him|because it's her first day too]
+l I'm sorry, but I didn't order this.|didn't order сливается: «didntɔ:də»
+l When you have a moment.|звучит как просьба, но не торопит: это вежливость
+d You're the guest: your coffee is cold and the bill is wrong. Be polite!
+d Tell a story about a bad evening in a restaurant.
+
+@A2.life-hear
+g Подкаст об обычных людях: водитель автобуса
+b Сколько лет можно любить одну и ту же работу?
+a Host|m|calm|35, с интересом
+a Rosa|f|slow|50, тёплый голос, смеётся
+m Host: Today I'm talking to Rosa Diaz. Rosa, how long have you been a bus driver?
+m Rosa: I've driven the number 9 for twenty-two years. Always the same bus. Well, not the same bus, but the same number!
+m Host: Did you always want to do this?
+m Rosa: Oh, no. When I left school, I worked in a bank for ten years. It was a good job, but I looked at the clock all day. Then one morning the bus driver didn't come, and we all waited for an hour. And I thought: I could do that.
+m Host: And what did your family say?
+m Rosa: My mother didn't speak to me for a week! There weren't many women drivers then. Now there are fifteen of us.
+m Host: Have you ever had a really strange day?
+m Rosa: Once a woman had a baby on my bus. A little boy. I drove straight to the hospital. He's nineteen now, and he takes my bus to college. He still doesn't like to talk about it!
+m Host: Have you lived in this town all your life?
+m Rosa: No, I was born in Peru. We moved here when I was six. I've lived in the same street since 1998.
+m Host: And when will you stop?
+m Rosa: In two years. My husband has already bought two tickets to Peru. By plane, not by bus!
+v driver=водитель
+v leave school=окончить школу
+v strange=странный
+v be born=родиться
+v still=до сих пор
+q1 What is the interview about? [an ordinary woman and her work|the history of buses|a trip to Peru]
+q2 What did Rosa do before? [She worked in a bank.|She was a nurse.|She was a teacher.]
+q2 How long has she driven a bus? [for 22 years|for 10 years|since 1998]
+q2 What happened on the bus once? [A baby was born.|She met her husband.|The bus broke down.]
+q2 When did she come to this town? [when she was six|when she left school|in 1998]
+q3 Why did her mother stop talking to her for a week? [She thought it was not a job for a woman.|She wanted free tickets for the family.|She wanted to be a bus driver too.]
+q3 Why doesn't the boy like the story? [He feels embarrassed.|He doesn't know it.|He doesn't like buses.]
+l I've driven the number 9 for twenty-two years.|I've еле слышно, но оно говорит: она водит его и сейчас
+l We moved here when I was six.|moved here: d почти пропадает
+d Tell Rosa's life in five sentences.
+d How long have you lived in your home? How long have you known your best friend?
+
+@A2.museum
+g Аудиогид в маленьком музее: три предмета
+b Почему одни вещи хранят в музее, а другие выбрасывают?
+a Guide|m|slow|60, негромко, с паузами
+m Guide: Welcome to the City Museum. Please press one when you are in front of the golden boat.
+m Guide: One. This little boat was found in 1932 by a boy who was looking for his dog. It's only twelve centimetres long, and it was made of gold and silver more than two thousand years ago. Look at the small people in it. One of them is asleep. We don't know why, but every visitor likes him best.
+m Guide: Two. Now turn around. The big red chair was made for the town's mayor in the eighteenth century. He was very short, so he asked for a very high chair. When he sat on it, his feet didn't touch the floor. The chair was used for only one year. After that he always stood.
+m Guide: Three. The last thing in this room looks boring: a grey shoe. It was worn by Anna Holm, who walked from this town to the sea in 1911, 400 kilometres, to see it for the first time. She stayed for one hour and walked home. The other shoe was never found.
+m Guide: To continue, go up the stairs. To hear about the shoe again, press three.
+v press=нажать
+v gold=золото
+v silver=серебро
+v mayor=мэр
+v century=век
+v touch=касаться
+q1 How many things does the guide talk about? [three|two|one]
+q2 Who found the boat? [a boy with a lost dog|the mayor|a visitor]
+q2 What was the boat made of? [gold and silver|wood|stone]
+q2 Why was the chair so high? [The mayor was short.|The room was very big.|The mayor was very tall.]
+q2 How far did Anna walk to the sea? [400 kilometres|40 kilometres|1911 kilometres]
+q3 Why did the mayor stop using the chair? [He probably looked funny in it.|It was broken.|It was too low.]
+q3 Which story does the guide like best, do you think? [the shoe: he offers it again|the boat: it's gold|the chair: it's big]
+l It was made of gold and silver|was made of звучит коротко: «wəz meidəv»
+l It was worn by Anna Holm|worn – третья форма wear, на слух похоже на warn
+d You're the guide now. Choose a thing in your room and tell its story.
+d Which museum has surprised you?
+
+@A2.voice
+g Три голосовых сообщения для начальницы, а она в отпуске
+b Что нужно записать, когда слушаешь чужое сообщение?
+a Mr Lane|m|slow|65, медленно, путается
+a Julia|f|fast|28, очень быстро, шум улицы
+a Doctor's office|f|calm|45, официально
+m Mr Lane: Hello? Is this on? This is George Lane. L, A, N, E. I'm calling about my, um, about the table I ordered. It arrived this morning, thank you, but it's got only three legs. I think it should have four. Could you call me back before six, please? My number is 555 0177. Not after six, because, well, I go to bed. Thank you. Goodbye. How do I stop this?
+m Julia: Hi, it's Julia! Listen, I can't make it on Thursday, I'm so sorry, my train … [шум автобуса] … so can we meet on Friday instead? Same time, same place. Just text me yes or no. Oh, and bring the blue folder, not the red one! Bye!
+m Doctor's office: Good afternoon, this is a message for Ms Kelly from Dr Patel's office. You have an appointment on Monday the 12th at 9:15. Please come ten minutes early, and please don't eat anything before the visit. If you want to change the time, call us by Friday. Thank you.
+v appointment=запись к врачу
+v folder=папка
+v instead=вместо этого
+v leg=ножка, нога
+v call back=перезвонить
+q1 Who are the messages from? [a customer, a friend or colleague and a doctor's office|three customers who are angry about their orders|a boss, a doctor and a friend from another city]
+q2 What's wrong with Mr Lane's table? [A leg is missing.|It didn't arrive.|It's the wrong colour.]
+q2 When should you call Mr Lane? [before six|after six|on Friday]
+q2 What does Julia want to change? [the day|the place|the time]
+q2 Which folder does she need? [the blue one|the red one|both]
+q2 When should Ms Kelly be at the doctor's? [at 9:05|at 9:15|at 9:50]
+q3 Why does Mr Lane say "How do I stop this?" [He doesn't know how to use the phone.|He's angry about the table.|He wants to stop the order.]
+l Could you call me back before six, please?|before six – до шести, не «в шесть»
+l can we meet on Friday instead?|instead в конце показывает: раньше был другой день
+d Your boss is calling. Give her the three messages in one minute.
+d Leave a voice message for a friend: you can't come tonight.
+
+@A2.dialog2
+g Двое друзей спорят: копить деньги или ехать в отпуск
+b Как лучше потратить деньги: на вещь или на поездку?
+a Leo|m|fast|31, горячо
+a Tess|f|calm|32, спокойно, с иронией
+m Leo: Look at this! Ten days in Sicily, flights and hotel, 700 euros each. We should book it tonight.
+m Tess: Leo, we've talked about this. The car is dying. We need a new one.
+m Leo: The car is fine!
+m Tess: You have to open the door from the inside. Through the window.
+m Leo: OK, but we've only got one life, Tess. When we're eighty, we won't remember a car.
+m Tess: I'll remember this one. I pushed it up a hill on my birthday.
+m Leo: That was a great day! Everybody helped.
+m Tess: I see what you mean, but we've got 1,600 euros. If we go to Sicily, there'll be almost nothing left. And how will you get to work?
+m Leo: By bus. Lots of people do.
+m Tess: You? By bus? You've never been on time in your life.
+m Leo: That's not fair. I was early for our wedding.
+m Tess: Yes, because you went to the wrong church first.
+m Leo: OK, OK. So what's your idea?
+m Tess: Let's be sensible. We sell the car. It's old, but someone will give us 500 for it. You take the bus for three months. If you're on time every day, we'll go to Sicily in October. It's cheaper then, and it isn't so hot.
+m Leo: And if I'm late?
+m Tess: Then we'll buy a car, and I'll choose the colour.
+m Leo: October. Hmm. The sea is still warm in October.
+m Tess: So is that a yes?
+m Leo: Yeah, right. Me, on a bus at seven in the morning.
+m Tess: Leo.
+m Leo: Yes! It's a yes. What time is the first one?
+v book=бронировать
+v push=толкать
+v sensible=разумный
+v on time=вовремя
+v fair=честно, справедливо
+v wedding=свадьба
+q1 What are they arguing about? [how to spend their money|where to live|who drives better]
+q2 How much money have they got? [1,600 euros|700 euros|500 euros]
+q2 What's wrong with the car? [The door opens only from the inside.|It has no windows.|It's the wrong colour.]
+q2 What does Leo have to do for three months? [take the bus and be on time|save 500 euros|sell his bike]
+q2 When might they go to Sicily? [in October|next week|in the summer]
+q3 What does "Yeah, right" mean here? [I don't really believe it.|You're right.|Turn right.]
+q3 Who changes their mind? [both of them, a little|only Tess|nobody]
+l I see what you mean, but we've got 1,600 euros.|мысль говорящего идёт после but, слушай её
+l Yeah, right.|тон вниз и пауза: согласия здесь нет
+d Whose side are you on? Give two reasons.
+d What did you last argue about with a friend? Who changed their mind?
+
+@B1.talk-hear
+g Радио: трое рассказывают, как не утонуть в делах. Запиши по одной мысли от каждого
+b Что помогает тебе, когда дел слишком много?
+a Host|f|slow|45, тёплый голос
+a Dev|m|fast|38, программист, говорит быстро
+a Maggie|f|calm|62, хозяйка фермы, с юмором
+a Chris|m|slow|29, отец близнецов, уставший
+m Host: Hello and welcome to The Slow Hour. Today we're asking: how do you deal with a busy life? Dev, you first.
+m Dev: Hi. So, I'm a programmer, I work from home, and for years I was always online. I answered messages in bed. My wife said she'd forgotten what my ears looked like, because of the headphones. So I've been trying to switch off after six. I put my phone in a kitchen drawer. The first week was awful! I opened that drawer about thirty times a day. But I've been doing it for three months now, and I've started sleeping properly.
+m Host: Thirty times! Maggie, you run a farm with your brother. Do you ever switch off?
+m Maggie: Cows don't have a switch, dear. We've got eighty of them. I'm up at five every day, Christmas too. But I'll tell you what I do. I make a list every morning, and then I cross out half of it before breakfast.
+m Host: You cross things out before you've done them?
+m Maggie: Exactly. Half of it isn't important. I've been doing this for forty years, and nobody has ever noticed.
+m Host: I love that. And Chris, you've got twins, I hear.
+m Chris: Yes, they're eleven months old. Sorry, I've had about four hours' sleep. People keep giving me advice: do yoga, wake up earlier. Earlier than what? What's actually helped is asking for help. I used to think I had to manage alone. Now my neighbour takes the boys for an hour on Wednesdays, and I just sit in the car.
+m Host: Where do you go?
+m Chris: Nowhere. I sit in the car, in front of the house. It's the best hour of my week.
+m Host: So: a drawer, a pencil and a neighbour. After the break, your calls.
+v switch off=отключиться
+v drawer=ящик
+v awful=ужасный
+v run a farm=управлять фермой
+v cross out=вычёркивать
+v twins=близнецы
+v manage=справляться
+q1 What are the speakers talking about? [ways to live with too much to do|how to find a new job|problems with phones]
+q2 What does Dev do after six? [He puts his phone away.|He goes to bed.|He answers messages.]
+q2 How long has he been doing it? [for three months|for a week|for years]
+q2 What does Maggie do with her list? [She crosses out half of it.|She gives it to her brother.|She reads it at night.]
+q2 What helped Chris? [asking a neighbour for help|yoga|getting up earlier]
+q3 What does Chris mean by "Earlier than what?" [He's already awake very early.|He doesn't have a clock.|He wants to sleep in the car.]
+q3 What do "a drawer, a pencil and a neighbour" stand for? [the three pieces of advice|three presents|three problems]
+l I've been trying to switch off after six|I've been звучит как «aivbin», а ударение на trying и off
+l What's actually helped is asking for help.|actually – «на самом деле», а не «актуально»
+d Whose advice is best for you? Why?
+d Give the three speakers better advice than they gave themselves.
+
+@B1.plan-hear
+g Команда планирует неделю. Запиши: кто, что и до какого дня
+b Что чаще всего путают после таких разговоров?
+a Lena|f|fast|41, руководит, спокойно и быстро
+a Raj|m|calm|33, шутит
+a Sophie|f|calm|26, новенькая, уточняет
+m Lena: Right, let's plan the week. The client's coming on Friday at two. Raj, how's the presentation?
+m Raj: Nearly there. I'm finishing the slides tomorrow, and I'm meeting the designer on Wednesday.
+m Lena: So you'll send it by Thursday, right?
+m Raj: By Thursday noon. Unless the designer changes all the colours again.
+m Lena: Good. Sophie, can you book the big room for Friday?
+m Sophie: I tried this morning, but it's taken until three. The small one's free.
+m Lena: Hmm, there'll be nine of us. Who's got the big room?
+m Sophie: Marketing. Shall I ask if they can swap?
+m Lena: Yes, please. If they say no, we'll move the meeting to three.
+m Raj: The client's train is at five, so three is a bit late.
+m Lena: You're right. OK, then ask them nicely. Bring cake.
+m Sophie: Sorry, just to check: I'm asking Marketing today, and I'm bringing cake. Is the cake for them or for the client?
+m Lena: Both! Raj, could you pick up the client from the station?
+m Raj: I can't on Friday, I'm at the dentist's until half past one.
+m Lena: Then I'll do it. Their train gets in at 1:20. Anything else?
+m Raj: The coffee machine's broken.
+m Lena: That's the most important thing you've said today. Sophie …
+m Sophie: I'll call someone. By tomorrow. I'm writing it down.
+v nearly there=почти готово
+v slide=слайд
+v unless=если только не
+v swap=поменяться
+v pick up=встретить, забрать
+v just to check=просто уточняю
+q1 What are they getting ready for? [a client's visit|a party|a trip by train]
+q2 When will Raj send the presentation? [by Thursday noon|on Friday morning|on Wednesday]
+q2 What's the problem with the big room? [Another team has it until three.|It's too small.|It's closed.]
+q2 Who will meet the client at the station? [Lena|Raj|Sophie]
+q2 Why can't Raj go? [He'll be at the dentist's.|He'll be on a train.|He'll be with the designer.]
+q3 Why don't they want to start at three? [The client has to leave at five.|The room is free only until three.|Raj doesn't like working late.]
+q3 Why does Sophie say "just to check"? [She wants to be sure she understood.|She disagrees with Lena.|She's checking the bill.]
+l So you'll send it by Thursday, right?|by – не позже четверга; right? поднимает тон и просит подтвердить
+l it's taken until three|taken – занято, until three – до трёх
+d I missed the call. What was decided? Who does what, and by when?
+d Plan our next week together. Check that you understood me.
+
+@B1.factory
+g Репортаж со стекольного завода. Расставь этапы по порядку
+b Как, по-твоему, делают бутылки?
+a Reporter|f|calm|34, с улицы и из цеха, шум машин
+a Mr Berg|m|calm|57, директор, гордится
+m Reporter: I'm standing in front of an oven that never sleeps. It's been burning day and night since 2011. With me is Mr Berg, who runs this glass factory. Mr Berg, what's in there?
+m Mr Berg: Sand, mostly. Sand, soda, limestone and a lot of old glass. About half of every bottle we make used to be another bottle.
+m Reporter: So how is a bottle made?
+m Mr Berg: First, the old glass is sorted by colour and washed. Then everything is mixed and heated to about 1,500 degrees. It becomes like honey. After that it's cut into pieces, each piece is dropped into a mould, and air is blown in. That takes a few seconds.
+m Reporter: And here they come, bright orange! Can I touch one?
+m Mr Berg: Only if you don't need your hand. They have to cool down slowly, for about an hour. If they cool too fast, they break.
+m Reporter: And then they're checked by machines?
+m Mr Berg: By cameras, twice. But then each bottle is checked by hand as well. Well, by eye. Marta here has worked with us for thirty years. She sees things the camera doesn't.
+m Reporter: What happens to the bad ones?
+m Mr Berg: They go back into the oven. Nothing is thrown away. That's the beautiful thing about glass: it doesn't get tired.
+m Reporter: How many bottles do you make?
+m Mr Berg: About 400,000 a day. You've probably had one of ours in your fridge.
+m Reporter: A factory that eats its own mistakes. This is Kate Moore for Morning Report.
+v oven=печь
+v sand=песок
+v sort=сортировать
+v heat=нагревать
+v mould=форма
+v blow=дуть
+v cool down=остывать
+v throw away=выбрасывать
+q1 What is the report about? [how glass bottles are made|how sand is found|why glass is dangerous]
+q2 What happens to the old glass first? [It's sorted and washed.|It's heated.|It's blown.]
+q2 How long do the bottles cool down? [about an hour|a few seconds|a day and a night]
+q2 Who checks the bottles last? [a person|a camera|the reporter]
+q2 How many bottles are made every day? [about 400,000|about 40,000|about 1,500]
+q3 What does "a factory that eats its own mistakes" mean? [Bad bottles are used again.|People eat in the factory.|The factory makes many mistakes.]
+q3 How does Mr Berg feel about Marta? [He respects her.|He thinks she's too slow.|He wants a camera instead of her.]
+l each bottle is checked by hand|is checked: d сливается с by, слышно «chekbai»
+l About half of every bottle we make used to be another bottle.|half of every звучит как «ha:vevri»
+d You're the reporter now. Ask me how something is made.
+d Explain in six steps how you make your favourite dish. Use is and are: is cut, are fried.
+
+@B1.radio
+g Прямой эфир: можно ли детям телефон в школе? Слушай, кто с кем согласен
+b Нужен ли ребёнку телефон в школе?
+a Host|m|fast|48, быстро, держит темп
+a Pam|f|calm|50, учительница, твёрдо
+a Greg|m|fast|39, отец, раздражён
+a Zoe|f|calm|16, иронично
+m Host: It's ten past nine, and we're talking about phones in schools. Should they be banned? Pam's on line one. Good morning, Pam.
+m Pam: Morning. I've been teaching for twenty-five years, and I say yes, ban them. My students can't read a page without checking the screen. We tried a week without phones, and do you know what happened at lunch? They talked to each other. It was so loud!
+m Host: Loud in a good way. Greg, line two.
+m Greg: Look, I see what she's saying, but hang on. My daughter goes home alone. If something happens, I need to reach her.
+m Pam: You can call the school office, like parents did for a hundred years.
+m Greg: And wait twenty minutes while somebody …
+m Pam: Two minutes. I've timed it.
+m Host: One at a time, please! Greg?
+m Greg: All I'm saying is, don't ban them. Teach the kids to use them properly.
+m Pam: I'd love to. When? Between maths and history?
+m Host: Let's hear someone who's actually at school. Zoe, you're sixteen. What do you think?
+m Zoe: Oh, I love it when adults talk about us. Honestly? Pam's right. We're terrible. I spend about five hours a day on my phone. But my mum spends six. Nobody's banning hers.
+m Host: Ouch. So what would you do?
+m Zoe: Put all the phones in a box in the morning. Teachers too. Pam, would you put yours in?
+m Pam: Well … I'd need it for … Oh, quite right. Yes. I would.
+m Host: You heard it here first! After the news: is it ever OK to eat fish on a train?
+v ban=запрещать
+v hang on=подожди
+v reach=связаться с
+v one at a time=по одному
+v properly=как следует
+v honestly=честно
+v quite right=совершенно верно
+q1 What is the question of the programme? [whether phones should be banned at school|how much phones cost|whether schools are too loud]
+q2 What happened during Pam's week without phones? [Students talked at lunch.|Students read more books.|Parents complained.]
+q2 Why does Greg want his daughter to have a phone? [He wants to be able to call her.|She needs it for maths.|She's bored at school.]
+q2 How long does Zoe spend on her phone? [about five hours a day|about six hours a day|two minutes]
+q2 What's Zoe's idea? [Everyone puts their phone in a box.|Only students give up phones.|Parents should buy better phones.]
+q3 "Oh, I love it when adults talk about us." Is it true? [No, she's being ironic.|Yes, she enjoys it.|She doesn't understand them.]
+q3 Who changes their mind a little at the end? [Pam|Greg|the host]
+l Look, I see what she's saying, but hang on.|look здесь не «смотри», а «послушайте»; hang on – «погодите»
+l Nobody's banning hers.|nobody's = nobody is; hers – «её телефон»
+d You're the next caller. Say your opinion and answer Greg.
+d What should be banned in your office or home? Convince me.
+
+@B1.crime-hear
+g Пропал велосипед директора. Три свидетеля, и кто-то ошибается
+b Почему честные люди по-разному помнят одно и то же?
+a Officer|f|calm|44, ровно
+a Mrs Bloom|f|calm|71, уверенно
+a Karl|m|calm|36, охранник, нервничает
+a Ines|f|calm|23, студентка, точно
+m Officer: Mrs Bloom, you live opposite the school. What did you see?
+m Mrs Bloom: I saw everything, dear. It was exactly eight o'clock, because the news had just started. A tall man in a red jacket was taking the bicycle. He got on it and rode towards the river.
+m Officer: Was it dark?
+m Mrs Bloom: Quite dark. The street light has been broken since Monday.
+m Officer: Thank you. Karl, you were on duty that night.
+m Karl: Yes. I was at my desk the whole evening. The whole evening. I heard a noise at about half past eight. I looked out, but the bike had already gone.
+m Officer: Can you see the bikes from your desk?
+m Karl: Yes. Well, no. Not from the desk. I must have got up.
+m Officer: You said you were there the whole evening.
+m Karl: I went to get a sandwich. Five minutes! Maybe fifteen.
+m Officer: And Ines?
+m Ines: I was leaving the library at twenty past eight. I know because I'd just missed the bus. The bike was still there. I noticed it because it had a red jacket on the seat.
+m Officer: A jacket? Not a man in a jacket?
+m Ines: Just the jacket. And I saw a woman with a dog near the gate. She was looking at the bike, and then she looked up at the sky.
+m Officer: Interesting. It rained at half past eight, didn't it?
+m Ines: Yes, it poured.
+m Officer: Karl, where did you put the bicycle?
+m Karl: In the boiler room. It was getting wet! I was going to tell him in the morning.
+v towards=по направлению к
+v opposite=напротив
+v on duty=на дежурстве
+v noise=шум
+v pour=лить как из ведра
+v boiler room=котельная
+v notice=заметить
+q1 What really happened to the bike? [The guard put it in a dry place.|A tall man stole it.|A woman with a dog took it.]
+q2 When was the bike still there, according to Ines? [at 8:20|at 8:00|at 8:45]
+q2 Why wasn't it easy for Mrs Bloom to see? [The street light was broken.|She was in the library.|It was raining at eight.]
+q2 Why did Karl leave his desk? [to get something to eat|to talk to the police|to catch a bus]
+q2 What was red? [a jacket on the seat|the bike|the dog]
+q3 Why can't Mrs Bloom's story be true? [The bike was there after eight.|She doesn't live there.|There was no news that evening.]
+q3 How did the officer guess? [Karl's story didn't fit, and it had started to rain.|Ines had seen Karl with the bike and told her.|She had found the bike before she asked them.]
+l Well, no. Not from the desk. I must have got up.|must have got звучит как «mustəvgot»: «наверное, вставал»
+l I'd just missed the bus|I'd = I had: сначала ушёл автобус, потом она увидела велосипед
+d You're a witness, and you're lying. I'll try to catch you.
+d Tell a story about something you lost and then found.
+
+@B1.doctor-hear
+g Приём у врача. Запиши три вещи, которые нужно сделать
+b О чём врач спрашивает в начале приёма?
+a Doctor|f|fast|52, быстро, доброжелательно
+a Mark|m|calm|34, кашляет, переспрашивает
+m Doctor: Come in, take a seat. What seems to be the problem?
+m Mark: I've had a cough for about ten days. It's worse at night. [кашляет] Sorry.
+m Doctor: Any temperature?
+m Mark: I had one at the beginning, 38.5, but it's gone now.
+m Doctor: Any pain in the chest? Are you short of breath?
+m Mark: Sorry, short of …?
+m Doctor: Is it hard to breathe? On the stairs, for example.
+m Mark: Ah. No, not really. My throat's sore, though.
+m Doctor: Do you smoke? Any allergies?
+m Mark: I gave up two years ago. And I'm allergic to penicillin.
+m Doctor: Good that you told me. Let me listen to your chest. Breathe in. And out. Again. Fine. Well, your chest is clear. It's a virus, so antibiotics won't help. Drink plenty, rest, and take this syrup, two spoons three times a day, for five days. It may make you sleepy, so don't drive after it.
+m Mark: Sorry, could you say that again more slowly, please? Two spoons …
+m Doctor: Of course. Two spoons, three times a day, five days. No driving.
+m Mark: Can I go to work?
+m Doctor: I'd stay at home until Thursday. And come back if it doesn't get better in a week, or if the temperature comes back. In that case don't wait: come the same day.
+m Mark: A week, or if there's a temperature. Got it. Thank you.
+m Doctor: And Mark? Get some honey. It isn't medicine, but it tastes better than the syrup.
+v cough=кашель
+v chest=грудь
+v breathe=дышать
+v sore throat=боль в горле
+v give up=бросить
+v plenty=много
+v syrup=сироп
+v spoon=ложка
+q1 What's wrong with Mark? [He has a virus and a cough.|He has a heart problem.|He has broken a rib.]
+q2 How long has he been ill? [about ten days|two years|since Thursday]
+q2 What is he allergic to? [penicillin|honey|the syrup]
+q2 How should he take the syrup? [two spoons three times a day|three spoons twice a day|one spoon at night]
+q2 Why shouldn't he drive? [The syrup can make him sleepy.|His chest hurts.|He has a temperature.]
+q3 The temperature comes back in two days. What should he do? [see the doctor that day|wait for a week|take more syrup]
+q3 Why does Mark repeat the doctor's words? [to be sure he understood|because he disagrees|because he's joking]
+l What seems to be the problem?|seems to be звучит слитно; врач просто спрашивает, что случилось
+l come back if it doesn't get better in a week|come back – прийти снова; doesn't get: t почти не слышно
+d Call home: what did the doctor say, and what do you have to do?
+d You're the patient. Tell me what's wrong and ask me to repeat.
+
+@B1.call-hear
+g Созвон: у кого-то нет звука, у кого-то лает собака. Что решили?
+b Что обычно ломается в начале созвона?
+a Anya|f|calm|37, ведёт встречу
+a Bruno|m|calm|45, плохая связь
+a Kim|f|calm|30, спокойно
+m Anya: Good morning! Can everyone hear me?
+m Kim: Loud and clear.
+m Anya: Bruno? Bruno, you're on mute.
+m Bruno: … back now? Yes? Sorry. Good morning. The dog was barking.
+m Anya: No problem. We've got two things today: the website and the prices. Kim, how's the website?
+m Kim: It's ready, apart from the French page. The translator needs two more days.
+m Anya: So we can go live on Thursday?
+m Kim: I'd say Friday, to be safe.
+m Anya: Friday it is. Now, prices. Bruno, you wanted to say something.
+m Bruno: Yes, I think we should raise them by … [связь прерывается] … before the summer.
+m Anya: Sorry, Bruno, you froze for a second. Could you say that last part again?
+m Bruno: I said by five per cent, before the summer.
+m Kim: Is that all prices, or just the new models?
+m Bruno: Just the new ones.
+m Kim: Then I'm fine with it.
+m Anya: Me too. Bruno, can you send us the new list by Wednesday?
+m Bruno: By Wednesday, yes. I'll put it in the chat. [собака лает]
+m Anya: And who's going to tell the shops?
+m Kim: I will. Once I've got the list.
+m Anya: Perfect. So: website on Friday, Bruno sends the list by Wednesday, Kim tells the shops. Bruno? You're on mute again.
+m Bruno: … I said, the dog agrees.
+v on mute=с выключенным звуком
+v bark=лаять
+v apart from=кроме
+v go live=запуститься
+v raise=поднимать
+v freeze=зависнуть
+v once=как только
+q1 What do they talk about? [the website and the prices|the dog and the summer|a trip to France]
+q2 What part of the website isn't ready? [the French page|the page with the prices|the photos]
+q2 When will the website go live? [on Friday|on Thursday|on Wednesday]
+q2 Which prices will go up? [only the new models|all of them|only in France]
+q2 Who will tell the shops? [Kim|Bruno|Anya]
+q3 Why can't Kim tell the shops today? [The list isn't ready.|Kim is on holiday.|The shops are closed.]
+q3 Why does Anya repeat everything at the end? [so that everyone remembers who does what|because nobody was listening|because she wants to change it]
+l Bruno, you're on mute.|on mute звучит как «onmju:t»
+l Could you say that last part again?|спокойный способ переспросить: не «repeat» и не «what?»
+d Your connection broke at "prices". Ask me what you missed.
+d We're on a call. Lead it: two questions, two decisions.
+
+@B1.tour-hear
+g Экскурсия по старому городу: шум улицы, шутки и легенды. Отдели факты от сказок
+b Какая легенда есть у твоего города?
+a Guide|m|calm|48, громко, артистично
+a Tourist|f|calm|33, сомневается
+a Boy|m|fast|мальчик, 9, звонко
+m Guide: Right, everybody, come closer, please, and mind the tram! Can you all hear me at the back? Good. This is the Old Tower. It was built in 1412, and it's 53 metres high. The rich people of the town paid for it, so that everybody could see how rich they were.
+m Boy: Is there a dragon?
+m Guide: I'm glad you asked. Legend has it that a dragon lived in the cellar. Every year it ate one tax collector. The people were very happy and never complained.
+m Tourist: Is any of that true?
+m Guide: Well, there really was a cellar. In 1650 they found some huge bones in it, and people believed they were the dragon's. They're in the museum now. Scientists say they belong to a whale.
+m Boy: How did a whale get into a cellar?
+m Guide: Nobody knows! That's my favourite part. Now look up. Do you see the clock? It has only one hand. In those days nobody cared about minutes.
+m Tourist: Can we go up?
+m Guide: You can, it's 298 steps, and the ticket's four euros. But listen carefully: the tower closes at half past four, and the bell rings at four. If you're standing next to it at four, you won't hear me for the rest of the tour.
+m Boy: Cool!
+m Guide: We'll meet back here at a quarter past four, by the fountain, not by the ice cream shop. Last week I lost two Germans and a grandmother there. Any questions?
+v legend has it=по легенде
+v dragon=дракон
+v cellar=подвал
+v tax collector=сборщик налогов
+v whale=кит
+v bone=кость
+v hand=стрелка часов
+v fountain=фонтан
+q1 Where is the group? [in front of an old tower|in a museum|on a boat]
+q2 When was the tower built? [in 1412|in 1650|in 1452]
+q2 What was really found in the cellar? [huge bones|a dragon|a clock]
+q2 What's unusual about the clock? [It has one hand.|It has no numbers.|It's always late.]
+q2 When and where do they meet? [at 4:15 by the fountain|at 4:30 by the tower|at 4:00 by the ice cream shop]
+q3 Why were the people "very happy" with the dragon? [Nobody likes paying taxes.|It protected the town.|It brought tourists.]
+q3 Why shouldn't you be near the bell at four? [It's extremely loud.|It's closed.|It's dangerous to look down.]
+l Legend has it that a dragon lived in the cellar|has it – не «имеет это», а «гласит»: дальше будет сказка
+l Mind the tram!|mind – «осторожно», а не «ум»
+d Which facts were true, and which were legend?
+d Be a guide: tell us about a place near your home. One thing must be invented. We'll guess.
+
+@B1.series
+g Сцена из сериала: брат и сестра, чемодан и одно умолчание
+b Что можно скрывать от близкого человека «ради его блага»?
+a Ella|f|calm|33, сначала шутит, потом злится
+a Jon|m|calm|36, виновато
+m Ella: You're packing! At last. Dad's birthday isn't until Sunday, but I'm proud of you.
+m Jon: Yeah. About that.
+m Ella: That's a lot of shirts for one weekend.
+m Jon: Ella, sit down for a second.
+m Ella: I don't like it when people say that. What is it? Are you ill?
+m Jon: No, no. I'm fine. I've got a job. In Canada.
+m Ella: In Canada. Wow. That's … Congratulations! When do you start?
+m Jon: On the first.
+m Ella: The first of what?
+m Jon: Of next month.
+m Ella: That's in nine days, Jon. When did you find out?
+m Jon: A while ago.
+m Ella: How long is a while?
+m Jon: In March.
+m Ella: In March. We had dinner every Thursday in March. And April. And you sat there and asked me about my cat.
+m Jon: I didn't know how to tell you. After Mum … I didn't want you to feel that everyone was leaving.
+m Ella: I can't believe you kept this from me. Does Dad know?
+m Jon: [пауза]
+m Ella: Oh, that's great. Dad knows. Does the cat know?
+m Jon: Ella …
+m Ella: You don't get to decide what I can handle. I'm not nine any more.
+m Jon: I know. I got it wrong. I'm sorry.
+m Ella: [вздыхает] Is it cold there?
+m Jon: Minus twenty in January.
+m Ella: Good. I hope you freeze. [пауза] You've packed only summer shirts, you idiot. Give me that suitcase.
+v pack=собирать вещи
+v at last=наконец-то
+v find out=узнать
+v keep something from someone=скрывать что-то от кого-то
+v handle=справиться, выдержать
+v get it wrong=ошибиться
+v freeze=замёрзнуть
+q1 What is the scene about? [a secret between a brother and a sister|a birthday present|a holiday in Canada]
+q2 When did Jon get the job? [in March|last week|in April]
+q2 When does he start? [in nine days|in January|on Sunday]
+q2 Who else knew about it? [their father|their mother|nobody]
+q2 Why didn't he tell her? [He was afraid of hurting her.|He forgot.|She didn't ask.]
+q3 What happened to their mother, do you think? [She has probably died or left.|She lives in Canada.|She's at the birthday party.]
+q3 How does Ella feel when she takes the suitcase? [She's still hurt, but she forgives him.|She wants to stop him from leaving.|She doesn't care about him any more.]
+q3 "Does the cat know?" Why does she say it? [She's angry and joking bitterly.|She's worried about the cat.|She wants to change the subject.]
+l I can't believe you kept this from me.|kept this from me – «скрывал от меня», а не «хранил для меня»
+l A while ago.|долгая пауза перед ответом говорит больше, чем слова
+d Play the scene again: this time Jon tells her in March.
+d Is it ever right to hide something from your family?
+
+@B2.fut-hear
+g Популярная лекция о городах. Запиши тезис, три довода и насколько уверен лектор
+b Где будет жить большинство людей в 2050 году?
+a Speaker|f|fast|47, энергично, со сцены
+m Speaker: Good evening. I'd like to start with a small experiment. Close your eyes and picture the future. [пауза] How many of you saw a tower of glass and a flying car? Right. Almost everybody. Now, I've spent twenty years studying cities, and I'm fairly sure of one thing: the future won't look like that. It'll look like a bus stop.
+m Speaker: Let me explain. Today more than half of all people on Earth live in towns and cities. That's new. For almost the whole of human history most of us lived in the country. According to a United Nations forecast from 2018, by 2050 about two thirds of us will be living in towns and cities. That much is pretty certain, because most of those people have already been born.
+m Speaker: So here's my main point. The cities that do well won't be the ones with the cleverest machines. They'll be the ones where ordinary things are close to home. And I've got three reasons for saying so.
+m Speaker: The first is time. When people are asked what makes them unhappy, a long journey to work is always near the top of the list. A city where you can reach a school, a doctor and a loaf of bread on foot gives you back an hour a day. No app can do that.
+m Speaker: The second is heat. Cities are warmer than the land around them, because stone and asphalt hold the sun. Summers are going to get hotter; I'm afraid there's very little doubt about it. Trees are likely to become as important as pipes. A street with big trees can be several degrees cooler than the same street without them. So if your mayor offers you a statue, ask for a tree.
+m Speaker: The third reason is the one people laugh at: loneliness. By 2050 there will be far more old people in our cities than there are today. Some of them may well live alone. If the bench is gone, if the little shop is gone, then a whole day can pass without a single hello. A bench might turn out to be the cheapest medicine we have.
+m Speaker: Will there be flying cars? Perhaps. A few, for a few people. I wouldn't bet my house on it. Will there be driverless buses? Probably, sooner or later. But even a driverless bus needs somewhere to stop, and somebody has to be glad you've arrived.
+m Speaker: So when you go home tonight, look at your bus stop. Is there a roof? Is there a light? Is there somewhere to sit? If the answer is yes three times, then congratulations. You're already living in the future. Thank you.
+v fairly=довольно
+v loaf=буханка
+v doubt=сомнение
+v degree=градус
+v loneliness=одиночество
+v may well=вполне может
+v bet=держать пари
+v driverless=без водителя
+q1 What is the speaker's main point? [Good cities will keep everyday things close.|Good cities will have the best technology.|People will leave the cities.]
+q2 How many people will probably live in towns and cities by 2050? [about two thirds|about half|almost everybody]
+q2 Why is the speaker so sure about this number? [Most of these people are already alive.|A computer has calculated it.|Cities have promised it.]
+q2 What are the three reasons? [time, heat and loneliness|money, cars and trees|work, schools and doctors]
+q2 What makes a street cooler? [big trees|statues|glass towers]
+q3 How sure is the speaker about flying cars? [not sure at all|quite sure|completely sure]
+q3 How sure is the speaker about hotter summers? [almost completely sure|not very sure|She doesn't say.]
+q3 What does the bus stop stand for? [simple things that make life in a city good|bad public transport|old technology]
+l Some of them may well live alone.|may well – «вполне возможно»: увереннее, чем may
+l I wouldn't bet my house on it.|так говорят, когда почти не верят
+d Teach this talk to me in one minute: the idea and three reasons.
+d Is your street ready for the future? What's missing?
+
+@B2.dilemma-hear
+g Трое спорят: вернуть или оставить? Следи, у кого меняется мнение
+b В такси лежит конверт с деньгами. Что ты делаешь?
+a Helen|f|calm|50, твёрдо
+a Max|m|calm|34, рассуждает вслух
+a Ruby|f|calm|27, эмоционально
+m Helen: OK, here's one from my radio programme. A cleaner finds an envelope in a hotel room. Three thousand in cash, no name. The guest has already left the country. She's got two kids, and she's behind with the rent. She keeps it. Was she wrong?
+m Max: Yes. Well. It's not hers. If it isn't yours, you hand it in.
+m Ruby: Oh, come on, Max. Three thousand is nothing to somebody who leaves it in a hotel. For her it's four months' rent. I'd have done the same in her place.
+m Max: You don't know that it's nothing to them. What if it was for an operation?
+m Ruby: Then you'd call the hotel, wouldn't you? The same day. Did anybody call?
+m Helen: Good question. Nobody called. For two weeks.
+m Ruby: There you go!
+m Max: Hmm. That does change things a bit. But she couldn't have known that when she took it.
+m Helen: So does it matter what she knew, or what actually happened?
+m Max: What she knew. If I drive home drunk and nobody gets hurt, I've still done something wrong.
+m Ruby: That's not the same at all. She didn't put anybody in danger.
+m Max: No, but suppose everyone did it. You'd never leave a bag in a hotel again.
+m Ruby: Suppose hotels paid cleaners properly. Then we wouldn't be having this conversation.
+m Helen: Ooh. Fair point. Would you feel differently if it had been thirty euros?
+m Max: Funnily enough, yes. I'd have kept thirty. [пауза] Which is embarrassing, because it's the same thing, isn't it?
+m Helen: And you, Ruby? Three hundred thousand?
+m Ruby: No. God, no. I'd have been terrified. I'd have handed it in within a minute.
+m Max: So it isn't about right and wrong. It's about the number.
+m Ruby: Maybe it's about what you can explain to your kids.
+m Helen: That's what she said, actually. She rang us. After a month she took what was left back to the hotel. Eighteen hundred. The manager put it in his desk and said thank you. And she's never found out what he did with it.
+m Max: Oh, that's awful.
+m Ruby: See? She should have kept it.
+m Max: You know what? Now I'm not so sure she shouldn't.
+v envelope=конверт
+v be behind with the rent=задолжать за квартиру
+v hand in=сдать, отдать
+v suppose=предположим
+v embarrassing=неловко
+v terrified=в ужасе
+v fair point=справедливо
+q1 What is the dilemma? [whether to keep money you have found|whether to pay the rent|whether to call the police]
+q2 How long did nobody call the hotel? [for two weeks|for a month|for a day]
+q2 What does Max say matters? [what the cleaner knew at the time|what happened in the end|how rich the guest was]
+q2 When would Ruby have given the money back at once? [if it had been a very large sum|if it had been thirty euros|never]
+q2 What did the cleaner do in the end? [She returned what was left.|She gave it to her children.|She found the guest.]
+q3 Why is Max embarrassed? [He sees that he doesn't follow his own rule.|He once took money from a hotel.|Ruby is laughing at him.]
+q3 What do they suspect about the manager? [He may have kept the money.|He gave it to the guest.|He paid the cleaner more.]
+q3 Who has moved further from their first opinion? [Max|Ruby|Helen]
+l I'd have done the same in her place.|I'd have звучит как «aidəv»: «я бы сделала»
+l That does change things a bit.|does усиливает: «это и правда меняет дело»
+d Vote: was she wrong? Give reasons, then vote again.
+d Would you answer differently if you knew the guest?
+
+@B2.meeting-hear
+g Встреча команды. Тебе писать протокол: кто что предложил и что решили
+b Чем протокол отличается от записи разговора?
+a Anna|f|calm|43, директор по продукту, осторожно
+a Victor|m|fast|51, продажи, напористо
+a Priya|f|calm|32, инженер, точно
+a Sam|m|calm|28, ведёт встречу
+m Sam: Shall we make a start? There's only one item today: the launch on 3 June. Priya, where are we?
+m Priya: We've found a problem with the battery. In about one case in fifty it gets hot. Not dangerous, but warmer than we'd like.
+m Victor: One in fifty? That's two per cent. Nobody will notice.
+m Priya: If we sell ten thousand, Victor, two hundred people will notice.
+m Anna: I'd suggest postponing the launch. Three weeks would give Priya's team time to replace the part.
+m Victor: Three weeks! The adverts are paid for. The shops have already cleared the shelves. Do you know what a delay costs?
+m Anna: I do, actually. Around 40,000. Taking back a product costs ten times that. And you can't buy back trust.
+m Sam: Is there anything in between?
+m Priya: We could check every battery by hand before it leaves the factory. It would take six days, not three weeks. But I'd need ten more people.
+m Victor: I can live with six days. I could lend you four from my team. They aren't engineers.
+m Priya: They don't have to be. They need a thermometer and patience.
+m Anna: I'm still not happy. What if something gets through?
+m Priya: Then it's my name on it. I'm confident, Anna. I wouldn't say so otherwise.
+m Anna: All right. But I'd like it written down that I had doubts.
+m Sam: Noted. So, we're moving the launch to 9 June, provided that the checks are finished by the seventh. Victor lends four people, I'll find the other six. Victor, will you talk to the shops?
+m Victor: I'll call them this afternoon. I'll tell them it's going to be even better.
+m Anna: Just tell them it's going to be six days later, Victor.
+v launch=запуск продукта
+v postpone=отложить
+v replace=заменить
+v shelf=полка
+v delay=задержка
+v trust=доверие
+v provided that=при условии, что
+v get through=проскочить
+q1 What was decided? [to start six days later after extra checks|to start on 3 June as planned|to wait for three weeks]
+q2 What is wrong with the product? [Some batteries get too warm.|It's too expensive.|The shops don't want it.]
+q2 Who suggested waiting for three weeks? [Anna|Priya|Victor]
+q2 What did Priya offer to do? [check every battery by hand|change the adverts|call the shops]
+q2 How many people does Victor lend? [four|six|ten]
+q2 When must the checks be finished? [by 7 June|by 9 June|by 3 June]
+q3 Why does Anna want her doubts written down? [to be safe if something goes wrong|to make Priya angry|because she has a bad memory]
+q3 What does Anna think about "even better"? [It isn't quite honest.|It's a great idea.|It's too expensive.]
+l I'd suggest postponing the launch.|после suggest идёт глагол на -ing; to postpone здесь не услышишь
+l provided that the checks are finished by the seventh|вот оно, условие: без него решения нет
+d Write the minutes in four sentences: Anna suggested … Priya offered … They agreed …
+d I missed the meeting, and I don't like the decision. Convince me.
+
+@B2.debate-hear
+g Дебаты в студии: бесплатный городской транспорт. Кто уходит от вопроса?
+b Если автобус бесплатный, кто за него платит?
+a Host|f|calm|46, вежливо, но жёстко
+a Mr Dunn|m|calm|55, политик, гладко
+a Dr Osei|f|calm|41, экономист, прямо
+m Host: Should buses be free? With me are Peter Dunn, who's promised exactly that if he's elected mayor, and Dr Grace Osei, who studies transport. Mr Dunn, one minute.
+m Mr Dunn: Thank you. You know, I grew up in this city. My mother cleaned offices, and she walked home at night to save the fare. Nobody should have to do that. Free buses mean cleaner air, fuller shops and a fairer city. It's as simple as that.
+m Host: Dr Osei, is it as simple as that?
+m Dr Osei: I wish it were. I agree with Mr Dunn about his mother. But where it's been tried, most of the new passengers weren't drivers. They were people who used to walk or cycle. So the air didn't get much cleaner.
+m Mr Dunn: With all due respect, that's not what we're discussing. We're discussing fairness.
+m Dr Osei: You mentioned clean air yourself, thirty seconds ago.
+m Host: She's right, you did. Mr Dunn, how much would it cost?
+m Mr Dunn: The real question is what it costs us not to do it.
+m Host: No, the real question is the one I asked.
+m Mr Dunn: We've done very careful calculations …
+m Host: And the number is?
+m Mr Dunn: … and I'll be happy to publish them after the election.
+m Dr Osei: Could I help? The city gets about thirty million a year from tickets. That money pays for one bus in three.
+m Mr Dunn: Well, there are other ways to …
+m Dr Osei: Let me just finish. If you gave free tickets only to people on low incomes, it'd cost a fifth of that, and you could run more buses at night. Your mother didn't need a free bus, Mr Dunn. She needed a bus. There wasn't one at 2 a.m.
+m Mr Dunn: [пауза] That's … I'll give you that. There wasn't.
+m Host: So would you consider it? Free for those who need it, and more night buses?
+m Mr Dunn: I'd certainly be prepared to look at anything that helps people like my mother.
+m Host: Is that a yes?
+m Mr Dunn: It's a very interesting suggestion.
+m Host: I'll take that as a maybe. Dr Osei, Mr Dunn, thank you both.
+v elect=выбирать
+v fare=плата за проезд
+v fairness=справедливость
+v with all due respect=при всём уважении
+v calculation=расчёт
+v income=доход
+v I'll give you that=тут вы правы
+q1 What are they discussing? [free buses for everybody|new night trains|the price of cars]
+q2 Who mostly used the free buses where they were tried? [people who used to walk or cycle|people who used to drive to work|tourists who didn't know the city]
+q2 How much money do tickets bring in a year? [about thirty million|about three million|a fifth of the budget]
+q2 What does Dr Osei suggest? [free tickets for people who earn little|higher prices for people who drive|fewer buses and no night service]
+q2 When does Mr Dunn promise to publish his numbers? [after the election|today|next week]
+q3 Which question does Mr Dunn avoid? [how much it will cost|where he grew up|whether he likes buses]
+q3 "With all due respect" really introduces … [disagreement|a compliment|an apology]
+q3 When does Mr Dunn honestly agree with Dr Osei? [when he says "I'll give you that"|when he talks about clean air|when he says "a very interesting suggestion"]
+l The real question is what it costs us not to do it.|приём: подменить вопрос; настоящий вопрос был how much
+l I'll take that as a maybe.|take as – «считать за»; ведущая не верит, что это «да»
+d You're the host. I keep avoiding your question. Stop me politely.
+d Should buses be free in your city? One minute for each side.
+
+@B2.film-hear
+g Сцена из фильма: ночь, кухня, двое грабителей. Сначала вся сцена, потом трудные секунды
+b Что может пойти не так у грабителей?
+a Dee|f|fast|40, шёпотом, раздражённо
+a Frank|m|calm|45, шёпотом, добродушно
+a Mrs Park|f|calm|78, громко и спокойно
+m Dee: [шёпот] Mind the … [звон] … chair.
+m Frank: Sorry. It came out of nowhere.
+m Dee: It's a chair, Frank. It's been there all its life. Where's the safe?
+m Frank: Behind the fridge. My cousin said behind the fridge.
+m Dee: The cousin who said there was no dog?
+m Frank: There isn't a dog.
+m Dee: Then what's licking my hand?
+m Frank: [пауза] That's a small one. That hardly counts.
+m Dee: Tell me you're joking. Just hold the torch. No, at the fridge. Not at me.
+m Frank: Ooh, they've got lemon cake.
+m Dee: Frank.
+m Frank: I skipped dinner!
+m Dee: We are in the middle of … put it back. Put. It. Back.
+m Mrs Park: There are plates in the left cupboard.
+m Frank: Thank you. [пауза] Oh.
+m Dee: Nobody move!
+m Mrs Park: I'm seventy-eight, dear, I wasn't going to. Is that Frank Miller?
+m Frank: … Mrs Park?
+m Mrs Park: You sat in the second row and never did your homework. I see things have moved on.
+m Dee: You know her?
+m Frank: She taught me maths!
+m Dee: That explains so much.
+m Mrs Park: If you're looking for the safe, it's empty. My son sold everything in it in the spring. He forgot to mention it to your cousin, I suppose.
+m Dee: Your son knows his … oh, you're kidding. The cousin's working with the son?
+m Mrs Park: I'd say the two of you were meant to be found here. The police always come so quickly when somebody rings them in advance. Milk or lemon, Frank?
+m Frank: Lemon, please.
+m Dee: Frank!
+v safe=сейф
+v torch=фонарик
+v lick=лизать
+v hardly counts=почти не считается
+v skip dinner=остаться без ужина
+v in advance=заранее
+v you're kidding=ты шутишь
+q1 What's happening in the scene? [Two burglars meet someone they didn't expect.|A family is having a late dinner.|A teacher is giving a lesson.]
+q2 What does Frank find? [a cake|the safe|a torch]
+q2 How does Mrs Park know Frank? [She was his teacher.|She's his aunt.|She's his neighbour.]
+q2 What's in the safe? [nothing|money|the son's documents]
+q2 Who sold the things from the safe? [her son|Frank's cousin|Mrs Park]
+q3 What was the plan of the son and the cousin? [to let the burglars be blamed|to help Frank and Dee|to surprise Mrs Park]
+q3 "I see things have moved on." Is she serious? [No, she's being ironic.|Yes, she's proud of him.|She's asking a question.]
+q3 "That explains so much." What does Dee mean? [Frank is bad at planning and numbers.|Mrs Park is a good teacher.|She understands the way out.]
+l That's a small one. That hardly counts.|hardly – «почти не», а не «трудно»; d и l сливаются
+l the two of you were meant to be found here|were meant to – «вас и должны были найти здесь»
+d Dub the scene with me: you're Dee. Then we swap.
+d What happens when the police arrive? Give me the next ten lines.
+
+@B2.lecture
+g Лекция по истории: почему сгорел Лондон. Делай конспект из ключевых слов
+b Почему один пожар в пекарне мог уничтожить почти весь город?
+a Lecturer|m|slow|58, размеренно, с сухим юмором
+m Lecturer: Good morning. Today I'd like to look at the Great Fire of London. I'll begin with what happened, then I'll turn to why it happened, and I'll finish with what changed afterwards. If you write down only one thing, write this: a disaster rarely has one cause.
+m Lecturer: So, first, what happened. In the early hours of Sunday, 2 September 1666, a fire started in the bakery of a man called Thomas Farriner, in Pudding Lane, not far from London Bridge. It burned for about four days. By the time it was out, more than thirteen thousand houses had gone, along with 87 churches and the old St Paul's Cathedral. Most of the city inside the old walls had been destroyed. The number of recorded deaths is surprisingly small, fewer than ten, although many historians suspect that the deaths of poor people were simply never written down. Keep that word in mind: recorded.
+m Lecturer: Now, why? Let me give you four causes. The first is the weather. The summer of 1666 had been long, hot and dry, and the wooden houses were like, well, like firewood. On top of that, a strong wind was blowing from the east, and it drove the flames straight into the heart of the city.
+m Lecturer: Let's turn to the second cause: the buildings. Houses were made largely of wood, although that had been officially forbidden for centuries. The streets were narrow, and each floor was built a little further out than the one below. At the top, neighbours could almost shake hands across the street. So could the fire.
+m Lecturer: The third cause is what was stored there. Pudding Lane was close to the river, and the buildings along the Thames were full of oil, rope, coal and spirits. If you wanted to design a place to burn, you would find it hard to do better.
+m Lecturer: And fourthly, and for me this is the most interesting one, there's the human factor. In those days the usual way to stop a fire was to pull down houses in front of it, so that there was nothing left to burn. That night the mayor, Sir Thomas Bloodworth, was called out of bed. He was asked to give the order. He hesitated, because somebody would have to pay for those houses. According to one account he looked at the fire, said something rather rude about how easily it could be put out, and went back to bed.
+m Lecturer: By the way, we know a great deal about all this from Samuel Pepys, who kept a diary. Pepys went to the king and told him that the houses had to come down. He also, and I'm fond of this detail, buried his parmesan cheese in the garden to save it. That's a digression. It won't be in the exam. But you'll remember it longer than anything else I say today.
+m Lecturer: So, what changed? Three things, briefly. One: new houses had to be built of brick or stone, and the main streets were made wider. Two: within a generation the first fire insurance companies appeared, and they had their own firemen. And three, on the darker side, people wanted somebody to blame. A French watchmaker called Robert Hubert confessed to starting the fire and was hanged. It later turned out that he hadn't even arrived in London until two days after it began.
+m Lecturer: To sum up. A spark in a bakery started the fire. But dry weather, wooden streets, full warehouses and one frightened official turned it into the Great Fire. When you hear about a disaster in the news, and somebody tells you there's one simple reason for it, I'd like you to think of the mayor going back to bed. Any questions?
+v disaster=катастрофа
+v suspect=подозревать
+v recorded=записанный, учтённый
+v flames=пламя
+v forbid=запрещать
+v spirits=крепкие напитки
+v pull down=сносить
+v insurance=страхование
+v confess=признаться
+v digression=отступление
+q1 What is the main idea of the lecture? [Disasters usually have several causes.|Bakers should be more careful.|London was badly planned by one man.]
+q2 Where did the fire start? [in a bakery|in a warehouse|in a church]
+q2 What are the four causes? [weather, buildings, stored goods and people's decisions|wind, rain, wood and the king|oil, coal, cheese and bread]
+q2 Why did the mayor hesitate? [Somebody would have to pay for the houses.|He was ill.|The king had forbidden it.]
+q2 What appeared after the fire? [fire insurance companies|the first diaries|wooden churches]
+q2 Why couldn't Robert Hubert have started the fire? [He wasn't in London yet.|He was in prison.|He was the baker's friend.]
+q3 Why does the lecturer say "Keep that word in mind: recorded"? [The real number of deaths may have been higher.|He wants us to learn the spelling.|The number is certainly correct.]
+q3 What is the parmesan story in this lecture? [a digression to make us remember|one of the causes|a question from the exam]
+l Let's turn to the second cause|turn to – «перейдём к»; такие слова отмечают новую часть конспекта
+l On top of that, a strong wind was blowing|on top of that – «вдобавок», а не «сверху»
+d Give me the lecture in one minute, using only your notes.
+d Think of a small disaster in your life. What were its four causes?
+
+@B2.client-hear
+g Звонит клиентка, говорит обо всём сразу. Найди, что ей нужно на самом деле
+b Как понять, что для человека важнее всего, если он торопится и сердится?
+a Agent|m|calm|31, спокойно, внимательно
+a Ms Ward|f|fast|49, быстро, перескакивает
+m Agent: Good morning, Bright Kitchens, this is Daniel. How can I help?
+m Ms Ward: Finally! I've been on hold for fifteen minutes. That music should be illegal. Right. It's about my kitchen. Well, it's about several things. The doors are the wrong white.
+m Agent: I'm sorry about the wait. The wrong white?
+m Ms Ward: I ordered cream white, and this is … hospital white. And one shelf's missing. And the man who came left his hammer here, which my husband says is a present, but it isn't, is it? And nobody's told me when the oven's coming!
+m Agent: OK, let me write this down. Doors, shelf, hammer, oven.
+m Ms Ward: And I was promised a discount because it was late, and I don't see it on the bill. Not that I'm calling about the money.
+m Agent: Of course. May I ask, is there a date you need it all by?
+m Ms Ward: Well, it's my daughter's wedding on the 20th. We're having lunch here. Forty people. I've told everyone I'm cooking. I haven't cooked for three weeks, we've been eating sandwiches in the bathroom.
+m Agent: Congratulations! So, if I understand you correctly, the most important thing is a working oven before the 20th.
+m Ms Ward: [пауза] Yes. Yes, actually. That's exactly it.
+m Agent: And if the doors were changed after the wedding, would that be a disaster?
+m Ms Ward: No. Nobody will look at the doors. Well, my sister will.
+m Agent: Then here's what I suggest. I'll call the warehouse now, and I'll ring you back by noon with a delivery date for the oven, no later than Friday. The shelf comes with it. The doors we'll change in the first week of next month. And I'll check the discount myself. Have I got that right?
+m Ms Ward: By noon today?
+m Agent: By noon today. Even if I have no news, I'll call and tell you that.
+m Ms Ward: You're the first person who's asked me when. Everybody else asked me for my order number.
+m Agent: I'm afraid I do need that as well.
+m Ms Ward: [смеётся] It's on the fridge. Hold on. And what do I do with the hammer?
+m Agent: Give it to the man with the oven. He's been looking for it.
+v on hold=в ожидании на линии
+v cream white=кремовый
+v shelf=полка
+v discount=скидка
+v warehouse=склад
+v delivery=доставка
+v no later than=не позже
+q1 What does Ms Ward need most? [an oven that works before the wedding|doors of the right colour|her money back]
+q2 What is wrong with the doors? [the colour|the size|They're missing.]
+q2 How many guests will there be? [forty|twenty|fourteen]
+q2 When will Daniel call back? [by noon today|on Friday|on the 20th]
+q2 When will the doors be changed? [next month|before the wedding|never]
+q3 "Not that I'm calling about the money." What does it tell us? [She does care about the discount.|She doesn't want a discount.|She's very rich.]
+q3 Why does she calm down? [He listened and found what mattered.|He gave her a big discount.|He turned off the music.]
+q3 Why does he promise to call "even if I have no news"? [so that she isn't left waiting again|because he expects no news|because he likes talking to her]
+l So, if I understand you correctly|так начинают проверку: дальше идёт главное одним предложением
+l Have I got that right?|have I got сливается: «əvai gɒt»
+d You're the client: everything is urgent. I'll find out what matters. Then we swap.
+d Tell me about a call with a company that went well or terribly.
+
+@B2.doc-hear
+g Отрывок из документального фильма: деревня, которую закрыла вода. Голоса с разным акцентом
+b Что остаётся от места, когда люди уезжают навсегда?
+a Narrator|f|slow|50, негромко, британская норма
+a Ewan|m|slow|82, шотландский акцент, медленно
+a Dr Lima|f|calm|44, лёгкий португальский акцент, точно
+a Carol|f|fast|67, северная Англия, живо
+m Narrator: In a dry summer, when the water falls low enough, the top of a church wall appears in the middle of the lake. People come from miles around to photograph it. Very few of them know its name.
+m Ewan: Aye, that's Kirkdale. That's where I was born. Third house from the bridge. There were 31 houses, and I could tell you who lived in every one.
+m Narrator: In 1951 the villagers were told that their valley would become a reservoir. The city on the other side of the hills needed water. They were given two years to leave.
+m Dr Lima: We have the letters from that time. What is interesting is that nobody writes "we don't want to go". They write about practical things: the hens, the potatoes, who will pay for the van. You have to read the anger between the lines.
+m Carol: Me mum never talked about it. Never. But she kept a bucket by the front door till the day she died. We'd got taps, we'd got everything. I said, Mum, what's the bucket for? She said, you never know when they'll want it back.
+m Narrator: The last to leave was the schoolteacher, who had stayed to finish the year with four pupils. On the final afternoon she cleaned the blackboard. Then the water came, not in a wave, as the children had imagined, but quietly, a few centimetres a day.
+m Ewan: We used to go up the hill and watch. It took all winter. You'd think it'd be loud, a thing like that. What nobody expected was the silence. No dogs. No doors.
+m Dr Lima: About 340,000 people in the city got clean water because of this lake. Children lived who would have died. I say this to my students every year, and then I show them the photograph of the classroom. I don't tell them what to think. I don't know it myself.
+m Carol: I drink that water. Course I do. It's good water. [пауза] I always say thank you, though. Out loud. My husband thinks I'm daft.
+m Narrator: By October the rain returns, and the wall goes under again. Ewan drives home before dark. In his garden, thirty miles from the lake, there is a gate which leads nowhere. It is painted every spring. It used to stand by the third house from the bridge.
+v reservoir=водохранилище
+v valley=долина
+v hen=курица
+v between the lines=между строк
+v bucket=ведро
+v tap=кран
+v aye=да (шотландское и северное)
+v daft=глупый, чудной
+q1 What is the film about? [a village that was flooded to give a city water|a church that was built on a lake|a dry summer in Scotland]
+q2 How long did people have to leave? [two years|one winter|a few days]
+q2 Who left last? [the schoolteacher|Ewan's family|Carol's mother]
+q2 How did the water come? [slowly, over a whole winter|in one big wave at the end of term|in a single stormy night]
+q2 What did the lake give the city? [clean water for about 340,000 people|electricity|a place for tourists]
+q3 Why did Carol's mother keep a bucket? [She never fully trusted that the water was hers.|She wanted to show it to the visitors.|She used it to give water to the hens.]
+q3 What is Dr Lima's opinion of the lake? [She sees both the good and the loss.|She thinks it was a crime.|She thinks nothing was lost.]
+q3 What does Ewan's gate tell us? [He still belongs to the lost village.|His garden isn't finished.|He sells old gates.]
+l What nobody expected was the silence.|начало с what держит паузу: главное слово – последнее
+l Me mum never talked about it.|me вместо my – обычное произношение на севере Англии, а не ошибка
+d Was it right to flood the village? Speak for the city, then for Ewan.
+d Say the last sentence of the film in your own words.
+
+@C1.speech-an
+g Геттисбергская речь Авраама Линкольна, 1863 год. Он говорил около двух минут на поле, где недавно шёл бой
+b Почему короткую речь помнят дольше, чем длинную?
+a Speaker|m|slow|54, медленно, торжественно, без пафоса
+m Speaker: Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
+m Speaker: Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.
+m Speaker: But, in a larger sense, we can not dedicate – we can not consecrate – we can not hallow – this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here.
+m Speaker: It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us – that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion – that we here highly resolve that these dead shall not have died in vain – that this nation, under God, shall have a new birth of freedom – and that government of the people, by the people, for the people, shall not perish from the earth.
+v four score and seven=восемьдесят семь (score – двадцать)
+v bring forth=создать, породить
+v conceive=зачать, задумать
+v dedicate=посвятить
+v endure=выстоять
+v consecrate, hallow=освятить
+v in vain=напрасно
+v perish=погибнуть
+q1 What does Lincoln ask his listeners to do? [to finish what the soldiers died for|to remember his words|to build a new battlefield]
+q2 When did the nation begin, according to the speech? [87 years earlier|47 years earlier|100 years earlier]
+q2 Who has really made the ground holy? [the men who fought there|the people at the ceremony|the President]
+q2 What does he say the world will forget? [what is said there|what the soldiers did|the name of the place]
+q2 What must not disappear? [government of, by and for the people|the great civil war|the last full measure]
+q3 "We can not dedicate, we can not consecrate, we can not hallow." What does the repetition do? [It builds up and shows how small words are beside deeds.|It corrects a mistake which he made a moment before.|It lists three ceremonies planned for that day.]
+q3 What is ironic about "The world will little note"? [The speech became one of the most famous ever.|The speech was much longer than people expected.|Nobody in the field was listening to him.]
+q3 How does the word "dedicate" change during the speech? [from dedicating a place to dedicating ourselves|from a happy word to a sad one|It doesn't change.]
+l we can not dedicate – we can not consecrate – we can not hallow|три ступени вверх: ударение на глаголах, пауза после каждого
+l government of the people, by the people, for the people|сильными можно сделать предлоги или слово people: смысл сдвигается
+d Name three devices in this speech and what each one does.
+d Rewrite the last lines for a cause you care about, then say them aloud.
+
+@C1.sceptic
+g Подкаст: «Пять утра меняют жизнь». Ведущая сомневается, гость верит
+b Что убедило бы тебя вставать в пять?
+a Nadia|f|slow|38, сухой юмор, неторопливо
+a Tom|m|fast|33, увлечённо
+m Nadia: Welcome back to Says Who?, the podcast that asks one question about everything. This week: getting up at five in the morning will change your life. My guest is Tom Barlow, who's been doing it for two years and has, I'm told, never been happier.
+m Tom: It's true! I'm a different person.
+m Nadia: What happened to the old one?
+m Tom: [смеётся] He slept till eight and hated Mondays. No, seriously, by the time my colleagues wake up, I've exercised, read thirty pages and answered my emails.
+m Nadia: And what time do you go to bed?
+m Tom: Nine. Half past at the latest.
+m Nadia: So you haven't gained three hours. You've moved them.
+m Tom: Well … yes, but they're better hours. Look at the most successful people in the world. So many of them get up at five.
+m Nadia: That's the bit I'd like to push on. How do we know?
+m Tom: They say so. In interviews, in their books.
+m Nadia: Right. And do we know how many people get up at five and aren't successful? Bakers, nurses, my grandmother?
+m Tom: Hmm. I suppose nobody interviews them.
+m Nadia: Nobody interviews them. We only hear from the winners. It's a bit like studying lottery tickets by talking to millionaires. The evidence is thin, to put it mildly.
+m Tom: OK, but there is research. I read that early risers get better grades.
+m Nadia: There is, and I looked it up. On average, there's a small link. But lessons start at eight in the morning. If exams were held at midnight, I dare say the owls would do rather well.
+m Tom: That's … annoyingly reasonable.
+m Nadia: And as far as I can tell, whether you're a lark or an owl is partly something you're born with, and it shifts with age. So telling a natural owl to rise at five may just mean telling them to sleep less.
+m Tom: All right. But you can't deny it works for me.
+m Nadia: I wouldn't dream of it. You look disgustingly well. My guess, and it is only a guess, is that what changed your life wasn't five o'clock. It was having two hours in which nobody wanted anything from you.
+m Tom: [пауза] Huh. The kids are asleep. The phone's quiet. Yeah.
+m Nadia: What would change my mind? Easy. Take a few hundred people, decide by tossing a coin who gets up at five, leave them all the same amount of sleep, and compare them after a year. If the five o'clock group are happier, I'll set my alarm and apologise on air.
+m Tom: And until then?
+m Nadia: Until then, if you love your mornings, keep them. Just don't sell them to my grandmother. She's been up since four, and nobody's written a book about her.
+v push on=надавить, разобрать подробнее
+v to put it mildly=мягко говоря
+v I dare say=пожалуй, осмелюсь сказать
+v lark=жаворонок
+v owl=сова
+v shift=сдвигаться
+v toss a coin=подбросить монету
+v on air=в эфире
+q1 What does Nadia think of the claim? [It isn't supported by good evidence.|It's completely true.|It's dangerous for everyone.]
+q2 Why does she say Tom hasn't gained three hours? [He goes to bed earlier.|He sleeps in the afternoon.|He works longer.]
+q2 What's wrong with looking at successful people? [We never hear about the early risers who didn't succeed.|They always lie about their habits in interviews.|They only started to get up early after they got rich.]
+q2 Why may early risers get better grades? [School and exams take place in the morning.|They're more intelligent.|They eat breakfast.]
+q2 What kind of study would convince her? [one where chance decides who gets up at five|one with more millionaires|one with only bakers]
+q3 What does Nadia believe really helped Tom? [quiet time for himself|the number on the clock|reading thirty pages]
+q3 "You look disgustingly well." What does she mean? [He looks great, and she's teasing him.|He looks ill, and she's worried.|She finds him rather unpleasant.]
+q3 "Just don't sell them to my grandmother." What is the point? [Many people have always got up early without becoming rich or famous.|Her grandmother has no money for books about success.|Old people should sleep longer than young people do.]
+l The evidence is thin, to put it mildly.|to put it mildly – вежливый сигнал: на деле мнение куда резче
+l I dare say the owls would do rather well|I dare say – не «смею сказать», а «пожалуй»; rather усиливает
+d Play the believer: give one honest argument that Nadia can't easily answer.
+d Take a popular belief and ask: how do we know?
+
+@C1.world-e
+g Созвон пяти стран: Индия, Шотландия, Нигерия, Австралия и Сингапур. Один срок на всех
+b Какой акцент в английском тебе труднее всего понимать?
+a Meera|f|fast|42, индийский английский, быстро и ровно
+a Callum|m|calm|50, шотландский, раскатистое r
+a Tunde|m|slow|36, нигерийский, размеренно и певуче
+a Bree|f|calm|29, австралийский, вопросительная интонация в конце фраз
+a Wei Ling|f|calm|34, сингапурский, коротко и чётко
+m Meera: Good evening, good morning, good whatever it is. Shall we begin? I want to do the needful and finish within half an hour.
+m Callum: Suits me fine. It's half six in the morning here, and I've not had my tea.
+m Bree: It's half past four in the arvo here. Sun's out. No worries.
+m Tunde: Well done, everyone, for joining. You are welcome. Meera, please, the delivery.
+m Meera: The shipment is fifteen containers. It leaves Chennai on the thirteenth.
+m Callum: Sorry, did you say fifteen or fifty?
+m Meera: Fifteen. One-five. And thirteenth, one-three.
+m Callum: One-five on the one-three. Grand.
+m Wei Ling: Singapore can receive on the nineteenth. But the paper must come before. Last time the paper came after, we waited five days.
+m Bree: By the paper, do you mean the customs form or the invoice?
+m Wei Ling: The customs form. Invoice can wait.
+m Tunde: On our side, Lagos will need two of the containers by month end.
+m Meera: Then can we prepone the second ship?
+m Bree: Sorry, can we what?
+m Meera: Prepone. Bring it forward. The opposite of postpone.
+m Bree: Oh, that's brilliant. I'm stealing that.
+m Callum: We cannae bring it forward by more than two days, mind. The port at Leith is chock-a-block till the twenty-first.
+m Tunde: Please, chock-a-block?
+m Callum: Full. Completely full.
+m Tunde: Ah. Then two days is fine. I will manage it.
+m Wei Ling: So let me check. Ship one: fifteen containers, thirteenth. Customs form before the nineteenth. Ship two: two days earlier. Correct or not?
+m Meera: Correct.
+m Bree: Too easy.
+m Callum: Aye, that's us.
+m Tunde: God bless. We thank you all.
+m Meera: Twenty-six minutes! Five countries. Somebody should tell the United Nations.
+v shipment=груз
+v customs form=таможенная декларация
+v invoice=счёт
+v prepone=перенести на более раннее время (индийский английский)
+v arvo=день, после полудня (австралийское)
+v chock-a-block=забит до отказа
+v cannae=не можем (шотландское cannot)
+v do the needful=сделать всё, что нужно (индийский английский)
+q1 What do they need to agree on? [the dates and documents for two ships|the price of tea|the time of the next call]
+q2 How many containers are there on the first ship? [fifteen|fifty|thirteen]
+q2 When does the first ship leave? [on the 13th|on the 19th|on the 21st]
+q2 Which document must arrive before the ship? [the customs form|the invoice|both of them]
+q2 By how much can the second ship be moved? [two days earlier|two days later|a month earlier]
+q3 "Can we prepone …?" Is this a mistake? [No, it's normal and useful in Indian English.|Yes, there is no such word anywhere.|Yes, she means postpone.]
+q3 "Correct or not?" How does Wei Ling mean it? [as a quick, normal check|as an angry question|as a joke about Meera]
+q3 Why does the call go well? [Everyone checks meaning at once, without embarrassment.|Everyone speaks with the same accent.|Meera speaks most of the time.]
+l Sorry, did you say fifteen or fifty?|лучший вопрос созвона: два варианта, выбрать легко
+l It's half six in the morning here|half six в Британии – 6:30, а не 5:30
+d You're in the call from your own city. Join in and check one number.
+d Which words from your English might surprise a person from London?
+
+@C1.gram-hear
+g Живой разговор без сценария: соседи обсуждают собрание дома. Замечай то, чего нет в учебниках
+b Говоришь ли ты на своём языке законченными предложениями?
+a Jo|f|fast|47, быстро, перебивает сама себя
+a Phil|m|slow|52, сухо, с паузами
+m Jo: So, the meeting. Were you … did you go?
+m Phil: Popped in. Ten minutes. Couldn't face the rest.
+m Jo: You missed the best bit. So there's this bloke, right, from the ground floor, and he goes, "I've got a proposal." And I'm like, oh no. Here we go.
+m Phil: Not the one with the … what's it … the drone?
+m Jo: Him! Him with the drone. And he wants, get this, he wants to paint the stairs. Orange.
+m Phil: Orange.
+m Jo: Orange! And the thing is, right, nobody actually asked. Nobody said, why orange? They all just sort of … nodded.
+m Phil: As you do.
+m Jo: As you do. And that woman from number four, she's lovely, she is, but she'd agree with a lamp post, she said it'd be cheerful.
+m Phil: Did anyone, I mean, has he got the paint?
+m Jo: That's what I'm saying! He's already bought it. Twelve tins. It's in the bike room. So it's less of a proposal and more of a …
+m Phil: Threat.
+m Jo: Well, I wasn't going to say it. But yeah.
+m Phil: How much are we talking?
+m Jo: Dunno. Couple of hundred? Three? Could be more. He was a bit, you know, vague.
+m Phil: And you? What did you say?
+m Jo: Me? Nothing. Well. I may have said I liked it.
+m Phil: You didn't.
+m Jo: I panicked! Everyone was looking. If I'd have known it was going to a vote, I'd have … oh, stop laughing.
+m Phil: So, just so I've got this right. You, who can't stand orange …
+m Jo: Can't stand it.
+m Phil: … voted for orange. Because of the woman who'd agree with a lamp post.
+m Jo: When you put it like that.
+m Phil: There's a second meeting, isn't there? Thursday?
+m Jo: There is, yeah. Why, you going?
+m Phil: Might do. Got a tin of grey somewhere.
+v pop in=заглянуть на минутку
+v bloke=мужик, парень
+v get this=ты только послушай
+v nod=кивать
+v lamp post=фонарный столб
+v tin=банка
+v vague=туманный
+v dunno=не знаю (don't know)
+q1 What are they talking about? [a plan to paint the stairs orange|a neighbour who has moved out|a broken lamp post]
+q2 How long did Phil stay at the meeting? [about ten minutes|until the end|He didn't go.]
+q2 Where is the paint? [in the bike room|on the stairs|at number four]
+q2 What did Jo do in the vote? [She voted for orange.|She voted against it.|She left before the vote.]
+q2 When is the second meeting? [on Thursday|tonight|next month]
+q3 "And he goes, …" and "I'm like, …" What do these words do here? [They introduce what someone said or thought.|They describe walking and comparing.|They show that the speaker likes him.]
+q3 "It's less of a proposal and more of a …" Why "threat"? [He has already bought the paint.|He shouted at them.|He has a drone.]
+q3 What is Phil planning? [to offer a different colour|to sell his flat|to paint the bikes]
+l And the thing is, right, nobody actually asked.|right здесь ничего не спрашивает: слово держит внимание
+l Popped in. Ten minutes. Couldn't face the rest.|пропало I: в разговоре подлежащее часто опускают
+l If I'd have known it was going to a vote|в книге было бы If I'd known; в речи так говорят многие
+d Tell Jo's story twice: the way she did, and for a local newspaper.
+d Which of these spoken forms would you use? Which would you only understand?
+
+@C1.lecture2
+g Университетская лекция: как мы начали жить по часам. Отмечай, где мысль, а где отступление
+b Когда люди узнали, что опоздали на пять минут?
+a Lecturer|f|fast|55, живо, с отступлениями
+m Lecturer: Right, good afternoon. If you came in at two minutes past, don't apologise. By the end of the hour you'll have an excuse with footnotes.
+m Lecturer: My question today is a simple one. When did people start being late? I don't mean slow, or lazy. I mean late, by five minutes, and embarrassed about it. My argument, and I'll be defending it for the rest of the lecture, is that lateness was invented. It needed three things: a clock everyone could see, a time everyone shared, and somebody with an interest in making you care.
+m Lecturer: Let's take the clock first. For most of history, people in farming societies measured the day by tasks. You milked the cows, you brought in the hay, and the day was as long as the work and the light allowed. In winter the hours were short, and that wasn't a figure of speech: in many places the daylight was divided into twelve parts whatever the season, so that an hour in December really was shorter than an hour in June. Mechanical clocks began to appear in European towns from around the late thirteenth century. The early ones often had no hands at all. They rang. You didn't look at the time; it was announced to you.
+m Lecturer: Now, a digression, but an instructive one. Saint Augustine, writing around the year 400, says something like this: what is time? If nobody asks me, I know. If I want to explain it to someone, I don't. I find that enormously comforting. Sixteen centuries of philosophy, and most of us still feel exactly like that at the dentist's. End of digression.
+m Lecturer: The second ingredient: a shared time. Until the nineteenth century, every town had its own. When it was noon in London, it was about ten to twelve in Bristol, because the sun gets there later. Nobody minded. If your journey takes two days by coach, who's counting ten minutes? And then came the railway. A timetable is impossible if each station lives in its own private noon. In 1840 the Great Western Railway started running its trains on London time. Some towns resisted. There were public clocks with two minute hands, one for local time and one for the railway; there's one in Bristol to this day. It took until 1880 before Greenwich time became the legal time in Britain. In North America, the railway companies introduced their time zones on one Sunday in November 1883, and they did it without asking the government.
+m Lecturer: Think about what that means. You go to bed in one time and wake up in another, because a company has decided it's more convenient. And we got used to it so thoroughly that we now say "It is five o'clock", as if it were a fact about the universe.
+m Lecturer: While I'm here, one more digression, and then I'll behave. How did you find out the exact time, if you were a London watchmaker around 1900? You could buy it. A woman called Ruth Belville went to Greenwich, had her very accurate watch checked, and then walked round the city, letting her customers look at it for a fee. The watch was called Arnold. She was still doing it in the 1930s, when anyone could ring up a speaking clock. I tell you this partly because it's delightful, and partly because it makes my point: time had become something you could sell.
+m Lecturer: Which brings me to the third ingredient, and it's the one I care about most. Somebody has to make you care. In 1967 the historian E. P. Thompson published a famous essay on time and work. His claim, very roughly, was that the factory changed not only how long people worked but how they felt about time itself. Before, you were paid for the job. Now you were paid for the hour, and an hour you didn't work was an hour you had stolen. Language gives it away. We spend time, save it, waste it, invest it. Nobody in the hayfield wasted time. You could be idle, certainly. But idle is about you. Wasting is about money.
+m Lecturer: I should say that Thompson has had his critics, and they've got a point. Medieval monks lived by the bell. Merchants cared about punctuality long before there were any factories. And plenty of workers wanted watches and were proud of them; a watch was a sign that your time was worth something. So I wouldn't tell you that the factory owner invented lateness on his own. What I would say is that he made it expensive.
+m Lecturer: So where does that leave us? Three ingredients. The clock made time visible. The railway made it common. And wages made it matter. Take away any one of them, and lateness, in our sense, falls apart. There are still plenty of places where a meeting begins when the people are there, and I'd be careful about calling that a lack of something. It may be the presence of something else.
+m Lecturer: For next week, I'd like you to do a small experiment. Spend one day without looking at a clock. No phone, no watch. Write down every time you want to know the time, and, more importantly, why. I've done this with students for eleven years. Almost nobody makes it to lunch. But what they discover, nearly always, is that they rarely wanted to know the time. They wanted to know whether they were allowed to stop.
+m Lecturer: Questions? We've got, and I'm aware of the irony, exactly four minutes.
+v footnote=сноска
+v task=дело, задание
+v figure of speech=оборот речи
+v digression=отступление
+v instructive=поучительный
+v resist=сопротивляться
+v fee=плата
+v idle=праздный
+v punctuality=пунктуальность
+v wages=заработная плата
+q1 What is the lecturer's main argument? [Being late, as we know it, was created by history.|People have always worried about being late.|Clocks should be removed from public places.]
+q2 What are the three ingredients? [a visible clock, a shared time and a reason to care|the sun, the bell and the watch|farms, railways and universities]
+q2 Why did the railways need one time? [Timetables were impossible without it.|The government had ordered it.|Trains had become slower.]
+q2 What was special about some public clocks? [They had two minute hands.|They showed only the date.|They were called Arnold.]
+q2 What did Ruth Belville sell? [the exact time|watches|railway tickets]
+q2 What do Thompson's critics say? [People cared about time before factories.|Factories paid people for the job.|Nobody wanted a watch.]
+q3 Which of these is a digression? [Augustine's words about time|the railway timetable|paying people by the hour]
+q3 "Wasting is about money." What does she mean? [The word shows that we now see time as something with a price.|Clocks used to be so expensive that few people had them.|People who didn't work hard have always been poor.]
+q3 "They wanted to know whether they were allowed to stop." What does this suggest? [We use the clock to give ourselves permission.|Students don't like experiments.|Lunch is too late.]
+l Now, a digression, but an instructive one.|так лектор сам говорит: это не главное, но запомни
+l Which brings me to the third ingredient|which brings me to – мост к следующей части: здесь снова пиши
+d Draw the argument: one claim, three supports, one objection. Explain it to me.
+d Ask the lecturer one question that would make her stop and think.
+
+@C1.wrk-hear
+g Совет директоров. Слова вежливые, а идёт война. Поймай момент, когда всё решилось
+b Как на совещании сказать «нет», ни разу не произнеся этого слова?
+a Harriet|f|calm|60, председатель, сдержанно
+a Desmond|m|calm|57, финансы, иронично
+a Lucia|f|calm|44, новый директор, прямо
+a Owen|m|calm|63, основатель, тепло, упрямо
+m Harriet: Item three. The Northfield plant. Lucia, it's your paper.
+m Lucia: Thank you. I'll be brief. Northfield has lost money for five years. I'm proposing that we close it by next June and move production to the south.
+m Desmond: With respect, we've been here before.
+m Lucia: I'm aware of that. Four years ago the board asked for one more year. It's had four.
+m Desmond: I merely mention it.
+m Owen: May I? I opened Northfield. I know every machine in it, and quite a few of the grandchildren. I'm not going to pretend I'm neutral.
+m Harriet: Nobody would ask you to, Owen.
+m Owen: But I've read Lucia's paper twice, and it's a good paper. There's just one thing I couldn't find in it.
+m Lucia: Which is?
+m Owen: What it costs to close. Not the building. The two hundred people.
+m Lucia: It's in the appendix. Page 41.
+m Desmond: Ah, the appendix. Where the bodies are buried.
+m Lucia: Four point two million, if you'd like it said aloud. I put it there because it's an estimate, not because I was hiding it.
+m Desmond: I'm sure nobody was suggesting that.
+m Lucia: I think somebody just was.
+m Harriet: Shall we stay with the figures? Desmond, does four point two change your view?
+m Desmond: It's an interesting number. If I may put another one beside it: at the present rate, Northfield loses one point four a year. So closing it pays for itself in three years.
+m Lucia: [удивлённо] Yes. That's exactly my argument.
+m Desmond: I know. I said we'd been here before. I didn't say I'd enjoyed it.
+m Owen: [пауза] So you're with her.
+m Desmond: I'm with the arithmetic, old friend.
+m Owen: I see.
+m Harriet: Owen, is there a version of this you could live with?
+m Owen: Give them two years, not one. Train the young ones for the southern plant, pay the moves. And I'd like to be the one who tells them. Not a letter. Me.
+m Lucia: Eighteen months. And I'll come with you.
+m Owen: You don't have to do that.
+m Lucia: I know I don't.
+m Harriet: Then I think we have it. Closure within eighteen months, training and moves to be costed by Lucia and Desmond, together. Any objections? [пауза] Thank you. Item four, the Christmas party.
+m Desmond: Finally, something controversial.
+v plant=завод
+v board=совет директоров
+v merely=всего лишь
+v neutral=беспристрастный
+v appendix=приложение
+v estimate=оценка
+v pay for itself=окупиться
+v controversial=спорный
+q1 What does the board decide? [to close the plant within eighteen months|to keep the plant open|to wait for another year]
+q2 How much would it cost to close Northfield? [4.2 million|1.4 million|two hundred thousand]
+q2 Why is Owen not neutral? [He opened the plant himself.|He owns the southern plant.|He wrote the paper.]
+q2 What does Owen ask for? [more time, training and the right to tell people himself|a new report with more careful figures by next June|a new job for himself at the southern plant]
+q2 What does Lucia offer in the end? [to go with Owen|to resign|to write a letter to the workers]
+q3 Everyone expects Desmond to be against Lucia. When do we learn the truth? [when he says that closing pays for itself|when he says "with respect"|when he mentions the appendix]
+q3 "Where the bodies are buried." What does he suggest? [that unpleasant facts were hidden there|that the plant is unsafe|that he hasn't read the paper]
+q3 What makes Owen accept the decision? [Lucia listened, and the people will be treated decently.|He realises that he was wrong about the figures.|Harriet orders him to.]
+l With respect, we've been here before.|with respect редко про уважение: обычно дальше возражение, но здесь оно обманчиво
+l I'm sure nobody was suggesting that.|слова отрицают, а тон подтверждает
+d Write the honest version of the minutes: what each person really meant.
+d Close a school, a café or a team in this room. You're Owen.
+
+@C1.satire
+g Сатирические новости: голос серьёзный, содержание – нет. Где шутка, а где укол?
+b Чем смешна новость, прочитанная совершенно серьёзно?
+a Newsreader|m|calm|53, безупречно серьёзно
+a Reporter|f|fast|35, с места событий, взволнованно
+a Minister|m|calm|58, гладко, ни о чём
+m Newsreader: Good evening. The government has announced that it will hold a meeting to decide whether there have been too many meetings. The meeting, which is expected to last three days, will be followed by a series of smaller meetings.
+m Newsreader: The Minister for Efficiency explained the plan earlier today.
+m Minister: Let me be absolutely clear. Going forward, we are fully committed to moving in a direction. We've listened. We've heard what we've listened to. And we shall be setting up a committee to find out what it was.
+m Newsreader: In other news, a man in Leeds has finished a task he had planned to do. Neighbours described the scene as confusing. Our reporter is there.
+m Reporter: Thank you, George. Behind me is the shelf. It was bought in 2016, and it had been leaning against this wall ever since. At about eleven this morning, witnesses say, the man simply stood up and put it on the wall. His wife has asked for privacy at this difficult time.
+m Newsreader: Do we know why he did it?
+m Reporter: Experts are divided, George. Some believe he had run out of other things to avoid. A spokesman for the shelf industry has urged the public not to panic.
+m Newsreader: Shocking pictures. Business now. The phone company Orbit has introduced a new model. It is slightly thinner than the last one, which customers are now asked to be ashamed of.
+m Newsreader: Sport. Several men ran about for ninety minutes, and a city is in tears.
+m Newsreader: And finally, the weather. There will be some. Those of you who enjoy complaining should find plenty to do from about Thursday.
+m Newsreader: The main news again. There is to be a meeting. If you have been affected by anything in this programme, please hold a meeting. Good night.
+v going forward=в дальнейшем (канцелярское)
+v commit=взять обязательство
+v committee=комитет
+v lean=стоять прислонённым
+v privacy=покой, личное пространство
+v urge=настоятельно просить
+v be ashamed of=стыдиться
+v witness=очевидец
+q1 Why is this programme funny? [It treats nothing as if it were important news.|The newsreader keeps laughing at the reports.|The facts in it are shocking but true.]
+q2 What will the government hold a meeting about? [whether there are too many meetings|a shelf in Leeds|the weather]
+q2 What did the man in Leeds do? [He put up a shelf he'd had for years.|He sold the house he'd lived in for years.|He broke a shelf in front of his neighbours.]
+q2 What is new about the phone? [It's a little thinner.|It's cheaper.|It never breaks.]
+q2 What does the Minister actually promise? [nothing that means anything|fewer meetings|a new law]
+q3 "Moving in a direction." What is being laughed at? [official language that says nothing|the bad roads outside the capital|the way the Minister walks]
+q3 "Customers are now asked to be ashamed of" the old model. What does this attack? [the way companies push us to buy again|people who drop their phones|bad design]
+q3 "Several men ran about for ninety minutes, and a city is in tears." How is the joke made? [by describing football as if you'd never heard of it|by giving the wrong result of a famous match|by using words that only experts understand]
+l we are fully committed to moving in a direction|ждёшь слов the right direction, но прилагательного нет: в пустоте и шутка
+l There will be some.|пауза перед этой фразой делает всю работу
+d Read a news item about your morning with a completely serious face.
+d Is it nearly true? Which of these jokes hurts most, and whom?
+
+@C1.long-hear
+g Большое интервью в трёх частях: известная повариха, которая закрыла ресторан на вершине успеха. Для каждой части – свой вопрос
+b О чём знаменитый человек обычно не хочет говорить в интервью?
+a Interviewer|m|calm|45, мягко, но не отстаёт
+a Bianca|f|calm|61, итальянка, остроумно, уклончиво
+m Interviewer: Part one. Bianca Ferri, in 2014 people waited eight months for a table at your restaurant. In 2015 you closed it. Why?
+m Bianca: You start with the dessert! Usually people first ask about my grandmother.
+m Interviewer: Shall I ask about your grandmother?
+m Bianca: Please. She was a terrible cook. Everyone thinks there was some wonderful old lady with flour on her hands. She burned everything. I learned to cook in self-defence. At nine I was making dinner for six people, standing on a box of tomatoes.
+m Interviewer: And did you enjoy it?
+m Bianca: I enjoyed that they stopped talking when they ate. We were a loud family. Food was the only silence we had. I've sometimes thought that my whole career was an attempt to get twelve tables to shut up at the same time.
+m Interviewer: When did you know that you were good?
+m Bianca: I didn't. My husband knew. Carlo ran the front of the house. He could tell from the shoulders of the guests. He'd come into the kitchen and say, table five, shoulders down. That was our prize. Shoulders down.
+m Interviewer: Part two. Let's go back to 2015. You said at the time that you were tired.
+m Bianca: Everyone's tired. It's a very useful word. Nobody asks you a second question after it.
+m Interviewer: I'm asking you a second question.
+m Bianca: [смеётся] Yes, I noticed. Well, there are many reasons for closing a restaurant. The rent. The knees. Do you know what thirty years on a stone floor do to your knees?
+m Interviewer: You'd bought the building in 2010, so there was no rent.
+m Bianca: You've done your homework. That's rather unattractive in a man.
+m Interviewer: Some people wrote that it was because of the critics, because of the review in the spring.
+m Bianca: That review was perfectly fair. The fish was too salty. I salted it myself. In thirty years, I had never over-salted a fish. [пауза] May I have some more water?
+m Interviewer: Of course. What happened that evening?
+m Bianca: It was a Tuesday. Tuesdays are slow. You were asking about the critics. I like critics, you know. They're the only people who chew with attention.
+m Interviewer: Part three. These days you teach children to cook in a school canteen, three mornings a week. No tables, no waiting list.
+m Bianca: No salt, either. They're very strict about salt.
+m Interviewer: Do you miss it? The restaurant?
+m Bianca: I miss the noise before. Half past six, before we opened. Everyone's shouting, something's fallen, somebody's in love with the wrong waiter. And then the door. I miss the second before the door.
+m Interviewer: And Carlo stood at the door.
+m Bianca: He did, yes.
+m Interviewer: You said earlier that he could read shoulders.
+m Bianca: He could read everything. In the last year he couldn't always read the names on the list. He'd smile, and he'd take people to the wrong table with such charm that they thanked him. For a while it was funny. We made it funny. [пауза] And one Tuesday he came into the kitchen, and he looked at me, very politely, and asked if I'd been working there long.
+m Interviewer: I'm sorry.
+m Bianca: I said, no, I've only just started. Then I salted the fish.
+m Interviewer: You've never told this story.
+m Bianca: You never asked about my grandmother before. It's a trick, you see. You let me have the dessert last. [пауза] He comes to the school with me now. The children adore him. He asks them their names every single time, and every time he's delighted. Do you know how rare that is, for a child, that somebody's delighted by your name three times a week?
+m Interviewer: Shoulders down.
+m Bianca: Shoulders down. Exactly. Now turn that thing off and eat something.
+v in self-defence=в целях самозащиты
+v run the front of the house=руководить залом
+v shut up=замолчать
+v salty=пересоленный
+v chew=жевать
+v canteen=столовая
+v charm=обаяние
+v adore=обожать
+q1 What is the real reason why Bianca closed the restaurant? [Her husband was losing his memory.|A critic wrote a bad review.|The rent was too high.]
+q2 Part one: why did she start cooking? [Her grandmother cooked badly.|Her grandmother taught her.|She wanted to be famous.]
+q2 Part one: what did "shoulders down" mean? [The guests were relaxed and happy.|The guests were tired.|The waiters were working hard.]
+q2 Part two: how does the interviewer know that rent wasn't the reason? [She owned the building.|She told him earlier.|The restaurant was free.]
+q2 Part two: what was wrong with the fish? [It had too much salt.|It was cold.|It was burnt.]
+q2 Part three: what does Bianca do now? [She teaches children to cook.|She runs a smaller restaurant.|She writes reviews.]
+q3 Part two: how does she dodge the question about that evening? [She asks for water and goes back to the critics.|She says she can't remember.|She gets up and leaves.]
+q3 "I've only just started." Why did she answer like that? [She didn't want to frighten or correct him.|It was her first day.|She was angry with him.]
+q3 Why are the children good for Carlo, and he for them? [Meeting them again and again is a pleasure, not a problem.|They help him to remember everything about the restaurant.|They are learning to cook, and he is their teacher.]
+l Everyone's tired. It's a very useful word.|так уходят от ответа: согласиться и пошутить
+l I miss the second before the door.|конец фразы тихий, а в нём всё: дальше речь пойдёт о Карло
+d Listen to part two again. How many times does she dodge? How?
+d Interview me about something I'd rather not discuss. Be kind, but don't let go.

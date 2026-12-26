@@ -1,0 +1,275 @@
+A1.known|say|Слова, которые ты уже знаешь
+A1.class|say|Если я не понимаю
+A1.snd-long|sound|Ship или sheep
+A1.num|hear|Числа, возраст, цены
+A1.itis|rule|Мой город
+A1.jobs-a|say|Кто ты по профессии
+A1.form|read|Анкета и визитка
+A1.meet-hear|hear|Знакомство на слух
+A1.profile|write|Профиль о себе
+A1.snd-s|sound|Works, goes, washes
+A1.verbs|say|Двадцать главных глаголов
+A1.day-hear|hear|День незнакомца
+A1.dates|rule|Когда день рождения
+A1.joins|rule|И, но, потому что
+A1.table|read|Расписание
+A1.msg|write|Сообщение другу
+A1.rev1|review|Повторение: мой мир
+A1.menu|read|Меню
+A1.prices|hear|Цены на слух
+A1.signs|read|Таблички вокруг
+A1.way-hear|hear|Дорога на слух
+A1.snd-can|sound|Can или can’t на слух
+A1.photo|say|Что на фото
+A1.rev2|review|Повторение: день в городе
+A1.snd-ed|sound|Worked, played, wanted
+A1.irr2|rule|Ещё двадцать глаголов
+A1.story-read|read|Первый рассказ
+A1.ago|rule|Когда это было
+A1.station|hear|Объявления на вокзале
+A1.card|write|Открытка из поездки
+A1.askhelp|say|Просьба о помощи
+A1.rev3|review|Повторение: вчера и сегодня
+A1.gift|say|Подарок
+A1.book|say|Забронировать номер
+A1.need-help|say|Экстренный случай
+A1.order|read|Заказ в приложении
+A1.dialog|hear|Разговор целиком
+A1.aboutme|write|Письмо о себе
+A1.smalltalk1|say|Пять минут без остановки
+A1.rev4|review|Повторение: мои слабые места
+A1.talk-a1|check|Разговор на итог A1
+A2.start|review|Разминка: что уже получается
+A2.looks|rule|Выглядит вкусно
+A2.who-hear|hear|Кто есть кто на вечеринке
+A2.hello-mail|write|Письмо новому знакомому
+A2.snd-was|sound|Как звучат was и were
+A2.short-read|read|Рассказ на одну страницу
+A2.shall|rule|Давай я помогу
+A2.plan-write|write|Приглашение и ответ
+A2.forecast|hear|Прогноз и новости дня
+A2.the-geo|rule|Страны, реки, улицы
+A2.reviews|read|Отзывы путешественников
+A2.announce|hear|Громкая связь
+A2.other|rule|Ещё один, другой, остальные
+A2.cafe-hear|hear|Проблема в ресторане
+A2.rev-w|write|Короткий отзыв
+A2.snd-schwa|sound|Самый частый звук
+A2.ads-read|read|Объявления о жилье
+A2.rev-a|review|Повторение: рассказать, договориться, сравнить
+A2.been-gone|rule|Он уехал или вернулся
+A2.snd-ive|sound|I’ve, he’s, we’ve
+A2.film-w|write|Отзыв о фильме
+A2.pharm|read|Аптека и инструкции
+A2.life-hear|hear|Интервью о жизни
+A2.keep-touch|say|Старые друзья
+A2.rev-p|review|Повторение: опыт и прошлое
+A2.rules-read|read|Правила общежития и офиса
+A2.advice-w|write|Письмо с советом
+A2.give-me|rule|Дай мне, расскажи ей
+A2.jobad|read|Вакансия
+A2.museum|hear|Аудиогид
+A2.desc-w|write|Опиши предмет
+A2.trade|say|Продать и купить
+A2.ed-ing|rule|Скучно или скучный
+A2.because|rule|Из-за дождя, поэтому
+A2.snd-link|sound|Слова сливаются
+A2.old-read|read|Сто лет назад
+A2.healthy|say|Здоровые привычки
+A2.rev-c|review|Повторение: правила, вещи, привычки
+A2.know-wh|rule|Я знаю, где это
+A2.voice|hear|Голосовые сообщения
+A2.bank|say|Банк и почта
+A2.luck|say|Что бы ты сделал?
+A2.problem|say|Решить проблему по телефону
+A2.event|say|Готовим праздник
+A2.long-read|read|Первая адаптированная книга
+A2.dialog2|hear|Спор двух друзей
+A2.story-w|write|История на 100 слов
+A2.rev-d|review|Повторение: мои слабые места
+A2.talk-a2|check|Разговор на итог A2
+B1.snd-stress|sound|Слово, которое слышно
+B1.talk-hear|hear|Как ты справляешься
+B1.by-until|rule|До пяти или к пяти
+B1.story-r|read|Рассказ с секретом
+B1.was-going|rule|Собирались, но…
+B1.plan-hear|hear|Планы коллег
+B1.cond-w|write|Письмо другу с выбором
+B1.rev-b1a|review|Повторение: опыт, истории, планы, условия
+B1.better|rule|Лучше бы тебе поспешить
+B1.form-read|read|Инструкция и гарантия
+B1.factory|hear|Репортаж о заводе
+B1.facts-r|read|Статья о мире
+B1.make-let|rule|Заставили или разрешили
+B1.cv|write|Резюме и письмо
+B1.phr-work|rule|Ещё двадцать фразовых
+B1.snd-phr|sound|Ударение в turn OFF
+B1.snd-inton|sound|Голос говорит больше слов
+B1.portrait|write|Портрет человека
+B1.fillers|say|Не молчи: слова-помощники
+B1.radio|hear|Разговор на радио
+B1.crime-hear|hear|Свидетели
+B1.sorry-w|write|Письмо с извинением
+B1.as-like|rule|Как учитель или в роли учителя
+B1.rev-b1b|review|Повторение: слова, правила, догадки
+B1.little|rule|Мало или немного
+B1.selves|rule|Себя, друг друга, один
+B1.still|rule|Ещё, уже, даже, только
+B1.w-order|rule|Порядок слов до конца
+B1.noun-noun|rule|Остановка автобуса и чашка чая
+B1.in-at-on|rule|В, на, у: где именно
+B1.uncount1|rule|Информация и советы
+B1.snd-weak|sound|Быстрая речь: слабые слова
+B1.rent|say|Снять квартиру
+B1.papers|say|Документы и учреждения
+B1.neighbours|say|Соседи
+B1.doctor-hear|hear|Врач говорит быстро
+B1.kids|say|Школа и дети
+B1.contract-r|read|Письма от компаний
+B1.first-year|say|Первый год на новом месте
+B1.firstday|say|Первый день в команде
+B1.update|say|Коротко о ходе работы
+B1.mail-chain|read|Рабочая переписка
+B1.mail-w|write|Письмо, на которое ответят
+B1.customer|say|Клиент недоволен
+B1.call-hear|hear|Созвон
+B1.feedback|say|Похвалить и поправить
+B1.car|say|Машина напрокат
+B1.trouble|say|Когда всё пошло не так
+B1.locals|say|Разговор с местными
+B1.guide-r|read|Путеводитель и блог
+B1.tour-hear|hear|Экскурсия вживую
+B1.trip-w|write|Заметка о поездке
+B1.rev-b1c|review|Повторение: день в чужом городе
+B1.long-talk|say|Две минуты на одну тему
+B1.article-r|read|Статья с мнением
+B1.series|hear|Сцена из сериала
+B1.story-w1|write|Рассказ на 150 слов
+B1.project-b1|say|Мой проект
+B1.rev-b1d|review|Повторение: мои слабые места
+B1.talk-b1|check|Разговор на итог B1
+B2.snd-prom|sound|Одно слово громче
+B2.profile-r|read|Портрет в журнале
+B2.snd-chunk|sound|Паузы там, где смысл
+B2.story-w2|write|Рассказ на конкурс
+B2.fut-hear|hear|Лекция о будущем городов
+B2.forecast-w|write|Прогноз на одну страницу
+B2.whether|rule|Хоть так, хоть иначе
+B2.dilemma-hear|hear|Моральный выбор
+B2.allowed|rule|Можно было, но не вышло
+B2.photo-talk|say|Сравнить две картинки
+B2.news-read|read|Одна новость, два издания
+B2.complaint-w|write|Жалоба, на которую ответят
+B2.that-cl|rule|Глаголы мнения и убеждения
+B2.meeting-hear|hear|Протокол встречи
+B2.the-moment|rule|Как только, стоит лишь
+B2.essay-pc|write|Эссе «за и против»
+B2.agree-sv|rule|Единственное или множественное
+B2.chart-w|write|Описать график
+B2.colloc2|say|Слова, которые дружат
+B2.style-r|read|Один факт, три стиля
+B2.qa|say|Вопросы после выступления
+B2.debate-hear|hear|Дебаты в эфире
+B2.snd-elide|sound|Куда исчезают звуки
+B2.film-hear|hear|Сцена без субтитров
+B2.it-is|rule|Нет смысла, стоит, бесполезно
+B2.whatever|rule|Что бы, где бы, как бы
+B2.seem|rule|Кажется, судя по всему
+B2.substitute|rule|Думаю, что да
+B2.noun-prep|rule|Причина чего, рост в чём
+B2.get-make|rule|Уговорить, заставить, добиться
+B2.even-though2|rule|Даже, лишь, именно
+B2.rev-b2a|review|Повторение: детектив из грамматики
+B2.lecture|hear|Лекция и конспект
+B2.text-read|read|Научно-популярная статья
+B2.summary-w|write|Краткое изложение
+B2.seminar|say|Семинар
+B2.statement|write|Мотивационное письмо
+B2.present2|say|Презентация исследования
+B2.mistakes|write|Редактор своего текста
+B2.exam-b2|say|Говорение на экзамене
+B2.network2|say|Разговор, который запомнят
+B2.email-diff|write|Трудное письмо
+B2.conflict|say|Конфликт в команде
+B2.hire|say|По другую сторону стола
+B2.report-w|write|Короткий отчёт
+B2.money-talk|say|Просьба о повышении
+B2.client-hear|hear|Звонок клиента
+B2.remote|say|Удалённая команда
+B2.family2|say|Семья сегодня
+B2.foodculture|say|Еда как культура
+B2.money2|say|Деньги и счастье
+B2.tech2|say|Технологии в нашей жизни
+B2.health2|say|Тело и голова
+B2.travel2|say|Турист или путешественник
+B2.luck2|say|Удача и случай
+B2.book-club|read|Книжный клуб
+B2.impromptu|say|Речь без подготовки
+B2.article-w|write|Статья для журнала
+B2.panel|say|Панельная дискуссия
+B2.doc-hear|hear|Документальный фильм
+B2.project-b2|say|Большой проект
+B2.rev-b2b|review|Повторение: мои слабые места
+B2.talk-b2|check|Разговор на итог B2
+C1.adv-place|rule|Одно наречие, три места
+C1.essay-r|read|Эссе знаменитого автора
+C1.snd-rhet|sound|Ритм убеждения
+C1.speech-an|hear|Разбор великой речи
+C1.suppose|rule|Представим на минуту
+C1.ethics-w|write|Колонка с позицией
+C1.data-c|write|Комментарий к данным
+C1.sceptic|hear|Подкаст скептика
+C1.complement|rule|Считать, назвать, оставить
+C1.med-read|read|Статья о здоровье
+C1.cohesion|rule|Старое – новое
+C1.punct|write|Знаки, которые меняют смысл
+C1.np-expand|rule|Больше смысла в одной фразе
+C1.compare2|rule|Сравнение с характером
+C1.metaphor|say|Время – деньги
+C1.poem|read|Песня и стихотворение
+C1.snd-att|sound|Сомнение, ирония, тепло
+C1.world-e|hear|Английский мира
+C1.memo|write|Записка руководству
+C1.contract|read|Договор простым языком
+C1.fallacy|say|Ловушки в аргументах
+C1.sources|read|Три источника, одна мысль
+C1.prep-high|rule|Предлоги высокого полёта
+C1.edit2|write|Второй черновик
+C1.it-obj|rule|То, что ты пришёл, важно
+C1.rep-noun|rule|Его обещание, их отказ
+C1.except|rule|За исключением
+C1.past-fut|rule|Тогда ещё не знали
+C1.as-though|rule|Как бы он ни старался
+C1.tense-mix|rule|Время как приём
+C1.rev-c1a|review|Повторение: письмо редактору
+C1.gram-hear|hear|Грамматика на полной скорости
+C1.define|write|Определить понятие
+C1.lit|write|Обзор источников
+C1.abstract|write|Аннотация на 200 слов
+C1.conf|say|Выступление на конференции
+C1.poster|say|Две минуты у стенда
+C1.peer|write|Отзыв на чужую работу
+C1.lecture2|hear|Лекция в университете
+C1.proposal|write|Заявка на проект
+C1.nego2|say|Переговоры между культурами
+C1.media-int|say|Интервью журналисту
+C1.facil|say|Вести сложную группу
+C1.mentor|say|Наставник
+C1.teach|say|Научить другого
+C1.badnews|say|Плохие цифры
+C1.wrk-hear|hear|Совет директоров
+C1.personal|write|Личная история бренда
+C1.mind|say|Как мы думаем
+C1.archi|say|Город, дом, пространство
+C1.novel|read|Роман в оригинале
+C1.bookrev|write|Рецензия на книгу
+C1.justice2|say|Что такое справедливо
+C1.satire|hear|Сатира и новости
+C1.future-hum|say|Человек через сто лет
+C1.long-hear|hear|Час живой беседы
+C1.profile-w|write|Очерк о человеке
+C1.mediate|say|Посредник
+C1.master|say|Мастерская: твой мир
+C1.rev-c1b|review|Повторение: мои слабые места
+C1.final|say|Большой проект
+C1.talk-c1|check|Разговор на итог C1

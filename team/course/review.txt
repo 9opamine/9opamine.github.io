@@ -1,0 +1,284 @@
+# Материал уроков повторения. k – уроки того же уровня (или с уровнем: A1.be), из которых берутся слабые места (задания есть в банке; * – весь уровень и заметки ученика),
+# g – ситуация, s – что происходит|первая реплика Рэя, x – неожиданность|реплика, f – последний вопрос о себе. После каждой реплики – перевод со знаком =.
+
+@A1.rev1
+k be be-not be-q wh this my poss adj ps ps-s ps-not ps-q time dates freq joins
+g Долгая дорога в поезде и разговорчивый сосед
+s Знакомство: имя, город, работа|Hi! Is this seat free? I'm Ray. What's your name?
+= Привет! Здесь свободно? Я Рэй. Как тебя зовут?
+s Сосед показывает семейное фото и просит рассказать о твоей семье|This is my brother. Do you have brothers or sisters?
+= Это мой брат. А у тебя есть братья или сёстры?
+s Обычный день и неделя|What time do you get up on Mondays?
+= Во сколько ты встаёшь по понедельникам?
+s Выходные: что ты делаешь и как часто|What do you usually do on Saturdays?
+= Что ты обычно делаешь по субботам?
+x Чья это сумка на полке?|Oh, whose bag is this? Is it yours?
+= Ой, а чья это сумка? Твоя?
+f What's your favourite day of the week, and why?
+= Какой твой любимый день недели и почему?
+
+@A1.rev2
+k some much would there place imper can like-ing obj have pc pc-q ps-pc
+g Первый день в незнакомом городе: от вокзала до ужина
+s Вокзал: спроси, как пройти к отелю|Hello! Are you lost? Can I help you?
+= Здравствуйте! Вы заблудились? Вам помочь?
+s Отель: что есть в номере|Welcome! This is your room. Do you have any questions?
+= Добро пожаловать! Это ваш номер. Есть вопросы?
+s Рынок: купи фрукты и спроси о количестве|Good afternoon! What would you like?
+= Добрый день! Что желаете?
+s Звонок друга: где ты и что делаешь прямо сейчас|Hi! Where are you? What are you doing?
+= Привет! Где ты? Что делаешь?
+s Ужин в кафе|Good evening! Are you ready to order?
+= Добрый вечер! Готовы сделать заказ?
+x В номере нет полотенец|Is everything OK with your room?
+= У вас в номере всё в порядке?
+f What do you like doing in a new city?
+= Что тебе нравится делать в новом городе?
+
+@A1.rev3
+k ps ps-s ps-q freq was past irr past-q irr2 ago
+g Гость из другой страны расспрашивает об обычной жизни и о прошлой неделе
+s Обычные вечера|What do you usually do in the evening?
+= Что ты обычно делаешь по вечерам?
+s Вчерашний вечер|And yesterday? What did you do yesterday evening?
+= А вчера? Что было вчера вечером?
+s Поездка, которая запомнилась|Tell me about a trip. Where did you go?
+= Расскажи о поездке. Куда она была?
+s Человек из прошлого: друг детства или учитель|Who was your best friend at school?
+= Кто был твоим лучшим другом в школе?
+x Гость всё перепутал|So you go to the sea every day, right?
+= Значит, ты каждый день ездишь на море, да?
+f What was your best day last month?
+= Какой день прошлого месяца был лучшим?
+
+@A1.rev4
+k *
+g Ситуация, которая пугает тебя в английском больше всего: выбор за тобой
+s Выбери ситуацию: звонок, магазин, врач, дорога или знакомство|What is difficult for you in English? A phone call? A shop?
+= Что для тебя трудно в английском? Звонок? Магазин?
+s Первый раз – медленно и с подсказками|OK, let's try. I'll speak slowly.
+= Хорошо, давай попробуем. Я буду говорить медленно.
+s Второй раз – с другими словами|Good. Now let's do it again. Are you ready?
+= Хорошо. Теперь ещё раз. Начинаем?
+s Поменяйтесь ролями: теперь спрашиваешь ты|Now you ask, and I answer.
+= Теперь ты спрашиваешь, а я отвечаю.
+x Рэй говорит слишком быстро: останови его|Sorry, was that too fast?
+= Извини, слишком быстро?
+f What can you do in English now that was difficult before?
+= Что ты теперь умеешь по-английски, а раньше было трудно?
+
+@A2.start
+k A1.be A1.ps A1.ps-q A1.freq A1.much A1.was A1.irr A1.past-q A1.going A1.comp
+g Живой разговор о том, что уже получается
+s Кто ты и чем живёшь|Nice to meet you again! What's new in your life?
+= Рад новой встрече! Что нового в твоей жизни?
+s Прошлая неделя|What did you do last weekend?
+= Чем были заняты твои прошлые выходные?
+s Планы на месяц|What are you going to do next month?
+= Что ты собираешься делать в следующем месяце?
+s Сравнение: твой город и другой|Which is better for you, a big city or a small town? Why?
+= Что для тебя лучше: большой город или маленький? Почему?
+x Теперь три вопроса задаёшь ты|Your turn! Ask me three questions.
+= Твоя очередь! Задай мне три вопроса.
+f What do you want to talk about in English this year?
+= О чём ты хочешь говорить по-английски в этом году?
+
+@A2.rev-a
+k pres look past past-did past-cont past-both plans will pred cond1 quant enough other some-one comp super adv
+g Вы с другом выбираете квартиру на двоих
+s Рассказ: что случилось на прошлой неделе|You look tired! What happened last week?
+= У тебя усталый вид! Что случилось на прошлой неделе?
+s План: когда идёте смотреть квартиры|When are you free to see the flats?
+= Когда у тебя есть время посмотреть квартиры?
+s Выбор: дешёвая далеко или дорогая в центре|This one is cheaper, but look at the kitchen. What do you think?
+= Эта дешевле, но взгляни на кухню. Что думаешь?
+s Решение: что будет, если…|What will we do if the noise is terrible?
+= Что будем делать, если шум окажется ужасным?
+x Хозяин звонит: дешёвую уже сняли|Bad news. Somebody took the cheap flat this morning!
+= Плохие новости. Сегодня утром кто-то снял дешёвую квартиру!
+f What is the most important thing for you in a home?
+= Что для тебя самое важное в доме?
+
+@A2.rev-p
+k perf yet been-gone past past-both perf-past since pres
+g Друг уезжал на год и всё пропустил
+s Что изменилось за год|I'm back! What have I missed?
+= Я вернулся! Что нового без меня?
+s Что ты делаешь с давних пор|Do you still live in the same place? How long have you lived there?
+= Ты всё ещё живёшь там же? Сколько ты уже там живёшь?
+s Одно событие подробно: когда, где, как|Really? When did it happen?
+= Правда? Когда это случилось?
+s Общий знакомый: что с ним сейчас|And how's Kate? Have you seen her?
+= А как Кейт? Вы виделись?
+x Друг помнит всё не так|Wait, didn't you move to Spain two years ago?
+= Погоди, а разве два года назад у тебя не было переезда в Испанию?
+f What have you never done but would love to try?
+= Чего ещё не было в твоей жизни, но очень хочется попробовать?
+
+@A2.rev-c
+k must should could might to-do doing phrasal give-me who-which passive used because
+g Экскурсия по месту, которое сильно изменилось
+s Что здесь было раньше|What did this place use to be?
+= Что здесь было раньше?
+s Кто и когда это построил|When was it built? Who was it built for?
+= Когда это построили? Для кого?
+s Правила для гостей|Can I take photos here? What do I have to know?
+= Здесь можно фотографировать? Что мне надо знать?
+s Подарок в магазине: выбери и объясни|I want to give something to my sister. What should I buy?
+= Хочу подарить что-нибудь сестре. Что мне купить?
+x Гость потерял билет|Oh no, I can't find my ticket. What should I do?
+= Ой, не могу найти билет. Что мне делать?
+f What place in your city has changed the most?
+= Какое место в твоём городе изменилось больше всего?
+
+@A2.rev-d
+k *
+g Ты учишь Рэя: объясни ему одно правило
+s Выбери правило, которое раньше не давалось|Today you're the teacher. What are you going to teach me?
+= Сегодня учишь ты. Чему ты меня научишь?
+s Объясни и дай два примера|Can you give me an example?
+= Можешь привести пример?
+s Рэй ошибается нарочно: поправь его|Let me try. Is this right?
+= Дай я попробую. Так правильно?
+s Трудная ситуация уровня ещё раз|Now let's go back to the situation that was hard for you.
+= А теперь вернёмся к ситуации, которая была для тебя трудной.
+x Рэй просит объяснить проще|Sorry, I still don't understand. Can you say it another way?
+= Извини, я всё ещё не понимаю. Можешь сказать иначе?
+f What helped you most in the last months?
+= Что больше всего помогло тебе в последние месяцы?
+
+@B1.rev-b1a
+k perf-cont perf-two perf-past past-perf habit future when fut-cont likely was-going cond1 cond2 cond12 wish
+g Биограф пишет о тебе книгу
+s Чем ты живёшь в последнее время|So, what have you been doing lately?
+= Ну, чем ты живёшь в последнее время?
+s Первый поворот: что было до него|Let's go back. What had happened before you made that decision?
+= Вернёмся назад. Что произошло до того, как решение было принято?
+s Планы, которые не сбылись|Was there something you were going to do but didn't?
+= Были ли у тебя планы, которые так и не сбылись?
+s Что дальше|Where will you be living in five years, do you think?
+= Как думаешь, где ты будешь жить через пять лет?
+s Одна вещь, которую хочется изменить|If you could change one thing about your life now, what would it be?
+= Если бы можно было изменить в твоей жизни что-то одно, что бы это было?
+x Биограф приукрашивает|I'll write that you were a hero that day. Is that what happened?
+= Я напишу, что в тот день это был подвиг. Всё так и было?
+f What would you like the title of the book to be?
+= Какое название ты хочешь дать этой книге?
+
+@B1.rev-b1b
+k oblige able deduct better passive passive-mod reported rep-q rep-to make-let ger-inf adj-to rel so-such should-have link
+g Во дворе третий месяц не работает фонарь: выясни, почему
+s Житель жалуется|It's been dark here for three months! Somebody must know why.
+= Здесь темно уже три месяца! Кто-то же должен знать почему.
+s Журналист спрашивает, что тебе сказали|What did the residents tell you? What did they ask for?
+= Что вам сказали жители? О чём просили?
+s Чиновник обещает всё и сразу|Don't worry. It will be done very soon. What else do you need?
+= Не волнуйтесь. Всё сделают очень скоро. Что ещё вам нужно?
+s Собрание: предложи решение и убеди всех|So what should be done, and who should do it?
+= Так что нужно сделать и кто должен это сделать?
+x Нашлось письмо: о фонаре сообщали ещё весной|Look at this. It was reported in March!
+= Посмотрите. Об этом сообщили в марте!
+f What problem near your home should be solved first?
+= Какую проблему рядом с твоим домом надо решить первой?
+
+@B1.rev-b1c
+k in-at-on still both tags indirect rent papers trouble locals
+g Один день в чужом городе, и всё идёт не по плану
+s Аэропорт: чемодан не прилетел|Good morning. How can I help you?
+= Доброе утро. Чем могу помочь?
+s Квартира: ключ не подходит|Hi, this is the owner. Is everything all right?
+= Здравствуйте, это хозяин квартиры. Всё в порядке?
+s Обед: принесли не то|Here you are. Enjoy your meal!
+= Вот ваш заказ. Приятного аппетита!
+s Новое знакомство на автобусной остановке|Excuse me, do you know if this bus goes to the old town?
+= Простите, вы не знаете, идёт ли этот автобус в старый город?
+s Вечер: расскажи другу, как прошёл день|So how was your first day? Tell me everything!
+= Ну, как прошёл первый день? Рассказывай всё!
+x Чемодан нашли, но в другой гостинице|We've got good news and bad news about your suitcase.
+= О вашем чемодане есть хорошая новость и плохая.
+f What's the worst thing that has ever happened to you on a trip?
+= Что самое плохое случалось с тобой в поездке?
+
+@B1.rev-b1d
+k *
+g Рэй говорит твоими старыми ошибками, а ты его поправляешь
+s Десять твоих старых фраз: найди ошибку в каждой|I'll say some sentences. Stop me when something is wrong.
+= Я скажу несколько фраз. Останови меня, когда что-то не так.
+s Те же правила в новой истории|Now tell me something new, and use the same rule.
+= Теперь расскажи что-нибудь новое с тем же правилом.
+s Забытые слова в разговоре|Let's talk about something else. Try to use three of these words.
+= Поговорим о другом. Постарайся вставить три из этих слов.
+s Тема, которая раньше была трудной|Which topic was the hardest for you? Let's try it once more.
+= Какая тема была для тебя самой трудной? Попробуем ещё раз.
+x Среди фраз есть одна без ошибки|Are you sure this one is wrong?
+= Точно ли в этой фразе есть ошибка?
+f Which mistake are you happy to say goodbye to?
+= С какой ошибкой ты с радостью прощаешься?
+
+@B2.rev-b2a
+k narr had-been fut-perf fut-long cond3 mixed must-have neednt passive said-to have-done rep-verbs reported contrast part what-i
+g Из музея пропала картина. Документы у Рэя, расспроси его
+s Что известно к утру|The painting was gone by eight. What do you want to know first?
+= К восьми картина исчезла. Что ты хочешь узнать первым?
+s Показания охранника|I was told that the alarm had been switched off. What do you make of that?
+= Мне сказали, что сигнализация была отключена. Что ты об этом думаешь?
+s Версии: кто мог, а кто не мог этого сделать|Do you think the director could have done it?
+= Как думаешь, мог ли это сделать директор?
+s Что было бы, если бы…|If the camera had been working, what would we have seen?
+= Если бы камера работала, что бы мы увидели?
+s Отчёт: что произошло на самом деле|The press is waiting. What are you going to tell them?
+= Журналисты ждут. Что ты им скажешь?
+x Картину никто не крал: её отдали на реставрацию|There's one letter I forgot to show you.
+= Есть одно письмо, которое я забыл тебе показать.
+f Have you ever solved a mystery in your own life?
+= Случалось ли тебе разгадать тайну в собственной жизни?
+
+@B2.rev-b2b
+k *
+g Экзаменатор – ты, а Рэй сдаёт экзамен и делает твои ошибки
+s Задай Рэю три вопроса из экзамена|Good morning. I'm a bit nervous. Shall we begin?
+= Доброе утро. Я немного волнуюсь. Начнём?
+s Слушай ответ и отметь ошибки|I tend to overuse the word interesting. It's a very interesting problem, really.
+= Я злоупотребляю словом interesting. Это очень интересная проблема, правда.
+s Объясни, что исправить в первую очередь|So how did I do? Be honest.
+= Ну как я справился? Только честно.
+s Поменяйтесь местами: та же тема, теперь отвечаешь ты|Your turn. Same question, two minutes.
+= Твоя очередь. Тот же вопрос, две минуты.
+x Рэй спорит с оценкой|I don't think that was a mistake. Are you sure?
+= По-моему, это не ошибка. Ты точно знаешь?
+f Which word do you use too often, and what could you say instead?
+= Какое слово у тебя звучит слишком часто и чем его заменить?
+
+@C1.rev-c1a
+k inversion cleft front unreal no-if hedge distance nominal relative style impersonal subj
+g Письмо в газету и редактор, который вычёркивает всё лишнее
+s О чём письмо и зачем его писать|I've got space for one letter tomorrow. Why should it be yours?
+= На завтра у меня есть место для одного письма. Почему это должно быть твоё?
+s Первая фраза|Read me your first sentence. Would you go on reading?
+= Прочитай мне первую фразу. Тебе захотелось бы читать дальше?
+s Каждое украшение надо защитить|You've used an inversion here. What does it do for you?
+= Здесь у тебя инверсия. Что она тебе даёт?
+s Возражение читателя|A reader writes: this is pure exaggeration. What do you say?
+= Читатель пишет: это чистое преувеличение. Что скажешь?
+s Последняя версия вслух|Right. Read me the final version, slowly.
+= Хорошо. Прочитай мне последнюю версию, медленно.
+x Места стало вдвое меньше|Bad news: an advert has come in. You've got half the space.
+= Плохие новости: пришла реклама. Места осталось вдвое меньше.
+f What issue would make you write to a newspaper?
+= Какая проблема заставит тебя написать в газету?
+
+@C1.rev-c1b
+k *
+g Послушай себя со стороны, как тренер
+s Твоя старая фраза или запись: что в ней изменилось бы сейчас|Here's something you said a while ago. How would you put it today?
+= Вот твоя давняя фраза. Как это сказать сейчас?
+s Слабое место медленно, потом быстро|Let's take it slowly first. Then I'll push you.
+= Сначала медленно. Потом я тебя подгоню.
+s Под давлением: спор, в котором нет времени думать|I completely disagree with you. Convince me in one minute.
+= Я с тобой совершенно не согласен. Убеди меня за минуту.
+s Чужой для тебя регистр: слишком официальный или слишком простой|Now say the same thing to your best friend.
+= Теперь скажи то же самое лучшему другу.
+x Рэй говорит твоими любимыми словами|I think that sentence belongs to you. What would you change?
+= По-моему, эта фраза – твоя. Что в ней стоит изменить?
+f Which old habit in your English has a certain charm?
+= Какая старая привычка в твоём английском по-своему хороша?

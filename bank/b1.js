@@ -868,4 +868,325 @@ As you can [see|look|watch] in this picture, the garden is very small.=Как в
 Thanks for [listening|listen|to listen]. Any questions?=Спасибо, что слушали. Есть вопросы?
 That's a good question. I'll [answer|answer to|reply] it in a minute.=Хороший вопрос. Отвечу на него через минуту.
 It took me a month [to finish|finishing|for finish] it.=На это ушёл месяц.
-Next year we're planning [to open|opening|open] a small shop.=В следующем году мы планируем открыть маленький магазин.`);
+Next year we're planning [to open|opening|open] a small shop.=В следующем году мы планируем открыть маленький магазин.
+@cond-w
+! Совет в письме: If I were you, I'd … После if нет will и would, а после should нет to.
+If I [were|am|will be] you, I'd wait a week before saying yes.=На твоём месте лучше неделю подождать, а потом соглашаться.
+I can see [why you can't decide|why can't you decide|why you not decide].=Понимаю, почему тебе трудно решить.
+If you [stay|will stay|would stay], you'll keep your friends close.=Если останешься, друзья будут рядом.
+[On the other hand|From other side|In other hand], moving is expensive.=С другой стороны, переезд стоит дорого.
+I think you [should ask|should to ask|should asking] for more time.=Думаю, стоит попросить ещё времени.
+[Whatever|What|That] you decide, I'm on your side.=Что бы ты ни решил, я на твоей стороне.
+You might [regret|regretting|to regret] it later.=Позже ты можешь об этом пожалеть.
+Have you thought about [renting|rent|to rent] a room there first?=Может, сначала снять там комнату?
+@rev-b1a
+! С начала и до сих пор – have done. Раньше другого прошлого – had done. Мечта – if I had, I would.
+I [have lived|live|am living] in this flat since 2019.=В этой квартире я живу с 2019 года.
+When we got to the station, the train [had left|has left|leaves].=Когда мы добрались до вокзала, поезд уже ушёл.
+If we [had|would have|will have] more free time, we'd learn to draw.=Будь у нас больше времени, мы бы учились рисовать.
+This time tomorrow we [will be flying|will flying|are fly] over the sea.=Завтра в это время мы будем лететь над морем.
+She [has been learning|is learning|learns] Spanish for two years.=Она учит испанский уже два года.
+We were [going to|go to|going] call you, but the phone died.=Мы собирались тебе позвонить, но телефон сел.
+I wish I [lived|live|will live] closer to the sea.=Жаль, что я живу так далеко от моря.
+Call me when you [get|will get|would get] home.=Позвони мне, когда доберёшься домой.
+@cv
+! Результат начинается с глагола: organised, planned, sold. Работал кем-то – worked as a manager.
+I worked [as a|like a|how a] manager for three years.=За плечами у меня три года работы менеджером.
+I [have worked|work|am working] in sales since 2020.=В продажах я работаю с 2020 года.
+I am good [at|in|on] solving problems quickly.=Я хорошо и быстро решаю проблемы.
+Last year we cut our costs [by|on|at] ten per cent.=В прошлом году мы сократили расходы на десять процентов.
+I am writing [about|for|over] the job of event assistant.=Пишу по поводу вакансии помощника по мероприятиям.
+I have [attached|attach|attaching] my CV to this email.=Моё резюме – во вложении к этому письму.
+I was [responsible for|responsible of|response for] a team of six.=В моём подчинении была команда из шести человек.
+I would be happy [to meet|meeting|meet] you in person.=С удовольствием встречусь с вами лично.
+@portrait
+! Не «хороший человек», а поступок. She's the kind of person who … – она из тех, кто …
+She's the kind of person [who|which|whose] never gives up.=Она из тех, кто никогда не сдаётся.
+He's very [good-natured|good-nature|well-natured]. He never gets angry.=Он очень добродушный. Он никогда не злится.
+She always [wears|puts|dresses] a blue apron in the kitchen.=На кухне она всегда носит синий фартук.
+He has such [a loud|loud a|loud] laugh that you can hear it from the street.=Он так громко смеётся, что слышно с улицы.
+She [reminds|remembers|remains] me of my first teacher.=Она напоминает мне мою первую учительницу.
+He taught me [how to|how|to how] listen.=Он научил меня слушать.
+She's [in her|on her|at her] eighties, but she still swims every day.=Ей за восемьдесят, но она до сих пор каждый день плавает.
+You can always [rely on|rely to|rely with] him.=На него всегда можно положиться.
+@sorry-w
+! Sorry I'm late и apologise for the delay. Коротко о причине, потом – что ты уже исправляешь.
+I'm so sorry I [missed|lost|skipped out] your birthday dinner.=Прости, что меня не было на ужине в твой день рождения.
+We apologise [for|about that|of] the delay with your order.=Приносим извинения за задержку заказа.
+It was completely my [fault|guilt|wrong].=Это полностью моя вина.
+I [should have called|should called|should to call] you earlier.=Надо было позвонить тебе раньше.
+We [have already sent|already have send|have already send] you a new one.=Мы уже отправили вам новый.
+It was [just|only that|so] a silly misunderstanding.=Это было просто глупое недоразумение.
+How can I [make it up|make it off|do it up] to you?=Как мне загладить свою вину?
+We are sorry for any trouble this [has caused|has made|has brought up].=Просим прощения за возможные неудобства.
+@rev-b1b
+! Пассив: it should be done. Said без адресата, told – с адресатом: he told me that …
+The lamp should be [repaired|repair|repairing] this week.=Фонарь должны починить на этой неделе.
+He [told me|said me|told to me] that the letter was lost.=Он сказал мне, что письмо потерялось.
+She asked us [where the letter was|where was the letter|where the letter].=Она спросила нас, где письмо.
+They [can't be|mustn't be|don't can be] at home. The windows are dark.=Их не может быть дома. В окнах темно.
+The problem has [been reported|be reported|reported] twice.=О проблеме сообщали уже дважды.
+The noise makes it hard [to sleep|sleep|for sleep].=Из-за шума трудно спать.
+You should [have told|told|had told] us before.=Надо было сказать нам раньше.
+It was [such|so|very] a dark street that nobody walked there.=Улица была такая тёмная, что там никто не ходил.
+@mail-w
+! Просьба стоит в начале, срок назван точно. После please запятая не нужна.
+Could you send me the file [by|until|to] noon on Thursday?=Пришлите мне, пожалуйста, файл до полудня четверга.
+[Please find|Please, to find|Please finding] the report attached.=Отчёт – во вложении.
+If Thursday is difficult, please [let me know|let me to know|let know me].=Если в четверг неудобно, дайте мне знать.
+I'm writing [to ask|for ask|for to ask] about the new prices.=Пишу, чтобы спросить о новых ценах.
+Thanks for [getting|get|to get] back to me so quickly.=Спасибо, что так быстро ответили.
+I'll [get back|give back|return back] to you tomorrow.=Я отвечу вам завтра.
+Sorry, we forgot to [attach|attack|attend] the photos.=Простите, мы забыли приложить фотографии.
+I [look|am look|looking] forward to working with you.=С нетерпением жду нашей совместной работы.
+@trip-w
+! Не beautiful, а звук, запах, вкус: the market smells of salt. Совет: If you only do one thing here, …
+The market smells [of|from|by] salt and coffee.=Рынок пахнет солью и кофе.
+If you only [do|make|will do] one thing here, take the ferry.=Если делать здесь что-то одно, прокатись на пароме.
+We [came across|came around with|came over to] a tiny museum by chance.=Мы случайно наткнулись на крошечный музей.
+It's [worth|worthy|cost] visiting early in the morning.=Туда стоит идти рано утром.
+[Stay away|Stay off away|Stand out] from the restaurants on the main square.=Держись подальше от ресторанов на главной площади.
+I had [booked|been book|booking] a hotel too far from the centre.=Мой отель оказался слишком далеко от центра.
+The view from the top [takes|catches|holds] your breath away.=От вида сверху захватывает дух.
+You can hear the sea [from|by|of] every window.=Море слышно из каждого окна.
+@rev-b1c
+! Arrive in – в город, at – в место. Explain it to me, а не explain me it.
+We arrived [at|to|on] the airport an hour late.=Мы приехали в аэропорт на час позже.
+Could you explain it [to me|me|for my], please?=Объясните мне это, пожалуйста.
+Do you know where [the bus stop is|is the bus stop|does the bus stop]?=Вы не знаете, где автобусная остановка?
+Excuse me, we [didn't order|not ordered|didn't ordered] this soup.=Простите, мы не заказывали этот суп.
+Our food [hasn't come|didn't came|isn't come] yet.=Нам ещё не принесли еду.
+You're from here, [aren't you|isn't it|don't you]?=Вы ведь отсюда?
+The key doesn't [fit|match up to|suit] the lock.=Ключ не подходит к замку.
+We both [enjoyed|enjoyed with|were enjoy] the evening.=Вечер понравился нам обоим.
+@story-w1
+! Фон – was doing и had done, события – did. Реплика: "Hello," he said.
+While she was looking for her keys, somebody [opened|was open|has opened] the door.=Пока она искала ключи, кто-то открыл дверь.
+"Who's there?" [asked|told|spoke] a frightened voice.=«Кто там?» – спросил испуганный голос.
+He had [walked|walk|walking] into the wrong building.=Он вошёл не в тот дом.
+That was the moment [everything|every things|all thing] changed.=В этот момент всё изменилось.
+We looked at [each other|us|ourselves each] and started to laugh.=Мы посмотрели друг на друга и засмеялись.
+[At first|At firstly|First of] we didn't recognise him.=Сначала мы его не узнали.
+It was raining, and the street [was|has been|is being] empty.=Шёл дождь, и улица была пустой.
+In the [end|ends|finish], the old man gave us his umbrella.=В конце концов старик отдал нам свой зонт.
+@rev-b1d
+! Старая ошибка уходит, когда ты слышишь её сам. Скажи верную фразу трижды и придумай свою.
+I keep [making|to make|make] the same mistake.=У меня всё время одна и та же ошибка.
+It [depends on|depends from|depends of] the situation.=Это зависит от ситуации.
+He's used to [getting|get|got] up early now.=Теперь он уже привык рано вставать.
+She suggested [going|to go|us go] by train.=Она предложила поехать на поезде.
+I haven't seen him [for|since|during] ages.=Я его сто лет не видел.
+Could you give me [some advice|an advice|some advices]?=Можешь дать мне совет?
+He's not [as|so much|more] tall as his brother.=Он не такой высокий, как его брат.
+We discussed [the plan|about the plan|on the plan] for an hour.=Мы час обсуждали план.
+@talk-hear
+! Actual – настоящий, current – актуальный. Слушаешь – пиши только ключевые слова, а не фразы.
+She's been trying to [switch off|switch out|switch down] after six.=Она старается отключаться после шести.
+I've been doing it [for|since|from] three months now.=Я делаю это уже три месяца.
+What's [actually|currently of|actual] helped is asking for help.=На самом деле помогло то, что мы попросили о помощи.
+Maggie runs [a farm|with a farm|on a farm to] with her brother.=Мэгги с братом держат ферму.
+She crosses [out|off from|over of] half of her list every morning.=Каждое утро она вычёркивает половину списка.
+He [used to think|use to think|was used think] he had to manage alone.=Раньше он думал, что должен справляться один.
+People keep [giving|to give|give] me advice.=Мне всё время дают советы.
+How do you [deal with|deal about|deal to] a busy life?=Как ты справляешься, когда дел слишком много?
+@story-r
+! Story – рассказ, history – история как наука. Had done показывает, что случилось раньше.
+She had never [told|said|spoken] anyone the truth.=Она никому не говорила правду.
+We looked very much [alike|like|the like], so people mixed us up.=Мы были очень похожи, и нас путали.
+Nobody knew [except|besides of|without] me.=Никто не знал, кроме меня.
+It's a short [story|history|storey] about two sisters.=Это короткий рассказ о двух сёстрах.
+Nobody has [beaten|won|gained] her record.=Никто не побил её рекорд.
+I was [supposed|supposing|suppose] to be at my piano lesson.=Предполагалось, что я на уроке музыки.
+She fell [on the stairs|in the stairs|at stairs] the night before.=Накануне вечером она упала на лестнице.
+The note was in my sister's [handwriting|handwrite|hand letters].=Записка была написана почерком моей сестры.
+@plan-hear
+! By Thursday – не позже четверга, until Thursday – до четверга всё это время. Уточняй: just to check.
+So you'll send it [by|until|till] Thursday, right?=Значит, ты пришлёшь к четвергу, верно?
+The big room is taken [until|since|to] three.=Большая комната занята до трёх.
+We [are meeting|meeting|are meet] the client on Friday at two.=В пятницу в два у нас встреча с клиентом.
+Shall I ask if they can [swap|change with|swapping]?=Спросить, могут ли они поменяться?
+Could you pick [up the client|the client of|up client the] from the station?=Можешь встретить клиента на вокзале?
+I'll have it ready [unless|if not|except] the designer changes the colours.=Всё будет готово, если только дизайнер не поменяет цвета.
+[Just to check|Just checking for|Only to checking]: I'm bringing the cake, right?=Просто уточняю: торт приношу я, верно?
+Their train gets [in|on|to] at twenty past one.=Их поезд приходит в двадцать минут второго.
+@form-read
+! In case – на всякий случай, in case of – в случае: In case of fire. Valid until – действителен до.
+Keep your receipt [in case|in case of|in the case] you need a refund.=Сохраните чек на случай возврата.
+[In case of|In case|In the case] fire, use the stairs.=В случае пожара пользуйтесь лестницей.
+You can return it [within|during|while] 14 days.=Вернуть товар можно в течение 14 дней.
+[Make|Do|Be] sure the surface is dry.=Убедитесь, что поверхность сухая.
+We will repair it free [of|from|for] charge.=Мы починим его бесплатно.
+The guarantee doesn't [cover|close|hold on] damage caused by water.=Гарантия не распространяется на повреждения от воды.
+We can't help you [without|unless|except] the receipt.=Без чека мы не сможем вам помочь.
+The guarantee is valid [until|by the end|to the] May 2028.=Гарантия действует до мая 2028 года.
+@factory
+! Процесс рассказывают пассивом: is washed, is heated, are checked. Produced, а не producted.
+First, the old glass [is sorted|is sorting|sorts out by itself of] by colour.=Сначала старое стекло сортируют по цвету.
+The bottles are [checked|check|checking] by cameras twice.=Бутылки дважды проверяют камерами.
+Then the sand is [heated to|heated till the|heat to] 1,500 degrees.=Потом песок нагревают до 1500 градусов.
+Nothing is [thrown away|threw away|throwing away].=Ничего не выбрасывают.
+About 400,000 bottles are [produced|producted|producing] every day.=Каждый день производят около 400 000 бутылок.
+After [that|this what|what], air is blown in.=После этого внутрь вдувают воздух.
+The bottles have to cool [down|off from|under] slowly.=Бутылки должны остывать медленно.
+How [is glass made|glass is made|does glass made]?=Как делают стекло?
+@facts-r
+! Half of the people, two thirds of the water. Сначала читай заголовки и первые фразы абзацев.
+[Half of|A half from|Half from] the people in the room agreed.=Половина людей в комнате согласилась.
+About 71 per cent of the surface [is covered by|is covering by|covers with] water.=Около 71 процента поверхности покрыто водой.
+[According to|According with|By according] the article, farms use the most water.=Согласно статье, больше всего воды расходуют фермы.
+It [takes|needs for|is taking of] about 2,700 litres to grow the cotton for one T-shirt.=Чтобы вырастить хлопок на одну футболку, нужно около 2700 литров.
+Two [thirds|third|thirdths] of it is frozen.=Две трети её заморожены.
+Sea water can be turned [into|in the|to be] drinking water.=Морскую воду можно превратить в питьевую.
+Dry places are becoming [even drier|more drier|even dry].=Сухие места становятся ещё суше.
+A lot of water is [lost|losing|loose] through old pipes.=Много воды теряется из-за старых труб.
+@radio
+! Hang on – подожди, quite right – совершенно верно. I see what you mean, but … – вежливое несогласие.
+I see what you're saying, but [hang on|hang of|hang].=Понимаю, о чём вы, но погодите.
+[Should phones be|Should be phones|Do phones should be] banned at school?=Нужно ли запретить телефоны в школе?
+One [at a time|in a time|by a time], please!=По одному, пожалуйста!
+All I'm [saying|telling|speaking] is, teach them.=Я только говорю: научите их.
+My mum spends six hours a day [on|in|by] her phone.=Мама проводит в телефоне шесть часов в день.
+You're [quite right|quiet right|quite rightly].=Вы совершенно правы.
+Let's hear someone who is [actually|actual|in actual] at school.=Давайте послушаем того, кто и правда учится в школе.
+I love it [when|then|that when] adults talk about us.=Обожаю, когда взрослые говорят о нас.
+@crime-hear
+! Can't have done – не мог этого сделать, must have done – наверное, сделал. He told us, а не he said us.
+He [can't have seen|can't saw|mustn't have saw] her from there.=Оттуда он не мог её увидеть.
+She [told|said|spoke] us a different story.=Нам она рассказала другое.
+He must [have got|has got|had got] up from his desk.=Он, наверное, вставал из-за стола.
+The bike [had already gone|has already went|already had go] when he looked out.=Когда он выглянул в окно, велосипеда уже не было.
+The guard was [on|in|at] duty that night.=В ту ночь дежурил охранник.
+She lives [opposite|opposite from the|opposite of to] the school.=Она живёт напротив школы.
+[It poured|It was poured|There poured] with rain all evening.=Весь вечер лило как из ведра.
+We need one more [witness|witnessing|evidence].=Нам нужен ещё один свидетель.
+@doctor-hear
+! Have a test done – сдать анализ. Surgery в Британии – ещё и кабинет врача. Three times a day.
+Come back if it doesn't [get|gets|getting] better in a week.=Приходите снова, если за неделю не станет лучше.
+I've [had|got had|been] a headache since Monday.=Голова у меня болит с понедельника.
+Take two spoons three times [a|in|per a] day.=Принимайте по две ложки три раза в день.
+You need to have some tests [done|do|doing].=Вам нужно сдать анализы.
+She's allergic [to|on|for] penicillin.=У неё аллергия на пенициллин.
+He [gave up|gave off|gave out] smoking two years ago.=Он бросил курить два года назад.
+Could you say that again [more slowly|more slow|slowlier], please?=Повторите, пожалуйста, помедленнее.
+This syrup may [make you|make you to feel|do you] sleepy.=От этого сиропа может клонить в сон.
+@contract-r
+! Is due by – нужно до этого дня. Actually – на самом деле, currently – сейчас. Otherwise – иначе.
+Payment is [due|owed|must] by the end of the month.=Оплатить нужно до конца месяца.
+Please pay within seven days. [Otherwise|Other|However], we may charge extra.=Оплатите в течение семи дней. Иначе мы можем взять доплату.
+The rent will go up [by|on|at] 40 euros.=Аренда вырастет на 40 евро.
+Please let me [know|to know|knowing] by the end of June.=Пожалуйста, сообщите мне до конца июня.
+If you have already paid, please [ignore|deny|miss out] this letter.=Если вы уже заплатили, не обращайте внимания на это письмо.
+Your contract [ends|is ended|is ending up] on 31 August.=Ваш договор заканчивается 31 августа.
+I'd be happy [for you to stay|that you to stay|for you stay] another year.=Я с радостью оставлю вас ещё на год.
+We haven't [received|received of|receive] your payment.=Мы не получили ваш платёж.
+@mail-chain
+! As I mentioned in my last email – вежливое раздражение. ASAP – как можно скорее.
+Just a quick [reminder|remember|remind] about Friday.=Небольшое напоминание о пятнице.
+As I [mentioned|mentioned about|mention it] in my last email, we need the files at noon.=Как говорилось в прошлом письме, файлы нужны в полдень.
+Please send it as soon as [possible|you possible|it possible].=Пожалуйста, пришлите как можно скорее.
+You [saved the day|saved a daytime|rescued the day out]! Thank you.=Ты всех спас! Спасибо.
+Coffee's [on|from|by] me today.=Кофе сегодня за мой счёт.
+I thought you [meant|mean to|were meant] Wednesday.=Мне казалось, ты про среду.
+Let's have a quick [chat|speak|tell] when you're back.=Давай коротко поговорим, когда вернёшься.
+I'll [check|control|prove] the date twice next time.=В следующий раз проверю дату дважды.
+@call-hear
+! I can't hear you – не слышно. Переспрашивай: Could you say that last part again?
+Sorry, you're [on mute|in mute|at mute].=У тебя выключен звук.
+I [can't hear|don't listen|not hear] you. Can you speak up?=Мне тебя не слышно. Можешь говорить громче?
+Could you say that last [part|piece of|party] again?=Повтори, пожалуйста, последнюю часть.
+You [froze|frozen|freezed] for a second.=У тебя на секунду зависла картинка.
+The website is ready, [apart from|apart of|except of] the French page.=Сайт готов, кроме французской страницы.
+We should [raise|rise|arise] the prices by five per cent.=Нам стоит поднять цены на пять процентов.
+Who's going to [tell|say to|speak] the shops?=Кто сообщит магазинам?
+I'll do it once I [have|will have|would have] the list.=Займусь этим, как только получу список.
+@guide-r
+! Packed – битком набитый, touristy – слишком туристический. Skip the queue – обойти очередь.
+The old town is charming but [packed|packing|pack] in summer.=Старый город очаровательный, но летом там толпы.
+The harbour is too [touristy|touristic of|tourism] for me.=Гавань для меня слишком туристическая.
+[Don't miss|Don't lose|Not miss] the lighthouse.=Обязательно посмотрите маяк.
+You can get the same view [for free|for nothing of|by free] from the hill.=Тот же вид с холма можно увидеть бесплатно.
+[Skip|Jump|Slip] the museum if you're in a hurry.=Если торопитесь, пропустите музей.
+The lighthouse is closed [for|because|from] repairs until September.=Маяк закрыт на ремонт до сентября.
+Get up early to [avoid|avoid from|escape of] the crowds.=Вставай пораньше, чтобы избежать толпы.
+Let's eat where [the locals eat|eat the locals|do the locals eat].=Давай поедим там, где едят местные.
+@tour-hear
+! Legend has it that … – по легенде. Sights – достопримечательности, sightseeing – их осмотр.
+Legend [has|says about|tells] it that a dragon lived here.=По легенде, здесь жил дракон.
+We went [sightseeing|to sightseeings|for sightsee] in the morning.=Утром мы осматривали город.
+The tower was [built|build|builded] in 1412.=Башню построили в 1412 году.
+Please [mind|watch to|care] the step.=Осторожно, ступенька.
+There [really was|was real|really were] a cellar under the tower.=Под башней и правда был подвал.
+It's 53 metres [high|height|tallness].=Её высота – 53 метра.
+[In those days|At those days|In that days] nobody counted minutes.=В те времена никто не считал минуты.
+Let's meet back here [at|in|on] a quarter past four.=Встречаемся здесь же в четверть пятого.
+@article-r
+! I agree with the author, без am. The writer says / argues that … – автор считает.
+The writer makes a good [point|dot|idea of] about time.=У автора верная мысль о времени.
+I [agree|am agree|agreed to] with the author.=Я на стороне автора статьи.
+[In my view|On my view|By my view], the example is weak.=На мой взгляд, пример слабый.
+The writer [believes|believes us|is believe] that lateness can be polite.=Автор считает, что опаздывать бывает вежливо.
+There's no [room|place of|space to] for surprises in this plan.=В этом плане нет места неожиданностям.
+The dentist is [running|going|coming to] late today.=Зубной врач сегодня задерживается.
+I see his point, [and yet|and already|and still not] I disagree.=Мне понятна его мысль, и всё же согласия нет.
+The article [leaves out|leaves off from|lets out] one important fact.=В статье не упомянут один важный факт.
+@series
+! Keep something from someone – скрывать. Find out – узнать. Get it wrong – ошибиться.
+I can't believe you kept this [from|by|to] me.=Не верится, что от меня это скрывали.
+When did you [find out|find off|find up]?=Когда это стало тебе известно?
+I [got it wrong|got it mistake|did it wrongly up]. I'm sorry.=Это моя ошибка. Прости.
+Dad's birthday [isn't until|isn't since|is until not] Sunday.=День рождения папы только в воскресенье.
+You don't [get to|got to|get] decide for me.=Не тебе решать за меня.
+I'm not nine [any more|no more|any longer more].=Мне уже не девять лет.
+She can [handle|hand|handling] bad news.=Она выдержит плохие новости.
+I didn't know [how to tell|how tell|to how tell] you.=Было непонятно, как тебе об этом сказать.
+@snd-stress
+! Слова со смыслом звучат сильно, служебные слабо. Ударение ездит: PHOtograph, но phoTOgraphy.
+I've been working [all|whole|all of] day.=Я весь день работаю.
+She works as a [photographer|photograph|photography].=Она работает фотографом.
+The country's [economy|economic|economical] is growing.=Экономика страны растёт.
+A [politician|political|politics] came to open the bridge.=Открывать мост приехал политик.
+I took this [photograph|photographer|photography] in Rome.=Этот снимок сделан в Риме.
+They're going to [record|recording|recorded] a new song.=Они собираются записать новую песню.
+The meeting has been moved [to|in|at] Thursday.=Встречу перенесли на четверг.
+She's going to [present|presents|presentation] her idea tomorrow.=Завтра она представит свою идею.
+@snd-phr
+! Глагол: turn it OFF, break DOWN. Существительное: a BREAKdown, a BUS driver. Слово it всегда слабое.
+The music is too loud. Turn [it down|down it|it under], please.=Музыка слишком громкая. Сделай потише, пожалуйста.
+Our car [broke down|breakdown|broke it down] on the way home.=По дороге домой у нас сломалась машина.
+Let's get a [takeaway|take away it|taking away] tonight.=Давай сегодня возьмём еду навынос.
+Ask the [bus driver|driver bus|bus's drive].=Спроси водителя автобуса.
+We need thirty chairs, not [thirteen|thirty|thirtieth].=Нам нужно тридцать стульев, а не тринадцать.
+Here's the form. Fill [it in|in it|it into], please.=Вот анкета. Заполните её, пожалуйста.
+Tomatoes grow all year in a [greenhouse|green home|house of green].=В теплице помидоры растут круглый год.
+Your boots are in the hall. Put [them away|away them|them way], please.=Твои ботинки в коридоре. Убери их, пожалуйста.
+@snd-inton
+! Голос вниз – мысль закончена, вверх – жду ответа или продолжения. Вежливая просьба начинается выше.
+Could you [close|to close|closing] the door, please?=Не могли бы вы закрыть дверь?
+– I passed! – [Really|Real|Reality]? That's amazing!=– Экзамен сдан! – Правда? Потрясающе!
+We need eggs, milk [and|but|so] bread.=Нам нужны яйца, молоко и хлеб.
+– It's very noisy in here. – [Sorry|Pardon you|Excuse]? I didn't hear you.=– Здесь очень шумно. – Что? Мне не слышно.
+You're not coming, [are you|aren't you|do you]?=Ты ведь не придёшь?
+That [sounds|hears|is sounding] interesting. Tell me more.=Звучит интересно. Расскажи ещё.
+What [do you think|you think|are you think] of the new café?=Что думаешь о новом кафе?
+You sound [tired|tiredly|tiring]. Is everything OK?=У тебя усталый голос. Всё в порядке?
+@snd-weak
+! На слух should of, а пишем should have. Лови сильные слова, слабые подскажет грамматика.
+I should [have|of|had] asked her for some help.=Надо было попросить её о помощи.
+You must have [been|be|being] tired after the trip.=Вы, наверное, устали после поездки.
+There were a lot [of|have|off] people at the station.=На вокзале было много народу.
+He could have [told|tell|telling] us earlier.=Он мог бы сказать нам раньше.
+We're waiting [for them|them|for they] outside.=Мы ждём их на улице.
+Anna called. Can you call [her|she|hers] back?=Звонила Анна. Можешь ей перезвонить?
+It's kind [of|have|off] strange.=Это как-то странно.
+They [could have walked|could walked|could of walk] home.=Они могли бы пойти домой пешком.
+@talk-b1
+! Нужна пауза – скажи об этом: Give me a second. Потом причина, пример и встречный вопрос.
+Give me a second [to think|thinking|for think] about that.=Дай мне секунду подумать.
+It depends [on|from|of] how much time we have.=Это зависит от того, сколько у нас времени.
+I see your [point|dot|sight], but it's too expensive.=Понимаю твою мысль, но это слишком дорого.
+He might be [waiting|wait|waited] for good news.=Возможно, он ждёт хороших новостей.
+In [both|either of|two both] photos, people are waiting.=На обеих фотографиях люди ждут.
+How about [meeting|to meet|we meeting] in the park instead?=Может, лучше встретимся в парке?
+Looking back, I'd make the same decision [again|other time|back].=Оглядываясь назад, скажу: решение было бы тем же.
+What I [mean|am meaning|think to] is that time matters more than money.=Я имею в виду, что время важнее денег.
+`);
