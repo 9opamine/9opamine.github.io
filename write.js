@@ -197,7 +197,7 @@ function sendType() {
   if (L.utt) L.utt.done = true;
   if (c) say(L, () => `[${takeBack(L, m.rest, c)}]`);
   else if (isTask(it) && it.kind === 'write' && !answered(it)) { it.said = x; e.card = true; acted(L); say(L, `[The student has written this for the task on the screen. Call check first, then ${it.answer ? `compare it with the model «${it.answer}», ` : ''}praise one thing and correct at most two important mistakes with mark_mistake, one at a time.]\n${x}`); paintBoard(); }
-  else say(L, () => { autoCheck(L, x); return x; }, null, true);
+  else say(L, () => { if (!noEar(L, x)) autoCheck(L, x); return x; }, null, true);
   paintCaps();
 }
 // the words the student is said to have said were heard wrong: they write what it really was

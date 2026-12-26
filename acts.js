@@ -216,7 +216,7 @@ const Acts = {
     const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = [...ownLines(L), ...before(L)].filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
     const take = (n, kind, f) => { const out = []; for (const [y, k] of can) { if (out.length === n) break; if (used.has(y) || kind && !k.includes(kind)) continue; const t = f(y); if (t) { used.add(y); out.push(t); } } return out; };
     const more = [
-      ...take(2, 'build', y => { const w = y.en.replace(/[.!?]$/, '').split(' ').map((x, i) => i ? x : /^I\b/.test(x) || NAMES_UP.test(x) ? x : lowFirst(x)); let m = mixed(w); if (m.join() === w.join()) m = [...w].reverse(); return { k: 'order', p: m.join(' / '), o: [], a: y.en, h: '' , ru: '' }; }),
+      ...take(2, 'build', y => { const w = y.en.replace(/[.!?]$/, '').split(' ').map((x, i) => i ? x : /^I\b/.test(x) || NAMES_UP.test(x) ? x : lowFirst(x)); const inRow = x => norm(x.join(' ')) === norm(w.join(' ')); let m = mixed(w); for (let i = 0; i < 9 && inRow(m); i++) m = mixed(w); return inRow(m) ? null : { k: 'order', p: m.join(' / '), o: [], a: y.en, h: '' , ru: '' }; }),
       ...take(1, 'ear', y => ({ k: 'dictate', p: 'Послушай и напиши, что слышишь.', o: [], a: y.en, say: y.en, h: '' })),
       ...take(2, '', y => { const no = mixed(pool.filter(z => z !== y && z.ru !== y.ru)).slice(0, 2); return no.length < 2 ? null : { k: 'heard', p: 'Послушай. Что это значит?', o: mixed([y, ...no]).map(z => z.ru), a: y.ru, say: y.en, h: '' }; })];
     // what has not been on the screen yet is laid anew; a task keeps its number once it has been seen
@@ -289,7 +289,17 @@ const Form = {
     let k = 0;
     const tasks = x => { for (let i = 0; i < x && k < n; i++) out.push({ n: ++k }); };
     if (f.f === 'read') { out.push(A('before'), ...words, A('text')); tasks(f.q1.length + f.q2.length); out.push(A('aloud')); tasks(n); out.push(A('about'), A('retell')); }
-    if (f.f === 'hear') { out.push(A('before'), ...words, A('listen')); tasks(f.q1.length); out.push(A('listen2')); tasks(n); out.push(A('script'), A('about')); }
+    if (f.f === 'hear') {
+      // a long recording comes in parts, each with the questions about it; the main question waits for the end
+      const P = Form.hear.parts(f), at = P.length > 1 ? f.q2.map(q => Form.hear.partOf(f, q)) : [];
+      out.push(A('before'), ...words);
+      if (P.length > 1) P.forEach((_, i) => { out.push(A('part' + i)); at.forEach((p, j) => { if (p === i) out.push({ n: f.q1.length + j + 1 }); }); }); else out.push(A('listen'));
+      tasks(f.q1.length);
+      out.push(A('again'));
+      if (P.length > 1) k += f.q2.length;
+      tasks(n);
+      out.push(A('script'), A('about'));
+    }
     if (f.f === 'sound') { out.push(A('rules')); tasks(2); out.push(A('pairs')); tasks(2); out.push(A('stress')); tasks(n); out.push(A('aloud'), A('game')); }
     if (f.f === 'write') { out.push(A('sample')); if (f.t) out.push(A('source')); out.push(A('plan')); tasks(1); out.push(A('look')); tasks(1); out.push(A('say')); }
     if (f.f === 'review') { const per = Math.max(1, Math.round(n / (f.s.length + 1))); f.s.forEach((x, i) => { out.push(A('s' + i)); tasks(per); }); out.push(A('turn')); tasks(n); out.push(A('last')); }
@@ -321,13 +331,32 @@ const Form = {
 
   hear: {
     voices: f => f.a.map(([n, s, pace, how]) => `${n}: ${s === 'f' ? 'a woman' : 'a man'}, ${[pace, how].filter(Boolean).join(', ')}`).join('; '),
-    play: f => f.x.map(([n, x]) => `${n}: ${x}`).join(' / '),
+    play: (f, x = f.x) => x.map(([n, x]) => `${n}: ${x}`).join(' / '),
+    // up to 260 words are heard in one go, more than that in parts of about the same length
+    parts(f) {
+      const len = x => x[1].split(/\s+/).length, all = f.x.reduce((n, x) => n + len(x), 0), k = all > 260 ? Math.ceil(all / 210) : 1, out = [[]];
+      let n = 0;
+      for (const x of f.x) { if (out.length < k && n && n + len(x) / 2 > all / k * out.length) out.push([]); out[out.length - 1].push(x); n += len(x); }
+      return out;
+    },
+    // the part after which a question can be answered: where most of its words and of its right answer are
+    partOf(f, q) {
+      const W = [...new Set(norm(`${q.q} ${q.o[0]}`).split(' '))].filter(w => w.length > 3), P = this.parts(f).map(x => ` ${norm(x.map(y => y[1]).join(' '))} `), n = P.map(t => W.reduce((s, w) => s + (t.includes(` ${w.slice(0, 6)}`) ? 1 / P.filter(z => z.includes(` ${w.slice(0, 6)}`)).length : 0), 0));
+      // a list is complete only where its last word has come; an answer that two parts speak of waits for the later one
+      if (/^(?:What|Which) (?:are|were|\w+ (?:are|were)) /.test(q.q)) return Math.max(...norm(q.o[0]).split(' ').filter(w => w.length > 4).map(w => P.findIndex(t => t.includes(` ${w.slice(0, 6)}`))), n.indexOf(Math.max(...n)));
+      return n.findLastIndex(x => x >= 0.7 * Math.max(...n));
+    },
+    // the part with most of the hard places
+    hard(f) { const P = this.parts(f), n = P.map(x => { const t = norm(x.map(y => y[1]).join(' ')); return f.l.filter(l => t.includes(norm(l[0]))).length; }); return n.indexOf(Math.max(...n)); },
+    part: (f, L, i) => { const P = Form.hear.parts(f), last = i === P.length - 1; return { t: `Слушаем: часть ${i + 1} из ${P.length}`, x: 'Без текста на экране: лови главное.', hush: true, still: true, say: [
+      `${i ? 'the recording goes on, say so in a few words' : `say that the recording comes in ${P.length} parts, with a question or two after each`}. Then play this part like a radio play, word for word, without the names, each person in a manner of their own (${Form.hear.voices(f)}); what stands in [ ] is a manner or a noise and is not said. The part: ${Form.hear.play(f, P[i])} When it is over, ask: «${last ? 'What was the last part about?' : 'What was this part about?'}» Wait.`,
+      'say neither right nor wrong: collect what they have understood in one sentence.'] }; },
     before: f => ({ t: 'Перед прослушиванием', x: f.b, say: [`the lesson is about listening. The situation: «${f.g}». Say it in one sentence, then ask the question of the card: «${f.b}» Wait.`, 'react to it and ask what words they expect to hear. Wait.'] }),
     listen: f => ({ t: 'Слушаем первый раз', x: 'Без текста на экране: лови главное. Кто говорит и о чём?', hush: true, still: true, say: [
       `say that they will hear it twice and that now only the main thing matters. Then play it like a radio play, word for word, without the names, each person in a manner of their own (${Form.hear.voices(f)}); what stands in [ ] is a manner or a noise and is not said. The play: ${Form.hear.play(f)} When it is over, ask who is speaking and what about. Wait.`,
       'say neither right nor wrong: collect what they have understood in one sentence.'] }),
-    listen2: f => ({ t: 'Слушаем ещё раз', x: 'Теперь лови подробности: имена, числа, кто чего хочет.', hush: true, still: true, say: [
-      `play the same thing once more in the same manner, word for word, a little slower for the levels A1 and A2: ${Form.hear.play(f)} Then ask what new they have heard this time. Wait.`, 'react in one sentence.'] }),
+    again: f => { const P = Form.hear.parts(f), one = P.length < 2; return { t: one ? 'Слушаем ещё раз' : 'Ещё раз: трудное место', x: 'Теперь лови подробности: имена, числа, кто чего хочет.', hush: true, still: true, say: [
+      `${one ? 'play the same thing once more' : 'say that now only the hardest part comes once more, and play it'} in the same manner, word for word, a little slower for the levels A1 and A2; what stands in [ ] is not said: ${Form.hear.play(f, one ? f.x : P[Form.hear.hard(f)])} Then ask what new they have heard this time. Wait.`, 'react in one sentence.'] }; },
     script: f => ({ t: 'Трудные места', x: 'Вот весь текст. Найди места, которые на слух звучали не так, как пишутся.', text: f.x.map(([n, x]) => ({ who: n, m: x.replace(/\[[^\]]*\]\s*/g, '') })), show: true, say: [
       `now the words are on the screen. Ask which place was hard to hear. Wait. ${f.l.length ? `The hard places, for you: ${f.l.map(([x, y]) => `«${x}» – ${y}`).join('; ')}.` : ''}`,
       ...f.l.slice(0, 3).map(([x, y]) => `say «${x}» at its natural speed, explain in one sentence what makes it hard (${y}), and let the student say it the same way. Wait.`),
