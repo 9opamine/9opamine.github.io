@@ -1439,7 +1439,7 @@ turn get > *get up* > вставать; look > *look for* > искать; find >
 Маленькое слово меняет всё, поэтому учи пару целиком.
 > Скажи о своём утре фразы с get up, put on, turn off.
 ? I'm looking [for|at|up] my glasses. Where are they?=Я ищу свои очки. Где они?
-t Во сколько ты встаёшь?=What time do you get up?|When do you get up?
+t Надень шапку.=Put on your hat.|Put your hat on.|Put on a hat.|Put a hat on.
 # Противоположности
 vs on, up: turn *on* | put *on* | turn *up* | get *on*; off, down: turn *off* | take *off* | turn *down* | get *off*
 **Put on** – надеть, **take off** – снять. **Get on, get off** – сесть в автобус и выйти.
@@ -2039,7 +2039,7 @@ turn точно > I'd *definitely* say no.; наверное > I'd *probably* st
 > Ответь на три трудных вопроса с разной уверенностью.
 ? She'd [probably|probable|probability] buy a boat.=Она бы, наверное, купила лодку.
 t Мы бы жили у моря.=We'd live by the sea.|We would live by the sea.|We'd live near the sea.
-x If I would be you, I'd wait.=If I were you, I'd wait.|If I was you, I'd wait.
+x If I would live there, I'd be happy.=If I lived there, I'd be happy.|If I lived there, I would be happy.
 & You can live one day as another person: who and why? | You find a bag of money: what would you do? | Ask me three «What if» questions.
 @problem
 ~ Do you like calling customer service? | What problem did you have with an online order?
