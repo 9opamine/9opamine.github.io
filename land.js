@@ -17,10 +17,10 @@ const TOUR = [
 // how the hand holds the phone at each of them (the poses of hand.js)
 const HOLD = { theory: 'rule', scene: 'talk', notes: 'rule', home: 'talk' };
 const FIRST = [
-  ['Разговор на\u00a0английском', 'Вслух и\u00a0в\u00a0твоём темпе'],
-  ['Одно правило без зубрёжки', 'Приём для памяти и\u00a0пять заданий'],
-  ['Разбор твоих ошибок', '<s lang="en">I am agree</s> <b lang="en">I agree</b> и\u00a0почему так'],
-  ['План под твою цель', 'Для работы, поездок, переезда']
+  ['Разговор вслух', 'Говоришь с\u00a0первой минуты, где трудно, можно по-русски'],
+  ['Одно правило', 'Преподаватель объяснит его по-русски и\u00a0даст пять заданий'],
+  ['Твои ошибки', 'Увидишь, где ошибка, как сказать верно и\u00a0почему'],
+  ['Твой план', 'Темы под твою цель: работа, поездки или переезд']
 ];
 // who we are, in one breath, and three figures about it
 const WE = `${BRAND} даёт каждому личного ИИ-преподавателя английского. Звони ему, когда удобно, и говори вслух: он услышит ошибку, объяснит её по-русски и построит следующий урок на том, что пока не получается.`;
@@ -352,8 +352,19 @@ const roadHTML = ({ wide }) => {
   const of = LV.map(l => { const w = wave(l, n, m), a = ROADS[l].length, b = sumOf(l); n += b; m += a; return `<li style="--n:${b}">${w}<b>${l}</b><span>${ROAD[l]}</span><small>${few(a, 'модуль', 'модуля', 'модулей')}, ${few(b, 'урок', 'урока', 'уроков')}</small></li>`; }).join('');
   return `<section class="ln-sec ln-road" id="road"><div class="ln-w"><header class="sh">${edges('h2', [[few(n, 'урок', 'урока', 'уроков') + '.'], ['От\u00a0нуля до\u00a0C1.', true]])}<p class="rv">${wide ? `${few(m, 'модуль', 'модуля', 'модулей')}: правила, темы из\u00a0жизни и\u00a0проверка в\u00a0конце. Знакомую тему можно сдать сразу и\u00a0идти дальше.` : 'Правила, темы из\u00a0жизни и\u00a0проверка в\u00a0конце'}</p></header><ol class="rd rv">${of}</ol></div></section>`;
 };
-// what the student has after the first lesson, on a sheet like the one a task stands on
-const gotHTML = () => `<div class="gt rv"><h3>После урока у\u00a0тебя будет</h3><ul>${FIRST.map(([a, b], i) => `<li style="--i:${i}"><b>${a}</b><span>${b}</span><i aria-hidden="true">${IC.check}</i></li>`).join('')}</ul></div>`;
+// the price: what the first lesson gives, in four sheets of glass ("Step Layers" of smoothui, MIT). The stack keeps still and every sheet
+// wears the name of its part. The lit one is white and has a moment of the lesson on it; the sheets over it are clear
+const voice = () => `<svg class="ly-v" viewBox="0 0 100 30"><path d="${Array.from({ length: 32 }, (_, i) => { const x = i / 31, a = 1 + 14 * Math.abs(Math.sin(x * 9.6 + 1) * (0.45 + 0.55 * Math.sin(x * 26 + 1))) * Math.sin(x * Math.PI) ** 0.7; return `M${(1 + x * 98).toFixed(1)} ${(15 - a).toFixed(1)}V${(15 + a).toFixed(1)}`; }).join('')}"/></svg>`;
+const lights = (x, f = 0) => x.split(' ').map((w, i) => `<b style="--n:${f + i}">${w}</b>`).join(' ');
+// every sheet is laid out in its own way, like four pages of one book: a voice, the table of a rule, a corrected sentence, an aim with its lessons
+const ON_IT = [
+  () => `${voice()}<p lang="en">${lights('Nice to')}<br>${lights('meet you.', 2)}</p>`,
+  () => `<dl class="ly-w" lang="en">${[['go', 'went'], ['see', 'saw'], ['buy', 'bought']].map(([a, b], i) => `<div style="--n:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,
+  () => `<div class="ly-t" lang="en"><s>I am agree</s><em>I agree</em></div>`,
+  () => `<div class="ly-r"><strong>Работа</strong>${['Собеседование', 'Созвон', 'Совещание'].map((x, i) => `<span style="--n:${i}">${x}</span>`).join('')}</div>`
+];
+const layers = () => `<figure class="lay rv" aria-hidden="true"><div>${ON_IT.map((f, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><i></i><div class="ly-c">${f()}</div><span><small>${i + 1}</small>${FIRST[i][0]}</span></div></div>`).join('')}</div></figure><p class="lay-c rv" aria-hidden="true">${FIRST.map(x => `<span>${x[1]}</span>`).join('')}</p>
+    <ol class="vh">${FIRST.map(([a, b]) => `<li>${a}. ${b}</li>`).join('')}</ol>`;
 const macHTML = () => `<section class="ln-sec ln-mac" id="rest"><div class="ln-w"><div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="70vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><canvas class="dv-i"></canvas><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div>
     <div class="rs"><header class="sh">${edges('h2', [['Между уроками'], ['всё уже собрано.', true]])}</header><ol class="rs-l rv">${REST.map(([, a, b], i) => `<li${i ? '' : ' class="on"'}><button data-act="rest" data-v="${i}" aria-pressed="${!i}"><b>${a}</b><span><span><i>${b}</i></span></span></button></li>`).join('')}</ol></div></div></section>`;
 // The teacher: only he himself, and nothing to choose. What he is like is heard in what he says, one thing after another, and his light
@@ -375,7 +386,7 @@ const vsHTML = h => { const { wide } = h; const cell = x => x[0] === '*' ? [x.sl
       ${DUEL.map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
     <p class="vs-n rv">Условия и\u00a0цены сервисов на\u00a0декабрь 2026, средняя цена часа пересчитана на\u00a050\u00a0минут, лимит Duolingo\u00a0– в\u00a0приложении на\u00a0телефоне: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p>${wide ? '' : `<div class="cta rv vs-go">${goBtn(h, 'big')}</div>`}</div></section>`; };
 const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Первый урок бесплатно.'], ['Дальше 9,29\u00a0€ за\u00a0урок.', true]] : [['Первый урок'], ['бесплатно.']])}</header>
-    <div class="pc rv"><div class="pc-a lp ${Lit.on}"><i class="en-p"></i><div class="pc-n"><small>Первый урок</small><b>0\u00a0€</b><p>10\u00a0минут</p></div>${gotHTML()}${goBtn(h, 'big', '', true)}</div>
+    <div class="pc rv"><div class="pc-a lp ${Lit.on}"><i class="en-p"></i><div class="pc-n"><small>Первый урок</small><b>0\u00a0€</b><p>10\u00a0минут</p></div>${layers()}${goBtn(h, 'big', '', true)}</div>
       <div class="pc-b"><div class="pc-n"><small>Урок курса</small><b>9,29\u00a0€</b><p>50\u00a0минут один\u00a0на\u00a0один</p></div>${wide ? `<ul>${['Конспект и\u00a0новые слова', 'Домашнее задание с\u00a0проверкой', 'План под\u00a0тебя'].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<small>Оплата появится позже</small></div></div></div></section>`; };
 // rows that open: questions on the main page, details of a lesson. After the accordion of Unlumen UI (MIT, see LICENSES.md):
 // the open one grows a little, its plus turns into a minus
@@ -411,7 +422,7 @@ const Land = {
   up: false,
   open(h) {
     this.up = true;
-    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: TOUR, ny: 0, id: 0, last: 0, moved: 0, cur: null, step: 0, turn: -1, near: false, bar: -1, said: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], ball: null, heard: false, roomAt: 0, runs: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
+    Object.assign(this, { wide: h.wide, slim: !h.wide || window.innerHeight <= 500, steps: TOUR, ny: 0, id: 0, last: 0, moved: 0, cur: null, step: 0, turn: -1, near: false, bar: -1, said: -1, todo: new Set(), restT: 0, due: null, look: [0, 0], aim: [0, 0], ball: null, heard: false, layer: -1, layT: 0, held: false, roomAt: 0, runs: false, hills: null, sun: null, low: null, us: $('#us'), read: -1, q: -1, slow: 0, lean: false, off: [] });
     const lite = this.lite = small();
     const on = (o, e, f, x) => { o.addEventListener(e, f, x); this.off.push(() => o.removeEventListener(e, f, x)); }, wake = () => this.wake();
     this.tour = $('.ln-tour'); this.stage = $('.ln-stage'); this.mac = $('.ln-mac');
@@ -432,7 +443,7 @@ const Land = {
     const ray = $('.ray');
     if (ray) { const io = new IntersectionObserver(es => { const yes = es[es.length - 1].isIntersecting; if (yes === this.heard) return; this.heard = yes; if (yes) this.say(); else this.hush(); }, { threshold: 0.45 }); io.observe(ray); this.off.push(() => io.disconnect()); }
     // what comes into sight appears once; what is far away is not even loaded
-    this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const x = e.target; x.classList.add('in'); setTimeout(() => x.classList.add('fin'), 2600); this.see.unobserve(x); } }, { rootMargin: '0px 0px -12% 0px' });
+    this.see = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const x = e.target; x.classList.add('in'); setTimeout(() => x.classList.add('fin'), 2600); this.see.unobserve(x); if (x.classList.contains('lay')) this.layers(); } }, { rootMargin: '0px 0px -12% 0px' });
     for (const x of document.querySelectorAll('.land .st,.land .rv')) this.see.observe(x);
     // what is heavy is made while the page stands still. Only if the student scrolls without a stop, just before it is seen
     const watch = (gap, run) => new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) run(e.target); }, { rootMargin: `${gap}px 0px` });
@@ -614,6 +625,16 @@ const Land = {
   // another page of the student on the screen of the laptop. They follow one another by themselves while it is looked at: the line under
   // the open one runs (land.css), and its end calls the next. The pointer over the list makes it wait, a press stops it for good
   room(i, hand) { this.roomAt = i % REST.length; i = this.roomAt; if (hand) $('.rs-l').classList.add('held'); document.querySelectorAll('.rs-l button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); document.querySelectorAll('.rs-l li').forEach((x, k) => x.classList.toggle('on', k === i)); if (this.lap) this.lap.room(REST[i][0]); },
+  // the layers change by themselves until the student touches them
+  layers(i, hand) {
+    const n = FIRST.length;
+    clearTimeout(this.layT);
+    if (hand) this.held = true;
+    this.layer = i == null ? (this.layer + 1) % n : i;
+    document.querySelectorAll('.ly').forEach((x, k) => { x.classList.toggle('on', k === this.layer); x.classList.toggle('over', k < this.layer); });
+    document.querySelectorAll('.lay-c span').forEach((x, k) => x.classList.toggle('on', k === this.layer));
+    if (!this.held && !calmMotion()) this.layT = setTimeout(() => { if (this.up) this.layers(); }, 4000);
+  },
   // ---------- the teacher ----------
   // his light is made when the student comes near: a horizon, and over it the words
   glow() {
@@ -666,7 +687,7 @@ const Land = {
     this.up = false;
     this.under(false);
     cancelAnimationFrame(this.id);
-    clearTimeout(this.restT);
+    clearTimeout(this.layT); clearTimeout(this.restT);
     this.hush();
     for (const f of this.off) f();
     this.see.disconnect(); this.far.disconnect(); this.soon.disconnect();
@@ -738,6 +759,7 @@ const LAND = {
     const a = move(m, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.95)' }], { duration: 160 });
     if (a) a.onfinish = () => { m.hidden = true; }; else m.hidden = true;
   },
+  layer(b, v) { Land.layers(Number(v), true); },
   rest(b, v) { Land.room(Number(v), true); },
   // another one stands beside us
   vs(b, v) {

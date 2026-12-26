@@ -152,17 +152,54 @@
 .sh{margin-bottom:40px}
 @media (min-width:900px),(min-width:560px) and (max-height:500px){.ln-sec{padding-top:calc(180*var(--s))}.sh .st{font-size:clamp(38px,min(5.1vw,9.6svh),170px)}.sh p{margin-top:calc(26*var(--s));font-size:calc(20*var(--s))}.sh{margin-bottom:calc(70*var(--s))}.sh.mid{text-align:center;margin-bottom:calc(50*var(--s))}.sh.mid p{margin-inline:auto}}
 
-/* the first lesson: what stays after it. White in both themes, for the card is dark in both */
-.gt{--p:20px;--f:17px;width:100%;border-radius:26px;overflow:hidden;background:#fff;color:#0b0b0d;text-align:left}
-.gt h3{padding:calc(var(--p)*1.05) var(--p) calc(var(--p)*.8);font-size:calc(var(--f)*1.3);font-weight:500;line-height:1.15;letter-spacing:-.035em}
-.gt li{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;column-gap:12px;padding:calc(var(--p)*.62) var(--p) calc(var(--p)*.66);border-top:1px solid rgba(11,11,13,.08)}
-.gt li>b{font-size:var(--f);font-weight:480;line-height:1.25;letter-spacing:-.022em}
-.gt span{grid-area:2/1;margin-top:3px;font-size:calc(var(--f)*.86);line-height:1.35;color:#62666f}
-.gt s{color:#777b85}.gt span b{font-weight:480;color:#2f5bff}
-.gt i{grid-area:1/2/3;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;background:#2f5bff}
-.gt i svg{width:13px;height:13px;stroke-width:3}
-html:not([data-calm]) .gt i{opacity:0;transform:scale(.3);transition:opacity .2s calc(.5s + var(--i)*.28s),transform .6s calc(.5s + var(--i)*.28s) var(--spring)}
-html:not([data-calm]) .gt.in i{opacity:1;transform:none}
+/* the first lesson: four sheets of glass in a true isometric view, each with the name of its part along its edge. The stack does not move: a
+   sheet is lit, those over it turn into clear glass and their names go to the far edge, where the lit one does not reach. The card is dark in
+   both themes, so the colours are told here and not taken from the theme */
+.lay{display:grid;justify-items:center;height:calc(var(--u)*1.83)}
+.lay>div{position:relative;width:var(--u)}
+.lay-c{display:grid;color:rgba(255,255,255,.88);text-wrap:balance}
+.lay-c span{grid-area:1/1;opacity:0;transition:opacity .2s}.lay-c .on{opacity:1;transition:opacity .4s .25s}
+.ly{--ed:rgba(255,255,255,.4);--pl:rgba(120,170,255,.18);position:absolute;left:0;right:0;top:calc(var(--u)*(var(--i)*.33 - .082));aspect-ratio:1;cursor:pointer;pointer-events:none}
+.ly3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(54.7356deg) rotateZ(45deg);pointer-events:auto;text-align:left;color:#fff;letter-spacing:-.045em}
+.ly3>i{position:absolute;inset:0;border-radius:calc(var(--u)*.125);border:1px solid var(--ed);background:var(--pl);transition:background-color .5s,border-color .5s,opacity .3s}
+.ly3>:nth-child(1){transform:translateZ(calc(var(--u)*-.034))}
+.ly3>:nth-child(2){transform:translateZ(calc(var(--u)*-.017))}
+.ly:not(.on) .ly3>i:not(:nth-child(3)){opacity:0}
+/* over the lit one the lower sheet is touched first: what is seen of each is its far strip with the name */
+.ly.over{z-index:var(--i)!important;--ed:rgba(255,255,255,.36);--pl:rgba(255,255,255,.02)}
+.ly.on{z-index:5!important;--ed:#fff;--pl:#cfdaf6}.ly.on .ly3>:nth-child(3){background:#fff}
+.ly3>span{position:absolute;left:9%;bottom:6.5%;font-size:calc(var(--u)*.088);font-weight:480;line-height:1.2;white-space:nowrap;transition:color .4s;animation:lyn .5s}
+.ly3 span small{display:inline!important;margin-right:.4em;color:inherit!important;font-size:1em!important;opacity:.55}
+.ly.over .ly3>span{top:6.5%;bottom:auto;opacity:.72;animation:lyo .6s}
+.ly.on .ly3>span{color:#0b0b0d}
+@keyframes lyn{0%{opacity:0}}@keyframes lyo{0%,30%{opacity:0}}
+.ly-c{position:absolute;inset:0;color:#0b0b0d;opacity:0;transition:opacity .2s}
+.ly-c p{position:absolute;left:9%;top:42%;margin:0;font-size:calc(var(--u)*.141);font-weight:480;line-height:1.07;white-space:nowrap}
+.ly-v{position:absolute;left:9%;top:10%;width:82%!important;height:auto!important;aspect-ratio:100/30;fill:none;stroke:#2f5bff;stroke-width:1.5;stroke-linecap:round;clip-path:inset(0 100% 0 0)}
+.ly-c b{font-weight:inherit;opacity:.22}
+/* the rule: a table on the blue sheet */
+.ly[style*="--i:1;"].on{--ed:#2f5bff;--pl:#1c3cc0}.ly[style*="--i:1;"].on .ly3>:nth-child(3){background:#2f5bff}
+.ly[style*="--i:1;"].on .ly3>span,.ly-w{color:#fff}
+.ly-w{position:absolute;inset:6% 9% auto;margin:0;font-size:calc(var(--u)*.124);font-weight:480;line-height:1}
+.ly-w div{display:grid;grid-template-columns:43% 1fr;padding:.4em 0 .5em}.ly-w div+div{border-top:1px solid rgba(255,255,255,.32)}.ly-w dt{opacity:.72}.ly-w dd{margin:0}
+/* the mistake: black, the wrong words are struck out and the right ones fill the sheet */
+.ly[style*="--i:2;"].on{--ed:#23262f;--pl:#3a4a7d}.ly[style*="--i:2;"].on .ly3>:nth-child(3){background:#0b0b0d}
+.ly[style*="--i:2;"].on .ly3>span,.ly-t{color:#fff}
+.ly-t{position:absolute;left:9%;top:12%;font-weight:500;white-space:nowrap}
+.ly-t s{position:relative;display:block;width:max-content;font-size:calc(var(--u)*.135);line-height:1;text-decoration:none}.ly-t s:after{content:"";position:absolute;left:-3%;right:-3%;top:58%;height:.075em;border-radius:1em;background:currentColor;transform:scaleX(0);transform-origin:0 0}
+.ly-t em{display:block;margin:.2em 0 0 -.03em;font-size:calc(var(--u)*.232);line-height:1;letter-spacing:-.055em;font-style:normal;color:#8fb4ff;opacity:0}
+/* the plan: the aim is big, its lessons stand under it */
+.ly[style*="--i:3;"].on{--ed:#cfe4ff;--pl:#86aef0}.ly[style*="--i:3;"].on .ly3>:nth-child(3){background:#cfe4ff}
+.ly-r{position:absolute;left:9%;top:8.5%;display:grid;gap:calc(var(--u)*.03);font-size:calc(var(--u)*.096);font-weight:480;line-height:1.1;white-space:nowrap}
+.ly-r strong{margin:0 0 .12em -.03em;font-size:2.1em;font-weight:520;line-height:1;letter-spacing:-.055em;color:#2047b6}
+.ly-w div,.ly-r span{opacity:0}
+.ly.on :is(.ly-w div,.ly-r span){opacity:1;transition:opacity .4s calc(.35s + var(--n)*.22s)}
+.ly.on .ly-c{opacity:1;transition:opacity .35s .1s}
+.ly.on .ly-v{clip-path:inset(0 0 0 0);transition:clip-path 1.5s .25s var(--ease)}
+.ly.on .ly-c b{opacity:1;transition:opacity .35s calc(.45s + var(--n)*.24s)}
+.ly.on .ly-t s{color:#8a8f9c;transition:color .3s .95s}.ly.on .ly-t s:after{transform:none;transition:transform .35s .7s var(--ease)}
+.ly.on .ly-t em{opacity:1;transition:opacity .4s 1.05s}
+[data-calm] .lay-c span,[data-calm] .ly3 *,[data-calm] .ly3 *:after{transition:none!important;animation:none!important}
 
 /* the computer: the lower half is a picture, the lid is five flat sheets in the same space, the last one with the screen */
 .dv-mac{--mw:calc(960*var(--s));position:absolute;left:calc(60% - var(--mw));top:50%;translate:0 -51%;width:var(--mw);aspect-ratio:1.44;opacity:0;transition:opacity .8s var(--ease);--on:0;--gl:.42}
@@ -408,14 +445,15 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .pc{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:calc(12*var(--s))}
 .ln-faq .tps-m{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:calc(58*var(--s));font-size:max(15.5px,calc(17*var(--s)));font-weight:460;color:var(--ink2)}.ln-faq .tps-m svg{width:18px;height:18px}
 .pc-a,.pc-b{height:calc(530*var(--s));padding:calc(34*var(--s)) calc(36*var(--s));border-radius:calc(40*var(--s))}
-.pc-a{display:grid;grid-template-columns:minmax(0,1fr) calc(430*var(--s));grid-template-rows:minmax(0,1fr) auto;column-gap:var(--gap)}
+.pc-a{display:grid;grid-template-columns:minmax(0,1fr) calc(360*var(--s));grid-template-rows:minmax(0,1fr) auto;column-gap:var(--gap)}
 .pc-a .btn{grid-area:2/1;justify-self:start;align-self:end}
 .pc small{font-size:max(14px,calc(17*var(--s)))}
 .pc-n b{margin-top:calc(16*var(--s));font-size:calc(150*var(--s))}
 /* a price with cents is wider: a little smaller, on the same line as the first one */
 .pc-b .pc-n b{font-size:calc(130*var(--s));line-height:calc(150*var(--s))}
 .pc-n p{margin-top:calc(14*var(--s));font-size:max(15px,calc(19*var(--s)));line-height:1.4}
-.gt{--f:max(15.5px,calc(19*var(--s)));--p:calc(26*var(--s));grid-area:1/2/3;align-self:center;border-radius:calc(30*var(--s))}
+.pc-a .pc-n{grid-area:1/1;align-self:start}.lay-c{grid-area:1/1;align-self:end;max-width:calc(330*var(--s));margin-bottom:calc(24*var(--s));font-size:max(15px,calc(18*var(--s)));line-height:1.4}
+.lay{--u:calc(250*var(--s));grid-area:1/2/3;align-self:start;justify-self:center;width:100%}
 .pc-b{display:grid;grid-template-rows:auto 1fr auto}
 .pc-b ul{align-self:end;margin-bottom:calc(22*var(--s))}.pc-b li{padding:calc(13*var(--s)) 0;border-top:.5px solid var(--line);font-size:max(14.5px,calc(17*var(--s)));line-height:1.35}
 }
@@ -428,12 +466,12 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .rs-l button{padding:7px 0 8px}.rs-l b{font-size:17px}.rs-l i{height:auto;font-size:13.5px;line-height:1.35}
 .ln-price .sh{margin-bottom:22px}
 .pc-a,.pc-b{height:max(270px,76svh);padding:20px 22px;border-radius:28px}
-.pc-a{grid-template-columns:minmax(0,1fr) minmax(0,37vw);column-gap:12px}.pc-a .btn{grid-area:2/2;width:100%;justify-self:stretch;margin-top:8px}
+.pc-a{grid-template-columns:minmax(0,1fr) minmax(0,34vw)}
 .pc-n b{margin-top:4px;font-size:min(22svh,84px)}.pc-n p{margin-top:6px;font-size:14.5px}.pc small{font-size:13px}
-.gt{--f:13.5px;--p:14px;border-radius:20px}.pc-b .pc-n b{font-size:min(19svh,8.2vw);line-height:1.1}.gt{grid-area:1/2}.gt h3{padding-block:9px 7px;font-size:15.5px}.gt li{padding-block:min(6px,1.5svh)}.gt span{display:none}.gt i{grid-row:1;width:20px;height:20px}
-.pc-b ul{margin:6px 0}.pc-b li{padding:5px 0;font-size:13.5px}
+.lay{--u:min(34svh,23vw)}.lay-c{display:none}
+.pc-b .pc-n b{font-size:min(19svh,8.2vw);line-height:1.1}.pc-b ul{margin:6px 0}.pc-b li{padding:5px 0;font-size:13.5px}
 }
-@media (min-width:560px) and (max-width:759px) and (max-height:500px){.pc-b li:nth-child(n+3){display:none}.pc-a{grid-template-columns:minmax(0,1fr) minmax(0,33vw)}}
+@media (min-width:560px) and (max-width:759px) and (max-height:500px){.pc-b li:nth-child(n+3){display:none}.pc-a{grid-template-columns:minmax(0,1fr) minmax(0,33vw)}.lay{--u:min(31svh,17.5vw);justify-items:end;padding-right:22px}}
 @media (max-width:559px),(max-width:899px) and (min-height:501px){
 .ln-sec{padding-top:112px}.ln-us{height:calc(100lvh + 64lvh)}
 .hero .cta{display:grid;justify-items:center;gap:12px}.hero .cta small{max-width:none;text-align:center;font-size:14.5px;color:var(--ink3)}
@@ -453,20 +491,20 @@ i.ml:nth-of-type(4){background:linear-gradient(90deg,#8b8d93,#cfd0d5 12% 88%,#8b
 .pc small{font-size:15px}
 .pc-n b{font-size:88px;margin:0 0 0 -.05em}.pc-a .pc-n small{display:none}
 .pc-n p{margin-top:6px;font-size:16px}
-.gt{margin-top:20px}
-.pc-a .btn{width:100%;margin-top:14px}
+.lay{--u:min(210px,56vw,32svh);margin-top:16px}.lay-c{width:100%;margin-top:12px;font-size:16px;line-height:1.35}
+.pc-a .btn{width:100%;margin-top:20px}
 .pc-b{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:20px 22px 20px 24px;border-radius:30px}
 .pc-b .pc-n{display:contents}.pc-b .pc-n small{display:none}.pc-b .pc-n b{grid-row:1/3;font-size:54px;margin:0}
 .pc-b .pc-n p{margin:0;align-self:end;font-size:16px}.pc-b>small{align-self:start;font-size:14px;text-wrap:balance}
 }
-@media (max-width:380px){.gt{--f:15.5px;--p:16px}.gt li{column-gap:6px}.gt span{letter-spacing:-.015em}.pc-b{column-gap:12px;padding:18px 18px 18px 22px}.pc-b .pc-n b{font-size:48px}.pc-b .pc-n p{font-size:14.5px}.pc-b>small{font-size:13px}}
+@media (max-width:380px){.pc-b{column-gap:12px;padding:18px 18px 18px 22px}.pc-b .pc-n b{font-size:48px}.pc-b .pc-n p{font-size:14.5px}.pc-b>small{font-size:13px}}
 /* a tablet held upright: the same one column, only larger */
 @media (max-width:899px) and (min-width:600px) and (min-height:501px){
 .hero .cta small{font-size:17px}
 .vs{font-size:19px}.vs-k{font-size:16px}.vs-r:not(.vs-h)>b{font-size:20px}.vs-n{font-size:15px}
 .en-s.vs-s{max-width:520px}
 .ln-road .sh p{font-size:20px}.rd{gap:18px}.rd li{grid-template-columns:86px 1fr}.rd b{font-size:48px}.rd svg{height:74px}.rd span{font-size:19px}
-.gt{--f:21px;--p:28px;max-width:560px}
+.lay{--u:290px}.lay-c{margin-top:18px;font-size:19px}
 .pc-n b{font-size:120px}.pc-n p,.pc-b .pc-n p{font-size:20px}.pc-b .pc-n b{font-size:84px}.pc small,.pc-b>small{font-size:17px}
 }
 /* the narrowest phones: the long word of our own column needs room */
