@@ -1,0 +1,12 @@
+const G='/home/user/9opamine.github.io/',O='../obj/set/',TEN='../ten/';
+const sv=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={today:'<path d="M4 10.5v3M8 7v10M12 4v16M16 7.5v9M20 10.5v3"/>',plan:'<path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01" stroke-width="3"/>',prac:'<path d="M6.7 19.5h7.8a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h8"/><circle cx="5" cy="19.5" r="1.7"/><circle cx="19.3" cy="5.500" r="1.7"/>',work:'<path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/>',words:'<path d="M5 19V6a2.5 2.5 0 0 1 2.5-2.5H19v13H7.5A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5H19M9 8h6"/>',
+ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',ear:'<path d="M4 15v-2.500a8 8 0 0 1 16 0V15M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2ZM20 15a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2Z"/>',talk:'<path d="M4 5h16v11H11l-4.5 4v-4H4Z"/>',pen:'<path d="m4 20 1-4.5L16.5 4 20 7.500 8.500 19Z"/>',word:'<path d="M4 18 9 5h1l5 13M5.8 14h7.4M17 18v-7M20.5 18v-7"/>',ar:'<path d="M5 12h14M13 6l6 6-6 6"/>',al:'<path d="M19 12H5M11 6l-6 6 6 6"/>',snd:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',game:'<path d="M7 7h10a5 5 0 0 1 5 5 5 5 0 0 1-8.500 3h-3A5 5 0 0 1 2 12a5 5 0 0 1 5-5ZM7 10v4M5 12h4M16 11h.01M18 13h.01"/>'};
+const ic=(n,s=24,w=2)=>`<span style="display:block;width:${s}px;height:${s}px">${sv(I[n],w).replace('<svg','<svg style="display:block;width:100%;height:100%"')}</span>`;
+const o=(n,st)=>`<img class="ob" src="${O}${n}.png" style="${st}">`;
+const L=n=>`background-image:url(${TEN}l${n}.webp);`;
+const at=(x,y,h,st='',c='')=>`<div class="a ${c}" style="left:${x}px;top:${y}px;${st}">${h}</div>`;
+const bt=(t,st)=>`<div class="bt a" style="${st}">${t}</div>`;
+const nav=()=>`<div class="pn">${[['today','Сегодня'],['plan','План'],['prac','Практика'],['work','Задания'],['words','Словарь']].map(([i,t])=>`<span class="${i==='prac'?'on':''}">${sv(I[i])}${t}</span>`).join('')}</div>`;
+const V={};
+const show=n=>{const v=V[n],t=v.t;document.body.innerHTML=`<style>${v.css||''}</style><div class="cap">${n}. ${v.n}</div><div class="pc ${t}">${v.pc()}<img class="dk" src="dock-${t==='d'?'dark':'light'}.png"></div><div class="ph ${t}">${v.ph()}${nav()}</div>`};
