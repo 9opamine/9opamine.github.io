@@ -46,7 +46,7 @@ const DUEL = [
   ['Разбор ошибок', 'Сразу на\u00a0уроке и\u00a0в\u00a0итогах', 'На\u00a0уроке', 'Подсказка к\u00a0ответу', 'Общий на\u00a0группу'],
   ['План обучения', 'Обновляется с\u00a0каждым уроком', 'Зависит от\u00a0репетитора', 'Общий для\u00a0курса', 'Общий для\u00a0группы'],
   ['Домашнее задание', 'Индивидуальное, с\u00a0проверкой', 'По\u00a0запросу', 'Общие упражнения', 'Общее для\u00a0группы'],
-  ['Стоимость', '9,29\u00a0€ за\u00a050\u00a0минут', '19–31\u00a0€ за\u00a050\u00a0минут, бывает до\u00a075\u00a0€', 'Бесплатно 2–3\u00a0урока в\u00a0день, без\u00a0звонков', 'От\u00a010\u00a0€ за\u00a0место']
+  ['Стоимость', '9,29\u00a0€ за\u00a050\u00a0минут', '19–31\u00a0€ за\u00a050\u00a0минут, опытные до\u00a075\u00a0€', 'Бесплатно 2–3\u00a0урока в\u00a0день, без\u00a0звонков', 'От\u00a010\u00a0€ за\u00a0место']
 ];
 const PROOF = [['Preply', 'https://preply.com/en/online/english-tutors'], ['TutorDNA', 'https://tutordna.com/preply-tutor-rates/english'], ['Preply Guide', 'https://preply.guide/pricing.html'], ['Duolingo', 'https://blog.duolingo.com/video-call/'], ['Duoplanet', 'https://duoplanet.com/duolingo-energy-system/'], ['Lingoda', 'https://www.lingoda.com/en/sprint/prices/'], ['British Council', 'https://englishonline.britishcouncil.org/']];
 // a phone shows the first five, the rest on request
