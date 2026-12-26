@@ -162,13 +162,14 @@
 .ly3>i{position:absolute;inset:0;border-radius:calc(var(--u)*.11);border:1px solid var(--ed);background:var(--pl);transition:background-color .5s,border-color .5s}
 .ly3>:nth-child(1){transform:translateZ(calc(var(--u)*-.034))}
 .ly3>:nth-child(2){transform:translateZ(calc(var(--u)*-.017))}
-.ly.over{--ed:rgba(255,255,255,.36);--pl:rgba(255,255,255,.02)}.ly.over .ly3>i:not(:last-child){opacity:0}
-.ly.on{--ed:#fff;--pl:#dfe6f7}.ly.on .ly3>:last-child{background:#fff}
-/* rings of light on the white sheet, where the thing stands */
-.ly3>:last-child::after{content:"";position:absolute;inset:11%;border-radius:50%;background:repeating-radial-gradient(closest-side,rgba(47,91,255,.17) 0 1.5px,transparent 2px 17%),radial-gradient(closest-side,rgba(47,91,255,.3),rgba(47,91,255,.07) 62%,transparent);opacity:0;transform:scale(.5);transition:opacity .35s,transform .9s var(--ease)}
-.ly.on .ly3>:last-child::after{opacity:1;transform:none}
-.ly .th{position:absolute;left:21%;bottom:37%;width:58%;height:62%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translate3d(0,calc(var(--u)*.06),0) scale(.5);transform-origin:50% 92%;transition:opacity .25s,transform .35s var(--ease)}
-.ly.on .th{opacity:1;transform:none;transition:opacity .2s .1s,transform .8s var(--spring) .1s}
+.ly.over{--ed:rgba(255,255,255,.36);--pl:rgba(255,255,255,.02)}.ly.over .ly3>i:not(:nth-child(3)){opacity:0}
+.ly.on{z-index:5!important;--ed:#fff;--pl:#dfe6f7}.ly.on .ly3>:nth-child(3){background:#fff}
+/* the letters stand a little over the sheet: their sides go straight down on the screen, that is along both sides of the sheet at once */
+.ly3>p{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;font-size:calc(var(--u)*var(--z));font-weight:640;line-height:.98;letter-spacing:-.045em;white-space:nowrap;opacity:0;transform:translateZ(0);transition:opacity .25s,transform .45s var(--ease)}
+.ly3>p>*{display:block;font-weight:inherit;color:var(--f);text-shadow:.007em .007em var(--e),.014em .014em var(--e),.021em .021em var(--e),.028em .028em var(--e),.035em .035em var(--e),.09em .09em .1em rgba(20,40,110,.3)}
+.ly3>p>span{--f:#14161c;--e:#767d8e}
+.ly3>p>b{--f:#2f5bff;--e:#1c3fc4}
+.ly.on .ly3>p{opacity:1;transform:translateZ(calc(var(--u)*.02));transition:opacity .3s .1s,transform .8s var(--spring) .1s}
 .ly-l{display:grid;text-align:center}
 .ly-l li{grid-area:1/1;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s,transform .5s var(--ease);pointer-events:none}
 .ly-l li.on{opacity:1;transform:none;transition-delay:.12s}
