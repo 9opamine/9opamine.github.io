@@ -27,7 +27,7 @@ const Stats = (() => {
   const DAT = { talk: 'речи', hear: 'слуху', gram: 'грамматике', word: 'словам', write: 'письму' };
   function skills(from, to) {
     const o = { talk: [0, 0], hear: [0, 0], gram: [0, 0], word: [0, 0], write: [0, 0] }, add = (k, ok, n) => { o[k][0] += ok; o[k][1] += n; };
-    const KIND = { choose: 'gram', pick: 'gram', fill: 'gram', fix: 'gram', translate: 'write', write: 'write', chat: 'write' }, PART = { words: 'word', pairs: 'word', gap: 'gram', form: 'gram', build: 'gram', story: 'gram', spot: 'gram', fix: 'gram', ear: 'hear', tf: 'hear', trans: 'write' };
+    const KIND = { choose: 'gram', pick: 'gram', fill: 'gram', fix: 'gram', translate: 'write', write: 'write', chat: 'write' }, PART = { words: 'word', pairs: 'word', gap: 'gram', form: 'gram', build: 'gram', story: 'gram', spot: 'gram', fix: 'gram', ear: 'hear', tf: 'hear', heard: 'hear', mean: 'word', miss: 'gram', trans: 'write' };
     for (const p of S.past) {
       if (p.at < from || p.at >= to) continue;
       add('talk', Math.max(0, p.s - p.b), p.s);
@@ -44,7 +44,7 @@ const Stats = (() => {
     return { all, list: SKILL.map(([id, name, aim, what]) => ({ id, name, aim, what, n: a[id][1], v: a[id][1] >= ENOUGH ? a[id][0] / a[id][1] : null, was: b && b[id][1] >= ENOUGH ? b[id][0] / b[id][1] : null })) };
   }
   // the tasks of a homework are other ones each time, so its picture is drawn by what they train
-  const SIDES = [['Слова', 'words pairs'], ['Грамматика', 'gap form story build spot fix'], ['На\u00a0слух', 'ear tf'], ['Перевод', 'trans'], ['Свой текст', 'text'], ['Рассказ вслух', 'talk']].map(([name, ids]) => ({ name, ids: ids.split(' ') }));
+  const SIDES = [['Слова', 'words pairs mean'], ['Грамматика', 'gap form story build spot fix miss'], ['На\u00a0слух', 'ear tf heard'], ['Перевод', 'trans'], ['Свой текст', 'text'], ['Рассказ вслух', 'talk']].map(([name, ids]) => ({ name, ids: ids.split(' ') }));
   // how likely a word is remembered so many days after it was right: the curve of the open scheduler FSRS, nine of ten on the day it is due
   const recall = (days, hold) => Math.pow(1 + 19 / 81 * Math.max(0, days) / hold, -0.5);
 
