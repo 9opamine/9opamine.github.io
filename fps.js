@@ -11,7 +11,7 @@
     ['#us', 'о нас', [['свет', '.us-p canvas{display:none!important}', sun], glass]],
     ['#rest', 'ноутбук', [['ноутбук', '.dv-mac{display:none!important}'], glass]],
     ['#vs', 'сравнение', [['свет', '.vs-p canvas{display:none!important}', sun], glass]],
-    ['#price', 'цена', [['свет', '.pc-a canvas{display:none!important}', sun], ['слои', '.lay{display:none!important}'], glass]],
+    ['#price', 'цена', [['свет', '.pc-a canvas{display:none!important}', sun], ['лист', '.gt{display:none!important}'], glass]],
     ['#foot', 'холмы', [['холмы', '.ln-foot canvas{display:none!important}', on => { const h = Land.hills; if (h && h.ok) { h.seen = on; h.go(); } }], glass]]
   ];
   let lost = 0, base = 16.7;

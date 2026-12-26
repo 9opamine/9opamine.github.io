@@ -260,29 +260,44 @@ mark{color:var(--acc);background:none}
 .fill{display:inline-block;font-weight:inherit}
 .fill.ok,.ans.ok{color:var(--ok)}
 .ans{font-size:clamp(20px,min(6cqi,7.6cqh),36px);line-height:1.22;font-weight:460;letter-spacing:-.034em;text-wrap:balance}
-.opts{width:100%;display:grid;gap:8px}
-.opts.ln{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+/* A task stands on one white sheet: what to do, what to listen to, and the answers as its rows. The right one is lit in our blue */
+.slide:is(.k-task,.k-q):not(.dw) .bd{--px:clamp(20px,5.6cqi,24px);--ok:var(--blue);--okb:var(--sky);width:100%;max-width:620px;margin-inline:auto;gap:0;padding:0;justify-items:stretch;text-align:left;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px rgba(11,11,13,.07),0 14px 26px -20px rgba(24,34,80,.45);overflow:hidden}
+[data-theme=dark] .slide:is(.k-task,.k-q):not(.dw) .bd{background:var(--cd);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.slide:is(.k-task,.k-q):not(.dw) .bd>:not(.opts,.opts-ok){margin:0;max-width:none;padding-inline:var(--px)}
+.slide:is(.k-task,.k-q):not(.dw) .bd>:first-child{padding-top:22px}.slide:is(.k-task,.k-q):not(.dw) .bd>:last-child:not(.opts,.opts-ok){padding-bottom:22px}
+.slide:is(.k-task,.k-q):not(.dw) :is(.tp,.tp.long){font-size:clamp(23px,min(6.9cqi,9cqh),34px);line-height:1.18}
+.slide:is(.k-task,.k-q):not(.dw) .tp.long{font-size:clamp(20px,min(5.4cqi,7cqh),27px);line-height:1.27}
+.slide:is(.k-task,.k-q):not(.dw) .kick{padding-bottom:6px}.slide:is(.k-task,.k-q):not(.dw) .bd>:is(.t-ru,.ans,.note,.wrote){padding-top:10px}
+.slide:is(.k-task,.k-q):not(.dw) .wrote{background:none;border-radius:0}.slide:is(.k-task,.k-q):not(.dw) .wrote.ok{color:var(--ink);background:none}
+.slide:is(.k-task,.k-q):not(.dw) .opts+.note{padding-block:14px 18px!important;border-top:1px solid var(--rl)}
+.bd{--rl:rgba(11,11,13,.08)}[data-theme=dark] .bd{--rl:rgba(255,255,255,.1)}
+.opts{display:grid;margin-top:20px}
 .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-/* a chosen option opens its corner for a round sign */
-.opt{position:relative;isolation:isolate;display:grid;align-items:center;min-height:56px;padding:9px 20px;border-radius:20px;font-size:clamp(17px,min(4.8cqi,5.6cqh),22px);line-height:1.25;font-weight:430;letter-spacing:-.02em;text-align:left;transition:transform .45s var(--spring),color .25s,opacity .35s}
-.opt-f{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fill2);clip-path:var(--p0);transition:clip-path .5s var(--ease),background-color .25s}
-.opt-b{position:absolute;right:-4px;top:-4px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:var(--on);background:var(--solid);opacity:0;transform:scale(.3);transition:transform .5s var(--spring),opacity .2s,background-color .25s}
-.opt-b svg{width:12px;height:12px;stroke-width:3}
-.opts:is(.ln,.two) .opt{padding-inline:8px;text-align:center}
-.opt:is(.on,.right,.wrong) .opt-f{clip-path:var(--p1)}
+.opt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:14px;align-items:center;min-height:clamp(50px,11cqh,60px);padding:10px var(--px);border-top:1px solid var(--rl);font-size:clamp(17px,min(4.7cqi,5.6cqh),19px);line-height:1.3;font-weight:430;letter-spacing:-.02em;text-align:left;transition:color .25s,background-color .3s}
+.opts.two .opt:nth-child(odd){border-right:1px solid var(--rl)}
+.opt-b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;background:var(--blue);opacity:0;transform:scale(.3);transition:transform .5s var(--spring),opacity .2s,background-color .25s,box-shadow .25s}
+[data-theme=dark] .opt-b{color:#000}
+.opt-b svg{width:13px;height:13px;stroke-width:3}
+.opt[role=checkbox] .opt-b{opacity:1;transform:none;color:transparent;background:none;box-shadow:inset 0 0 0 1.6px var(--fill3)}
 .opt:is(.on,.right,.wrong) .opt-b{opacity:1;transform:none}
-.opt.on{color:var(--on)}
-.opt.on .opt-f{background:var(--solid)}
-.opt.right .opt-f{background:var(--okb)}
-.opt.right .opt-b{color:var(--bg);background:var(--ok)}
-.opt.wrong{color:var(--ink3)}
-.opt.wrong .opt-b{color:var(--ink2);background:var(--fill3)}
-.opt.miss .opt-f{background:none;clip-path:none;box-shadow:inset 0 0 0 1.5px var(--ok)}
-.opt.off{color:var(--ink3)}
-@media (hover:hover){.opt:not(:disabled,.on):hover .opt-f{background:var(--fill3)}}
-.opt:active:not(:disabled){transform:scale(.96)}
+.opt[role=checkbox]:is(.on,.right) .opt-b{color:#fff;background:var(--blue);box-shadow:none}
+.opt:is(.on,.right){background:var(--sky)}
+.opt:is(.wrong,.off){color:var(--ink3)}
+.opt.wrong .opt-b{color:var(--ink2);background:var(--fill2);box-shadow:none}
+.opt.miss .opt-b{opacity:1;transform:none;color:var(--blue);box-shadow:inset 0 0 0 1.6px var(--blue)}
+@media (hover:hover){.opt:not(:disabled,.on):hover{background:var(--fill)}}
+.opt:active:not(:disabled){background:var(--sky)}
+.opt:focus-visible{outline-offset:-3px}
 .opt:disabled{cursor:default}
-.opts-ok{min-height:48px;padding:0 24px;font-size:16px;margin-top:-4px}
+/* the phrase for the ear */
+.pl{--p:0;display:flex;align-items:center;gap:16px;padding-top:16px}
+.pl-b{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;color:#fff;background:#2f5bff;transition:transform .4s var(--spring)}
+.pl-b svg{width:26px;height:26px}.pl-b:active{transform:scale(.93)}
+.pl-w{position:relative;flex:1;max-width:330px;height:34px}
+.pl-w svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--fill3);stroke-width:2.4;stroke-linecap:round}
+.pl-w path{vector-effect:non-scaling-stroke}
+.pl-w svg+svg{stroke:var(--blue);clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+.opts-ok{justify-self:start;min-height:48px;padding:0 24px;font-size:16px;margin:16px var(--px) 20px}
 /* a sheet to draw on: the pens stand on its lower edge */
 .slide.dw .bd{align-self:stretch;margin:0;grid-template-rows:auto auto minmax(230px,1fr);gap:14px;padding:4px 0 0}
 .slide.k-ink .bd{grid-template-rows:minmax(230px,1fr)}
@@ -594,9 +609,6 @@ mark{color:var(--acc);background:none}
 .tp{font-size:clamp(30px,min(7.4cqi,13cqh),60px)}
 .tp.long{font-size:clamp(23px,min(4.8cqi,8.4cqh),38px)}
 .ans{font-size:clamp(20px,min(4.4cqi,7.6cqh),36px)}
-.opts{width:auto;gap:10px}
-.opts:is(.ln,.two,.mid){display:flex;flex-wrap:wrap;justify-content:center}
-.opt,.opts:is(.ln,.two) .opt{min-width:112px;min-height:60px;padding-inline:26px;text-align:center;font-size:clamp(17px,min(3cqi,5.4cqh),21px)}
 .was{font-size:clamp(17px,min(3.4cqi,6cqh),27px)}
 .can{font-size:clamp(18px,min(3.4cqi,6.4cqh),26px);text-wrap:balance}
 .can.big{font-size:clamp(25px,min(5.4cqi,9cqh),44px)}
@@ -623,8 +635,11 @@ mark{color:var(--acc);background:none}
 .tp.long{font-size:clamp(38px,min(4.8cqi,6cqh),58px)}
 .t-ru{font-size:clamp(21px,min(2.6cqi,3cqh),32px)}
 .ans{font-size:clamp(36px,min(4.2cqi,5.2cqh),54px)}
-.opts{gap:14px}
-.opt,.opts:is(.ln,.two) .opt{min-width:160px;min-height:84px;padding-inline:36px;border-radius:28px;font-size:clamp(21px,min(2.6cqi,3.2cqh),31px)}
+.slide:is(.k-task,.k-q):not(.dw) .bd{--px:36px;max-width:860px;border-radius:38px}
+.slide:is(.k-task,.k-q):not(.dw) :is(.tp,.tp.long){font-size:clamp(34px,4.6cqh,46px)}
+.slide:is(.k-task,.k-q):not(.dw) .bd>:first-child{padding-top:34px}
+.opt{min-height:78px;grid-template-columns:minmax(0,1fr) 32px;font-size:26px}.opt-b{width:32px;height:32px}.opt-b svg{width:17px;height:17px}
+.pl-b{width:70px;height:70px}.pl-b svg{width:34px;height:34px}.pl-w{max-width:420px;height:46px}
 .was{font-size:clamp(27px,min(3.4cqi,4cqh),40px)}
 .can{font-size:clamp(26px,min(3.2cqi,3.8cqh),38px)}
 .can.big{font-size:clamp(44px,min(5.4cqi,6.4cqh),66px)}
@@ -646,10 +661,7 @@ mark{color:var(--acc);background:none}
 .d-top .d-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .d-top .seg{grid-area:1/1;margin:0}
 .d-top .d-x{grid-area:1/2;position:static}
-.opts.mid{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.opts.mid:has(.opt:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
-.opts.mid .opt{padding-inline:8px;text-align:center}
-.opts:not(.ln,.two,.mid) .opt{min-height:44px;padding-block:7px;font-size:16px;border-radius:17px}
+.slide:is(.k-task,.k-q):not(.dw) .bd>:first-child{padding-top:12px}.opts{margin-top:10px}.opt{min-height:42px;padding-block:6px;font-size:16px}.pl{padding-top:8px}.pl-b{width:42px;height:42px}
 }
 /* a computer: a pinned card is a window beside the lesson */
 @media (min-width:900px) and (min-height:520px){

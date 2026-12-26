@@ -157,6 +157,7 @@ const ACT = {
 };
 // what the student does in the lesson
 const CALL = {
+  hear(L) { Phrase.play(L); },
   opt(L, b, v) {
     const [uid, oi] = String(v).split(':').map(Number), it = L.view.find(x => x.uid === uid);
     if (!it || !isTask(it) || answered(it) || !it.options[oi] || (it.state === 'try' && it.picked === oi) || L.failed || L.paused) return;
@@ -372,7 +373,7 @@ window.addEventListener('resize', () => {
     Caps.size();
     placeLight();
     paintBoard();
-    if ($('#b-view')._cur) { cutOpts($('#b-view')); tails($('#b-view')._cur); }
+    if ($('#b-view')._cur) tails($('#b-view')._cur);
   }, 80);
 });
 // the lesson waits while the app is in the background, so no minutes are lost

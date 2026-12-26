@@ -1100,7 +1100,8 @@ function genOver(L) {
   t.over = true;
   t.shut = false;
   t.rep = null;
-  try { Snd.once(t); } catch (e) { console.error(e); }
+  // a phrase for the ear is said twice on purpose
+  try { if (!(isTask(L.on) && L.on.say && !answered(L.on))) Snd.once(t); } catch (e) { console.error(e); }
   t.time();
   spot(L, t);
   if (t.held && !t.len) t.held = false;

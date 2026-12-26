@@ -98,7 +98,7 @@ function layRoom(L, still) {
   Caps.size();
   if (typeOn()) sizeType();
   const cur = $('#b-view')._cur;
-  if (cur) { cutOpts($('#b-view')); tails(cur); }
+  if (cur) tails(cur);
   // the light is measured without the way the lesson is still going
   parts.forEach(p => p.getAnimations().forEach(x => x.pause()));
   placeLight(still);

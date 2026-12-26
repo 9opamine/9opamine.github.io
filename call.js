@@ -349,11 +349,61 @@ const gapHTML = (p, fill, ok) => txt(p).replace(/_{2,}/g, () => fill ? `<b class
 // a Russian sentence is a task to translate, so its words are not taken for English ones
 const kickOf = it => {
   if (it.k !== 'task') return '';
-  const old = it.review ? 'Повторим' : it.mix ? 'Из\u00a0прошлых тем' : '', what = it.kind === 'choose' || it.kind === 'fill' ? '' : it.kick || TASK_KIND[it.kind] || '';
+  const old = it.review ? 'Повторим' : it.mix ? 'Из\u00a0прошлых тем' : '', what = it.kind === 'choose' || it.kind === 'fill' || it.say ? '' : it.kick || TASK_KIND[it.kind] || '';
   return old && what ? `${old}: ${lowFirst(what)}` : old || what;
 };
 // A text to work with: h a heading, m a paragraph, who stands before it, ru its translation, which opens by a touch
 const textHTML = T => `<div class="tk-t">${T.map(x => x.h ? `<h4 lang="en">${esc(x.h)}</h4>` : `<p>${x.who ? `<b>${esc(x.who)}</b> ` : ''}${esc(x.m)}</p>`).join('')}${T.some(x => x.ru) ? `<details><summary>Перевод</summary>${T.filter(x => x.ru).map(x => `<p>${txt(x.ru)}</p>`).join('')}</details>` : ''}</div>`;
+// A phrase for the ear: while the teacher says it, the wave fills; afterwards a touch plays the same sound again, from here and for nothing
+const Phrase = {
+  srcs: [], p: -1,
+  // the wave is made of the letters of the phrase: a vowel is loud, a pause is still
+  html(it) {
+    const x = it.say.replace(/\[[^\]]*\]\s*/g, '').toLowerCase(), n = 44, h = i => { const c = x[Math.floor(i / n * x.length)] || ' '; return (/[aeiouy]/.test(c) ? 13 : /[a-z]/.test(c) ? 5 : 0.6) * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7 + x.length))); };
+    const d = Array.from({ length: n }, (_, i) => { const a = Math.max(0.6, (h(i - 1) + 4 * h(i) + h(i + 1)) / 6); return `M${(2.5 + i * 5).toFixed(1)} ${(15 - a).toFixed(1)}V${(15 + a).toFixed(1)}`; }).join('');
+    return `<div class="pl"><button class="pl-b" data-act="hear" aria-label="Послушать ещё раз" title="Послушать ещё раз">${IC.play}</button><div class="pl-w" aria-hidden="true"><svg viewBox="0 0 220 30" preserveAspectRatio="none"><path d="${d}"/></svg><svg viewBox="0 0 220 30" preserveAspectRatio="none"><path d="${d}"/></svg></div></div>`;
+  },
+  // from the first word of the phrase to the last one of its last repeat, in seconds of the turn
+  find(t, it) {
+    const w = t.words.map(x => norm(x.x)), q = norm(it.say.replace(/\[[^\]]*\]/g, '')).split(' ').filter(Boolean), at = [];
+    if (!q.length) return null;
+    const flat = w.flatMap((x, i) => x.split(' ').filter(Boolean).map(y => [y, i])), k = Math.min(3, q.length);
+    for (let i = 0; i + k <= flat.length; i++) if (q.slice(0, k).every((y, j) => flat[i + j][0] === y)) at.push(i);
+    if (!at.length) return null;
+    const end = flat[Math.min(flat.length - 1, at[at.length - 1] + q.length - 1)][1], all = at[at.length - 1] + q.length <= flat.length, nx = t.words[end + 1];
+    return { t, from: Math.max(0, t.words[flat[at[0]][1]].t - 0.3), to: Math.min(t.len, nx ? nx.t + 0.15 : t.len), all };
+  },
+  tick(L) {
+    const it = L.on, box = it && it.say && isTask(it) ? $('.pl') : null;
+    if (!box) { if (this.srcs.length) this.stop(); this.p = -1; return; }
+    const t = L.turn, live = t && !t.done && t.state === 'play';
+    if (live && this.srcs.length) this.stop();
+    if (live && !answered(it)) { const c = this.find(t, it); if (c) it.clip = c; }
+    const c = it.clip, now = this.srcs.length && Snd.ctx ? this.from + Snd.ctx.currentTime - this.t0 : live && c && c.t === t ? Snd.at(t) : 0;
+    if (this.srcs.length) { L.actAt = Date.now(); if (now >= c.to || L.utt && !L.utt.over) this.stop(); }
+    const p = c && now ? Math.max(0, Math.min(1, (now - c.from) / Math.max(0.5, c.to - c.from))) : 0, key = `${it.uid}|${p.toFixed(3)}|${this.srcs.length > 0}`;
+    if (key === this.p && box._p) return;
+    this.p = key; box._p = true;
+    box.style.setProperty('--p', p.toFixed(3));
+    const b = box.firstChild, on = this.srcs.length > 0;
+    if (b._on !== on) { b._on = on; b.innerHTML = on ? IC.pause : IC.play; b.setAttribute('aria-label', on ? 'Остановить' : 'Послушать ещё раз'); }
+  },
+  stop() { for (const s of this.srcs) try { s.stop(); } catch {} this.srcs = []; },
+  play(L) {
+    const it = L.on, t = L.turn;
+    if (this.srcs.length) return this.stop();
+    if (!it || !it.say || t && !t.done && Snd.left() > 0.05 || L.paused || !Snd.ctx) return;
+    const c = it.clip;
+    if (!c || !c.all || c.to - c.from < 0.4) { if (!answered(it)) say(L, `[The student has pressed the button to hear the phrase once more. ${readIt(it)}]`); return; }
+    this.from = c.from; this.t0 = Snd.ctx.currentTime + 0.04;
+    for (const p of c.t.parts) {
+      const a = Math.max(p.off, c.from), z = Math.min(p.off + p.dur, c.to);
+      if (z - a < 0.005) continue;
+      const s = Snd.ctx.createBufferSource(); s.buffer = p.buf; s.connect(Snd.out); s.start(this.t0 + a - c.from, a - p.off, z - a); this.srcs.push(s);
+    }
+    acted(L);
+  }
+};
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
@@ -367,7 +417,7 @@ function boardHTML(it, copy) {
       const opts = it.options.length ? optsHTML(it, s, copy) : '';
       if (it.kind === 'draw') return `${head}<p class="tp long">${esc(it.prompt)}</p>${padHTML}`;
       if (it.kind === 'write') return `${head}<p class="tp long">${esc(it.prompt)}</p>${it.said ? `<p class="wrote${ok ? ' ok' : ''}">${esc(it.said)}</p>` : it.hint ? `<p class="note">${txt(it.hint)}</p>` : ''}`;
-      return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${it.ru ? `<p class="t-ru">${txt(it.ru)}</p>` : ''}${opts}`
+      return `${head}<p class="tp${it.prompt.length > 70 ? ' long' : ''}">${gapHTML(it.prompt, fill, ok)}</p>${it.ru ? `<p class="t-ru">${txt(it.ru)}</p>` : ''}${it.say ? Phrase.html(it) : ''}${opts}`
         + (s.state === 'try' && it.hint ? `<p class="note">${txt(it.hint)}</p>` : '')
         + (show && fin && !fill && !opts ? `<p class="ans${ok ? ' ok' : ''}">${esc(it.answer)}</p>` : '');
     }
@@ -454,7 +504,6 @@ function paintBoard() {
       el.addEventListener('scroll', () => tails(el), { passive: true });
       box.append(el);
       box._cur = el;
-      cutOpts(el);
       mountPad(el, it);
       tails(el);
       move(el, [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, delay: cur ? 120 : 200, fill: 'backwards' });
@@ -590,6 +639,7 @@ function loop() {
     L.orb.set(mode, mode === 'talk' ? Math.min(1, Snd.level() * 5) : mode === 'hear' ? lv : 0);
     if (typeof Show !== 'undefined' && !PREVIEW) Show.tick(L, t && !t.done ? t : null, t && !t.done ? Snd.at(t) : 0, mode, now);
   }
+  Phrase.tick(L);
   const m = $('#mic');
   if (m) { L.lv += (lv - L.lv) * (lv > L.lv ? 0.5 : 0.14); const x = L.lv < 0.015 ? '0' : L.lv.toFixed(2); if (m._lv !== x) { m._lv = x; m.style.setProperty('--lv', x); } }
   const f = L.typing ? typeForm() : null;

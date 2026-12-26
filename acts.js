@@ -217,8 +217,8 @@ const Acts = {
     const take = (n, kind, f) => { const out = []; for (const [y, k] of can) { if (out.length === n) break; if (used.has(y) || kind && !k.includes(kind)) continue; const t = f(y); if (t) { used.add(y); out.push(t); } } return out; };
     const more = [
       ...take(2, 'build', y => { const w = y.en.replace(/[.!?]$/, '').split(' ').map((x, i) => i ? x : /^I\b/.test(x) || NAMES_UP.test(x) ? x : lowFirst(x)); const inRow = x => norm(x.join(' ')) === norm(w.join(' ')); let m = mixed(w); for (let i = 0; i < 9 && inRow(m); i++) m = mixed(w); return inRow(m) ? null : { k: 'order', p: m.join(' / '), o: [], a: y.en, h: '' , ru: '' }; }),
-      ...take(1, 'ear', y => ({ k: 'dictate', p: 'Послушай и напиши, что слышишь.', o: [], a: y.en, say: y.en, h: '' })),
-      ...take(2, '', y => { const no = mixed(pool.filter(z => z !== y && z.ru !== y.ru)).slice(0, 2); return no.length < 2 ? null : { k: 'heard', p: 'Послушай. Что это значит?', o: mixed([y, ...no]).map(z => z.ru), a: y.ru, say: y.en, h: '' }; })];
+      ...take(1, 'ear', y => ({ k: 'dictate', p: 'Напиши, что слышишь', o: [], a: y.en, say: y.en, h: '' })),
+      ...take(2, '', y => { const no = mixed(pool.filter(z => z !== y && z.ru !== y.ru)).slice(0, 2); return no.length < 2 ? null : { k: 'heard', p: 'Что ты слышишь?', o: mixed([y, ...no]).map(z => z.ru), a: y.ru, say: y.en, h: '' }; })];
     // what has not been on the screen yet is laid anew; a task keeps its number once it has been seen
     const free = L.tasks.map((t, i) => i).filter(i => !L.taskCards[i + 1] && !L.tasks[i].review && !L.tasks[i].th), bag = [...free.map(i => L.tasks[i]), ...more], out = [];
     const open = t => /answer|write/.test(t.k);

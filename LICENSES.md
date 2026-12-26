@@ -4,7 +4,6 @@
 
 | Что | Где на сайте | Файл | Автор и лицензия |
 | --- | --- | --- | --- |
-| [Step Layers](https://smoothui.dev/docs/components/step-layers) | слои первого урока | `land.js`, `land.css` | smoothui, MIT |
 | [Stagger From Edges](https://smoothui.dev/docs/components/stagger-from-edges) | заголовки главной | `land.js`, `land.css` | smoothui, MIT |
 | [Spectrum Link](https://smoothui.dev/docs/components/spectrum-link) | ссылки в шапке | `land.js` | smoothui, MIT |
 | [Gel Type](https://smoothui.dev/docs/components/gel-type) | надпись Studella внизу | `hills.js` | smoothui, MIT |
@@ -13,7 +12,6 @@
 | [Scroll Progress](https://smoothui.dev/docs/components/scroll-progress) | шкала урока и шагов главной | `core.js`, `report.js`, `app.css` | smoothui, MIT |
 | [Voice Bloom](https://smoothui.dev/docs/components/voice-bloom) | поле, в котором отвечают письменно | `write.js`, `app.css` | smoothui, MIT |
 | [Ink Studio](https://smoothui.dev/docs/components/ink-studio) | лист для рисунка | `ink.js`, `app.css` | smoothui, MIT |
-| [Notched Option](https://smoothui.dev/docs/components/notched-option) | варианты ответа | `opts.js`, `app.css` | smoothui, MIT |
 | [AI Loader](https://smoothui.dev/docs/components/ai-loader) | «преподаватель думает» | `core.js`, `app.css` | smoothui, MIT |
 | [Helpful Pulse](https://smoothui.dev/docs/components/helpful-pulse) | вопрос в конце урока | `report.js`, `report.css` | smoothui, MIT |
 | [Per Word Crossfade](https://smoothui.dev/docs/components/per-word-crossfade) | смена слов на странице «Сегодня» и в плане, перевод под фразой в заданиях | `cab.js`, `cab.css`, `hw.js` | smoothui, MIT |
