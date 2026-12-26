@@ -251,8 +251,9 @@ function openBeat(L) {
   L.plan = { it, why, n: up.n };
   return `The student is about to answer the task on the screen. Right is «${it.answer}».${rightOnes(it)} If they say that, the screen marks it by itself, so do not call check: ${praise(L)}, then ${why ? askWhy(it) : `at once the next task, it comes to the screen as you read it: «${dots(c.prompt)}»${optList(c)}. ${readIt(c)} ${cardHolds(L, c)}`} If they say anything else, call check first and do what it tells you; do not say «almost» before you have compared the words. If it is a question and no answer, answer it briefly and come back to the task. If they say that they have answered already, believe them and call check with correct true.`;
 }
-// While nobody knows whether the student is a man or a woman, the praise is for the answer: the rule at the beginning (HE_LINE) is forgotten in a talk
-const praise = L => `two or three words of praise${(L.he != null ? L.he : saysHe(ownWords(L))) ? '' : ' for the answer, not for the person («Верно!», «Отлично получилось!», never «ты справился» or «ты понял»)'}`;
+// While nobody knows whether the student is a man or a woman, no word may tell it: the rule at the beginning (HE_LINE) is forgotten in a talk
+const nobody = L => !(L.he != null ? L.he : saysHe(ownWords(L)));
+const praise = L => `two or three words of praise${nobody(L) ? ' for the answer, not for the person («Верно!», «Отлично получилось!», never «ты справился» or «ты понял»)' : ''}`;
 const askWhy = it => `no new task yet: ${it && it.word ? 'ask for one short sentence with this word' : 'ask in one short question why it is so, or for the same about the student'}, and wait.`;
 // the app has marked the answer: what the teacher was told beforehand comes true
 function followPlan(L, it) {
@@ -380,7 +381,7 @@ function lead(L, coming, more) {
     // the app keeps its word: a step it has asked for is not refused a moment later
     if (b.step) L.stepOk = L.stage;
     if (b.run && (b.now || L.beats > 1)) { const x = b.run(); if (x) { L.beat = ''; L.moved = x; return x; } }
-    return `After this answer: ${again && b.short || lowEn(b.say)}`;
+    return `After this answer: ${again && b.short || lowEn(b.say)}${!again && nobody(L) ? ' In Russian say nothing that takes the student for a man or a woman: not «ты не ожидал», «ты не мог», but «неожиданно!», «так не бывает».' : ''}`;
   } finally { Object.assign(L, { coming: false, leading: false }); }
 }
 // the teacher has begun to tell the plan: its card comes at these words
