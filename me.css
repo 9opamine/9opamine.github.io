@@ -231,7 +231,7 @@
 :is([data-q=goal],[data-q=aim]) .me-ql .th{height:62px}
 :is([data-q=goal],[data-q=aim]) .me-ql [aria-pressed=true]{background-image:radial-gradient(40% 120% at 13% 50%,color-mix(in srgb,var(--th1) 46%,transparent),transparent)}
 [data-q=like] .me-ql{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-[data-q=like] .me-ql button{display:grid;justify-items:center;gap:7px;padding:11px 2px 10px;border-radius:20px;text-align:center;font-size:clamp(10.8px,3.1vw,13.5px);line-height:1.15}
+[data-q=like] .me-ql button{display:grid;justify-items:center;gap:7px;padding:11px 2px 10px;border-radius:20px;text-align:center;font-size:clamp(10.4px,2.85vw,13px);line-height:1.15;letter-spacing:-.04em}
 [data-q=like] .me-ql .th{width:52px;height:52px}
 [data-q=like] .me-ql i{position:absolute;right:6px;top:6px;width:18px;height:18px}
 [data-q=like] .me-ql i svg{width:11px;height:11px}
@@ -335,6 +335,16 @@
 .cab[data-s=me] .mt[data-t=you] .en-h{margin-left:-.05em;font-size:min(var(--nf),calc((var(--nr))/var(--nw,3)));line-height:1;font-weight:400;letter-spacing:-.06em;text-wrap:nowrap}
 .cab[data-s=me] .mt[data-t=you] .en-a{display:none}
 .mt[data-t=you] .tg{height:calc(226*var(--z))}
+/* a phone that is not high: the figures stand beside the picture, so that the first answers are seen over the menu */
+@media (max-width:599px) and (max-height:780px){
+.mt[data-t=you] .cb-p{min-height:0}
+.cab[data-s=me] .mt[data-t=you] .cb-q{position:static;padding-bottom:calc(20*var(--z))}
+.cab[data-s=me] .mt[data-t=you] .cb-o{margin-bottom:calc(10*var(--z))}
+.mt[data-t=you] .cb-p{--nf:calc(68*var(--z))}
+.me-n{position:absolute;left:calc(204*var(--z));top:var(--ag);height:calc(148*var(--z));margin:0;flex-direction:column;justify-content:center;gap:calc(9*var(--z))}
+.me-n li{grid-auto-flow:column;grid-template-columns:auto;justify-content:start;align-items:baseline;gap:calc(7*var(--z))}
+.mt[data-t=you] .tg{height:calc(204*var(--z))}
+}
 .cab:not([data-w])[data-s=me]{padding-top:calc(var(--m) + var(--sat) + 48px)}
 .cab:not([data-w])[data-s=me]>.cb-p{position:absolute;visibility:hidden}
 .cab:not([data-w])[data-s=me] .cb-w{--fh:clamp(15.5px,5.2vw,26px);gap:clamp(12px,4.4vw,22px)}
