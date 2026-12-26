@@ -40,13 +40,13 @@ const REST = [
 // A star: here they are as good as we are, or better
 const RIVALS = [['tutor', 'Репетитор'], ['app', 'Duolingo'], ['group', 'Группа']];
 const DUEL = [
-  ['Кто ведёт', 'ИИ-преподаватель', '*Живой человек', 'Приложение', '*Живой человек'],
-  ['Разговор', '50 минут один\u00a0на\u00a0один', '*Час один\u00a0на\u00a0один', 'Короткие звонки по\u00a0подписке', 'Делится на\u00a03–10\u00a0человек'],
-  ['Когда', 'Сейчас, без\u00a0записи', 'По\u00a0записи', '*В\u00a0любую минуту', 'По\u00a0расписанию'],
-  ['Ошибки', 'Разбор сразу и\u00a0по-русски', '*Разбор сразу', 'Подсказка к\u00a0ответу', 'Общий разбор'],
-  ['План', 'Меняется после каждого урока', 'Зависит от\u00a0репетитора', 'Один на\u00a0всех', 'Один на\u00a0группу'],
-  ['Между уроками', 'Свои задания, словарь и\u00a0конспект', 'Как договоритесь', '*Упражнения каждый день', 'Общие материалы'],
-  ['Цена', '9,29\u00a0€ за\u00a050\u00a0минут', 'В\u00a0среднем 19–26\u00a0€ за\u00a0час', '*Бесплатно, с\u00a0рекламой', 'От\u00a010\u00a0€ за\u00a0занятие']
+  ['Кто ведёт урок', 'ИИ-преподаватель', '*Живой человек', 'Приложение', '*Один на\u00a0всю группу'],
+  ['Разговорная практика', '50\u00a0минут один\u00a0на\u00a0один', '*50\u00a0минут один\u00a0на\u00a0один', 'Звонки до\u00a03\u00a0минут', 'Делится на\u00a03–10\u00a0человек'],
+  ['Начало урока', 'В\u00a0любой момент, без\u00a0записи', 'По\u00a0расписанию репетитора', '*В\u00a0любой момент', 'По\u00a0расписанию группы'],
+  ['Разбор ошибок', 'Сразу на\u00a0уроке и\u00a0в\u00a0итогах', 'На\u00a0уроке', 'Подсказка к\u00a0ответу', 'Общий на\u00a0группу'],
+  ['План обучения', 'Обновляется с\u00a0каждым\u00a0уроком', 'Зависит от\u00a0репетитора', 'Общий для\u00a0курса', 'Общий для\u00a0группы'],
+  ['Домашнее задание', 'Индивидуальное, с\u00a0проверкой', 'По\u00a0согласованию', 'Общие упражнения', 'Общее для\u00a0группы'],
+  ['Стоимость', '9,29\u00a0€ за\u00a050\u00a0минут', '16–22\u00a0€ за\u00a050\u00a0минут', '*Бесплатно, с\u00a0рекламой', 'От\u00a010\u00a0€ за\u00a0место']
 ];
 const PROOF = [['Preply', 'https://preply.com/en/online/english-tutors'], ['Duolingo', 'https://blog.duolingo.com/video-call/'], ['Lingoda', 'https://www.lingoda.com/en/sprint/prices/'], ['British Council', 'https://englishonline.britishcouncil.org/']];
 // a phone shows the first five, the rest on request
@@ -381,8 +381,8 @@ const vsHTML = h => { const { wide } = h; const cell = x => x[0] === '*' ? [x.sl
     ${wide ? '' : `<div class="en-s vs-s rv" style="--n:${RIVALS.length}" role="group" aria-label="С чем сравнить"><b aria-hidden="true"></b>${RIVALS.map(([, x], i) => `<button data-act="vs" data-v="${i}" aria-pressed="${!i}">${x}</button>`).join('')}</div>`}
     <div class="vs rv" id="vs-t" role="table" aria-label="Сравнение" data-on="0"><div class="vs-p lp ${Lit.on}"><i class="en-p"></i></div>
       <div class="vs-r vs-h" role="row"><span role="columnheader"></span><b role="columnheader" aria-label="${BRAND}">${LOGO}</b>${RIVALS.map(([, x], i) => `<span role="columnheader" data-i="${i}">${x}</span>`).join('')}</div>
-      ${DUEL.filter(x => wide || x[0] !== 'Между уроками').map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
-    <p class="vs-n rv">Условия и\u00a0цены сервисов на\u00a0декабрь 2026, доллары пересчитаны в\u00a0евро: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p>${wide ? '' : `<div class="cta rv vs-go">${goBtn(h, 'big')}</div>`}</div></section>`; };
+      ${DUEL.map(([k, we, ...o], j) => `<div class="vs-r" role="row" style="--j:${j}"><span class="vs-k" role="rowheader">${k}</span><b role="cell">${whole(we)}</b>${o.map((x, i) => { const [t, ok] = cell(x); return `<span class="vs-o${ok}" role="cell" data-i="${i}">${whole(t)}</span>`; }).join('')}</div>`).join('')}</div>
+    <p class="vs-n rv">Условия и\u00a0цены сервисов на\u00a0декабрь 2026, средняя цена часа пересчитана на\u00a050\u00a0минут: ${PROOF.map(([x, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${x}</a>`).join(', ')}</p>${wide ? '' : `<div class="cta rv vs-go">${goBtn(h, 'big')}</div>`}</div></section>`; };
 const priceHTML = h => { const { wide } = h; return `<section class="ln-sec ln-price" id="price"><div class="ln-w"><header class="sh">${edges('h2', wide ? [['Первый урок бесплатно.'], ['Дальше 9,29\u00a0€ за\u00a0урок.', true]] : [['Первый урок'], ['бесплатно.']])}</header>
     <div class="pc rv"><div class="pc-a lp ${Lit.on}"><i class="en-p"></i><div class="pc-n"><small>Первый урок</small><b>0\u00a0€</b><p>10\u00a0минут, карта не\u00a0нужна</p></div>${layers()}${goBtn(h, 'big', '', true)}</div>
       <div class="pc-b"><div class="pc-n"><small>Урок курса</small><b>9,29\u00a0€</b><p>50\u00a0минут один\u00a0на\u00a0один</p></div>${wide ? `<ul>${['Конспект и\u00a0новые слова', 'Домашнее задание с\u00a0проверкой', 'План под\u00a0тебя'].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<small>Оплата появится позже</small></div></div></div></section>`; };

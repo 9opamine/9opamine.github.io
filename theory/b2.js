@@ -1698,7 +1698,7 @@ turn Can you …? > *Could you possibly* …?; I want … > *I would like to* �
 vs официально: Dear Ms Lee, … Yours *sincerely*, | Dear Sir or Madam, … Yours *faithfully*,; по-дружески: Hi Kate, … *Cheers*, | *All the best*,
 Знаешь имя – **sincerely**, не знаешь – **faithfully**.
 > Продиктуй первую и последнюю строки трёх писем.
-? «Dear Mr Brown» ends with «Yours [sincerely|faithfully|cheerfully]».=Письмо, начатое с «Dear Mr Brown», заканчивают «Yours sincerely».
+? «Dear Mr Brown» ends with «Yours [sincerely|faithfully|cheerfully]».=Чем заканчивают письмо, которое начато с «Dear Mr Brown»?
 # Середина – самое нужное
 scale Yo, send it! 10; Can you send it? 40; Could you please send it? 65; I'd be grateful if … 90
 Коллегам пишут посередине: вежливо, но без парика. Слишком официально с друзьями звучит как обида.
@@ -2007,12 +2007,12 @@ turn going to > I'm *gonna* call; want to > I *wanna* go; have got to > I've *go
 ! Say each pair twice: slow full form, then the fast one.
 > Прочитай три фразы медленно, а потом быстро.
 ? «I've gotta go» means I have to [leave|like|sleep].=«I've gotta go» значит, что пора уходить.
-? «I wanna go» is fine in [speech|a contract|a business letter].=«I wanna go» годится только в разговоре.
+? «I wanna go» is fine in [speech|a contract|a business letter].=Где уместно «I wanna go»?
 # Слова сцепляются
 turn turn off > *tur-noff*; an apple > *a-napple*; pick it up > *pi-ki-tup*; not at all > *no-ta-tall*
 Согласная в конце прыгает к гласной следующего слова.
 > Скажи слитно: look at it, come on in, take it off.
-? The phrase «an ice cube» sounds almost like a [nice|mice|rice] cube.=«An ice cube» на слух почти как «a nice cube».
+? The phrase «an ice cube» sounds almost like a [nice|mice|rice] cube.=На что похоже на слух «an ice cube»?
 # Слабые слова прячутся
 vs громко, важное: I went to *London* for a *week*.; тихо, служебное: to /tə/ | for /fə/ | and /ən/ | of /əv/ | can /kən/
 **Can** почти не слышно, а **can't** звучит громко: так их и различают.
@@ -2022,7 +2022,7 @@ vs громко, важное: I went to *London* for a *week*.; тихо, сл�
 turn next day > *nex day*; last night > *las night*; don't know > *dunno*; did you > *didja*; could have > *could've*
 Из трёх согласных подряд средняя пропадает.
 > Скажи быстро: Did you see it last night? – I don't know.
-? «Didja eat?» is a fast way to say [did you|do you|had you] eat?=«Didja eat?» – это быстрое «did you eat?»
+? «Didja eat?» is a fast way to say [did you|do you|had you] eat?=Как «Didja eat?» звучит полностью?
 # Где легко ошибиться
 not could of done > could *have* done; I'm gonna to go. > I'm *gonna* go.; He gonna call. > He*'s* gonna call.
 x You should of told me.=You should have told me.|You should've told me.
@@ -2082,7 +2082,7 @@ turn вступление > *It is often said that* …; довод > *First of 
 # Разговорное слово – вон из эссе
 turn a lot of > *a great deal of*; but > *however*; I think > *it could be argued*; kids > *children*; get worse > *deteriorate*
 > Переведи три разговорные фразы на язык эссе.
-? In an essay, «kids are glued to phones» becomes «[children|guys|kiddies] spend too much time on phones».=В эссе пишут children.
+? In an essay, «kids are glued to phones» becomes «[children|guys|kiddies] spend too much time on phones».=В эссе слово kids заменяют другим.
 ? Many people disagree; [however|but then|although], few explain why.=Многие не согласны, однако мало кто объясняет почему.
 # Один абзац – одна мысль
 nest Мысль: habits matter; Причина: they save energy; Пример: a morning walk; Вывод: start small
@@ -2285,7 +2285,7 @@ scale a bit cold 25; fairly cold 45; quite cold 55; rather cold 65; pretty cold 
 vs довольно: It's *quite* cold. | обычные слова; совершенно: It's *quite* impossible. | слова-крайности
 С **sure, right, perfect, different** это «совершенно».
 > Скажи по две фразы на каждый смысл.
-? In «You're quite right», quite means [completely|a little|not very].=В «You're quite right» слово quite значит «совершенно».
+? In «You're quite right», quite means [completely|a little|not very].=Что значит quite в «You're quite right»?
 ? It was [quite a|a quite|quite] long journey.=Это была довольно долгая поездка.
 # Even, only, just
 order We ate an apple. > We [only] ate an apple. > [Even] we ate an apple!

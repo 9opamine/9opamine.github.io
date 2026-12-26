@@ -896,7 +896,7 @@ x How much this jacket?=How much is this jacket?
 # Цену говорят без слов «центы»
 turn £3.50 > three fifty; £20 > twenty pounds; €9.99 > nine ninety-nine
 > Назови цены своего обеда, кофе и билета.
-? £4.20 is [four twenty|forty-two|four and twenty].=4,20 фунта – это four twenty.
+? £4.20 is [four twenty|forty-two|four and twenty].=Как сказать цену 4,20 фунта коротко?
 # В примерочную – с try on
 talk A: *Can I try it on?* | B: Sure. What size are you? | A: Medium. | B: *It suits you!*
 = – Можно примерить? – Конечно. Какой у вас размер? – Средний. – Вам идёт!

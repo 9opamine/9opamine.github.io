@@ -96,7 +96,7 @@ turn склонен > *I have a tendency to* overthink.; не из тех > *I'v
 Живой портрет складывается из привычек, а не прилагательных.
 > Опиши себя четырьмя фразами без единого прилагательного.
 ? I've never been one to [hold|keep|carry on] grudges.=Я никогда не держу зла.
-? Listening comes [naturally|natural|in nature] to her.=Умение слушать даётся ей само собой.
+? Listening to people comes [naturally|natural|in nature] to her.=Умение слушать даётся ей само собой.
 # Противоречие делает портрет живым
 order She's *shy*. > She's shy, *and yet* she lights up on stage.
 = Она застенчива. Она застенчива, и всё же на сцене она сияет.
@@ -120,7 +120,7 @@ turn ухватиться > *jump at the chance*; сменить поле > *swi
 ? After years of doubt, he took the [plunge|jump into|dive of] and opened a bakery.=После долгих сомнений он решился и открыл пекарню.
 # Почему уходят: burnt out, stuck in a rut
 talk A: *What made you leave?* | B: I was *stuck in a rut*. | A: *Any regrets?* | B: *Only that* I waited so long.
-= – Почему ты ушла? – Застряла в колее. – Жалеешь? – Только что так долго ждала.
+= – Почему ты ушла? – Застряла в колее. – Жалеешь? – Только о том, что так долго ждала.
 > Объясни уход с хорошей работы тремя разными причинами.
 ? He felt stuck in a [rut|root|route].=Ему казалось, что он застрял в колее.
 ? The work was well paid but [unfulfilling|unfilled|not fulfilled]: it gave her nothing inside.=Работа хорошо оплачивалась, но не приносила удовлетворения.
@@ -324,7 +324,7 @@ x The film is worth to see for the music alone.=The film is worth seeing for the
 turn подробнее > *Could you elaborate on that?*; на примере > *Can you give me a concrete example?*; то есть? > *By which you mean …?*
 > Возьми интервью о работе преподавателя, копая каждый ответ.
 ? Could you elaborate [on|about|of] that?=Не могли бы вы рассказать подробнее?
-? What exactly do you [mean|mean of|think] by «success»?=Что именно вы понимаете под «успехом»?
+? What exactly do you [mean|mean of|say] by «success»?=Что именно вы понимаете под «успехом»?
 # Переведи сложное на человеческий
 talk A: It's a stochastic process. | B: *So, in plain English*, it's random? | A: *Partly.* | B: *How would you explain it to* a ten-year-old?
 = – Это стохастический процесс. – То есть, попросту, случайный? – Отчасти. – Как бы вы объяснили это десятилетнему?
@@ -652,7 +652,7 @@ x I regret to say you that we can't accept it.=I regret to tell you that we can'
 scale It's *bound to* happen 95; It's *likely to* happen 70; It *may well* happen 55; *There's a slim chance* 15
 > Оцени по этой лестнице пять событий следующего года.
 ? Prices are [bound|bounded|sure for] to rise: they always do in December.=Цены точно вырастут: в декабре так всегда.
-? There's a [slim|thin|narrow of] chance of snow in May.=Есть небольшой шанс снега в мае.
+? There's a [slim|thin|narrow of] chance of snow in May.=Есть небольшой шанс, что в мае пойдёт снег.
 # Шансы: odds, long shot, toss-up
 turn против нас > *The odds are against us.*; почти без шансов > *It's a long shot.*; пятьдесят на пятьдесят > *It's a toss-up.*; ставлю на > *My money's on* Leo.
 > Предскажи исход выборов, матча и своей диеты.
@@ -834,7 +834,7 @@ turn считать > *consider* it *a mistake*; рассматривать ка
 **Consider** – без **as**, **regard** – с **as**.
 > Назови героя, злодея и гения: три глагола.
 ? Many regard him [as|for|to be as] the greatest player ever.=Многие считают его величайшим игроком в истории.
-? I consider myself [lucky|as lucky|for lucky].=Считаю, что мне везёт.
+? I consider myself [lucky|as lucky|for lucky].=Считаю, что мне повезло.
 # Пустое it в середине
 order I find *to believe it* hard. > I find [it hard to] believe.
 = Мне трудно в это поверить.
@@ -852,7 +852,7 @@ turn оставить открытым > *leave* the question *open*; держа
 parts We take: мы считаем; it: место; for granted: само собой; that water is clean: что именно
 С вещью **it** не нужно: **we take clean water for granted**.
 > Скажи, что принимают как должное дети, богатые, ты.
-? Don't take your health for [granted|grant|granting].=Не принимай здоровье как должное.
+? He took [it for granted|for granted it|it granted] that we would help.=Он считал само собой разумеющимся, что мы поможем.
 # Где легко ошибиться
 not I consider him as my friend. > I consider him *my friend*.; I find difficult to sleep. > I find *it* difficult to sleep.; It makes me happily. > It makes me *happy*.
 x We regard this to a great success.=We regard this as a great success.
@@ -989,7 +989,7 @@ order This essay is *about* tourism. > *This essay argues that* tourism should b
 turn указывает > *As* Lee *points out*, …; утверждает (сомневаюсь) > Lee *claims* …; показывает (верю) > Lee *demonstrates* …
 Глагол выдаёт, веришь ли ты автору.
 > Процитируй вслух трёх авторов тремя глаголами.
-? As Orwell points [out|up|at], clear writing is clear thinking.=Как указывает Оруэлл, ясно писать – значит ясно мыслить.
+? As the author points [out|up|at], cheap food has a hidden cost.=Как указывает автор, у дешёвой еды есть скрытая цена.
 ? Lee convincingly [demonstrates|claims to|says me] that the method works.=Ли убедительно показывает, что метод работает.
 # Контраргумент: впусти и ответь
 turn впусти > *Admittedly*, it is costly.; но > *Nevertheless*, …; вес > *This argument overlooks* …; итог > *On these grounds*, …
@@ -1193,11 +1193,11 @@ x The number of bees are falling.=The number of bees is falling.
 @taste
 ~ What is the best thing you have ever eaten? | Can you describe a smell?
 # Вкус, текстура, послевкусие
-turn хрустящий > *crisp*, *crunchy*; нежный > *tender*, *velvety*; острый > *tangy*; приторный > *sickly sweet*
+turn хрустящий > *crisp*, *crunchy*; нежный > *tender*, *velvety*; с кислинкой > *tangy*; приторный > *sickly sweet*
 **Crisp** – тонко хрустит, **crunchy** – громко.
 > Опиши яблоко, борщ и шоколад, не говоря tasty.
 ? The meat was so [tender|gentle|soft-hearted] that it fell off the bone.=Мясо было таким нежным, что само отходило от кости.
-? The sauce has a pleasant [tangy|angry|tangled] kick.=У соуса приятная острая нотка.
+? The sauce has a pleasant [tangy|angry|tangled] kick.=У соуса приятная кислинка.
 # Глагол готовит лучше прилагательного
 turn томить > *simmer*; подрумянить > *sear*; сбрызнуть > *drizzle* with oil; настаивать > *infuse*
 > Опиши блюдо так, чтобы было слышно кухню.
@@ -1383,7 +1383,7 @@ turn PHOtograph > pho*TO*graphy, photo*GRA*phic; eCOnomy > eco*NO*mic; POlitics 
 Перед **-ic, -ity, -tion** ударение почти всегда падает на слог перед ними.
 > Прочитай вслух: electric, electricity, educate, education.
 ! Listen for the stressed syllable. Tap the table on each one.
-? In «economic» the stress falls on the [third|first|second] syllable.=В слове «economic» ударение на третьем слоге.
+? In «economic» the stress falls on the [third|first|second] syllable.=На каком слоге ударение в слове «economic»?
 # Где легко ошибиться
 not his strongness > his *strength*; It has no sense. > It *makes* no sense.; a historic novel > a *historical* novel
 x It was an economical crisis.=It was an economic crisis.
@@ -1417,7 +1417,7 @@ x He made a fun of me.=He made fun of me.
 # Языки живут: evolve, coin, borrow, die out
 turn развиваться > *evolve*; придумать слово > *coin* a word; заимствовать > *borrow from* French; выйти из употребления > *fall out of use*
 > Назови слово, которое пришло, и слово, которое ушло.
-? Shakespeare [coined|minted out|cashed] hundreds of words.=Шекспир придумал сотни слов.
+? Shakespeare is said to have [coined|minted out|cashed] hundreds of words.=Считается, что Шекспир придумал сотни слов.
 ? English has [borrowed|lent|owed] thousands of words from French.=Английский заимствовал из французского тысячи слов.
 # Правильно – для кого?
 talk A: «Less people» is *wrong*! | B: *Everyone says it, though.* | A: *That doesn't make it right.* | B: *Give it fifty years.*
@@ -1462,22 +1462,22 @@ turn should have > *shuddəv*; and > *ən*; of > *əv*; him > *im*; to > *tə*; 
 Сильны только слова со смыслом, остальные – почти выдох.
 > Прочитай с двумя ударениями: I should have told him.
 ! Read each phrase naturally three times. The student writes down the full form.
-? You hear «shuddəv». The full form is [should have|should of|shut off].=Слышно «shuddəv», а полная форма – should have.
+? You hear «shuddəv». The full form is [should have|should of|shut off].=Слышно «shuddəv». Какова полная форма?
 # Сцепка и вставка
 turn согласная + гласная > *an_orange*; гласная + гласная, й > *my_y_aunt*; гласная + гласная, в > *go_w_out*; две одинаковые > *big_girl*
 > Скажи слитно: see it, do it, far away, some milk.
-? Between «go» and «out» you hear a light [w|y|r] sound.=Между «go» и «out» слышен лёгкий звук «w».
+? Between «go» and «out» you hear a light [w|y|r] sound.=Какой лёгкий звук слышен между «go» и «out»?
 # Выпадение и уподобление
 turn last week > *las week*; must be > *mus be*; ten boys > *tem boys*; good girl > *goog girl*; would you > *wouldju*
 **T** и **d** между согласными тают, а **n** подстраивается под соседа.
 > Скажи быстро: next week, handbag, did you, ten people.
-? «Hambag» is how people often say [handbag|handball|ham back].=«Hambag» – так часто звучит handbag.
-? «Wouldju mind» stands for [would you|what do you|were you] mind.=«Wouldju mind» – это would you mind.
+? «Hambag» is how people often say [handbag|handball|ham back].=Какое слово в быстрой речи звучит как «hambag»?
+? «Wouldju mind» stands for [would you|what do you|were you] mind.=Как «Wouldju mind» звучит полностью?
 # Как ловить смысл
 vs цепляйся: ударные слова | первое и последнее | голос вверх, вниз; отпускай: артикли | предлоги | каждое отдельное слово
 Пропущенное восстанавливает грамматика.
 > Послушай фразу один раз и назови только ударные слова.
-? You catch «… seen … keys?» The likely question is: «Have you seen my [keys|kiss|cheese]?»=Слышно «seen … keys». Скорее всего, спросили о ключах.
+? You catch «… seen … keys?» The likely question is: «Have you seen my [keys|kiss|cheese]?»=Слышно «seen … keys». О чём, скорее всего, спросили?
 # Где легко ошибиться
 not I would of come. > I would *have* come.; He should told us. > He *should've* told us.; your late > *you're* late
 x We could of stayed longer.=We could have stayed longer.|We could've stayed longer.
@@ -1519,18 +1519,18 @@ x I didn't said that.=I didn't say that.
 turn лифт > *lift* – *elevator*; квартира > *flat* – *apartment*; отпуск > *holiday* – *vacation*; брюки > *trousers* – *pants*; багажник > *boot* – *trunk*
 **Pants** в Лондоне – трусы. Осторожнее с комплиментами.
 > Поживи день в Лондоне и день в Нью-Йорке: назови вещи.
-? In New York you'd put your bags in the [trunk|boot|lorry] of the car.=В Нью-Йорке сумки кладут в trunk.
-? In London the ground floor is where Americans have the [first|second|zero] floor.=Лондонский ground floor – это американский first floor.
+? In New York you'd put your bags in the [trunk|boot|lorry] of the car.=Как в Нью-Йорке называют багажник?
+? In London the ground floor is where Americans have the [first|second|zero] floor.=Каким этажом американцы считают лондонский ground floor?
 # Звуки
 vs Британия: *car* /kaː/ – без r | *water* – с t | *bath* /baːθ/; Америка: *car* – с r | *water* – почти «wader» | *bath* /bæθ/
 > Прочитай на двух языках: better, dance, hard work.
 ! Read the same three lines with each accent. The student names the accent.
-? An American «ladder» may sound the same as [latter|letter|lather].=Американское «ladder» звучит почти как «latter».
+? An American «ladder» may sound the same as [latter|letter|lather].=На какое слово похоже американское «ladder»?
 # Грамматика
 turn уже поел > *I've just eaten* – *I just ate*; на выходных > *at the* weekend – *on the* weekend; стало лучше > *it's got* better – *it's gotten* better; команда > the team *are* – the team *is*
 > Перескажи новость по-британски, потом по-американски.
 ? «Things have gotten worse» is typical of [the USA|England|Australia only].=«Things have gotten worse» – типично для США.
-? A Londoner sees you [at|on|in] the weekend.=Лондонец скажет «at the weekend».
+? A Londoner sees you [at|on|in] the weekend.=Как о выходных скажет лондонец?
 # Не только два
 turn Шотландия > *wee* – маленький, *aye* – да; Австралия > *arvo* – после обеда, *barbie* – гриль; Индия > *prepone* – перенести на раньше; Ирландия > *grand* – отлично
 Ошибки здесь нет: это другие хозяева того же языка.
@@ -1772,7 +1772,7 @@ parts Claim: утверждаю; reason: потому что; evidence: дока
 # Вести слушателя
 turn начать > *The main reason is that* …; подкрепить > *Studies show that* …; пример > *A case in point is* …; вывод > *It follows that* …
 > Докажи за минуту, что утро лучше вечера.
-? Many cities have banned cars. Oslo is a case in [point|place|fact].=Многие города запретили машины. Осло – показательный пример.
+? Some cities are pushing cars out of the centre. Oslo is a case in [point|place|fact].=Некоторые города вытесняют машины из центра. Осло – показательный пример.
 ? He was in Rome that day. It [follows|goes|runs] that he can't be the thief.=В тот день он был в Риме. Отсюда следует, что он не вор.
 # Уступить и ответить
 order You're wrong. > [While that may be true], it misses the point.
@@ -1834,7 +1834,7 @@ talk A: *No vehicles in the park.* | B: *Does that include* a pram? | A: *Obviou
 ? The law is open to [interpretation|interpreter|interpret].=Закон можно толковать по-разному.
 ? They found a [loophole|keyhole|pothole] and paid no tax.=Они нашли лазейку и не заплатили налогов.
 # Слова договора: shall, hereby, subject to
-turn обязан > the tenant *shall* pay; настоящим > I *hereby* agree; при условии > *subject to* approval; без ущерба > *notwithstanding*
+turn обязан > the tenant *shall* pay; настоящим > I *hereby* agree; при условии > *subject to* approval; несмотря на > *notwithstanding*
 **Shall** в договоре – не «будет», а «обязан».
 > Переведи на человеческий: «subject to prior written consent».
 ? The offer is subject [to|of|for] approval.=Предложение действует при условии одобрения.
@@ -1977,7 +1977,7 @@ talk A: Good evening, I'm Dr Reed. | B: *How do you do?* Kate Shaw. | A: Please,
 = – Добрый вечер, доктор Рид. – Кейт Шоу. – Зовите меня Сэм. – Чудесно! Привет, Сэм.
 Предложили имя – спускайся на ступень ниже.
 > Начни разговор строго и закончи по-дружески.
-? He says «Call me Bob». You answer: [Sure, Bob|Certainly, Mr Smith|I am obliged, sir].=Он предлагает звать его Бобом. Естественный ответ: «Sure, Bob».
+? He says «Call me Bob». You answer: [Sure, Bob|Certainly, Mr Smith|I am obliged, sir].=Он предлагает звать его Бобом. Какой ответ прозвучит естественно?
 # Промахи
 vs слишком высоко: I *purchased* a sandwich. | *Commence* eating, kids!; слишком низко: Dear Sir, *what's up*? | The CEO is *a cool guy*.
 Лишняя важность смешит, лишняя простота обижает.
@@ -2038,7 +2038,7 @@ x I want to share with you by my experience.=I want to share my experience with 
 # Длинный ответ: сравни и предположи
 turn общее > *What both have in common is* …; разное > *The most striking difference is* …; догадка > *She could well be* waiting for news.
 > Сравни минуту: свадьба и выпускной.
-? Both pictures [show|shows|are show] people at work.=На обеих картинках люди за работой.
+? In the first picture they [seem|seems|are seem] to be waiting for someone.=На первой картинке они, похоже, кого-то ждут.
 ? The most [striking|strike|strikingly] difference is the mood.=Самое яркое различие – настроение.
 # Обсуждение вдвоём: веди, но не дави
 talk A: *I'd put teamwork first.* | B: *I'm inclined to agree.* | A: And honesty? | B: *Good point. Shall we settle on* it?
@@ -2064,7 +2064,7 @@ turn по дороге > listen *on the way to* work; перед сном > read
 # Не растерять: rusty, brush up, keep it up
 turn подзабыть > *get rusty*; освежить > *brush up on* it; не бросать > *keep it up*; плато > *hit a plateau*
 > Дай совет себе через год, если английский начнёт ржаветь.
-? My French is a bit [rusty|dusty|crusty]: I haven't spoken it for years.=Мой французский подзабылся: на нём сто лет никто со мной не говорил.
+? My French is a bit [rusty|dusty|crusty]: I haven't spoken it for years.=Мой французский подзабылся: сто лет без практики.
 ? I need to brush [up|out|off] on my grammar.=Мне нужно освежить грамматику.
 # Ошибки больше не враги
 talk A: *I still make mistakes.* | B: *So do natives.* | A: *But they don't notice!* | B: *Exactly. Neither should you.*
@@ -2072,7 +2072,7 @@ talk A: *I still make mistakes.* | B: *So do natives.* | A: *But they don't noti
 > Убеди друга заговорить, хотя он боится ошибок.
 ? There's always room for [improvement|improve|improving it].=Всегда есть куда расти.
 t Практика ведёт к совершенству.=Practice makes perfect.
-x I look forward to use it at work.=I look forward to using it at work.|I'm looking forward to using it at work.
+x I practise it every day since May.=I've practised it every day since May.|I've been practising it every day since May.|I have practised it every day since May.
 & What can you do in English now that you couldn't a year ago? | Plan a month without lessons but full of English. | Who will you speak to first?
 @prep-high
 ~ On whose behalf do you sometimes speak? | At whose expense do people usually joke? | In light of today's news, are you an optimist?
@@ -2307,7 +2307,7 @@ x We have made a research on bees.=We have done research on bees.|We've done res
 order *Acoustic pattern recognition in noise* > *We teach machines to listen at a party.*
 = Распознавание акустических образов в шуме. Мы учим машины слушать на вечеринке.
 > Сделай из своей темы фразу для случайного прохожего.
-? In a [nutshell|nut|shell], we teach machines to listen.=В двух словах: мы учим машины слушать.
+? To put it [simply|simple|simplify], we teach machines to listen.=Проще говоря, мы учим машины слушать.
 ? The [gist|guest|jest] is that noise can help.=Суть в том, что шум может помогать.
 # Три версии: ребёнку, соседу, коллеге
 turn ребёнку > *Imagine* a noisy room.; соседу > *It's what lets* your phone hear you.; коллеге > *We use* a new filter.
@@ -2331,7 +2331,7 @@ turn It may be difficult. > *Нет.*; We'll think about it. > *Скорее н�
 В прямой культуре это услышат как «да».
 > Скажи «нет» пятью способами: от прямого до невидимого.
 ? In some cultures «it may be difficult» is a polite [refusal|promise|compliment].=В некоторых культурах «это может быть трудно» – вежливый отказ.
-? She tends to [beat|walk|go] about the bush.=Она обычно ходит вокруг да около.
+? She rarely gives a [straight|line|straightly] answer.=Она редко отвечает прямо.
 # Проверь, об одном ли вы
 talk A: *We'll send it soon.* | B: *What do you mean by* «soon»? | A: This month. | B: *Ah. I was thinking* today.
 = – Мы скоро пришлём. – Что для вас «скоро»? – В этом месяце. – А. Мне представлялось сегодня.
@@ -2454,7 +2454,7 @@ turn оправдание > *The market was* bad.; причина > *We bet on* 
 talk A: *Did you see this coming?* | B: *In May, yes.* | A: *And you said nothing?* | B: *I should have. From now on, you'll know within a day.*
 = – Вы это предвидели? – В мае – да. – И промолчали? – Напрасно. Впредь узнаете в течение дня.
 > Преподаватель – злой директор: выдержи четыре вопроса.
-? With [hindsight|backsight|the hind], we should have acted in May.=Задним числом ясно: действовать надо было в мае.
+? In May we still [could have acted|could acted|can have act], but we didn't.=В мае ещё можно было что-то сделать, но мы не сделали.
 ? We're on [course|curse|the way of] to recover by autumn.=К осени мы должны восстановиться.
 t Это не должно повториться.=This must not happen again.|This mustn't happen again.|It must not happen again.|This can't happen again.
 x The sales dropped on a third.=Sales dropped by a third.|Sales dropped a third.
@@ -2478,7 +2478,7 @@ turn на секунду > *Sleep on it.*; а если нет? > *What would cha
 ? I had a gut [feeling|sense of|thinking] that something was wrong.=Чутьё подсказывало, что что-то не так.
 ? Don't [jump|run|fly] to conclusions.=Не делай поспешных выводов.
 t Мы все думаем, что мы умнее среднего.=We all think we're smarter than average.|We all think we are smarter than average.|We all think we're cleverer than average.
-x It didn't occur me.=It didn't occur to me.
+x I'm not sure in my memory.=I'm not sure about my memory.|I'm not sure of my memory.|I don't trust my memory.
 & Trick me with a question that fools the mind. | Which of your opinions has changed completely? | Is intuition knowledge or luck?
 @archi
 ~ Which building do you hate? | Where do you feel small?
@@ -2566,7 +2566,7 @@ turn обе стороны > *Let me check I've got both sides.*; общее > *
 ? I'm not here to take [sides|parts|places].=Я здесь не для того, чтобы принимать чью-то сторону.
 ? You both [want|wants|are want] the same thing.=Вы оба хотите одного и того же.
 t Вы говорите об одном и том же.=You're talking about the same thing.|You are talking about the same thing.|You're saying the same thing.
-x He explained me his position.=He explained his position to me.
+x Both sides want that I decide.=Both sides want me to decide.
 & I speak for two people who are angry: help them. | Explain a Russian joke to a foreigner. | When is a bad translation better than an exact one?
 @master
 ~ What could you talk about for hours? | What do outsiders get wrong about your field?
