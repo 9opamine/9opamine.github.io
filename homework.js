@@ -473,31 +473,48 @@ PAPER.text = {
     save();
     this.read(P, true);
   },
-  // the text with its places; soft: it has just been read
+  // The text with its places; soft: it has just been read. It reads as a plain text: what is to be put right has a wave under it, what is right by
+  // now a quiet line. Why it is so stands on one card at the foot, for the place that is chosen
   read(P, soft) {
-    const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacher(), told = !!left || F.length > 0 && F.every(f => f.show);
+    const { rep } = P.o, st = rep.hwk.st.text, F = arrOf(st.fixes), left = F.filter(f => !f.st).length, t = teacher();
     P.part = 0.8;
     P.okNow = false;
     // first of all what the text is like, then what there is to do
     if (st.later) P.title('Проверить пока не\u00a0получилось', `Текст сохранён. Нажми «Проверить ещё раз» или иди дальше: ${t.ru} разберёт его на\u00a0уроке`, soft);
-    else P.title(told ? st.lv === 3 ? 'Местами трудно понять' : st.lv === 1 ? 'Хороший текст' : 'Понятно, но\u00a0есть ошибки' : F.length ? 'Ошибки исправлены' : 'Хороший текст, ошибок нет', st.good, soft);
-    P.w.innerHTML = `<div class="hq ht" data-st="${left ? 'mend' : 'end'}">${left ? `<p class="ht-d">Исправь ${left} ${nWord(left, 'место', 'места', 'мест')} в\u00a0тексте</p>` : ''}<p class="ht-r" lang="en">${markedText(st, true)}</p>${st.later ? '<button class="hq-m" type="button" data-act="hw-reread">Проверить ещё раз</button>' : ''}${told ? `<ol class="ht-w">${F.map((f, i) => i && F[i - 1].g === (f.g ?? i) && f.g != null || F.every(y => (y.g ?? -1) !== (f.g ?? i) || y.st && !y.show) && f.st ? '' : `<li value="${(f.g ?? i) + 1}" data-g="${f.g ?? i}">${txt(f.why)}</li>`).join('')}</ol>` : ''}${left ? '' : this.more(st)}</div>`;
+    else P.title(st.lv === 3 ? 'Местами трудно понять' : left ? 'Понятно, но\u00a0есть ошибки' : F.some(f => !f.show) ? 'Ошибки исправлены' : F.length ? 'Понятно, но\u00a0есть ошибки' : 'Хороший текст, ошибок нет', left ? this.todo(left) : st.good, soft);
+    P.w.innerHTML = `<div class="hq ht" data-st="${left ? 'mend' : 'end'}"><p class="ht-r" lang="en">${markedText(st, true)}</p>${st.later ? '<button class="hq-m" type="button" data-act="hw-reread">Проверить ещё раз</button>' : ''}${left ? '' : this.more(st)}<div class="ht-e" aria-live="polite"></div></div>`;
     P.m.scrollTop = 0;
+    const T = $('.ht-r', P.w), pick = e => { const g = e.target.closest('.ht-g'); if (g) this.why(P, g); };
+    T.addEventListener('click', pick);
+    T.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.ht-g')) { e.preventDefault(); pick(e); } });
     for (const f of P.w.querySelectorAll('.hf')) {
       const i = Hf.of(f), v = i.value;
       writeIt.wire(f, { st: 'ask', el: $('.ht', P.w) }, P);
       Hf.mark(f, [{ a: 0, b: v.length, m: 'wave' }]);
       i.addEventListener('input', () => this.see(P));
-      i.addEventListener('focus', () => { for (const li of P.w.querySelectorAll('.ht-w li')) li.classList.toggle('cur', +li.dataset.g === (F[f.dataset.i].g ?? +f.dataset.i)); });
-      i.addEventListener('blur', () => { for (const li of P.w.querySelectorAll('.ht-w li')) li.classList.remove('cur'); });
+      i.addEventListener('focus', () => this.why(P, f));
     }
     if (soft) [...$('.ht', P.w).children].forEach((x, i) => move(x, [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 80 + i * 60, fill: 'backwards' }));
-    if (!left) return P.done(0, !soft);
+    if (!left) { this.why(P); return P.done(0, !soft); }
+    this.why(P, this.open_(P)[0]);
     P.go('Проверить');
     this.see(P);
   },
-  // at the end the whole text as it should be, else one thought said better
-  more: st => (st.clean && norm(st.clean) !== norm(st.x) || st.clean && st.clean !== st.x ? `<div class="ht-o"><p>Весь текст без ошибок</p><p class="ht-c" lang="en">${esc(st.clean).replace(/\n+/g, '<br>')}</p></div>` : '') + (st.better ? `<div class="ht-o"><p>Одну мысль можно сказать естественнее</p><p lang="en">${sayLine(st.better)}</p></div>` : ''),
+  todo: n => `Исправь ${n} ${nWord(n, 'подчёркнутое место', 'подчёркнутых места', 'подчёркнутых мест')}`,
+  // the card of one place: why it is wrong, and what stood there when it is right already
+  why(P, el) {
+    const st = P.o.rep.hwk.st.text, e = $('.ht-e', P.w), x = el && (st.fixes || [])[+el.dataset.i], was = el && el.dataset.o;
+    if (!e) return;
+    for (const c of P.w.querySelectorAll('.ht-r .cur')) if (c !== el) c.classList.remove('cur');
+    if (el) el.classList.add('cur');
+    const h = el ? `${was ? `<p class="ht-ew">Было: <span lang="en">${esc(was)}</span></p>` : ''}${x && x.why ? `<p>${txt(x.why)}</p>` : ''}` : $('.ht-g', P.w) ? '<p class="ht-ew">Нажми на\u00a0подчёркнутое, чтобы увидеть, что было</p>' : '';
+    if (e._h === h) return;
+    e._h = h;
+    e.innerHTML = h;
+    if (h) move(e, [{ opacity: 0, transform: 'translate3d(0,8px,0)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
+  },
+  // one thought said better
+  more: st => st.better ? `<div class="ht-o"><p>Одну мысль можно сказать естественнее</p><p lang="en">${sayLine(st.better)}</p></div>` : '',
   // it could not be looked at before: once more
   again(P) { const st = P.o.rep.hwk.st.text; delete st.later; st.ok = false; P.fin = false; P.w.classList.remove('fin'); this.write(P, P.o.rep.hwk.text, st); this.send(P); },
   open_: P => [...P.w.querySelectorAll('.hf:not(.end)')],
@@ -507,21 +524,30 @@ PAPER.text = {
     const { rep } = P.o, st = rep.hwk.st.text;
     let left = 0;
     for (const f of this.open_(P)) {
-      const x = st.fixes[+f.dataset.i], c = cutFix(x), r = weigh(Hf.val(f), c.now), g = x.g ?? +f.dataset.i, li = $(`.ht-w li[data-g="${g}"]`, P.w);
+      const x = st.fixes[+f.dataset.i], c = cutFix(x), r = weigh(Hf.val(f), c.now);
       x.t = (x.t || 0) + 1;
       if (r.ok) { x.st = x.t > 1 ? 2 : 1; Hf.end(f, esc(c.now), 'ok'); }
       else if (x.t < 2) { left++; f.dataset.was = Hf.val(f); Hf.mark(f, r.marks.length ? r.marks : [{ a: 0, b: Hf.val(f).length, m: 'wave' }]); shakeIt(f); }
       else { x.st = 3; Hf.end(f, `<b>${esc(c.now)}</b>`, 'mend'); }
-      if (li && st.fixes.every((y, i) => (y.g ?? i) !== g || y.st)) li.classList.add('ok');
     }
     if (st.fixes.every(f => f.st)) st.ok = true;
     sumWork(rep);
     save();
-    const d = $('.ht-d', P.w); if (d && left) d.innerHTML = txt(`Ещё ${left} ${nWord(left, 'место', 'места', 'мест')}`); else if (d) P.flow(() => d.remove());
-    if (left) { this.see(P); const f = this.open_(P)[0]; if (f && mouse()) Hf.of(f).focus({ preventScroll: true }); return; }
+    if (left) { P.title('Понятно, но\u00a0есть ошибки', this.todo(left), true); this.see(P); const f = this.open_(P)[0]; this.why(P, f); if (f && mouse()) Hf.of(f).focus({ preventScroll: true }); return; }
     P.title('Ошибки исправлены', st.good, true);
+    this.why(P);
     P.done(0);
-    setTimeout(() => { const o = $('.ht-w', P.w); if (!o || !P.fin) return; const n = this.more(st); if (!n) return void move(o, [{ opacity: 1 }, { opacity: 0.4 }], { duration: 300, fill: 'forwards' }); o.outerHTML = n; for (const x of P.w.querySelectorAll('.ht-o')) move(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 }); }, 900);
+    // the fields have shown what is right: the text stands without them
+    setTimeout(() => {
+      const r = $('.ht-r', P.w), h = $('.ht', P.w);
+      if (!r || !P.fin || !h) return;
+      r.innerHTML = markedText(st, true);
+      h.dataset.st = 'end';
+      move(r, [{ opacity: 0.3 }, { opacity: 1 }], { duration: 420 });
+      this.why(P);
+      const n = this.more(st);
+      if (n) { $('.ht-e', h).insertAdjacentHTML('beforebegin', n); move($('.ht-o', h), [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 520 }); }
+    }, 900);
   },
   stop() { clearTimeout(this.t); }
 };
@@ -550,17 +576,34 @@ function cutFix(f) {
   const a = A.slice(0, i).join(' '), tail = /[.!?,;:]+$/.exec(A.slice(i, A.length - e).join(' ')), was = A.slice(i, A.length - e).join(' ').slice(0, tail ? -tail[0].length : undefined);
   return { from: a ? a.length + 1 : 0, was, now: B.slice(i, B.length - e).join(' ').replace(/[.!?,;:]+$/, '') };
 }
-// the student's text with its places: a field where something is to be put right, what is done stands in green
+// The student's text with its places: a field where something is to be put right, what is done has a line under it and opens what stood there.
+// When nothing is left to do, the rest takes its capitals and commas, and a word here and there, from the text the model has read clean
 function markedText(st, live) {
-  let at = 0, h = '';
+  const L = [], open = live && arrOf(st.fixes).some(f => !f.st);
+  let at = 0;
   arrOf(st.fixes).map((f, i) => [f, i, cutFix(f)]).sort((a, b) => a[0].at - b[0].at).forEach(([f, i, c]) => {
     const from = f.at + c.from;
     if (from < at || !c.was) return;
-    h += esc(st.x.slice(at, from));
-    h += f.show && live ? `<s>${esc(c.was)}</s> <b>${esc(c.now)}</b><sup>${(f.g ?? i) + 1}</sup>` : f.st || !live ? `<b>${esc(c.now)}</b>` : `<span class="${c.was.length > 24 ? '' : 'ht-m'}">${hfHTML({ max: 90, v: c.was, line: c.was.length > 24, label: 'Исправь это место' }).replace('data-pen', `data-pen data-i="${i}" data-was="${esc(c.was)}"`)}<sup>${(f.g ?? i) + 1}</sup></span>`;
+    L.push({ x: st.x.slice(at, from) }, { f, i, c });
     at = from + c.was.length;
   });
-  return (h + esc(st.x.slice(at))).replace(/\n+/g, '<br>');
+  L.push({ x: st.x.slice(at) });
+  const good = (now, was, i) => live ? `<span class="ht-g" role="button" tabindex="0" data-i="${i}" data-o="${esc(was)}">${esc(now)}</span>` : `<b>${esc(now)}</b>`;
+  if (!open && st.clean) cleanRest(L, st.clean);
+  return L.map(p => p.c ? p.f.st || !live ? good(p.c.now, p.c.was, p.i) : `<span class="${p.c.was.length > 24 ? '' : 'ht-m'}">${hfHTML({ max: 90, v: p.c.was, line: p.c.was.length > 24, label: 'Исправь это место' }).replace('data-pen', `data-pen data-i="${p.i}" data-was="${esc(p.c.was)}"`)}</span>` : p.t ? p.t.map(w => w.o ? good(w.x, w.o, -1) + w.s : esc(w.x + w.s)).join('') : esc(p.x)).join('').replace(/\n+/g, '<br>');
+}
+function cleanRest(L, clean) {
+  const A = [], B = clean.split(/\s+/).filter(Boolean);
+  for (const p of L) if (p.c) for (const x of p.c.now.split(' ')) A.push({ x }); else p.t = [...p.x.matchAll(/(\S+)(\s*)|^\s+/g)].map(m => { const w = { x: m[1] || '', s: m[1] ? m[2] : m[0], p }; if (w.x && bareWord(w.x)) A.push(w); return w; });
+  const P = common(A, B, (a, b) => bareWord(a.x) === bareWord(b));
+  let i = 0, j = 0;
+  for (const [a, b] of [...P, [A.length, B.length]]) {
+    // one or two words that the list of mistakes has left out
+    const w = A.slice(i, a), n = B.slice(j, b);
+    if (w.length && n.length && w.length < 3 && n.length < 4 && w.every(x => x.p && x.p === w[0].p)) { w[0].o = w.map(x => x.x).join(' ').replace(/[.!?,;:]+$/, ''); w[0].x = n.join(' '); w[0].s = w[w.length - 1].s; if (w[1]) w[1].x = w[1].s = ''; }
+    if (a < A.length && A[a].p) A[a].x = B[b];
+    i = a + 1; j = b + 1;
+  }
 }
 
 // ---------- a minute of talk ----------

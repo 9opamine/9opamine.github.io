@@ -22,7 +22,7 @@
 .ds-b:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* a figure with its words */
 .ds-n{display:flex;align-items:flex-end;gap:calc(10*var(--z));min-width:0;padding-top:calc(12*var(--z))}
-.ds-n b{font-size:min(calc(74*var(--z)),38cqw);line-height:.84;font-weight:330;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.ds-n b{font-size:min(calc(74*var(--z)),38cqw);line-height:.84;font-weight:330;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .ds-n b i{margin-left:.06em;font-size:.5em;font-weight:380;letter-spacing:-.04em;vertical-align:.02em}
 .ds-n b.t{font-size:min(calc(33*var(--z)),17cqw);line-height:1.06;font-weight:400;letter-spacing:-.05em}
 .ds-n span{padding-bottom:.02em;font-size:max(11.2px,calc(15*var(--z)));line-height:1.18;letter-spacing:-.022em;color:rgb(from var(--ink) r g b/.62)}
