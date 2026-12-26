@@ -249,8 +249,10 @@ function openBeat(L) {
   if (!why && !up.n) return '';
   const c = why ? null : taskCard(L.tasks[up.n - 1], up.n, L.tasks.length);
   L.plan = { it, why, n: up.n };
-  return `The student is about to answer the task on the screen. Right is «${it.answer}».${rightOnes(it)} If they say that, the screen marks it by itself, so do not call check: two or three words of praise, then ${why ? askWhy(it) : `at once the next task, it comes to the screen as you read it: «${dots(c.prompt)}»${optList(c)}. ${readIt(c)} ${cardHolds(L, c)}`} If they say anything else, call check first and do what it tells you; do not say «almost» before you have compared the words. If it is a question and no answer, answer it briefly and come back to the task. If they say that they have answered already, believe them and call check with correct true.`;
+  return `The student is about to answer the task on the screen. Right is «${it.answer}».${rightOnes(it)} If they say that, the screen marks it by itself, so do not call check: ${praise(L)}, then ${why ? askWhy(it) : `at once the next task, it comes to the screen as you read it: «${dots(c.prompt)}»${optList(c)}. ${readIt(c)} ${cardHolds(L, c)}`} If they say anything else, call check first and do what it tells you; do not say «almost» before you have compared the words. If it is a question and no answer, answer it briefly and come back to the task. If they say that they have answered already, believe them and call check with correct true.`;
 }
+// While nobody knows whether the student is a man or a woman, the praise is for the answer: the rule at the beginning (HE_LINE) is forgotten in a talk
+const praise = L => `two or three words of praise${(L.he != null ? L.he : saysHe(ownWords(L))) ? '' : ' for the answer, not for the person («Верно!», «Отлично получилось!», never «ты справился» or «ты понял»)'}`;
 const askWhy = it => `no new task yet: ${it && it.word ? 'ask for one short sentence with this word' : 'ask in one short question why it is so, or for the same about the student'}, and wait.`;
 // the app has marked the answer: what the teacher was told beforehand comes true
 function followPlan(L, it) {
@@ -581,10 +583,10 @@ function goOn(L) {
 // Every third time the teacher asks for the reason first: that shows whether the rule is understood
 function goOnTask(L) {
   const up = nextUp(L), t = L.turn, it = L.on;
-  if (!up.n) return `Two or three words of praise. ${goOn(L)}`;
-  if (++L.row % 3 === 0) { L.whyAt = Date.now(); return `Two or three words of praise, ${askWhy(it)}`; }
+  if (!up.n) return `${capital(praise(L))}. ${goOn(L)}`;
+  if (++L.row % 3 === 0) { L.whyAt = Date.now(); return `${capital(praise(L))}, ${askWhy(it)}`; }
   const n = showTask(L, up.n, t && !t.done && !L.fresh ? t.len + 5 : undefined);
-  return `Two or three words of praise, then at once the next task, it is on the screen: ${lowEn(readIt(n))} ${cardHolds(L, n)}`;
+  return `${capital(praise(L))}, then at once the next task, it is on the screen: ${lowEn(readIt(n))} ${cardHolds(L, n)}`;
 }
 // a clear right answer is marked the moment it is written down; anything else waits for the teacher
 const rightOnes = it => it.also && it.also.length ? ` Just as right: ${it.also.slice(0, 5).map(x => `«${x}»`).join(', ')}.` : '';
