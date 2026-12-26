@@ -19,12 +19,15 @@
   const wait = sec => { const me = run; return new Promise(ok => timers.push({ at: clock + sec, ok, me })); };
   // the call draws itself in its own loop: here a step of it is made only while the device is in sight
   const play = loop;
+  // a weak device: ten steps a second are enough for the words and the line, and between them the browser rests
+  const next = () => Eco.on ? setTimeout(() => on && frame(performance.now()), 100) : requestAnimationFrame(frame);
   function frame(now) {
     if (!on) return;
-    requestAnimationFrame(frame);
-    clock += Math.min(0.1, (now - last) / 1000);
+    next();
+    clock += Math.min(Eco.on ? 0.25 : 0.1, (now - last) / 1000);
     last = now;
     for (const t of timers.filter(t => t.me !== run || t.at <= clock)) { timers.splice(timers.indexOf(t), 1); if (t.me === run) t.ok(); }
+    if (Eco.on && S.L.orb && !S.L.orb.rare) rare(S.L.orb);
     play(true);
     paintStages();
   }
@@ -303,6 +306,23 @@
     go();
   }
 
+  // A weak device: the light is drawn while it finds its place, and then it stands. The voice only makes its picture a little larger,
+  // that costs nothing: before it the light alone took half of the time of the page
+  function rare(o) {
+    const start = o.start;
+    let id = 0;
+    Object.assign(o, {
+      rare: true,
+      start() { clearTimeout(id); id = setTimeout(() => o.stop(), 2600); start.call(o); },
+      set(mode, level = 0) {
+        const at = o.at, k = mode === 'talk' && at && !at.h ? 1 + 0.07 * Math.min(1, level) : 1;
+        if (at) Object.assign(o.c.style, { transformOrigin: `${at.x}px ${at.y}px`, scale: k.toFixed(3), transition: 'scale .22s linear' });
+      }
+    });
+    o.mode = 'ball';
+    o.start();
+  }
+
   // ---------- what the main page calls ----------
   window.Preview = {
     get part() { return name; },
@@ -317,9 +337,9 @@
     run(yes) {
       if (on === yes) return;
       on = yes;
-      if (on) { last = performance.now(); requestAnimationFrame(frame); if (S.L.orb && !under) S.L.orb.start(); } else if (S.L.orb) S.L.orb.stop();
+      if (on) { last = performance.now(); next(); if (S.L.orb && !under) S.L.orb.start(); } else if (S.L.orb) S.L.orb.stop();
     },
-    theme() { Theme.put(); if (!on) pose(); },
+    theme() { Theme.put(); if (!on) pose(); else if (S.L.orb && S.L.orb.rare) S.L.orb.start(); },
     pose,
     // the page around it cannot keep up: a smaller light, every second frame
     lean() { const o = S.L.orb; if (o) { o.max = Math.min(o.max, 2e5); o.skip = true; } }
