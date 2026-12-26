@@ -114,6 +114,16 @@ const Lit = {
   even(v, btn, also) { Theme.wipe(btn, () => { S.set = { ...S.set, flat: v }; save(); this.put(); if (also) also(); }); }
 };
 document.addEventListener('theme', () => Lit.put());
+// Things: a picture for everything that can be chosen, img/things, one set for each light. The key is the answer itself, a few have
+// a picture of another name. small: for the lists
+const Thing = {
+  of: { c: 'chat', w: 'work', t: 'trip', m: 'keys', s: 'cap', trip: 'fly', books: 'book', science: 'sci', nature: 'plant', history: 'past' },
+  src(k, small) { return `img/things/${Lit.now}/${small ? 's/' : ''}${this.of[k] || k}.webp?v=${VERSION}`; },
+  html(k, small) { return `<img class="th" src="${this.src(k, small)}" data-k="${k}"${small ? ' data-s' : ''} alt="" draggable="false" decoding="async">`; },
+  // another light is chosen: they put on its colour as soon as the picture is there
+  dye() { for (const x of document.querySelectorAll('img.th')) { const src = this.src(x.dataset.k, x.hasAttribute('data-s')); if (x.getAttribute('src') !== src) { const p = new Image(); p.onload = () => { if (this.src(x.dataset.k, x.hasAttribute('data-s')) === src) x.src = src; }; p.src = src; } } }
+};
+document.addEventListener('theme', () => Thing.dye());
 // everything larger, on a phone and a tablet: viewSize in index.html does it, before the first picture. A phone of 320 has no room for it
 const Sizer = { can: !PREVIEW && !mouse() && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) > 340, put() { if (this.can) viewSize(S.set || {}); } };
 if (Sizer.can) matchMedia('(orientation:landscape)').addEventListener('change', () => Sizer.put());

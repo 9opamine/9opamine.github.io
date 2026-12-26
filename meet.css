@@ -11,10 +11,22 @@
 .ent[data-full] .qa-l{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);grid-auto-rows:auto}
 .ent[data-full] .qa-l button{grid-template-columns:none;align-content:center;justify-items:center;row-gap:11px;height:124px;padding:0 8px;border-radius:30px;text-align:center;font-size:17px;text-wrap:balance}
 .ent[data-full] .qa-l i{width:auto;height:auto;background:none;color:inherit}
-.ent[data-full] .qa-l i svg{width:27px;height:27px;stroke-width:1.6}
+.ent[data-full] .qa-l i{width:62px;height:62px}
+.ent[data-full] .qa-l button{--gx:50%;--gy:40%}
 .ent[data-full] .qa-l u{display:none}
 .ent[data-f=list] .qa-l b{width:min-content}
 }
+
+/* every answer has its thing, and under it a little of the light: the things are black, the panel is dark as well */
+.ent{--th1:#3f74ff}
+[data-lit=steel] .ent{--th1:#a3b3cb}[data-lit=green] .ent{--th1:#12b985}[data-lit=amber] .ent{--th1:#ff8a22}[data-lit=aura] .ent{--th1:#8a76ff}
+.ent .th{display:block;object-fit:contain;-webkit-user-select:none;user-select:none}
+.ent .qa-l i{position:relative;border-radius:0;background:none!important}
+.ent .qa-l .th{position:absolute;inset:0;width:100%;height:100%}
+.ent .qa-g .th{width:clamp(28px,4.6svh,38px);height:clamp(28px,4.6svh,38px)}
+.ent :is(.qa-l,.qa-g) button:not([aria-pressed=true]){background-image:radial-gradient(56% 74% at var(--gx,50%) var(--gy,40%),color-mix(in srgb,var(--th1) 44%,transparent),transparent)}
+.ent .qa-l button{--gx:12%;--gy:50%}
+.qa-z .th{width:var(--o);height:var(--o)}
 
 /* the programme: four tiles are filled one after another; over them the light writes what is in each, and then the title comes */
 .qa-z{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gp);list-style:none;margin:0;padding:0}
@@ -53,10 +65,11 @@
 @media (min-width:900px) and (min-height:520px){
 .ent{--r:calc(76*var(--u));--rh:calc(52*var(--u))}
 .ent[data-full] .qa-l button{row-gap:calc(13*var(--u));height:calc(136*var(--u));padding:0 calc(10*var(--u));border-radius:calc(28*var(--u));font-size:calc(18*var(--u))}
-.ent[data-full] .qa-l i svg{width:calc(29*var(--u));height:calc(29*var(--u))}
+.ent[data-full] .qa-l i{width:calc(74*var(--u));height:calc(74*var(--u))}
 .ent[data-f=likes] .en-h{font-size:calc(36*var(--u))}
 .ent[data-f=likes] .qa-g{grid-template-columns:repeat(8,minmax(0,1fr))}
 .ent[data-f=likes] .qa-g button{height:calc(96*var(--u));border-radius:calc(26*var(--u))}
+.ent .qa-g .th{width:calc(50*var(--u));height:calc(50*var(--u))}
 .ent[data-full] .en-go{max-width:none}
 .qa-z li{height:calc(162*var(--u));padding:0 calc(10*var(--u));border-radius:calc(28*var(--u));font-size:calc(18*var(--u))}
 .qa-z i{--o:calc(60*var(--u));gap:calc(9*var(--u));margin-bottom:calc(13*var(--u))}
@@ -75,7 +88,7 @@
 @media (min-width:560px) and (max-height:519px){
 .ent{--r:min(50px,calc((100svh - 156px)/5));--rh:calc(var(--r) - 10px)}
 .ent[data-full] .qa-l button{row-gap:7px;height:min(82px,22svh);border-radius:20px;font-size:14.5px}
-.ent[data-full] .qa-l i svg{width:22px;height:22px}
+.ent[data-full] .qa-l i{width:38px;height:38px}
 .ent[data-f=likes] .en-h{font-size:21px}
 .ent[data-f=likes] .qa-g{grid-template-columns:repeat(8,minmax(0,1fr))}
 .ent[data-f=likes] .qa-g button{height:min(56px,15svh);border-radius:16px}
@@ -93,7 +106,7 @@
 /* a phone held sideways under the bars of its browser: less than 330 px are left */
 @media (min-width:560px) and (max-height:330px){
 .ent[data-full] .qa-l button{row-gap:4px;font-size:13.8px;line-height:1.12}
-.ent[data-full] .qa-l i svg{width:19px;height:19px}
+.ent[data-full] .qa-l i{width:32px;height:32px}
 .ent[data-full=end] .en-h{font-size:38px}
 .qa-z li{height:23.5svh}
 .qa-z i{--o:27px;margin-bottom:3px}
