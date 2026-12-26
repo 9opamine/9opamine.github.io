@@ -1,0 +1,118 @@
+--- a/lesson.js	2026-12-26 15:18:32.676446051 +0000
++++ b/lesson.js	2026-12-26 15:19:54.845372280 +0000
+@@ -162,7 +162,7 @@
+ // What stands on a card, for the teacher alone. A line knows only the cards it has shown itself or found on the screen
+ function cardHolds(L, it) {
+   switch (it && it.k) {
+-    case 'task': return it.say ? `Only to be heard, never to be shown or spelled: «${it.say}». ${it.kind === 'dictate' ? '' : `The right answer, for you alone: «${it.answer}».`}` : it.answer && !it.open ? `The right answer, for you alone: «${it.answer}».${rightOnes(it)}${it.hint ? ` The hint: ${it.hint}.` : ''}` : '';
++    case 'task': return it.say ? `Only to be heard, never to be shown or spelled: «${it.say}». ${it.kind === 'dictate' ? '' : `The right answer, for you alone: «${it.answer}».`}${EAR(it)}` : it.answer && !it.open ? `The right answer, for you alone: «${it.answer}».${rightOnes(it)}${it.hint ? ` The hint: ${it.hint}.` : ''}` : '';
+     case 'scene': return `The scene, the point between ** and **: ${it.lines.join(' / ')}${it.lines.some(x => /^\(/.test(x)) ? '. What stands in brackets is only to be seen, do not read it out.' : ''}`;
+     case 'theory': return partHolds(L.th, it.part);
+     case 'rule': return it.own ? '' : `On the card: ${it.lines.join(' / ')}${it.example ? ` Example: ${it.example}` : ''}${it.hook ? ` Memory trick: ${it.hook}` : ''}`;
+@@ -197,6 +197,8 @@
+   heard: it => `Say «${it.say}» clearly at its natural speed, then once more. Its words are not on the screen, so do not explain or translate it. Then ask the question of the card.`,
+   dictate: it => `Say in a few words that they write down what they hear. Then say «${it.say}» at its natural speed, and once more, slower. If they ask for it again, say it again; do not spell it and do not translate it before they have answered.`
+ };
++// what a phrase for the ear needs besides: the manner in [ ] is not read out, and without sound the app leaves the task
++const EAR = it => it.say ? `${/\[/.test(it.say) ? ' What stands in [ ] is how to say it: do not read it out.' : ''} If the student has no sound or cannot listen now, say that it does not matter: the app goes on without it.` : '';
+ const readIt = it => it.k === 'task' && READ[it.kind] && (it.n || /draw|write/.test(it.kind)) ? `${it.mix ? `It is of an earlier topic, «${topicOf(it.mix).t}», say so in a few words. ` : ''}${READ[it.kind](it)}${/draw|write/.test(it.kind) ? '' : ' Then stop and wait for the answer.'}`
+   : `Read it aloud${quiet(it)}${it.options.length ? `; then name the options${it.kind === 'pick' ? ' and say that more than one is right' : ''}` : ''}. Then stop and wait for the answer.`;
+ 
+@@ -481,9 +483,11 @@
+   const pace = paceOf(L, it);
+   if (it.state === 'ok') return `Marked right.${pace} ${soon || (it.k === 'task' && !it.open && !pace ? goOnTask(L) : `A few words about the answer. ${onFrom(L)}`)}`;
+   if (it.state === 'try' && it.answers) return `Marked as a first try. ${it.bad.length ? 'The screen shows which of the chosen ones do not fit. ' : `Right so far, but ${it.answers.length - it.sel.length} more fit. `}Give a hint in your own words, do not name the answer, and wait: the student corrects it.`;
++  if (it.state === 'try' && it.say) return `Marked as a first try. Say «${it.say}» once more, a little slower, and wait. Do not translate it, do not spell it and do not name the answer${it.kind === 'dictate' ? '; say only which part of the sentence to listen to' : ''}.`;
+   if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words, let the student try once more, and wait.`;
+   if (it.open) return `Marked.${soon ? ` Say in one sentence how it would sound right. ${soon}` : ` Say how it would sound right, let the student say it once, and wait.${pace}`}`;
+   L.whyAt = Date.now();
++  if (it.say && it.kind !== 'dictate') return `Marked wrong; the screen shows the right answer «${it.answer}». Say «${it.say}» once more and name the word that was hard to catch${soon ? `. ${soon}` : `, ask the student to repeat the English sentence once, and wait.${pace}`}`;
+   return `Marked wrong; the screen shows the right answer «${it.answer}». Say it and explain why in one short sentence${soon ? `. ${soon}` : `, ask the student to say it once, and wait.${pace}`}`;
+ }
+ // The tasks follow the student: after four right answers at once the simplest ones are left out, after two wrong ones in a
+@@ -503,7 +507,7 @@
+ }
+ // a task of the theory waits for its part
+ const told = (L, t) => !t.th || t.th <= L.thAt;
+-const fits = (L, t) => told(L, t) && (t.review || t.nw && L.stage === 'new' && L.ease < 1 || !L.ease || (L.ease > 0 ? (TASK_LV[t.k] ?? 1) > 0 : (TASK_LV[t.k] ?? 1) < 2));
++const fits = (L, t) => told(L, t) && !(L.noEar && t.say) && (t.review || t.nw && L.stage === 'new' && L.ease < 1 || !L.ease || (L.ease > 0 ? (TASK_LV[t.k] ?? 1) > 0 : (TASK_LV[t.k] ?? 1) < 2));
+ // one thing in a turn: a card or a task that has only just come is not pushed aside by the next one
+ function justPut(L, it) {
+   const t = L.turn, p = t && !t.done && !L.fresh ? t.put : null;
+@@ -743,9 +747,13 @@
+   const f = isTask(L.on) ? L.fx.find(x => x.t === t && x.ahead) : null, c = f ? cueAt(win, L.on.prompt) : -1;
+   if (c >= 0) { const was = f.off; for (const x of L.fx) if (x.t === t && x.off === was) { x.off = at(c); x.ahead = false; } }
+   if (f || L.trial && L.stage === 'hello') return;
++  // a recording or a story is being played: its words are no task and no card, though a question about it may begin the same way
++  if (L.on && L.on.k === 'talk' && L.on.hush) return;
++  // two tasks may begin with the same words («Послушай. Что это значит?»): the one on the screen is meant
++  const same = isTask(L.on) && !answered(L.on) ? String(cueOf(L.on.prompt)) : '';
+   for (let n = 1; n <= L.tasks.length; n++) {
+     const it = L.taskCards[n];
+-    if (L.on === it && it || it && it.state === 'ok' || !told(L, L.tasks[n - 1])) continue;
++    if (L.on === it && it || it && it.state === 'ok' || !told(L, L.tasks[n - 1]) || same && same === String(cueOf(L.tasks[n - 1].p))) continue;
+     let i = cueAt(win, L.tasks[n - 1].p);
+     if (i < 0 && L.tasks[n - 1].k === 'pick') { const at = L.tasks[n - 1].o.filter(o => o.split(' ').length > 2).map(o => cueAt(win, o)).filter(k => k >= 0); if (at.length > 1) i = Math.min(...at); }
+     if (i >= 0) { if (!passOn(L, t, base + i)) showTask(L, n, at(i)); return; }
+@@ -1153,6 +1161,8 @@
+ // the first words of a repeat may stand in the captions already
+ const unsay = (t, i) => { if (i < t.raw.length) { t.raw = t.raw.slice(0, i); t.marks = t.marks.filter(m => m.i < i); t.read(); } };
+ function again(L, t, said) {
++  // a phrase for the ear is said twice on purpose
++  if (isTask(L.on) && L.on.say && !answered(L.on)) return false;
+   // a whole answer that begins once more in one breath: the second one is not heard
+   if (!t.rep) {
+     const x = t.raw.slice(t.gen) + said, w = norm(x), k = w.length > 70 ? w.indexOf(w.slice(0, 32), 32) : -1;
+@@ -1259,6 +1269,15 @@
+ const TOO_HARD = /слишком (?:сложн|трудн)|\btoo (?:hard|difficult)\b|(?:дай|можно|давай)[^.?!]{0,20}(?:полегче|попроще)/i;
+ // the warm-up and the review are for the student: one who asks to go past them does so, without a proof
+ const GO_PAST = /\bskip\b|\b(?:move|jump|go) (?:straight |right |ahead |on )*to (?!the (?:shop|park|cinema|office)|work\b|bed\b)[^.?!]*\b(?:grammar|topic|new material|advanced|harder|practice|instead)\b|\breview is (?:\w+ )?(?:redundant|useless|unnecessary)|(?:пропусти|давай(?:те)? (?:сразу|без повтор)|(?:сразу|быстрее) к (?:делу|теме|новому)|повторени\S* не нужн|не (?:хочу|надо) повтор)/i;
++// «я не могу сейчас слушать», «нет звука»: tasks for the ear make no sense then. «Не расслышал» is only a wish to hear it once more
++const NO_SOUND = /(?:нет|без|пропал)\s+звука?(?![а-яё])|звук\S* (?:нет|не\s?работает|выключен\S*|пропал)|не (?:могу|получится)(?: \S+){0,2} (?:слушать|послушать)|\bno sound\b|\b(?:can'?t|cannot|can not) listen\b/i;
++function noEar(L, x) {
++  const it = L.on;
++  if (!NO_SOUND.test(x) || !isTask(it) || !it.say || answered(it)) return false;
++  it.left = L.noEar = true;
++  L.notesTo.push(`The student has no sound now: that does not matter, say so in two words. Leave the task for the ear and do not write its phrase out. ${goOn(L)}`);
++  return true;
++}
+ const HAD_IT = /(?:это|такое|такой|этот|вопрос|задани\S*|предложени\S*) (?:уже |только что )?(?:был[оаи]?|делали|разбирали|спрашивал\S*|говорил\S*)(?![а-яё])|(?:опять|снова) (?:то же|тот же|одно и то же|это же)|ты повторяешься|\byou(?:'ve| have)? (?:already|just) (?:asked|said|gave|did)|\bwe(?:'ve| have)? (?:already|just) (?:did|done|had|discussed)|\bthe same (?:task|question|sentence|exercise)\b|\byou (?:are |keep )?repeat/i;
+ const NO_RU = /\b(?:stop|avoid|quit)\b[^.?!]{0,40}\brussian\b|\bno more russian\b|\bno russian(?: words)?(?:,? please)?\s*(?:[.!?,]|$)|\bwithout (?:any )?russian\b|\bdon'?t (?:mix|use|speak) [^.?!]{0,20}\brussian\b[^.?!]{0,12}\b(?:to|with) me\b|\b(?:speak|talk|explain)\b[^.?!]{0,25}\bonly (?:in )?english\b|\bonly (?:in )?english,? please\b|без русского|(?:говори|говорите|объясняй|объясняйте|давай|давайте)[^.?!]{0,20}только (?:по-английски|на английском)|не говорите? со мной по-русски/i;
+ const RU_BACK = /\b(?:in|speak|use) russian(?:,? please)?\s*(?:[.!?]|$)|по-русски|на русском/i;
+@@ -1277,6 +1296,7 @@
+     L.past = true;
+     L.notesTo.push(() => ['warmup', 'review'].includes(L.stage) && stageList(L).some(q => q[0] === 'new') ? `The student has asked to leave out the review, and so it is. Agree in two or three words, without defending it. ${stepOn(L, 'new')}` : '');
+   }
++  noEar(L, x);
+   if (HAD_IT.test(x)) { const it = L.on; if (isTask(it) && !answered(it) && it.k !== 'q') it.left = true; L.notesTo.push('The student is right: this was there already. No excuses: leave it and bring something new, about something else.'); }
+   else if (TOO_EASY.test(x) && (!task || ABOUT_US.test(x))) {
+     if (L.ease < 1) { setEase(L, L.ease + 1); L.notesTo.push(HARDER); } else if (Date.now() - (L.hardAt || 0) > 150000) { L.hardAt = Date.now(); L.notesTo.push(HARDEST); }
+@@ -2293,13 +2313,15 @@
+   if (!L.live || (!L.hold && !L.mic && !L.text) || !$('#veil').hidden || pop || L.peek && L.peek.k !== 'ink' || L.soft.length || L.soon.length) return;
+   // the teacher has announced a task and has not read it, or stopped in the middle of a sentence: it is not the student who is silent
+   if (now - Math.max(L.lastEnd, L.lastIn) > 2600 && L.halfAt !== L.lastEnd && halfSaid(L)) { L.halfAt = L.lastEnd; return say(L, `[You stopped before you had asked anything. ${isTask(L.on) && !answered(L.on) ? `Read the task on the screen now, only that, and wait. ${readIt(L.on)}` : 'Finish the sentence and ask one short question.'}]`); }
+-  const lv = levelNow(L), slow = isTask(L.on) && !answered(L.on) && (L.on.kind === 'write' || L.on.kind === 'draw' || L.on.kind === 'dictate') || !!L.peek || !!(L.on && L.on.text), wait = (slow ? 50000 : L.hold || L.text ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
++  // a long text is read in silence: nobody is hurried before there was time for it, about a hundred words a minute
++  const text = L.on && L.on.text, read = text && L.bit && L.bit.it === L.on && /^f:(?:text|source)$/.test(L.on.id) && !repliesOf(L, L.on.at) ? text.reduce((n, x) => n + String(x.m || '').split(/\s+/).length, 0) * 600 : 0;
++  const lv = levelNow(L), slow = isTask(L.on) && !answered(L.on) && (L.on.kind === 'write' || L.on.kind === 'draw' || L.on.kind === 'dictate') || !!L.peek || !!(L.on && L.on.text), wait = (slow ? Math.max(50000, read) : L.hold || L.text ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
+   if (now - Math.max(since, L.pokeAt) < wait) return;
+   if (L.pokes >= 3) return pauseLesson('away');
+   L.pokes++;
+   L.pokeAt = now;
+   const n = L.pokes;
+-  say(L, MSG.silent(Math.round((now - since) / 1000), L.quiets = (L.quiets || 0) + 1));
++  say(L, read ? '[The student is reading in silence, that is as it should be. Ask in one short sentence whether they need more time or help with a word. Do not tell what the text says.]' : MSG.silent(Math.round((now - since) / 1000), L.quiets = (L.quiets || 0) + 1));
+   L.pokes = n;
+ }
+ function setMic(on) {
+--- a/write.js	2026-12-26 15:18:32.680394204 +0000
++++ b/write.js	2026-12-26 15:19:54.849868612 +0000
+@@ -197,7 +197,7 @@
+   if (L.utt) L.utt.done = true;
+   if (c) say(L, () => `[${takeBack(L, m.rest, c)}]`);
+   else if (isTask(it) && it.kind === 'write' && !answered(it)) { it.said = x; e.card = true; acted(L); say(L, `[The student has written this for the task on the screen. Call check first, then ${it.answer ? `compare it with the model «${it.answer}», ` : ''}praise one thing and correct at most two important mistakes with mark_mistake, one at a time.]\n${x}`); paintBoard(); }
+-  else say(L, () => { autoCheck(L, x); return x; }, null, true);
++  else say(L, () => { if (!noEar(L, x)) autoCheck(L, x); return x; }, null, true);
+   paintCaps();
+ }
+ // the words the student is said to have said were heard wrong: they write what it really was
