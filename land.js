@@ -177,7 +177,7 @@ class Device {
   loaded() {
     this.ready = true;
     const a = this.api();
-    if (a) { a.theme(); if (this.lean) a.lean(); if (this.part) a.go(this.part); }
+    if (a) { a.theme(); if (this.lean || Eco.on) a.lean(); if (this.part) a.go(this.part); }
     this.el.classList.add('live');
     setTimeout(() => { const a = this.api(); if (a && !this.dead) { this.seen = true; a.run(this.on); } }, this.part === 'talk' ? 420 : 0);
     setTimeout(() => this.next(), 900);
@@ -209,7 +209,8 @@ class Device {
     if (this.args) this.draw(...this.args);
   }
   async load() {
-    if (thin()) return;
+    // where the internet or the device is weak, its picture stays: the lesson inside is the same
+    if (thin() || Eco.on) return;
     try {
       await loadScript('hand.js');
       if (this.dead) return;

@@ -63,14 +63,15 @@ const Meet = {
     const a = await p;
     if (!a.go) S.name = a.v.replace(/\s+/g, ' ').slice(0, 40);
   },
-  async goal(o) { const a = await this.pick({ ...o, h: 'Для\u00a0чего тебе|английский?' }, GOALS.map(g => [g.id, `<i>${SIGNS[g.id]}</i><b>${g.ru}</b>`]), S.goal); if (a.go) return a.go; S.goal = a.v; },
-  async aim(o) { const a = await this.pick({ ...o, h: 'На\u00a0что сделать|упор?' }, AIMS.map(x => [x.id, `<i>${SIGNS[x.id]}</i><b>${x.ru}</b>`]), S.aim); if (a.go) return a.go; S.aim = a.v; },
-  // one answer out of a few: it is chosen, written in the light, and taken with the large button
-  pick(o, items, on) {
-    this.said = null;
-    const p = Enter.ask({ full: 'low', ...o, f: 'list', ...this.next(!!on), laid: () => this.lay(), html: `<div class="qa-l" style="--n:${items.length}" role="group" aria-labelledby="ent-h">${items.map(([v, x]) => `<button type="button" data-act="qa-pick" data-v="${v}" aria-pressed="${v === on}">${x}<u>${IC.check}</u></button>`).join('')}</div>` });
+  async goal(o) { const a = await this.pick({ ...o, h: 'Для\u00a0чего тебе|английский?' }, GOALS.map(g => [g.id, `<i>${Thing.html(g.id, true)}</i><b>${g.ru}</b>`]), S.goal); if (a.go) return a.go; S.goal = a.v; },
+  async aim(o) { const a = await this.pick({ ...o, sub: 'Можно выбрать несколько', h: 'На\u00a0что сделать|упор?' }, AIMS.map(x => [x.id, `<i>${Thing.html(x.id, true)}</i><b>${x.ru}</b>`]), S.aim, true); if (a.go) return a.go; S.aim = a.v; },
+  // One answer out of a few, or several of them: it is chosen, written in the light, and taken with the large button
+  pick(o, items, on, many = false) {
+    this.said = null; this.many = many;
+    const list = many ? aimsOf(on).map(a => a.id) : [on];
+    const p = Enter.ask({ full: 'low', ...o, f: 'list', ...this.next(!!on), laid: () => this.lay(), html: `<div class="qa-l" style="--n:${items.length}" role="group" aria-labelledby="ent-h">${items.map(([v, x]) => `<button type="button" data-act="qa-pick" data-v="${v}" aria-pressed="${list.includes(v)}">${x}<u>${IC.check}</u></button>`).join('')}</div>` });
     this.got = '';
-    if (on) this.show(on);
+    if (on) { this.show(list[list.length - 1]); this.got = on; }
     if (mouse()) { const b = Enter.field.querySelector('[aria-pressed=true]') || Enter.field.querySelector('button'); b.focus({ preventScroll: true }); }
     return p.then(a => a.go ? a : { v: this.got });
   },
@@ -79,7 +80,7 @@ const Meet = {
   async likes(o) {
     this.kept = likesOf(S.likes);
     this.said = null;
-    const p = Enter.ask({ ...o, full: 'mid', f: 'likes', show: 'none', h: 'Что тебе|интересно?', ...this.next(this.kept.length > 0), laid: () => this.lay(), html: `<div class="qa-g" role="group" aria-labelledby="ent-h">${Object.entries(LIKES).map(([k, x]) => `<button type="button" data-act="qa-like" data-v="${k}" aria-pressed="${this.kept.includes(k)}">${SIGNS[k]}<span>${k === 'film' ? 'Кино' : k === 'trip' ? 'Поездки' : x[0]}</span></button>`).join('')}</div>` });
+    const p = Enter.ask({ ...o, full: 'mid', f: 'likes', show: 'none', h: 'Что тебе|интересно?', ...this.next(this.kept.length > 0), laid: () => this.lay(), html: `<div class="qa-g" role="group" aria-labelledby="ent-h">${Object.entries(LIKES).map(([k, x]) => `<button type="button" data-act="qa-like" data-v="${k}" aria-pressed="${this.kept.includes(k)}">${Thing.html(k, true)}<span>${k === 'film' ? 'Кино' : k === 'trip' ? 'Поездки' : x[0]}</span></button>`).join('')}</div>` });
     if (this.kept.length) this.say(this.kept.map(k => IN_EN[k]), 'rows');
     const a = await p;
     if (a.go) return a.go;
@@ -116,10 +117,10 @@ const Meet = {
   parts() {
     const lv = S.trial && S.level !== '?' ? S.level : '', aim = aimOf(S.aim), g = goalOf(S.goal), t = teacher(), k = likesOf(S.likes), name = x => x === 'film' ? 'Кино' : LIKES[x][0];
     return [
-      g && { ic: SIGNS[g.id], x: g.ru, sub: 'Цель', en: IN_EN[g.id] },
-      aim && { ic: SIGNS[aim.id], x: aim.one, sub: 'Упор', en: IN_EN[aim.id] },
+      g && { ic: Thing.html(g.id, true), x: g.ru, sub: 'Цель', en: IN_EN[g.id] },
+      aim && { ic: aimsOf(S.aim).slice(0, 3).map(a => Thing.html(a.id, true)).join(''), x: aimsOf(S.aim).length > 2 ? `${aimsOf(S.aim)[0].one} и\u00a0ещё ${aimsOf(S.aim).length - 1}` : aim.one, sub: 'Упор', en: IN_EN[aimsOf(S.aim)[0].id] },
       g && aim ? null : { open: true, ic: SIGNS.c, x: 'Решим на\u00a0уроке', sub: g ? 'Упор' : aim ? 'Цель' : 'Цель и\u00a0упор', en: 'HELLO' },
-      k.length ? { ic: k.slice(0, 3).map(x => SIGNS[x]).join(''), x: k.slice(0, 2).map((x, i) => i ? name(x).toLowerCase() : name(x)).join(', '), sub: k.length > 2 ? `и\u00a0ещё ${k.length - 2}` : 'Интересы', en: IN_EN[k[0]] }
+      k.length ? { ic: k.slice(0, 3).map(x => Thing.html(x, true)).join(''), x: k.slice(0, 2).map((x, i) => i ? name(x).toLowerCase() : name(x)).join(', '), sub: k.length > 2 ? `и\u00a0ещё ${k.length - 2}` : 'Интересы', en: IN_EN[k[0]] }
         : { open: !lv, ic: SIGNS.level, x: lv || 'Покажет тест', sub: 'Уровень', en: lv || 'LEVEL' },
       { ic: orbHTML(t), x: t.ru, sub: 'Преподаватель', en: t.name.toUpperCase() }
     ].filter(Boolean);
@@ -163,6 +164,15 @@ Object.assign(ACT, {
   'qa-pick'(b, v, e) {
     const s = Enter.step, on = b.getAttribute('aria-pressed') === 'true';
     if (!s) return;
+    // several: the light shows the last one of them
+    if (Meet.many) {
+      const all = aimPut(Meet.got, v), last = all.split(',').pop();
+      b.setAttribute('aria-pressed', String(!on));
+      Enter.hit(); Meet.go(!!all);
+      if (all) Meet.show(on ? last : v); else Meet.say([], 'one');
+      Meet.got = all;
+      return;
+    }
     // the key Enter on what is chosen already goes on
     if (on) return e && e.detail === 0 ? Enter.send() : undefined;
     for (const x of b.parentElement.children) x.setAttribute('aria-pressed', String(x === b));

@@ -153,7 +153,7 @@ function layWork(rep, m, before = null) {
   if (was.length && ks.filter(k => was.some(T => T.k === k)).length === ks.length) ks = sets[(turn + 1) % sets.length].split(' ');
   // one's own mistakes come first of all: they are what the lesson has shown
   if (m.fix.length < 1) ks = ks.map(k => k === 'fix' ? 'spot' : k).filter((k, i, L) => L.indexOf(k) === i); else if (!ks.includes('fix')) ks = ks.map(k => k === 'spot' ? 'fix' : k);
-  for (const k of AIM_MORE[(aimOf(S.aim) || {}).part] || []) if (!ks.includes(k)) ks.splice(k === 'text' || k === 'talk' ? ks.length : Math.max(1, ks.length - 2), 0, k);
+  for (const k of aimsOf(S.aim).flatMap(a => AIM_MORE[a.part].slice(0, aimsOf(S.aim).length > 2 ? 1 : 2))) if (!ks.includes(k)) ks.splice(k === 'text' || k === 'talk' ? ks.length : Math.max(1, ks.length - 2), 0, k);
   // a word can be chosen for any sentence of the bank, the other kinds are more particular: they take theirs first
   for (const k of ['form', 'ear', 'build', 'trans', 'fix', 'spot', 'tf', 'gap']) if (ks.includes(k)) make(k);
   let out = ks.filter(make);

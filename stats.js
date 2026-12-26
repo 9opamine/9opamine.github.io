@@ -368,7 +368,7 @@ const Stats = (() => {
       if (this.tab === 'skill') {
         const l = skillNow().list.filter(x => x.v != null).sort((a, b) => b.v - a.v), a = l[0], z = l[l.length - 1];
         if (l.length < 2) return { h: 'Навыки|проявятся скоро', a: `Нужно хотя\u00a0бы ${ENOUGH} ответов в\u00a0каждом`, show: 'glass', b: [go] };
-        const on = S.aim === z.aim;
+        const on = aimsOf(S.aim).some(a => a.id === z.aim);
         return { h: `Сильнее всего|${a.name.toLowerCase()}`, show: 'none', a: on ? `Упор уже на\u00a0${aimOf(z.aim).one.toLowerCase()}` : `Больше практики нужно ${DAT[z.id]}`, b: [on ? go : { x: Cab.wide ? aimOf(z.aim).sum.replace(/^упор/, 'Упор') : 'Сделать упор', act: 'ss-aim', v: z.aim }] };
       }
       if (this.tab === 'task') {
@@ -427,5 +427,5 @@ Object.assign(ACT, {
   'ss-o'(b, v) { Stats.pick(...v.split('.')); },
   'ss-flat'() { Stats.turn(); },
   'ss-m'(b, v) { Stats.slips(b, v); },
-  'ss-aim'(b, v) { S.aim = v; S.wish = null; save(); prepSoon(); Cab.paint(); }
+  'ss-aim'(b, v) { S.aim = aimPut(S.aim, v); S.wish = null; save(); prepSoon(); Cab.paint(); }
 });

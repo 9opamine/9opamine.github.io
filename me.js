@@ -19,7 +19,7 @@ const factsOf = list => {
   return out;
 };
 const Me = (() => {
-  const NB = '\u00a0', PART = { you: ['les', 'lv', 'day', 'goal', 'aim', 'mem', 'like'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['lit', 'theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
+  const NB = '\u00a0', PART = { you: ['goal', 'aim', 'like', 'lv', 'day', 'mem'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['lit', 'theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
   const WAY = { set: 'less', who: 'less', less: 'less', look: 'look', acc: 'acc', safe: 'acc' };
   let at = 'you', eye = null, tint = 0, pic = '', all = false, side = 0;
 
@@ -27,8 +27,6 @@ const Me = (() => {
   const fig = (b, s = '') => `<p class="mt-v"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</p>`;
   const seg = (act, name, items, on) => `<div class="mt-q" role="group" aria-label="${name}" style="--n:${items.length};--at:${Math.max(0, items.findIndex(x => String(x[0]) === String(on)))}"><i aria-hidden="true"></i>${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(v) === String(on)}">${x}</button>`).join('')}</div>`;
   const segSet = (el, v) => { [...el.querySelectorAll('button')].forEach((b, i) => { const on = b.dataset.v === String(v); b.setAttribute('aria-pressed', String(on)); if (on) el.style.setProperty('--at', i); }); };
-  // some of many, a sign over each word: they share the whole tile
-  const cells = (act, name, items, on) => `<div class="mt-i" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${SIGNS[v]}<span>${x}</span></button>`).join('')}</div>`;
   const tune = k => seg('me-set', TUNES[k][0], TUNES[k][1], tuneOf(k)[0]);
   // a phrase whose words come one after another; [text, its class]
   const line = (list, cls = '') => { let i = 0; return `<p class="mt-s ${cls}" lang="en">${list.map(([x, c = '']) => x.split(' ').map(w => `<span class="${c}" style="--i:${i++}">${w}</span>`).join(' ')).join(' ')}</p>`; };
@@ -54,18 +52,13 @@ const Me = (() => {
   };
   const FIRM = [['I was so', ''], ['boring', 'k0'], ['at home, because Anna', ''], ['don’t came', 'k1'], ['', ''], ['in the Monday.', 'k2']];
   const TILE = {
-    // the lessons that are paid for (pay.js)
-    les: Pay.tile0,
     lv: {
       h: 'Уровень', top: () => !halfGauge() && gaugeRest() ? `<span class="me-rs">Новый тест с\u00a0${gaugeRest()}</span>` : `<button type="button" data-act="gauge">${halfGauge() ? 'Продолжить тест' : S.gauge ? 'Пройти тест заново' : 'Пройти тест уровня'}</button>`,
       // what is not reached yet is opened by the test
-      html() { const l = ['A0', ...LV], up = l.indexOf(topLevel()), n = l.indexOf(S.level); return `${fig(n < 0 ? '?' : n ? S.level : '0', n < 0 ? 'покажет тест уровня' : LV_NAME[S.level].toLowerCase() + (S.gauge ? `, <button type="button" data-act="gauge" data-v="end">${S.gauge.lv === S.level ? '' : S.gauge.lv + ' '}по\u00a0тесту</button>` : `, <button type="button" data-act="gauge">уточнить тестом</button>`))}<div class="mt-l" role="group" aria-label="Уровень">${l.map((x, i) => `<button type="button" data-act="me-lv" data-v="${x}" style="--k:${i}" aria-label="${x}, ${LV_NAME[x].toLowerCase()}" aria-pressed="${i === n}"${i <= n ? ' data-on' : ''}${i > Math.max(1, up) ? ' disabled' : ''}><i></i><span>${i ? x : '0'}</span></button>`).join('')}</div>`; }
+      html() { const l = ['A0', ...LV], up = l.indexOf(topLevel()), n = l.indexOf(S.level); return `${fig(n < 0 ? '?' : n ? S.level : '0', n < 0 ? 'покажет тест уровня' : LV_NAME[S.level].toLowerCase() + (S.gauge ? `, <button type="button" data-act="gauge" data-v="end">${S.gauge.lv === S.level ? '' : S.gauge.lv + ' '}по\u00a0тесту</button>`  : ''))}<div class="mt-l" role="group" aria-label="Уровень">${l.map((x, i) => `<button type="button" data-act="me-lv" data-v="${x}" style="--k:${i}" aria-label="${x}, ${LV_NAME[x].toLowerCase()}" aria-pressed="${i === n}"${i <= n ? ' data-on' : ''}${i > Math.max(1, up) ? ' disabled' : ''}><i></i><span>${i ? x : '0'}</span></button>`).join('')}</div>`; }
     },
     day: { h: 'Цель на\u00a0день', html() { const l = days(), v = Number(tuneOf('day')[0]); return `${fig(v, 'минут, чтобы замкнуть кольцо')}${rulerHTML('me-day', 'Минут в день', l.length, l.indexOf(v), l[0], l[l.length - 1]).replace(/<p .*<\/p>/, `<p class="mt-dl" aria-hidden="true">${l.map(x => `<span${x === v ? ' class="on"' : ''}>${x}</span>`).join('')}</p>`)}`; } },
-    goal: { h: 'Для чего английский', html: () => cells('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal) },
-    aim: { h: 'Что\u00a0подтянуть', html: () => cells('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim) },
     mem: { h: `${teacher().ru} о\u00a0тебе помнит`, html: facts },
-    like: { h: 'Интересы', top: () => `<span id="me-ln">${likeN()}</span>`, html: () => cells('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, { film: 'Кино', trip: 'Поездки' }[k] || x[0]]), likesOf(S.likes)) },
 
     pace: { h: 'Темп речи', seg: () => tune('pace'), html: () => line([['How was your weekend? Tell me about it.']], 'mt-pace ' + tuneOf('pace')[0]) },
     mix: { h: 'Английского на\u00a0уроке', html() { const n = shareAt(mixAt()); return `${fig(`${n}${NB}%`)}<div id="me-mx">${mixLine(n)}</div>${rulerHTML('me-mix', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский')}`; } },
@@ -89,9 +82,9 @@ const Me = (() => {
     way: { h: 'Вход', html: wait }, dev: { h: 'Устройства', html: wait }, guard: { h: 'Дополнительная защита', html: wait }, log: { h: 'Последние события', html: wait }, data: { h: 'Твои данные', html: wait },
     info: { h: '', html: () => `<ul class="mt-u">${[['about', `О\u00a0${BRAND}`], ['me-mail', 'Написать нам'], ['leave', 'Выйти']].map(([a, x]) => `<li><button type="button" data-act="${a}"><b>${x}</b>${IC.arrow}</button></li>`).join('')}</ul>` }
   };
-  const likeN = () => { const n = likesOf(S.likes).length; return n ? `${n} из\u00a012` : 'до\u00a012'; };
   const body = k => `<div class="mt-b">${TILE[k].html()}</div>`;
-  const tile = k => $(`#mt [data-c="${k}"]`);
+  // on its sheet, if that is open
+  const tile = k => $(`.me-q [data-c="${k}"]`) || $(`#mt [data-c="${k}"]`);
   // the drawing of a tile anew, its choice stays where it is
   function redo(k) {
     const t = tile(k), b = t && t.querySelector('.mt-b');
@@ -99,6 +92,30 @@ const Me = (() => {
     b.outerHTML = body(k);
     move(t.querySelector('.mt-b'), [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
   }
+  // ---------- what the lessons are made for: a thing for each of it ----------
+  // The page shows what is chosen, the choice itself is a sheet. note: what it changes in the lessons, in plain words
+  const CHOICE = {
+    goal: { act: 'me-goal', h: 'Для\u00a0чего английский', note: 'От\u00a0этого зависят порядок тем, ситуации и\u00a0роли в\u00a0разговоре.', list: () => GOALS.map(g => [g.id, g.ru]), on: () => goalOf(S.goal) ? [goalOf(S.goal).id] : [], no: 'w' },
+    aim: { act: 'me-aim', h: 'Что подтянуть', note: 'Этому будет больше места на\u00a0уроке и\u00a0в\u00a0домашнем задании. Можно выбрать несколько.', list: () => AIMS.map(x => [x.id, x.one]), on: () => aimsOf(S.aim).map(a => a.id), no: 'talk' },
+    like: { act: 'me-like', h: 'Интересы', note: 'Отсюда часть примеров и\u00a0историй на\u00a0уроках. Можно выбрать до\u00a012.', list: () => Object.entries(LIKES).map(([k, x]) => [k, { film: 'Кино', trip: 'Поездки' }[k] || x[0]]), on: () => likesOf(S.likes), no: 'film' }
+  };
+  const SHEET = {
+    lv: { h: 'Уровень', note: 'С\u00a0него начинаются темы, от\u00a0него зависит язык преподавателя.' },
+    day: { h: 'Цель на\u00a0день', note: 'Сюда входят уроки, домашние задания и\u00a0повторение слов.' },
+    mem: { h: `${teacher().ru} о\u00a0тебе помнит`, note: 'Это помогает вести разговор о\u00a0твоей жизни. Лишнее можно убрать.' }
+  };
+  // [the thing, its name, what is chosen, nothing is chosen yet]
+  const shown = k => {
+    if (k === 'lv') { const n = ['A0', ...LV].indexOf(S.level); return ['level' + Math.max(1, n + 1), 'Уровень', n < 0 ? 'Покажет тест' : n ? S.level : 'С\u00a0нуля', n < 0]; }
+    if (k === 'day') { const v = Number(tuneOf('day')[0]); return ['day' + v, 'Цель на\u00a0день', `${v}\u00a0${nWord(v, 'минута', 'минуты', 'минут')}`]; }
+    if (k === 'mem') { const n = factsOf(S.mem.facts).length; return ['note', `${teacher().ru} помнит`, n ? `${n}\u00a0${nWord(n, 'факт', 'факта', 'фактов')}` : 'Пока ничего', !n]; }
+    const c = CHOICE[k], name = Object.fromEntries(c.list()), l = c.on().map((v, i) => i ? name[v].toLowerCase() : name[v]), two = l.length === 2 && l.join(', ').length < 14;
+    return [c.on()[0] || c.no, c.h, l.length ? two ? l.join(', ') : l[0] + (l.length > 1 ? `\u00a0и\u00a0ещё\u00a0${l.length - 1}` : '') : 'Выбрать', !l.length];
+  };
+  const thingHTML = k => { const [pic, h, x, no] = shown(k); return `<button type="button" data-act="me-ask" data-v="${k}"${no ? ' class="no"' : ''}><span class="tg-i">${Thing.html(pic)}</span><small>${h}</small><b>${x}</b></button>`; };
+  // after a choice the page has it at once
+  const put = k => { const t = $(`#mt .tg[data-c="${k}"]`), h = t && thingHTML(k); if (!t || t._x === h) return; const was = t.querySelector('img').dataset.k; t._x = h; t.innerHTML = h; const i = t.querySelector('img'); if (i.dataset.k !== was) move(i, [{ opacity: 0, transform: 'translate3d(0,14px,0) scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: SPRING }); };
+
   // the colours of a picture may be too dark for the words on the light, or too bright for the white ones at night
   // on the silk the words are always white, there the colours stay as they are
   const calmer = l => { if (Lit.now !== 'aura') return l; const dark = Theme.now === 'dark'; return l.map(h => { let c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const lum = () => c.map(x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0); for (let n = 0; n < 24 && (dark ? lum() > 0.16 : lum() < 0.3); n++) c = c.map(x => dark ? x * 0.92 : x + (255 - x) * 0.08); return '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); }); };
@@ -168,11 +185,13 @@ const Me = (() => {
   // the picture over its own light
   const bust = () => { const h = Ava.html(); return `<div class="me-el" aria-hidden="true">${h}</div>${h}`; };
 
+  // how wide a name is, in its own height: a long one is written smaller
+  const wideOf = x => { const c = wideOf.c || (wideOf.c = document.createElement('canvas').getContext('2d')); c.font = '400 100px Studella,sans-serif'; return Math.max(1, c.measureText(x).width / 100 - x.length * 0.06); };
   // today's minutes close the ring round the picture
   const DAY = () => { const g = Math.round(Diary.goal() / 60), n = Math.floor(Diary.sec(Date.now()) / 60); return { n, g, k: Math.min(1, Diary.sec(Date.now()) / Diary.goal()) }; };
   const ringHTML = () => `<svg class="me-r" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6"/><circle class="on" cx="50" cy="50" r="48.6" pathLength="1"/></svg>`;
   const ringPut = el => { const c = el && el.querySelector('.me-r .on'), k = DAY().k; if (c) { c.style.strokeDashoffset = String(1 - k); c.style.opacity = k ? '1' : '0'; } };
-  const sums = () => { const n = Diary.all, k = S.dict.length, d = DAY(); return `<ul class="mt-p me-n"><li><b>${n}</b><span>${nWord(n, 'урок', 'урока', 'уроков')}</span></li><li><b>${k}</b><span>${nWord(k, 'слово', 'слова', 'слов')}</span></li><li><b>${d.n}${d.n < d.g ? `<small>/${d.g}</small>` : ''}</b><span>${d.n < d.g ? 'минут' : nWord(d.n, 'минута', 'минуты', 'минут')} сегодня</span></li></ul>`; };
+  const sums = () => { const n = Diary.all, k = S.dict.length, r = Diary.row().n; return n || k ? `<ul class="me-n">${[[n, nWord(n, 'урок', 'урока', 'уроков')], [k, nWord(k, 'слово', 'слова', 'слов')], [r, `${nWord(r, 'день', 'дня', 'дней')} подряд`]].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>` : ''; };
 
   return {
     subs: () => [['you', 'О\u00a0тебе'], ['less', 'Уроки'], ['look', 'Вид'], ['acc', 'Аккаунт']],
@@ -183,14 +202,14 @@ const Me = (() => {
       if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: `${t.f ? 'Рада' : 'Рад'} тебя видеть`, show: 'ball' }; }
       if (at === 'look') { const still = wayOf('calm') || Eco.on; return { h: Lit.flat ? 'Цвет|ровный и\u00a0спокойный' : still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: Eco.on ? 'Так легче твоему устройству' : still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
       if (at === 'acc') return { h: 'Твой|аккаунт', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
-      const a = Ava.of(), face = { hero: 'me', html: `<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар">${ringHTML()}<i class="me-i"></i></button>` };
+      const a = Ava.of(), face = { hero: 'me', html: `<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар">${ringHTML()}<i class="me-i"></i><u class="me-pen">${IC.pen}</u></button>` };
       const own = { ...face, show: 'glass', fit: 1.06, glass: !a.pic && Ava.glass(a), set: el => { el.querySelector('.me-i').innerHTML = Ava.sign(a.s); ringPut(el); } };
       const flat = { ...face, show: 'none', hero: 'pic', set: el => { const w = el.querySelector('.me-i'), x = Ava.html(); if (w._x !== x) { const was = w._x; w._x = x; w.innerHTML = x; if (was) move(w, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: SPRING }); } ringPut(el); } };
       const of = a.pic ? hues(a.pic) : a.c > 0 && TINTS[a.c].slice(1);
-      return { h: `|${S.name || 'Как тебя зовут?'}`, a: '', b: [{ x: 'Изменить', act: 'me-edit' }], ...(a.pic || Ava.plain(a) ? flat : own), mood: of && calmer(of) };
+      return { h: S.name || 'Как тебя|зовут?', a: '', ...(a.pic || Ava.plain(a) ? flat : own), mood: of && calmer(of) };
     },
     html() {
-      const l = PART[at].filter(k => (k !== 'size' || Sizer.can) && (k !== 'les' || Pay.me)), one = k => { const T = TILE[k]; return `<section class="mt-t" data-c="${k}" style="--i:${l.indexOf(k)};grid-area:${k}">${T.h ? `<header class="mt-h"><h2>${T.h}</h2>${T.top ? T.top() : ''}</header>` : ''}${body(k)}${T.seg ? T.seg() : ''}</section>`; };
+      const l = PART[at].filter(k => k !== 'size' || Sizer.can), one = k => { const T = TILE[k]; if (at === 'you') return `<section class="mt-t tg" data-c="${k}" style="--i:${l.indexOf(k)};grid-area:${k}">${thingHTML(k)}</section>`; return `<section class="mt-t" data-c="${k}" style="--i:${l.indexOf(k)};grid-area:${k}">${T.h ? `<header class="mt-h"><h2>${T.h}</h2>${T.top ? T.top() : ''}</header>` : ''}${body(k)}${T.seg ? T.seg() : ''}</section>`; };
       // the tiles of the account are of any height: on a computer they stand in two columns of their own
       return `<div class="mt" id="mt" data-t="${at}">${at === 'acc' ? [0, 1].map(n => `<div class="mt-2">${l.filter((k, i) => i % 2 === n).map(one).join('')}</div>`).join('') : l.map(one).join('')}</div>`;
     },
@@ -198,7 +217,7 @@ const Me = (() => {
     laid() {
       const p = holdWords($('#cb-p'));
       $('#mt').prepend(p);
-      if (at === 'you') return void $('.cb-q', p).insertAdjacentHTML('afterend', sums());
+      if (at === 'you') { p.style.setProperty('--nw', wideOf(S.name || 'Как тебя').toFixed(2)); return void $('.cb-q', p).insertAdjacentHTML('beforeend', sums()); }
       if (at !== 'less') return;
       const l = TUNES.voice[1], v = wayOf('voice');
       p.insertAdjacentHTML('beforeend', `<div class="mt-p"><div class="en-s" role="group" aria-label="Голос" style="--i:${l.findIndex(x => x[0] === v)}"><b aria-hidden="true"></b>${l.map(([k, x]) => `<button type="button" data-act="me-voice" data-v="${k}" aria-pressed="${k === v}">${x}</button>`).join('')}</div></div>`);
@@ -208,19 +227,30 @@ const Me = (() => {
       const box = $('#mt');
       eye = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('in', e.isIntersecting); }, { threshold: 0.2 });
       for (const t of box.querySelectorAll('.mt-t')) eye.observe(t);
-      const r = $('#me-mix'), d = $('#me-day');
+      const r = $('#me-mix');
       if (r) { const R = new Ruler(r, mixAbout, v => { S.mix = v - 2; save(); prepSoon(); }), go = R.go, n = tile('mix').querySelector('.mt-v b'); let was = shareAt(mixAt()); R.go = v => { go.call(R, v); const x = shareAt(Math.round(v)); if (x === was) return; was = x; n.textContent = `${x}${NB}%`; $('#me-mx').innerHTML = mixLine(x); }; }
-      if (d) { const l = days(), R = new Ruler(d, v => `${l[v]} минут`, v => { S.set = { ...S.set, day: l[v] }; save(); this.day(); }), go = R.go, n = tile('day').querySelector('.mt-v b'); R.go = v => { go.call(R, v); n.textContent = l[Math.round(v)]; tile('day').querySelectorAll('.mt-dl span').forEach((x, i) => x.classList.toggle('on', i === Math.round(v))); }; }
       if (at === 'acc' && !PREVIEW) loadSafe().then(() => this.safe(), () => {});
     },
     safe() { if (at !== 'acc' || Cab.s !== 'me') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
-    close() { undoAll(); if (eye) eye.disconnect(); eye = null; Voices.stop(); const w = $('#cb-p .mt-p'); if (w) w.remove(); },
-    names() { if (Cab.s !== 'me') return; const w = $('#me-ew'), h = w && bust(); if (w && w._x !== h) { w._x = h; w.innerHTML = h; if (!S.name || Ava.of().pic || w._v !== S.ava) move(w.lastElementChild, [{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 520, easing: SPRING }); w._v = S.ava; } this.face(); Cab.paint(); },
-    day() { const u = $('#cb-p .me-n'); if (u) u.outerHTML = sums(); ringPut($('#cb-o')); },
+    close() { undoAll(); if (eye) eye.disconnect(); eye = null; Voices.stop(); const w = $('#cb-p :is(.mt-p,.me-n)'); if (w) w.remove(); },
+    names() { if (Cab.s !== 'me') return; if (at === 'you') $('#cb-p').style.setProperty('--nw', wideOf(S.name || 'Как тебя').toFixed(2)); const w = $('#me-ew'), h = w && bust(); if (w && w._x !== h) { w._x = h; w.innerHTML = h; if (!S.name || Ava.of().pic || w._v !== S.ava) move(w.lastElementChild, [{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 520, easing: SPRING }); w._v = S.ava; } this.face(); Cab.paint(); },
+    day() { ringPut($('#cb-o')); put('day'); },
     // the picture has changed: everywhere it is seen
     face() { const b = $('#cb-me'), h = Ava.html(); if (b && b._x !== h) { b._x = h; b.innerHTML = h; } if (Cab.wide) Dock.face(); },
-    redo, segSet, likeN,
+    redo, segSet, put,
+    // the level on its sheet: the letters over the stair
+    named(t) { const x = document.createElement('div'); x.innerHTML = TILE.lv.html(); t.querySelector('.mt-v').replaceWith(x.querySelector('.mt-v')); move(t.querySelector('.mt-v'), [{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); },
     more() { all = true; redo('mem'); },
+    // the sheet of one thing. What is chosen on it stands on the page at once
+    ask(k) {
+      const c = CHOICE[k], x = c || SHEET[k], on = c && c.on(), T = TILE[k];
+      all = true;
+      openVeil(`<div class="sheet me-q" data-q="${k}" role="dialog" aria-modal="true" aria-labelledby="me-qh"><header class="chg-t"><h3 id="me-qh">${x.h}</h3><button class="ib" type="button" data-act="sheet-close" aria-label="Закрыть">${IC.x}</button></header><p class="me-qn">${x.note}</p>
+        ${c ? `<div class="me-ql" role="group" aria-label="${x.h}">${c.list().map(([v, w]) => `<button type="button" data-act="${c.act}" data-v="${v}" aria-pressed="${on.includes(v)}">${Thing.html(v, k === 'like')}<span>${w}</span><i aria-hidden="true">${IC.check}</i></button>`).join('')}</div>` : `<div class="mt-t" data-c="${k}">${body(k)}</div>`}
+        <div class="me-qf">${T && T.top ? `<span class="me-qt">${T.top()}</span>` : ''}<button class="btn wide" type="button" data-act="sheet-close">Готово</button></div></div>`);
+      const d = $('#me-day');
+      if (d) { const l = days(), R = new Ruler(d, v => `${l[v]} минут`, v => { S.set = { ...S.set, day: l[v] }; save(); this.day(); }), go = R.go, n = tile('day').querySelector('.mt-v b'); R.go = v => { go.call(R, v); n.textContent = l[Math.round(v)]; tile('day').querySelectorAll('.mt-dl span').forEach((x, i) => x.classList.toggle('on', i === Math.round(v))); }; }
+    },
     // the name and the picture: the light behind the sheet changes along with them
     edit() {
       openVeil(`<div class="sheet me-e" role="dialog" aria-modal="true" aria-labelledby="me-eh"><header class="chg-t"><h3 id="me-eh">Имя и\u00a0аватар</h3><button class="ib" type="button" data-act="sheet-close" aria-label="Закрыть">${IC.x}</button></header>
@@ -260,16 +290,17 @@ const Me = (() => {
 })();
 // what is chosen in a tile: kept, shown in the drawing of the tile, heard by the teacher in the next lesson
 Object.assign(ACT, {
-  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { const g = factsOf(S.mem.facts).find(f => f.x === v), out = g ? g.all : [v]; S.mem.facts = S.mem.facts.filter(f => !out.includes(f.x)); save(); if (Cab.s === 'me') Me.redo('mem'); }); },
+  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { const g = factsOf(S.mem.facts).find(f => f.x === v), out = g ? g.all : [v]; S.mem.facts = S.mem.facts.filter(f => !out.includes(f.x)); save(); if (Cab.s === 'me') { Me.redo('mem'); Me.put('mem'); } }); },
   // the test once more: it begins like the first lesson, everything else stays
   retrial() { S.wish = { trial: true }; save(); Gate.open(); },
   'me-all'() { Me.more(); },
   'me-edit'() { Me.edit(); },
   'me-mail'() { location.hash = '#contact'; },
-  'me-lv'(b, v) { if (S.level === v) return; S.level = v; S.wish = null; save(); prepSoon(); const n = +b.style.getPropertyValue('--k'), t = b.closest('.mt-t'); [...b.parentElement.children].forEach((x, i) => { x.toggleAttribute('data-on', i <= n); x.setAttribute('aria-pressed', String(i === n)); }); swapText(t.querySelector('.mt-v b'), n ? v : '0'); swapText(t.querySelector('.mt-v span'), LV_NAME[v].toLowerCase()); },
-  'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickSet(b.parentElement, S.goal); prepSoon(); },
-  'me-aim'(b, v) { S.aim = S.aim === v ? '' : v; save(); pickSet(b.parentElement, S.aim); prepSoon(); },
-  'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return void move(b, [{ transform: 'none' }, { transform: 'translate3d(5px,0,0)' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'none' }], { duration: 280 }); S.likes = on ? [...l, v] : l; save(); pickSet(b.parentElement, S.likes); $('#me-ln').textContent = Me.likeN(); prepSoon(); },
+  'me-lv'(b, v) { if (S.level === v) return; S.level = v; S.wish = null; save(); prepSoon(); const n = +b.style.getPropertyValue('--k'), t = b.closest('.mt-t'); [...b.parentElement.children].forEach((x, i) => { x.toggleAttribute('data-on', i <= n); x.setAttribute('aria-pressed', String(i === n)); }); Me.named(t); Me.put('lv'); },
+  'me-ask'(b, v) { Me.ask(v); },
+  'me-goal'(b, v) { S.goal = S.goal === v ? '' : v; save(); pickSet(b.parentElement, S.goal); prepSoon(); Me.put('goal'); },
+  'me-aim'(b, v) { S.aim = aimPut(S.aim, v); save(); pickSet(b.parentElement, S.aim.split(',')); prepSoon(); Me.put('aim'); },
+  'me-like'(b, v) { const on = b.getAttribute('aria-pressed') !== 'true', l = likesOf(S.likes).filter(k => k !== v); if (on && l.length > 11) return void move(b, [{ transform: 'none' }, { transform: 'translate3d(5px,0,0)' }, { transform: 'translate3d(-4px,0,0)' }, { transform: 'none' }], { duration: 280 }); S.likes = on ? [...l, v] : l; save(); pickSet(b.parentElement, S.likes); prepSoon(); Me.put('like'); },
   'me-tint'(b, v) { const a = Ava.of(); Me.wear(Ava.id(+v, a.pic ? 0 : a.s)); },
   'me-sign'(b, v) { Me.wear(Ava.id(Me.tint, +v)); },
   'me-show'(b, v) { Me.show(+v); },
