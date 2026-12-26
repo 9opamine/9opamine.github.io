@@ -79,6 +79,7 @@ function openTheory(key) {
   if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
 // the test of the level
+const openWay = () => { store.set('wayon', true); wayOn(); if (typeof Way !== 'undefined') Way.open(); else openPart(() => Promise.all([loadStyle('way.css'), loadScript('way.js')]), () => Way.open(), 'way', 'Открываю практику'); };
 const loadGauge = () => Promise.all([loadStyle('gauge.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('gauge/bank.js')]).then(() => loadScript('gauge.js'));
 // a test that has been left goes on for a day and a half (gauge.js: FRESH)
 const halfGauge = () => { const d = store.get('gz', null); return !!d && !!arrOf(d.use).length && Date.now() - d.at < 40 * 3600000; };

@@ -79,6 +79,10 @@ const SECT = [
   ['stat', 'Статистика', sv('<path d="M4 20.5h16"/><path d="M6.5 16.5v-5M12 16.5v-13M17.5 16.5V8" stroke-width="2.6"/>')],
   ['me', 'Профиль', SIGNS.user]
 ];
+// «Практика» (way.js) is not for everybody yet: its place in the menu comes only to a browser in which #way has been opened. On a phone
+// there are five places: the statistics give theirs away
+const wayOn = () => { if (!SECT.some(x => x[0] === 'way')) SECT.splice(2, 0, ['way', 'Практика', sv('<circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19h7.2a3.5 3.5 0 0 0 0-7H8.2a3.5 3.5 0 0 1 0-7h7.2"/>')]); }, barOf = () => SECT.filter(x => x[0] !== 'me' && (x[0] !== 'stat' || SECT.length < 7));
+if (store.get('wayon', false)) wayOn();
 const whenOf = at => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'Сегодня' : d === 1 ? 'Вчера' : fmtDate(at); };
 const minOf = n => `${n} ${nWord(n, 'минута', 'минуты', 'минут')}`;
 // the parts of a homework, as every screen calls them
@@ -223,11 +227,12 @@ const Cab = {
       ${wide ? '' : `<header class="cb-t"><button class="cb-z ${Lit.on}" type="button" data-act="cab" data-v="today" aria-label="${BRAND}, сегодня">${LOGO}</button><button class="cb-me" id="cb-me" type="button" data-act="cab" data-v="me" aria-label="Профиль">${Ava.html()}</button></header>`}
       <section class="cb-p ${Lit.on}" id="cb-p"><i class="en-p"></i><div class="cb-o" id="cb-o"><svg class="en-m" viewBox="32 28 128.5 114" aria-hidden="true"><path d="${MARK}"/></svg></div><div class="cb-q" id="cb-q"><h1 class="en-h" id="cb-h"></h1><p class="en-a" id="cb-a"></p></div><div class="cb-b" id="cb-b"></div></section>
       <main class="cb-m" id="cb-m"><div class="cb-w" id="cb-w"></div><div id="cb-main"></div></main>
-      ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${SECT.filter(x => x[0] !== 'me').map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
+      ${wide ? Dock.html() : `<nav class="cb-n" id="cb-nav" aria-label="Разделы"><i class="cb-l" aria-hidden="true"></i>${barOf().map(([id, x, ic]) => `<button type="button" data-act="cab" data-v="${id}">${ic}<span>${x}</span></button>`).join('')}</nav>`}
       <div class="veil fix" id="veil" hidden></div></div>`;
   },
   // live: the page comes with movement although nothing was here before it
   open(s = 'today', sub = '', live = false) {
+    if (s === 'way') return void openWay();
     // the statistics and the profile are files of their own: they are asked for ahead, and if one is not here yet, the open page waits for it
     if (s === 'stat' ? typeof Stats === 'undefined' : s === 'me' && typeof Me === 'undefined') { const go = () => this.open(s, sub, live), get = s === 'me' ? loadMe : loadStats; return void ($('.cab') ? get().then(go, () => { noNet(); if (!this.wide) this.here(pageOf(this.s).of || this.s); }) : openPart(get, go, s === 'me' ? 'me' : 'stats', s === 'me' ? 'Открываю профиль' : 'Собираю статистику')); }
     const first = !$('.cab'), lit = this.lit;
@@ -299,7 +304,7 @@ const Cab = {
     const w = b && b.closest && b.closest('#cb-nav,#cb-me,#cb-w');
     if (!w || b.hasAttribute('aria-current')) return this.open(s, sub);
     if (w.id !== 'cb-w') this.here(s); else for (const x of w.children) if (x === b) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
-    const go = this.next = () => { if (this.next === go && $('.cab')) this.open(s, sub); };
+    const go = this.next = () => { if (this.next === go && $('.cab,.wy')) this.open(s, sub); };
     requestAnimationFrame(() => setTimeout(go));
   },
   // which place of the bar is the open one
