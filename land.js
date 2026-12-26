@@ -352,17 +352,11 @@ const roadHTML = ({ wide }) => {
   const of = LV.map(l => { const w = wave(l, n, m), a = ROADS[l].length, b = sumOf(l); n += b; m += a; return `<li style="--n:${b}">${w}<b>${l}</b><span>${ROAD[l]}</span><small>${few(a, 'модуль', 'модуля', 'модулей')}, ${few(b, 'урок', 'урока', 'уроков')}</small></li>`; }).join('');
   return `<section class="ln-sec ln-road" id="road"><div class="ln-w"><header class="sh">${edges('h2', [[few(n, 'урок', 'урока', 'уроков') + '.'], ['От\u00a0нуля до\u00a0C1.', true]])}<p class="rv">${wide ? `${few(m, 'модуль', 'модуля', 'модулей')}: правила, темы из\u00a0жизни и\u00a0проверка в\u00a0конце. Знакомую тему можно сдать сразу и\u00a0идти дальше.` : 'Правила, темы из\u00a0жизни и\u00a0проверка в\u00a0конце'}</p></header><ol class="rd rv">${of}</ol></div></section>`;
 };
-// the price: what the first lesson gives, in four layers ("Step Layers" of smoothui, MIT), and beside it the lesson of the course
-function layers() {
-  const t = teacher(), d = DEMO.A2, inside = [
-    `<b>Hi! I’m ${t.name}.</b><span>And what’s your name?</span>`,
-    `<b>${d.rule.title.split(':')[0]}</b><span class="g">${d.table.rows.slice(0, 3).map(r => `<i>${r[0]}</i><i>${r[1]}</i>`).join('')}</span>`,
-    `<b>Can I help you?</b><span>Yes, I’m looking for…</span>`,
-    `<b>She <s>live</s> lives in Paris.</b><span>Разбор ошибок</span>`
-  ];
-  return `<figure class="lay rv" aria-hidden="true"><div>${FIRST.map((x, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><div class="ly-t">${inside[i]}</div></div></div>`).join('')}</div></figure>
+// the price: what the first lesson gives. Four things of the site stand in a ring that turns: in front the one that is told about, with a
+// line that is said at that moment
+const RING = [['chat', 'What’s your name?'], ['word', 'go → <u>went</u>'], ['food', 'Ready to order?'], ['level3', 'She <s>live</s> <u>lives</u>']];
+const layers = () => `<figure class="lay rv" aria-hidden="true"><i class="lay-o"></i>${RING.map(([k, say], i) => `<div class="ly" data-act="layer" data-v="${i}" data-p="${i}">${Thing.html(k)}<b lang="en">${say}</b></div>`).join('')}</figure>
     <ol class="ly-l">${FIRST.map(([a, b], i) => `<li><button data-act="layer" data-v="${i}"><b>${a}</b><span>${b}</span></button></li>`).join('')}</ol>`;
-}
 const macHTML = () => `<section class="ln-sec ln-mac" id="rest"><div class="ln-w"><div class="dv-mac" aria-hidden="true"><div class="mb">${[...LID.pics.keys(), 'g'].map(i => `<img alt="" class="${i === 'g' ? 'mg' : ''}" data-set="${i === 'g' ? '' : `img/mac-${i}s.webp?v=${VERSION} 1200w, `}img/mac-${i}.webp?v=${VERSION} ${i === 'g' ? 1200 : 2400}w" sizes="70vw" decoding="async">`).join('')}</div>${LID.sheets.map(([, n], i) => { const f = i === LID.sheets.length - 1, k = v => Math.round(v * LID.px * 10) / 10, size = `width:${k(LID.w - 2 * n)}px;height:${k(LID.h - 2 * n)}px;border-radius:${k(0.0118 - n)}px`; return f ? `<div class="ml mf" style="${size}"><canvas class="dv-i"></canvas><i class="mr"></i></div>` : `<i class="ml" style="${size}"></i>`; }).join('')}</div>
     <div class="rs"><header class="sh">${edges('h2', [['Между уроками'], ['всё уже собрано.', true]])}</header><ol class="rs-l rv">${REST.map(([, a, b], i) => `<li${i ? '' : ' class="on"'}><button data-act="rest" data-v="${i}" aria-pressed="${!i}"><b>${a}</b><span><span><i>${b}</i></span></span></button></li>`).join('')}</ol></div></div></section>`;
 // The teacher: only he himself, and nothing to choose. What he is like is heard in what he says, one thing after another, and his light
@@ -623,13 +617,13 @@ const Land = {
   // another page of the student on the screen of the laptop. They follow one another by themselves while it is looked at: the line under
   // the open one runs (land.css), and its end calls the next. The pointer over the list makes it wait, a press stops it for good
   room(i, hand) { this.roomAt = i % REST.length; i = this.roomAt; if (hand) $('.rs-l').classList.add('held'); document.querySelectorAll('.rs-l button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); document.querySelectorAll('.rs-l li').forEach((x, k) => x.classList.toggle('on', k === i)); if (this.lap) this.lap.room(REST[i][0]); },
-  // the layers change by themselves until the student touches them
+  // the ring turns by itself until the student touches them
   layers(i, hand) {
     const n = FIRST.length;
     clearTimeout(this.layT);
     if (hand) this.held = true;
     this.layer = i == null ? (this.layer + 1) % n : i;
-    document.querySelectorAll('.ly').forEach((x, k) => x.classList.toggle('on', k === this.layer));
+    document.querySelectorAll('.ly').forEach((x, k) => { x.dataset.p = (k - this.layer + n) % n; });
     document.querySelectorAll('.ly-l li').forEach((x, k) => { x.classList.toggle('on', k === this.layer); x.firstElementChild.setAttribute('aria-pressed', String(k === this.layer)); });
     if (!this.held && !calmMotion()) this.layT = setTimeout(() => { if (this.up) this.layers(); }, 3200);
   },
