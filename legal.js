@@ -169,7 +169,7 @@ const Legal = (() => {
       if (!this.el) return;
       if (this.over) return void history.back();
       try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
-      this.hide(); renderHome();
+      this.hide(); renderHome(true);
     },
     // the history has moved. true: that was about this layer, the page under it stays as it is
     back() {

@@ -215,7 +215,7 @@ const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)'
 const Cab = {
   s: '', wide: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false, k: 0,
   // each page is a screen of its own for the history of the browser
-  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report', test: 'score' },
+  as: { today: 'today', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report', test: 'score' },
   html() {
     const wide = this.wide = broad() || lying();
     this.flat = lying();
@@ -331,6 +331,7 @@ const Cab = {
     if (now !== true) { screenIn(this.as[s]); if (sub) this.note(sub); }
     app.classList.remove('in');
     this.s = s;
+    if (s === 'today') Wire.soon();
     this.top0(0, y0, c0);
     box.dataset.s = s;
     box.dataset.a = p.at || '';
@@ -1063,7 +1064,7 @@ function renewPage() {
 }
 document.addEventListener('news', renewPage);
 Object.assign(LAND, {
-  cab(b, v) { const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.tap(b, v, sub); },
+  cab(b, v) { if (S.screen === 'home' && Nav.meet()) return; const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.tap(b, v, sub); },
   row(b) { openRow(b.closest('.ro-r')); },
   'tk-at'(b) { Tasks.pick(b.closest('.ro-r').dataset.k); },
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },

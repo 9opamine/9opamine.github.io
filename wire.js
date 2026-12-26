@@ -169,14 +169,17 @@ const Wire = {
     }
     if (news) Acc.sync();
   },
+  // the student has come to the page of today: a lesson that was broken off is offered there
+  soon() { if (!this.asked && this.lt) { clearTimeout(this.lt); this.lt = setTimeout(() => this.lost(), 1200); } },
   // the lesson of a page that is gone: another tab may still be in it
   async lost() {
     const x = store.get('wl', null), wait = x ? 90000 - (Date.now() - x.t) : 0;
     if (!x || !Acc.s || S.L) return;
     // it can go on: the student decides. Without an answer it waits as long as the server does
     if (canGoOn(x.k)) {
-      if (!this.asked && S.screen === 'home' && $('#veil') && $('#veil').hidden && !await this.held(x.k.id) && !S.L) { this.asked = true; this.offer(x.k); }
-      return void setTimeout(() => this.lost(), 60000);
+      if (!this.asked && S.screen === 'today' && $('#veil') && $('#veil').hidden && !await this.held(x.k.id) && !S.L) { this.asked = true; this.offer(x.k); }
+      clearTimeout(this.lt);
+      return void (this.lt = setTimeout(() => this.lost(), 60000));
     }
     if (wait > 0) return void setTimeout(() => this.lost(), wait + 1000);
     store.set('wl', null);

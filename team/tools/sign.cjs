@@ -9,7 +9,7 @@ let ok = 0, bad = 0, n = 0; const T = (m, v, x = '') => { v ? ok++ : bad++; if (
   const shot = async m => { if (!FAST) await p.screenshot({ path: `v/sg-${w}x${h}${theme[0]}-${String(++n).padStart(2, '0')}-${m}.png` }); };
   const key = async s => { for (const c of s) { await p.keyboard.type(c); await sleep(FAST ? 8 : 45); } }, tap = async s => t ? p.tap(s) : p.click(s), hint = () => p.$eval('#ent-s', x => x.textContent.replace(/\u00a0/g, ' ')), head = () => p.$eval('#ent-h', x => [...x.querySelectorAll('.sx:not(.go)')].map(e => e.textContent).join(' ').replace(/[\u00a0\s]+/g, ' ').trim());
   const code = async () => { await p.waitForSelector('.ent-n', { timeout: 9000 }); return p.$eval('.ent-n', x => x.dataset.v); };
-  const inside = () => p.waitForFunction(() => S.screen === 'home' && document.querySelector('.cab') && inside(), null, { timeout: 12000 });
+  const inside = () => p.waitForFunction(() => S.screen === 'today' && document.querySelector('.cab') && inside(), null, { timeout: 12000 });
   const fill = async (m, x) => { await tap('#ent-x'); await p.fill('#ent-x', ''); await key(m); await tap('#ent-p'); await p.fill('#ent-p', ''); await key(x); };
   if (/new/.test(what)) {
     await p.evaluate(() => ACT.enter(null, 'new')); await p.waitForSelector('#ent-p', { timeout: 9000 }); await sleep(1500); await shot('new');

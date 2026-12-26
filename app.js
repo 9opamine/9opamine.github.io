@@ -89,7 +89,7 @@ const openEnter = (o = {}) => openPart(loadEnter, () => Enter.open(() => o.hand 
 function openOwner() {
   const mine = !!store.get('num', 0), yes = r => !r.err || r.err === 'confirm'; let r;
   if (!mine) renderHome();
-  openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) { store.set('mine', true); await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); } }, () => yes(r) ? (mine || S.screen === 'home') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
+  openPart(async () => { r = await Acc.call('numbers', { days: Math.max(30, 2 * store.get('num', 30)) }); if (yes(r)) { store.set('mine', true); await Promise.all([loadStyle('owner.css'), loadScript('owner.js')]); } }, () => yes(r) ? (mine || S.screen === 'today') && Owner.open(r) : mine && renderHome(), 'owner', 'Открываю цифры', mine ? 160 : 2e9);
 }
 // what is kept, how the school works, a letter to it: a layer over the page that is open. The links to it are plain ones: #privacy,
 // #terms, #contact. The letter takes its field and its words about errors from the way in
@@ -446,7 +446,5 @@ else if (!S.screen) {
   let note = '';
   try { note = sessionStorage.getItem('note') || ''; sessionStorage.removeItem('note'); } catch {}
   if (note && !inside() && !location.hash.startsWith('#in=')) openEnter({ mode: 'in', note });
-  // the talk after the registration was broken off: it goes on from the same question
-  else if (inside() && !S.met && !S.history.some(h => !h.trial) && /^(#login)?$/.test(location.hash)) loadEnter().then(() => Enter.open(() => Enter.meet()), () => Nav.route());
   else Nav.route();
 }

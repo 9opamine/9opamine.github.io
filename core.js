@@ -189,7 +189,7 @@ const keepCard = (c, gone, back) => {
 // results: "back" never returns into a lesson that is over, but it does return to what came out of it
 const Nav = {
   // the results have an address of their own for every lesson
-  paths: { home: '', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', gauge: '#level', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner', about: '#about' },
+  paths: { home: '', today: '#today', gate: '#start', call: '#lesson', get report() { const r = typeof Recap !== 'undefined' && Recap.rep; return '#report' + (r ? '/' + r.at.toString(36) : ''); }, homework: '#homework', plan: '#plan', tasks: '#tasks', words: '#words', again: '#again', test: '#test', theory: '#theory', gauge: '#level', score: '#score', stats: '#stats', me: '#profile', enter: '#login', guard: '#guard', owner: '#owner' },
   at(name) {
     const h = this.paths[name], from = S.screen;
     if (PREVIEW || h == null || !from || location.hash === h || (h === '' && !location.hash) || (h && location.hash.startsWith(h + '/'))) return;
@@ -205,9 +205,18 @@ const Nav = {
     setTimeout(() => { if (this.way === k && S.screen === from) other(); }, 500);
     history.back();
   },
+  // the address is corrected without a new place in the history
+  put(name) { const h = this.paths[name]; if (!PREVIEW && location.hash !== h) try { history.replaceState({ s: name, p: (history.state || {}).p }, '', location.pathname + location.search + h); } catch {} },
+  // the talk after the registration was broken off: it goes on from the same question
+  meet() { return inside() && !S.met && !S.history.some(h => !h.trial) && (loadEnter().then(() => Enter.open(() => Enter.meet()), () => Cab.open('today')), true); },
+  // the first page of the student, at whatever address it was asked for
+  today() { this.put('today'); if (!this.meet()) Cab.open('today'); },
+  // The bare address and the names of its parts are the main page, for everybody. A student has pages of their own behind "#"
   route() {
     const h = location.hash;
-    if (h === '#start') return inside() ? nextLesson() === TRIAL ? Gate.open() : Cab.open('today') : void openEnter({ mode: 'new' });
+    if (h === '#about') this.put('home');
+    if (!h || h === '#about' || SECS.some(([id]) => '#' + id === h)) return renderHome(true);
+    if (h === '#start') return inside() ? nextLesson() === TRIAL ? Gate.open() : this.today() : void openEnter({ mode: 'new' });
     if (h === '#homework') return openHomework();
     const r = S.history.length && /^#report(?:\/(\w+)(?:\/(\w+))?)?$/.exec(h);
     if (r) { const rep = r[1] ? S.history.find(x => x.at.toString(36) === r[1]) : S.history[0]; return void (rep ? openReport(rep, false, r[2]) : Cab.open('plan', 'done')); }
@@ -221,12 +230,13 @@ const Nav = {
     // a check that has been left goes on; a practice, and what came out of a test, stay in the past
     if (h === '#test' && inside() && halfTest((store.get('quiz', null) || {}).key)) return openQuiz(store.get('quiz', null).key);
     if (/^#(?:test|score|theory)$/.test(h) && inside()) return Cab.open('plan');
-    if (h === '#about' && inside()) return renderHome(true);
     // how fast the main page is on this device, for a picture of the screen (fps.js)
     if (h === '#fps') { if (!inside()) renderHome(true); return void loadScript('fps.js').catch(() => {}); }
     const m = inside() && /^#(plan|tasks|words|again|stats|profile|settings)(?:\/([\w-]+))?$/.exec(h);
     if (m) Cab.open({ plan: 'plan', tasks: 'work', words: 'words', again: 'words', stats: 'stat' }[m[1]] || 'me', m[2] || (m[1] === 'words' && Cab.s === 'words' ? 'topics' : ''));
-    else renderHome();
+    else if (inside()) this.today();
+    // a page of a student, and nobody is in
+    else { this.put('home'); renderHome(); }
   }
 };
 window.addEventListener('popstate', () => {
@@ -237,9 +247,9 @@ window.addEventListener('popstate', () => {
   if (typeof Legal !== 'undefined' && Legal.back()) return;
   Nav.route();
 });
-// the pages of a student have one frame; without it "home" is the main page
-const CABS = ['home', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score'];
-function screenIn(name) { Eco.take(); if (name !== 'call') Eco.look(); Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); if (S.screen === 'gauge' && name !== 'gauge') Gauge.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(!['about', 'home'].includes(name) || inside() && name === 'home'); }
+// the pages of a student have one frame; "home" is the main page
+const CABS = ['today', 'plan', 'tasks', 'words', 'stats', 'me', 'report', 'score'];
+function screenIn(name) { Eco.take(); if (name !== 'call') Eco.look(); Voices.stop(); Nav.at(name); if (typeof Enter !== 'undefined' && ['enter', 'guard'].includes(S.screen) && name !== S.screen) Enter.stop(); if (S.screen === 'gate' && name !== 'gate') Gate.close(); for (const c of document.querySelectorAll('.conf')) c.remove(); if (!CABS.includes(name)) landStop(); if (S.screen === 'homework' && name !== 'homework') workStop(); if (S.screen === 'again' && name !== 'again') againStop(); if (S.screen === 'test' && name !== 'test') quizStop(); if (S.screen === 'theory' && name !== 'theory') Primer.stop(); if (S.screen === 'gauge' && name !== 'gauge') Gauge.stop(); app.classList.toggle('in', S.screen !== name && !calmMotion()); S.screen = name; Theme.put(); placeBy(name !== 'home'); }
 // a page of the site knows itself where it opens (the plan at the coming lesson); only the main page comes back where it was left
 function placeBy(own) { try { history.scrollRestoration = own || Fresh.on ? 'manual' : 'auto'; } catch {} }
 // The page was loaded anew by the button of the browser: it begins at its beginning, not where it was left

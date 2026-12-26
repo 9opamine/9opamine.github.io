@@ -6,7 +6,7 @@ const m = /^(\d+)x(\d+)(t?)$/.exec(process.argv[2]), th = process.argv[3], [w, h
   const b = await launch(), ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch, colorScheme: th, deviceScaleFactor: 1 }), p = await ctx.newPage();
   p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1]));
   await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, trial: true, level: 'A2', name: 'Саша', goal: 'w', aim: 'talk', age: 29, likes: ['film'], teacher: 'emma', met: true, dict: [], history: [] }));
-  await p.goto('https://9opamine.github.io/'); await p.waitForFunction(() => typeof Late === 'undefined' || Late.here, null, { timeout: 15000 }); await p.waitForSelector('.cab', { timeout: 9000 });
+  await p.goto('https://9opamine.github.io/#today'); await p.waitForFunction(() => typeof Late === 'undefined' || Late.here, null, { timeout: 15000 }); await p.waitForSelector('.cab', { timeout: 9000 });
   await p.evaluate(T => { S.history = [{ at: Date.now() - 864e5, key: 'A2.past', title: 'Past Simple', level: 'A2', min: 50, sec: 3000, teacher: 'emma', words: [], mistakes: [], right: 9, total: 11, log: [], hwk: { v: 2, at: Date.now(), tasks: T, st: {}, hard: [], doubt: [] } }]; return loadStudy().then(() => openWork(S.history[0])); }, TASKS);
   await sleep(1100);
   const W = '.hw-w:not(.hw-old) ', q = i => W + `.hq[data-i="${i}"] `, shot = n => p.screenshot({ path: `v/wh-${w}-${n}.png` });

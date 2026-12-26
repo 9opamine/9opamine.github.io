@@ -35,7 +35,7 @@ const rep = { at: Date.now(), key: 'trial', title: 'Пробный урок', tr
   T('level and answers are on the server', got.some(x => x[1] === 'goal' && x[2] === 'w') && got.some(x => x[1] === 'met' && x[2] === true), got.slice(0, 20));
   console.log('  on the server:', [...new Set(got.map(x => x[0]))].join(' '), '| level', JSON.stringify((got.find(x => x[1] === 'level') || [])[2]));
   await p.reload(); await p.waitForFunction(() => document.querySelector('.cab'), null, { timeout: 12000 }); await sleep(1500);
-  T('the next visit opens the first page', await ev(() => S.screen === 'home' && !document.querySelector('.ent')));
+  T('a reload opens the page of today', await ev(() => S.screen === 'today' && !document.querySelector('.ent')));
   console.log(size, theme, 'page errors', errs.length, errs.slice(0, 3), '| ok', ok, 'bad', bad);
   await b.close(); await srv.mf.dispose();
 })().catch(e => { console.error(String(e).slice(0, 700)); process.exit(1); });

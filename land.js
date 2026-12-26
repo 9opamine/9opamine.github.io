@@ -692,11 +692,11 @@ const Land = {
   }
 };
 const landStop = () => { Land.close(); if (typeof Cab !== 'undefined') Cab.close(); };
-// about: a student who is in looks at the page of the school. first: the first screen is drawn at once, the rest of the page a frame later
+// about: the main page itself; without it a student who is in goes to the page of today. first: the first screen is drawn at once, the rest of the page a frame later
 function renderHome(about = false, first = false) {
   if (inside() && about !== true) return Cab.open();
   landStop();
-  screenIn(inside() ? 'about' : 'home');
+  screenIn('home');
   document.title = `${BRAND} — персональные уроки английского голосом`;
   // From the thing itself to its price: a lesson, who gives it, who we are, where it leads, what is between the lessons, and only
   // then we beside the others. Two parts that move with the page never follow each other
@@ -704,7 +704,6 @@ function renderHome(about = false, first = false) {
   app.innerHTML = `<div class="screen land" style="${tv(teacher())}">${navHTML(h)}<main>${tourHTML(h)}${first ? '' : more()}</main>${first ? '' : footHTML(h)}<div class="veil fix" id="veil" hidden></div></div>`;
   const live = () => {
     Land.open(h);
-    if (h.acc) prepPack(nextLesson());
   };
   tidy(app);
   Theme.put();

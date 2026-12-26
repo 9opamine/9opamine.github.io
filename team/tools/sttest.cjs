@@ -7,7 +7,7 @@ let ok = 0, bad = 0; const is = (c, t, x = '') => { if (c) ok++; else { bad++; c
   const b = await launch(), errs = [], ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch }), p = await ctx.newPage();
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|GPU/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   await p.addInitScript(o => { if (!localStorage.getItem('live.trial')) for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: 'light', trial: true, level: 'A2', name: 'Саша', aim: 'talk', teacher: 'emma', history: [], dict: [] }));
-  await p.goto('https://9opamine.github.io/'); await p.waitForSelector('.cab.gl', { timeout: 15000 });
+  await p.goto('https://9opamine.github.io/#today'); await p.waitForSelector('.cab.gl', { timeout: 15000 });
   await p.evaluate(`${J}; Object.assign(S, journal(Date.now(), topicOf)); S.history = S.past.slice(0, 5).map(x => ({ at: x.at, key: x.key, title: x.t, level: x.lv, min: 48, homework: 'x', teacher: 'emma', words: [], notes: [], log: [], mistakes: [{ said: 'He is teacher', correct: 'He is a teacher.' }] })); save();`);
   const hit = s => touch ? p.tap(s) : p.click(s), n = s => p.evaluate(s => document.querySelectorAll(s).length, s), text = s => p.evaluate(s => (document.querySelector(s) || {}).textContent || '', s);
   // by the menu

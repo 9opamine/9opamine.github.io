@@ -1,7 +1,6 @@
 'use strict';
 // The first page needs a fifth of the site, so it does not wait for the rest. What is marked "late" in index.html comes right after
-// it has been drawn, in the order in which it stands there. Who is in an account, and who comes to a page with an address of its own,
-// needs all of it: then nothing is drawn before it is here.
+// it has been drawn, in the order in which it stands there. Who comes to a page with an address of its own needs all of it: then nothing is drawn before it is here.
 const Late = {
   p: null, here: false, took: 0,
   all: new Promise(ok => { document.addEventListener('late', ok, { once: true }); }),
@@ -27,7 +26,7 @@ const Late = {
   if (sign) new MutationObserver((l, o) => { if (app.firstChild) { o.disconnect(); sign.remove(); } }).observe(app, { childList: true });
   let note = '';
   try { note = sessionStorage.getItem('note'); } catch {}
-  const plain = !PREVIEW && !inside() && !note && (!location.hash || SECS.some(([id]) => '#' + id === location.hash)), go = () => Late.load().catch(() => setTimeout(go, 3000));
+  const plain = !PREVIEW && (!note || inside()) && (/^(?:#about)?$/.test(location.hash) || SECS.some(([id]) => '#' + id === location.hash)), go = () => Late.load().catch(() => setTimeout(go, 3000));
   if (!plain) return void go();
   // Until the rest is here a press is answered by what the first page can do itself; what it cannot do waits for the rest
   document.addEventListener('click', e => {
@@ -39,7 +38,8 @@ const Late = {
     if (act === 'theme') Theme.flip(b); else if (LAND[act] && act !== 'shift') LAND[act](b, v, e); else { b.classList.add('wait'); Late.load().then(() => { b.classList.remove('wait'); if (b.isConnected) b.click(); }, () => b.classList.remove('wait')); }
   });
   // who comes back to the page, comes back to the place, so all of it has to be here at once
-  renderHome(false, !location.hash && Fresh.way !== 'back_forward');
+  if (location.hash === '#about') Nav.put('home');
+  renderHome(true, !location.hash && Fresh.way !== 'back_forward');
   // the pictures of the first screen go through the same thin pipe, so they are let through before the rest
   const pics = [...document.querySelectorAll('.dv-phone img')].map(x => x.decode().catch(() => {}));
   Promise.race([Promise.all(pics), new Promise(ok => setTimeout(ok, 1500))]).then(go);
