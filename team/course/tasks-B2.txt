@@ -472,12 +472,12 @@ He has taught there ever [since|from|after that].=С тех пор он там �
 Her early life is [less well known|less good known|little well known].=Её ранние годы известны меньше.
 @fut-hear
 ! Will – уверен, is likely to – вероятно, may well – вполне возможно. Отмечай это в заметках.
-Cities will have doubled in size [by|until|till] 2060.=К 2060 году города вырастут вдвое.
+Some cities will have doubled in size [by|until|till] 2060.=К 2060 году некоторые города вырастут вдвое.
 Trees are likely [to become|become|becoming] as important as pipes.=Деревья, вероятно, станут так же важны, как трубы.
 Some of them [may well|may good|can well to] live alone.=Вполне возможно, что некоторые из них будут жить одни.
 There's very little [doubt|doubtful|question of] about it.=В этом почти нет сомнений.
 I wouldn't [bet|bat|beat] my house on it.=Дом на это не поставлю.
-[Two thirds|Two third|The two of third] of us will live in cities.=Две трети из нас будут жить в городах.
+[Two thirds|Two third|The two of third] of us will live in towns or cities.=Две трети из нас будут жить в городах.
 A bench might [turn out|turn over|turn off] to be the cheapest medicine.=Скамейка может оказаться самым дешёвым лекарством.
 My main [point|dot|sense] is that ordinary things matter.=Главная мысль: важны обычные вещи.
 @dilemma-hear
@@ -527,7 +527,7 @@ You haven't [answered|answered to|answered on] my question.=Вы не ответ
 It's not [as simple as that|so simple that|as simple like that].=Всё не так просто.
 Let me just [finish|to finish|finishing].=Дайте мне закончить.
 It would [cost|cost to|be cost] a fifth of that.=Это стоило бы в пять раз меньше.
-I'll take that [as|like|for being] a maybe.=Считаю это за «может быть».
+I'll take that [as|like|for being] a maybe.=Приму это как «может быть».
 [Nobody should|Nobody shouldn't|Should nobody] have to walk home at night.=Никто не должен ходить домой пешком по ночам.
 He keeps [avoiding|to avoid|avoid] the question.=Он всё время уходит от вопроса.
 @film-hear

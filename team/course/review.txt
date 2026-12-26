@@ -48,7 +48,7 @@ s Человек из прошлого: друг детства или учит�
 = Кто был твоим лучшим другом в школе?
 x Гость всё перепутал|So you go to the sea every day, right?
 = Значит, ты каждый день ездишь на море, да?
-f What was the best day of your last month?
+f What was your best day last month?
 = Какой день прошлого месяца был лучшим?
 
 @A1.rev4

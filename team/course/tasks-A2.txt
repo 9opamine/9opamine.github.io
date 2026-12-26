@@ -101,7 +101,7 @@ I'm tired. I want to go [home|to home|to the home].=У меня нет сил. �
 @reviews
 ! Location – место, где стоит отель. Tiny – очень маленький, friendly staff – приветливые работники.
 Great [location|local|vocation]: the beach is two minutes away!=Отличное место: до пляжа две минуты!
-The room was [tiny|huge|wide]. There was no place for our bags.=Номер был крошечный. Для сумок не было места.
+The room was [tiny|huge|wide]. There was no space for our bags.=Номер был крошечный. Для сумок не было места.
 The staff were friendly [and|but|or] very helpful.=Работники были приветливые и всегда помогали.
 The hotel is near the station, [but|so|because] it's quiet at night.=Отель рядом с вокзалом, но ночью там тихо.
 It was dirty and noisy. We [didn't like|liked|don't like] it at all.=Было грязно и шумно. Нам совсем не понравилось.
@@ -220,7 +220,7 @@ Keep it in a cool place, for example, in the [fridge|oven|sun].=Храните �
 Are you allergic [to|on|for] any medicine?=У вас есть аллергия на лекарства?
 @life-hear
 ! Has lived – живёт до сих пор. Since – с какого момента, for – сколько времени.
-She has worked here [since|for|from] 2015.=Она работает здесь с 2015 года.
+She has taught here [since|for|from] 2015.=Она преподаёт здесь с 2015 года.
 They've lived in this house [for|since|during] ten years.=Они живут в этом доме десять лет.
 He [moved|has moved|moves] to London in 2010.=Он переехал в Лондон в 2010 году.
 How long [have you known|do you know|are you knowing] each other?=Сколько лет вы знакомы?
@@ -252,7 +252,7 @@ He has already [gone|went|go] to bed.=Он уже лёг спать.
 ! Must not – нельзя, don't have to – не обязательно. In advance – заранее, up to – не больше.
 You must not [smoke|to smoke|smoking] in the building.=В здании нельзя курить.
 Guests [must|must to|are must] leave before eleven.=Гости должны уйти до одиннадцати.
-Pets are not [allowed|allow|allowing] here.=С животными сюда нельзя.
+Children under twelve are not [allowed|allow|allowing] in the pool alone.=Детям до двенадцати лет нельзя в бассейн без взрослых.
 You can stay for up [to|for|at] three days.=Можно остаться не больше чем на три дня.
 Please book the room in [advance|before|early], not on the same day.=Комнату бронируйте заранее, а не в тот же день.
 Office workers must [wear|dress|wearing] a badge on their jacket.=Сотрудники офиса должны носить бейдж на пиджаке.
@@ -341,7 +341,7 @@ She can't come [because|because of|that's why] she's ill.=Она не сможе
 @snd-link
 ! Согласный в конце сливается с гласным в начале: turn it off звучит как одно слово. It и them стоят внутри.
 The TV is too loud. Turn [it off|off it|of it], please.=Телевизор слишком громкий. Выключи его, пожалуйста.
-What time do you get [up|on|of]?=Во сколько ты встаёшь?
+When do they usually wake [up|on|of]?=Когда они обычно просыпаются?
 Would you like [an apple|a napple|an apples]?=Хочешь яблоко?
 Your coat is on the floor. Pick [it up|up it|it on], please.=Твоё пальто на полу. Подними его, пожалуйста.
 It's hot in here. Take your jacket [off|of|on].=Здесь жарко. Сними куртку.
@@ -373,7 +373,7 @@ He wants to [lose|miss|lost] weight.=Он хочет похудеть.
 This factory was [built|builded|build] in 1910.=Эту фабрику построили в 1910 году.
 There [used to be|used be|use to be] a big park here.=Раньше здесь был большой парк.
 You [mustn't|don't have to|haven't] park here. It's not allowed.=Здесь нельзя парковаться. Это запрещено.
-It's free. You [don't have to|mustn't|haven't to] pay.=Это бесплатно. Платить не нужно.
+Tomorrow is a holiday. You [don't have to|mustn't|haven't to] get up early.=Завтра выходной. Рано вставать не нужно.
 The woman [who|which|what] works here is very kind.=Женщина, которая здесь работает, очень добрая.
 I enjoy [walking|to walk|walk] in the old town.=Мне нравится гулять по старому городу.
 We decided [to stay|staying|stay] one more day.=Мы решили остаться ещё на день.
@@ -450,7 +450,7 @@ He [promised|promise|promising] to come back, and he did.=Он обещал ве
 I've read half [of|from|off] the book, and I love it.=Половина книги уже позади, и она мне очень нравится.
 @dialog2
 ! I see what you mean, but… – вежливое несогласие. I don't agree, без am.
-[We don't agree|We're not agree|We not agree] with you.=Мы с тобой не согласны.
+[They don't agree|They're not agree|They not agree] about the money.=Они не согласны друг с другом насчёт денег.
 I see what you [mean|means|meaning], but it's too expensive.=Понимаю, о чём ты, но это слишком дорого.
 You're [right|have right|the right]. Let's stay at home.=Вы правы. Давайте останемся дома.
 In my [opinion|think|mind of], the book is better than the film.=По-моему, книга лучше фильма.
@@ -471,7 +471,7 @@ She thanked the man and [gave him|gave to him|give him] some money.=Она по�
 @rev-d
 ! Повтори своё слабое место вслух в трёх новых предложениях о своей жизни.
 Let's go [over|under|out] this rule one more time.=Давай пройдёмся по этому правилу ещё раз.
-I look forward to [seeing|see|saw] you.=Жду нашей встречи.
+She's looking forward to [going|go|went] home.=Ей не терпится домой.
 He asked me where [I lived|did I live|do I live].=Он спросил, где я живу.
 My sister is good [at|in|on] maths.=Моя сестра хорошо знает математику.
 There isn't [enough|too|many] milk for everybody.=Молока на всех не хватит.

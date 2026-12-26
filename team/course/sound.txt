@@ -56,7 +56,7 @@ y My SISter READS a LOT.=Моя сестра много читает.
 y The SHOP CLOses at SIX.=Магазин закрывается в шесть.
 y He WAshes his CAR on SUNdays.=По воскресеньям он моет машину.
 y Tom WORKS at NIGHT and SLEEPS in the DAY.=Том работает ночью, а днём спит.
-z Anna works in a café. She opens the door at seven, makes coffee and washes the cups. She closes at four, goes home and watches TV. Her cat eats, sleeps and plays.
+z Anna works in a café. She opens the door at seven, makes coffee and washes the cups. She closes the café at four, goes home and watches TV. Her cat eats, sleeps and plays.
 x Эстафета: Рэй говорит о себе, ты повторяешь о нём со словом Ray|I watch films. Now you: Ray…=Я смотрю фильмы. Теперь ты: Рэй…
 
 @A1.snd-can
@@ -76,7 +76,7 @@ u We can't stay for dinner.|Are they staying? [no|yes|only for coffee]
 u Tom can drive.|Can you ask Tom to drive? [yes|no|only his brother]
 u You can't park here.|What do you do with the car? [go to another place|leave it here|leave it here for an hour]
 u She can hear you.|Is it OK to speak quietly? [yes, she hears you|no, she hears nothing|no, she isn't there]
-u I can't see the bus.|Is the bus there? [The person doesn't see it.|The person sees it.|The person is on the bus.]
+u I can't see the bus.|What does the person say? [The bus isn't in sight.|The bus is in sight.|The bus is full.]
 y I can COME, but I CAN'T STAY.=Прийти получится, остаться – нет.
 y She can COOK, but she CAN'T SING.=Готовить она умеет, а петь нет.
 y Can you HELP me? – YES, I CAN.=Поможешь? – Да.
@@ -134,7 +134,7 @@ u We were at the station and it was raining.|What was the weather like? [wet|sun
 u She wasn't angry.|How did she feel? [not angry|very angry|angrier than before]
 y What were they DOing? – They were SLEEPing.=Что они делали? – Спали.
 y He was COOKing when we CALLED.=Он готовил, когда мы позвонили.
-y Did you SEE that?=Вы это видели?
+y Did you HEAR that?=Тебе было слышно?
 y Was it COLD? – YES, it WAS.=Было холодно? – Да.
 y We were TIRED and HUNgry.=Мы устали и проголодались.
 y It was RAINing, so we STAYED at HOME.=Шёл дождь, и мы остались дома.
@@ -145,7 +145,7 @@ x Одну и ту же фразу сказать шёпотом, как сек�
 g Самый частый звук английского – почти не звук
 r /ə/ – короткий ленивый звук, похож на последний гласный в слове «комната»: рот расслаблен
 r Он живёт в слабых слогах: teacher, about, banana, и в маленьких словах: a, the, to, than, of
-r Сначала найди ударный слог: он чёткий и длинный. Остальные можно не выговаривать
+r Сначала найди ударный слог: он чёткий и длинный. Остальные звучат слабо, но не пропадают
 p teach /tiːtʃ/|teacher /ˈtiːtʃə/
 p photo /ˈfəʊtəʊ/|photographer /fəˈtɒɡrəfə/
 p than: чётко /ðæn/|than: в речи /ðən/
@@ -188,7 +188,7 @@ u I'll call you.|When? [later, in the future|every day|yesterday]
 u She's gone to the bank.|Where is she? [at the bank or on her way|here|She's already back.]
 y I've LOST my KEYS!=Ключи пропали!
 y He's EATen ALL the CAKE!=Он съел весь торт!
-y We've JUST aRRIVED.=Мы только что приехали.
+y We've JUST arRIVED.=Мы только что приехали.
 y She WON'T TELL us.=Она нам не скажет.
 y I'll DO it toMOrrow.=Сделаю это завтра.
 y They HAVEn't PAID yet.=Они ещё не заплатили.
@@ -208,7 +208,7 @@ p see it: по словам /siː ɪt/|see it: слитно /ˈsiː jɪt/
 p next day: по словам /nekst deɪ/|next day: слитно /neks ˈdeɪ/
 u Turn it off, please.|How many words do you hear? [four|three|two]
 u I'd like an ice cream.|What does the person want? [something cold and sweet|a nice dream|a hot drink]
-u Pick it up at eight.|What time? [at 8|at 18|at 80]
+u Pick it up at eight.|What time? [at 8|at 10|at 6]
 u We're going out at ten.|Will they be at home at half past ten? [no|yes|They're at home all evening.]
 u Call us next Tuesday.|Which day? [Tuesday|Thursday|today]
 u Put it on.|How many words do you hear? [three|two|one]
@@ -218,7 +218,7 @@ y I GET up at EIGHT.=Я встаю в восемь.
 y LET'S go OUT toNIGHT.=Давай сходим куда-нибудь вечером.
 y An APple and an Orange, please.=Яблоко и апельсин, пожалуйста.
 y See you NEXT WEEK.=До встречи на следующей неделе.
-z Hi, it's Emma. I'm out at a meeting, but I'll be in at eight. The oven's on, so turn it off at a quarter to six. Take it out, eat it all, and leave a bit for our uncle. Bye!
+z Hi, it's Emma. I'm out at a meeting, but I'll be in at eight. There's a pie in the oven, so turn it off at a quarter to six. Take it out, eat as much as you like, and leave a bit for our uncle. Bye!
 x Рэй диктует сообщение в обычном темпе, ты повторяешь смысл и точные слова|Write this down: put it on at eight and take it off at ten.=Запиши: надень это в восемь и сними в десять.
 
 @B1.snd-stress
@@ -245,7 +245,7 @@ y The MEEting's been MOVED to THURSday.=Встречу перенесли на �
 y I DON'T KNOW what to SAY.=Не знаю, что сказать.
 y We've been LIving here for TEN YEARS.=Мы живём здесь десять лет.
 y They're reCORding a new REcord.=Они записывают новую пластинку.
-z I've been waiting for the results since Monday. My boss says they'll be ready by the end of the week. She's said that for a month. I've started learning photography while I wait, and I've taken four hundred photographs of the same door.
+z I've been waiting for the results since Monday. My boss says they'll be ready by the end of the week. She's been saying that for a month. I've started learning photography while I wait, and I've taken four hundred photographs of the same door.
 x Одна новость трижды: как хорошая, как плохая и как невероятная|Our boss has bought an elephant. Tell me that as good news.=Наш начальник купил слона. Расскажи это как хорошую новость.
 
 @B1.snd-phr
@@ -320,12 +320,12 @@ u Did you tell her?|Who is the question about? [a woman|a man|a group of people]
 u We could have taken a taxi.|Did they take a taxi? [no|yes|They're in it now.]
 y I should have ASKED her for some HELP.=Надо было попросить её о помощи.
 y There were a LOT of PEOple at the STAtion.=На вокзале было много народу.
-y You must have been TIRED.=Вы, наверное, устали.
+y It must have been HARD.=Наверное, было тяжело.
 y GIVE him a CHANCE.=Дайте ему шанс.
-y I can do it FOR them.=Я могу сделать это за них.
+y I've LEFT it for them.=Это оставлено для них.
 y He could have TOLD us.=Мог бы и сказать нам.
 z I should have called her at the weekend. She must have been waiting for a lot of news, and I had plenty of it. I could have told her about the job, the flat and the parrot. Instead I sent her a photo of a sandwich.
-x Диктант: Рэй говорит в живом темпе, потом меняетесь ролями|Ready? One time only: they should have told him at the start.=Готовы? Только один раз: им надо было сказать ему в самом начале.
+x Диктант: Рэй говорит в живом темпе, потом меняетесь ролями|Ready? One time only: they should have told him at the start.=Начали? Только один раз: им надо было сказать ему в самом начале.
 
 @B2.snd-prom
 g Самый плохой официант в городе. Поправляй каждую ошибку только голосом
@@ -333,7 +333,7 @@ r Обычно сильнее всего последнее важное сло�
 r Поправка: сильным становится верное слово, всё после него идёт низко и ровно
 r Старое, уже названное слово звучит слабо: I don't LIKE tea, а не I don't like TEA, если о чае уже говорили
 r Громче – это не вся фраза, а один слог: выше, длиннее и чуть громче
-p I ordered TEA: а не кофе|I ORdered tea: а не просто думал о нём
+p I ordered TEA: а не кофе|I ORdered tea: а не просто хотелось чаю
 p SHE paid for it: а не кто-то другой|She PAID for it: это не подарок
 p I didn't say he STOLE it: он сделал с этим что-то другое|I didn't say HE stole it: это был кто-то другой
 p It's on the SEcond floor: не на первом|It's on the second FLOOR: просто сообщаю, где
@@ -350,7 +350,7 @@ y I said FIFteen, not FIFty.=Было сказано пятнадцать, а н
 y I don't MIND rain. I LOVE rain.=Дождь мне не то что не мешает: дождь – это прекрасно.
 y It's not WHAT she said, it's HOW she said it.=Дело не в том, что она сказала, а в том, как.
 y He DOES know. He just won't SAY so.=Он знает. Просто не говорит.
-z – One coffee and one fish soup. – No, two coffees. – Two fish soups. – Two coffees. And tomato soup. – Two tomato soups. – One tomato soup! – For the lady? – For me. – And the fish? – There is no fish. – We've plenty of fish, sir. – I don't want it! – I'll bring you a small one.
+z – One coffee and one onion pie. – No, two coffees. – Two onion pies. – Two coffees. And tomato soup. – Two tomato soups. – One tomato soup! – For the lady? – For me. – And the pie? – There is no pie. – We've plenty of pie, sir. – I don't want it! – I'll bring you a small one.
 x Рэй – официант и всё путает; поправляй ударением, не повышая голос|Here you are: a cold tea for the gentleman and a hot beer for the lady!=Прошу: холодный чай для господина и горячее пиво для дамы!
 
 @B2.snd-chunk
@@ -400,10 +400,10 @@ y Did you CALL her last NIGHT?=Вы звонили ей вчера вечеро�
 y See you NEXT WEEK, then.=Тогда до следующей недели.
 y WOULD you MIND if I sat HERE?=Не возражаете, если я сяду здесь?
 y I must've LEFT it at the LAST STOP.=Должно быть, это осталось на последней остановке.
-y DIDn't you SEE the RED LIGHT?=Вы что, не видели красный свет?
+y DIDn't you SEE the RED LIGHT?=Тебе что, не видно красный свет?
 y He asked me to HOLD his SANDwich.=Он попросил меня подержать его сэндвич.
 z – Did you phone the landlord last night? – I asked him to call back. – And didn't he? – He did, but I must've missed it. I was holding ten bags. – Would you mind trying again? – Next week, perhaps. – It's the roof, Sam. I can see the moon from my bed.
-x Повторяй диалог вслед за Рэем с отставанием в полсекунды|Stay half a second behind me. Ready? Did you phone the landlord last night?=Держись на полсекунды позади меня. Готовы? Ты звонил хозяину вчера вечером?
+x Повторяй диалог вслед за Рэем с отставанием в полсекунды|Stay half a second behind me. Ready? Did you phone the landlord last night?=Держись на полсекунды позади меня. Начали? Хозяину вчера вечером звонили?
 
 @C1.snd-rhet
 g Тридцать секунд, чтобы тебя услышал зал. Без крика
@@ -411,7 +411,7 @@ r Уверенность звучит медленнее и ниже, а не г
 r Правило трёх: вверх, вверх, вниз. Третий пункт самый длинный или самый неожиданный
 r Повтор начала строит лестницу: каждая фраза чуть выше прежней, последняя – вниз и тихо
 r Новая мысль начинается выше, пояснение в скобках – ниже и быстрее
-p We WAITED. ↗ ‖ We HOPED. ↗ ‖ And then we ACTed. ↘|We waited we hoped and then we acted, на одной ноте
+p We WAITed. ↗ ‖ We HOPED. ↗ ‖ And then we ACTed. ↘|We waited we hoped and then we acted, на одной ноте
 p This is not a PROblem. ‖ [пауза] It's a CHOICE.|This is not a problem it's a choice, без паузы
 p SLOWer. LOWer. Then the key word.|FASTER AND LOUDER UNTIL THE END
 p The plan, (which nobody has read), is excellent: вставка ниже и быстрее|The plan which nobody has read is excellent: шутка пропала
@@ -421,14 +421,14 @@ u [three items, the last one falls] It's cheap, it's simple and it works.|Has th
 u [suddenly quiet and slow] And nobody told them.|Why does the speaker lower the voice? [to make us lean in and listen|because the point doesn't matter|to change the subject]
 u [lower and faster in the middle] The report, all ninety pages of it, says nothing.|What is the middle part? [a side comment|the main point|a question]
 u [flat, very fast] I'm completely sure about this.|Why don't we believe it? [The voice doesn't match the words.|The sentence is too short.|The speaker uses the wrong word.]
-y We WAIted. ‖ We HOPED. ‖ And THEN ‖ we ACTed.=Мы ждали. Мы надеялись. А потом начали действовать.
+y We WAITed. ‖ We HOPED. ‖ And THEN ‖ we ACTed.=Мы ждали. Мы надеялись. А потом начали действовать.
 y It's not about MOney. ‖ It's about TIME.=Дело не в деньгах. Дело во времени.
 y NOT one STREET, ‖ not one SCHOOL, ‖ not one FAmily ‖ was LEFT beHIND.=Ни одна улица, ни одна школа, ни одна семья не осталась без помощи.
 y ASK yourSELF ‖ one SIMple QUEStion: ‖ who's MISsing?=Задайте себе один простой вопрос: кого здесь нет?
 y SOME will say it's too LATE. ‖ It WAS too late ‖ TEN YEARS ago.=Кто-то скажет, что уже поздно. Поздно было десять лет назад.
 y So LET me be CLEAR: ‖ we STAY.=Поэтому скажу ясно: мы остаёмся.
 z They told us that the library was too old. They told us that it was too small. They told us that nobody reads any more. Last winter, when the heating failed in half the town, four hundred people came here every day. Some came for the warmth. Some came for the light. And some, I'm told, even opened a book.
-x Одни и те же полминуты: как руководитель, как комик и как врач|You've got thirty seconds: tell us why the lift is broken. First, as a leader.=У вас тридцать секунд: объясните, почему сломан лифт. Сначала как руководитель.
+x Одни и те же полминуты: как руководитель, как комик и как врач|You've got thirty seconds: tell us why the lift is broken. First, as a leader.=У тебя тридцать секунд: объясни, почему сломан лифт. Сначала как руководитель.
 
 @C1.snd-att
 g «I'm fine»: три человека услышали три разных ответа

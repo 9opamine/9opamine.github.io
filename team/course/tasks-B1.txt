@@ -281,7 +281,7 @@ Next year we're planning [to open|opening|open] a small shop.=В следующ�
 
 @cond-w
 ! Совет в письме: If I were you, I'd … После if нет will и would, а после should нет to.
-If I [were|am|will be] you, I'd wait a week before saying yes.=На твоём месте я бы неделю не отвечал согласием.
+If I [were|am|will be] you, I'd wait a week before saying yes.=На твоём месте лучше неделю подождать, а потом соглашаться.
 I can see [why you can't decide|why can't you decide|why you not decide].=Понимаю, почему тебе трудно решить.
 If you [stay|will stay|would stay], you'll keep your friends close.=Если останешься, друзья будут рядом.
 [On the other hand|From other side|In other hand], moving is expensive.=С другой стороны, переезд стоит дорого.
@@ -306,7 +306,7 @@ I [have worked|work|am working] in sales since 2020.=В продажах я ра
 I am good [at|in|on] solving problems quickly.=Я хорошо и быстро решаю проблемы.
 Last year we cut our costs [by|on|at] ten per cent.=В прошлом году мы сократили расходы на десять процентов.
 I am writing [about|for|over] the job of event assistant.=Пишу по поводу вакансии помощника по мероприятиям.
-Please find my CV [attached|attaching|attach].=Моё резюме – во вложении.
+I have [attached|attach|attaching] my CV to this email.=Моё резюме – во вложении к этому письму.
 I was [responsible for|responsible of|response for] a team of six.=В моём подчинении была команда из шести человек.
 I would be happy [to meet|meeting|meet] you in person.=С удовольствием встречусь с вами лично.
 @portrait
@@ -365,7 +365,7 @@ We arrived [at|to|on] the airport an hour late.=Мы приехали в аэр�
 Could you explain it [to me|me|for my], please?=Объясните мне это, пожалуйста.
 Do you know where [the bus stop is|is the bus stop|does the bus stop]?=Вы не знаете, где автобусная остановка?
 Excuse me, we [didn't order|not ordered|didn't ordered] this soup.=Простите, мы не заказывали этот суп.
-My suitcase [hasn't arrived|didn't arrived|isn't arrive] yet.=Мой чемодан ещё не прилетел.
+Our food [hasn't come|didn't came|isn't come] yet.=Нам ещё не принесли еду.
 You're from here, [aren't you|isn't it|don't you]?=Вы ведь отсюда?
 The key doesn't [fit|match up to|suit] the lock.=Ключ не подходит к замку.
 We both [enjoyed|enjoyed with|were enjoy] the evening.=Вечер понравился нам обоим.
@@ -473,7 +473,7 @@ We need one more [witness|witnessing|evidence].=Нам нужен ещё оди�
 @doctor-hear
 ! Have a test done – сдать анализ. Surgery в Британии – ещё и кабинет врача. Three times a day.
 Come back if it doesn't [get|gets|getting] better in a week.=Приходите снова, если за неделю не станет лучше.
-I've [had|got had|been] a cough for ten days.=Кашель у меня уже десять дней.
+I've [had|got had|been] a headache since Monday.=Голова у меня болит с понедельника.
 Take two spoons three times [a|in|per a] day.=Принимайте по две ложки три раза в день.
 You need to have some tests [done|do|doing].=Вам нужно сдать анализы.
 She's allergic [to|on|for] penicillin.=У неё аллергия на пенициллин.
@@ -573,7 +573,7 @@ Tomatoes grow all year in a [greenhouse|green home|house of green].=В тепл�
 Your boots are in the hall. Put [them away|away them|them way], please.=Твои ботинки в коридоре. Убери их, пожалуйста.
 @snd-inton
 ! Голос вниз – мысль закончена, вверх – жду ответа или продолжения. Вежливая просьба начинается выше.
-Could you [open|to open|opening] the window, please?=Не могли бы вы открыть окно?
+Could you [close|to close|closing] the door, please?=Не могли бы вы закрыть дверь?
 – I passed! – [Really|Real|Reality]? That's amazing!=– Экзамен сдан! – Правда? Потрясающе!
 We need eggs, milk [and|but|so] bread.=Нам нужны яйца, молоко и хлеб.
 – It's very noisy in here. – [Sorry|Pardon you|Excuse]? I didn't hear you.=– Здесь очень шумно. – Что? Мне не слышно.
@@ -590,7 +590,7 @@ He could have [told|tell|telling] us earlier.=Он мог бы сказать н
 We're waiting [for them|them|for they] outside.=Мы ждём их на улице.
 Anna called. Can you call [her|she|hers] back?=Звонила Анна. Можешь ей перезвонить?
 It's kind [of|have|off] strange.=Это как-то странно.
-We [could have taken|could taken|could of took] a taxi.=Мы могли бы взять такси.
+They [could have walked|could walked|could of walk] home.=Они могли бы пойти домой пешком.
 @talk-b1
 ! Нужна пауза – скажи об этом: Give me a second. Потом причина, пример и встречный вопрос.
 Give me a second [to think|thinking|for think] about that.=Дай мне секунду подумать.

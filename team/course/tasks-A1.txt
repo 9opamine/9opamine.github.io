@@ -155,7 +155,7 @@ See you [at|in|on] six!=Увидимся в шесть!
 I'm on [my|the my|me] way.=Уже еду.
 Sorry [I'm|I|my] late! The bus is slow.=Извини за опоздание! Автобус едет медленно.
 [Text me|Text to me|Write me text] when you get home.=Напиши мне, когда будешь дома.
-Are you free [on|in|at] Friday?=В пятницу у тебя есть время?
+Are you [free|freely|a free] after work?=У тебя есть время после работы?
 [Let's|Let|Let's to] meet at the station.=Давай встретимся на вокзале.
 You have an exam tomorrow? [Good luck|Good morning|Well done]! You can do it!=У тебя завтра экзамен? Удачи! Ты справишься!
 @rev1
@@ -181,7 +181,7 @@ We'd like to order. Can we see [the menu|the bill|the tip], please?=Мы хот�
 @prices
 ! It's five euros: с числом больше одного слово euros. Half price – половина цены.
 How much [is|are|does] this T-shirt?=Сколько стоит эта футболка?
-How much [are|is|do] these jeans?=Сколько стоят эти джинсы?
+How much [are|is|do] those boots?=Сколько стоят те ботинки?
 It's five [euros|euro's|of euros].=Это пять евро.
 The bag was forty euros. Today it's half price, so it's [twenty|eighty|four] euros.=Сумка стоила сорок евро. Сегодня полцены, значит, двадцать.
 One apple is one euro, so ten apples are [ten|one|two] euros.=Одно яблоко стоит евро, значит, десять – десять евро.
@@ -205,7 +205,7 @@ Turn left [at|in|to] the traffic lights.=На светофоре поверни�
 Take the [second|two|twice] street on the left.=Идите по второй улице налево.
 Go [past|passed|pass] the bank and turn right.=Пройдите мимо банка и поверните направо.
 The hotel is [next to|next|near of] the station.=Отель рядом с вокзалом.
-The café is on the [left|leave|lift].=Кафе слева.
+The bus stop is on the [left|leave|lift].=Автобусная остановка слева.
 The shop is opposite the school, on the [other|another|same] side of the street.=Магазин напротив школы, на другой стороне улицы.
 [Excuse me|You're welcome|Goodbye], how do I get to the museum?=Извините, как пройти к музею?
 @snd-can
@@ -234,10 +234,10 @@ I'm [looking for|look for|looking] the hotel. Can you help me?=Я ищу оте�
 [There are|There is|It is] two banks in this street.=На этой улице два банка.
 Listen! Somebody [is singing|sings|singing].=Слушай! Кто-то поёт.
 How [much|many|long] water do you drink every day?=Сколько воды ты пьёшь каждый день?
-How [many|much|old] apples do you want?=Сколько яблок ты хочешь?
+How [many|much|old] lemons do you need?=Сколько лимонов тебе нужно?
 She can [cook|cooks|to cook] very well.=Она очень хорошо готовит.
 I like [swimming|swim|to swimming] in the sea.=Я люблю плавать в море.
-The café is [between|among|next] the bank and the school.=Кафе между банком и школой.
+The cinema is [between|among|next] the park and the river.=Кинотеатр между парком и рекой.
 @snd-ed
 ! У правильных глаголов прошедшее на -ed. Отдельный слог слышен только после t и d: wanted, needed.
 We [watched|watch|watchd] a film last night.=Вчера вечером мы смотрели фильм.
@@ -286,7 +286,7 @@ The 9:00 train leaves at 9:20 today. It's [delayed|cancelled|early].=Поезд 
 The train to Bath is ten minutes [late|later than|lately].=Поезд до Бата опаздывает на десять минут.
 For planes, you go to the [gate|platform|bus stop] with your boarding pass.=На самолёт идут к выходу на посадку с посадочным талоном.
 [Change|Exchange|Turn] at Oxford for the train to Bath.=В Оксфорде пересядьте на поезд до Бата.
-When does the next train [leave|leaves|left]?=Когда отправляется следующий поезд?
+When does this train [arrive|arrives|arrived] in Bath?=Когда этот поезд прибывает в Бат?
 A return [ticket|platform|train] to London, please.=Билет до Лондона туда и обратно, пожалуйста.
 @card
 ! Перед weather, food и sea стоит the, когда речь о твоей поездке: The weather is good.
@@ -311,7 +311,7 @@ Could you [hold|wait|listen] this bag for a minute, please?=Подержите �
 @rev3
 ! Yesterday, last, ago – прошедшее. Usually, every day – настоящее. После did глагол в начальной форме.
 Yesterday we [went|go|goed] to the cinema.=Вчера мы ходили в кино.
-[Did|Do|Was] you like the film last night?=Тебе понравился вчерашний фильм?
+[Did|Do|Was] they call you last night?=Они звонили тебе вчера вечером?
 We usually [cook|cooks|cooking] at home.=Обычно мы готовим дома.
 She didn't [come|came|comes] to work last Monday.=В прошлый понедельник она не пришла на работу.
 They [were|was|are] at home last night.=Вчера вечером они были дома.
@@ -367,7 +367,7 @@ Your order arrives [at|on|in] seven o'clock.=Ваш заказ приедет в
 – Where shall we meet? – [At the station|At six|By bus].=– Где встретимся? – На вокзале.
 – How was your weekend? – [It was great|It is great|It were great], thanks.=– Как прошли выходные? – Отлично, спасибо.
 – Do you like Italian food? – Yes, I [do|am|like].=– Любишь итальянскую еду? – Да.
-What [are you doing|you doing|do you doing] on Saturday?=Что ты делаешь в субботу?
+What [are you doing|you doing|do you doing] after class?=Что делаешь после занятия?
 @aboutme
 ! Пиши короткими фразами и соединяй их: and, but, because. Планы – I'm going to.
 I'm going to [visit|visiting|visited] London next year.=В следующем году я собираюсь в Лондон.
@@ -406,5 +406,5 @@ Tell [me|to me|I] about your family.=Расскажи мне о своей се�
 – Where was your sister born? – She [was|is|were] born in Kazan.=– Где родилась твоя сестра? – В Казани.
 In this picture a woman [is cooking|cooking|are cooking].=На этой картинке женщина готовит.
 – What did you do yesterday? – We [met|meet|meeted] our friends.=– Что вы делали вчера? – Встречались с друзьями.
-I don't know this word, but it's a thing [for|to|at] opening bottles.=Я не знаю этого слова, но это вещь, чтобы открывать бутылки.
+I don't know this word, but it's a thing [for|to|at] opening bottles.=Я не знаю этого слова, но этой вещью открывают бутылки.
 Would you like [to ask|ask|asking] me a question?=Хочешь задать мне вопрос?

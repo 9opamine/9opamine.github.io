@@ -78,7 +78,7 @@ q2 When does the shop open? [at seven|at three|at eleven]
 q2 What does he do from one to three? [He sleeps.|He makes bread.|He plays the guitar.]
 q2 When does he go to bed? [at eight|at eleven|at ten]
 q3 Why does he say "Not bread"? [He sees bread all day.|He has no bread at home.|His bread is bad.]
-l I get up at half past two.|half past звучит как «ha:pa:st», t и d в конце почти не слышны
+l I get up at half past two.|half past звучит как «ha:pa:st», t в конце past почти не слышно
 l What do you have for breakfast?|do you звучит как «dju»
 d What does Ben do in the morning? And in the evening?
 d Is your day like Ben's? What's different?
@@ -108,7 +108,7 @@ v cash=наличные
 v size=размер
 q1 Where are they? [in a clothes shop|in a café|at a bank]
 q2 How much is a blue T-shirt? [7.50|15.00|5.70]
-q2 How much does the man pay for the socks? [five euros|two euros|twelve fifty]
+q2 How much does the man pay for the socks? [5.00|2.00|12.50]
 q2 What does he get back? [7.50|12.50|20.00]
 q2 How does the girl pay? [by card|with cash|She doesn't pay.]
 q3 How much does the girl pay in the end? [19.99|15.00|50.00]
@@ -292,7 +292,7 @@ m Friend: What did she say?
 m Voice: Passengers for flight 316 to Oslo: your flight is delayed because of fog. The next information will be at half past four.
 m Voice: This is the final call for flight 208 to Madrid. Please go to gate 15 immediately. The gate will close in five minutes.
 m Friend: Are we OK? I'm just getting a sandwich!
-m Crew: Good afternoon, and welcome on board. Please put your bags under the seat in front of you, and please have your phones in flight mode. We're waiting for two more passengers, and then we'll be ready to leave.
+m Crew: Ah, here are our last two passengers. Good afternoon, and welcome on board! Please put your bags under the seat in front of you, and please have your phones in flight mode. We're ready to leave now.
 v gate=выход на посадку
 v delayed=задерживается
 v fog=туман
@@ -301,10 +301,10 @@ v immediately=немедленно
 v on board=на борту
 q1 Where are the friends flying? [to Madrid|to Oslo|to London]
 q2 Which gate is it? [gate 15|gate 50|gate 5]
-q2 Why is the flight to Oslo late? [because of fog|because of two passengers|because of a gate change]
+q2 Why is the flight to Oslo late? [because of fog|because of a missing passenger|because of a gate change]
 q2 When will the gate close? [in five minutes|at half past four|in fifteen minutes]
 q2 Where must the bags go on the plane? [under the seat in front|next to the door|over your head]
-q3 Who are the two more passengers? [probably you and your friend|the pilots|people from Oslo]
+q3 Who are the last two passengers? [probably you and your friend|the pilots|people from Oslo]
 l please go to gate 15 immediately|fifteen и fifty путают даже в аэропорту: поэтому one-five
 l This is the final call|final call – не звонок, а последняя возможность сесть
 d Your friend didn't hear anything. Tell them what to do, quickly.
@@ -352,7 +352,7 @@ d Tell a story about a bad evening in a restaurant.
 g Подкаст об обычных людях: водитель автобуса
 b Сколько лет можно любить одну и ту же работу?
 a Host|m|calm|35, с интересом
-a Rosa|f|slow|58, тёплый голос, смеётся
+a Rosa|f|slow|50, тёплый голос, смеётся
 m Host: Today I'm talking to Rosa Diaz. Rosa, how long have you been a bus driver?
 m Rosa: I've driven the number 9 for twenty-two years. Always the same bus. Well, not the same bus, but the same number!
 m Host: Did you always want to do this?
@@ -375,7 +375,7 @@ q2 What did Rosa do before? [She worked in a bank.|She was a nurse.|She was a te
 q2 How long has she driven a bus? [for 22 years|for 10 years|since 1998]
 q2 What happened on the bus once? [A baby was born.|She met her husband.|The bus broke down.]
 q2 When did she come to this town? [when she was six|when she left school|in 1998]
-q3 Why did her mother stop talking to her for a week? [She thought it was not a job for a woman.|She wanted a free ticket.|She liked the bank clock.]
+q3 Why did her mother stop talking to her for a week? [She thought it was not a job for a woman.|She wanted free tickets for the family.|She wanted to be a bus driver too.]
 q3 Why doesn't the boy like the story? [He feels embarrassed.|He doesn't know it.|He doesn't like buses.]
 l I've driven the number 9 for twenty-two years.|I've еле слышно, но оно говорит: она водит его и сейчас
 l We moved here when I was six.|moved here: d почти пропадает
@@ -423,7 +423,7 @@ v folder=папка
 v instead=вместо этого
 v leg=ножка, нога
 v call back=перезвонить
-q1 Who are the messages from? [a customer, a friend or colleague and a doctor's office|three customers|a boss and two friends]
+q1 Who are the messages from? [a customer, a friend or colleague and a doctor's office|three customers who are angry about their orders|a boss, a doctor and a friend from another city]
 q2 What's wrong with Mr Lane's table? [A leg is missing.|It didn't arrive.|It's the wrong colour.]
 q2 When should you call Mr Lane? [before six|after six|on Friday]
 q2 What does Julia want to change? [the day|the place|the time]
@@ -535,7 +535,7 @@ m Raj: The client's train is at five, so three is a bit late.
 m Lena: You're right. OK, then ask them nicely. Bring cake.
 m Sophie: Sorry, just to check: I'm asking Marketing today, and I'm bringing cake. Is the cake for them or for the client?
 m Lena: Both! Raj, could you pick up the client from the station?
-m Raj: I can't on Friday morning, I'm at the dentist's until twelve.
+m Raj: I can't on Friday, I'm at the dentist's until half past one.
 m Lena: Then I'll do it. Their train gets in at 1:20. Anything else?
 m Raj: The coffee machine's broken.
 m Lena: That's the most important thing you've said today. Sophie …
@@ -663,7 +663,7 @@ m Officer: Interesting. It rained at half past eight, didn't it?
 m Ines: Yes, it poured.
 m Officer: Karl, where did you put the bicycle?
 m Karl: In the boiler room. It was getting wet! I was going to tell him in the morning.
-v witness=свидетель
+v towards=по направлению к
 v opposite=напротив
 v on duty=на дежурстве
 v noise=шум
@@ -676,7 +676,7 @@ q2 Why wasn't it easy for Mrs Bloom to see? [The street light was broken.|She wa
 q2 Why did Karl leave his desk? [to get something to eat|to talk to the police|to catch a bus]
 q2 What was red? [a jacket on the seat|the bike|the dog]
 q3 Why can't Mrs Bloom's story be true? [The bike was there after eight.|She doesn't live there.|There was no news that evening.]
-q3 How did the officer guess? [Karl's story didn't fit, and it had started to rain.|Ines told her.|She found the bike first.]
+q3 How did the officer guess? [Karl's story didn't fit, and it had started to rain.|Ines had seen Karl with the bike and told her.|She had found the bike before she asked them.]
 l Well, no. Not from the desk. I must have got up.|must have got звучит как «mustəvgot»: «наверное, вставал»
 l I'd just missed the bus|I'd = I had: сначала ушёл автобус, потом она увидела велосипед
 d You're a witness, and you're lying. I'll try to catch you.
@@ -759,7 +759,7 @@ v raise=поднимать
 v freeze=зависнуть
 v once=как только
 q1 What do they talk about? [the website and the prices|the dog and the summer|a trip to France]
-q2 What isn't ready yet? [the French page|the price list for the shops|the photos]
+q2 What part of the website isn't ready? [the French page|the page with the prices|the photos]
 q2 When will the website go live? [on Friday|on Thursday|on Wednesday]
 q2 Which prices will go up? [only the new models|all of them|only in France]
 q2 Who will tell the shops? [Kim|Bruno|Anya]
@@ -850,7 +850,7 @@ q2 When does he start? [in nine days|in January|on Sunday]
 q2 Who else knew about it? [their father|their mother|nobody]
 q2 Why didn't he tell her? [He was afraid of hurting her.|He forgot.|She didn't ask.]
 q3 What happened to their mother, do you think? [She has probably died or left.|She lives in Canada.|She's at the birthday party.]
-q3 How does Ella feel when she takes the suitcase? [She's still hurt, but she forgives him.|She wants to stop him.|She doesn't care.]
+q3 How does Ella feel when she takes the suitcase? [She's still hurt, but she forgives him.|She wants to stop him from leaving.|She doesn't care about him any more.]
 q3 "Does the cat know?" Why does she say it? [She's angry and joking bitterly.|She's worried about the cat.|She wants to change the subject.]
 l I can't believe you kept this from me.|kept this from me – «скрывал от меня», а не «хранил для меня»
 l A while ago.|долгая пауза перед ответом говорит больше, чем слова
@@ -862,7 +862,7 @@ g Популярная лекция о городах. Запиши тезис, 
 b Где будет жить большинство людей в 2050 году?
 a Speaker|f|fast|47, энергично, со сцены
 m Speaker: Good evening. I'd like to start with a small experiment. Close your eyes and picture the future. [пауза] How many of you saw a tower of glass and a flying car? Right. Almost everybody. Now, I've spent twenty years studying cities, and I'm fairly sure of one thing: the future won't look like that. It'll look like a bus stop.
-m Speaker: Let me explain. Today more than half of all people on Earth live in towns and cities. That's new. For almost the whole of human history most of us lived in the country. According to the United Nations, by 2050 about two thirds of us will be living in cities. That much is pretty certain, because most of those people have already been born.
+m Speaker: Let me explain. Today more than half of all people on Earth live in towns and cities. That's new. For almost the whole of human history most of us lived in the country. According to a United Nations forecast from 2018, by 2050 about two thirds of us will be living in towns and cities. That much is pretty certain, because most of those people have already been born.
 m Speaker: So here's my main point. The cities that do well won't be the ones with the cleverest machines. They'll be the ones where ordinary things are close to home. And I've got three reasons for saying so.
 m Speaker: The first is time. When people are asked what makes them unhappy, a long journey to work is always near the top of the list. A city where you can reach a school, a doctor and a loaf of bread on foot gives you back an hour a day. No app can do that.
 m Speaker: The second is heat. Cities are warmer than the land around them, because stone and asphalt hold the sun. Summers are going to get hotter; I'm afraid there's very little doubt about it. Trees are likely to become as important as pipes. A street with big trees can be several degrees cooler than the same street without them. So if your mayor offers you a statue, ask for a tree.
@@ -878,7 +878,7 @@ v may well=вполне может
 v bet=держать пари
 v driverless=без водителя
 q1 What is the speaker's main point? [Good cities will keep everyday things close.|Good cities will have the best technology.|People will leave the cities.]
-q2 How many people will probably live in cities by 2050? [about two thirds|about half|almost everybody]
+q2 How many people will probably live in towns and cities by 2050? [about two thirds|about half|almost everybody]
 q2 Why is the speaker so sure about this number? [Most of these people are already alive.|A computer has calculated it.|Cities have promised it.]
 q2 What are the three reasons? [time, heat and loneliness|money, cars and trees|work, schools and doctors]
 q2 What makes a street cooler? [big trees|statues|glass towers]
@@ -910,7 +910,7 @@ m Ruby: That's not the same at all. She didn't put anybody in danger.
 m Max: No, but suppose everyone did it. You'd never leave a bag in a hotel again.
 m Ruby: Suppose hotels paid cleaners properly. Then we wouldn't be having this conversation.
 m Helen: Ooh. Fair point. Would you feel differently if it had been thirty euros?
-m Max: Funny enough, yes. I'd have kept thirty. [пауза] Which is embarrassing, because it's the same thing, isn't it?
+m Max: Funnily enough, yes. I'd have kept thirty. [пауза] Which is embarrassing, because it's the same thing, isn't it?
 m Helen: And you, Ruby? Three hundred thousand?
 m Ruby: No. God, no. I'd have been terrified. I'd have handed it in within a minute.
 m Max: So it isn't about right and wrong. It's about the number.
@@ -946,7 +946,7 @@ a Anna|f|calm|43, директор по продукту, осторожно
 a Victor|m|fast|51, продажи, напористо
 a Priya|f|calm|32, инженер, точно
 a Sam|m|calm|28, ведёт встречу
-m Sam: Shall we make a start? There's only one item today: the launch on 3 May. Priya, where are we?
+m Sam: Shall we make a start? There's only one item today: the launch on 3 June. Priya, where are we?
 m Priya: We've found a problem with the battery. In about one case in fifty it gets hot. Not dangerous, but warmer than we'd like.
 m Victor: One in fifty? That's two per cent. Nobody will notice.
 m Priya: If we sell ten thousand, Victor, two hundred people will notice.
@@ -960,7 +960,7 @@ m Priya: They don't have to be. They need a thermometer and patience.
 m Anna: I'm still not happy. What if something gets through?
 m Priya: Then it's my name on it. I'm confident, Anna. I wouldn't say so otherwise.
 m Anna: All right. But I'd like it written down that I had doubts.
-m Sam: Noted. So, we're moving the launch to 9 May, provided that the checks are finished by the seventh. Victor lends four people, I'll find the other six. Victor, will you talk to the shops?
+m Sam: Noted. So, we're moving the launch to 9 June, provided that the checks are finished by the seventh. Victor lends four people, I'll find the other six. Victor, will you talk to the shops?
 m Victor: I'll call them this afternoon. I'll tell them it's going to be even better.
 m Anna: Just tell them it's going to be six days later, Victor.
 v launch=запуск продукта
@@ -971,13 +971,13 @@ v delay=задержка
 v trust=доверие
 v provided that=при условии, что
 v get through=проскочить
-q1 What was decided? [to start six days later after extra checks|to start on 3 May as planned|to wait for three weeks]
+q1 What was decided? [to start six days later after extra checks|to start on 3 June as planned|to wait for three weeks]
 q2 What is wrong with the product? [Some batteries get too warm.|It's too expensive.|The shops don't want it.]
 q2 Who suggested waiting for three weeks? [Anna|Priya|Victor]
 q2 What did Priya offer to do? [check every battery by hand|change the adverts|call the shops]
 q2 How many people does Victor lend? [four|six|ten]
-q2 When must the checks be finished? [by 7 May|by 9 May|by 3 May]
-q3 Why does Anna want her doubts written down? [to be safe if something goes wrong|to make Priya angry|because she has bad memory]
+q2 When must the checks be finished? [by 7 June|by 9 June|by 3 June]
+q3 Why does Anna want her doubts written down? [to be safe if something goes wrong|to make Priya angry|because she has a bad memory]
 q3 What does Anna think about "even better"? [It isn't quite honest.|It's a great idea.|It's too expensive.]
 l I'd suggest postponing the launch.|после suggest идёт глагол на -ing; to postpone здесь не услышишь
 l provided that the checks are finished by the seventh|вот оно, условие: без него решения нет
@@ -1019,9 +1019,9 @@ v calculation=расчёт
 v income=доход
 v I'll give you that=тут вы правы
 q1 What are they discussing? [free buses for everybody|new night trains|the price of cars]
-q2 Who mostly used the free buses where they were tried? [people who used to walk or cycle|drivers|tourists]
+q2 Who mostly used the free buses where they were tried? [people who used to walk or cycle|people who used to drive to work|tourists who didn't know the city]
 q2 How much money do tickets bring in a year? [about thirty million|about three million|a fifth of the budget]
-q2 What does Dr Osei suggest? [free tickets for people who earn little|higher prices|no buses at night]
+q2 What does Dr Osei suggest? [free tickets for people who earn little|higher prices for people who drive|fewer buses and no night service]
 q2 When does Mr Dunn promise to publish his numbers? [after the election|today|next week]
 q3 Which question does Mr Dunn avoid? [how much it will cost|where he grew up|whether he likes buses]
 q3 "With all due respect" really introduces … [disagreement|a compliment|an apology]
@@ -1080,7 +1080,7 @@ q3 What was the plan of the son and the cousin? [to let the burglars be blamed|t
 q3 "I see things have moved on." Is she serious? [No, she's being ironic.|Yes, she's proud of him.|She's asking a question.]
 q3 "That explains so much." What does Dee mean? [Frank is bad at planning and numbers.|Mrs Park is a good teacher.|She understands the way out.]
 l That's a small one. That hardly counts.|hardly – «почти не», а не «трудно»; d и l сливаются
-l You were meant to be found here.|were meant to – «вас и должны были найти здесь»
+l the two of you were meant to be found here|were meant to – «вас и должны были найти здесь»
 d Dub the scene with me: you're Dee. Then we swap.
 d What happens when the police arrive? Give me the next ten lines.
 
@@ -1192,9 +1192,9 @@ v daft=глупый, чудной
 q1 What is the film about? [a village that was flooded to give a city water|a church that was built on a lake|a dry summer in Scotland]
 q2 How long did people have to leave? [two years|one winter|a few days]
 q2 Who left last? [the schoolteacher|Ewan's family|Carol's mother]
-q2 How did the water come? [slowly, over a whole winter|in one big wave|in a single night]
+q2 How did the water come? [slowly, over a whole winter|in one big wave at the end of term|in a single stormy night]
 q2 What did the lake give the city? [clean water for about 340,000 people|electricity|a place for tourists]
-q3 Why did Carol's mother keep a bucket? [She never fully trusted that the water was hers.|Her house had no taps.|She used it for the hens.]
+q3 Why did Carol's mother keep a bucket? [She never fully trusted that the water was hers.|She wanted to show it to the visitors.|She used it to give water to the hens.]
 q3 What is Dr Lima's opinion of the lake? [She sees both the good and the loss.|She thinks it was a crime.|She thinks nothing was lost.]
 q3 What does Ewan's gate tell us? [He still belongs to the lost village.|His garden isn't finished.|He sells old gates.]
 l What nobody expected was the silence.|начало с what держит паузу: главное слово – последнее
@@ -1223,8 +1223,8 @@ q2 When did the nation begin, according to the speech? [87 years earlier|47 year
 q2 Who has really made the ground holy? [the men who fought there|the people at the ceremony|the President]
 q2 What does he say the world will forget? [what is said there|what the soldiers did|the name of the place]
 q2 What must not disappear? [government of, by and for the people|the great civil war|the last full measure]
-q3 "We can not dedicate, we can not consecrate, we can not hallow." What does the repetition do? [It builds up and shows how small words are beside deeds.|It corrects a mistake.|It lists three ceremonies.]
-q3 What is ironic about "The world will little note"? [The speech became one of the most famous ever.|The speech was too long.|Nobody was listening.]
+q3 "We can not dedicate, we can not consecrate, we can not hallow." What does the repetition do? [It builds up and shows how small words are beside deeds.|It corrects a mistake which he made a moment before.|It lists three ceremonies planned for that day.]
+q3 What is ironic about "The world will little note"? [The speech became one of the most famous ever.|The speech was much longer than people expected.|Nobody in the field was listening to him.]
 q3 How does the word "dedicate" change during the speech? [from dedicating a place to dedicating ourselves|from a happy word to a sad one|It doesn't change.]
 l we can not dedicate – we can not consecrate – we can not hallow|три ступени вверх: ударение на глаголах, пауза после каждого
 l government of the people, by the people, for the people|сильными можно сделать предлоги или слово people: смысл сдвигается
@@ -1269,12 +1269,12 @@ v toss a coin=подбросить монету
 v on air=в эфире
 q1 What does Nadia think of the claim? [It isn't supported by good evidence.|It's completely true.|It's dangerous for everyone.]
 q2 Why does she say Tom hasn't gained three hours? [He goes to bed earlier.|He sleeps in the afternoon.|He works longer.]
-q2 What's wrong with looking at successful people? [We never hear about the early risers who didn't succeed.|They all lie in interviews.|They don't really get up at five.]
+q2 What's wrong with looking at successful people? [We never hear about the early risers who didn't succeed.|They always lie about their habits in interviews.|They only started to get up early after they got rich.]
 q2 Why may early risers get better grades? [School and exams take place in the morning.|They're more intelligent.|They eat breakfast.]
 q2 What kind of study would convince her? [one where chance decides who gets up at five|one with more millionaires|one with only bakers]
 q3 What does Nadia believe really helped Tom? [quiet time for himself|the number on the clock|reading thirty pages]
-q3 "You look disgustingly well." What does she mean? [He looks great, and she's teasing him.|He looks ill.|She finds him unpleasant.]
-q3 "Just don't sell them to my grandmother." What is the point? [Many people have always got up early without becoming rich or famous.|Her grandmother has no money.|Old people shouldn't buy books.]
+q3 "You look disgustingly well." What does she mean? [He looks great, and she's teasing him.|He looks ill, and she's worried.|She finds him rather unpleasant.]
+q3 "Just don't sell them to my grandmother." What is the point? [Many people have always got up early without becoming rich or famous.|Her grandmother has no money for books about success.|Old people should sleep longer than young people do.]
 l The evidence is thin, to put it mildly.|to put it mildly – вежливый сигнал: на деле мнение куда резче
 l I dare say the owls would do rather well|I dare say – не «смею сказать», а «пожалуй»; rather усиливает
 d Play the believer: give one honest argument that Nadia can't easily answer.
@@ -1299,7 +1299,8 @@ m Callum: One-five on the one-three. Grand.
 m Wei Ling: Singapore can receive on the nineteenth. But the paper must come before. Last time the paper came after, we waited five days.
 m Bree: By the paper, do you mean the customs form or the invoice?
 m Wei Ling: The customs form. Invoice can wait.
-m Tunde: On our side, Lagos will need two of the containers by month end. Can we prepone the second ship?
+m Tunde: On our side, Lagos will need two of the containers by month end.
+m Meera: Then can we prepone the second ship?
 m Bree: Sorry, can we what?
 m Meera: Prepone. Bring it forward. The opposite of postpone.
 m Bree: Oh, that's brilliant. I'm stealing that.
@@ -1326,7 +1327,7 @@ q2 How many containers are there on the first ship? [fifteen|fifty|thirteen]
 q2 When does the first ship leave? [on the 13th|on the 19th|on the 21st]
 q2 Which document must arrive before the ship? [the customs form|the invoice|both of them]
 q2 By how much can the second ship be moved? [two days earlier|two days later|a month earlier]
-q3 "Can we prepone …?" Is this a mistake? [No, it's normal and useful in Indian English.|Yes, there is no such word anywhere.|Yes, he means postpone.]
+q3 "Can we prepone …?" Is this a mistake? [No, it's normal and useful in Indian English.|Yes, there is no such word anywhere.|Yes, she means postpone.]
 q3 "Correct or not?" How does Wei Ling mean it? [as a quick, normal check|as an angry question|as a joke about Meera]
 q3 Why does the call go well? [Everyone checks meaning at once, without embarrassment.|Everyone speaks with the same accent.|Meera speaks most of the time.]
 l Sorry, did you say fifteen or fifty?|лучший вопрос созвона: два варианта, выбрать легко
@@ -1420,7 +1421,7 @@ q2 What was special about some public clocks? [They had two minute hands.|They s
 q2 What did Ruth Belville sell? [the exact time|watches|railway tickets]
 q2 What do Thompson's critics say? [People cared about time before factories.|Factories paid people for the job.|Nobody wanted a watch.]
 q3 Which of these is a digression? [Augustine's words about time|the railway timetable|paying people by the hour]
-q3 "Wasting is about money." What does she mean? [The word shows that we now see time as something with a price.|Clocks used to be expensive.|Lazy people were always poor.]
+q3 "Wasting is about money." What does she mean? [The word shows that we now see time as something with a price.|Clocks used to be so expensive that few people had them.|People who didn't work hard have always been poor.]
 q3 "They wanted to know whether they were allowed to stop." What does this suggest? [We use the clock to give ourselves permission.|Students don't like experiments.|Lunch is too late.]
 l Now, a digression, but an instructive one.|так лектор сам говорит: это не главное, но запомни
 l Which brings me to the third ingredient|which brings me to – мост к следующей части: здесь снова пиши
@@ -1437,7 +1438,7 @@ a Owen|m|calm|63, основатель, тепло, упрямо
 m Harriet: Item three. The Northfield plant. Lucia, it's your paper.
 m Lucia: Thank you. I'll be brief. Northfield has lost money for five years. I'm proposing that we close it by next June and move production to the south.
 m Desmond: With respect, we've been here before.
-m Lucia: I'm aware of that. In 2019 the board asked for one more year. It's had four.
+m Lucia: I'm aware of that. Four years ago the board asked for one more year. It's had four.
 m Desmond: I merely mention it.
 m Owen: May I? I opened Northfield. I know every machine in it, and quite a few of the grandchildren. I'm not going to pretend I'm neutral.
 m Harriet: Nobody would ask you to, Owen.
@@ -1474,7 +1475,7 @@ v controversial=спорный
 q1 What does the board decide? [to close the plant within eighteen months|to keep the plant open|to wait for another year]
 q2 How much would it cost to close Northfield? [4.2 million|1.4 million|two hundred thousand]
 q2 Why is Owen not neutral? [He opened the plant himself.|He owns the southern plant.|He wrote the paper.]
-q2 What does Owen ask for? [more time, training and the right to tell people himself|a higher salary for the board|a new report by June]
+q2 What does Owen ask for? [more time, training and the right to tell people himself|a new report with more careful figures by next June|a new job for himself at the southern plant]
 q2 What does Lucia offer in the end? [to go with Owen|to resign|to write a letter to the workers]
 q3 Everyone expects Desmond to be against Lucia. When do we learn the truth? [when he says that closing pays for itself|when he says "with respect"|when he mentions the appendix]
 q3 "Where the bodies are buried." What does he suggest? [that unpleasant facts were hidden there|that the plant is unsafe|that he hasn't read the paper]
@@ -1508,15 +1509,15 @@ v lean=стоять прислонённым
 v privacy=покой, личное пространство
 v urge=настоятельно просить
 v be ashamed of=стыдиться
-v deadpan=с каменным лицом
-q1 Why is this programme funny? [It treats nothing as if it were important news.|The newsreader keeps laughing.|The facts are shocking.]
+v witness=очевидец
+q1 Why is this programme funny? [It treats nothing as if it were important news.|The newsreader keeps laughing at the reports.|The facts in it are shocking but true.]
 q2 What will the government hold a meeting about? [whether there are too many meetings|a shelf in Leeds|the weather]
-q2 What did the man in Leeds do? [He put up a shelf he'd had for years.|He sold his house.|He broke a shelf.]
+q2 What did the man in Leeds do? [He put up a shelf he'd had for years.|He sold the house he'd lived in for years.|He broke a shelf in front of his neighbours.]
 q2 What is new about the phone? [It's a little thinner.|It's cheaper.|It never breaks.]
 q2 What does the Minister actually promise? [nothing that means anything|fewer meetings|a new law]
-q3 "Moving in a direction." What is being laughed at? [official language that says nothing|bad roads|the Minister's walk]
+q3 "Moving in a direction." What is being laughed at? [official language that says nothing|the bad roads outside the capital|the way the Minister walks]
 q3 "Customers are now asked to be ashamed of" the old model. What does this attack? [the way companies push us to buy again|people who drop their phones|bad design]
-q3 "Several men ran about for ninety minutes, and a city is in tears." How is the joke made? [by describing football as if you'd never heard of it|by lying about the result|by using difficult words]
+q3 "Several men ran about for ninety minutes, and a city is in tears." How is the joke made? [by describing football as if you'd never heard of it|by giving the wrong result of a famous match|by using words that only experts understand]
 l we are fully committed to moving in a direction|ждёшь слов the right direction, но прилагательного нет: в пустоте и шутка
 l There will be some.|пауза перед этой фразой делает всю работу
 d Read a news item about your morning with a completely serious face.
@@ -1530,7 +1531,7 @@ a Bianca|f|calm|61, итальянка, остроумно, уклончиво
 m Interviewer: Part one. Bianca Ferri, in 2014 people waited eight months for a table at your restaurant. In 2015 you closed it. Why?
 m Bianca: You start with the dessert! Usually people first ask about my grandmother.
 m Interviewer: Shall I ask about your grandmother?
-m Bianca: Please. She was a terrible cook. Everyone thinks there was some wonderful old lady with flour on her hands. She burned everything. I learned to cook out of self-defence. At nine I was making dinner for six people, standing on a box of tomatoes.
+m Bianca: Please. She was a terrible cook. Everyone thinks there was some wonderful old lady with flour on her hands. She burned everything. I learned to cook in self-defence. At nine I was making dinner for six people, standing on a box of tomatoes.
 m Interviewer: And did you enjoy it?
 m Bianca: I enjoyed that they stopped talking when they ate. We were a loud family. Food was the only silence we had. I've sometimes thought that my whole career was an attempt to get twelve tables to shut up at the same time.
 m Interviewer: When did you know that you were good?
@@ -1559,7 +1560,7 @@ m Interviewer: You've never told this story.
 m Bianca: You never asked about my grandmother before. It's a trick, you see. You let me have the dessert last. [пауза] He comes to the school with me now. The children adore him. He asks them their names every single time, and every time he's delighted. Do you know how rare that is, for a child, that somebody's delighted by your name three times a week?
 m Interviewer: Shoulders down.
 m Bianca: Shoulders down. Exactly. Now turn that thing off and eat something.
-v out of self-defence=в целях самозащиты
+v in self-defence=в целях самозащиты
 v run the front of the house=руководить залом
 v shut up=замолчать
 v salty=пересоленный
@@ -1575,7 +1576,7 @@ q2 Part two: what was wrong with the fish? [It had too much salt.|It was cold.|I
 q2 Part three: what does Bianca do now? [She teaches children to cook.|She runs a smaller restaurant.|She writes reviews.]
 q3 Part two: how does she dodge the question about that evening? [She asks for water and goes back to the critics.|She says she can't remember.|She gets up and leaves.]
 q3 "I've only just started." Why did she answer like that? [She didn't want to frighten or correct him.|It was her first day.|She was angry with him.]
-q3 Why are the children good for Carlo, and he for them? [Meeting them again and again is a pleasure, not a problem.|They help him to cook.|They remind him of the restaurant.]
+q3 Why are the children good for Carlo, and he for them? [Meeting them again and again is a pleasure, not a problem.|They help him to remember everything about the restaurant.|They are learning to cook, and he is their teacher.]
 l Everyone's tired. It's a very useful word.|так уходят от ответа: согласиться и пошутить
 l I miss the second before the door.|конец фразы тихий, а в нём всё: дальше речь пойдёт о Карло
 d Listen to part two again. How many times does she dodge? How?
