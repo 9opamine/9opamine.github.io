@@ -284,7 +284,8 @@ mark{color:var(--acc);background:none}
 .opt:disabled{cursor:default}
 .opts-ok{min-height:48px;padding:0 24px;font-size:16px;margin-top:-4px}
 /* a sheet to draw on: the pens stand on its lower edge */
-.slide.dw .bd{align-self:stretch;margin:0;grid-template-rows:auto auto minmax(230px,1fr);gap:14px;padding:4px 0 0}
+.slide.dw .bd{align-self:stretch;margin:0;grid-template-rows:auto auto minmax(150px,1fr);gap:min(14px,3cqh);padding:4px 0 0}
+.slide.dw :is(.tp,.tp.long){font-size:clamp(16px,min(5.4cqi,4.8cqh),44px);line-height:1.25}
 .slide.k-ink .bd{grid-template-rows:minmax(230px,1fr)}
 .pad{position:relative;width:100%;min-height:0;margin-bottom:6px}
 .pd-s{position:absolute;inset:0 0 32px;border-radius:26px;overflow:hidden;background:radial-gradient(var(--fill3) 1px,transparent 1.4px) 50% 50%/18px 18px,var(--fill);cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none;transition:inset .55s var(--ease),box-shadow .4s}

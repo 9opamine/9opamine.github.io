@@ -36,10 +36,10 @@ const GAMES = {
     'you begin a sentence {topic} and break it off in the middle; the student ends it as they like, truth or fancy. Say so in one sentence and give the first beginning. Wait.',
     ...Array(3).fill(`react to their ending like a friend, ${JUST}, and give another beginning, about another part of life.`), 'say which ending you liked best and why.'] },
   mood: { at: 'p', lv: ['A0', 'C1'], t: 'Одна фраза, три настроения', x: 'Выбери про себя настроение: радость, удивление или злость. Не называй его, просто скажи фразу. Рэй угадает.', en: [], say: L => [
-    `a game with the voice, the sentence is «${ownPhrase(L)}». The student chooses one of three moods in secret, happy, surprised or angry, does not name it, and says the sentence in it; you guess. Never tell them which mood to take, else there is nothing to guess. Say the sentence once in a neutral way, ask them to choose in secret and to say it. Wait.`,
-    'guess the mood you have heard in one or two words and say what in the voice told you so. Ask whether you are right, and ask them to choose another mood in secret and to say the same sentence again. Do not name a mood for them. Wait.',
-    'guess again, in one or two words. Ask for the last round, once more with a mood of their own secret choice. Wait.',
-    'guess for the last time. Now you change places: you say the same sentence in one strong mood without naming it, and the student guesses. Wait.', 'say whether it was right and praise one thing in how they speak.'] },
+    `a game with the voice, the sentence is «${ownPhrase(L)}». The student chooses one of three moods in secret, happy, surprised or angry, does not name it, and says the sentence in it; you guess, and only one of these three. Name the three moods aloud when you explain the game. Never tell them which mood to take, else there is nothing to guess. Say the sentence once in a neutral way, ask them to choose in secret and to say it. Wait.`,
+    'guess which of the three moods it was, in one or two words and say what in the voice told you so. Ask whether you are right, and ask them to choose another mood in secret and to say the same sentence again. Do not name a mood for them. Wait.',
+    'guess again, one of the three, in one or two words. Ask for the last round, once more with a mood of their own secret choice. Wait.',
+    'guess for the last time, one of the three. Now you change places: you say the same sentence in one of the three moods, strongly, without naming it, and the student guesses. Wait.', 'say whether it was right and praise one thing in how they speak.'] },
   dog: { at: 'p', lv: ['A2', 'C1'], t: 'О чём думает Макс', x: 'Макс – пёс, который крадёт еду. Рэй рассказывает, что происходит, ты говоришь мысли Макса.', en: ['I think…', 'I want…', 'Why does he…?'], say: [
     'you tell in one sentence what goes on in the kitchen of the Browns, the student is Max the dog and says aloud what he thinks, {topic} where it fits. Say so, tell the first scene, and wait.',
     'laugh or wonder at it, and tell what happens next, one sentence. Wait for the thought of Max.', 'react and make it worse for Max: Anna comes in. Wait for his thought.', `end the scene in one sentence, and ${JUST}.`] },
@@ -51,8 +51,8 @@ const GAMES = {
     ...Array(4).fill('if the question was built wrong, say it right in passing. Answer with yes or no and one small hint, and ask for the next question. If they have guessed it, say so and let them think of a thing: then you ask.'), 'tell them what it was if it is still a secret, and name their best question.'] },
   three: { at: 'p', lv: ['A2', 'C1'], need: L => L.pack && L.pack.words.length > 4, t: 'История из трёх слов', x: 'Три слова урока и одна маленькая история. Чем страннее, тем лучше.', en: ['One day…', 'Suddenly…'], say: L => [
     `give the student three words of today: ${someWords(L, 3).join(', ')}. They make a tiny story of two or three sentences with all of them. Say so and wait.`, 'react to the story, ask what happened next, and wait.', `end it with a sentence of your own, and ${JUST}.`] },
-  catchme: { at: 'p', lv: ['A2', 'C1'], hush: true, t: 'Поймай нелепость', x: 'Рэй рассказывает о своём дне. Где-то спрятана нелепость. Найди её и скажи, как на самом деле.', en: ['That can’t be right!', 'You can’t… , because…'], say: [
-    'the rule comes before the story: say that you will tell about a day of Tom Brown, that one thing in it cannot be true, and that they are to catch it and say how it really is. Only then tell it in four short sentences, with one thing that cannot be true (he swam to work in a taxi). Do not point at it. Ask what was wrong, and wait.',
+  catchme: { at: 'p', lv: ['A2', 'C1'], hush: true, t: 'Поймай нелепость', x: 'Рэй рассказывает, как прошёл день Тома. Где-то спрятана нелепость. Найди её и скажи, как бывает на самом деле.', en: ['That can’t be right!', 'You can’t… , because…'], say: [
+    'the rule comes before the story: say that you will tell about a day of Tom Brown, that one thing in it cannot be true, and that they are to catch it and say how it really is. Only then tell it in four short sentences, with one thing of your own invention that cannot be true, of the kind «she put the soup in her pocket», but not this one. Do not point at it. Ask what was wrong, and wait.',
     'say whether they have caught it. Tell another one, and hide it better. Wait.', 'confirm it. Now the student tells you two or three sentences with something impossible: ask for them.', `catch it, and ${JUST}.`] },
   answerq: { at: 'p', lv: ['A1', 'C1'], t: 'Ответ есть, вопроса нет', x: 'Рэй даёт ответ, ты придумываешь к нему вопрос.', en: ['What…?', 'Where…?', 'How often…?'], say: [
     'you give an answer, the student finds a question that fits it. Example: «At seven.» – «When do you get up?» Say so, give the first answer {topic}, and wait.',
@@ -187,8 +187,10 @@ const Acts = {
     if (L.says && L.says.id === id && L.says.r === r) return L.says.list;
     const f = id.startsWith('f:') ? Form.act(L, id.slice(2)) : null, x = f || this.of(id), topic = L.lesson.rule ? 'with today\'s rule' : `close to today's topic, «${L.lesson.t}»`;
     if (!x) return [];
+    // as long as nobody knows whether the student is a man or a woman, every reaction is said so that it does not matter
+    const plain = saysHe(ownWords(L)) ? '' : ' In Russian praise the answer, not the person: «Точно!», «Отлично получилось!», never «ты справился» or «ты не мог».';
     // a game is announced: its name and its rule come first, then it begins
-    const list = (typeof x.say === 'function' ? x.say(L, r) : x.say).map((y, i) => `${!i && x.at === 'p' ? `first of all say the name of the game, «${x.t}», and its rule in one short sentence, then begin. The game: ` : ''}${y.replaceAll('{topic}', topic).replaceAll('{mend}', MEND)}`);
+    const list = (typeof x.say === 'function' ? x.say(L, r) : x.say).map((y, i) => `${!i && x.at === 'p' ? `first of all say the name of the game, «${x.t}», and its rule in one short sentence, then begin. The game: ` : ''}${y.replaceAll('{topic}', topic).replaceAll('{mend}', MEND)}${i ? plain : ''}`);
     L.says = { id, r, list };
     return list;
   },
@@ -216,7 +218,7 @@ const Acts = {
   mix(L) {
     if (L.trial || L.mixed || L.lesson.form || !L.pack) return;
     L.mixed = true;
-    const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = [...ownLines(L), ...before(L)].filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
+    const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? fillIn(t.p, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = [...ownLines(L), ...before(L)].filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
     const take = (n, kind, f) => { const out = []; for (const [y, k] of can) { if (out.length === n) break; if (used.has(y) || kind && !k.includes(kind)) continue; const t = f(y); if (t) { used.add(y); out.push(t); } } return out; };
     const more = [
       ...take(2, 'build', y => { const w = y.en.replace(/[.!?]$/, '').split(' ').map((x, i) => i ? x : /^I\b/.test(x) || NAMES_UP.test(x) ? x : lowFirst(x)); const inRow = x => norm(x.join(' ')) === norm(w.join(' ')); let m = mixed(w); for (let i = 0; i < 9 && inRow(m); i++) m = mixed(w); return inRow(m) ? null : { k: 'order', p: m.join(' / '), o: [], a: y.en, h: '' , ru: '' }; }),

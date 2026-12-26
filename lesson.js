@@ -484,7 +484,7 @@ function afterCheck(L, it) {
   if (it.state === 'ok') return `Marked right.${pace} ${soon || (it.k === 'task' && !it.open && !pace ? goOnTask(L) : `A few words about the answer. ${onFrom(L)}`)}`;
   if (it.state === 'try' && it.answers) return `Marked as a first try. ${it.bad.length ? 'The screen shows which of the chosen ones do not fit. ' : `Right so far, but ${it.answers.length - it.sel.length} more fit. `}Give a hint in your own words, do not name the answer, and wait: the student corrects it.`;
   if (it.state === 'try' && it.say) return `Marked as a first try. Say «${it.say}» once more, a little slower, and wait. Do not translate it, do not spell it and do not name the answer${it.kind === 'dictate' ? '; say only which part of the sentence to listen to' : ''}.`;
-  if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words, let the student try once more, and wait.`;
+  if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words${it.answer ? `, but keep the right words themselves back: «${it.answer}», or any part of it that is missing, is not said yet` : ''}. Let the student try once more, and wait.`;
   if (it.open) return `Marked.${soon ? ` Say in one sentence how it would sound right. ${soon}` : ` Say how it would sound right, let the student say it once, and wait.${pace}`}`;
   L.whyAt = Date.now();
   if (it.say && it.kind !== 'dictate') return `Marked wrong; the screen shows the right answer «${it.answer}». Say «${it.say}» once more and name the word that was hard to catch${soon ? `. ${soon}` : `, ask the student to repeat the English sentence once, and wait.${pace}`}`;
@@ -561,7 +561,7 @@ function ownTurn(L) {
   if (!L.trial) return { step: true };
   return L.roleAt ? { say: `Go on: ${TRIAL_GOON.demo}.` } : { card: 'role' };
 }
-const toDo = (L, up) => up.n ? `call show_task with number ${up.n} and read that task out` : up.card ? `call show_card with ${up.card}` : up.part ? `call show_theory: part ${up.part} of ${L.th.parts.length} comes` : up.step ? 'call next_step' : '';
+const toDo = (L, up) => up.n ? `call show_task with number ${up.n} (the number is for the call alone: do not say it aloud) and read that task out` : up.card ? `call show_card with ${up.card}` : up.part ? `call show_theory: part ${up.part} of ${L.th.parts.length} comes` : up.step ? 'call next_step' : '';
 const nextTask = L => { const up = nextUp(L), x = toDo(L, up); if (up.step) L.stepOk = L.stage; return up.step && !L.trial ? 'Then wait for the answer: the app goes on to the next step after it.' : x ? `Then ${x}.` : up.say; };
 // the same after an answer to a task: in a talk a question is not an exercise, the talk goes on about it
 const onFrom = L => { const b = L.stage === 'speaking' ? beat(L) : null; return b ? b.now && b.run && b.run() || capital(b.say) : goOn(L); };
@@ -1921,7 +1921,7 @@ function askMore(L) {
   if (L.trial || !L.pack || L.pack.mine || L.moreBusy || (L.mores || 0) >= MORE || L.tasks.filter((t, i) => !done(t, i)).length > MORE_AT || L.len * 60000 - L.elapsed < 420000) return;
   L.moreBusy = true;
   L.mores = (L.mores || 0) + 1;
-  const pk = L.pack, own = L.lesson, full = t => /_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.k === 'translate' || t.k === 'fix' ? t.a : t.p;
+  const pk = L.pack, own = L.lesson, full = t => /_{2,}/.test(t.p) ? fillIn(t.p, t.a).replace(/ \([^)]*\)$/, '') : t.k === 'translate' || t.k === 'fix' ? t.a : t.p;
   askText('more', { level: own.level, topic: own.t, rule: [pk.rule.title, ...pk.rule.lines].join(' ').slice(0, 700), words: pk.words.map(w => w.en).join(', ').slice(0, 300), ease: L.ease, wrong: L.mistakes.slice(-6).map(m => `${m.said} → ${m.correct}`).join('; ').slice(0, 700), had: L.tasks.map(full).slice(-40).join(' | ').slice(0, 2600) }).then(x => {
     const had = L.tasks.map(full), list = cleanTasks(JSON.parse(x).tasks).filter(t => !['draw', 'write'].includes(t.k) && !had.some(y => norm(y) === norm(full(t)) || alike(y, full(t))) && had.push(full(t)));
     if (S.L === L && !L.ended && L.lesson === own && list.length) { L.tasks.push(...list); paintTasks(); }
@@ -1930,7 +1930,7 @@ function askMore(L) {
 // the practice never runs dry: the number of the first of the new tasks, or 0
 function moreTasks(L) {
   if (L.trial || !topicOf(L.lesson.key) || L.tasks.length > 40) return 0;
-  const more = fromBank(L.lesson.key, L.ease < 0 ? { choose: 2, fill: 1 } : L.ease > 0 ? { fix: 2, translate: 2 } : { choose: 1, fill: 1, fix: 1, translate: 1 }, L.tasks.map(t => /_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a));
+  const more = fromBank(L.lesson.key, L.ease < 0 ? { choose: 2, fill: 1 } : L.ease > 0 ? { fix: 2, translate: 2 } : { choose: 1, fill: 1, fix: 1, translate: 1 }, L.tasks.map(t => /_{2,}/.test(t.p) ? fillIn(t.p, t.a).replace(/ \([^)]*\)$/, '') : t.a));
   if (!more.length) more.push(...mixTasks(L));
   return more.length ? L.tasks.push(...more) - more.length + 1 : 0;
 }
@@ -2066,6 +2066,8 @@ function startLesson(early, text = S.answer === 'type', was = null) {
   const lesson = was ? was.lesson : nextLesson(), trial = lesson === TRIAL;
   const L = S.L = blankLesson(lesson, trial, text);
   if (was) putBack(L, was); else if (!trial && (L.th || S.packs[packKey(lesson)])) setPack(L, S.packs[packKey(lesson)] || null);
+  // the rules of spelling of answers.js: they come with the homework, and a lesson can be there first
+  if (typeof SPELL === 'undefined') loadScript('right.js').catch(() => {});
   Live.reset();
   if (was) { L.wire = was.id; Live.everReady = true; Live.after = MSG.reopened; }
   document.body.classList.add('in-call');
