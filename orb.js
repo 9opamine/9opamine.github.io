@@ -228,6 +228,8 @@ void main(){
   // what each state looks like: speed of the light inside, ring instead of a full ball, light running round, lit edge
   const MOOD = { idle: [0.34, 1, 0, 0.22], wait: [0.4, 1, 1, 0.3], think: [0.5, 1, 1, 0.5], talk: [0.62, 0, 0, 0], hear: [0.42, 1, 0, 0.3], off: [0.08, 1, 0, 0], ball: [0.34, 0, 0, 0] };
 
+  // the ball is drawn as small as it can be and still does not keep up: from the next page on the site is in its light mode
+  const tell = () => { if (PREVIEW || Eco.on || Eco.no) return; store.set('eco', { at: Date.now() }); Eco.due = true; };
   class Orb {
     constructor(canvas, colors, o = {}) {
       this.c = canvas;
@@ -242,7 +244,7 @@ void main(){
       this.w = Math.random() * 40;
       // the light is soft, so it needs fewer pixels than the text over it: max is their number, half is every second frame
       this.scale = Math.min(o.max || window.innerWidth >= 900 ? 2 : 1.6, window.devicePixelRatio || 1);
-      this.max = o.max || 1.9e6;
+      this.max = Math.min(o.max || 1.9e6, Eco.on ? 4e5 : 1e9);
       this.skip = !!o.half;
       this.slow = 0;
       this.n = 0;
@@ -463,8 +465,9 @@ void main(){
       this.id = requestAnimationFrame(step);
     }
     stop() { this.on = false; cancelAnimationFrame(this.id); }
-    // sixty pictures a second are enough on any screen, and half of that while nobody speaks: the device stays cool
-    early(now) { const d = now - this.last; return !!this.last && d >= 0 && d < (this.quiet ? 29 : 10); }
+    // sixty pictures a second are enough on any screen, and half of that while nobody speaks: the device stays cool. The light mode always takes half
+    get lazy() { return this.quiet || Eco.on; }
+    early(now) { const d = now - this.last; return !!this.last && d >= 0 && d < (this.lazy ? 29 : 10); }
     end() { clearTimeout(this.back); clearTimeout(this.next); this.stop(); this.ok = false; window.removeEventListener('resize', this.fresh); if (this.io) this.io.disconnect(); for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     frame(now) {
       if (!this.c.isConnected) return this.end();
@@ -478,8 +481,8 @@ void main(){
         // the bodies cost the most, so they give way first: drawn smaller, smaller again, and then not at all. The first moments of a new body do not count
         if (this.since > 0.5 && !this.drops.length) { this.tire = (this.tire || 0) + ((now - this.last > 25 ? 1 : 0) - (this.tire || 0)) * 0.04; if (this.tire > 0.55 && ++this.tn > 30) { this.tn = 0; this.tire = 0; if (this.fine > 0.5) this.fine *= 0.7; else { Weak.set(); this.act = null; this.mood(); } } }
       } else if (this.last && dt < 0.09) {
-        this.slow += ((now - this.last > (this.quiet ? 48 : 24) ? 1 : 0) - this.slow) * 0.05;
-        if (this.slow > 0.6 && ++this.n > 40) { this.n = 0; this.slow = 0; if (this.max > 2e5) this.max *= 0.55; else this.skip = true; }
+        this.slow += ((now - this.last > (this.lazy ? 48 : 24) ? 1 : 0) - this.slow) * 0.05;
+        if (this.slow > 0.6 && ++this.n > 40) { this.n = 0; this.slow = 0; if (this.max > 2e5) this.max *= 0.55; else { this.skip = true; tell(); } }
       }
       this.last = now;
       if (this.skip && (this.odd = !this.odd)) return void (this.late = (this.late || 0) + dt);
