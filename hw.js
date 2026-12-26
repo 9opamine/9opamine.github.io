@@ -482,6 +482,25 @@ const PAPER = {
   }
 };
 // one's own sentence from the lesson: a wrong word is touched, or the whole line is written anew
+// Three phrases that are nearly the same, and one of them sounds
+PAPER.heard = {
+  ...pickOne, name: HWK.heard, ask: 'Что звучит', sub: 'Послушай и\u00a0выбери фразу', sec: 13,
+  html: q => `${hqVoice(q.en)}${hqOpts(q.o, false, ' hq-3')}`,
+  why: L => L.q.ru ? txt(L.q.ru) : '', html_: true,
+  hints: L => [{ x: 'Послушай ещё раз, медленнее.', run: P => P.say($('.hv', L.el), 0.62) }]
+};
+// an English phrase is read and understood exactly: the other translations are near
+PAPER.mean = {
+  ...pickOne, name: HWK.mean, ask: 'Что это значит', sub: 'Прочитай и\u00a0выбери точный смысл', sec: 12,
+  html: q => `${hqEn(sayLine(q.en))}${hqOpts(q.o, true, ' hq-3')}`,
+  why: () => '',
+  hints: () => [{ x: 'Посмотри, кто это делает и\u00a0когда.' }]
+};
+// a small word has fallen out of the sentence; nothing shows where
+PAPER.miss = {
+  ...PAPER.trans, name: HWK.miss, ask: 'Верни пропавшее слово', sub: 'В\u00a0каждой фразе не\u00a0хватает одного слова. Напиши её\u00a0целиком', sec: 20,
+  html: q => `<p class="hq-s" lang="en">${esc(q.said)}</p>${hfHTML({ line: true, max: 200 })}`
+};
 PAPER.fix = {
   ...PAPER.spot, name: HWK.fix, ask: 'Найди и исправь ошибку',
   kind: q => q.w ? PAPER.spot : writeIt,

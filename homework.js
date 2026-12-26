@@ -99,20 +99,36 @@ function ownWork(rep) {
 // The sets follow each other from one homework to the next, two tasks of a kind of work do not stand side by side. 'fix' is one's own mistakes; when
 // there are none, sentences with a mistake in them take its place
 const WORK_SETS = {
-  rule: ['gap pairs form tf fix trans build text', 'gap fix ear words build form trans talk', 'pairs gap form story spot trans text', 'gap words fix tf form build trans talk', 'pairs gap ear form fix trans build text'],
-  topic: ['pairs gap tf words build trans text', 'words gap ear build fix trans talk', 'pairs gap story words trans build text', 'gap pairs tf fix trans talk'],
-  talk: ['tf words fix trans talk text', 'pairs ear fix build trans text', 'words tf fix trans talk']
+  rule: ['gap pairs form tf fix trans build text', 'heard pairs form miss fix words build talk', 'mean form ear gap fix trans words text', 'gap fix ear words build form trans talk', 'pairs gap form story spot trans text', 'gap words fix tf form build trans talk', 'pairs gap ear form fix trans build text'],
+  topic: ['pairs gap tf words build trans text', 'heard words mean build fix trans talk', 'words miss heard pairs trans fix text', 'words gap ear build fix trans talk', 'pairs gap story words trans build text', 'gap pairs tf fix trans talk'],
+  talk: ['tf words fix trans talk text', 'heard words fix mean trans talk', 'pairs ear fix build trans text', 'words tf fix trans talk']
 };
 // what the student wants to work on first of all gets one task more
-const AIM_MORE = { talk: ['talk'], ear: ['tf', 'ear'], fix: ['form', 'spot'], words: ['words', 'pairs'], text: ['text'] };
+const AIM_MORE = { talk: ['talk'], ear: ['heard', 'ear'], fix: ['form', 'spot'], words: ['words', 'pairs'], text: ['text'] };
 // what comes in the place of a task that this lesson has no material for
-const INSTEAD = { form: ['trans', 'ear', 'build'], trans: ['form', 'ear'], ear: ['trans', 'form'], story: ['form', 'trans', 'ear'], words: ['trans', 'ear'], pairs: ['words', 'build'], build: ['trans', 'form'], gap: ['form'], tf: ['gap'] };
-const ALIKE = { gap: 'pick', tf: 'pick', pairs: 'pick', words: 'type', form: 'type', trans: 'type', ear: 'type', story: 'type', spot: 'find', fix: 'find', build: 'lay' };
+const INSTEAD = { form: ['trans', 'ear', 'build'], trans: ['form', 'ear'], ear: ['trans', 'form'], story: ['form', 'trans', 'ear'], words: ['trans', 'ear'], pairs: ['words', 'build'], build: ['trans', 'form'], gap: ['form'], tf: ['heard', 'gap'], heard: ['tf', 'ear', 'gap'], mean: ['tf', 'gap'], miss: ['form', 'spot', 'trans'] };
+const ALIKE = { heard: 'pick', mean: 'pick', miss: 'type', gap: 'pick', tf: 'pick', pairs: 'pick', words: 'type', form: 'type', trans: 'type', ear: 'type', story: 'type', spot: 'find', fix: 'find', build: 'lay' };
+// How well each kind of work goes, over the last lessons and homeworks: [right at once, all]. What goes badly comes more often and has more lines,
+// what always goes well makes room for it
+const LIKE_HW = { choose: 'gap', pick: 'gap', fill: 'form', fix: 'spot', translate: 'trans', heard: 'heard' };
+function kindSkill(past = S.past) {
+  const k = {}, add = (id, a, n) => { if (!id || !n) return; const x = k[id] || (k[id] = [0, 0]); x[0] += a; x[1] += n; };
+  for (const p of arrOf(past).slice(0, 10)) { if (p.h) for (const [id, , a, n] of arrOf(p.h.l)) add(id === 'fix' ? 'spot' : id, a, n); for (const [id, [a, n]] of Object.entries(p.k || {})) add(LIKE_HW[id], a, n); }
+  const L = Object.entries(k).filter(([id]) => id !== 'text' && id !== 'talk');
+  return { weak: L.filter(([, [a, n]]) => n >= 6 && a / n < 0.7).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).map(x => x[0]).slice(0, 3), firm: L.filter(([, [a, n]]) => n >= 12 && a / n >= 0.93).map(x => x[0]) };
+}
+// the sentence without a small word that must be there and can be only this one; '' when it has none
+const DROP = [/\b((?:want|wants|wanted|decided|able|hope|hopes|hoping|listen|listens|listened|listening|used|refused|managed|promised|supposed)) to\b/i, /\b((?:go|goes|went|going)) to(?= (?:work|bed|school)\b)/i, /\b(lot|lots|kind|cup|glass|piece|bottle|afraid|tired|proud|capital|full|instead|plenty|front) of\b/i, /\b(once|twice|times) a\b/i, /\b(quite|not|is|are|have|has|had|got|spent|it's|there's) a(?= lot\b)/i, /\b((?:good|bad|better) )at(?= \w)/i, /\b(depends|depend|depending) on\b/i];
+function dropOne(en) { for (const x of DROP) if (x.test(en)) return en.replace(x, '$1').replace(/\s+/g, ' ').trim(); return ''; }
+// two forms that nobody can tell apart by ear are no choice for the ear
+const byEar = (a, b) => { const A = norm(a).split(' '), B = norm(b).split(' '), x = A.filter(w => !B.includes(w)), y = B.filter(w => !A.includes(w)), S1 = 'its your youre their theyre there whose whos to too two'.split(' '); return x.length + y.length > 0 && ![...x, ...y].some(w => /['’]/.test(w) || S1.includes(w)); };
 function layWork(rep, m, before = null) {
   const lv = String(rep.key).split('.')[0], ls = topicOf(rep.key), kind = ls ? ls.rule ? 'rule' : 'topic' : rep.talk || (S.own.find(x => x.key === rep.key) || {}).talk ? 'talk' : 'rule', turn = S.history.filter(h => h.hwk && h !== rep).length, voice = !!window.speechSynthesis && !Say.no;
   // the sentences of the bank: of this lesson, then of the ones before it in its module
-  const mod = ls && typeof BANK !== 'undefined' && BANK[lv] ? MODS[lv].find(x => x.list.some(y => y.key === rep.key)) : null, had = mod ? mod.list.slice(0, mod.list.findIndex(y => y.key === rep.key)).filter(y => S.know[y.key]).reverse() : [];
-  const pool = mod ? [...drawn(rep.key, 99), ...had.slice(0, 6).flatMap(y => mixUp(drawn(y.key, 99)).slice(0, 4))].map(([key, i]) => ({ key, x: bankOf(key).list[i] })) : [], used = new Set(), tipHere = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
+  const mod = ls && typeof BANK !== 'undefined' && BANK[lv] ? MODS[lv].find(x => x.list.some(y => y.key === rep.key)) : null, had = mod ? mod.list.slice(0, mod.list.findIndex(y => y.key === rep.key)).filter(y => S.know[y.key]).reverse() : [], skill = kindSkill(), plus = k => skill.weak.includes(k) ? 3 : 0;
+  // what does not sit yet goes first, also from other modules of the level
+  const shaky = mod ? COURSE[lv].filter(y => y.key !== rep.key && !had.includes(y) && S.know[y.key] && S.know[y.key].n && S.know[y.key].v < FIRM).sort((a, b) => S.know[a.key].v - S.know[b.key].v).slice(0, 3) : [], old = [...shaky, ...had.slice().sort((a, b) => (S.know[a.key].v < FIRM ? 0 : 1) - (S.know[b.key].v < FIRM ? 0 : 1))];
+  const pool = mod ? [...drawn(rep.key, 99), ...old.slice(0, 10).flatMap(y => mixUp(drawn(y.key, 99)).slice(0, 6))].map(([key, i]) => ({ key, x: bankOf(key).list[i] })) : [], used = new Set(), tipHere = key => (topicOf(key) || {}).rule ? bankOf(key).tip : '';
   const take = (k, n) => { const out = []; for (const y of pool) { if (out.length === n) break; if (used.has(y) || !kindsOf(y.x, voice).includes(k)) continue; used.add(y); out.push(y); } return out; };
   const line = (x, right, wrong, ru, tip) => ({ ...pickLine(x, right, wrong), ru, ...(tip ? { tip } : {}) });
   // lines of the bank as the ones that have been met already: a sheet of this lesson is filled with them when it has too few of its own
@@ -126,20 +142,47 @@ function layWork(rep, m, before = null) {
   };
   const MAKE = {
     gap: () => { const own = m.gap.map(x => ({ ...line(x, x.right, x.wrong, x.ru, x.tip), m: 1 })), b = take('pick', Math.max(4, 12 - own.length)).map(({ key, x }) => line(x, x.o[0], x.o.slice(1, 3), x.ru, tipHere(key))); return { q: [...b.slice(0, 2), ...mixUp([...b.slice(2), ...own])].slice(0, 14) }; },
-    form: () => ({ q: take('type', 6).map(({ key, x }) => ({ a: x.a, z: x.z, en: x.o[0], b: baseOf(x), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })) }),
-    spot: () => ({ q: [...m.spot, ...bankSpot(5)].slice(0, 5) }),
+    form: () => ({ q: take('type', 6 + plus('form')).map(({ key, x }) => ({ a: x.a, z: x.z, en: x.o[0], b: baseOf(x), ru: x.ru, ...(tipHere(key) ? { tip: tipHere(key) } : {}) })) }),
+    spot: () => ({ q: [...m.spot, ...bankSpot(5 + plus('spot'))].slice(0, 5 + plus('spot')) }),
     // one's own mistakes stand first, sentences of the lesson with a mistake in them follow
     fix: () => { const own = m.fix.map(x => ({ ...x, own: 1, w: oneWrong(x.said, x.en) ? 1 : 0 })), more = own.length ? bankSpot(Math.max(0, 6 - own.length)).map(x => ({ ...x, w: 1 })) : []; return { q: [...own.map(x => more.length ? { ...x, do: 'Твои фразы с\u00a0урока' } : x), ...more.map(x => ({ ...x, do: 'Похожие ошибки' }))] }; },
-    build: () => ({ q: [...m.build, ...take('build', 5).map(({ x }) => ({ en: saidWith(x), ru: x.ru, extra: [] }))].slice(0, 5).map(x => ({ en: x.en, ru: x.ru, w: piecesOf(x.en, x.extra), ...(x.tip ? { tip: x.tip } : {}) })) }),
+    build: () => ({ q: [...m.build, ...take('build', 5 + plus('build')).map(({ x }) => ({ en: saidWith(x), ru: x.ru, extra: [] }))].slice(0, 5 + plus('build')).map(x => ({ en: x.en, ru: x.ru, w: piecesOf(x.en, x.extra), ...(x.tip ? { tip: x.tip } : {}) })) }),
     // both ways: some are written in English, some are understood
-    trans: () => { const a = [...m.trans, ...take('build', Math.max(0, 4 - m.trans.length)).map(({ x }) => ({ ru: x.ru, en: saidWith(x), also: [] }))].slice(0, 6), b = m.back.slice(0, 3).map(x => { const o = mixUp([x.ru, ...x.wrong]); return { en: x.en, o, r: o.indexOf(x.ru) }; }), out = []; a.slice(0, b.length ? 5 : 6).forEach((x, i) => { out.push(x); if (b[i]) out.push(b[i]); }); return { q: out }; },
+    trans: () => { const a = [...m.trans, ...take('build', Math.max(0, 4 + plus('trans') - m.trans.length)).map(({ x }) => ({ ru: x.ru, en: saidWith(x), also: [] }))].slice(0, 6 + plus('trans')), b = m.back.slice(0, 3).map(x => { const o = mixUp([x.ru, ...x.wrong]); return { en: x.en, o, r: o.indexOf(x.ru) }; }), out = []; a.slice(0, (b.length ? 5 : 6) + plus('trans')).forEach((x, i) => { out.push(x); if (b[i]) out.push(b[i]); }); return { q: out }; },
     tf: () => {
       if (!voice) return { q: [] };
       if (!m.listen) return { q: bankSaid(6) };
       const more = m.listen.say.length < 4 ? bankSaid(3) : [];
       return { text: m.listen.text, q: [...m.listen.say.map(x => more.length ? { ...x, do: 'По рассказу' } : x), ...more.map(x => ({ ...x, do: 'По фразе' }))] };
     },
-    ear: () => ({ q: voice ? [...m.ear, ...take('ear', 4).map(({ x }) => ({ en: saidWith(x), ru: x.ru }))].slice(0, 5) : [] }),
+    ear: () => ({ q: voice ? [...m.ear, ...take('ear', 4 + plus('ear')).map(({ x }) => ({ en: saidWith(x), ru: x.ru }))].slice(0, 5 + plus('ear')) : [] }),
+    // the right one and two with another form in the same place, as long as the ear can tell them apart
+    heard: () => {
+      const q = [];
+      if (voice) for (const y of pool) {
+        if (q.length === 6 + plus('heard')) break;
+        const { x } = y, en = saidWith(x), no = used.has(y) || !kindsOf(x, voice).includes('ear') ? [] : [...new Set(slipsOf(x).map(w => saidWith(x, w)))].filter(z => byEar(z, en));
+        if (no.length < 2 || !byEar(no[0], no[1])) continue;
+        used.add(y);
+        const o = mixUp([en, no[0], no[1]]);
+        q.push({ en, o, r: o.indexOf(en), ru: x.ru });
+      }
+      return { q };
+    },
+    // the wrong translations are the nearest ones of the whole level that speak of something else, in Russian and in English
+    mean: () => {
+      const all = mod ? COURSE[lv].flatMap(y => bankOf(y.key).list).filter(x => !/^–/.test(x.ru)) : [], more = (a, b, len) => { const A = new Set(norm(a).split(' ')); return norm(b).split(' ').filter(w => w.length >= len && !A.has(w)).length; };
+      const other = (x, z) => more(x.ru, z.ru, 3) > 1 && more(z.ru, x.ru, 3) > 0 && more(saidWith(x), saidWith(z), 4) > 1 && more(saidWith(z), saidWith(x), 4) > 0, like = (x, z) => Math.abs(z.ru.length - x.ru.length) < 0.5 * x.ru.length + 6;
+      return { q: pool.filter(y => !used.has(y) && !/^–/.test(y.x.ru) && saidWith(y.x).split(' ').length > 3).slice(0, 6 + plus('mean')).map(y => {
+        used.add(y);
+        const { x } = y, no = [];
+        for (const z of all.filter(z => like(x, z) && other(x, z)).map(z => [near(z.ru, x.ru), z]).sort((a, b) => b[0] - a[0]).slice(0, 12).map(a => a[1])) if (no.length < 2 && !no.some(n => !other(n, z))) no.push(z);
+        const o = mixUp([x, ...no].map(z => z.ru));
+        return { en: saidWith(x), o, r: o.indexOf(x.ru), ru: x.ru };
+      }).filter(q => q.o.length === 3) };
+    },
+    // only a word that has no other in its place: want to, once a week, a lot of
+    miss: () => ({ q: pool.filter(y => !used.has(y) && dropOne(saidWith(y.x))).slice(0, 5 + plus('miss')).map(y => { used.add(y); const { x } = y, en = saidWith(x); return { said: dropOne(en), en, ru: x.ru }; }) }),
     words: () => ({ q: m.words.slice(0, 12) }),
     // no word stands opposite its pair: the lines cross. Five stand together, so the partner is among these five
     pairs: () => { const q = mixUp(m.words.filter((x, i, L) => x.en.length < 26 && x.ru.length < 34 && L.findIndex(y => norm(y.ru) === norm(x.ru)) === i)).slice(0, 10), p = []; for (const B of evenly(q.map((_, i) => i), 5)) { let x = B; if (B.length > 2) do x = mixUp(B); while (x.some((y, i) => y === B[i])); p.push(...x); } return { q: q.map(({ en, ru }) => ({ en, ru })), m: p }; },
@@ -154,11 +197,13 @@ function layWork(rep, m, before = null) {
   // one's own mistakes come first of all: they are what the lesson has shown
   if (m.fix.length < 1) ks = ks.map(k => k === 'fix' ? 'spot' : k).filter((k, i, L) => L.indexOf(k) === i); else if (!ks.includes('fix')) ks = ks.map(k => k === 'spot' ? 'fix' : k);
   for (const k of aimsOf(S.aim).flatMap(a => AIM_MORE[a.part].slice(0, aimsOf(S.aim).length > 2 ? 1 : 2))) if (!ks.includes(k)) ks.splice(k === 'text' || k === 'talk' ? ks.length : Math.max(1, ks.length - 2), 0, k);
+  // what goes badly takes the place of what always goes well, or is one task more
+  for (const k of skill.weak.slice(0, 2)) if (MAKE[k] && !ks.includes(k)) { const i = ks.findIndex(x => skill.firm.includes(x) && !['fix', 'words'].includes(x)); ks.splice(i < 0 ? Math.max(1, ks.length - 2) : i, i < 0 ? 0 : 1, k); }
   // a word can be chosen for any sentence of the bank, the other kinds are more particular: they take theirs first
-  for (const k of ['form', 'ear', 'build', 'trans', 'fix', 'spot', 'tf', 'gap']) if (ks.includes(k)) make(k);
+  for (const k of ['miss', 'heard', 'form', 'ear', 'build', 'trans', 'fix', 'spot', 'tf', 'mean', 'gap']) if (ks.includes(k)) make(k);
   let out = ks.filter(make);
   out = ks.map(k => { const x = make(k) ? k : arrOf(INSTEAD[k]).find(y => !out.includes(y) && make(y)); if (x && x !== k) out.push(x); return x; }).filter(Boolean).map(make);
-  for (const k of ['gap', 'spot', 'build', 'tf', 'ear', 'pairs', 'words', 'story', 'trans', 'form']) if (out.length < 5 && !out.some(T => T.k === k)) { const T = make(k); if (T) out.splice(Math.max(0, out.length - 1), 0, T); }
+  for (const k of ['gap', 'spot', 'build', 'tf', 'ear', 'pairs', 'words', 'story', 'trans', 'form', 'mean', 'heard']) if (out.length < 5 && !out.some(T => T.k === k)) { const T = make(k); if (T) out.splice(Math.max(0, out.length - 1), 0, T); }
   out = out.slice(0, 9);
   out = apart(out);
   const has = k => out.some(T => T.k === k);
@@ -292,6 +337,7 @@ function hardOf(T, i) {
   if (!q) return null;
   if (T.k === 'gap' || T.k === 'form') return { k: T.k, en: saidOf(q, T.k === 'gap' ? q.o[q.r] : q.en), ru: q.ru || '' };
   if (T.k === 'tf') return q.say ? { k: 'tf', en: q.say, ru: q.ru || '' } : null;
+  if (T.k === 'heard') return { k: 'heard', en: q.en, ru: q.ru || '' };
   if (T.k === 'story') return { k: 'story', en: gapLine(T.lines, i), ru: '' };
   return { k: T.k, en: q.en, ru: q.o ? q.o[q.r] : q.ru || '', ...(q.said ? { said: q.said } : {}) };
 }
@@ -326,6 +372,7 @@ function missHTML({ T, i, said, ok }) {
   if (k === 'story') { const x = storyLine(T.lines, i); return li(`${esc(x.a)}${del(said)}<b>${esc(x.en)}</b>${esc(x.z)}`); }
   if (k === 'tf') return `<li${ok ? ' data-ok' : ''}><p${hasRu(q.x) ? '' : ' lang="en"'}>${txt(q.x)}</p><p class="hq-r"><b>${q.ok ? 'Верно' : 'Неверно'}</b>${q.say ? `: <span lang="en">${sayLine(q.say)}</span>` : ''}</p></li>`;
   if (k === 'words' || k === 'pairs') return `<li${ok ? ' data-ok' : ''}><p lang="en">${del(said)}<b>${sayLine(q.en)}</b></p><p class="hq-r">${txt(q.ru)}</p></li>`;
+  if (k === 'heard') return li(`<b>${esc(q.en)}</b>`, q.ru);
   if (q.o) return `<li${ok ? ' data-ok' : ''}><p lang="en">${sayLine(q.en)}</p><p class="hq-r"><b>${txt(q.o[q.r])}</b></p></li>`;
   const was = said || q.said || '', D = was && norm(was) !== norm(q.en) ? wordDiff(was, q.en) : null;
   return li(D ? diffHTML(D, 'del') : `<b>${esc(q.en)}</b>`, q.ru);
