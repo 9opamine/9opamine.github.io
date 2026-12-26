@@ -354,14 +354,14 @@ const roadHTML = ({ wide }) => {
 };
 // the price: what the first lesson gives, in four sheets of glass ("Step Layers" of smoothui, MIT). The stack keeps still and every sheet
 // wears the name of its part. The lit one is white and has a moment of the lesson on it; the sheets over it are clear
-const voice = (k, two) => { const bar = i => { const x = i / 31, a = 1 + 14 * Math.abs(Math.sin(x * (8.6 + k) + k) * (0.45 + 0.55 * Math.sin(x * (23 + k * 3) + 1))) * Math.sin(x * Math.PI) ** 0.7; return `M${(1 + x * 98).toFixed(1)} ${(15 - a).toFixed(1)}V${(15 + a).toFixed(1)}`; }, run = (f, t) => Array.from({ length: t - f }, (_, i) => bar(f + i)).join('');
-  return `<svg class="ly-v" viewBox="0 0 100 30">${two ? `<path class="i" d="${run(0, 14)}"/><path d="${run(15, 32)}"/>` : `<path d="${run(0, 32)}"/>`}</svg>`; };
+const voice = () => `<svg class="ly-v" viewBox="0 0 100 30"><path d="${Array.from({ length: 32 }, (_, i) => { const x = i / 31, a = 1 + 14 * Math.abs(Math.sin(x * 9.6 + 1) * (0.45 + 0.55 * Math.sin(x * 26 + 1))) * Math.sin(x * Math.PI) ** 0.7; return `M${(1 + x * 98).toFixed(1)} ${(15 - a).toFixed(1)}V${(15 + a).toFixed(1)}`; }).join('')}"/></svg>`;
 const lights = (x, f = 0) => x.split(' ').map((w, i) => `<b style="--n:${f + i}">${w}</b>`).join(' ');
+// every sheet is a picture of its own: a voice, one big word, two lines of a talk, the way that lies ahead
 const ON_IT = [
-  () => `${voice(1)}<p lang="en">${lights('Nice to')}<br>${lights('meet you.', 2)}</p>`,
-  () => `${voice(2)}<p lang="en">${lights('I')} <s>go</s> <em>went</em><br>${lights('to Rome.', 1)}</p>`,
-  () => `${voice(4, true)}<p lang="en">${lights('For two?')}<br><q>${lights('Yes, please.', 3)}</q></p>`,
-  () => `${voice(6)}<ul>${['Разбор ошибок', 'План уроков'].map((x, i) => `<li style="--n:${i * 2}"><svg viewBox="0 0 18 18"><path pathLength="1" d="M3 9.8l3.9 3.8L15 4.8"/></svg>${x}</li>`).join('')}</ul>`
+  () => `${voice()}<p lang="en">${lights('Nice to')}<br>${lights('meet you.', 2)}</p>`,
+  () => `<div class="ly-w" lang="en"><s>go</s><em>went</em></div>`,
+  () => `<div class="ly-t" lang="en"><q>For two?</q><q>Yes, please.</q></div>`,
+  () => `<svg class="ly-r" viewBox="0 0 82 44"><path pathLength="1" d="M7 9H61a11 11 0 0 1 0 22H7"/><path pathLength="1" d="M7 9H61a11 11 0 0 1 0 22H7"/><circle cx="7" cy="9" r="6"/><circle cx="40" cy="9" r="4.6"/><circle cx="72" cy="20" r="4.6"/><circle cx="40" cy="31" r="4.6"/><circle cx="7" cy="31" r="4.6"/><path pathLength="1" d="M4.2 9.2l2 2 3.8-4.2"/></svg><p>${lights('План готов')}</p>`
 ];
 const layers = () => `<figure class="lay rv" aria-hidden="true"><div>${ON_IT.map((f, i) => `<div class="ly" data-act="layer" data-v="${i}" style="--i:${i};z-index:${4 - i}"><div class="ly3"><i></i><i></i><i></i><div class="ly-c">${f()}</div><span><small>${i + 1}</small>${FIRST[i][0]}</span></div></div>`).join('')}</div></figure>
     <ol class="vh">${FIRST.map(([a, b]) => `<li>${a}. ${b}</li>`).join('')}</ol>`;
