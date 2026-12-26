@@ -27,12 +27,50 @@ void main(){
   // ---------- what the light can turn into ----------
   // A shape is a small picture of distances to its edge, in radii of the ball: whatever can be drawn, a word too, becomes light, and two
   // pictures are mixed point by point, so each shape flows into each other one
-  const GRID = 128, SPAN = 3.4, TAU = Math.PI * 2;
+  const GRID = 160, SPAN = 3.4, TAU = Math.PI * 2;
   const dots = (g, n, f) => { g.beginPath(); for (let i = 0; i < n; i++) { const [a, r] = f(i), x = Math.sin(a) * r, y = -Math.cos(a) * r; if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.closePath(); };
   // soft corners: the line around the shape is round
   const soft = (g, w) => { g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.fill(); g.stroke(); };
   const disc = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  const cut = (g, f) => { g.save(); g.globalCompositeOperation = 'destination-out'; f(); g.restore(); };
+  const poly = (g, list, w) => { g.beginPath(); list.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); if (w) soft(g, w); else g.fill(); };
+  const line = (g, w, list) => { g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.beginPath(); list.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+  const oval = (g, x, y, a, b, t = 0) => { g.beginPath(); g.ellipse(x, y, a, b, t, 0, TAU); g.fill(); };
+  const path = (g, d, w) => { const p = new Path2D(d); g.lineWidth = w || 0.01; g.lineJoin = g.lineCap = 'round'; g.fill(p); if (w) g.stroke(p); };
+  const wire = (g, d, w) => { g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.stroke(new Path2D(d)); };
   const FORMS = {
+    cat: g => { oval(g, 0, 0.18, 0.92, 0.8); for (const k of [-1, 1]) poly(g, [[k * 0.8, -0.86], [k * 0.86, 0], [k * 0.22, -0.42]], 0.14); cut(g, () => { oval(g, -0.34, 0.1, 0.09, 0.17); oval(g, 0.34, 0.1, 0.09, 0.17); wire(g, 'M-.2 .5Q-.1 .62 0 .5Q.1 .62 .2 .5', 0.07); }); },
+    fish: g => { path(g, 'M-1.02 0C-.7-.72 .3-.78 .66-.06L1.18-.56C1.08-.2 1.08.2 1.18.56L.66.06C.3.78-.7.72-1.02 0Z', 0.1); cut(g, () => disc(g, -0.56, -0.12, 0.1)); },
+    butterfly: g => { for (const k of [-1, 1]) { oval(g, k * 0.58, -0.34, 0.6, 0.46, k * -0.6); oval(g, k * 0.44, 0.46, 0.4, 0.38, k * 0.5); } line(g, 0.17, [[0, -0.5], [0, 0.66]]); wire(g, 'M0-.55Q-.08-.95-.32-1.02M0-.55Q.08-.95.32-1.02', 0.07); },
+    rocket: g => { path(g, 'M0-1.3C.52-.86.5-.1.38.5L-.38.5C-.5-.1-.52-.86 0-1.3Z', 0.06); for (const k of [-1, 1]) path(g, `M${k * 0.42}-.02L${k * 0.84}.44L${k * 0.8}.82L${k * 0.38}.5Z`, 0.08); path(g, 'M-.22.76Q0 .66.22.76Q.16 1.08 0 1.34Q-.16 1.08-.22.76Z', 0.03); cut(g, () => disc(g, 0, -0.42, 0.18)); },
+    ghost: g => { path(g, 'M-.8.86L-.8-.2C-.8-1.3.8-1.3.8-.2L.8.86Q.62 1.06.53.84Q.4.6.27.84Q.13 1.08 0 .84Q-.13.6-.27.84Q-.4 1.08-.53.84Q-.62.66-.8.86Z', 0.08); cut(g, () => { oval(g, -0.28, -0.26, 0.11, 0.17); oval(g, 0.28, -0.26, 0.11, 0.17); oval(g, 0, 0.14, 0.1, 0.12); }); },
+    tree: g => { poly(g, [[0, -1.24], [0.5, -0.56], [-0.5, -0.56]], 0.12); poly(g, [[0, -0.86], [0.72, 0.06], [-0.72, 0.06]], 0.12); poly(g, [[0, -0.36], [0.92, 0.72], [-0.92, 0.72]], 0.12); line(g, 0.3, [[0, 0.8], [0, 1.02]]); },
+    snow: g => { for (let i = 0; i < 6; i++) { g.save(); g.rotate(i * TAU / 6); line(g, 0.13, [[0, 0], [0, -1.16]]); line(g, 0.11, [[-0.3, -1.0], [0, -0.72], [0.3, -1.0]]); line(g, 0.1, [[-0.2, -0.58], [0, -0.4], [0.2, -0.58]]); g.restore(); } },
+    gift: g => { g.fillRect(-0.98, -0.42, 1.96, 0.42); g.fillRect(-0.84, 0.09, 1.68, 0.86); wire(g, 'M0-.48C-.2-1.1-.86-1.02-.62-.62Q-.4-.42 0-.48C.2-1.1.86-1.02.62-.62Q.4-.42 0-.48', 0.13); cut(g, () => { g.fillRect(-0.17, -0.5, 0.07, 1.6); g.fillRect(0.1, -0.5, 0.07, 1.6); }); },
+    crown: g => { poly(g, [[-0.86, 0.36], [-1.02, -0.6], [-0.46, -0.1], [0, -0.92], [0.46, -0.1], [1.02, -0.6], [0.86, 0.36]], 0.12); line(g, 0.2, [[-0.8, 0.72], [0.8, 0.72]]); },
+    cup: g => { path(g, 'M-.86-.2L.5-.2L.46.38Q.4.92-.18.92Q-.76.92-.82.38Z', 0.1); wire(g, 'M.56.0C1.14-.12 1.1.62.42.56', 0.14); wire(g, 'M-.46-.54Q-.62-.74-.46-.9Q-.3-1.06-.46-1.24M.04-.54Q-.12-.74.04-.9Q.2-1.06.04-1.24', 0.11); },
+    plane: g => { path(g, 'M0-1.24Q.17-1.02.17-.5L1.2.26L1.2.5L.17.2L.12.78L.44 1.04L.44 1.2L0 1.08L-.44 1.2L-.44 1.04L-.12.78L-.17.2L-1.2.5L-1.2.26L-.17-.5Q-.17-1.02 0-1.24Z', 0.09); },
+    note: g => { oval(g, -0.52, 0.72, 0.34, 0.26, -0.3); oval(g, 0.62, 0.5, 0.34, 0.26, -0.3); line(g, 0.14, [[-0.25, 0.66], [-0.25, -0.76], [0.89, -1.0], [0.89, 0.42]]); poly(g, [[-0.25, -0.82], [0.89, -1.06], [0.89, -0.66], [-0.25, -0.42]], 0.08); },
+    bulb: g => { path(g, 'M-.34.5C-.36.2-.78.0-.78-.46C-.78-1.5.78-1.5.78-.46C.78.0.36.2.34.5Z', 0.08); line(g, 0.15, [[-0.28, 0.76], [0.28, 0.76]]); line(g, 0.15, [[-0.18, 1.02], [0.18, 1.02]]); cut(g, () => wire(g, 'M-.14.56L-.24-.1L0 .06L.24-.1L.14.56', 0.07)); },
+    book: g => { path(g, 'M-.05-.52C-.4-.84-.86-.8-1.16-.68L-1.16.62C-.86.5-.4.48-.05.8Z', 0.08); path(g, 'M.05-.52C.4-.84.86-.8 1.16-.68L1.16.62C.86.5.4.48.05.8Z', 0.08); cut(g, () => wire(g, 'M-.9-.36Q-.6-.42-.32-.26M-.9.04Q-.6-.02-.32.14M.9-.36Q.6-.42.32-.26M.9.04Q.6-.02.32.14', 0.07)); },
+    eye: g => { path(g, 'M-1.22 0C-.6-.92.6-.92 1.22 0C.6.92-.6.92-1.22 0Z', 0.06); cut(g, () => disc(g, 0, 0, 0.5)); disc(g, 0, 0, 0.36); cut(g, () => disc(g, 0.12, -0.12, 0.1)); },
+    bubble: g => { path(g, 'M-.76-.84L.76-.84Q1.1-.84 1.1-.5L1.1.2Q1.1.54.76.54L-.1.54L-.56 1.02L-.52.54L-.76.54Q-1.1.54-1.1.2L-1.1-.5Q-1.1-.84-.76-.84Z', 0.06); cut(g, () => { for (const x of [-0.5, 0, 0.5]) disc(g, x, -0.15, 0.13); }); },
+    glass: g => { path(g, 'M-.66-.92L.66-.92C.66-.34.1-.2.1 0C.1.2.66.34.66.92L-.66.92C-.66.34-.1.2-.1 0C-.1-.2-.66-.34-.66-.92Z', 0.06); line(g, 0.17, [[-0.82, -1.12], [0.82, -1.12]]); line(g, 0.17, [[-0.82, 1.12], [0.82, 1.12]]); cut(g, () => poly(g, [[-0.4, -0.78], [0.4, -0.78], [0.32, -0.54], [-0.32, -0.54]])); },
+    gem: g => { poly(g, [[-0.6, -0.76], [0.6, -0.76], [1.08, -0.2], [0, 1.02], [-1.08, -0.2]], 0.08); cut(g, () => { wire(g, 'M-1.1-.2L1.1-.2M-.42-.2L0 .9L.42-.2L0-.76L-.42-.2', 0.055); }); },
+    ring: g => { disc(g, 0, 0, 1.06); cut(g, () => disc(g, 0, 0, 0.5)); },
+    planet: g => { g.rotate(-0.36); g.lineWidth = 0.13; g.beginPath(); g.ellipse(0, 0.02, 1.36, 0.38, 0, 0, TAU); g.stroke(); cut(g, () => { g.beginPath(); g.arc(0, 0, 0.82, Math.PI, TAU); g.lineTo(0.82, 0.06); g.lineTo(-0.82, 0.06); g.fill(); }); g.save(); g.beginPath(); g.rect(-2, -2, 4, 2.04); g.clip(); disc(g, 0, 0, 0.74); g.restore(); disc(g, 0, 0, 0.74); cut(g, () => { g.lineWidth = 0.27; g.beginPath(); g.ellipse(0, 0.02, 1.36, 0.38, 0, 0.3, Math.PI - 0.3); g.stroke(); }); g.lineWidth = 0.13; g.beginPath(); g.ellipse(0, 0.02, 1.36, 0.38, 0, 0, Math.PI); g.stroke(); },
+    gear: g => { disc(g, 0, 0, 0.82); for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * TAU / 8); poly(g, [[-0.17, -0.7], [-0.12, -1.08], [0.12, -1.08], [0.17, -0.7]], 0.1); g.restore(); } cut(g, () => disc(g, 0, 0, 0.36)); },
+    spiral: g => { g.lineWidth = 0.19; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= 130; i++) { const a = i / 130 * TAU * 2.6, q = 0.05 + 1.08 * i / 130; if (i) g.lineTo(Math.cos(a) * q, Math.sin(a) * q); else g.moveTo(q, 0); } g.stroke(); },
+    endless: g => wire(g, 'M0 0C.36-.62 1.18-.7 1.18 0C1.18.7.36.62 0 0C-.36-.62-1.18-.7-1.18 0C-1.18.7-.36.62 0 0Z', 0.27),
+    umbrella: g => { path(g, 'M-1.12.02C-1.06-1.34 1.06-1.34 1.12.02Q.9-.2.74.02Q.56-.2.37.02Q.18-.2 0 .02Q-.18-.2-.37.02Q-.56-.2-.74.02Q-.9-.2-1.12.02Z', 0.06); wire(g, 'M0-1.02L0-1.16M0 0L0 .82Q0 1.08.2 1.08Q.4 1.08.4.84', 0.13); },
+    apple: g => { path(g, 'M0-.42C-.3-.7-.98-.6-.94.12C-.9.72-.5 1.08-.22 1.0Q0 .92.22 1.0C.5 1.08.9.72.94.12C.98-.6.3-.7 0-.42Z', 0.06); path(g, 'M.08-.62Q.12-1.14.62-1.14Q.58-.64.08-.62Z', 0.04); },
+    mushroom: g => { path(g, 'M-1.06.08C-1.06-1.34 1.06-1.34 1.06.08Q0 .34-1.06.08Z', 0.1); path(g, 'M-.32.38Q0 .44.32.38L.4.94Q0 1.12-.4.94Z', 0.08); cut(g, () => { disc(g, -0.42, -0.36, 0.18); disc(g, 0.18, -0.62, 0.14); disc(g, 0.56, -0.2, 0.15); }); },
+    paw: g => { path(g, 'M0-.1C.4-.1.74.4.7.68C.64 1.06.3.86 0 .86C-.3.86-.64 1.06-.7.68C-.74.4-.4-.1 0-.1Z', 0.1); for (const [x, y, a] of [[-0.88, -0.1, -0.4], [-0.34, -0.62, -0.12], [0.34, -0.62, 0.12], [0.88, -0.1, 0.4]]) oval(g, x, y, 0.22, 0.31, a); },
+    smile: g => { oval(g, -0.42, -0.42, 0.17, 0.27); oval(g, 0.42, -0.42, 0.17, 0.27); wire(g, 'M-.82.22Q0 1.12.82.22', 0.24); },
+    sprout: g => { wire(g, 'M0 1.0Q.04.4 0-.04', 0.15); path(g, 'M0-.02C-.9.04-1.06-.44-1.02-.76C-.4-.8 0-.56 0-.02Z', 0.06); path(g, 'M.02.3C.7.36.96-.02.98-.34C.46-.36.06-.16.02.3Z', 0.06); },
+    drops: g => { for (let i = 0; i < 9; i++) disc(g, Math.sin(i * TAU / 9) * (i % 2 ? 1.02 : 1.2), Math.cos(i * TAU / 9) * (i % 2 ? 1.02 : 1.2), i % 3 ? 0.17 : 0.25); disc(g, 0, 0, 0.3); },
+    puddle: g => { oval(g, 0, 0.72, 1.24, 0.24); oval(g, -0.24, 0.6, 0.6, 0.24); },
+    sly: g => { line(g, 0.2, [[-0.74, -0.5], [-0.24, -0.34]]); line(g, 0.2, [[0.74, -0.5], [0.24, -0.34]]); wire(g, 'M-.62.42Q.3.86.86.08', 0.22); },
     square: g => { g.beginPath(); g.rect(-0.66, -0.66, 1.32, 1.32); soft(g, 0.36); },
     triangle: g => { dots(g, 3, i => [i * TAU / 3, 1.0]); g.translate(0, 0.16); soft(g, 0.36); },
     sun: g => { disc(g, 0, 0, 0.62); g.lineWidth = 0.15; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const a = i * TAU / 12, z = i % 2 ? 1.1 : 1.24; g.beginPath(); g.moveTo(Math.sin(a) * 0.88, Math.cos(a) * 0.88); g.lineTo(Math.sin(a) * z, Math.cos(a) * z); g.stroke(); } },
@@ -64,21 +102,24 @@ void main(){
   function shapeOf(name) {
     if (!name) return BALL;
     if (drawn.has(name)) return drawn.get(name);
-    const c = document.createElement('canvas'), n = GRID; c.width = c.height = n;
+    // drawn twice as large, so the edge has no steps
+    const c = document.createElement('canvas'), n = GRID, N = n * 2; c.width = c.height = N;
     const g = c.getContext('2d', { willReadFrequently: true });
-    g.translate(n / 2, n / 2); g.scale(n / SPAN, n / SPAN);
+    g.translate(n, n); g.scale(N / SPAN, N / SPAN);
     (FORMS[name] || word(name))(g);
-    const a = g.getImageData(0, 0, n, n).data, out = new Float64Array(n * n), inn = new Float64Array(n * n), d = new Float64Array(n), z = new Float64Array(n + 1), v = new Uint16Array(n), res = new Float32Array(n * n * 2);
-    for (let i = 0; i < n * n; i++) { const p = a[i * 4 + 3] / 255, e = 0.5 - p; out[i] = p >= 1 ? 0 : p <= 0 ? 1e20 : e > 0 ? e * e : 0; inn[i] = p <= 0 ? 0 : p >= 1 ? 1e20 : e < 0 ? e * e : 0; }
-    for (const f of [out, inn]) { for (let x = 0; x < n; x++) far1(f, x, n, n, d, v, z); for (let y = 0; y < n; y++) far1(f, y * n, 1, n, d, v, z); }
-    for (let i = 0; i < n * n; i++) res[i * 2] = (Math.sqrt(out[i]) - Math.sqrt(inn[i])) * SPAN / n;
+    const a = g.getImageData(0, 0, N, N).data, out = new Float64Array(N * N), inn = new Float64Array(N * N), d = new Float64Array(N), z = new Float64Array(N + 1), v = new Uint16Array(N), res = new Float32Array(n * n * 2);
+    for (let i = 0; i < N * N; i++) { const p = a[i * 4 + 3] / 255, e = 0.5 - p; out[i] = p >= 1 ? 0 : p <= 0 ? 1e20 : e > 0 ? e * e : 0; inn[i] = p <= 0 ? 0 : p >= 1 ? 1e20 : e < 0 ? e * e : 0; }
+    for (const f of [out, inn]) { for (let x = 0; x < N; x++) far1(f, x, N, N, d, v, z); for (let y = 0; y < N; y++) far1(f, y * N, 1, N, d, v, z); }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let q = 0; for (const k of [0, 1, N, N + 1]) { const m = y * 2 * N + x * 2 + k; q += Math.sqrt(out[m]) - Math.sqrt(inn[m]); } res[(y * n + x) * 2] = q / 4 * SPAN / N; }
     // the thickness: like a skin blown up from inside, so there is no crease; for a circle this is a ball. Over-relaxed, a few milliseconds
     const u = new Float32Array(n * n), hh = 4 * (SPAN / n) ** 2, ins = []; let top = 1e-6;
-    for (let i = n; i < n * n - n; i++) if (a[i * 4 + 3] > 127) ins.push(i);
-    for (let t = 0; t < 110; t++) for (const i of ins) u[i] += 1.9 * ((u[i - 1] + u[i + 1] + u[i - n] + u[i + n] + hh) / 4 - u[i]);
+    for (let i = n; i < n * n - n; i++) if (res[i * 2] < 0) ins.push(i);
+    for (let t = 0; t < 140; t++) for (const i of ins) u[i] += 1.93 * ((u[i - 1] + u[i + 1] + u[i - n] + u[i + n] + hh) / 4 - u[i]);
     for (const i of ins) top = Math.max(top, u[i]);
     for (let i = 0; i < n * n; i++) res[i * 2 + 1] = Math.max(0, u[i] / top);
-    if (drawn.size > 40) drawn.delete(drawn.keys().next().value);
+    // the steps of the small picture are rubbed out
+    for (let k = 0; k < 2; k++) for (const st of [2, n * 2]) { const o = res.slice(); for (let i = st; i < n * n * 2 - st; i += 2) res[i] = (o[i - st] + 2 * o[i] + o[i + st]) / 4; }
+    if (drawn.size > 80) drawn.delete(drawn.keys().next().value);
     drawn.set(name, res);
     return res;
   }
@@ -97,15 +138,55 @@ void main(){
     frown: { f: 'heavy', full: 1, live: t => ({ y: -0.07, x: 0.006 * wave(t, 6.1), k: 1 + 0.02 * wave(t, 0.5), q: 0.02 * wave(t, 0.5) }) },
     angry: { full: 1, spike: 1, kick: 5, live: t => ({ x: 0.012 * wave(t, 9.1) + 0.007 * wave(t, 13.7), y: 0.01 * wave(t, 11.3), k: 0.92 + 0.05 * Math.max(0, wave(t, 1.9)) }), wild: 1 },
     sad: { f: 'drop', full: 1, live: t => ({ y: -0.1 - 0.05 * wave(t, 0.14), q: 0.03 * wave(t, 0.28), k: 0.9, a: 0.04 * wave(t, 0.14, 1) }) },
+    love: { f: 'heart', full: 1, live: t => ({ k: 1.05 * beat(t), y: 0.03 * wave(t, 0.25), a: 0.06 * wave(t, 0.2) }) },
+    laugh: { full: 1, wild: 1, live: t => { const on = 0.35 + 0.65 * Math.max(0, wave(t, 0.33)); return { q: 0.1 * on * wave(t, 5.2), y: 0.05 * on * Math.abs(wave(t, 2.6)), a: 0.09 * on * wave(t, 1.3), k: 1.03 }; } },
+    fear: { full: 1, wild: 1, spike: 0.1, kick: 6, live: t => ({ k: 0.66 + 0.03 * wave(t, 0.7), x: 0.02 * wave(t, 12.3), y: -0.05 + 0.008 * wave(t, 15), q: 0.05 }) },
+    shy: { full: 1, live: t => ({ k: 0.76, x: 0.26 + 0.03 * wave(t, 0.3), y: -0.16, a: 0.3, q: -0.09 + 0.02 * wave(t, 0.5) }) },
+    proud: { full: 1, kick: 3, live: t => ({ k: Math.min(1.2, 0.95 + t * 0.35) + 0.015 * wave(t, 0.3), y: 0.08, q: 0.05 }) },
+    curious: { full: 1, live: t => { const u = Math.floor(t / 1.5) % 2 ? 1 : -1; return { x: 0.2 * u, a: 0.24 * u, q: 0.12, y: 0.06, k: 1.02 }; } },
+    bored: { f: 'puddle', live: t => ({ q: 0.05 * wave(t, 0.18), k: 1 }) },
+    sly: { f: 'sly', full: 1, live: t => ({ x: 0.12 * Math.round(wave(t, 0.22)), a: 0.05 * wave(t, 0.22), k: 1 }) },
+    dance: { full: 1, live: t => { const b = t * 1.9, i = Math.floor(b) % 4, u = b % 1, e = Math.sin(Math.min(1, u * 1.5) * Math.PI); return { x: [0.22, -0.22, 0.12, -0.12][i], a: [0.26, -0.26, 0.5, -0.5][i] * e, y: 0.13 * e, q: 0.12 * e - 0.06 }; } },
     sleep: { f: 'lens', live: t => ({ y: -0.2, q: 0.05 * wave(t, 0.13), k: 0.9 + 0.03 * wave(t, 0.13) }) }
+  };
+  // how a shape lives, unless it only floats
+  const beat = t => { const u = t * 1.1 % 1, p = x => Math.exp(-(((u - x) / 0.055) ** 2)); return 1 + 0.13 * p(0.12) + 0.08 * p(0.34); };
+  const blink = t => { const u = t % 3.1; return u > 2.86 ? Math.max(0.07, Math.abs(u - 2.98) / 0.12) : 1; };
+  const OWN = {
+    heart: t => ({ k: 1.02 * beat(t) }),
+    butterfly: t => ({ w: 0.56 + 0.44 * Math.abs(wave(t, 0.85)), y: 0.12 * wave(t, 0.42), x: 0.12 * wave(t, 0.21), a: 0.16 * wave(t, 0.21, 1) }),
+    eye: t => ({ h: blink(t), x: 0.09 * Math.round(wave(t, 0.23)), k: 1.04 }),
+    smile: t => ({ h: 1, a: 0.07 * wave(t, 0.4), y: 0.04 * Math.abs(wave(t, 0.8)) }),
+    cat: t => ({ a: 0.13 * wave(t, 0.25) * Math.abs(wave(t, 0.12)), y: 0.02 * wave(t, 0.5) }),
+    fish: t => ({ x: 0.15 * wave(t, 0.2), y: 0.07 * wave(t, 0.33), a: 0.1 * wave(t, 0.9), w: 1 + 0.06 * wave(t, 1.8) }),
+    rocket: t => t < 0.9 ? { x: 0.025 * wave(t, 17), y: -0.1, q: -0.05 } : { y: -0.1 + 0.5 * Math.min(1, ((t - 0.9) / 1.1) ** 2) + 0.03 * wave(t, 0.8), x: 0.008 * wave(t, 15), q: 0.05, a: 0.05 * wave(t, 0.3), k: 0.94 },
+    ghost: t => ({ x: 0.16 * wave(t, 0.17), y: 0.09 * wave(t, 0.31), a: 0.1 * wave(t, 0.17, 1.4), q: 0.03 * wave(t, 0.62) }),
+    snow: t => ({ a: t * 0.35, y: 0.05 * wave(t, 0.2) }), gear: t => ({ a: t * 0.8 }), spiral: t => ({ a: -t * 2.2, k: 1 + 0.03 * wave(t, 0.4) }),
+    ring: t => ({ w: 0.3 + 0.75 * Math.abs(Math.cos(t * 1.5)) }), gem: t => ({ w: 0.55 + 0.45 * Math.abs(Math.cos(t * 1.1)), y: 0.03 * wave(t, 0.3) }),
+    planet: t => ({ a: 0.09 * wave(t, 0.12), y: 0.03 * wave(t, 0.2) }), plane: t => ({ a: 0.32 * wave(t, 0.16), x: -0.18 * wave(t, 0.16, 0.7), y: 0.06 * wave(t, 0.3) }),
+    note: t => ({ y: 0.12 * Math.abs(wave(t, 0.95)), a: 0.13 * wave(t, 0.95) }), cup: t => ({ q: 0.012 * wave(t, 0.4) }), bulb: t => ({ k: 1.03 + 0.03 * wave(t, 0.8), a: 0.05 * wave(t, 0.3) }),
+    glass: t => { const u = t % 3.4; return { a: Math.PI * (Math.floor(t / 3.4) + Math.min(1, Math.max(0, (u - 2.5) / 0.8)) ** 2) }; },
+    gift: t => { const u = t % 2.2; return u > 1.5 ? { a: 0.09 * wave(u, 5) * (2.2 - u), q: 0.05 } : {}; }, bubble: t => ({ k: 1 + 0.03 * Math.max(0, wave(t, 1.4)), y: 0.02 * wave(t, 0.7) }),
+    umbrella: t => ({ a: 0.18 * wave(t, 0.22), y: 0.08 * wave(t, 0.16) }), mushroom: t => ({ q: 0.06 * wave(t, 0.8) }), sprout: t => ({ a: 0.1 * wave(t, 0.35), k: Math.min(1, 0.55 + t * 0.4) }), tree: t => ({ a: 0.03 * wave(t, 0.3) }),
+    star: t => ({ a: 0.2 * wave(t, 0.25), k: 1.03 + 0.05 * Math.max(0, wave(t, 1.3)) }), bolt: t => ({ x: 0.014 * wave(t, 13), k: 1.04 }), endless: t => ({ a: 0.12 * wave(t, 0.2), q: 0.05 * wave(t, 0.4) }), paw: t => ({ q: -0.08 * Math.max(0, wave(t, 0.7)), a: 0.08 * wave(t, 0.35) }), crown: t => ({ y: 0.05 + 0.03 * wave(t, 0.3), a: 0.05 * wave(t, 0.2) })
   };
   // one movement and back: yes, no, a wink of the whole body, a small jump
   const MOVE = {
     yes: [0.95, u => ({ y: -0.13 * Math.sin(u * TAU * 2) * (1 - u), q: -0.05 * Math.sin(u * TAU * 2) * (1 - u) })],
     no: [0.95, u => ({ x: 0.17 * Math.sin(u * TAU * 2.5) * (1 - u), a: -0.1 * Math.sin(u * TAU * 2.5) * (1 - u) })],
+    blink: [0.42, u => ({ h: 1 - 0.93 * Math.sin(u * Math.PI) ** 2 })],
+    flip: [0.95, u => { const e = u * u * (3 - 2 * u); return { a: -TAU * e, y: 0.32 * Math.sin(u * Math.PI), q: 0.06 * Math.sin(u * TAU) }; }],
+    spin: [1.1, u => { const e = u * u * (3 - 2 * u); return { w: Math.max(0.08, Math.abs(Math.cos(e * TAU * 1.5))) }; }],
+    sneeze: [1.25, u => u < 0.62 ? { k: 1 + 0.16 * (u / 0.62) ** 2, q: 0.13 * (u / 0.62), a: -0.14 * u, y: 0.1 * u } : { k: 1 - 0.2 * Math.exp(-(u - 0.62) * 9), x: 0.09 * wave(u, 9) * Math.exp(-(u - 0.62) * 9), q: -0.22 * Math.exp(-(u - 0.62) * 9) }],
+    bow: [1.3, u => ({ a: 0.42 * Math.sin(u * Math.PI) ** 2, y: -0.15 * Math.sin(u * Math.PI) ** 2, q: -0.08 * Math.sin(u * Math.PI) ** 2 })],
     jump: [0.8, u => ({ y: 0.34 * Math.max(0, Math.sin((u - 0.18) / 0.64 * Math.PI)), q: u < 0.18 ? -0.22 * Math.sin(u / 0.18 * Math.PI / 2) : u < 0.82 ? 0.14 * Math.sin((u - 0.18) / 0.64 * Math.PI) : -0.16 * Math.sin((1 - u) / 0.18 * Math.PI) })]
   };
-  const NONE = { q: 0, x: 0, y: 0, a: 0, k: 1 };
+  const NONE = { q: 0, x: 0, y: 0, a: 0, k: 1, w: 1, h: 1 }, MULTI = /^[kwh]$/;
+  // small stories: one shape becomes the next one
+  const TALES = {
+    count: [['3', '2', '1', 'go!'], 0.95], bloom: [['drop', 'sprout', 'flower', 'butterfly'], 1.5], weather: [['sun', 'cloud', 'bolt', 'umbrella', 'sun'], 1.35], night: [['sun', 'moon', 'star', 'sleep'], 1.6],
+    idea: [['think', 'gear', 'bulb', 'wow'], 1.4], trip: [['house', 'plane', 'cloud', 'planet', 'rocket'], 1.5], burst: [['drops'], 0.62], winter: [['snow', 'tree', 'gift', 'love'], 1.5], abc: [['A', 'B', 'C', 'smile'], 0.95]
+  };
   const FRAG = `#version 300 es
 precision highp float;
 #define LIM ${(SPAN / 2 - 0.02).toFixed(3)}
@@ -126,7 +207,7 @@ void main(){
   vec2 q=vec2(V.x*p.x+V.y*p.y,V.z*p.x+V.w*p.y)/rad;float lq=length(q),e=lq-1.,hi=1.-min(lq*lq,1.);vec2 gr=q;
   if(M.x>.0){
    vec2 k=clamp(q,-LIM,LIM),h=vec2(SPAN/GRD,0.);vec2 uv=vec2(.5+k.x/SPAN,.5-k.y/SPAN);vec2 a=texture(S,uv).rg;
-   e=a.r+length(q-k);hi=a.g;h/=SPAN;
+   e=a.r+length(q-k);hi=a.g*smoothstep(-.005,.075,-e)+max(0.,-e)*.15;h/=SPAN;
    gr=-vec2(texture(S,uv+h.xy).g-texture(S,uv-h.xy).g,texture(S,uv-h.yx).g-texture(S,uv+h.yx).g)*GRD/SPAN*.25;
   }
   if(M.w>.002){
@@ -305,11 +386,16 @@ void main(){
     // another teacher: the colours flow over
     colors(list) { this.want = list.slice(0, 4).map(rgb); this.start(); }
     // How it feels, or what it is: a name of FEEL, of FORMS, or up to four letters. sec: then it is a ball again. Nothing: a ball at once
-    mood(name = '', sec = 0) {
+    mood(name = '', sec = 0, on = false) {
+      if (!on) clearTimeout(this.next);
       clearTimeout(this.back);
       if (sec) this.back = setTimeout(() => this.mood(), sec * 1000);
       name = String(name || '');
       if (MOVE[name]) { if (!calm()) this.act = { f: MOVE[name], t: 0 }; return this.start(); }
+      if (TALES[name]) {
+        const [list, wait] = TALES[name], go = i => { if (!this.ok) return; this.mood(list[i] || '', 0, true); if (i < list.length) this.next = setTimeout(() => go(i + 1), wait * 1000); };
+        return go(0);
+      }
       if (!FEEL[name] && !FORMS[name]) name = [...name.trim()].slice(0, 4).join('');
       if (name === this.feel) return;
       const f = FEEL[name], o = this.form, to = shapeOf(f ? f.f : name);
@@ -333,11 +419,11 @@ void main(){
       if (calm()) { Object.assign(b, NONE); return; }
       this.since += d;
       for (let left = d; left > 0; left -= 0.012) { const h = Math.min(0.012, left); p.v += (-190 * p.q - 11 * p.v) * h; p.q += p.v * h; }
-      const w = { ...NONE, ...(f.live || (this.feel ? t => ({ a: 0.03 * wave(t, 0.2), k: 1.04 + 0.012 * wave(t, 0.3), y: 0.02 * wave(t, 0.24) }) : FEEL[''].live))(this.since) }, k = 1 - Math.exp(-d * (f.wild ? 60 : 12));
-      if (this.act) { const a = this.act, u = Math.min(1, (a.t += d) / a.f[0]), x = a.f[1](u); for (const n in x) w[n] += x[n]; if (u === 1) this.act = null; }
+      const w = { ...NONE, ...(f.live || OWN[this.feel] || (this.feel ? t => ({ a: 0.03 * wave(t, 0.2), k: 1.04 + 0.012 * wave(t, 0.3), y: 0.02 * wave(t, 0.24) }) : FEEL[''].live))(this.since) }, k = 1 - Math.exp(-d * (f.wild ? 60 : 12));
+      if (this.act) { const a = this.act, u = Math.min(1, (a.t += d) / a.f[0]), x = a.f[1](u); for (const n in x) if (MULTI.test(n)) w[n] *= x[n]; else w[n] += x[n]; if (u === 1) { this.act = null; if (Math.abs(b.a) > Math.PI) b.a -= Math.round(b.a / TAU) * TAU; } }
       // what turns goes back the short way
       if (Math.abs(w.a - b.a) > Math.PI) b.a += Math.round((w.a - b.a) / TAU) * TAU;
-      for (const n in NONE) b[n] += (w[n] - b[n]) * k;
+      for (const n in NONE) b[n] += (w[n] - b[n]) * (this.act && n !== 'x' || n === 'w' || n === 'h' ? Math.max(k, 1 - Math.exp(-d * 45)) : k);
       this.wob += ((this.mode === 'talk' ? 0.2 * this.v.lv : this.mode === 'hear' ? 0.09 * this.v.hr : 0) - this.wob) * k;
     }
     // where the light is, in CSS pixels of the canvas: the middle, the radius, how far it reaches, how much of the ball
@@ -362,7 +448,7 @@ void main(){
     stop() { this.on = false; cancelAnimationFrame(this.id); }
     // sixty pictures a second are enough on any screen, and half of that while nobody speaks: the device stays cool
     early(now) { const d = now - this.last; return !!this.last && d >= 0 && d < (this.quiet ? 29 : 10); }
-    end() { clearTimeout(this.back); this.stop(); this.ok = false; window.removeEventListener('resize', this.fresh); if (this.io) this.io.disconnect(); for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    end() { clearTimeout(this.back); clearTimeout(this.next); this.stop(); this.ok = false; window.removeEventListener('resize', this.fresh); if (this.io) this.io.disconnect(); for (const n of ['visibilitychange', 'cover']) document.removeEventListener(n, this.vis); document.removeEventListener('theme', this.lit); const x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     frame(now) {
       if (!this.c.isConnected) return this.end();
       // the first picture is the slow one, so it is drawn even before the light comes into sight
@@ -411,7 +497,7 @@ void main(){
       this.t += d * slowly;
       this.w += d * (v.speed + v.lv * 0.9) * slowly;
       this.draw();
-      this.quiet = !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl < 0.01 && this.age >= SEEN && !this.act && this.form.q === 1 && Math.abs(this.push.v) < 0.02 && !/^(?:joy|angry|wow)$/.test(this.feel) && Math.abs((full ? 0 : m[1]) - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
+      this.quiet = !this.from && !/^(?:talk|hear)$/.test(this.mode) && v.lv + v.fl < 0.01 && this.age >= SEEN && !this.act && this.form.q === 1 && Math.abs(this.push.v) < 0.02 && !/^(?:joy|angry|wow|laugh|fear|dance|butterfly|spiral|gear|ring|gem|fish|note|rocket|bolt|eye)$/.test(this.feel) && Math.abs((full ? 0 : m[1]) - v.rg) + Math.abs(m[2] - v.th) + Math.abs(m[3] - v.hr) < 0.02;
     }
     draw() {
       const { gl, v, c, flow, look } = this, u = look.u;
@@ -432,7 +518,7 @@ void main(){
       gl.useProgram(look.p);
       gl.uniform2f(u.R, w, h);
       // pressed one way it grows the other, so it seems to weigh the same all the time
-      const b = this.body, fl = 1 - at.h, sy = Math.max(0.5, 1 + (b.q + this.push.q) * fl), z = 1 + (b.k - 1) * fl, sx = z / Math.sqrt(sy), zy = z * sy, ca = Math.cos(b.a), sa = Math.sin(b.a);
+      const b = this.body, fl = 1 - at.h, sy = Math.max(0.5, 1 + (b.q + this.push.q) * fl), z = 1 + (b.k - 1) * fl, sx = z / Math.sqrt(sy) * (1 + (b.w - 1) * fl), zy = z * sy * (1 + (b.h - 1) * fl), ca = Math.cos(b.a), sa = Math.sin(b.a);
       gl.uniform4f(u.V, ca / sx, sa / zy, -sa / sx, ca / zy);
       gl.uniform4f(u.M, this.form.ball ? 0 : 1, this.wob * (1 - this.spike), this.vol, this.spike);
       gl.uniform1i(u.S, 1);
@@ -452,6 +538,6 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   }
-  Orb.feels = Object.keys(FEEL).filter(Boolean); Orb.forms = Object.keys(FORMS); Orb.moves = Object.keys(MOVE);
+  Orb.feels = Object.keys(FEEL).filter(Boolean); Orb.forms = Object.keys(FORMS); Orb.moves = Object.keys(MOVE); Orb.tales = Object.keys(TALES);
   window.Orb = Orb;
 })();
