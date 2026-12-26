@@ -562,7 +562,7 @@ function ownTurn(L) {
   if (!L.trial) return { step: true };
   return L.roleAt ? { say: `Go on: ${TRIAL_GOON.demo}.` } : { card: 'role' };
 }
-const toDo = (L, up) => up.n ? `call show_task with number ${up.n} and read that task out` : up.card ? `call show_card with ${up.card}` : up.part ? `call show_theory: part ${up.part} of ${L.th.parts.length} comes` : up.step ? 'call next_step' : '';
+const toDo = (L, up) => up.n ? `call show_task with number ${up.n} (the number is for the call alone: do not say it aloud) and read that task out` : up.card ? `call show_card with ${up.card}` : up.part ? `call show_theory: part ${up.part} of ${L.th.parts.length} comes` : up.step ? 'call next_step' : '';
 const nextTask = L => { const up = nextUp(L), x = toDo(L, up); if (up.step) L.stepOk = L.stage; return up.step && !L.trial ? 'Then wait for the answer: the app goes on to the next step after it.' : x ? `Then ${x}.` : up.say; };
 // the same after an answer to a task: in a talk a question is not an exercise, the talk goes on about it
 const onFrom = L => { const b = L.stage === 'speaking' ? beat(L) : null; return b ? b.now && b.run && b.run() || capital(b.say) : goOn(L); };
@@ -2102,6 +2102,8 @@ function startLesson(early, text = S.answer === 'type', was = null) {
   const lesson = was ? was.lesson : nextLesson(), trial = lesson === TRIAL;
   const L = S.L = blankLesson(lesson, trial, text);
   if (was) putBack(L, was); else if (!trial && (L.th || S.packs[packKey(lesson)])) setPack(L, S.packs[packKey(lesson)] || null);
+  // the rules of spelling of answers.js: they come with the homework, and a lesson can be there first
+  if (typeof SPELL === 'undefined') loadScript('right.js').catch(() => {});
   Live.reset();
   if (was) { L.wire = was.id; Live.everReady = true; Live.after = MSG.reopened; }
   document.body.classList.add('in-call');

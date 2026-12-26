@@ -3,7 +3,9 @@
 // when the student means that they were heard wrong.
 
 // words compared as said: contractions open up, punctuation goes
-const cmpNorm = x => norm(String(x || '').replace(/[’`]/g, "'").replace(/\b(can)'t\b/gi, '$1 not').replace(/\bwon't\b/gi, 'will not').replace(/n't\b/gi, ' not').replace(/'m\b/gi, ' am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will').replace(/'d\b/gi, ' would').replace(/'s\b/gi, ' is'));
+// British and American spelling are one word here too (SPELL, right.js): the recognizer writes «traveling» where the task has «travelling»
+const spelt = x => typeof SPELL === 'undefined' ? x : SPELL.reduce((s, [a, b]) => s.replace(a, b), x);
+const cmpNorm = x => spelt(norm(String(x || '').replace(/[’`]/g, "'").replace(/\b(can)'t\b/gi, '$1 not').replace(/\bwon't\b/gi, 'will not').replace(/n't\b/gi, ' not').replace(/'m\b/gi, ' am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will').replace(/'d\b/gi, ' would').replace(/'s\b/gi, ' is')));
 function sameAnswer(said, right) {
   const a = cmpNorm(said).split(' ').filter(Boolean), b = cmpNorm(right).split(' ').filter(Boolean);
   if (!a.length || !b.length) return false;
