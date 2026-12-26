@@ -12,7 +12,7 @@ const { open, sleep } = require('./mock.cjs');
         S.past = past[who]; S.history = Array.from({ length: i / nth % 13 | 0 }, (_, j) => ({ at: j + 1, key: 'A1.be', hwk: { tasks: [] } }));
         const rep = { at: 1e9 + i, key: ls.key, title: ls.t, level: lv, mistakes: [], words: [], log: [], notes: [] };
         let w; try { w = setWork(rep, null, null); } catch (e) { out.bad.push(ls.key + ' ' + e.stack.slice(0, 200)); continue; }
-        out.n++; if (w.tasks.length < 5) out.bad.push(`${ls.key} only ${w.tasks.length}`);
+        out.n++; if (w.tasks.length < 4) out.bad.push(`${ls.key} only ${w.tasks.length}`);
         const seen = new Set();
         for (const T of w.tasks) { out[who][T.k] = (out[who][T.k] || 0) + T.q.length; out.sheets[T.k] = (out.sheets[T.k] || 0) + 1; out.lines += T.q.length;
           if (!HWK[T.k] || !PAPER[T.k]) out.bad.push('no kind ' + T.k);

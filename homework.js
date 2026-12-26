@@ -121,7 +121,11 @@ function kindSkill(past = S.past) {
 const DROP = [/\b((?:want|wants|wanted|decided|able|hope|hopes|hoping|listen|listens|listened|listening|used|refused|managed|promised|supposed)) to\b/i, /\b((?:go|goes|went|going)) to(?= (?:work|bed|school)\b)/i, /\b(lot|lots|kind|cup|glass|piece|bottle|afraid|tired|proud|capital|full|instead|plenty|front) of\b/i, /\b(once|twice|times) a\b/i, /\b(quite|not|is|are|have|has|had|got|spent|it's|there's) a(?= lot\b)/i, /\b((?:good|bad|better) )at(?= \w)/i, /\b(depends|depend|depending) on\b/i];
 function dropOne(en) { for (const x of DROP) if (x.test(en)) return en.replace(x, '$1').replace(/\s+/g, ' ').trim(); return ''; }
 // two forms that nobody can tell apart by ear are no choice for the ear
-const byEar = (a, b) => { const A = norm(a).split(' '), B = norm(b).split(' '), x = A.filter(w => !B.includes(w)), y = B.filter(w => !A.includes(w)), S1 = 'its your youre their theyre there whose whos to too two'.split(' '); return x.length + y.length > 0 && ![...x, ...y].some(w => /['’]/.test(w) || S1.includes(w)); };
+const heardAs = x => x.toLowerCase().replace(/['’]/g, '').replace(/\b(theyre|their)\b/g, 'there').replace(/\byoure\b/g, 'your').replace(/\bwhos\b/g, 'whose').replace(/\btoo\b/g, 'to').replace(/[^a-z0-9]/g, '');
+const byEar = (a, b) => heardAs(a) !== heardAs(b);
+// how much of the thought two English sentences share: from half on, their translations may mean the same
+const PLAIN_EN = new Set('the and you she they are was were has have had not but for with this that his her our your their him them its can could would will did does don didn hadn wasn isn aren been please very there what when who how'.split(' '));
+const sharesOf = (a, b) => { const W = x => [...new Set(norm(x).split(' '))].filter(w => w.length > 2 && !PLAIN_EN.has(w)), A = W(a), B = W(b); return A.filter(w => B.includes(w)).length / Math.max(1, Math.min(A.length, B.length)); };
 function layWork(rep, m, before = null) {
   const lv = String(rep.key).split('.')[0], ls = topicOf(rep.key), kind = ls ? ls.rule ? 'rule' : 'topic' : rep.talk || (S.own.find(x => x.key === rep.key) || {}).talk ? 'talk' : 'rule', turn = S.history.filter(h => h.hwk && h !== rep).length, voice = !!window.speechSynthesis && !Say.no;
   // the sentences of the bank: of this lesson, then of the ones before it in its module
@@ -172,7 +176,7 @@ function layWork(rep, m, before = null) {
     // the wrong translations are the nearest ones of the whole level that speak of something else, in Russian and in English
     mean: () => {
       const all = mod ? COURSE[lv].flatMap(y => bankOf(y.key).list).filter(x => !/^–/.test(x.ru)) : [], more = (a, b, len) => { const A = new Set(norm(a).split(' ')); return norm(b).split(' ').filter(w => w.length >= len && !A.has(w)).length; };
-      const other = (x, z) => more(x.ru, z.ru, 3) > 1 && more(z.ru, x.ru, 3) > 0 && more(saidWith(x), saidWith(z), 4) > 1 && more(saidWith(z), saidWith(x), 4) > 0, like = (x, z) => Math.abs(z.ru.length - x.ru.length) < 0.5 * x.ru.length + 6;
+      const other = (x, z) => more(x.ru, z.ru, 3) > 1 && more(z.ru, x.ru, 3) > 0 && more(saidWith(x), saidWith(z), 4) > 1 && more(saidWith(z), saidWith(x), 4) > 0 && sharesOf(saidWith(x), saidWith(z)) <= 0.5, like = (x, z) => Math.abs(z.ru.length - x.ru.length) < 0.5 * x.ru.length + 6;
       return { q: pool.filter(y => !used.has(y) && !/^–/.test(y.x.ru) && saidWith(y.x).split(' ').length > 3).slice(0, 6 + plus('mean')).map(y => {
         used.add(y);
         const { x } = y, no = [];
