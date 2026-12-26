@@ -138,7 +138,7 @@
 .cta{margin-top:calc(34*var(--s));grid-auto-flow:column;justify-content:start;align-items:center;gap:calc(20*var(--s))}
 .cta small{max-width:12em;font-size:max(13.5px,calc(15*var(--s)));line-height:1.35;text-wrap:balance}
 .ln-prog{left:0;bottom:max(6svh,24px);width:min(calc(264*var(--s)),40%)}
-.dv-phone{--ph:min(80svh,54vw);--H:calc(var(--ph)/.598);height:var(--H);width:calc(var(--H)*.88);left:calc(50% + var(--cw)*.232 - var(--H)*.352);top:calc(50% + 16px - var(--H)*.328)}
+.dv-phone{--ph:min(80svh,54vw);--H:calc(var(--ph)/.598);height:var(--H);width:calc(var(--H)*.88);left:calc(50% + var(--cw)*.232 - var(--H)*.352 + max(0px,var(--ph) - var(--cw)*.54)*.32);top:calc(50% + 16px - var(--H)*.328)}
 }
 @media (min-width:900px) and (max-width:1199px){.cta{grid-auto-flow:row;gap:14px}.cta small{max-width:none}}
 /* a phone on its side: everything is low, so the words are few and close */
