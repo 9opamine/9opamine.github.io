@@ -590,3 +590,44 @@ The church wall appears when the water [falls|is fallen|fells].=Стена це�
 People come from miles [around|round of|about to] to see it.=Посмотреть на это съезжаются со всей округи.
 The gate [leads|brings|is leading to] nowhere.=Калитка никуда не ведёт.
 The last [to leave|leaving|for leave] was the teacher.=Последней уехала учительница.
+
+@snd-prom
+! Выдели голосом только новое или исправленное слово, остальное скажи низко и ровно.
+We ordered tea, [not|no|don't] coffee.=Мы заказывали чай, а не кофе.
+It isn't his car, it's [hers|her|she's].=Это не его машина, а её.
+I [did lock|did locked|do locked] the door, I promise.=Дверь точно заперта, честное слово.
+No, not on the first floor, [on the second|on second|the two].=Нет, не на первом этаже, а на втором.
+It's not what she said, it's [how|as|like] she said it.=Дело не в том, что она сказала, а в том, как.
+He [does know|does knows|is know]. He just won't say so.=Он знает. Просто не говорит.
+Nobody [else|other|another] ordered soup, only me.=Суп больше никто не заказывал, только я.
+Which one do you want: this one or [that one|that ones|the that]?=Который тебе нужен: этот или тот?
+@snd-chunk
+! Пауза стоит между мыслями, а не внутри них: When we got there, | everyone had gone.
+When we [got there|got to there|arrived to there], the shop had closed.=Когда мы добрались, магазин уже закрылся.
+If you ask [me|to me|for me], it was a mistake.=По-моему, это была ошибка.
+As [far|long|much] as I know, she's still in Rome.=Насколько мне известно, она всё ещё в Риме.
+What I really need [is|it is|are] a long holiday.=Что мне действительно нужно, так это долгий отпуск.
+My cousins, [who|that|which] live in Spain, are coming in May.=Мои двоюродные братья, которые живут в Испании, приедут в мае.
+Once [upon|on|at] a time, there lived a bear.=Жил-был медведь.
+On the one hand, it's cheap. On the [other|another|second], it's ugly.=С одной стороны, это дёшево. С другой – некрасиво.
+He opened the door, looked [around|about to|round at] and smiled.=Он открыл дверь, огляделся и улыбнулся.
+@snd-elide
+! Звук пропал, а грамматика осталась: слышно ask yesterday – значит, asked. Next week звучит как nex week.
+We [asked|ask|asking] them yesterday, and they agreed.=Мы спросили их вчера, и они согласились.
+I'll see you [next|the next|nearest] week.=Увидимся на следующей неделе.
+What did you watch [last|the last|past] night?=Что вы смотрели вчера вечером?
+Would you [like|liked|liking] some more soup?=Хотите ещё супа?
+I must have [left|leave|leaving] it on the bus.=Должно быть, это осталось в автобусе.
+[Don't you|Aren't you|Haven't you] remember her?=Разве ты её не помнишь?
+She [finished|finish|finishing] the book on Sunday.=Она закончила книгу в воскресенье.
+He used [to live|live|living] in an old house by the river.=Раньше он жил в старом доме у реки.
+@talk-b2
+! Сначала ясно, потом сложно: короткий тезис, пример, условие. И хотя бы в одном не соглашайся.
+I'd never thought of it [that way|by that way|on this way].=Это неожиданный взгляд.
+That's [partly|part|a partly] true, but it isn't the whole story.=Отчасти это верно, но это ещё не всё.
+[Suppose|Supposing we if|Suppose that if] we split the cost. Would that help?=Предположим, мы разделим расходы. Это поможет?
+Going [back to|back at|again for] what you said about cities, I'm not convinced.=Возвращаясь к твоим словам о городах: меня это не убедило.
+If you [finished|will finish|would finish] by nine, we'd all be happy.=Если бы вы заканчивали к девяти, все были бы довольны.
+What [exactly have we|we have exactly|exactly we have] agreed on?=О чём именно мы договорились?
+The strongest argument [against|versus to|opposite] my view is the cost.=Самый сильный довод против моего мнения – цена.
+People tend [to think|thinking|think] that small talk is useless.=Люди обычно думают, что болтовня о пустяках бесполезна.

@@ -1,0 +1,256 @@
+# Материал итоговых разговоров. g – ситуация, p – часть разговора|минут|кто Рэй в этой части (по-английски, это указание голосу)|его первая реплика, = – перевод реплики,
+# q – вопросы этой части, выбрать 3–5 по ответам, а не читать подряд, e – чем помочь, если ученик замолчал: вопрос проще,
+# i – картинка: описание сцены по-английски (картинок ещё нет; без них Рэй просит описать комнату вокруг или воспоминание), h – фраза-помощник=перевод (видна на экране),
+# c – на что смотреть|слабый ответ|сильный ответ, o – образец последних слов Рэя=перевод (сказать по тому, как прошёл разговор), r – что показать в итоге. Никаких баллов и обещаний уровня: что получается, что повторить, какие уроки взять.
+
+@A1.talk-a1
+g Весь A1 в одном разговоре: о себе, о картинке, в гостях у города и о вчерашнем дне
+p О тебе|6|a calm, friendly examiner; short clear sentences|Hello! I'm Ray. Let's talk about you. What's your full name, and how do you spell it?
+= Здравствуйте! Я Рэй. Давайте поговорим о вас. Как ваше полное имя и как оно пишется?
+q Where are you from, and where do you live now?
+q Who do you live with? Tell me about one person.
+q What do you do on a normal Monday?
+q What do you like doing at the weekend? Why?
+q What can you cook?
+q How often do you see your friends?
+e Do you live in a house or a flat?
+e Tea or coffee? Why?
+p Картинка|5|the same examiner, curious|Look at this picture. Who can you see, and what are they doing?
+= Посмотрите на эту картинку. Кого вы видите и что эти люди делают?
+i A sunny park: a woman is reading on a bench, two children are playing with a big dog, an old man is selling ice cream, and it's half past three on the tower clock
+q How many people are there? Where are they?
+q What time is it? What's the weather like?
+q What is there next to the woman?
+q Would you like to be in this park? Why?
+e Is the dog big or small?
+e Point to one person. What is this person doing?
+p Турист просит помощи|7|a lost traveller in the student's town, polite and a little tired|Excuse me! Can you help me? I'm hungry, I'm lost, and my phone is dead.
+= Извините! Вы мне не поможете? Хочется есть, дорогу я не знаю, и телефон сел.
+q How do I get to a good café from here?
+q How much is lunch there?
+q What can I see in your town in one day?
+q It's cold today! What do I need to buy, and where?
+q Can I pay by card here?
+e Is the café near or far?
+e Do I turn left or right?
+p Вчера|6|the examiner again, warm|Tell me about yesterday. What did you do in the evening?
+= Расскажите о вчерашнем дне. Что вы делали вечером?
+q Where did you go last weekend?
+q What did you eat? Was it good?
+q Who did you talk to yesterday?
+q What are you going to do tomorrow?
+e Did you stay at home or go out?
+e Did you watch a film?
+h Sorry, can you say that again?=Простите, можете повторить?
+h I don't know this word. It's a thing for…=Не знаю этого слова. Это вещь, чтобы…
+h How do you say … in English?=Как сказать … по-английски?
+h I like it because…=Мне это нравится, потому что…
+c Отвечает предложением|Friends.|I see my friends every Friday.
+c Добавляет причину|I like it.|I like it because it's quiet.
+c Говорит о прошлом в прошедшем времени|Yesterday I go to the shop.|Yesterday I went to the shop.
+c Не знает слова – объясняет другими|(молчит)|It's a thing for opening bottles.
+o You started today with your name, and you finished with a story. Thank you for the talk!=Разговор начался с вашего имени, а закончился целой историей. Спасибо!
+r три вещи, которые уже получаются, с фразами ученика
+r две вещи, которые стоит повторить, и уроки, где они были
+r одна фраза ученика, записанная лучше
+
+@A2.talk-a2
+g Интервью, две картинки, жалоба в гостинице и история на две минуты
+p Интервью|6|a friendly examiner who asks "why" and "for example"|Good to see you! Let's start with something easy. What has been the best part of your week so far?
+= Рад встрече! Начнём с простого. Что на этой неделе было самым хорошим?
+q How long have you lived in your home? What would you like to change in it?
+q What did you use to do as a child that you don't do now?
+q Which is better for you: a small town or a big city? Why?
+q Have you ever done something for the first time and loved it?
+q What are you doing next weekend?
+e Do you like your street? Is it quiet or noisy?
+e What's your favourite day? Why?
+p Две картинки|6|the same examiner|Here are two pictures of people at breakfast. What is the same, and what is different?
+= Вот две картинки: люди завтракают. Что у них общего и чем они отличаются?
+i A noisy family kitchen: three children, spilled milk, a father making pancakes, a clock showing 7:50
+i A quiet hotel terrace by the sea: a woman eating alone with a newspaper, fresh fruit, an empty chair, a clock showing 10:30
+q Which breakfast is more like yours?
+q Who is happier, do you think? Why?
+q What might happen in the next five minutes in each picture?
+q Which table would you like to sit at?
+e Which picture is louder?
+e What are they eating?
+p Гостиница: роли|8|a hotel guest with a complaint; the student works at reception. Polite at first, then more upset, then easy to please|Good evening. I'm sorry, but there's a problem with my room. Actually, there are three.
+= Добрый вечер. Извините, но с моим номером проблема. Вообще-то их три.
+q The shower is cold, and I have a meeting in an hour. What can I do?
+q There's a party in the next room. When does it have to stop?
+q I booked a room with a sea view. I can see a car park. Could you explain that?
+q Nobody told me that breakfast finishes at nine! What should I do now?
+q Would you give me a discount?
+e Can you change my room, yes or no?
+e Say sorry first. Then tell me one thing you can do.
+p История на две минуты|8|a good listener who wants to know what happened next|Now it's your turn. Tell me about a day when something went wrong. You've got a minute to think.
+= Теперь ваша очередь. Расскажите о дне, когда что-то пошло не так. На подготовку минута.
+q Where were you, and who was with you?
+q What were you doing when it happened?
+q What did the other people say?
+q How did it end? What did you learn?
+e Did you ever miss a train or lose something?
+e First tell me: when and where was it?
+h Let me think…=Дайте подумать…
+h Could you say that more slowly, please?=Не могли бы вы сказать это помедленнее?
+h First… Then… In the end…=Сначала… Потом… В конце концов…
+h I'm sorry about that. I'll…=Мне жаль, что так вышло. Я…
+c Соединяет мысли|It was cold. We went home.|It was cold, so we went home, but we weren't sad.
+c Сравнивает|This picture is noisy.|This kitchen is much noisier than the terrace.
+c Держит нить истории|I was there. Then was a problem.|We were waiting for the bus when it started to snow.
+c Берёт время на обдумывание, а не молчит|(молчит)|Let me think… I'd say yes.
+o At the hotel you kept calm, and in your story things went wrong in good English. That's the best way!=В гостинице вы сохраняли спокойствие, а в вашей истории всё шло не так, зато на хорошем английском. Так и надо!
+r три вещи, которые уже получаются, с фразами ученика
+r две вещи, которые стоит повторить, и уроки, где они были
+r история ученика в пяти предложениях, исправленная
+
+@B1.talk-b1
+g Разговор, где с тобой спорят, а потом вы вместе решаете задачу
+p Интервью|6|an examiner who follows up on every answer|Let's begin with you. What's something you've got better at in the last few years?
+= Начнём с вас. Что в последние годы у вас стало получаться лучше?
+q Tell me about a person who has changed the way you think.
+q What would you do if you had a free month and no phone?
+q What was the last thing you changed your mind about?
+q Is there a rule at work or school that should be changed?
+q What do visitors to your country usually get wrong?
+e Is it a skill for work or for home?
+e Do you prefer to plan or to decide at the last moment?
+p Две фотографии|6|the same examiner; asks for guesses, not lists|These two photos both show people waiting. Compare them, and tell me how the people might be feeling.
+= На обеих фотографиях люди ждут. Сравните их и предположите, что эти люди чувствуют.
+i A hospital corridor at night: a man in a suit with a bunch of flowers, a coffee machine, a clock, an empty chair beside him
+i A crowd before dawn outside a shop: tents, hot drinks, laughing teenagers, a security guard who is yawning
+q What do you think the man has just been told?
+q Which kind of waiting is harder?
+q What must have happened an hour earlier in each photo?
+q When did you last wait for something important?
+e Are the people in the second photo bored?
+e Start like this: in both photos…
+p Решаем вместе|9|a partner who disagrees with every first idea, but gives in to a good reason|We've got to plan a farewell party for a colleague: thirty people, 200 euros and only two days. I say we do it in a restaurant.
+= Нам нужно устроить проводы коллеги: тридцать человек, 200 евро и всего два дня. Предлагаю ресторан.
+q A restaurant is too expensive? So where, then?
+q I don't like that idea. What if it rains?
+q Who's going to bring the food? And what about people who don't eat meat?
+q Should we buy a present or spend everything on the party?
+q Let me check: what have we agreed so far?
+e Is the park better than the office? Give me one reason.
+e Which is more important, food or music?
+p История на две минуты|8|an interested listener who interrupts only once|Last part. Tell me about a decision that turned out differently from what you expected.
+= Последняя часть. Расскажите о решении, которое обернулось не так, как вы ожидали.
+q What were the other choices?
+q Who tried to stop you?
+q If you could go back, would you do the same?
+q What would you tell a friend in that situation?
+e Think of a purchase, a trip or a job.
+e What had happened before that?
+h Give me a second to think about that.=Дайте мне секунду подумать.
+h It depends on…, because…=Это зависит от…, потому что…
+h I see your point, but…=Я понимаю вашу мысль, но…
+h What I mean is…=Я имею в виду, что…
+h How about you?=А вы?
+c Развивает ответ|It depends.|It depends on the weather, because half of us would be outside.
+c Предполагает, а не перечисляет|There is a man. There are flowers.|He might be waiting for good news, because he's brought flowers.
+c Возражает и предлагает своё|No, it's bad.|I see your point, but it's too expensive. How about the office kitchen?
+c Возвращает вопрос|(ждёт следующего вопроса)|I'd choose the park. What do you think?
+o You argued with me for nine minutes, and we still have a party. That's what good conversation is for.=Вы спорили со мной девять минут, и всё же вечеринка у нас будет. Для этого и нужен хороший разговор.
+r три вещи, которые уже получаются, с фразами ученика
+r две вещи, которые стоит повторить, и уроки, где они были
+r одна мысль ученика: как было и как звучит сильнее
+
+@B2.talk-b2
+g Держать слово, спорить, защищать непопулярное и договариваться
+p Долгий ответ|6|an examiner who listens without helping|I'd like you to speak for two minutes. The topic: something most people consider useless, but you don't. Take a minute to prepare.
+= Я попрошу вас говорить две минуты. Тема: то, что большинство считает бесполезным, а вы нет. На подготовку минута.
+q How did you come to see it that way?
+q What would be lost if it disappeared?
+q What do people get wrong about it?
+e An old habit, a school subject, a small object: choose one.
+e Begin with a moment: when did you last use it?
+p Обсуждение|8|an examiner turned partner; asks for reasons and examples|Let's talk about something bigger. Do cities make people lonelier, or does it only look that way?
+= Поговорим о чём-то большем. Делают ли города людей более одинокими или это только кажется?
+q Who is more likely to feel alone, a student or a retired person?
+q What could a city do that costs almost nothing?
+q Some say that technology has solved the problem. Has it?
+q Whose job is it to do something: the state's, the neighbours' or our own?
+q Can you think of a case that doesn't fit your view?
+e Compare your building with your grandparents' street.
+e Do you know the names of your neighbours?
+p Непопулярное мнение|7|a colleague with the opposite opinion: friendly, stubborn, quick; gives in on one point only|Choose one of these and defend it, whatever you really think. One: meetings should take place standing up. Two: tipping should be banned. Three: nobody should work with a friend. I'm against all three.
+= Выберите что-то одно и защищайте, что бы вы ни думали на самом деле. Первое: совещания нужно проводить стоя. Второе: чаевые нужно запретить. Третье: нельзя работать с другом. Мне не нравятся все три.
+q That may be true for you. Is it true for everybody?
+q What about the people who would suffer from this?
+q You've just said the opposite, haven't you?
+q What's the strongest argument against you?
+e Give me one example from your own life.
+e Start with: people tend to think that…, but…
+p Переговоры|7|a neighbour who plays the trumpet, needs to practise for a concert and is offended|I hear you've complained about my trumpet. I've got a concert in three weeks, and I have to practise. So what do you suggest?
+= Говорят, вы жаловались на мою трубу. У меня через три недели концерт, и мне надо заниматься. Что вы предлагаете?
+q I work until seven. When else can I play?
+q Why should I be the one who changes?
+q If I stop at nine, what will you do for me?
+q And what happens if one of us breaks the agreement?
+q So, what exactly have we agreed?
+e Offer me two different times.
+e Ask me what matters most to me.
+h I'd never thought of it that way.=Это неожиданный взгляд.
+h That's partly true, but…=Отчасти это верно, но…
+h What I'm trying to say is…=Я пытаюсь сказать, что…
+h Suppose we…=Предположим, мы…
+h Going back to what you said about…=Возвращаясь к вашим словам о…
+c Держит мысль две минуты|список доводов без связи|тезис, два довода с примерами и вывод
+c Не соглашается по делу|Yes, you're right. Yes, I agree.|I agree about the cost, but not about the reason.
+c Говорит сначала ясно, потом сложно|длинная фраза, в которой теряется мысль|короткий тезис, а за ним условие или уточнение
+c Договаривается|So stop playing, please.|If you finished by nine, we'd be happy to lend you our garage on Sundays.
+o You defended an idea you may not even believe, and I nearly changed my mind. I said nearly.=Вы защищали мысль, в которую, может быть, сами не верите, и почти переубедили меня. Почти.
+r три сильных места, с фразами ученика
+r две вещи, которые мешают мысли, и уроки, где они были
+r один довод ученика, сказанный короче и сильнее
+
+@C1.talk-c1
+g Последний разговор программы: речь без бумажки, трудный спор, посредничество и смех
+p Речь без записей|7|an attentive audience of one|The floor is yours. Three minutes, no notes: what has learning a language taught you that isn't about language?
+= Слово вам. Три минуты без записей: чему, кроме самого языка, вас научило изучение языка?
+q You mentioned one idea twice. Is that the heart of it?
+q Who would disagree with you, and would they have a point?
+q Can you say it again in a single sentence?
+e Start with a moment when you misunderstood somebody.
+e What do you do differently now?
+p Трудный спор|9|a sharp, courteous opponent who questions the terms as well as the arguments|Here's a claim: being honest with people is overrated. I'm prepared to defend it. Are you prepared to attack it?
+= Вот утверждение: честность с людьми переоценивают. Я его защищаю. Готовы напасть?
+q Would you tell a friend that their novel is dull?
+q Isn't silence sometimes a lie as well?
+q You say "kind". Do you mean kind or convenient?
+q Where exactly do you draw the line?
+q What would have to happen for you to change your mind?
+e Let's take one case: a doctor, a patient and bad news.
+e Tell me which word in my claim bothers you.
+p Посредник|9|two people in turn, Ruth and Colin, business partners who no longer speak; the student carries messages between them|I'm Ruth. Colin and I have run a bakery for twelve years. He wants to sell it, and he told the staff before he told me. Would you talk to him? And, please, be tactful.
+= Я Рут. Мы с Колином двенадцать лет держим пекарню. Он хочет её продать и сказал об этом работникам раньше, чем мне. Не могли бы вы с ним поговорить? Только, пожалуйста, тактично.
+q Now I'm Colin. What did Ruth say? How angry is she?
+q Tell her I'm tired. No, don't put it like that. How would you put it?
+q I'm Ruth again. Did he apologise, or are you being nice?
+q What do you think he's really afraid of?
+q What could we both live with?
+e Leave out the insults, and keep the facts.
+e Try: what matters to her is…
+p Старый друг|7|an old friend who hasn't seen the student for years; light, teasing, warm|Look at you! You've changed. The last time we spoke, you wouldn't even order a coffee in English. What happened?
+= Ну и ну! Тебя не узнать. Когда мы говорили в последний раз, у тебя не получалось даже заказать кофе по-английски. Что случилось?
+q What's the most embarrassing thing you've ever said in English?
+q What still makes you want to hide under the table?
+q Are you a different person in English?
+q So, where do we go from here? What will you read, watch and argue about next month?
+e Tell me the story in which you're not the hero.
+e Finish this: in English I'm more…
+h Let me put it another way.=Скажу иначе.
+h That's not quite the word I want.=Это не совсем то слово.
+h If I may, I'd question the premise.=С вашего позволения, спорной мне кажется сама посылка.
+h What she's getting at is…=Она клонит к тому, что…
+h Where was I? Ah, yes.=На чём мы остановились? Ах да.
+c Выбирает точное слово, а не редкое|a plethora of multifaceted issues|two problems, and the second one is serious
+c Исправляет себя легко|останавливается, извиняется и начинает заново|He's reluctant – well, not reluctant, afraid.
+c Передаёт чужие слова с тактом|She says you're a coward.|She was hurt that she heard it last.
+c Спорит с посылкой, а не с человеком|You're wrong.|That depends on what we mean by honest.
+o We've run out of lessons, but not out of things to talk about. That was the idea from the start.=Уроки закончились, а темы для разговора – нет. Так и было задумано с самого начала.
+r сильные стороны, с фразами ученика
+r честно: что ещё мешает, с примерами из разговора
+r план без учителя на месяц: что читать, что слушать, с кем и о чём говорить, что повторять

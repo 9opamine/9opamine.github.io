@@ -550,3 +550,54 @@ You don't [get to|got to|get] decide for me.=Не тебе решать за м�
 I'm not nine [any more|no more|any longer more].=Мне уже не девять лет.
 She can [handle|hand|handling] bad news.=Она выдержит плохие новости.
 I didn't know [how to tell|how tell|to how tell] you.=Было непонятно, как тебе об этом сказать.
+
+@snd-stress
+! Слова со смыслом звучат сильно, служебные слабо. Ударение ездит: PHOtograph, но phoTOgraphy.
+I've been working [all|whole|all of] day.=Я весь день работаю.
+She works as a [photographer|photograph|photography].=Она работает фотографом.
+The country's [economy|economic|economical] is growing.=Экономика страны растёт.
+A [politician|political|politics] came to open the bridge.=Открывать мост приехал политик.
+I took this [photograph|photographer|photography] in Rome.=Этот снимок сделан в Риме.
+They're going to [record|recording|recorded] a new song.=Они собираются записать новую песню.
+The meeting has been moved [to|in|at] Thursday.=Встречу перенесли на четверг.
+She's going to [present|presents|presentation] her idea tomorrow.=Завтра она представит свою идею.
+@snd-phr
+! Глагол: turn it OFF, break DOWN. Существительное: a BREAKdown, a BUS driver. Слово it всегда слабое.
+The music is too loud. Turn [it down|down it|it under], please.=Музыка слишком громкая. Сделай потише, пожалуйста.
+Our car [broke down|breakdown|broke it down] on the way home.=По дороге домой у нас сломалась машина.
+Let's get a [takeaway|take away it|taking away] tonight.=Давай сегодня возьмём еду навынос.
+Ask the [bus driver|driver bus|bus's drive].=Спроси водителя автобуса.
+We need thirty chairs, not [thirteen|thirty|thirtieth].=Нам нужно тридцать стульев, а не тринадцать.
+Here's the form. Fill [it in|in it|it into], please.=Вот анкета. Заполните её, пожалуйста.
+Tomatoes grow all year in a [greenhouse|green home|house of green].=В теплице помидоры растут круглый год.
+Your boots are in the hall. Put [them away|away them|them way], please.=Твои ботинки в коридоре. Убери их, пожалуйста.
+@snd-inton
+! Голос вниз – мысль закончена, вверх – жду ответа или продолжения. Вежливая просьба начинается выше.
+Could you [open|to open|opening] the window, please?=Не могли бы вы открыть окно?
+– I passed! – [Really|Real|Reality]? That's amazing!=– Экзамен сдан! – Правда? Потрясающе!
+We need eggs, milk [and|but|so] bread.=Нам нужны яйца, молоко и хлеб.
+– It's very noisy in here. – [Sorry|Pardon you|Excuse]? I didn't hear you.=– Здесь очень шумно. – Что? Мне не слышно.
+You're not coming, [are you|aren't you|do you]?=Ты ведь не придёшь?
+That [sounds|hears|is sounding] interesting. Tell me more.=Звучит интересно. Расскажи ещё.
+What [do you think|you think|are you think] of the new café?=Что думаешь о новом кафе?
+You sound [tired|tiredly|tiring]. Is everything OK?=У тебя усталый голос. Всё в порядке?
+@snd-weak
+! На слух should of, а пишем should have. Лови сильные слова, слабые подскажет грамматика.
+I should [have|of|had] asked her for some help.=Надо было попросить её о помощи.
+You must have [been|be|being] tired after the trip.=Вы, наверное, устали после поездки.
+There were a lot [of|have|off] people at the station.=На вокзале было много народу.
+He could have [told|tell|telling] us earlier.=Он мог бы сказать нам раньше.
+We're waiting [for them|them|for they] outside.=Мы ждём их на улице.
+Anna called. Can you call [her|she|hers] back?=Звонила Анна. Можешь ей перезвонить?
+It's kind [of|have|off] strange.=Это как-то странно.
+We [could have taken|could taken|could of took] a taxi.=Мы могли бы взять такси.
+@talk-b1
+! Нужна пауза – скажи об этом: Give me a second. Потом причина, пример и встречный вопрос.
+Give me a second [to think|thinking|for think] about that.=Дай мне секунду подумать.
+It depends [on|from|of] how much time we have.=Это зависит от того, сколько у нас времени.
+I see your [point|dot|sight], but it's too expensive.=Понимаю твою мысль, но это слишком дорого.
+He might be [waiting|wait|waited] for good news.=Возможно, он ждёт хороших новостей.
+In [both|either of|two both] photos, people are waiting.=На обеих фотографиях люди ждут.
+How about [meeting|to meet|we meeting] in the park instead?=Может, лучше встретимся в парке?
+Looking back, I'd make the same decision [again|other time|back].=Оглядываясь назад, скажу: решение было бы тем же.
+What I [mean|am meaning|think to] is that time matters more than money.=Я имею в виду, что время важнее денег.

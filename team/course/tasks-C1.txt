@@ -590,3 +590,34 @@ The question caught her [off guard|out of guard|off the guards].=Вопрос з
 He never [let|lets to|leaves to] go of the question.=Он так и не отступился от вопроса.
 I miss the second [before|in front of|ago] the door opens.=Скучаю по той секунде, когда дверь вот-вот откроется.
 She finally [opened up|opened out of|opened off] about her husband.=Наконец она откровенно рассказала о муже.
+
+@snd-rhet
+! Уверенность – медленнее и ниже, а не громче. Перед главным словом пауза. Три шага: вверх, вверх, вниз.
+We waited. We hoped. And then we [acted|act|acting].=Мы ждали. Мы надеялись. А потом начали действовать.
+[Not one school|Not one schools|No one school] was left behind.=Ни одна школа не осталась без помощи.
+Ask yourself one simple question: [who is|who are|whose is] missing?=Задай себе один простой вопрос: кого здесь нет?
+She lowered her [voice|sound|speech], and the whole room went quiet.=Она понизила голос, и весь зал затих.
+The three examples build [up|out of|over] to the main point.=Три примера подводят к главной мысли.
+He paused [for effect|by effect|to the effect] before the last word.=Перед последним словом он сделал эффектную паузу.
+Speakers often sound more certain when they slow [down|under|off].=Ораторы часто звучат увереннее, когда говорят медленнее.
+It's not about money. It's [about|for|over] time.=Дело не в деньгах. Дело во времени.
+@snd-att
+! Падение с подъёмом – вежливое «но». Interesting после паузы – скорее критика, чем похвала.
+Well, [that's|there's|it has] … interesting.=Что ж, это… любопытно.
+I'd love [to|it to|for], but I'm working.=С радостью, но у меня работа.
+It's not [that|what|because of] I don't trust you.=Не то чтобы я тебе не доверяю.
+You [could say|can saying|could to say] that.=Можно и так сказать.
+There was a hint [of|from|at] irony in her voice.=В её голосе слышалась лёгкая ирония.
+He said he was fine, but his tone [suggested|suggested us|was suggested] otherwise.=Он сказал, что всё хорошо, но тон говорил об обратном.
+Don't take it [the wrong way|by wrong way|on the wrong side], but the ending is weak.=Не обижайся, но концовка слабая.
+She sounded [sincere|sincerely|sincerity], and I believed her.=Она говорила искренне, и ей хотелось верить.
+@talk-c1
+! Точное слово лучше редкого. Ошибка? Поправь себя легко и иди дальше: well, not reluctant, afraid.
+He hesitated, and then he put it [another way|other way|on another way].=Он помедлил, а потом сказал это иначе.
+That depends on [what we mean|what do we mean|how we mean] by honest.=Зависит от того, что мы называем честностью.
+She was hurt that she was the last [to hear|hearing|for hearing] about it.=Её задело, что она узнала последней.
+So, where do we go [from here|of here|out from]?=Итак, что дальше?
+What she's getting [at|to|on] is that nobody asked her.=Она клонит к тому, что её никто не спросил.
+I'd question the [premise|promise|premises] itself.=Спорной кажется сама посылка.
+It taught me to listen, or [rather|better|quite], to wait.=Это научило меня слушать, а точнее – ждать.
+We've run out [of|from|off] lessons, but not out of things to talk about.=Уроки закончились, а темы для разговора – нет.
