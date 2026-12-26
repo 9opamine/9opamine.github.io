@@ -1,0 +1,999 @@
+# Материал уроков письма. n – сколько слов, g – для кого и зачем, m – образец (строка = абзац),
+# после каждой m – её перевод со знаком =, на экране он открывается по нажатию,
+# t – исходный текст или данные, с которыми работает ученик (есть не везде),
+# p – шаг плана|начало фразы, w – задание на черновик, c – что проверить во второй версии.
+
+@A1.profile
+n 30-40
+g Профиль на сайте, где люди ищут, с кем поговорить по-английски
+m Hi! My name is Ira and I'm from Omsk. I'm 31. I'm a doctor. My husband's name is Oleg, and he's a teacher. Our son is five. My favourite thing is my old red bike. It's great! And you?
+= Привет! Меня зовут Ира, я из Омска. Мне 31. Я врач. Моего мужа зовут Олег, он учитель. Нашему сыну пять лет. Моя любимая вещь – мой старый красный велосипед. Он отличный! А ты?
+p Имя и город|My name is … and I'm from …
+p Возраст и работа|I'm … I'm a …
+p Семья|My … name is …
+p Любимая вещь|My favourite thing is …
+p Вопрос читателю|And you?
+w Напиши профиль о себе: имя, город, работа или учёба, семья и одна любимая вещь.
+c Имена, города и страны – с большой буквы, I – тоже
+c В каждой фразе есть am, is или are
+c Перед профессией стоит a или an
+c В конце каждой фразы точка
+
+@A1.msg
+n 15-30
+g Короткие сообщения другу перед встречей
+m Hi Sam! I'm on the bus. I'm ten minutes late, sorry. Are you at the café?
+= Привет, Сэм! Я в автобусе. Опаздываю на десять минут, прости. Ты в кафе?
+m It's OK! I'm here, at table five. See you soon!
+= Ничего! Я здесь, за пятым столиком. До скорого!
+p Привет и имя|Hi …!
+p Где ты сейчас|I'm at … / I'm on the …
+p Если опаздываешь|I'm … minutes late, sorry.
+p Вопрос|Are you …?
+p Прощание|See you at … / See you soon!
+w Ты едешь на встречу с другом и немного опаздываешь. Напиши ему: где ты, на сколько опоздаешь, один вопрос и прощание.
+c Сначала привет и имя, в конце See you
+c Опаздываю на десять минут – I'm ten minutes late, без on
+c Время с at: at six
+c Фразы короткие, лишнего нет
+
+@A1.card
+n 40-50
+g Открытка другу из поездки
+m Hi Katya!
+= Привет, Катя!
+m We're in Lisbon! The weather is great: it's warm and sunny. Yesterday we went to an old castle and took a lot of photos. The fish here is very good, and the people are kind. I'm tired but happy.
+= Мы в Лиссабоне! Погода отличная: тепло и солнечно. Вчера мы ходили в старый замок и сделали много фотографий. Рыба здесь очень вкусная, а люди добрые. Я устал, но счастлив.
+m See you next week!
+= До встречи на следующей неделе!
+m Love, Dima
+= С любовью, Дима
+p Где ты|We're in …!
+p Погода|The weather is … It's …
+p Что было вчера|Yesterday we went to …
+p Еда или люди|The food here is …
+p Что чувствуешь|I'm … but …
+w Напиши открытку из поездки, настоящей или придуманной: где ты, какая погода, что было вчера, какая еда и что ты чувствуешь.
+c О вчерашнем – прошедшее время: went, saw, was
+c We were, а не we was
+c The weather, the food – с the
+c Есть приветствие и имя в конце
+
+@A1.aboutme
+n 60-80
+g Письмо семье в Англии: скоро ты приедешь к ним на две недели
+m Dear Mr and Mrs Brown,
+= Уважаемые мистер и миссис Браун!
+m My name is Lena and I'm 24. I live in Kazan with my parents and our cat. I work in a small hotel, and I like my job because I meet a lot of people.
+= Меня зовут Лена, мне 24 года. Я живу в Казани с родителями и нашим котом. Я работаю в маленькой гостинице и люблю свою работу, потому что знакомлюсь со многими людьми.
+m In my free time I cook and swim. Last summer I went to Italy and learned to make pizza!
+= В свободное время я готовлю и плаваю. Прошлым летом я ездила в Италию и научилась делать пиццу!
+m I'm going to stay with you in June, and I want to see the sea. Is your house near the beach?
+= В июне я буду жить у вас и хочу увидеть море. Ваш дом рядом с пляжем?
+m Best wishes,
+= Всего доброго,
+m Lena
+= Лена
+p Кто ты|My name is … I live in …
+p Работа или учёба|I work in … / I study …
+p Свободное время|In my free time I …
+p Одно воспоминание|Last summer I …
+p Планы и вопрос|I'm going to … Is your …?
+w Напиши письмо семье, у которой будешь жить: кто ты, работа или учёба, свободное время, одно воспоминание, планы и вопрос к ним.
+c Каждая новая мысль – новый абзац
+c Фразы короткие, их соединяют and, but, because
+c О прошлом лете – went, saw, а о планах – I'm going to
+c Есть хотя бы один вопрос к семье
+
+@A2.hello-mail
+n 60-80
+g Первое письмо человеку, у которого ты будешь снимать комнату
+m Hi Emma,
+= Привет, Эмма!
+m Thank you for your message. My name is Artem, I'm 28 and I'm a photographer. I'm moving to Dublin in September, and I really like your flat.
+= Спасибо за сообщение. Меня зовут Артём, мне 28, я фотограф. В сентябре я переезжаю в Дублин, и мне очень нравится ваша квартира.
+m I usually get up early and work at home in the afternoon. I'm quiet, I don't smoke and I like cooking for friends.
+= Обычно я рано встаю, а днём работаю дома. Я тихий, не курю и люблю готовить для друзей.
+m How far is the flat from the centre? And do you have any pets?
+= Далеко ли квартира от центра? И есть ли у вас домашние животные?
+m I'm looking forward to your answer.
+= Жду вашего ответа.
+m Best wishes,
+= Всего доброго,
+m Artem
+= Артём
+p Поблагодари|Thank you for your …
+p Представься|My name is … and I'm …
+p Как ты живёшь|I usually … / I like …
+p Два вопроса|How far is …? Do you have …?
+p Закончи тепло|I'm looking forward to your answer.
+w Напиши первое письмо соседу по квартире, другу по переписке или семье, у которой будешь жить: кто ты, как проходит твой день, два вопроса.
+c После Hi, Emma стоит запятая, восклицательный знак не нужен
+c Обычное – I work, происходящее сейчас или планы – I'm moving
+c Два настоящих вопроса с правильным порядком слов
+c Конец: I'm looking forward to your answer
+
+@A2.plan-write
+n 45-65
+g Приглашение и ответ на него
+m Hi Nick! I'm having a small party on Friday at seven. It's my birthday! We're going to cook together and watch an old film. Would you like to come? Let me know by Wednesday.
+= Привет, Ник! В пятницу в семь у меня небольшая вечеринка. У меня день рождения! Мы будем вместе готовить и смотреть старый фильм. Придёшь? Дай знать до среды.
+m Hi Olya! Thanks for inviting me. I'd love to come, but I'm afraid I can't make it on Friday because I'm working late. What about lunch on Sunday instead? Happy birthday!
+= Привет, Оля! Спасибо за приглашение. Я бы с радостью, но в пятницу, боюсь, не получится: работаю допоздна. Может, вместо этого пообедаем в воскресенье? С днём рождения!
+p Что и когда|I'm having … on … at …
+p Что будете делать|We're going to …
+p Позови|Would you like to come?
+p Откажись мягко|I'd love to, but I'm afraid I can't make it.
+p Предложи другое|What about … instead?
+w Пригласи друга куда-нибудь: что будет, когда и где. Потом напиши отказ на такое же приглашение и предложи другой день.
+c Есть день, время и место
+c Отказ мягкий: I'd love to, but …
+c Есть причина и другое предложение
+c Договорённости – I'm having, I'm working
+
+@A2.rev-w
+n 60-80
+g Отзыв о вещи, кафе или приложении для тех, кто ещё выбирает
+m I bought this lamp three weeks ago for my desk. It's small, it looks nice and the light is warm. It was cheap too.
+= Я купил эту лампу три недели назад для рабочего стола. Она маленькая, хорошо смотрится, и свет тёплый. И стоила недорого.
+m But there are two problems. The cable isn't long enough, and the button is too small, so it's hard to find it in the dark.
+= Но есть две проблемы. Провод коротковат, а кнопка слишком маленькая, поэтому в темноте её трудно найти.
+m I recommend this lamp to people with a small desk. If you need a really bright light, buy a bigger one.
+= Советую эту лампу тем, у кого маленький стол. Если вам нужен по-настоящему яркий свет, купите побольше.
+p Что это и когда куплено|I bought … ago.
+p Что хорошо|It's … and it looks …
+p Что не так|It isn't … enough. / It's too …
+p Кому подойдёт|I recommend it to …
+w Напиши честный отзыв о вещи, кафе или приложении: что это, что хорошо, что не очень и кому это подойдёт.
+c Есть и хорошее, и плохое
+c Too – перед словом, enough – после него: too small, long enough
+c I recommend it, а не I advise it
+c The quality, the price – с the
+
+@A2.film-w
+n 70-90
+g Отзыв о фильме для друзей, которые ищут, что посмотреть
+m "The Last Boat" is a comedy set in a small village by the sea. The main character is Rosa, an old woman who has never left her island. One day she finds a letter and decides to go to the city.
+= «Последняя лодка» – это комедия, действие которой происходит в деревушке у моря. Главная героиня – Роза, старая женщина, которая ни разу не покидала свой остров. Однажды она находит письмо и решает поехать в город.
+m The story is a bit slow at the beginning, but the actors are great and the music is beautiful. I laughed a lot, and at the end I cried.
+= В начале история немного затянута, но актёры отличные, а музыка красивая. Я много смеялась, а в конце плакала.
+m If you like warm films about family, you'll love it. But I won't tell you the end!
+= Если вы любите тёплые фильмы о семье, он вам понравится. Но чем всё кончится, я не скажу!
+p Название и жанр|… is a comedy set in …
+p Главный герой|The main character is …
+p Начало истории|One day he / she …
+p Мнение|The story is a bit …, but …
+p Кому понравится|If you like …, you'll love it.
+w Напиши отзыв о фильме или сериале: название, жанр, с чего начинается история, твоё мнение и кому это понравится. Финал не раскрывай.
+c История – в настоящем времени: she finds, she decides
+c The film is about, а не tells about
+c Главный герой – the main character
+c Финал остался в секрете
+
+@A2.advice-w
+n 70-90
+g Ответ другу, который просит совета
+m Hi Masha,
+= Привет, Маша!
+m I'm sorry to hear about your problem at work. I really understand how you feel, because I had the same situation last year.
+= Мне жаль, что у тебя трудности на работе. Я правда понимаю, что ты чувствуешь: в прошлом году у меня было то же самое.
+m I think you should talk to your boss. Choose a quiet moment and tell her two or three things that are difficult for you. She might not know about them!
+= Думаю, тебе стоит поговорить с начальницей. Выбери спокойный момент и расскажи ей о двух-трёх вещах, которые тебе трудны. Возможно, она о них не знает!
+m Why don't you also take a few days off? You work too much, and you need some rest.
+= А ещё, может, возьмёшь несколько выходных? Ты слишком много работаешь, тебе нужен отдых.
+m Try not to worry. Call me any time.
+= Постарайся не волноваться. Звони в любое время.
+m Love,
+= С любовью,
+m Vera
+= Вера
+p Посочувствуй|I'm sorry to hear about …
+p Покажи, что понимаешь|I really understand how you feel.
+p Первый совет и причина|I think you should … because …
+p Второй совет|Why don't you …?
+p Поддержи|Try not to worry.
+w Друг пишет: «Я живу с соседом, который шумит каждую ночь, а поговорить с ним страшно». Ответь: посочувствуй и дай два совета с причинами.
+c После should глагол без to: you should talk
+c Два совета и причина у каждого
+c Try not to worry, а не try to not worry
+c Письмо звучит тепло, без приказов
+
+@A2.desc-w
+n 50-70
+g Объявление: продаёшь вещь или ищешь потерянную
+m FOR SALE: a brown leather bag. It's medium size, with two pockets inside and one outside. It was made in Italy. I bought it two years ago, but I've hardly used it, so it looks almost new. There's a small mark on the back. The price is 40 euros. You can see it any evening after six. Please text me on this number.
+= ПРОДАЮ: коричневая кожаная сумка. Среднего размера, внутри два кармана, снаружи один. Сделана в Италии. Я купила её два года назад, но почти не носила, поэтому она выглядит как новая. Сзади есть небольшое пятно. Цена – 40 евро. Посмотреть можно в любой вечер после шести. Напишите мне на этот номер.
+p Что это|a … leather / wooden / cotton …
+p Размер и детали|It's … with …
+p Возраст и состояние|I bought it … ago. It looks …
+p Недостаток|There's a small …
+p Цена и связь|The price is … Please text me.
+w Напиши объявление о продаже вещи, которая есть у тебя дома: какая она, из чего, сколько ей лет, в каком состоянии, цена и как с тобой связаться.
+c Порядок слов: размер, цвет, материал – a small brown leather bag
+c The price is 40 euros, с глаголом
+c О недостатке сказано честно
+c Понятно, как и когда связаться
+
+@A2.story-w
+n 90-110
+g Короткая история для друзей: место, проблема, конец
+m It was a cold evening in December. I was walking home from work when I saw a small dog. It was sitting in front of a shop, and it looked very sad.
+= Был холодный декабрьский вечер. Я шёл с работы домой и вдруг увидел маленькую собаку. Она сидела перед магазином и выглядела очень грустной.
+m First I went into the shop and asked about the dog, but nobody knew it. While I was talking to the shop assistant, the dog came in and sat next to me. Then I saw a phone number on its collar.
+= Сначала я зашёл в магазин и спросил о собаке, но её никто не знал. Пока я говорил с продавцом, собака вошла и села рядом со мной. Тут я увидел на её ошейнике номер телефона.
+m I called the number and waited. Ten minutes later a taxi stopped, and a little girl ran to the dog. Suddenly everybody was laughing and crying. Finally, the girl gave me a chocolate. It was the best chocolate of my life!
+= Я позвонил по нему и стал ждать. Через десять минут остановилось такси, и к собаке подбежала маленькая девочка. Вдруг все стали смеяться и плакать. На прощание девочка дала мне шоколадку. Это была лучшая шоколадка в моей жизни!
+p Место и время|It was a … evening. I was …
+p Что случилось|… when I saw …
+p Проблема|First … but …
+p Поворот|Suddenly …
+p Конец|Finally, …
+w Напиши историю, которая случилась с тобой или с кем-то другим: где и когда, что пошло не так и чем всё кончилось.
+c Фон – was doing, события – did
+c Есть first, then, suddenly, finally
+c Три части: начало, проблема, конец
+c Длинные фразы с запятыми поделены на короткие
+
+@B1.cond-w
+n 100-120
+g Письмо другу, которому трудно выбрать
+m Hi Dan,
+= Привет, Дэн!
+m I've read your email twice, and I can see why you can't decide. A new job in another city is exciting, but it's also a big step.
+= Я дважды прочитала твоё письмо и понимаю, почему ты не можешь решить. Новая работа в другом городе – это здорово, но это и большой шаг.
+m If you take the job, you'll earn more and you'll learn a lot. On the other hand, you won't see your friends so often, and moving is expensive. If you stay, your life will be easier, but you might feel sorry about it in a year.
+= Если согласишься, будешь больше зарабатывать и многому научишься. С другой стороны, ты будешь реже видеть друзей, а переезд стоит дорого. Если останешься, жить будет проще, но через год ты можешь об этом пожалеть.
+m If I were you, I'd ask them for a week to think. Then I'd go there for a weekend and walk around the city. Could you imagine living there? If the answer is yes, go!
+= На твоём месте я бы попросила неделю на раздумья. Потом съездила бы туда на выходные и походила по городу. Представляешь себя там? Если да – вперёд!
+m Whatever you decide, I'll support you.
+= Что бы ты ни решил, я тебя поддержу.
+m Take care,
+= Береги себя,
+m Yana
+= Яна
+p Покажи, что понимаешь|I can see why you can't decide.
+p Первый вариант|If you take …, you'll …
+p Второй вариант|On the other hand, if you stay, …
+p Твой совет|If I were you, I'd …
+p Поддержка|Whatever you decide, …
+w Подруга не знает, что выбрать: дорогие курсы сейчас или путешествие, о котором давно мечтает. Напиши ей: разбери оба варианта и дай совет.
+c После if нет will и would: if you take, if I were
+c Оба варианта разобраны честно, у каждого плюс и минус
+c You should think, без to
+c Совет один и ясный
+
+@B1.cv
+n 90-120
+g Письмо к резюме: его читают меньше минуты
+m Dear Ms Reed,
+= Уважаемая госпожа Рид!
+m I am writing about the job of event assistant on your website. I have worked in events for three years, and I would like to join a bigger team.
+= Пишу по поводу вакансии помощника по мероприятиям на вашем сайте. Я работаю в этой сфере три года и хотела бы перейти в команду побольше.
+m In my present job I organise meetings and parties for up to 200 people. Last year I planned twelve events, found new suppliers and cut our costs by ten per cent. I am good at solving problems quickly, and I stay calm when plans change.
+= На нынешней работе я организую встречи и праздники, где бывает до 200 человек. В прошлом году я подготовила двенадцать мероприятий, нашла новых поставщиков и сократила наши расходы на десять процентов. Я быстро решаю проблемы и сохраняю спокойствие, когда планы меняются.
+m I would like to work for you because you organise music festivals, and music has always been part of my life. My CV is attached. I would be happy to meet you and tell you more.
+= Я хочу работать у вас, потому что вы проводите музыкальные фестивали, а музыка всегда была частью моей жизни. Резюме – во вложении. Буду рада встретиться и рассказать больше.
+m Yours sincerely,
+= С уважением,
+m Anna Orlova
+= Анна Орлова
+p На какую работу|I am writing about the job of …
+p Опыт|I have worked in … for …
+p Что сделано|Last year I planned / organised / cut …
+p Почему именно они|I would like to work for you because …
+p Следующий шаг|My CV is attached. I would be happy to …
+w Выбери работу, которую тебе хотелось бы получить, и напиши письмо к резюме: опыт, два результата, почему именно эта компания.
+c Каждый результат начинается с глагола: organised, planned, sold
+c I worked as a manager, с as и a
+c Нет семьи, возраста и других личных подробностей
+c Без сокращений: I am, I would like
+
+@B1.portrait
+n 110-130
+g Портрет человека, который важен для тебя
+m My grandmother always wears a blue apron with flour on it, even when she isn't cooking. She's a small woman with a very loud laugh, and you can hear it from the street.
+= Бабушка всегда ходит в синем фартуке, испачканном мукой, даже когда не готовит. Она маленького роста, но смеётся так громко, что слышно с улицы.
+m She's the kind of person who never gives up. When I was ten, I failed a maths test and decided that I was stupid. She didn't argue. She put a recipe in front of me and said, "Make this for twelve people, not for four." We counted eggs and sugar for an hour, and the cake was perfect. The next day I wasn't afraid of maths any more.
+= Она из тех, кто никогда не сдаётся. Когда мне было десять, я провалила контрольную по математике и решила, что я глупая. Она не стала спорить. Она положила передо мной рецепт и сказала: «Приготовь это на двенадцать человек, а не на четверых». Мы час считали яйца и сахар, и пирог вышел отличный. На следующий день я больше не боялась математики.
+m She's eighty now and she's learning to use a tablet. When something is difficult for me, I still think about that cake.
+= Сейчас ей восемьдесят, и она учится пользоваться планшетом. Когда мне что-то трудно, я до сих пор вспоминаю тот пирог.
+p Первый образ|She always wears … / He always has …
+p Какой это человек|She's the kind of person who …
+p Одна история|When I was …
+p Почему помнишь|When …, I still think about …
+w Напиши портрет человека, который важен для тебя: один яркий образ, характер через поступок, одна история и почему ты её помнишь.
+c Первая фраза – картинка, а не «он хороший человек»
+c На каждое прилагательное есть пример
+c She's good-natured, а не she has a good character
+c История одна, рассказана до конца
+
+@B1.sorry-w
+n 80-110
+g Извинение дважды: другу и клиенту
+m Hi Kate, I'm so sorry I missed your birthday dinner. I wrote down the wrong day, and that's completely my fault. I feel terrible about it. Can I take you out this weekend? You choose the place, and I'll pay. Hugs, Lev
+= Привет, Кейт! Прости, что меня не было на ужине в твой день рождения. Я записал не тот день, и это полностью моя вина. Мне ужасно стыдно. Можно пригласить тебя куда-нибудь на выходных? Место выбираешь ты, а плачу я. Обнимаю, Лев
+m Dear Mr Hill,
+= Уважаемый мистер Хилл!
+m I am writing to apologise for the delay with your order. Your table should have arrived on 3 June, but it was sent to the wrong address.
+= Приношу извинения за задержку вашего заказа. Стол должен был приехать 3 июня, но его отправили не по тому адресу.
+m We have already sent you a new one, and it will be delivered tomorrow before noon. We have also returned the delivery cost to your card.
+= Мы уже отправили вам новый, его доставят завтра до полудня. Мы также вернули стоимость доставки на вашу карту.
+m We are sorry for any trouble this has caused.
+= Просим прощения за неудобства.
+m Yours sincerely,
+= С уважением,
+m Lev Dorin
+= Лев Дорин
+p Извинись прямо|I'm so sorry I … / I am writing to apologise for …
+p Что случилось|I wrote down … / It was sent to …
+p Признай вину|That's completely my fault.
+p Как исправишь|Can I …? / We have already …
+p Закончи|We are sorry for any trouble this has caused.
+w Напиши два коротких извинения: другу, о чьей просьбе забыли, и клиенту, который получил не тот товар.
+c Извинение стоит в первой фразе
+c Причина короткая, без оправданий
+c Сказано, что уже сделано или будет сделано
+c Sorry I missed / apologise for the delay, а не sorry for that I
+
+@B1.mail-w
+n 60-90
+g Рабочее письмо, на которое отвечают в тот же день
+m Subject: Photos for the website – by Thursday noon
+= Тема: Фотографии для сайта – до полудня четверга
+m Hi Mark,
+= Привет, Марк!
+m Could you send me the photos of the new office by noon on Thursday, please? We are updating the website on Friday, and they are the only thing missing.
+= Пришли мне, пожалуйста, фотографии нового офиса до полудня четверга. В пятницу мы обновляем сайт, и не хватает только их.
+m I need five or six pictures. If they are too big for an email, a link is fine.
+= Мне нужно пять-шесть снимков. Если они слишком большие для письма, подойдёт ссылка.
+m If Thursday is difficult for you, please let me know today, and I will move the update.
+= Если в четверг тебе неудобно, дай мне знать сегодня, и я перенесу обновление.
+m Thanks for your help.
+= Спасибо за помощь.
+m Best regards,
+= Всего доброго,
+m Inna
+= Инна
+p Тема письма|Photos for … – by …
+p Просьба сразу|Could you send me …, please?
+p Зачем|We are … on Friday, and …
+p Если не получится|If … is difficult, please let me know.
+p Вежливый конец|Thanks for your help. Best regards,
+w Попроси коллегу прислать документ к определённому сроку: тема письма, просьба, причина и что делать, если он не успеет.
+c Тема говорит, что нужно и когда
+c Просьба в письме одна и стоит в начале
+c Срок назван точно: by noon on Thursday
+c Please send me, без запятой после please
+
+@B1.trip-w
+n 120-150
+g Заметка о поездке для тех, кто собирается туда же
+m At five in the morning the fish market smells of salt, coffee and diesel. A man in yellow boots is shouting numbers, and a cat is waiting under his table. This is how my first day in the old port began.
+= В пять утра рыбный рынок пахнет солью, кофе и соляркой. Человек в жёлтых сапогах выкрикивает цифры, а под его столом ждёт кот. Так начался мой первый день в старом порту.
+m I made one mistake: I had booked a hotel in the new town. It was clean and cheap, but every evening I spent an hour on a hot bus. Stay near the harbour, even if the room is smaller.
+= Я сделал одну ошибку: забронировал отель в новом городе. Там было чисто и дёшево, но каждый вечер я по часу ехал в душном автобусе. Селитесь рядом с гаванью, даже если комната меньше.
+m The museum is fine, but the streets behind it are better. People leave their doors open, and you can hear radios and plates. An old woman gave me a lemon from her tree and didn't want any money.
+= Музей неплохой, но улицы за ним лучше. Люди не закрывают двери, и слышно радио и звон тарелок. Старушка дала мне лимон со своего дерева и не взяла денег.
+m If you only do one thing here, take the night ferry. It costs almost nothing, the deck is empty, and the whole city shines behind you.
+= Если делать здесь что-то одно, прокатитесь на ночном пароме. Он почти ничего не стоит, палуба пустая, а за спиной сияет весь город.
+p Сцена, с которой всё началось|At … in the morning …
+p Ошибка, от которой убережёшь|I made one mistake: …
+p Деталь, а не «красиво»|You can hear / smell …
+p Один совет|If you only do one thing here, …
+w Напиши заметку о месте, где тебе довелось побывать: яркая сцена в начале, одна ошибка и один полезный совет.
+c Начало – сцена, а не «прошлым летом»
+c Есть звук, запах или вкус
+c Beautiful, great и nice встречаются не больше одного раза
+c Совет можно выполнить завтра
+
+@B1.story-w1
+n 140-160
+g Рассказ, который хочется дочитать
+m The key didn't fit. I tried again, but the door of my own flat stayed closed.
+= Ключ не подходил. Я попробовал ещё раз, но дверь моей собственной квартиры не открывалась.
+m It was almost midnight. I had been at work for twelve hours, and I was dreaming about tea and bed. While I was looking for my phone, somebody moved behind the door. My heart stopped. I live alone.
+= Была почти полночь. Я двенадцать часов провёл на работе и мечтал о чае и постели. Пока я искал телефон, за дверью кто-то шевельнулся. У меня замерло сердце. Я живу один.
+m "Who's there?" asked a frightened voice.
+= «Кто там?» – спросил испуганный голос.
+m "This is my flat!" I said.
+= «Это моя квартира!» – сказал я.
+m "No, it's mine," the voice answered. "I've lived here for thirty years."
+= «Нет, моя, – ответил голос. – Я живу здесь тридцать лет».
+m I looked at the number: 47. It was my number. Then I looked at the walls. They were green, and mine are yellow. That was the moment everything changed. I had walked into the wrong building.
+= Я посмотрел на номер: 47. Это был мой номер. Потом я посмотрел на стены. Они были зелёные, а мои – жёлтые. В этот момент всё изменилось. Я вошёл не в тот дом.
+m The door opened a little, and I saw an old man with an umbrella in his hand. We looked at each other and started to laugh. He made the tea. Now I visit him every Sunday, and I always check the colour of the walls first.
+= Дверь приоткрылась, и я увидел старика с зонтом в руке. Мы посмотрели друг на друга и засмеялись. Он заварил чай. Теперь я хожу к нему каждое воскресенье и всегда сначала проверяю цвет стен.
+p Первая фраза-загадка|The key didn't fit.
+p Фон|It was … I had been …
+p Проблема|While I was …, somebody …
+p Поворот|That was the moment everything changed.
+p Конец|Now I …
+w Напиши рассказ, который начинается так: The phone was ringing, but it wasn't my phone.
+c Фон – was doing и had done, события – did
+c Есть одна реплика диалога с правильными кавычками
+c Поворот меняет историю
+c Последняя фраза связана с началом
+
+@B2.story-w2
+n 170-200
+g Рассказ на конкурс: жюри читает сотню работ подряд
+m The phone rang twice and stopped. Marta put down her cup. Nobody had called the lighthouse since the storm.
+= Телефон прозвонил дважды и замолчал. Марта поставила чашку. После шторма на маяк никто не звонил.
+m She climbed the ninety-one steps, counting them as she always did. Her hands were cold on the rail. At the top, the lamp was turning slowly, throwing its white arm over the water. Nothing. Then, far to the left, a tiny orange light blinked three times.
+= Она поднялась по девяноста одной ступеньке, считая их, как всегда. Перила холодили руки. Наверху медленно вращалась лампа, протягивая над водой белый луч. Ничего. А потом, далеко слева, трижды мигнул крошечный оранжевый огонёк.
+m "You're late," she whispered.
+= «Ты опоздал», – прошептала она.
+m Her brother had promised to come back by October. It was February now. In the village they had stopped saying his name when she walked into the shop, and that silence had been worse than any question.
+= Брат обещал вернуться к октябрю. Сейчас был февраль. В деревне перестали произносить его имя, когда она входила в магазин, и это молчание было хуже любого вопроса.
+m She ran down, missed a step, swore, laughed. The boat was smaller than she remembered. So was he. He stood in the shallow water with a bag on his shoulder and a beard she didn't recognise.
+= Она побежала вниз, пропустила ступеньку, выругалась, засмеялась. Лодка была меньше, чем ей помнилось. И он тоже. Он стоял на мелководье с сумкой на плече и с бородой, которой раньше не было.
+m "I rang," he said. "Twice. Then the battery died."
+= «Я звонил, – сказал он. – Дважды. Потом сел телефон».
+m She wanted to shout at him. She had been preparing the words for months.
+= Ей хотелось на него накричать. Эти слова она готовила месяцами.
+m "Your soup's cold," she said, and took the bag.
+= «Суп остыл», – сказала она и взяла сумку.
+p Крючок|The phone rang twice and stopped.
+p Место через действие|She climbed the steps, counting them …
+p Чувство без названия чувства|Her hands were cold on the rail.
+p Диалог, в котором не говорят главного|"You're late," she whispered.
+p Конец через жест|She …, and took the bag.
+w Напиши рассказ о встрече двух людей, которые давно не виделись. Не называй их чувства прямо: покажи их через поступки.
+c Чувства показаны, а не названы
+c Длинные фразы чередуются с короткими
+c В диалоге нет лишнего
+c Вторая версия короче первой на пятую часть
+
+@B2.forecast-w
+n 150-180
+g Прогноз для клиента, который будет решать по нему
+m Coffee prices: what to expect next year
+= Цены на кофе: чего ждать в следующем году
+m Prices have risen steadily since spring, mainly because of a poor harvest. Most suppliers still have stock, so cafés have not felt the full effect yet.
+= Цены стабильно растут с весны, в основном из-за плохого урожая. У большинства поставщиков ещё есть запасы, поэтому кафе пока не ощутили этого в полной мере.
+m In our view, prices are likely to go up again before the summer, probably by between five and ten per cent. A sharper rise is possible but less likely, as the next harvest is expected to be better. By the end of the year the market should have become calmer.
+= По нашему мнению, до лета цены, скорее всего, вырастут снова, вероятно на пять–десять процентов. Более резкий рост возможен, но менее вероятен: следующий урожай обещает быть лучше. К концу года рынок должен успокоиться.
+m There are two main risks. Bad weather could delay the harvest, and transport costs might increase. If both happen at the same time, small cafés will be hit first.
+= Есть два основных риска. Плохая погода может задержать урожай, а перевозки – подорожать. Если случится и то и другое, первыми пострадают небольшие кафе.
+m We therefore recommend buying enough coffee for six months now, rather than for the whole year. This would protect you from the most probable rise without tying up too much money. We will review this forecast in March.
+= Поэтому мы советуем закупить сейчас кофе на полгода, а не на весь год. Это защитит вас от самого вероятного роста цен и не свяжет слишком много денег. В марте мы пересмотрим этот прогноз.
+p Что происходит сейчас|Prices have risen steadily since …
+p Что вероятно|… are likely to …, probably by …
+p Что возможно, но вряд ли|… is possible but less likely.
+p Риски|There are two main risks.
+p Рекомендация|We therefore recommend …
+w Напиши прогноз на год для своего дела, города или рынка, который ты знаешь: что сейчас, что вероятно, какие риски и что ты советуешь.
+c Уверенность разная: will, is likely to, might
+c By five per cent, а не on five per cent
+c У каждого прогноза есть причина
+c Рекомендация следует из сказанного
+
+@B2.complaint-w
+n 130-160
+g Жалоба, после которой решают вопрос
+m Dear Sir or Madam,
+= Уважаемые господа!
+m I am writing to express my disappointment with the repair of my kitchen, order number 2208.
+= Пишу, чтобы выразить недовольство ремонтом моей кухни, заказ номер 2208.
+m The work was due to be finished on 12 May. It is now 3 June, and two cupboards have still not been fitted. In addition, the floor was scratched while the fridge was being moved. I reported both problems by phone on 15 and 22 May. Each time I was told that someone would call me back, but nobody has done so.
+= Работы должны были закончить 12 мая. Сегодня 3 июня, а два шкафа до сих пор не установлены. Кроме того, пока двигали холодильник, поцарапали пол. Об обеих проблемах я сообщил по телефону 15 и 22 мая. Каждый раз мне говорили, что перезвонят, но никто этого не сделал.
+m I would like the work to be completed and the floor to be repaired by 14 June at the latest. If this is not possible, I expect a partial refund.
+= Прошу закончить работы и привести в порядок пол не позднее 14 июня. Если это невозможно, я жду частичного возврата денег.
+m I attach photos and a copy of the contract. I hope we can settle this quickly and look forward to your reply within five days.
+= Прилагаю фотографии и копию договора. Надеюсь, мы быстро решим этот вопрос. Жду ответа в течение пяти дней.
+m Yours faithfully,
+= С уважением,
+m D. Marin
+= Д. Марин
+p О чём письмо|I am writing to express my disappointment with …
+p Факты и даты|The work was due to be finished on …
+p Что уже сделано с твоей стороны|I reported the problem on …
+p Чего ты ждёшь|I would like … by … at the latest.
+p Если не выполнят|If this is not possible, I expect …
+w Напиши официальную жалобу на услугу или покупку: номер заказа, факты с датами, чего ты ждёшь и к какому сроку.
+c Факты и даты вместо обиды
+c Пассив держит дистанцию: was promised, has not been fixed
+c Требование одно и точное, со сроком
+c Начало и конец официальные: Dear Sir or Madam, в конце Yours faithfully
+
+@B2.essay-pc
+n 180-210
+g Эссе «за и против» для экзамена или учёбы
+m Working four days a week
+= Работать четыре дня в неделю
+m More and more companies are trying a four-day week. While some see it as the future of work, others fear it will not suit everyone.
+= Всё больше компаний пробуют четырёхдневную неделю. Одни видят в ней будущее, другие опасаются, что она подойдёт не всем.
+m The strongest argument in favour is rest. People who have three free days sleep more, see their families and come back with fresh ideas. What is more, they often waste less time, since every hour counts. For parents, an extra day can also mean lower costs for childcare.
+= Главный довод за – отдых. Люди, у которых три выходных, больше спят, видят семью и возвращаются со свежими идеями. Более того, они часто тратят меньше времени впустую, ведь каждый час на счету. А родителям лишний выходной помогает сэкономить на няне или детском саде.
+m On the other hand, not every job can be squeezed into four days. A hospital, a school or a shop cannot simply close on Friday, so somebody else has to cover those hours. It can also be argued that longer working days cancel out the benefit: ten hours at a desk leave people exhausted. Finally, clients may be unhappy if nobody answers them for three days.
+= С другой стороны, не всякую работу можно втиснуть в четыре дня. Больница, школа или магазин не могут просто закрыться в пятницу, и эти часы приходится отрабатывать кому-то другому. Можно возразить и так: длинный рабочий день сводит пользу на нет, ведь десять часов за столом выматывают. Наконец, клиентам может не понравиться, что им не отвечают три дня.
+m On balance, I believe the idea is worth trying, but not as a rule for all. Where work can be measured by results rather than hours, a shorter week makes sense. Elsewhere, flexible hours would probably help more.
+= В целом я считаю, что идею стоит попробовать, но не делать правилом для всех. Там, где работу измеряют результатом, а не часами, короткая неделя имеет смысл. В остальных случаях, вероятно, больше поможет гибкий график.
+p Вступление без мнения|While some see it as …, others …
+p Доводы за|The strongest argument in favour is …
+p Ещё довод|What is more, …
+p Доводы против|On the other hand, … It can also be argued that …
+p Вывод с позицией|On balance, I believe …
+w Напиши эссе «за и против»: должны ли школы запретить телефоны в течение всего учебного дня?
+c Во вступлении нет твоего мнения
+c Доводы за и против занимают примерно поровну места
+c Связки разные, а не firstly, secondly, thirdly
+c Вывод следует из доводов и не повторяет вступление
+
+@B2.chart-w
+n 130-160
+g Описание графика для отчёта или экзамена
+t How people in one town get to work, %: 2005 – car 52, bus 31, bike 5, on foot 12.
+t 2015 – car 58, bus 22, bike 9, on foot 11.
+t 2025 – car 41, bus 24, bike 23, on foot 12.
+m The chart shows how people in one town travelled to work in 2005, 2015 and 2025.
+= График показывает, как жители одного города добирались на работу в 2005, 2015 и 2025 годах.
+m Overall, the car remained the most popular choice throughout the period, although its share fell in the last ten years. The most striking change was the growth of cycling.
+= В целом машина всё это время оставалась самым популярным выбором, хотя в последние десять лет её доля снизилась. Самое заметное изменение – рост числа велосипедистов.
+m In 2005, just over half of all workers drove. This figure rose to 58 per cent in 2015 but had dropped to 41 per cent by 2025. Bus travel followed the opposite pattern: it decreased from 31 to 22 per cent in the first decade and then recovered slightly.
+= В 2005 году на машине ездило чуть больше половины работающих. В 2015 году этот показатель вырос до 58 процентов, но к 2025 году упал до 41 процента. С автобусом было наоборот: за первые десять лет его доля снизилась с 31 до 22 процентов, а затем немного выросла.
+m Cycling, by contrast, increased steadily and then sharply, from 5 per cent in 2005 to 23 per cent twenty years later. As a result, it almost caught up with the bus. The proportion of people who walked hardly changed and stayed at around 12 per cent.
+= Доля велосипедистов, напротив, росла сначала постепенно, а потом резко: с 5 процентов в 2005 году до 23 процентов двадцать лет спустя. В итоге велосипед почти догнал автобус. Доля тех, кто ходит пешком, почти не изменилась и держалась около 12 процентов.
+p Что показывает график|The chart shows how …
+p Главное|Overall, … The most striking change was …
+p Первое изменение|This figure rose to … but had dropped to … by …
+p Сравнение|By contrast, …
+p Что не изменилось|… hardly changed and stayed at around …
+w Опиши те же данные своими словами, не глядя на образец: общая картина, два главных изменения и одно сравнение.
+c Сначала общая картина, потом цифры
+c By – на сколько, to – до скольких: fell by 17 to 41
+c Перечислены не все цифры, а важные
+c Нет мнений и догадок о причинах
+
+@B2.summary-w
+n 100-120
+g Изложение статьи для тех, кто её не читал
+t We treat sleep like money we can borrow. We take an hour tonight and promise to pay it back on Saturday. But sleep is not a bank. In a long career as a doctor I have met hundreds of patients who believed they had learned to live on five hours. Almost none of them had. They had only forgotten what it feels like to be awake.
+t The cost is not just tiredness. People who sleep too little make worse decisions, and, more dangerously, they do not notice it. A tired driver feels perfectly able to drive. A tired manager sends the email at midnight and regrets it at nine.
+t Offices could help. They pay for gyms and fruit, yet they praise the person who answers messages at two in the morning. I would start with something simpler and cheaper: no messages after eight. It would not solve everything. But it would tell people that rest is a part of work, not a prize for finishing it.
+m In this article, a doctor argues that sleep is undervalued. According to the author, lost sleep cannot be made up later, and people who claim to need only a few hours have simply become used to feeling tired.
+= В этой статье врач утверждает, что сон недооценивают. По словам автора, потерянный сон нельзя вернуть позже, а те, кому якобы хватает нескольких часов, просто привыкли к усталости.
+m The main danger, the author points out, is that tired people make poor decisions without realising it. Drivers and managers are given as examples.
+= Главная опасность, отмечает автор, в том, что уставшие люди принимают плохие решения и не замечают этого. В пример приведены водители и руководители.
+m The author also criticises employers. Although they invest in their workers' health, they still admire those who are available at night. As a first step, the author suggests that companies stop sending messages in the evening. This, in the author's view, would show that rest is part of the job.
+= Автор критикует и работодателей. Они вкладывают деньги в здоровье сотрудников, но по-прежнему восхищаются теми, кто на связи ночью. Для начала автор предлагает компаниям не отправлять сообщения по вечерам. Это, по мнению автора, показало бы, что отдых – часть работы.
+p Кто и о чём|In this article, … argues that …
+p Главная мысль|According to the author, …
+p Второй довод|The author points out that …
+p Предложение автора|The author suggests that …
+w Прочитай текст, закрой его и изложи своими словами: главная мысль, два довода и предложение автора.
+c Нет ни одной фразы, списанной из текста
+c Нет твоего мнения
+c Глаголы разные: argues, claims, points out, suggests
+c Изложение хотя бы на треть короче текста
+
+@B2.statement
+n 180-220
+g Мотивационное письмо: комиссия читает его раньше, чем увидит тебя
+m When the river flooded our street, I was sixteen, and I spent a night carrying books out of the school library. In the morning an engineer drew a simple map on the wall and explained why the water had come from behind us, not from the river. I have wanted to understand water ever since.
+= Когда река затопила нашу улицу, мне было шестнадцать, и всю ночь я выносил книги из школьной библиотеки. Утром инженер нарисовал на стене простую карту и объяснил, почему вода пришла не со стороны реки, а сзади. С тех пор я хочу понимать воду.
+m I studied geography at university and wrote my final paper on small rivers in cities. For the last two years I have worked in the planning office of my town, where I collect data on rain and drains. Last autumn my report helped to change the plan for a new car park.
+= В университете я изучал географию, а дипломную работу написал о малых реках в городах. Последние два года я работаю в отделе планирования нашего города и собираю данные о дождях и стоках. Прошлой осенью мой отчёт помог изменить проект новой парковки.
+m What draws me to this course is its practical focus. I know how to describe a problem; I now need the tools to solve it. I am particularly interested in your project with local councils, because this is exactly the kind of work I hope to do at home.
+= В этом курсе меня привлекает практическая направленность. Я умею описать проблему, теперь мне нужны инструменты, чтобы её решить. Особенно мне интересен ваш проект с местными советами: именно этим я надеюсь заниматься дома.
+m After the course I plan to return to my region, where three towns are looking for flood specialists. I would bring to your group practical experience, patience with data and a good pair of boots.
+= После курса я собираюсь вернуться в свой регион, где три города ищут специалистов по наводнениям. Вашей группе я могу дать практический опыт, терпение в работе с данными и пару хороших сапог.
+p Одно событие, а не «с детства»|When …, I was …
+p Что уже сделано|For the last two years I have …
+p Почему именно этот курс|What draws me to this course is …
+p Чего не хватает|I know how to …; I now need …
+p Планы|After the course I plan to …
+w Напиши мотивационное письмо на курс, программу или стажировку: одно событие, опыт с фактами, почему это место и что дальше.
+c В начале конкретный случай, а не «я всегда мечтаю»
+c Каждое качество доказано примером
+c Названо то, что есть только у этого курса
+c Планы связаны с тем, чему там учат
+
+@B2.mistakes
+n 80-110
+g Чужой черновик, который нужно довести до чистовика
+t Nowadays many people works from home. I think, that it is very good, because you don't spend time for the road. Also it is very comfortable. My friend, which is a designer, wake up at nine and work in a kitchen. But there is also the minuses. In first, people feel lonely. In second, the work never finish. For example, my friend often answer on emails at night. I think, that people must to have a rules. If you will finish at six every day, you will feel much more better.
+m Many people now work from home, and I think it is a good thing. You don't waste time on travelling, and you can work in comfort. My friend, who is a designer, gets up at nine and works in the kitchen.
+= Сейчас многие работают из дома, и, по-моему, это хорошо. Не тратишь время на дорогу и можешь работать в удобной обстановке. Мой друг, дизайнер, встаёт в девять и работает на кухне.
+m However, there are also disadvantages. Firstly, people can feel lonely. Secondly, the work never ends: my friend often answers emails at night.
+= Однако есть и минусы. Во-первых, может быть одиноко. Во-вторых, работа никогда не кончается: мой друг часто отвечает на письма ночью.
+m That is why I think everyone who works from home needs a few rules. If you finish at six every day, you will feel much better.
+= Поэтому я думаю, что каждому, кто работает из дома, нужны правила. Если каждый день заканчивать в шесть, станет намного лучше.
+p Сначала смысл и порядок|What is each paragraph about?
+p Потом глаголы|Who does it? works, wakes, answers
+p Артикли и предлоги|a / the / – ; on, for, to
+p Запятые и связки|I think that … ; However, …
+p Повторы|very, also, good
+w Прочитай черновик вслух, найди ошибки и напиши чистовик. Потом сравни его с образцом: твой вариант может быть лучше.
+c Глаголы согласованы: people work, my friend works
+c Перед that нет запятой
+c Повторы убраны
+c Голос автора остался, мысли те же
+
+@B2.email-diff
+n 110-140
+g Письмо, которое не хочется отправлять
+m Subject: Delivery of the new design – request for a new date
+= Тема: Сдача нового дизайна – просьба о новой дате
+m Dear Mr Novak,
+= Уважаемый господин Новак!
+m Thank you for your patience over the last two weeks.
+= Спасибо за терпение в последние две недели.
+m I'm afraid we won't be able to deliver the full design on 10 April as we had agreed. Two of our tests showed problems with the payment page, and we would rather fix them now than after the launch. I should have told you about this last week, and I apologise for that.
+= Боюсь, мы не сможем сдать весь дизайн 10 апреля, как договаривались. Две проверки показали проблемы на странице оплаты, и мы предпочли бы исправить их сейчас, а не после запуска. Мне следовало сообщить вам об этом на прошлой неделе, приношу извинения.
+m Would it be possible to move the date to 17 April? In the meantime, we could send you the finished pages on the 10th, so that your team can start adding texts.
+= Можно ли перенести дату на 17 апреля? А пока, 10-го, мы могли бы прислать вам готовые страницы, чтобы ваша команда начала добавлять тексты.
+m If the 17th causes difficulties on your side, please let me know, and we will look for another solution together. I will call you tomorrow at eleven to discuss it.
+= Если 17-е вам неудобно, дайте мне знать, и мы вместе найдём другое решение. Я позвоню вам завтра в одиннадцать, чтобы это обсудить.
+m Kind regards,
+= С уважением,
+m Olga Weber
+= Ольга Вебер
+p Спокойное начало|Thank you for your patience …
+p Плохая новость и причина|I'm afraid we won't be able to …
+p Признай своё|I should have told you …
+p Предложи выход|Would it be possible to …? In the meantime, …
+p Следующий шаг|I will call you tomorrow at …
+w Клиент просит сделать работу бесплатно «ещё чуть-чуть», уже в третий раз. Откажи так, чтобы он остался твоим клиентом.
+c Отказ ясный: его нельзя понять как «да»
+c Есть причина и другой вариант
+c Смягчения на месте: I'm afraid, would it be possible
+c Названо, что и когда будет дальше
+
+@B2.report-w
+n 180-220
+g Отчёт, который прочитают за две минуты
+m Report: a new place for staff lunches
+= Отчёт: новое место для обедов сотрудников
+m Aim. The aim of this report is to compare two options for staff lunches and to recommend one of them. It is based on a survey of forty employees and two test weeks.
+= Цель. Цель отчёта – сравнить два варианта обедов для сотрудников и рекомендовать один из них. Он основан на опросе сорока сотрудников и двух пробных неделях.
+m Option 1: a kitchen on the second floor. A kitchen would cost about 6,000 euros to set up. Staff would be free to eat when they liked, and running costs would be low. However, there is room for only twelve people, and most employees said they rarely had time to cook.
+= Вариант 1: кухня на втором этаже. Оборудовать кухню стоило бы около 6000 евро. Сотрудники могли бы есть, когда хотят, а текущие расходы были бы небольшими. Однако там поместятся только двенадцать человек, и большинство сотрудников сказали, что им редко хватает времени готовить.
+m Option 2: a contract with the café next door. The café offers a hot lunch at a fixed price and can seat thirty people. No building work is needed. On the negative side, the price may go up after a year, and the menu is limited for people who don't eat meat.
+= Вариант 2: договор с соседним кафе. Кафе предлагает горячий обед по фиксированной цене и вмещает тридцать человек. Ремонт не нужен. Из минусов: через год цена может вырасти, а для тех, кто не ест мясо, выбор невелик.
+m Findings. During the test weeks, 29 people out of 40 used the café and eleven brought food from home. Lunch breaks became shorter by about ten minutes.
+= Результаты. В пробные недели 29 человек из 40 ходили в кафе, а одиннадцать приносили еду из дома. Обеденные перерывы стали короче примерно на десять минут.
+m Recommendation. We recommend signing a one-year contract with the café, on condition that it adds two dishes without meat. The kitchen should be considered again next spring.
+= Рекомендация. Рекомендуем подписать с кафе договор на год при условии, что оно добавит два блюда без мяса. К идее кухни стоит вернуться следующей весной.
+p Цель|The aim of this report is to …
+p На чём основан|It is based on …
+p Варианты|Option 1 … However, … On the negative side, …
+p Что показала проверка|During the test weeks, …
+p Рекомендация|We recommend …, on condition that …
+w Напиши отчёт о двух вариантах для своей работы, учёбы или дома: цель, варианты с плюсами и минусами и одна рекомендация.
+c Рекомендацию можно понять, прочитав только первый и последний раздел
+c Факты и цифры вместо чувств
+c This report compares, а не in this report I want to tell
+c Разделы с заголовками, фразы короткие
+
+@B2.article-w
+n 190-220
+g Статья для журнала: её читают в метро
+m The week I lost my map
+= Неделя без карты
+m Have you ever been lost in your own city? I have. On purpose.
+= Вам случалось заблудиться в собственном городе? Мне да. Нарочно.
+m It began with a flat battery. My phone died on a corner I had passed a thousand times, and I realised I had no idea which way was north. For years a calm voice had been telling me to turn left. I had stopped looking.
+= Всё началось с севшей батареи. Телефон умер на углу, мимо которого я ходил тысячу раз, и я понял, что не знаю, где север. Годами спокойный голос говорил мне повернуть налево. Я перестал смотреть по сторонам.
+m So I made a rule: seven days without a map. On Monday I was late for everything. On Tuesday I asked a man for directions, and he walked with me for ten minutes, telling me about his pigeons. By Thursday I had found a bakery, a tiny museum of buttons and a street that smells of oranges.
+= И я придумал правило: семь дней без карты. В понедельник я опоздал всюду. Во вторник спросил дорогу у прохожего, и он десять минут шёл со мной, рассказывая о своих голубях. К четвергу я нашёл пекарню, крошечный музей пуговиц и улицу, где пахнет апельсинами.
+m Was it practical? Not at all. I missed a dentist's appointment, and my friends got tired of waiting for me. But something odd happened: the city grew. Places that used to be dots on a screen turned into corners, smells and faces.
+= Было ли это удобно? Вовсе нет. Я пропустил приём у зубного, а друзьям надоело меня ждать. Но случилось странное: город вырос. Места, которые были точками на экране, стали углами, запахами и лицами.
+m I have my map back now, and I'm grateful for it. But once a week I leave it in my pocket. Try it on Saturday. If you end up next to a man with pigeons, say hello from me.
+= Карта снова со мной, и я ей благодарен. Но раз в неделю я оставляю её в кармане. Попробуйте в субботу. Если окажетесь рядом с человеком с голубями, передайте от меня привет.
+p Заголовок, который цепляет|The week I …
+p Вопрос читателю|Have you ever …?
+p Сцена|It began with …
+p Что ты понимаешь теперь|But something odd happened: …
+p Конец, который остаётся|Try it on Saturday.
+w Напиши статью для журнала о неделе без чего-то привычного: без телефона, кофе, машины, новостей. Обращайся к читателю.
+c Первая фраза не начинается с Nowadays
+c Есть вопросы, you и хотя бы одна шутка
+c Примеры, а не доводы, как в эссе
+c Последняя фраза запоминается
+
+@C1.ethics-w
+n 230-260
+g Колонка, с которой захочется поспорить
+m The kindness of closed doors
+= Доброта закрытых дверей
+m My grandmother's shop closed at one o'clock every day. If you wanted sugar at five past, you went without sugar, or you knocked on a neighbour's door. Nobody called this bad service. It was called lunch.
+= Бабушкин магазин каждый день закрывался в час. Если сахар понадобился в пять минут второго, ты оставался без сахара или стучал к соседям. Никто не называл это плохим обслуживанием. Это называлось обедом.
+m Convenience, it turns out, has a price, and somebody else usually pays it. When I order a pair of socks at midnight and receive them at nine, I haven't defeated time. I have simply handed my impatience to a person in a warehouse, who will spend the night walking so that I don't have to spend three minutes planning.
+= Удобство, как выясняется, имеет цену, и платит её обычно кто-то другой. Когда я заказываю носки в полночь и получаю их в девять, я не победил время. Я просто передал своё нетерпение человеку на складе: он будет ходить всю ночь, чтобы мне не пришлось три минуты планировать.
+m The usual reply is that these are jobs, and people need them. True. But a job doesn't have to be done at four in the morning in order to be a job. The socks would be just as warm on Thursday. What we are really defending is not employment but our right never to wait.
+= Обычно отвечают, что это рабочие места и людям они нужны. Верно. Но работе не обязательно идти в четыре утра, чтобы быть работой. В четверг носки были бы такими же тёплыми. На самом деле мы защищаем не занятость, а своё право никогда не ждать.
+m I'm not suggesting we go back to candles. Hospitals should be open at night; so, perhaps, should one pharmacy and one place that sells soup. Everything else could close, and we'd discover what my grandmother's customers knew: a shut door is an invitation to remember your neighbours.
+= Я не призываю вернуться к свечам. Больницы должны работать ночью; возможно, ещё одна аптека и одно место, где продают суп. Всё остальное могло бы закрыться, и мы открыли бы то, что знали покупатели моей бабушки: закрытая дверь – повод вспомнить о соседях.
+m Last week I ran out of coffee on a Sunday evening. I could have ordered some. Instead I went upstairs and knocked. We talked for an hour. I forgot to ask for the coffee.
+= На прошлой неделе в воскресенье вечером у меня кончился кофе. Я мог его заказать. Вместо этого я поднялся этажом выше и постучал. Мы проговорили час. Про кофе я забыл.
+p Сцена вместо тезиса|My grandmother's shop closed at …
+p Один тезис|Convenience, it turns out, has a price.
+p Честное возражение|The usual reply is that … True. But …
+p Граница твоей мысли|I'm not suggesting we …
+p Конец, который возвращает к началу|Last week I …
+w Напиши колонку о привычке нашего времени, которую ты считаешь ошибкой: один тезис, одно сильное возражение и твой ответ на него.
+c Тезис один, и его можно оспорить
+c Возражение сильное, а не удобное для тебя
+c Ирония не обижает людей
+c Первая и последняя фразы работают вместе
+
+@C1.data-c
+n 160-190
+g Комментарий к таблице: сказать не больше, чем знают цифры
+t Adults who read at least one book a month, %: aged 18–29 – 2015 34, 2025 41.
+t Aged 30–49 – 2015 38, 2025 33. Aged 50–64 – 2015 45, 2025 44. Aged 65 and over – 2015 52, 2025 55.
+t Survey of 2,000 people in one region; audiobooks were counted only in 2025.
+m The table compares the share of adults in one region who read at least one book a month in 2015 and 2025.
+= Таблица сравнивает долю взрослых в одном регионе, которые читали хотя бы одну книгу в месяц, в 2015 и 2025 годах.
+m In both years the oldest group read most, and over half of its members were regular readers. What is worth noticing, however, is the change at the other end: among people aged 18 to 29 the figure rose from 34 to 41 per cent, so that the youngest adults now read more than those aged 30 to 49. The latter are the only group whose reading fell noticeably, by five percentage points. Among people aged 50 to 64 there was virtually no change.
+= В оба года больше всех читали самые старшие: больше половины из них читали регулярно. Внимания, однако, заслуживает изменение на другом конце: среди людей от 18 до 29 лет показатель вырос с 34 до 41 процента, так что самые молодые теперь читают больше, чем те, кому от 30 до 49. Это единственная группа, где чтение заметно снизилось, – на пять процентных пунктов. Среди людей от 50 до 64 лет почти ничего не изменилось.
+m It is tempting to conclude that the young have rediscovered books. The data call for caution, though. Audiobooks were included only in the second survey, which may account for part of the increase, and younger people may be more likely to use them. Similarly, the fall in the middle group might be associated with work and childcare, but the table itself offers no evidence of this.
+= Напрашивается вывод, что молодые заново открыли для себя книги. Но данные требуют осторожности. Аудиокниги учли только во втором опросе, и этим может объясняться часть роста, а молодые, возможно, слушают их чаще. Точно так же спад в средней группе может быть связан с работой и детьми, но сама таблица этого не доказывает.
+m The most that can be said is that the youngest adults have moved closer to the oldest, while the middle group has fallen further behind.
+= Можно сказать лишь одно: самые молодые приблизились к самым старшим, а средняя группа отстала ещё больше.
+p Что сравнивает таблица|The table compares …
+p Закономерность, достойная внимания|What is worth noticing, however, is …
+p Исключение|The only group whose …
+p Осторожное объяснение|… may account for part of …
+p Чего цифры не говорят|The table itself offers no evidence of …
+w Закрой образец и напиши свой комментарий к этой таблице: закономерность, исключение, осторожное объяснение и граница вывода.
+c The table shows, а не in the table is said
+c Percentage points там, где вычитают проценты
+c Связь не выдана за причину
+c Сказано, чего данные не доказывают
+
+@C1.punct
+n 55-90
+g Текст, в котором запятые решают всё
+t I know, that the plan is simple we wait. The manager who has never liked me smiled. Its late, we should go. There are three things I need, time, money and silence. My brother, who lives in Rome is coming, the other one isn't. However the station was closed, therefore, we walked. The companys' website is down: again.
+m I know that the plan is simple: we wait. The manager, who has never liked me, smiled. It's late, so we should go. There are three things I need: time, money and silence. My brother who lives in Rome is coming; the other one isn't. However, the station was closed; therefore, we walked. The company's website is down – again.
+= Я знаю, что план прост: ждём. Начальник, который всегда меня недолюбливал, улыбнулся. Уже поздно, так что нам пора. Мне нужны три вещи: время, деньги и тишина. Тот мой брат, что живёт в Риме, приедет, другой – нет. Однако станция была закрыта, поэтому мы пошли пешком. Сайт компании не работает – опять.
+p Перед that запятой нет|I know that …
+p Без этих слов смысл тот же – запятые|The manager, who has never liked me, …
+p Именно этот из нескольких – без запятых|My brother who lives in Rome …
+p Две мысли рядом – точка с запятой|…; the other one isn't.
+p Обещание объяснить – двоеточие|The plan is simple: …
+w Сначала расставь знаки в тексте. Потом напиши абзац о своём обычном утре, где есть двоеточие, точка с запятой, тире и придаточное в запятых.
+c Перед that запятой нет
+c Две полные фразы не склеены одной запятой
+c It's – сокращение, its – притяжательное
+c Каждый знак можно объяснить
+
+@C1.memo
+n 170-200
+g Записка руководству: у директора полторы минуты
+m To: the board. Subject: Decision needed by Friday – replacing the booking system
+= Кому: совету. Тема: Решение нужно к пятнице – замена системы бронирования
+m We ask the board to approve 48,000 euros for a new booking system by Friday, 14 March. After that date the supplier's current price expires and rises by a fifth.
+= Просим совет до пятницы, 14 марта, одобрить 48 000 евро на новую систему бронирования. После этой даты нынешняя цена поставщика перестаёт действовать и вырастает на пятую часть.
+m Why now. The old system failed eleven times in the last quarter. Each failure costs us around half a day of sales and at least one complaint. Its producer will stop supporting it in September.
+= Почему сейчас. За последний квартал старая система отказала одиннадцать раз. Каждый сбой стоит нам примерно половины дня продаж и хотя бы одной жалобы. В сентябре производитель прекратит её поддержку.
+m Options. One: do nothing. We save the money this year but carry the full risk through the summer season. Two: repair the old system for 15,000 euros. This buys us a year at most. Three: replace it now. The cost is higher, but on current figures it would be recovered in about sixteen months.
+= Варианты. Первый: ничего не делать. В этом году мы сэкономим деньги, но весь летний сезон несём полный риск. Второй: починить старую систему за 15 000 евро. Это даст нам самое большее год. Третий: заменить её сейчас. Затраты выше, но при нынешних цифрах они окупились бы примерно за шестнадцать месяцев.
+m Risk. The main risk of option three is the changeover itself. We would run both systems side by side for three weeks in April, when demand is lowest.
+= Риск. Главный риск третьего варианта – сам переход. Три недели в апреле, когда спрос самый низкий, обе системы работали бы параллельно.
+m Request. Please confirm option three by Friday noon. If you need further figures, I can present them on Wednesday in ten minutes.
+= Просьба. Пожалуйста, утвердите третий вариант до полудня пятницы. Если нужны ещё цифры, в среду я представлю их за десять минут.
+p Сначала решение|We ask the board to approve … by …
+p Почему сейчас|Each failure costs us …
+p Варианты в одну строку|One: do nothing. … Two: …
+p Главный риск и ответ на него|The main risk is … We would …
+p Просьба ещё раз|Please confirm … by …
+w Напиши записку руководителю: какое решение нужно, к какому дню, варианты, цена и главный риск.
+c Просьба и срок стоят в первой фразе
+c Проблема измерена: деньги, часы, дни
+c Вариант «ничего не делать» тоже разобран
+c Вычеркнуто всё, что не помогает решить
+
+@C1.edit2
+n 90-120
+g Второй черновик: сделать текст короче и сильнее
+t I would really like to say that I have always been very interested in the subject of old houses, and there are actually quite a lot of reasons for this. First of all, it is important to note that old houses are very beautiful and very interesting. When you go into a really old house, you can basically feel that a lot of different people have lived there in the past, and it is just a very special feeling that is quite hard to describe in words. Also, in my opinion, I think that new houses are often very similar to each other, and because of this fact they are not so interesting. In conclusion, I would like to say that we should definitely do everything that is possible in order to save old houses for the people who will live in the future.
+m Old houses keep their people. Step into one and you notice it at once: a stair worn down in the middle, pencil marks on a door frame, a child's height in 1931. Nobody planned these things. They simply stayed.
+= Старые дома хранят своих людей. Стоит войти, и замечаешь это сразу: ступенька, стёртая посередине, карандашные отметки на дверном косяке, рост ребёнка в 1931 году. Никто этого не задумывал. Оно просто осталось.
+m New houses have better windows and warmer floors, and I live in one happily. But they all tell the same story, because nothing has happened in them yet.
+= В новых домах окна лучше, а полы теплее, и мне в таком доме хорошо. Но все они рассказывают одну историю, потому что в них ещё ничего не случилось.
+m That's reason enough to repair the old ones. We can build a wall in a week. The worn stair takes a hundred years.
+= Этого достаточно, чтобы чинить старые. Стену мы построим за неделю. Стёртой ступеньке нужно сто лет.
+p Найди одну мысль|Old houses keep their people.
+p Вычеркни пустое|really, very, basically, in my opinion I think
+p Замени слова вещами|a stair worn down in the middle
+p Чередуй длину фраз|Nobody planned these things.
+p Прочитай вслух|Where do you run out of breath?
+w Возьми черновик или свой старый текст и сократи его хотя бы на треть: оставь одну мысль и добавь две точные детали.
+c Стало короче хотя бы на треть
+c Very, really и just почти исчезли
+c Вместо оценок – детали
+c Голос всё ещё твой
+
+@C1.define
+n 180-210
+g Одно понятие для двух читателей: специалиста и подростка
+m For an expert. Burnout is a state of exhaustion which develops over time as a result of prolonged stress at work. It differs from ordinary tiredness in that rest alone does not remove it: a person may return from a holiday as drained as before. Nor is it the same as depression, which affects every area of life, whereas burnout is, at least initially, tied to work. A nurse who once knew every patient by name and now thinks of them as numbers is a typical example. The term should not, however, be stretched to cover every bad week.
+= Для специалиста. Выгорание – это состояние истощения, которое развивается со временем из-за длительного стресса на работе. От обычной усталости оно отличается тем, что один отдых его не снимает: человек может вернуться из отпуска таким же опустошённым. Это и не депрессия, которая затрагивает все стороны жизни: выгорание, по крайней мере вначале, связано с работой. Характерный пример – медсестра, которая когда-то знала каждого пациента по имени, а теперь видит в них номера. Однако этим термином не стоит называть каждую плохую неделю.
+m For a teenager. Imagine your phone at one per cent. You plug it in for a night, and in the morning it's still at one per cent. That's burnout. When you're tired, sleep helps. When you're burnt out, it doesn't, because the problem isn't one long day but a hundred of them in a row. You stop caring about things you used to love. It isn't laziness, and it isn't the same as being sad. It's a sign that something about the work has to change, not just the bedtime.
+= Для подростка. Представь, что у телефона один процент. Ставишь его на ночь на зарядку, а утром на нём по-прежнему один процент. Это и есть выгорание. Когда ты просто устаёшь, сон помогает. При выгорании – нет, потому что дело не в одном длинном дне, а в сотне таких дней подряд. Становится всё равно, что будет с тем, что раньше нравилось. Это не лень и не то же самое, что грусть. Это знак, что менять надо что-то в самой работе, а не только время отхода ко сну.
+p Термин, класс, признак|X is a … which …
+p Отличие от соседа|It differs from … in that …
+p Пример|… is a typical example.
+p Граница|The term should not, however, be stretched to …
+p То же для подростка|Imagine …
+w Выбери понятие из своей работы или учёбы и объясни его дважды: специалисту и подростку.
+c Нет is when
+c Слово не объяснено через само себя
+c Показано, чем понятие не является
+c Второй текст живой, но не менее точный
+
+@C1.lit
+n 190-220
+g Обзор источников: что уже известно и где пробел
+t Study A (2012, three large cities): people who live near a park walk more.
+t Study B (2016, two large cities): the effect disappears if the way to the park is unsafe.
+t Study C (2019, interviews with 60 residents of a capital): people value benches and light more than the size of a park.
+t Study D (2021, one town of 20,000): people walk less than in cities, although there is more green space.
+m Research on parks and walking falls broadly into two groups. The first treats the park as a matter of distance. Study A, for instance, found that people who lived near a park walked more, and this link has often been cited in city planning.
+= Исследования о парках и ходьбе делятся на две большие группы. В первой парк – это вопрос расстояния. Например, исследование A показало, что люди, живущие рядом с парком, ходят больше, и на эту связь часто ссылаются при планировке городов.
+m A second line of work questions whether distance is enough. Study B demonstrated that the effect disappears where the way to the park is unsafe, while Study C, based on interviews, suggests that residents care less about the size of a park than about benches and lighting. Taken together, these findings imply that how a park feels may matter as much as where it is.
+= Вторая группа работ сомневается, что дело только в расстоянии. Исследование B показало, что эффект исчезает там, где дорога к парку небезопасна, а исследование C, основанное на интервью, говорит о том, что размер парка для жителей менее важен, чем скамейки и освещение. В совокупности это означает, что ощущение от парка может значить не меньше, чем его расположение.
+m Almost all of this evidence, however, comes from large cities. Little attention has been paid to small towns. Study D is an exception, and its results are puzzling: people walked less even though more green space was available. Since it covered only one town, it is unclear whether this pattern is typical.
+= Однако почти все эти данные получены в больших городах. Малым городам уделяли мало внимания. Исследование D – исключение, и его результаты озадачивают: люди ходили меньше, хотя зелени там было больше. Поскольку оно охватывало только один город, неясно, типична ли эта картина.
+m The present project addresses this gap by asking what stops people in small towns from walking, and whether safety and comfort play the same role there as they do in cities.
+= Настоящий проект закрывает этот пробел. Он выясняет, что мешает людям в малых городах ходить пешком и играют ли безопасность и удобство ту же роль, что в больших городах.
+p Как делятся работы|Research on … falls broadly into two groups.
+p Первая идея|The first treats … as …
+p Вторая идея|A second line of work questions whether …
+p Чего не хватает|Little attention has been paid to …
+p Твой вопрос|The present project addresses this gap by …
+w Закрой образец и напиши обзор этих четырёх работ своими словами или возьми три источника по своей теме: сгруппируй их по идее и покажи пробел.
+c Абзац – одна идея, а не один автор
+c Глаголы разные: found, argues, questions, suggests
+c Результат – в прошедшем, общий вывод – в настоящем
+c Последний абзац ведёт к твоему вопросу
+
+@C1.abstract
+n 170-200
+g Аннотация: по ней решают, читать ли работу
+m Irregular routines are common among people who work from home, yet their effect on sleep is poorly understood. This paper examines how the regularity of daily habits relates to the quality of sleep. We followed 120 adults who worked from home for eight weeks. Participants kept a diary of meals, work and exercise, and their sleep was recorded with a wrist device. Those who started work at roughly the same time every day fell asleep on average fourteen minutes faster and woke up less often than those whose starting time varied by more than two hours. The total length of sleep, by contrast, did not differ between the groups. Regular meals showed a similar but weaker pattern, and exercise had no clear effect. The findings suggest that when the working day begins may matter more for sleep than how long it lasts. Although the study cannot prove cause and effect, it points to a simple measure that employers and employees could test at no cost: agreeing on a fixed start to the day.
+= Нерегулярный распорядок обычен для тех, кто работает из дома, но его влияние на сон плохо изучено. В работе рассматривается, как регулярность повседневных привычек связана с качеством сна. Восемь недель мы наблюдали за 120 взрослыми, которые работали из дома. Участники вели дневник еды, работы и упражнений, а их сон записывал прибор на запястье. Те, кто каждый день начинал работу примерно в одно время, засыпали в среднем на четырнадцать минут быстрее и реже просыпались, чем те, у кого начало сдвигалось больше чем на два часа. Общая продолжительность сна в группах, напротив, не различалась. С регулярным питанием картина была похожей, но слабее, а упражнения явного влияния не оказали. Результаты говорят о том, что для сна время начала рабочего дня может быть важнее его длины. Работа не доказывает причинно-следственную связь, но указывает на простую меру, которую работодатели и сотрудники могли бы проверить бесплатно: договориться о постоянном начале дня.
+p Фон и пробел|… are common, yet their effect on … is poorly understood.
+p Цель|This paper examines …
+p Метод|We followed … for …
+p Результат с цифрой|Those who … than those …
+p Значение и граница|The findings suggest that … Although …
+w Напиши аннотацию к своей работе, проекту или большой статье, прочитанной недавно: фон, цель, метод, результат, значение.
+c Есть результат, а не обещание результата
+c Всё в одном абзаце и не длиннее 200 слов
+c This paper examines, а не in this work it is told
+c Вывод не сильнее данных
+
+@C1.peer
+n 170-200
+g Отзыв, который помогает автору
+t Our study shows that music makes students learn better. We asked 14 students to study with music and 15 students to study without it. The music group got better marks in the test (74 against 71). Therefore all schools should use music in lessons. Students in the music group chose to be in this group themselves. We did not ask what music they listened to. Everybody knows that music is good for the brain, so our result is not surprising.
+m The paper asks a question that matters to every teacher: does music help students to learn? It is clearly written, and I appreciated the honest description of how the groups were formed.
+= Работа ставит вопрос, важный для каждого учителя: помогает ли музыка учиться? Она написана ясно, и мне понравилось честное описание того, как составляли группы.
+m I have two main concerns. First, the students chose their own group. Those who enjoy studying with music may differ from the others in other ways, so the difference cannot be attributed to music alone. Could the authors divide the students at random, or at least discuss this limit? Second, a gap of three points between two small groups may well be due to chance. The conclusion that all schools should use music therefore goes well beyond the evidence.
+= У меня два основных замечания. Во-первых, студенты сами выбирали группу. Те, кому нравится заниматься под музыку, могут отличаться от остальных и в другом, поэтому разницу нельзя объяснить одной музыкой. Могли бы авторы распределить студентов случайно или хотя бы обсудить это ограничение? Во-вторых, разрыв в три балла между двумя маленькими группами вполне может быть случайным. Поэтому вывод, что музыка нужна всем школам, выходит далеко за рамки доказательств.
+m A few minor points. It would help to know what kind of music was played and how loud it was. The phrase "everybody knows" needs a source. The title could also be more cautious.
+= Несколько мелких замечаний. Хорошо бы знать, какая музыка звучала и насколько громко. Для слов «все знают» нужен источник. Название тоже могло бы быть осторожнее.
+m The topic is promising, and the argument would be considerably stronger with more participants. I would encourage the authors to revise the paper and submit it again.
+= Тема перспективная, а с большим числом участников довод был бы гораздо сильнее. Советую авторам доработать статью и прислать её снова.
+p О чём работа и что в ней хорошо|The paper asks … I appreciated …
+p Две главные трудности|I have two main concerns. First, …
+p Вопрос вместо приговора|Could the authors …?
+p Мелкие замечания|A few minor points.
+p Что дальше|The argument would be stronger with …
+w Прочитай короткую работу и напиши на неё отзыв своими словами: сильная сторона, две главные трудности, мелочи и совет.
+c Похвала конкретная
+c Главных замечаний два, мелочи отдельно
+c It isn't clear how, а не it's wrong
+c Автор знает, что делать дальше
+
+@C1.proposal
+n 200-240
+g Заявка: комиссия даёт деньги тому, кого можно проверить
+m Evening repair school: a proposal
+= Вечерняя школа ремонта: заявка
+m The need. In our town, around forty tonnes of furniture and small machines are thrown away every year, although many of them could be repaired. At the same time, three local workshops report that they cannot find trained assistants.
+= Нужда. В нашем городе каждый год выбрасывают около сорока тонн мебели и мелкой техники, хотя многое можно починить. В то же время три местные мастерские сообщают, что не могут найти обученных помощников.
+m The aim. We propose to open an evening school where people learn to repair what they already own. In the first year we will train sixty residents and return at least three hundred objects to use.
+= Цель. Мы предлагаем открыть вечернюю школу, где люди научатся чинить то, что у них уже есть. В первый год мы обучим шестьдесят жителей и вернём в дело не меньше трёхсот вещей.
+m The plan. From January to March we will equip a room offered by the town library. From April two professional repairers will teach three evenings a week. Each course lasts six weeks and ends with an open day at which residents can bring broken things.
+= План. С января по март мы оборудуем помещение, которое предлагает городская библиотека. С апреля два профессиональных мастера будут вести занятия три вечера в неделю. Каждый курс длится шесть недель и заканчивается днём открытых дверей, куда жители могут принести сломанные вещи.
+m The budget. We ask for 18,500 euros: 9,000 for teachers, 6,500 for tools and 3,000 for materials. The library provides the room free of charge.
+= Бюджет. Мы просим 18 500 евро: 9000 на преподавателей, 6500 на инструменты и 3000 на материалы. Помещение библиотека предоставляет бесплатно.
+m The result. The project will benefit both residents and local firms. We will count the people trained, the objects repaired and the jobs found, and publish the figures in December.
+= Результат. Проект будет полезен и жителям, и местным компаниям. Мы посчитаем обученных людей, починенные вещи и найденные рабочие места и опубликуем цифры в декабре.
+m Why us. Our team has run the monthly repair café since 2021. We know the tools, the workshops and the people who will come.
+= Почему мы. С 2021 года наша команда проводит ежемесячное ремонтное кафе. Мы знаем инструменты, мастерские и тех, кто придёт.
+p Нужда с цифрой|In our town, … every year.
+p Цель, которую можно проверить|In the first year we will …
+p План по месяцам|From January to March we will …
+p Деньги|We ask for …: … for …, … for …
+p Почему вы|Our team has …
+w Напиши заявку на проект для своего города, школы или компании: нужда, цель, план, бюджет, результат и почему справитесь именно вы.
+c На каждое большое слово есть число или имя
+c Carry out the project, а не realise
+c Бюджет сходится
+c Результат можно проверить через год
+
+@C1.personal
+n 130-160
+g Биография для сайта, конференции и одной строки под фото
+m One paragraph. Nora Lind has spent a decade making cities quieter. Trained as an architect, she began by measuring noise in school yards and discovered that two rows of trees could do more than a wall. Since then she has worked with nine towns, from a fishing port to a capital, and her "quiet routes to school" are now used by more than thirty schools. She teaches at an evening college and writes a column about sounds nobody notices.
+= Один абзац. Нора Линд десять лет делает города тише. Архитектор по образованию, она начала с измерения шума в школьных дворах и обнаружила, что два ряда деревьев могут сделать больше, чем стена. С тех пор она работала с девятью городами, от рыбацкого порта до столицы, а её «тихими дорогами в школу» теперь пользуются более тридцати школ. Она преподаёт в вечернем колледже и ведёт колонку о звуках, которых никто не замечает.
+m One line. Architect who makes noisy cities quieter, one school yard at a time.
+= Одна строка. Архитектор, который делает шумные города тише, школьный двор за школьным двором.
+m A short story in the first person. I grew up above a tram line and could sleep through anything. Then I spent a summer in a village and woke up because it was silent. That morning I heard a bicycle pass and thought: a whole city could sound like this. I've been working on it ever since.
+= Короткая история от первого лица. Я выросла над трамвайной линией и могла спать под любой шум. Потом я провела лето в деревне и проснулась оттого, что было тихо. В то утро мимо проехал велосипед, и я подумала: так мог бы звучать целый город. С тех пор я этим и занимаюсь.
+p Главное одной фразой|… has spent a decade …
+p Поворот|Trained as …, she / he began by …
+p Один результат с числом|… are now used by …
+p Одна строка|… who makes …
+p Личная история|I grew up … Then … That morning …
+w Напиши о себе трижды: абзац в третьем лице, одну строку и короткую историю от первого лица.
+c Качества показаны через один результат
+c Нет слов purposeful, communicable, big experience
+c Строку можно запомнить с первого раза
+c История объясняет, почему ты этим занимаешься
+
+@C1.bookrev
+n 250-300
+g Рецензия с собственной позицией
+m "The Slow Table": a brave book, if not always a convincing one
+= «Медленный стол»: смелая книга, хотя и не всегда убедительная
+m Is it possible to write three hundred pages about lunch? Clara Winter has done it, and for the first two hundred I was happy to stay at the table.
+= Можно ли написать триста страниц об обеде? Клара Уинтер это сделала, и первые двести мне не хотелось вставать из-за стола.
+m Her idea is simple. The way we eat at noon, Winter claims, shapes how we treat each other for the rest of the day. An office where people eat alone in front of a screen becomes, little by little, an office where nobody asks for help. She has visited kitchens in a shipyard, a bank and a prison, and it is these visits that carry the book. The chapter on the shipyard, where welders have cooked for each other every Thursday since the seventies, is as good as any short story.
+= Мысль её проста. То, как мы едим в полдень, утверждает Уинтер, определяет, как мы обращаемся друг с другом до конца дня. Офис, где люди едят поодиночке перед экраном, мало-помалу становится офисом, где никто не просит о помощи. Она побывала на кухнях верфи, банка и тюрьмы, и книга держится именно на этих визитах. Глава о верфи, где сварщики с семидесятых годов каждый четверг готовят друг для друга, не уступает хорошему рассказу.
+m The trouble begins when the author turns from scenes to statistics. Winter notes that companies with shared lunches lose fewer workers and concludes that the lunches are the reason. They may be. But a firm that gives people an hour for soup is probably generous in other ways too, and the book never considers this. For a writer who looks so carefully at plates, it is a surprising blind spot.
+= Трудности начинаются, когда автор переходит от сцен к статистике. Уинтер замечает, что компании с общими обедами теряют меньше сотрудников, и заключает, что причина в обедах. Может быть. Но фирма, которая даёт людям час на суп, наверное, щедра и в другом, а книга об этом не задумывается. Для автора, который так внимательно смотрит в тарелки, это удивительное слепое пятно.
+m None of this makes the book less worth reading. It convinces when it describes and persuades less when it proves. Managers looking for a recipe will be disappointed; anyone who has ever eaten a sandwich over a keyboard will feel gently ashamed. I closed it at one o'clock, went to the kitchen and asked who was hungry. Six people were.
+= При всём этом прочитать книгу стоит. Она убеждает, когда описывает, и меньше – когда доказывает. Руководителей, которые ищут рецепт, она разочарует; каждому, кто хоть раз ел бутерброд над клавиатурой, станет немного стыдно. Я закрыл её в час дня, пошёл на кухню и спросил, кто голоден. Таких оказалось шестеро.
+p Заход|Is it possible to …?
+p Идея книги одной фразой|…, Winter claims, …
+p На чём она держится|It is these … that carry the book.
+p Серьёзное возражение|The trouble begins when …
+p Приговор и кому читать|It convinces when … Managers looking for … will …
+w Напиши рецензию на книгу или большую статью не из художественной литературы: идея, на чём она держится, одно серьёзное возражение и твой вывод.
+c Нет пересказа по главам
+c Возражение – к доводу, а не ко вкусу автора
+c Ясно, кому читать и кому нет
+c Convinces when вместо I liked it
+
+@C1.profile-w
+n 320-400
+g Очерк о человеке, которого читатель никогда не видел
+m The man who listens to bridges
+= Человек, который слушает мосты
+m Viktor Hale laughs before he answers, never after. He is laughing now, on his knees in the rain, with one ear against a steel rail forty metres above the river.
+= Виктор Хейл смеётся до ответа, но не после. Вот и сейчас он смеётся, стоя на коленях под дождём и прижав ухо к стальному рельсу в сорока метрах над рекой.
+m "Quiet," he says. "She's talking."
+= «Тихо, – говорит он. – Она разговаривает».
+m She is a railway bridge, built in 1908. Hale has been inspecting her for twenty-six years. There are machines for this work, and he uses them: a grey box beside him is drawing green lines. But first he taps the metal with a small hammer that belonged to his teacher, and listens.
+= Она – это железнодорожный мост 1908 года постройки. Хейл осматривает его двадцать шесть лет. Для этой работы есть приборы, и он ими пользуется: серый ящик рядом с ним чертит зелёные линии. Но сначала он простукивает металл маленьким молотком, который принадлежал его учителю, и слушает.
+m "The box tells me what's wrong," he says. "The hammer tells me where to put the box."
+= «Ящик говорит, что не так, – объясняет он. – А молоток – куда поставить ящик».
+m He didn't plan any of this. At nineteen he was a drummer in a wedding band, and he took a job on the railway for one winter to pay for a new set. In February an old inspector handed him a hammer and asked what he heard. "I said, that one's flat. He looked at me for a long time. Then he said, you're not going back to weddings."
+= Ничего этого он не планировал. В девятнадцать он играл на барабанах на свадьбах и на одну зиму устроился на железную дорогу, чтобы заработать на новую установку. В феврале старый инспектор дал ему молоток и спросил, что он слышит. «Я сказал: вот этот фальшивит. Он долго смотрел на меня. Потом сказал: на свадьбы ты не вернёшься».
+m The colleagues I speak to mention his patience, his terrible coffee and the night of the flood, when he refused to let a train cross. The instruments showed nothing. He was told that he would pay for the delay himself. In the morning divers found a crack as long as an arm.
+= Коллеги, с которыми я говорю, вспоминают его терпение, ужасный кофе и ночь наводнения, когда он отказался пропустить поезд. Приборы ничего не показывали. Ему сказали, что за задержку он заплатит сам. Утром водолазы нашли трещину длиной с руку.
+m I ask him about that night twice. The first time he changes the subject. The second time he laughs, then says nothing for so long that I look up from my notebook.
+= Я спрашиваю о той ночи дважды. В первый раз он меняет тему. Во второй смеётся, а потом молчит так долго, что я отрываю взгляд от блокнота.
+m "People think I was brave," he says at last. "I was scared to death that I was wrong."
+= «Люди думают, что я был смелым, – говорит он наконец. – А я до смерти боялся, что ошибся».
+m He retires in the spring. The railway has already bought a new system, with sensors on every beam. Hale has seen it and approves. "Very good ears," he says. His last apprentice, a young woman who used to tune pianos, is standing a few metres away with her eyes closed.
+= Весной он уходит на пенсию. Железная дорога уже купила новую систему с датчиками на каждой балке. Хейл её видел и одобряет. «Очень хороший слух», – говорит он. Его последняя ученица, молодая женщина, которая раньше настраивала пианино, стоит в нескольких метрах с закрытыми глазами.
+m He holds out the hammer. She taps the rail once, waits, and moves a step to the left. Hale doesn't say anything. He just starts packing up the box.
+= Он протягивает молоток. Она один раз ударяет по рельсу, ждёт и делает шаг влево. Хейл ничего не говорит. Он просто начинает убирать ящик.
+p Сцена, а не дата рождения|… laughs before he answers, never after.
+p Голос героя|"…," he says.
+p Как это началось|At nineteen he was …
+p Трудный вопрос|I ask him about that night twice.
+p Конец без морали|He holds out the hammer.
+w Поговори с кем-нибудь минут двадцать, запиши его слова и напиши очерк: сцена, голос человека, один трудный момент и конец без вывода.
+c Начало – сцена, а не биография
+c Человек говорит сам, цитаты точные
+c Есть момент, в котором ему нелегко
+c В конце нет морали

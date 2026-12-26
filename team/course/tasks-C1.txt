@@ -298,3 +298,154 @@ My argument rests [on|at|by] three interviews.=Моя аргументация �
 Which [brings|carries|takes on] me back to my first question.=Что возвращает меня к первому вопросу.
 There's no easy answer, and that's exactly [the point|a point of|pointing].=Простого ответа нет, и в этом весь смысл.
 I'd like to thank everyone who [made|did|has make] this possible.=Спасибо всем, благодаря кому это стало возможным.
+
+@ethics-w
+! Один тезис, одно сильное возражение: The usual reply is that … True. But … Ирония не должна обижать.
+Convenience, it turns [out|up|over], has a price.=Удобство, как выясняется, имеет цену.
+What we are defending is not freedom [but|than|and not] comfort.=Мы защищаем не свободу, а комфорт.
+I'm not suggesting we [go back|to go back|going back] to candles.=Я не призываю вернуться к свечам.
+The usual [reply|respond|answering] is that these jobs are needed.=Обычно отвечают, что эта работа нужна.
+Hospitals should be open at night; [so should|so do|neither should] one pharmacy.=Больницы должны работать ночью, и одна аптека тоже.
+It's all [very well|very good of|well very] to talk about progress, but who pays?=Говорить о прогрессе легко, но кто платит?
+We have come to take it [for granted|as granted for|to granted].=Мы стали считать это чем-то само собой разумеющимся.
+At [whose|whom|who's] expense do we save these three minutes?=За чей счёт мы экономим эти три минуты?
+@data-c
+! Is associated with – связано, но не «из-за». Разница двух долей – percentage points.
+The figure fell by five [percentage points|percents points|points of percentage].=Показатель упал на пять процентных пунктов.
+Longer hours are associated [with|to|by] poorer sleep.=Длинный рабочий день связан с плохим сном.
+This may [account for|account to|count for of] part of the increase.=Этим может объясняться часть роста.
+The table itself [offers|proposes to|suggests us] no evidence of this.=Сама таблица этого не доказывает.
+There was [virtually no|virtually any|virtual no] change in the oldest group.=В старшей группе почти ничего не изменилось.
+The gap has narrowed, [albeit|despite|in spite] only slightly.=Разрыв сократился, хотя и совсем немного.
+What is [worth|worthy|worthwhile] noticing is the exception.=Внимания заслуживает исключение.
+It is tempting to [conclude|concluding|make conclude] that people read less.=Напрашивается вывод, что люди читают меньше.
+@punct
+! Перед that запятой нет. Две полные мысли делят точка, точка с запятой или союз, но не одна запятая.
+I know [that he|, that he|that, he] is right about the price.=Я знаю, что насчёт цены он прав.
+[It's|Its|Its'] late, so we should go.=Уже поздно, так что нам пора.
+The company has changed [its|it's|its'] name.=Компания сменила название.
+The plan is simple[: we|, we|; that we] wait.=План прост: ждём.
+My brother is coming[; the|, the|: the] other one isn't.=Один мой брат приедет, другой нет.
+The manager[, who|; who|: who] has never liked me, smiled.=Начальник, который всегда меня недолюбливал, улыбнулся.
+[However, the|However the|However; the] station was closed.=Однако станция была закрыта.
+Both [companies'|companys'|companie's] websites are down.=Сайты обеих компаний не работают.
+@memo
+! Решение и срок в первой фразе. Проблема измерена: The delay costs us two days a week.
+We ask the board [to approve|approving|that approve] the budget by Friday.=Просим совет утвердить бюджет к пятнице.
+Each failure [costs us|costs to us|is costing for us] half a day of sales.=Каждый сбой стоит нам половины дня продаж.
+The cost would be [recovered|recovering|returned back] in sixteen months.=Затраты окупятся за шестнадцать месяцев.
+We would run both systems [side by side|side to side of|by sides] in April.=В апреле обе системы работали бы параллельно.
+Doing nothing [carries|wears|holds on] a serious risk.=Бездействие несёт серьёзный риск.
+The current price [expires|is expired by|runs off] on 14 March.=Нынешняя цена действует до 14 марта.
+This would [buy us|purchase us|buy to us] another year at most.=Это дало бы нам ещё год, не больше.
+Please confirm [your decision|about your decision|on your decision] by noon.=Пожалуйста, подтвердите решение до полудня.
+@edit2
+! Сначала мысль, потом порядок, потом слова. Very, really, just вычеркни или замени точным словом.
+I cut the text [by a third|on a third|for third], and it finally breathes.=Текст стал короче на треть и наконец задышал.
+Read it [aloud|loudly out|allowed] and mark where you run out of breath.=Прочитай вслух и отметь, где не хватает дыхания.
+This sentence doesn't [add|sum|plus] anything. Cross it out.=Эта фраза ничего не добавляет. Вычеркни её.
+The second draft is a [vast|very|deeply] improvement on the first.=Второй черновик намного лучше первого.
+Get [rid of|rid off|ride of] every word you don't need.=Избавься от каждого лишнего слова.
+The opening is strong, but the middle [drags|pulls|draws].=Начало сильное, но середина затянута.
+Try to [vary|variety|various] the length of your sentences.=Старайся чередовать длину предложений.
+The essay reads [well|good|goodly] now.=Теперь эссе читается легко.
+@rev-c1a
+! Одно украшение – одна цель. После Rarely, Never, Not only глагол идёт вперёд: Rarely has so little …
+Rarely [has|have|is] so little been said so loudly.=Редко так мало говорилось так громко.
+It was the silence [that|what|which it] worried us most.=Больше всего нас тревожила именно тишина.
+[Had we|If had we|Have we] known, we would have written sooner.=Знай мы об этом, мы бы написали раньше.
+The council's [refusal|refuse|refusing of] to answer says a great deal.=Отказ совета отвечать говорит о многом.
+It is essential that the plan [be|will be|is being] made public.=Необходимо, чтобы план обнародовали.
+There are three proposals, none [of which|of what|which of] is cheap.=Есть три предложения, и ни одно из них не дешёвое.
+The figures would [appear|be appear|appearing] to support this view.=Цифры, по-видимому, подтверждают это мнение.
+Under no circumstances [should we|we should|should to we] agree.=Ни при каких обстоятельствах нам нельзя соглашаться.
+@define
+! X is a condition in which …, а не X is when … Покажи род, отличие от соседа и границу.
+Burnout is a condition [in which|when that|in that] rest no longer helps.=Выгорание – это состояние, при котором отдых уже не помогает.
+It differs from tiredness [in that|in what|by which that] sleep alone doesn't help.=От усталости оно отличается тем, что один сон не помогает.
+The term is often [confused with|confused by to|mixed to] depression.=Этот термин часто путают с депрессией.
+The word should not be [stretched|pulled away|longed] to cover every bad week.=Этим словом не стоит называть каждую плохую неделю.
+In the strict [sense|meaning|feeling] of the word, it isn't an illness.=В строгом смысле слова это не болезнь.
+A contract is an agreement [that is|what is|which it is] binding by law.=Договор – это соглашение, обязательное по закону.
+The term [refers to|refers on|references] a long process, not a single event.=Термин обозначает долгий процесс, а не одно событие.
+Put [simply|simple|in simple], it's a battery that no longer charges.=Проще говоря, это батарея, которая больше не заряжается.
+@lit
+! Абзац – одна идея, а не один автор. Findings, evidence, gap: Little attention has been paid to …
+Little attention has been [paid|given on|made] to small towns.=Малым городам уделяли мало внимания.
+Research on sleep falls [into|on|to] two groups.=Исследования сна делятся на две группы.
+Smith questions [whether|that if|about if] distance is enough.=Смит сомневается, что дело только в расстоянии.
+[Taken together|Taking all together with|Took together], these findings imply a different picture.=В совокупности эти результаты дают другую картину.
+This study addresses [the gap|to the gap|for the gap] by asking a new question.=Работа закрывает этот пробел, ставя новый вопрос.
+It is [unclear|not clearly|unclearly] whether this pattern is typical.=Неясно, типична ли эта закономерность.
+Several studies have [cast doubt on|cast doubt to|thrown doubts for] this link.=Несколько работ поставили эту связь под сомнение.
+Their findings are [consistent with|consistent to|consist with] earlier work.=Их результаты согласуются с более ранними работами.
+@abstract
+! Не обещай результат, а назови его. This paper examines … – в работе рассматривается …
+This paper [examines|is told about|speaks] how routine affects sleep.=В работе рассматривается, как распорядок влияет на сон.
+The effect of noise is still poorly [understood|understand|understanding].=Влияние шума до сих пор плохо изучено.
+We [followed|followed after|went on] 120 adults for eight weeks.=Мы наблюдали за 120 взрослыми в течение восьми недель.
+The findings [suggest|suggest us|are suggesting to] that regular hours matter.=Результаты указывают на то, что важен постоянный график.
+The two groups did not [differ|different|differ from] in age.=По возрасту группы не различались.
+Participants were asked to [keep|lead|drive] a diary.=Участников попросили вести дневник.
+The study cannot prove [cause and effect|reason and effects of|cause with effect].=Работа не доказывает причинно-следственную связь.
+Half of the group slept [significantly|significant|significance] longer.=Половина группы спала значительно дольше.
+@peer
+! Сначала сильное, потом две главные трудности и мелочи. It isn't clear how … мягче, чем It's wrong.
+The argument would be stronger [with|by|at] more data.=С большим числом данных довод был бы сильнее.
+It isn't clear how the groups [were formed|were form|formed themselves by].=Неясно, как составляли группы.
+The conclusion goes [beyond|over from|further of] the evidence.=Вывод выходит за рамки доказательств.
+The difference cannot be [attributed|contributed|attribute] to music alone.=Разницу нельзя объяснить одной только музыкой.
+I have two main [concerns|worryings|concerning] about the method.=У меня два основных замечания к методу.
+[Could the authors explain|Could explain the authors|The authors could they explain] this choice?=Могли бы авторы объяснить этот выбор?
+We thank the reviewer for [pointing this out|pointing out it|point this out].=Благодарим рецензента за это замечание.
+There are also a few [minor|minority|least] points.=Есть и несколько мелких замечаний.
+@proposal
+! На каждое большое слово – число или имя. Осуществить проект – carry out the project, а не realise.
+We plan to [carry out|carry off|carry over] the project in two stages.=Мы планируем осуществить проект в два этапа.
+The project will [benefit|profit to|benefit for] both residents and local firms.=Проект будет полезен и жителям, и местным компаниям.
+We ask [for|about|on] 18,500 euros.=Мы просим 18 500 евро.
+The library provides the room free [of charge|from charge|of pay].=Библиотека предоставляет помещение бесплатно.
+We will equip the room [between|from|among] January and March.=Мы оборудуем помещение с января по март.
+The progress will be [measured|measure|measurement] every month.=Прогресс будем измерять каждый месяц.
+There is a growing [need for|need of to|needing in] trained assistants.=Растёт потребность в обученных помощниках.
+Our team has a proven track [record|recording|report] in this field.=У нашей команды есть подтверждённый опыт в этой области.
+@personal
+! Качество видно по результату: She has spent a decade making cities quieter. Без purposeful и big experience.
+She has [spent|passed|wasted on] a decade making cities quieter.=Десять лет она делает города тише.
+[Trained|Training|Having train] as an architect, he now designs playgrounds.=Архитектор по образованию, теперь он проектирует детские площадки.
+Her maps are used [by|from|with] more than thirty schools.=Её картами пользуются более тридцати школ.
+I've been working on it [ever since|since ever|for ever since].=С тех пор я этим и занимаюсь.
+She's best [known|knowing|know] for her work with small towns.=Больше всего она известна работой с малыми городами.
+He [went on|went over|went on with] to found his own studio.=Впоследствии он основал собственную студию.
+I [grew up|grew|was grown up] above a bakery.=Моё детство прошло над пекарней.
+What began as a hobby [turned into|turned to be into|turned on] a career.=То, что началось как хобби, стало профессией.
+@bookrev
+! Идея книги одной фразой, потом твоё суждение: It convinces when it describes and persuades less when …
+It's a brave book, [if not|if no|even not] always a convincing one.=Это смелая книга, хотя и не всегда убедительная.
+[The trouble|A trouble|Troubles] begins when the author turns to statistics.=Трудности начинаются, когда автор переходит к статистике.
+It is these visits that [carry|wear|bring up] the book.=Книга держится именно на этих визитах.
+The author fails [to consider|considering|consider] other reasons.=Автор не рассматривает другие причины.
+The book is aimed [at|for|to] managers.=Книга адресована руководителям.
+None of this makes it less worth [reading|to read|read].=При всём этом прочитать её стоит.
+The final chapter [falls|fails|drops] short of its promise.=Последняя глава не выполняет обещанного.
+It is a thoroughly [well-researched|good-researched|well-research] piece of work.=Это основательно подготовленная работа.
+@profile-w
+! Сначала сцена, потом биография. Герой говорит сам, а в конце нет морали.
+He laughs before he answers, [never after|after never|not never after].=Он смеётся до ответа, но не после.
+"The hammer tells me where to look," he [says|tells|speaks].=«Молоток подсказывает, где искать», – говорит он.
+I ask him about that night, and he [changes|exchanges|turns out] the subject.=Я спрашиваю о той ночи, и он меняет тему.
+She holds [out|off|up with] the old hammer to her student.=Она протягивает ученице старый молоток.
+He had no intention [of staying|to staying|for stay] longer than a winter.=Он не собирался оставаться дольше зимы.
+Her colleagues [mention|mention about|mention of] her patience and her terrible coffee.=Коллеги вспоминают её терпение и ужасный кофе.
+He was scared to [death|die|dead] that he was wrong.=Он до смерти боялся ошибиться.
+She says nothing for [so|such|too] long that I look up from my notebook.=Она молчит так долго, что я отрываю взгляд от блокнота.
+@rev-c1b
+! Правило держится, когда хватает времени думать. Поэтому повторяй медленно, быстро, а потом в споре.
+This rule never quite [sticks|stucks|stick] in my mind.=Это правило никак не держится у меня в голове.
+I keep slipping [back into|back on to|behind in] the same phrases.=Я всё время возвращаюсь к одним и тем же фразам.
+It sounds [as though|as if that|like as] you had learned it from a manual.=Звучит так, словно фраза выучена по инструкции.
+She corrected herself without [losing|to lose|lose] her thread.=Она поправила себя, не потеряв мысли.
+It's not so much a mistake [as|than|but] a habit.=Это не столько ошибка, сколько привычка.
+I could do [with|for|of] a bit more practice under pressure.=Мне не помешало бы потренироваться в спешке.
+No matter how [hard I try|I hard try|hard do I try], this word slips my mind.=Как ни стараюсь, это слово вылетает из головы.
+That phrase is a bit of a [mouthful|mouthed|mouth full of].=Эту фразу и не выговоришь.
