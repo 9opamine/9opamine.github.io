@@ -422,6 +422,7 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hw[data-kb] .ht-u{flex-wrap:nowrap;overflow:auto hidden;scrollbar-width:none}
 .ht-r{font-size:21px;line-height:1.62;font-weight:460;letter-spacing:-.03em;text-wrap:pretty}
 .ht-r b{font-weight:600;color:var(--yes)}
+.ht-r s{color:rgb(from var(--ink) r g b/.5);text-decoration-color:var(--not);text-decoration-thickness:1.5px}
 .ht-r .hf-w .hf-m{min-width:1.4em}
 .ht-r .hf-l{display:inline-block;width:auto;margin:0 .1em;font-weight:600;font-size:inherit;line-height:1.4;vertical-align:top}
 .ht-r .hf-l :is(.hf-m,textarea){padding:0 .1em;text-align:left}
