@@ -18,7 +18,7 @@ position:relative;display:grid;gap:var(--gp);padding-top:4px}
 .ss-o [aria-pressed=true]{color:var(--ink)}
 /* the figure and what it means */
 .ss-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px calc(12*var(--z));margin-top:calc(5*var(--z))}
-.ss-v b{font-size:calc(45*var(--z));line-height:1.1;font-weight:340;letter-spacing:-.06em;font-feature-settings:"ss01";white-space:nowrap}
+.ss-v b{font-size:calc(45*var(--z));line-height:1.1;font-weight:340;letter-spacing:-.035em;font-feature-settings:"ss01";white-space:nowrap}
 .ss-v i{margin:0 .42em 0 .3em;font-style:normal;font-size:.5em;font-weight:420;letter-spacing:-.045em}
 .ss-v .p{margin-left:.12em}
 .ss-v i:last-child{margin-right:0}

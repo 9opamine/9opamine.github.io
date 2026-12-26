@@ -2,6 +2,22 @@
 // The page of the student: who they are, how their lessons go, how the app looks, how the way in is protected. Tiles on the bare ground, like
 // today and the statistics. A choice shows what it changes: a phrase at the chosen pace, a mistake that is corrected at once or at the end,
 // the words of two languages in their share. All of it is chosen in its place, only the name and the picture have a sheet
+// What the teacher has noted, each thing once: «студент», «Nazar is a student» and «назар студент» are one note. The words are compared in Latin
+// letters, without the name; a note that says more takes the place of a shorter one
+const factsOf = list => {
+  const M = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const lat = x => String(x).toLowerCase().replace(/[а-яё]/g, c => M[c]).split(/[^a-z0-9]+/).filter(Boolean), off = new Set([...lat(S.name), 'is', 'a', 'an', 'the', 'he', 'she', 'zovut', 'imya']);
+  const out = [];
+  for (const f of list) {
+    const w = new Set(lat(f.x).filter(x => !off.has(x))), ru = /[а-яё]/i.test(f.x);
+    if (!w.size) continue;
+    const g = out.find(o => { const [a, b] = o.w.size < w.size ? [o.w, w] : [w, o.w]; return [...a].every(x => b.has(x)) && ![...b].some(x => !a.has(x) && /^(ne|not|no|bolshe)$/.test(x)); });
+    if (!g) { out.push({ x: f.x, at: f.at, all: [f.x], w, ru }); continue; }
+    g.all.push(f.x);
+    if (w.size > g.w.size || w.size === g.w.size && (ru && !g.ru || ru === g.ru && f.x.length < g.x.length)) Object.assign(g, { x: f.x, w, ru });
+  }
+  return out;
+};
 const Me = (() => {
   const NB = '\u00a0', PART = { you: ['les', 'lv', 'day', 'goal', 'aim', 'mem', 'like'], less: ['pace', 'mix', 'fix', 'firm', 'cap', 'tr', 'ans'], look: ['lit', 'theme', 'size'], acc: ['way', 'dev', 'guard', 'log', 'data', 'info'] };
   const WAY = { set: 'less', who: 'less', less: 'less', look: 'look', acc: 'acc', safe: 'acc' };
@@ -11,7 +27,8 @@ const Me = (() => {
   const fig = (b, s = '') => `<p class="mt-v"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</p>`;
   const seg = (act, name, items, on) => `<div class="mt-q" role="group" aria-label="${name}" style="--n:${items.length};--at:${Math.max(0, items.findIndex(x => String(x[0]) === String(on)))}"><i aria-hidden="true"></i>${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(v) === String(on)}">${x}</button>`).join('')}</div>`;
   const segSet = (el, v) => { [...el.querySelectorAll('button')].forEach((b, i) => { const on = b.dataset.v === String(v); b.setAttribute('aria-pressed', String(on)); if (on) el.style.setProperty('--at', i); }); };
-  const chips = (act, name, items, on) => `<div class="mt-k" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${x}</button>`).join('')}</div>`;
+  // some of many, a sign over each word: they share the whole tile
+  const cells = (act, name, items, on) => `<div class="mt-i" role="group" aria-label="${name}">${items.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${[].concat(on || '').includes(v)}">${SIGNS[v]}<span>${x}</span></button>`).join('')}</div>`;
   const tune = k => seg('me-set', TUNES[k][0], TUNES[k][1], tuneOf(k)[0]);
   // a phrase whose words come one after another; [text, its class]
   const line = (list, cls = '') => { let i = 0; return `<p class="mt-s ${cls}" lang="en">${list.map(([x, c = '']) => x.split(' ').map(w => `<span class="${c}" style="--i:${i++}">${w}</span>`).join(' ')).join(' ')}</p>`; };
@@ -32,8 +49,8 @@ const Me = (() => {
 
   // ---------- the tiles ----------
   const facts = () => {
-    const l = S.mem.facts.slice().reverse(), few = all || l.length < 5 ? l : l.slice(0, 3);
-    return l.length ? `<ul class="mt-f">${few.map(f => `<li><span>${esc(f.x)}</span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).join('')}</ul>${l.length > few.length ? `<button class="mt-j" type="button" data-act="me-all">Ещё${NB}${l.length - few.length}</button>` : ''}` : '<p class="mt-e">Здесь появится то, что ты рассказываешь на\u00a0уроках. Лишнее можно убрать.</p>';
+    const l = factsOf(S.mem.facts).reverse(), few = all || l.length < 5 ? l : l.slice(0, 3);
+    return l.length ? `<ul class="mt-f">${few.map(f => `<li><span>${esc(f.x[0].toUpperCase() + f.x.slice(1))}<small>${whenOf(f.at)}</small></span><button class="k-x" type="button" data-act="forget" data-v="${esc(f.x)}" aria-label="Забыть: ${esc(f.x)}">${IC.x}</button></li>`).join('')}</ul>${l.length > few.length ? `<button class="mt-j" type="button" data-act="me-all">Ещё${NB}${l.length - few.length}</button>` : ''}` : '<p class="mt-e">Здесь появится то, что ты рассказываешь на\u00a0уроках. Лишнее можно убрать.</p>';
   };
   const FIRM = [['I was so', ''], ['boring', 'k0'], ['at home, because Anna', ''], ['don’t came', 'k1'], ['', ''], ['in the Monday.', 'k2']];
   const TILE = {
@@ -44,11 +61,11 @@ const Me = (() => {
       // what is not reached yet is opened by the test
       html() { const l = ['A0', ...LV], up = l.indexOf(topLevel()), n = l.indexOf(S.level); return `${fig(n < 0 ? '?' : n ? S.level : '0', n < 0 ? 'покажет тест уровня' : LV_NAME[S.level].toLowerCase() + (S.gauge ? `, <button type="button" data-act="gauge" data-v="end">${S.gauge.lv === S.level ? '' : S.gauge.lv + ' '}по\u00a0тесту</button>` : `, <button type="button" data-act="gauge">уточнить тестом</button>`))}<div class="mt-l" role="group" aria-label="Уровень">${l.map((x, i) => `<button type="button" data-act="me-lv" data-v="${x}" style="--k:${i}" aria-label="${x}, ${LV_NAME[x].toLowerCase()}" aria-pressed="${i === n}"${i <= n ? ' data-on' : ''}${i > Math.max(1, up) ? ' disabled' : ''}><i></i><span>${i ? x : '0'}</span></button>`).join('')}</div>`; }
     },
-    day: { h: 'Цель на\u00a0день', html() { const l = days(), v = Number(tuneOf('day')[0]); return `${fig(v, 'минут, чтобы замкнуть кольцо')}${rulerHTML('me-day', 'Минут в день', l.length, l.indexOf(v), l[0], l[l.length - 1])}`; } },
-    goal: { h: 'Для чего английский', html: () => chips('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal) },
-    aim: { h: 'Больше внимания', html: () => chips('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim) },
-    mem: { h: 'Преподаватель помнит', html: facts },
-    like: { h: 'Интересы', top: () => `<span id="me-ln">${likeN()}</span>`, html: () => chips('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, x[0]]), likesOf(S.likes)) },
+    day: { h: 'Цель на\u00a0день', html() { const l = days(), v = Number(tuneOf('day')[0]); return `${fig(v, 'минут, чтобы замкнуть кольцо')}${rulerHTML('me-day', 'Минут в день', l.length, l.indexOf(v), l[0], l[l.length - 1]).replace(/<p .*<\/p>/, `<p class="mt-dl" aria-hidden="true">${l.map(x => `<span${x === v ? ' class="on"' : ''}>${x}</span>`).join('')}</p>`)}`; } },
+    goal: { h: 'Для чего английский', html: () => cells('me-goal', 'Цель', GOALS.map(g => [g.id, g.ru]), S.goal) },
+    aim: { h: 'Что\u00a0подтянуть', html: () => cells('me-aim', 'Упор', AIMS.map(x => [x.id, x.one]), S.aim) },
+    mem: { h: `${teacher().ru} о\u00a0тебе помнит`, html: facts },
+    like: { h: 'Интересы', top: () => `<span id="me-ln">${likeN()}</span>`, html: () => cells('me-like', 'Интересы', Object.entries(LIKES).map(([k, x]) => [k, { film: 'Кино', trip: 'Поездки' }[k] || x[0]]), likesOf(S.likes)) },
 
     pace: { h: 'Темп речи', seg: () => tune('pace'), html: () => line([['How was your weekend? Tell me about it.']], 'mt-pace ' + tuneOf('pace')[0]) },
     mix: { h: 'Английского на\u00a0уроке', html() { const n = shareAt(mixAt()); return `${fig(`${n}${NB}%`)}<div id="me-mx">${mixLine(n)}</div>${rulerHTML('me-mix', 'Язык преподавателя', 5, mixAt(), 'Русский', 'Английский')}`; } },
@@ -165,7 +182,7 @@ const Me = (() => {
     light() {
       if (at === 'less') { const t = teacher(); return { h: `|${t.ru}`, a: `${t.f ? 'Рада' : 'Рад'} тебя видеть`, show: 'ball' }; }
       if (at === 'look') { const still = wayOf('calm') || Eco.on; return { h: Lit.flat ? 'Цвет|ровный и\u00a0спокойный' : still ? 'Свет|стоит на\u00a0месте' : 'Свет|живёт и\u00a0дышит', a: Eco.on ? 'Так легче твоему устройству' : still ? 'Страницы открываются сразу' : 'Страницы плавно сменяют друг друга', show: 'glass', fit: 0.9, b: [{ x: still ? 'Включить движение' : 'Выключить движение', act: 'me-calm' }] }; }
-      if (at === 'acc') return { h: 'Вход|под\u00a0защитой', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
+      if (at === 'acc') return { h: 'Твой|аккаунт', a: Acc.me && Acc.me.mail || '', show: 'glass', glass: LOCK };
       const a = Ava.of(), face = { hero: 'me', html: `<button class="me-0" type="button" data-act="me-edit" aria-label="Изменить имя и аватар">${ringHTML()}<i class="me-i"></i></button>` };
       const own = { ...face, show: 'glass', fit: 1.06, glass: !a.pic && Ava.glass(a), set: el => { el.querySelector('.me-i').innerHTML = Ava.sign(a.s); ringPut(el); } };
       const flat = { ...face, show: 'none', hero: 'pic', set: el => { const w = el.querySelector('.me-i'), x = Ava.html(); if (w._x !== x) { const was = w._x; w._x = x; w.innerHTML = x; if (was) move(w, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: SPRING }); } ringPut(el); } };
@@ -193,7 +210,7 @@ const Me = (() => {
       for (const t of box.querySelectorAll('.mt-t')) eye.observe(t);
       const r = $('#me-mix'), d = $('#me-day');
       if (r) { const R = new Ruler(r, mixAbout, v => { S.mix = v - 2; save(); prepSoon(); }), go = R.go, n = tile('mix').querySelector('.mt-v b'); let was = shareAt(mixAt()); R.go = v => { go.call(R, v); const x = shareAt(Math.round(v)); if (x === was) return; was = x; n.textContent = `${x}${NB}%`; $('#me-mx').innerHTML = mixLine(x); }; }
-      if (d) { const l = days(), R = new Ruler(d, v => `${l[v]} минут`, v => { S.set = { ...S.set, day: l[v] }; save(); this.day(); }), go = R.go, n = tile('day').querySelector('.mt-v b'); R.go = v => { go.call(R, v); n.textContent = l[Math.round(v)]; }; }
+      if (d) { const l = days(), R = new Ruler(d, v => `${l[v]} минут`, v => { S.set = { ...S.set, day: l[v] }; save(); this.day(); }), go = R.go, n = tile('day').querySelector('.mt-v b'); R.go = v => { go.call(R, v); n.textContent = l[Math.round(v)]; tile('day').querySelectorAll('.mt-dl span').forEach((x, i) => x.classList.toggle('on', i === Math.round(v))); }; }
       if (at === 'acc' && !PREVIEW) loadSafe().then(() => this.safe(), () => {});
     },
     safe() { if (at !== 'acc' || Cab.s !== 'me') return; Safe.draw(); Safe.news(); if (!Acc.busy) Acc.sync(); },
@@ -243,7 +260,7 @@ const Me = (() => {
 })();
 // what is chosen in a tile: kept, shown in the drawing of the tile, heard by the teacher in the next lesson
 Object.assign(ACT, {
-  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { S.mem.facts = S.mem.facts.filter(f => f.x !== v); save(); if (Cab.s === 'me') Me.redo('mem'); }); },
+  forget(b, v) { undoRow(b.closest('li'), 'Больше не помнит', () => { const g = factsOf(S.mem.facts).find(f => f.x === v), out = g ? g.all : [v]; S.mem.facts = S.mem.facts.filter(f => !out.includes(f.x)); save(); if (Cab.s === 'me') Me.redo('mem'); }); },
   // the test once more: it begins like the first lesson, everything else stays
   retrial() { S.wish = { trial: true }; save(); Gate.open(); },
   'me-all'() { Me.more(); },
