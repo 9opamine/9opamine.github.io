@@ -217,8 +217,8 @@ x They had been being married for ten years when they moved.=They had been marri
 vs used to do: I *used to get up* early. | раньше было, теперь нет; be used to doing: I*'m used to getting up* early. | для меня это нормально
 Одинаково звучат, а смысл и грамматика разные.
 > Скажи о шуме: раньше мешал, теперь привычно.
-? I'm used [to living|to live|live] alone.=Жить без соседей мне привычно.
-? I used [to live|to living|live] alone, but now I share a flat.=Раньше у меня не было соседей, а теперь есть.
+? I'm used [to living|to live|live] alone.=Мне привычно жить в одиночестве.
+? I used [to live|to living|live] alone, but now I share a flat.=Раньше вся квартира была моей, а теперь мы снимаем её вместе.
 # Get used to – привыкать
 turn привыкаю > I*'m getting used to* it; привык, привыкли > we*'ve got used to* it; привыкнешь > you*'ll get used to* it; никак > I *can't get used to* it
 **Be** – уже привычно, **get** – путь к этому.
@@ -548,7 +548,7 @@ vs всё в прошлом: If I'd eaten, I*'d have felt* better. | тогда,
 ? If they hadn't argued, they [would still be|would still have been|will still be] friends today.=Не поссорься они тогда, были бы друзьями и сегодня.
 # Как рассуждать вслух
 talk A: If I'*d studied*, I'*d be* a doctor. | B: You *would have hated* it. | A: Why? | B: If you *liked* blood, you *wouldn't have fainted* yesterday!
-= – Учёба сделала бы меня врачом. – Не понравилось бы! – Почему? – Вчера от крови в обморок!
+= – Доучись я тогда, стал бы врачом. – Тебе бы не понравилось. – Почему? – А кто вчера упал в обморок от капли крови?
 > Поспорь о своей другой профессии.
 t Если бы вы слушали, вы бы знали ответ.=If you had listened, you would know the answer.|If you'd listened, you'd know the answer.|If you'd listened, you would know the answer.|If you had listened, you'd know the answer.
 # Где легко ошибиться
@@ -571,8 +571,8 @@ vs would – он может, но не хочет: I wish he*'d listen*.; пр�
 ? I wish it [would stop|will stop|stops] raining!=Когда же кончится этот дождь!
 ? I wish I [could|would|can] remember where I put it.=Вспомнить бы, где оно лежит.
 # If only
-order I wish I'd listened to her. > [If only] I'd listened to her!
-= Жаль, что её не послушали. Ах, если бы только её послушать!
+order I wish we'd listened to her. > [If only] we'd listened to her!
+= Жаль, что мы её не послушали. Ах, если бы мы её послушали!
 Сильнее, чем **wish**, и часто без продолжения.
 > Вздохни о трёх упущенных шансах.
 ? If only we [had known|have known|would know] each other earlier!=Вот бы нам познакомиться раньше!
@@ -1160,7 +1160,7 @@ x I like to listen music when I cook.=I like to listen to music when I cook.|I l
 # Как спится: слова ночи
 turn провалиться в сон > *drop off*; проспать > *oversleep*; как убитый > *sleep like a log*; ворочаться > *toss and turn*
 > Опиши свою лучшую и худшую ночь за неделю.
-? I didn't hear the storm. I slept like a [log|stone wall|dog's].=Грозы не слышно было совсем: сплю как убитый.
+? I didn't hear the storm. I slept like a [log|stone wall|dog's].=Гроза меня не разбудила: спалось крепко, как убитому.
 ? She [overslept|slept over|oversleeped] and missed the exam.=Она проспала и пропустила экзамен.
 # Привычки: can't without, unless, used to
 talk A: *I can't function without* coffee. | B: *Have you tried* going to bed earlier? | A: *I only* fall asleep *after* two. | B: *That explains* the coffee!
@@ -1467,7 +1467,7 @@ turn вообще > *Tigers* are dangerous.; любой из них > *A tiger* 
 Первые три – про вид, четвёртая – про одного зверя.
 > Скажи о собаке, телефоне и велосипеде как о виде и как о своём.
 ? [The bicycle|Bicycle|Some bicycle] was invented in the 19th century.=Велосипед изобрели в девятнадцатом веке.
-? [Books|The books|Book] are cheaper online.=Книги дешевле в интернете.
+? [Time|The time|A time] heals everything.=Время всё лечит.
 # The + какой = все такие люди
 turn богатые > *the rich*; бездомные > *the homeless*; безработные > *the unemployed*; французы > *the French*
 Без **-s** и всегда «они»: **the rich are**. Один человек – **a rich man**.
@@ -1497,12 +1497,12 @@ turn неправильно > *mis*understand; слишком > *over*sleep; н�
 Глагол остаётся прежним, приставка только меняет оценку.
 > Опиши неудачный день: overslept, misread, underestimated …
 ? We [underestimated|overestimated|misestimated] the cost, and the money ran out.=Мы недооценили расходы, и деньги кончились.
-? Sorry I'm late, I [overslept|undersleept|outslept].=Простите за опоздание, будильник не помог, проспали!
+? Sorry I'm late, I [overslept|undersleept|outslept].=Простите за опоздание: будильник меня не разбудил.
 # Существительные о людях и времени
 turn детство, соседство > child*hood*, neighbour*hood*; дружба, членство > friend*ship*, member*ship*; брак, нехватка > marri*age*, short*age*
 > Скажи о детстве, дружбе и районе по фразе.
 ? There's a [shortage|shortness|shortship] of nurses in our hospitals.=В наших больницах не хватает медсестёр.
-? I value our [friendship|friendhood|friendage].=Наша дружба дорога.
+? I value our [friendship|friendhood|friendage].=Мне дорога наша дружба.
 # Сделать каким: -ise, -en
 vs -ise: modern*ise* | real*ise* | apolog*ise*; -en: wid*en* | short*en* | strength*en*
 Американцы пишут **-ize**, британцы чаще **-ise**.
@@ -1698,7 +1698,7 @@ turn Can you …? > *Could you possibly* …?; I want … > *I would like to* �
 vs официально: Dear Ms Lee, … Yours *sincerely*, | Dear Sir or Madam, … Yours *faithfully*,; по-дружески: Hi Kate, … *Cheers*, | *All the best*,
 Знаешь имя – **sincerely**, не знаешь – **faithfully**.
 > Продиктуй первую и последнюю строки трёх писем.
-? «Dear Mr Brown» ends with «Yours [sincerely|faithfully|cheerfully]».=Письмо, начатое с «Dear Mr Brown», заканчивают «Yours sincerely».
+? «Dear Mr Brown» ends with «Yours [sincerely|faithfully|cheerfully]».=Чем заканчивают письмо, которое начато с «Dear Mr Brown»?
 # Середина – самое нужное
 scale Yo, send it! 10; Can you send it? 40; Could you please send it? 65; I'd be grateful if … 90
 Коллегам пишут посередине: вежливо, но без парика. Слишком официально с друзьями звучит как обида.
@@ -1706,7 +1706,7 @@ scale Yo, send it! 10; Can you send it? 40; Could you please send it? 65; I'd be
 ? To a colleague: «[Could you|I hereby request that you|Oi,] check this when you have a minute?»=Коллеге: «Проверишь, когда будет минутка?»
 # Где легко ошибиться
 not Dear Sir, what's up? > Dear Sir, *I am writing to* …; I want that you send me … > *I would like you to* send me …; Give me an answer! > I *would appreciate* a reply.
-x I look forward to hear from you.=I look forward to hearing from you.
+x I am waiting your reply.=I am waiting for your reply.|I am looking forward to your reply.
 x I am write to complain about your service.=I am writing to complain about your service.
 & Call a friend, then a hotel, with the same request. | Dictate a formal complaint, then tell your brother the same story. | Which words show that a person is trying to sound important?
 @fashion
@@ -1810,7 +1810,7 @@ turn так, подумаю > *Well, let me think.*; хороший вопрос
 Молчание дольше двух секунд пугает, эти фразы – нет.
 > Преподаватель задаёт трудные вопросы: сначала выиграй время.
 ? Well, let me [think|to think|thinking] for a second.=Так, дайте секунду подумать.
-t Никогда об этом не думалось.=I've never thought about it.|I've never really thought about it.|I have never thought about it.|I've never thought about that.
+t Мы никогда об этом не думали.=We've never thought about it.|We've never really thought about it.|We have never thought about it.|We've never thought about that.|We have never thought about that.
 # Поправить себя
 turn то есть > *I mean,* …; точнее > *or rather,* …; имею в виду, что > *What I mean is,* …; скажу иначе > *Let me put it another way.*
 **Or rather** – вежливый ластик.
@@ -1830,7 +1830,7 @@ turn типа, как бы > it's *sort of* green; что-то вроде > *som
 ? It's a [sort|sorts|sorted] of cross between a dog and a bear.=Это что-то вроде помеси собаки с медведем.
 # Где легко ошибиться
 not How to say it … > *How shall I put it* …; I forgot the word, wait. > *What's the word* …?; Let me to think. > Let me *think*.
-x How it is called in English?=What is it called in English?|What's it called in English?
+x How do you call this in English?=What do you call this in English?|What is this called in English?|What's this called in English?
 x I mean it, or better, him.=I mean it, or rather, him.
 & I ask ten impossible questions: never stay silent. | Describe five kitchen things without their names. | Explain a joke from your language to a foreigner.
 @partly
@@ -1859,7 +1859,7 @@ talk A: Zoos should be closed. | B: *I see what you mean, but* some animals woul
 ? Sorry, but tickets cost money too. – Fair [enough|just|good].=Простите, но билеты тоже стоят денег. – Справедливо.
 # Где легко ошибиться
 not I'm not agree. > I *don't agree*.; You're wrong! > *I'm not sure I agree.*; It's true, but even though … > It's true, but *even so* …
-x I am agree with you up to a point.=I agree with you up to a point.
+x I am agree with her, but only partly.=I agree with her, but only partly.
 x You have right, but it's expensive.=You're right, but it's expensive.|You are right, but it's expensive.
 & Should homework be banned? Argue, but give way twice. | Which opinion of your parents do you now partly accept? | I say outrageous things: disagree without being rude.
 @meeting
@@ -1890,7 +1890,7 @@ turn вырасти > *rise*, *go up*; упасть > *fall*, *drop*; взлет
 ? Prices rose in May and then [levelled off|levelled up|level out of].=В мае цены выросли, а потом выровнялись.
 ? Sales [fell|felt|fall down] sharply last winter.=Прошлой зимой продажи резко упали.
 # Предлоги решают: by, to, from, of
-vs на сколько: up *by* 12% | a rise *of* 12%; до скольки: up *to* 60 | *from* 48 *to* 60
+vs на сколько: up *by* 12% | a rise *of* 12%; до какого числа: up *to* 60 | *from* 48 *to* 60
 **By** – разница, **to** – конечная точка.
 > Опиши цену кофе за пять лет: откуда, докуда, на сколько.
 ? The number grew [from|of|at] 200 to 300.=Число выросло с 200 до 300.
@@ -2007,12 +2007,12 @@ turn going to > I'm *gonna* call; want to > I *wanna* go; have got to > I've *go
 ! Say each pair twice: slow full form, then the fast one.
 > Прочитай три фразы медленно, а потом быстро.
 ? «I've gotta go» means I have to [leave|like|sleep].=«I've gotta go» значит, что пора уходить.
-? «I wanna go» is fine in [speech|a contract|a business letter].=«I wanna go» годится только в разговоре.
+? «I wanna go» is fine in [speech|a contract|a business letter].=Где уместно «I wanna go»?
 # Слова сцепляются
 turn turn off > *tur-noff*; an apple > *a-napple*; pick it up > *pi-ki-tup*; not at all > *no-ta-tall*
 Согласная в конце прыгает к гласной следующего слова.
 > Скажи слитно: look at it, come on in, take it off.
-? The phrase «an ice cube» sounds almost like a [nice|mice|rice] cube.=«An ice cube» на слух почти как «a nice cube».
+? The phrase «an ice cube» sounds almost like a [nice|mice|rice] cube.=На что похоже на слух «an ice cube»?
 # Слабые слова прячутся
 vs громко, важное: I went to *London* for a *week*.; тихо, служебное: to /tə/ | for /fə/ | and /ən/ | of /əv/ | can /kən/
 **Can** почти не слышно, а **can't** звучит громко: так их и различают.
@@ -2022,7 +2022,7 @@ vs громко, важное: I went to *London* for a *week*.; тихо, сл�
 turn next day > *nex day*; last night > *las night*; don't know > *dunno*; did you > *didja*; could have > *could've*
 Из трёх согласных подряд средняя пропадает.
 > Скажи быстро: Did you see it last night? – I don't know.
-? «Didja eat?» is a fast way to say [did you|do you|had you] eat?=«Didja eat?» – это быстрое «did you eat?»
+? «Didja eat?» is a fast way to say [did you|do you|had you] eat?=Как «Didja eat?» звучит полностью?
 # Где легко ошибиться
 not could of done > could *have* done; I'm gonna to go. > I'm *gonna* go.; He gonna call. > He*'s* gonna call.
 x You should of told me.=You should have told me.|You should've told me.
@@ -2082,7 +2082,7 @@ turn вступление > *It is often said that* …; довод > *First of 
 # Разговорное слово – вон из эссе
 turn a lot of > *a great deal of*; but > *however*; I think > *it could be argued*; kids > *children*; get worse > *deteriorate*
 > Переведи три разговорные фразы на язык эссе.
-? In an essay, «kids are glued to phones» becomes «[children|guys|kiddies] spend too much time on phones».=В эссе пишут children.
+? In an essay, «kids are glued to phones» becomes «[children|guys|kiddies] spend too much time on phones».=В эссе слово kids заменяют другим.
 ? Many people disagree; [however|but then|although], few explain why.=Многие не согласны, однако мало кто объясняет почему.
 # Один абзац – одна мысль
 nest Мысль: habits matter; Причина: they save energy; Пример: a morning walk; Вывод: start small
@@ -2233,7 +2233,7 @@ turn решение проблемы > a solution *to* the problem; отноше
 turn разница > the difference *between* us; отношения > a relationship *with* him; преимущество > the advantage *of* cycling; влияние > an effect *on* children; совет о > advice *on* money
 > Сравни два телефона: разница, преимущества, влияние.
 ? What's the difference [between|of|among] these two?=В чём разница между этими двумя?
-? The film had a strong effect [on|to|at] me.=Фильм произвёл на меня сильное впечатление.
+? The news had a strange effect [on|to|at] him.=Новость странно на него подействовала.
 # Глагол и вещь спорят
 vs глагол: *answer* a question | *discuss* a plan | *influence* people; вещь: an answer *to* | a discussion *about* | an influence *on*
 У глагола предлога нет, а у родственного слова есть.
@@ -2263,19 +2263,19 @@ turn заставить ждать > *keep* him *waiting*; оставить ст
 Дело ещё идёт – поэтому **-ing**.
 > Опиши худшего официанта в мире.
 ? Sorry to keep you [waiting|to wait|wait].=Простите, что заставляем ждать.
-? I caught my son [eating|to eat|ate] cake at midnight.=Сын попался: ел торт в полночь.
+? I caught my son [eating|to eat|ate] cake at midnight.=В полночь сын попался: он ел торт.
 # Видел, как упал – или как падал
 vs do – от начала до конца: I saw him *fall*. | упал, всё; doing – кусочек: I saw him *falling*. | ещё летит
 Так же с **hear, watch, feel, notice**.
 > Ты даёшь показания: I saw …, I heard …
-? As I walked past, I heard her [singing|to sing|sang] in the shower.=Проходя мимо, можно было услышать, как она поёт в душе.
+? As I walked past, I heard her [singing|to sing|sang] in the shower.=По дороге мимо ванной было слышно, как она поёт в душе.
 # Где легко ошибиться
 not I made him to go. > I made him *go*.; She got him go. > She got him *to* go.; They saw me to enter. > They saw me *enter*.
 x My boss makes us to work on Sundays.=My boss makes us work on Sundays.
 x He was made apologise.=He was made to apologise.
 & How do you get children to eat vegetables? | Who talked you into the best or the worst decision? | You saw a robbery: tell the police what you saw and heard.
 @even-though2
-~ Is your job quite good or quite perfect? | What do even experts not know? | What do you just want people to understand?
+~ What in your life is quite good, and what is quite perfect? | What do even experts not know? | What do you just want people to understand?
 # Лесенка силы
 scale a bit cold 25; fairly cold 45; quite cold 55; rather cold 65; pretty cold 70; really cold 90
 **Rather** часто с ноткой недовольства, **pretty** – разговорное.
@@ -2285,7 +2285,7 @@ scale a bit cold 25; fairly cold 45; quite cold 55; rather cold 65; pretty cold 
 vs довольно: It's *quite* cold. | обычные слова; совершенно: It's *quite* impossible. | слова-крайности
 С **sure, right, perfect, different** это «совершенно».
 > Скажи по две фразы на каждый смысл.
-? In «You're quite right», quite means [completely|a little|not very].=В «You're quite right» слово quite значит «совершенно».
+? In «You're quite right», quite means [completely|a little|not very].=Что значит quite в «You're quite right»?
 ? It was [quite a|a quite|quite] long journey.=Это была довольно долгая поездка.
 # Even, only, just
 order We ate an apple. > We [only] ate an apple. > [Even] we ate an apple!
@@ -2514,7 +2514,7 @@ talk A: Fermented fish? *I'm not sure* … | B: *It's an acquired taste.* | A: *
 **Interesting** о еде – редко похвала.
 > Угости преподавателя странным блюдом и отзовись на реакцию.
 ? Go on, give it a [try|trying|test of]!=Давай, попробуй!
-? This cheese is too strong [for|to|on] my taste.=Этот сыр, на мой вкус, слишком острый.
+? This cheese is too strong [for|to|on] my taste.=У этого сыра, на мой вкус, слишком резкий запах и вкус.
 # Еда рассказывает историю
 turn передаётся > *passed down* from my gran; праздник > *a must at* New Year; связь > *It brings people together.*
 > Расскажи историю одного семейного рецепта.
@@ -2540,7 +2540,7 @@ talk A: *Money can't buy happiness.* | B: *Easy to say if* you have it! | A: *Fa
 # Деньги с юмором: идиомы
 turn стоить целое состояние > *cost an arm and a leg*; транжирить > *burn a hole in your pocket*; на чёрный день > *for a rainy day*
 > Расскажи о покупке, используя две идиомы.
-? Dinner there costs an arm and a [leg|hand|foot].=Ужин там стоит бешеных денег.
+? New shoes again? Money burns a [hole|gap|window] in your pocket!=Опять новые туфли? Деньги у тебя в кармане не держатся!
 ? We save a little for a [rainy|black|dark] day.=Мы откладываем понемногу на чёрный день.
 t Мы живём по средствам.=We live within our means.
 x The money don't make people kind.=Money doesn't make people kind.
