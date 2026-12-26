@@ -107,7 +107,7 @@ const STEP_LEN = {
 };
 const lessonKind = L => L.trial ? 'trial' : L.lesson.talk ? 'talk' : L.first ? 'first' : 'lesson';
 const stepMin = (L, id) => { const k = lessonKind(L); return (STEP_LEN[L.th && L.th.parts.length > 3 && STEP_LEN[k + 'Rule'] ? k + 'Rule' : k] || {})[id] || 0; };
-const stageList = L => STAGES[lessonKind(L)];
+const stageList = L => L.lesson && L.lesson.form ? STAGES.talk.map(([id, t]) => [id, id === 'speaking' && typeof FORM_NAME !== 'undefined' ? FORM_NAME[L.lesson.form] : t]) : STAGES[lessonKind(L)];
 
 // ---------- lesson material ----------
 // a ready mini-lesson for the trial at each level, in the same shape as the material the app prepares for a course lesson
@@ -227,6 +227,7 @@ async function makePack(ls) {
 const PACK_V = 3;
 function prepPack(ls) {
   if (!ls || ls === TRIAL || !ls.key) return Promise.resolve(null);
+  if (ls.form) return Form.pack(ls).catch(e => { console.warn('form', e && e.message); return null; });
   const key = packKey(ls), old = S.packs[key], taste = tasteOf();
   if (old && (old.v || 1) >= PACK_V && (old.for || '') === taste) return Promise.resolve(old);
   if (!packing[key]) packing[key] = theoryFor(ls).then(() => makePack(ls)).then(pk => {
@@ -264,7 +265,7 @@ function reviewTasks() {
   return [...out, ...words.map(d => ({ k: 'translate', p: capital(d.ru), o: [], a: d.en, h: '', review: true, word: true }))];
 }
 // the material as the teacher reads it
-const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', turn: 'change the sentence', answer: 'answer' };
+const kindEn = { choose: 'choose', pick: 'choose all that fit', write: 'write', draw: 'draw what you describe', fill: 'fill in', translate: 'translate into English', fix: 'fix the mistake', order: 'put the words in order', heard: 'listen and choose', ask: 'answer in their own words', dictate: 'write down what you hear', turn: 'change the sentence', answer: 'answer' };
 const taskLine = (t, n) => `${n}. [${kindEn[t.k] || t.k}${t.kick ? `: ${t.kick}` : ''}] ${dots(t.p)}${t.o && t.o.length ? ` (${t.o.join(' / ')})` : ''} → ${t.a || 'any good answer'}${t.h ? `. Hint: ${t.h}` : ''}${t.review === 'home' ? ' (was hard in the homework)' : t.review ? ' (a mistake from an earlier lesson)' : t.th ? ` (goes with part ${t.th} of the theory)` : ''}`;
 function packText(pk, L) {
   const out = [];

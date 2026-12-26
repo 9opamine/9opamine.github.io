@@ -634,4 +634,265 @@ I love pizza! What [about|on|for] you?=Обожаю пиццу! А ты?
 – My cat is ill. – Oh, I'm [sorry|happy|fine]. Poor cat!=– Моя кошка болеет. – Ой, как жаль. Бедная!
 What do you [do|does|doing] in your free time?=Что ты делаешь в свободное время?
 Nice weather today, [isn't it|is it not so|isn't he]?=Хорошая погода сегодня, правда?
-What kind [of|for|–] music do you like?=Какую музыку ты любишь?`);
+What kind [of|for|–] music do you like?=Какую музыку ты любишь?
+@snd-long
+! Долгий и короткий звук – разные слова: sheep и ship, seat и sit, pool и pull.
+Please [sit|seat|sheet] down.=Садитесь, пожалуйста.
+Is this [seat|sit|sheep] free?=Это место свободно?
+A [sheep|ship|sheet] is an animal.=Овца – это животное.
+The [ship|sheep|sit] is in the sea.=Корабль в море.
+It's a hotel with a [pool|pull|full].=Это отель с бассейном.
+The bus is [full|fool|pool].=Автобус полный.
+Good night! This is your [bed|bad|bet].=Спокойной ночи! Вот твоя кровать.
+They [live|leave|leaf] in London.=Они живут в Лондоне.
+@num
+! Тринадцать – thirTEEN, ударение в конце. Тридцать – THIRty, ударение в начале. Возраст – с глаголом be.
+Ten and three is [thirteen|thirty|three].=Десять и три – тринадцать.
+Twenty and ten is [thirty|thirteen|three].=Двадцать и десять – тридцать.
+I [am|have|has] thirty-one years old.=Мне тридцать один год.
+– [How old|How many|How much] is your son? – He's six.=– Сколько лет твоему сыну? – Шесть.
+– [How much|How old|How many] is this bag? – It's twenty euros.=– Сколько стоит эта сумка? – Двадцать евро.
+Two coffees are six euros, so one coffee is [three|thirteen|thirty] euros.=Два кофе стоят шесть евро, значит, один – три.
+One hour is [sixty|sixteen|six] minutes.=Один час – это шестьдесят минут.
+One week is [seven|seventeen|seventy] days.=Одна неделя – это семь дней.
+@form
+! First name – имя, surname – фамилия, date of birth – дата рождения.
+My name is Anna Smith. My [surname|first name|address] is Smith.=Меня зовут Анна Смит. Моя фамилия Смит.
+Tom Green: his [first name|surname|signature] is Tom.=Том Грин: его имя – Том.
+[Date|Place|Name] of birth: 12 May 1998.=Дата рождения: 12 мая 1998 года.
+[Nationality|Address|Age]: Italian.=Гражданство: итальянское.
+My [address|age|surname] is 5 Park Street, London.=Мой адрес: Парк-стрит, 5, Лондон.
+Write your name [in|on|at] capital letters, please.=Напишите имя заглавными буквами, пожалуйста.
+[Place|Date|Phone] of birth: Rome, Italy.=Место рождения: Рим, Италия.
+Mr and Mrs Smith are [married|single|surname].=Мистер и миссис Смит женаты.
+@meet-hear
+! В знакомстве лови главное: имя, страну, работу и число. Каждое слово переводить не нужно.
+This is Marco. [He's|She's|It's] my brother.=Это Марко. Он мой брат.
+Marco is from [Italy|Italian|Italia].=Марко из Италии.
+Her name is Julia and [she's|he's|her] from Spain.=Её зовут Хулия, и она из Испании.
+– Where is he from? – He's from [Japan|Japanese|a doctor].=– Откуда он? – Из Японии.
+– What's her job? – She's [a nurse|from Greece|thirty].=– Кто она по профессии? – Она медсестра.
+– How old is he? – He's [forty-two|from Poland|a cook].=– Сколько ему лет? – Сорок два.
+– What's his name? – [His|Her|He] name is Leo.=– Как его зовут? – Лео.
+Nice to meet you [too|to|two].=Мне тоже приятно познакомиться.
+@profile
+! I, имена, страны и города пишем с большой буквы. В каждом предложении есть глагол: I'm a doctor.
+My name is Ira and [I'm|I|I'm am] from Omsk.=Меня зовут Ира, я из Омска.
+[I'm a doctor|I doctor|I'm doctor] and my sister is a student.=Я врач, а моя сестра студентка.
+My flat is [small|a small|smalls].=Моя квартира маленькая.
+These are my [two sisters|two sister|sisters two].=Это две мои сестры.
+My favourite sport [is|are|–] tennis.=Мой любимый спорт – теннис.
+My parents [are|is|–] in Omsk.=Мои родители в Омске.
+My brother [is|has|are] twenty years old.=Моему брату двадцать лет.
+My sister is in [Spain|Spanish|Spaniard].=Моя сестра в Испании.
+@snd-s
+! После he, she, it глагол получает -s, после sh, ch, ss, x – отдельный слог -es: washes, watches.
+He [goes|go|gos] to work by bus.=Он ездит на работу на автобусе.
+She [washes|wash|washs] the car on Saturdays.=По субботам она моет машину.
+My brother [plays|play|plaies] football.=Мой брат играет в футбол.
+Tom [watches|watch|watchs] TV in the evening.=Вечером Том смотрит телевизор.
+Anna [studies|study|studys] French.=Анна учит французский.
+The shop [closes|close|closies] at nine.=Магазин закрывается в девять.
+She [does|do|dos] her homework after dinner.=Она делает домашнее задание после ужина.
+My parents [work|works|working] in a school.=Мои родители работают в школе.
+@day-hear
+! Half past eight – 8:30, quarter to nine – 8:45. Лови три вещи: кто, где и во сколько.
+It's 8:30. It's half [past eight|past nine|to eight].=Сейчас половина девятого.
+It's 8:45. It's a quarter [to nine|past eight|to eight].=Сейчас без четверти девять.
+– [When|Where|Who] does he start work? – At nine.=– Когда он начинает работать? – В девять.
+– [Where|When|Who] does she have lunch? – In a café.=– Где она обедает? – В кафе.
+He gets [up|on|to] at seven o'clock.=Он встаёт в семь часов.
+First he has a shower, [then|when|that] he has breakfast.=Сначала он принимает душ, потом завтракает.
+She finishes work [at|in|on] half past five.=Она заканчивает работу в половине шестого.
+He goes to bed late, [at midnight|at midday|at noon].=Он ложится поздно, в полночь.
+@table
+! From nine to six – с девяти до шести. At – со временем, on – с днём недели. 12 a.m. – полночь, 12 p.m. – полдень.
+The shop is open from nine [to|at|in] six.=Магазин открыт с девяти до шести.
+The museum opens [at|in|on] ten.=Музей открывается в десять.
+The bank is closed [on|in|at] Sundays.=По воскресеньям банк закрыт.
+Buses go [every|all|each of] ten minutes.=Автобусы ходят каждые десять минут.
+We have lunch at 1 [p.m.|a.m.|hours], in the middle of the day.=Мы обедаем в час дня.
+Open 9–5. At six the shop is [closed|open|early].=Открыто с 9 до 5. В шесть магазин закрыт.
+The film starts at 7 and finishes at 9. It's two [hours|minutes|days] long.=Фильм начинается в 7 и кончается в 9. Он идёт два часа.
+The train at 12 a.m. leaves at [midnight|midday|noon].=Поезд в 12 a.m. отправляется в полночь.
+@msg
+! Коротко и просто: Hi!, On my way, See you at six. Опаздываешь – I'm ten minutes late.
+I'm [ten minutes late|late on ten minutes|late ten minutes].=Я опаздываю на десять минут.
+See you [at|in|on] six!=Увидимся в шесть!
+I'm on [my|the my|me] way.=Уже еду.
+Sorry [I'm|I|my] late! The bus is slow.=Извини за опоздание! Автобус едет медленно.
+[Text me|Text to me|Write me text] when you get home.=Напиши мне, когда будешь дома.
+Are you [free|freely|a free] after work?=У тебя есть время после работы?
+[Let's|Let|Let's to] meet at the station.=Давай встретимся на вокзале.
+You have an exam tomorrow? [Good luck|Good morning|Well done]! You can do it!=У тебя завтра экзамен? Удачи! Ты справишься!
+@rev1
+! Проверь три вещи: am, is, are на месте, -s после he и she, do или does в вопросе.
+My mother [works|work|working] in a bank.=Моя мама работает в банке.
+[Does|Do|Is] your sister live here?=Твоя сестра живёт здесь?
+We [don't|doesn't|aren't] eat meat.=Мы не едим мясо.
+[These|This|That] are my new shoes.=Это мои новые туфли.
+My parents have a car. [Their|Her|His] car is red.=У моих родителей есть машина. Их машина красная.
+This is my [brother's|brother|brothers] room.=Это комната моего брата.
+He [is|has|does] tired today.=Сегодня он уставший.
+I [never|don't never|not never] watch TV in the morning.=Я никогда не смотрю телевизор утром.
+@menu
+! With – с чем-то, without – без. После without артикль не нужен: soup without meat.
+I don't eat meat. I'd like soup [without|with|for] meat, please.=Я не ем мясо. Мне суп без мяса, пожалуйста.
+I'd like tea [with|for|on] lemon, please.=Чай с лимоном, пожалуйста.
+[Does|Do|Is] this cake have nuts in it?=В этом торте есть орехи?
+Ice cream is a [dessert|starter|drink].=Мороженое – это десерт.
+The first course is a [starter|dessert|bill].=Первое блюдо – закуска.
+She is [vegetarian|vegetables|vegetable]. She never eats meat.=Она вегетарианка. Она никогда не ест мясо.
+Can I have chips as a [side dish|dessert|drink] with my steak?=Можно картошку на гарнир к стейку?
+We'd like to order. Can we see [the menu|the bill|the tip], please?=Мы хотим сделать заказ. Можно меню?
+@prices
+! It's five euros: с числом больше одного слово euros. Half price – половина цены.
+How much [is|are|does] this T-shirt?=Сколько стоит эта футболка?
+How much [are|is|do] those boots?=Сколько стоят те ботинки?
+It's five [euros|euro's|of euros].=Это пять евро.
+The bag was forty euros. Today it's half price, so it's [twenty|eighty|four] euros.=Сумка стоила сорок евро. Сегодня полцены, значит, двадцать.
+One apple is one euro, so ten apples are [ten|one|two] euros.=Одно яблоко стоит евро, значит, десять – десять евро.
+Would you like to pay [by|on|at] card or in cash?=Оплатите картой или наличными?
+This coat is too big. Do you have a [smaller|bigger|more small] one?=Это пальто слишком большое. Есть поменьше?
+[Can I|I can|Do I] pay by card, please?=Можно заплатить картой?
+@signs
+! Push – от себя, pull – на себя. Out of order – не работает. Staff only – только для персонала.
+The lift is out of [order|work|job]. We need to use the stairs.=Лифт не работает. Нам надо идти по лестнице.
+The sign says «No [smoking|smoke|smoker]».=На табличке написано «Не курить».
+Staff [only|just|alone]: you can't go in here.=Только для персонала: сюда нельзя.
+You go into a building through the [entrance|exit|toilet].=В здание входят через вход.
+There are no more tickets. The concert is [sold|sale|sell] out.=Билетов больше нет. На концерт всё продано.
+In a fire, use the emergency [exit|entrance|office].=При пожаре идите через аварийный выход.
+Don't sit there! It says «Wet [paint|water|colour]».=Не садись туда! Там написано «Окрашено».
+You buy tickets at the ticket [office|exit|platform].=Билеты покупают в кассе.
+@way-hear
+! Second left – второй поворот налево. Opposite – напротив, next to – рядом, past – мимо.
+Go [straight on|straight at|straightly] for two minutes.=Идите прямо две минуты.
+Turn left [at|in|to] the traffic lights.=На светофоре поверните налево.
+Take the [second|two|twice] street on the left.=Идите по второй улице налево.
+Go [past|passed|pass] the bank and turn right.=Пройдите мимо банка и поверните направо.
+The hotel is [next to|next|near of] the station.=Отель рядом с вокзалом.
+The bus stop is on the [left|leave|lift].=Автобусная остановка слева.
+The shop is opposite the school, on the [other|another|same] side of the street.=Магазин напротив школы, на другой стороне улицы.
+[Excuse me|You're welcome|Goodbye], how do I get to the museum?=Извините, как пройти к музею?
+@snd-can
+! Can звучит коротко, ударение на главном глаголе: I can SWIM. Can't звучит долго и с ударением.
+Fish [can|can't|cans] swim.=Рыбы умеют плавать.
+Dogs [can't|can|don't can] read.=Собаки не умеют читать.
+She [can|cans|can to] speak three languages.=Она говорит на трёх языках.
+He can [play|plays|to play] the guitar.=Он умеет играть на гитаре.
+– Can you swim? – No, I [can't|don't|can].=– Ты умеешь плавать? – Нет.
+– Can you drive? – Yes, I [can|do|can't].=– Ты умеешь водить? – Да.
+I'm sorry, I [can't|can|am not] come. I'm busy tonight.=Извини, не могу прийти. Вечером у меня дела.
+[Can he|Does he can|Do he can] cook? – Yes, very well.=Он умеет готовить? – Да, очень хорошо.
+@rev2
+! Сейчас – I'm looking, обычно – I look. Один предмет – there is, несколько – there are.
+I'm [looking for|look for|looking] the hotel. Can you help me?=Я ищу отель. Поможете?
+[There are|There is|It is] two banks in this street.=На этой улице два банка.
+Listen! Somebody [is singing|sings|singing].=Слушай! Кто-то поёт.
+How [much|many|long] water do you drink every day?=Сколько воды ты пьёшь каждый день?
+How [many|much|old] lemons do you need?=Сколько лимонов тебе нужно?
+She can [cook|cooks|to cook] very well.=Она очень хорошо готовит.
+I like [swimming|swim|to swimming] in the sea.=Я люблю плавать в море.
+The cinema is [between|among|next] the park and the river.=Кинотеатр между парком и рекой.
+@snd-ed
+! У правильных глаголов прошедшее на -ed. Отдельный слог слышен только после t и d: wanted, needed.
+We [watched|watch|watchd] a film last night.=Вчера вечером мы смотрели фильм.
+She [wanted|want|wantd] a coffee, but the café was closed.=Она хотела кофе, но кафе было закрыто.
+The bus [stopped|stoped|stop] near the park, and we got off.=Автобус остановился у парка, и мы вышли.
+They [played|plaied|play] tennis yesterday.=Вчера они играли в теннис.
+We [studied|studyed|study] English for two hours yesterday.=Вчера мы два часа учили английский.
+He [worked|work|workt] in a bank last year.=В прошлом году он работал в банке.
+We [cleaned|clean|cleand] the flat yesterday morning.=Вчера утром мы убрали квартиру.
+We [asked|ask|askt] him yesterday, but he didn't know.=Вчера мы его спросили, но он не знал.
+@story-read
+! Рассказ идёт в прошедшем времени до конца: She opened the door and saw a dog.
+She opened the door and [saw|sees|seed] a dog.=Она открыла дверь и увидела собаку.
+It was dark, and he [was|is|were] afraid.=Было темно, и ему было страшно.
+Suddenly the phone [rang|rings|ringed]. Nobody answered it.=Вдруг зазвонил телефон. Никто не ответил.
+There [was|were|is] a letter on the table that morning.=В то утро на столе лежало письмо.
+The old man smiled and [gave|gives|gived] her a flower.=Старик улыбнулся и дал ей цветок.
+They walked for an hour, and [then|than|when] they saw the sea.=Они шли час, а потом увидели море.
+He was hungry, so he [ate|eats|eated] all the bread.=Ему хотелось есть, поэтому он съел весь хлеб.
+[In the end|In the ending|On the end], they found the dog and went home.=В конце концов они нашли собаку и пошли домой.
+@station
+! Delayed – поезд опаздывает, cancelled – поезда не будет. On platform two – без артикля.
+The train is on [platform two|the platform two|two platform].=Поезд на второй платформе.
+There is no 9:00 train today. It's [cancelled|delayed|early].=Поезда в 9:00 сегодня не будет. Его отменили.
+The 9:00 train leaves at 9:20 today. It's [delayed|cancelled|early].=Поезд в 9:00 сегодня уходит в 9:20. Он опаздывает.
+The train to Bath is ten minutes [late|later than|lately].=Поезд до Бата опаздывает на десять минут.
+For planes, you go to the [gate|platform|bus stop] with your boarding pass.=На самолёт идут к выходу на посадку с посадочным талоном.
+[Change|Exchange|Turn] at Oxford for the train to Bath.=В Оксфорде пересядьте на поезд до Бата.
+When does this train [arrive|arrives|arrived] in Bath?=Когда этот поезд прибывает в Бат?
+A return [ticket|platform|train] to London, please.=Билет до Лондона туда и обратно, пожалуйста.
+@card
+! Перед weather, food и sea стоит the, когда речь о твоей поездке: The weather is good.
+[The weather|Weather|A weather] is great here.=Погода здесь отличная.
+We [went|go|were go] to a museum yesterday.=Вчера мы ходили в музей.
+[Dear|Expensive|Darling of] Mum, I'm in Spain!=Дорогая мама, я в Испании!
+The sea [is|are|has] warm and clean.=Море тёплое и чистое.
+We [are having|have having|having] a great time!=Мы отлично проводим время!
+Yesterday we [ate|eat|eating] fish by the sea.=Вчера мы ели рыбу у моря.
+[See|Look|Watch] you next week! Love, Kate.=Увидимся на следующей неделе! С любовью, Кейт.
+We [are staying|staying|is staying] at a small hotel near the beach.=Мы живём в маленьком отеле у пляжа.
+@rev3
+! Yesterday, last, ago – прошедшее. Usually, every day – настоящее. После did глагол в начальной форме.
+Yesterday we [went|go|goed] to the cinema.=Вчера мы ходили в кино.
+[Did|Do|Was] they call you last night?=Они звонили тебе вчера вечером?
+We usually [cook|cooks|cooking] at home.=Обычно мы готовим дома.
+She didn't [come|came|comes] to work last Monday.=В прошлый понедельник она не пришла на работу.
+They [were|was|are] at home last night.=Вчера вечером они были дома.
+Every day he [gets|get|getting] up at six.=Каждый день он встаёт в шесть.
+Where [did they go|they went|did they went] after work yesterday?=Куда они ходили вчера после работы?
+We [bought|buy|buyed] this table two days ago.=Мы купили этот стол два дня назад.
+@order
+! Sign in – войти в аккаунт, basket – корзина. Your order is on its way – заказ уже в пути.
+Sign [in|on to|at] with your email and password.=Войдите с адресом почты и паролем.
+Add the pizza [to|at|on] your basket.=Добавьте пиццу в корзину.
+Your order is on [its|it's|it] way.=Ваш заказ уже в пути.
+– What's your delivery [address|password|button]? – 10 King Street.=– Какой у вас адрес доставки? – Кинг-стрит, 10.
+Never tell anybody your [password|name|order].=Никому не говори свой пароль.
+The courier is [at|in|to] the door.=Курьер у двери.
+I don't want this order now. Can I [cancel|track|add] it?=Мне больше не нужен этот заказ. Можно его отменить?
+Your order arrives [at|on|in] seven o'clock.=Ваш заказ приедет в семь часов.
+@dialog
+! Сначала пойми, о чём говорят, потом подробности. Одно непонятое слово – не страшно, слушай дальше.
+– What are you doing tonight? – [Nothing special|Nothing thanks|No nothing].=– Что делаешь вечером? – Ничего особенного.
+– Would you like to go to the cinema? – [I'd love to|I'm love to|I'd love]!=– Хочешь в кино? – С удовольствием!
+– Do you want to have dinner? – Sorry, I [can't|don't|am not] tonight.=– Поужинаем? – Извини, сегодня не могу.
+– What time shall we meet? – [At seven|In seven|On seven].=– Во сколько встретимся? – В семь.
+– Where shall we meet? – [At the station|At six|By bus].=– Где встретимся? – На вокзале.
+– How was your weekend? – [It was great|It is great|It were great], thanks.=– Как прошли выходные? – Отлично, спасибо.
+– Do you like Italian food? – Yes, I [do|am|like].=– Любишь итальянскую еду? – Да.
+What [are you doing|you doing|do you doing] after class?=Что делаешь после занятия?
+@aboutme
+! Пиши короткими фразами и соединяй их: and, but, because. Планы – I'm going to.
+I'm going to [visit|visiting|visited] London next year.=В следующем году я собираюсь в Лондон.
+I want [to meet|meet|meeting] new people.=Я хочу знакомиться с новыми людьми.
+In my free time I like [reading|read|to reading].=В свободное время я люблю читать.
+My father was born [in|on|at] a small town.=Мой папа родился в маленьком городе.
+I'm learning English [because|but|or] I want to travel.=Я учу английский, потому что хочу путешествовать.
+Last year I [started|start|starting] a new job.=В прошлом году у меня началась новая работа.
+I'm interested [in|on|at] old films.=Мне интересны старые фильмы.
+I'm from Omsk, [but|because|or] now I live in Berlin.=Я из Омска, но сейчас живу в Берлине.
+@rev4
+! Выбери то, что не получилось в прошлый раз, и скажи ещё раз своими словами.
+He [doesn't|don't|isn't] like fish.=Он не любит рыбу.
+What [did she do|she did|did she did] on her birthday last year?=Что она делала в прошлый день рождения?
+My flat is [bigger|more big|biger] than your flat.=Моя квартира больше твоей.
+There aren't [any|some|no] eggs in the fridge.=В холодильнике нет яиц.
+I'm [cooking|cook|cooks] dinner now. Can I call you later?=Я сейчас готовлю ужин. Можно перезвоню позже?
+It's the [best|goodest|most good] café in our town.=Это лучшее кафе в нашем городе.
+She [was|were|is] at work yesterday.=Вчера она была на работе.
+We're [going to|go to|going] buy a car next year.=В следующем году мы собираемся купить машину.
+@talk-a1
+! Отвечай предложением и добавляй причину: I like my city because it's quiet.
+– Why do you like your city? – [Because|But|So] it's quiet.=– Почему тебе нравится твой город? – Потому что в нём тихо.
+Tell [me|to me|I] about your family.=Расскажи мне о своей семье.
+– Do you have any brothers? – Yes, I [have|am|has] two.=– У тебя есть братья? – Да, двое.
+– Where was your sister born? – She [was|is|were] born in Kazan.=– Где родилась твоя сестра? – В Казани.
+In this picture a woman [is cooking|cooking|are cooking].=На этой картинке женщина готовит.
+– What did you do yesterday? – We [met|meet|meeted] our friends.=– Что вы делали вчера? – Встречались с друзьями.
+I don't know this word, but it's a thing [for|to|at] opening bottles.=Я не знаю этого слова, но этой вещью открывают бутылки.
+Would you like [to ask|ask|asking] me a question?=Хочешь задать мне вопрос?
+`);

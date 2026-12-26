@@ -92,7 +92,7 @@ const Diary = {
     const p = this.from(rep, L.log, Math.round(L.elapsed / 1000)), k = p.k = p.k || {};
     p.x = p.x || 0;
     // the questions of the level test count as well; its last one is a talk, there is nothing right or wrong in it
-    for (const it of L.taskLog) if (tried(it) && !it.talk) { const id = it.k === 'q' ? it.options.length ? 'choose' : 'translate' : it.kind === 'turn' ? 'fix' : it.kind, c = k[id] || (k[id] = [0, 0]); c[1]++; if (it.state === 'ok' && !it.tries && !it.late) c[0]++; }
+    for (const it of L.taskLog) if (tried(it) && !it.talk) { const id = it.k === 'q' ? it.options.length ? 'choose' : 'translate' : ({ turn: 'fix', order: 'fix', heard: 'choose', dictate: 'write', ask: 'answer' })[it.kind] || it.kind, c = k[id] || (k[id] = [0, 0]); c[1]++; if (it.state === 'ok' && !it.tries && !it.late) c[0]++; }
     this.put(p);
     this.day(rep.at)[0] += p.sec;
   },

@@ -666,4 +666,335 @@ Who's going to [bring|bringing|brought] the music?=Кто принесёт му�
 If the weather is good, we'll [eat|ate|eating] in the garden.=Если погода будет хорошая, мы поедим в саду.
 We need to buy [some|any of|a] drinks and candles.=Нам нужно купить напитки и свечи.
 That's too expensive. We've only [got|get|gotten us] 100 euros.=Это слишком дорого. У нас всего 100 евро.
-I'll make a cake if you [buy|will buy|bought it] the fruit.=Торт с меня, если фрукты с тебя.`);
+I'll make a cake if you [buy|will buy|bought it] the fruit.=Торт с меня, если фрукты с тебя.
+@start
+! Смотри на слово времени: every day – настоящее, yesterday и ago – прошедшее, tomorrow – going to.
+We [started|start|have start] this course a month ago.=Мы начали этот курс месяц назад.
+She [gets up|get up|getting up] at seven every day.=Каждый день она встаёт в семь.
+[Were|Was|Did] you at home last night?=Вы были дома вчера вечером?
+He [doesn't|don't|isn't] work on Sundays.=По воскресеньям он не работает.
+They're [going to|go to|going] move house next month.=В следующем месяце они переезжают.
+This room is [bigger|more big|biggest] than my room.=Эта комната больше моей.
+Where [did they buy|they bought|did they bought] this lamp?=Где они купили эту лампу?
+How [much|many|long] money do you need?=Сколько денег тебе нужно?
+@who-hear
+! С бородой, с тёмными волосами – with: a man with a beard. В одежде – in: a woman in a red dress.
+Who is that man [with|in|on] a beard?=Кто этот мужчина с бородой?
+My sister is the girl [in|at|on] the red dress.=Моя сестра – девушка в красном платье.
+– What does your boss [look like|look|like look]? – He's tall and thin.=– Как выглядит твой начальник? – Он высокий и худой.
+She has [long dark hair|long dark hairs|dark long hairs].=У неё длинные тёмные волосы.
+Anna is [the tall girl|tall the girl|the girl tall] next to the window.=Анна – высокая девушка у окна.
+He always helps everybody. He's very [kind|angry|lazy].=Он всегда всем помогает. Он очень добрый.
+She doesn't talk much with new people. She's [shy|loud|funny].=Она мало говорит с новыми людьми. Она застенчивая.
+He's my wife's brother, so he's my [brother-in-law|nephew|uncle].=Он брат моей жены, значит, он мой шурин.
+@hello-mail
+! Look forward to – ждать с радостью, после to слово или -ing. В конце письма – Best wishes.
+I'm looking forward [to|for|at] your answer.=Жду твоего ответа.
+[Dear|Expensive|Good] Mr Brown, my name is Olga.=Уважаемый мистер Браун, меня зовут Ольга.
+Thank you for [your message|you message|yours message].=Спасибо за твоё сообщение.
+I'd like [to ask|ask|asking] you two questions.=Мне хотелось бы задать тебе два вопроса.
+Can you tell me [about|for|of the] your family?=Расскажешь мне о своей семье?
+Write [back|again to|down] soon!=Жду скорого ответа!
+Say hi to your parents. Best [wishes|wants|hopes]!=Привет родителям. Всего наилучшего!
+What do you like [doing|do|to doing] at weekends?=Что ты любишь делать по выходным?
+@snd-was
+! В потоке речи was и were звучат слабо, а сильно – главное слово. В коротком ответе – сильно: Yes, I was.
+I [was|were|am] very tired last night.=Вчера вечером у меня совсем не было сил.
+They [were|was|are] at the cinema yesterday.=Вчера они были в кино.
+– Was it cold? – Yes, it [was|did|were].=– Было холодно? – Да.
+– Were they late? – No, they [weren't|didn't|wasn't].=– Они опоздали? – Нет.
+– Did they sleep well? – Yes, they [did|were|slept it].=– Они хорошо спали? – Да.
+Where [were you|was you|did you be] on Monday?=Где вы были в понедельник?
+There [were|was|did] a lot of people on the train yesterday.=Вчера в поезде было много людей.
+What [did|was|were] you say?=Что вы сказали?
+@short-read
+! В рассказе сначала ищи: кто, где и что изменилось. Незнакомое слово часто понятно из соседних.
+One day a letter [came|comes|comed] for Mr Hill, and he opened it.=Однажды мистеру Хиллу пришло письмо, и он его открыл.
+He read it and started [to laugh|laugh|laughed].=Он прочитал его и засмеялся.
+It was raining, so she [took|takes|taked] an umbrella.=Шёл дождь, поэтому она взяла зонт.
+While he was sleeping, somebody [knocked|knocks|was knock] at the door.=Когда он спал, кто-то постучал в дверь.
+She was very surprised [because|so|or] the room was empty.=Она очень удивилась, потому что комната была пустой.
+He looked for his dog all day and [finally|first|usually] found it in the garden.=Он весь день искал собаку и наконец нашёл её в саду.
+Everybody was happy [at the end|on the end|in the ending] of the story.=В конце истории все были счастливы.
+The boy was afraid, so he [ran|run|runned] home.=Мальчик испугался и побежал домой.
+@plan-write
+! Не получается – I'm afraid I can't make it. Другое время – What about seven instead?
+I'd love [to come|come|coming] to your party.=Приду на твой праздник с радостью.
+I'm [afraid|scary|sorry for] I can't make it on Friday.=Боюсь, в пятницу у меня не получится.
+Would you like [to come|coming|come] to dinner on Sunday?=Придёшь к нам на ужин в воскресенье?
+Six is too early for me. What [about|for|with] seven instead?=В шесть для меня рано. Может, в семь?
+Thank you for [inviting|invite|to invite] me!=Спасибо за приглашение!
+Let me [know|knowing|to know] if you can come.=Дай знать, сможешь ли прийти.
+Come [to|on|in] my birthday party on Saturday!=Приходи в субботу ко мне на день рождения!
+I can't come because I'm [working|work|works] that day.=Не смогу прийти, потому что в тот день работаю.
+@forecast
+! О погоде завтра – will be: It will be warm. Сильный дождь – heavy rain, сильный ветер – strong wind.
+It will [be|is|being] warm tomorrow.=Завтра будет тепло.
+There will be [heavy|big|strong] rain in the north.=На севере будет сильный дождь.
+Take your umbrella. It's going to [rain|rains|rainy].=Возьми зонт. Собирается дождь.
+Tonight it will be [windy|wind|the wind] by the sea.=Сегодня ночью у моря будет ветрено.
+It's minus ten today. It's [freezing|warm|cool] outside!=Сегодня минус десять. На улице мороз!
+[In|On|At] the south it will be sunny all day.=На юге весь день будет солнечно.
+The snow will stop [later|late than|latest] this evening.=Снег прекратится позже вечером.
+There won't be [any|some|no] snow this week.=На этой неделе снега не будет.
+@reviews
+! Location – место, где стоит отель. Tiny – очень маленький, friendly staff – приветливые работники.
+Great [location|local|vocation]: the beach is two minutes away!=Отличное место: до пляжа две минуты!
+The room was [tiny|huge|wide]. There was no space for our bags.=Номер был крошечный. Для сумок не было места.
+The staff were friendly [and|but|or] very helpful.=Работники были приветливые и всегда помогали.
+The hotel is near the station, [but|so|because] it's quiet at night.=Отель рядом с вокзалом, но ночью там тихо.
+It was dirty and noisy. We [didn't like|liked|don't like] it at all.=Было грязно и шумно. Нам совсем не понравилось.
+Breakfast was [included in|including|include in] the price.=Завтрак входил в цену.
+The food was the [worst|baddest|most bad] part of our holiday.=Еда была худшей частью нашего отпуска.
+We loved this place and we'll come [back|again back|behind].=Нам здесь очень понравилось, и мы вернёмся.
+@announce
+! Final call – последнее приглашение на посадку. Gate – выход на посадку, platform – платформа.
+This is the final [call|phone|ring] for flight 208.=Заканчивается посадка на рейс 208.
+Please have your passports [ready|already|read].=Пожалуйста, приготовьте паспорта.
+Flight 208 is now boarding [at|on|to] gate seven.=Идёт посадка на рейс 208, выход семь.
+The next train [to|at|on] Oxford leaves from platform four.=Следующий поезд до Оксфорда отправляется с четвёртой платформы.
+Passengers must go to gate nine now. The plane [leaves|left|leaving] in ten minutes.=Пассажиры, пройдите к выходу девять. Самолёт улетает через десять минут.
+Because of the snow, all flights are [late|lately|later than].=Из-за снега все рейсы опаздывают.
+Please don't [leave|live|let] your bags on the seats.=Пожалуйста, не оставляйте сумки на сиденьях.
+[Attention|Intention|Attend], please! The train to York is on platform two.=Внимание! Поезд до Йорка на второй платформе.
+@cafe-hear
+! Мягко о проблеме: I'm afraid…, I think there's a mistake. I didn't order this – это не мой заказ.
+I'm sorry, I [didn't order|not ordered|didn't ordered] this.=Простите, это не мой заказ.
+I think there's a [mistake|wrong|miss] in the bill.=Кажется, в счёте ошибка.
+We booked a table [for|on|to] four at seven o'clock.=Мы забронировали столик на четверых на семь часов.
+My soup is cold. Could you [bring|carry to|drive] me another one, please?=Мой суп холодный. Принесите другой, пожалуйста.
+I don't eat fish. [Is there|Are there|It is] any fish in this salad?=Я не ем рыбу. В этом салате есть рыба?
+We asked for two coffees, but you [brought|bring|bringed] three.=Мы просили два кофе, а вы принесли три.
+I'm really [sorry|sorry you|afraid of]. I'll change it at once.=Мне очень жаль. Сейчас же заменю.
+Excuse me, could we [have|to have|having] the bill, please?=Извините, можно счёт?
+@rev-w
+! Enough стоит после прилагательного: good enough. Советуешь вещь – I recommend it.
+The camera isn't [good enough|enough good|too enough good].=Камера недостаточно хорошая.
+I [recommend|recommend to|am recommend] this app to everybody.=Советую это приложение всем.
+The screen is [too|enough|too much] small for reading.=Экран слишком маленький для чтения.
+It's great [for|to|at] people who travel a lot.=Это отлично для тех, кто много ездит.
+[The quality|Quality|A quality] of this phone is good.=Качество этого телефона хорошее.
+It works well, [but|because|so] it's very expensive.=Работает хорошо, но стоит очень дорого.
+I use it [every day|every days|all the days], in the morning and in the evening.=Я пользуюсь этим каждый день, утром и вечером.
+It's cheap and easy [to use|use|for use it].=Это дёшево и просто в использовании.
+@snd-schwa
+! В a, the, to, than, about и на конце teacher, doctor гласный звучит слабо. Ударный слог – чётко.
+Lions are bigger [than|that|then] cats.=Львы больше кошек.
+Tell me [about|above|a boat] your new job.=Расскажи мне о новой работе.
+She's a [teacher|teach|teaching]. She works in a school.=Она учитель. Она работает в школе.
+This chair is very [comfortable|comfort|comfortably].=Этот стул очень удобный.
+Monkeys like [bananas|banana|a bananas].=Обезьяны любят бананы.
+He's [a|an|–] photographer.=Он фотограф.
+I'd like a glass [of|off|have] water, please.=Стакан воды, пожалуйста.
+My brother is older [than|then|that] me.=Мой брат старше меня.
+@ads-read
+! Bills included – счета входят в цену, deposit – залог, furnished – с мебелью.
+The rent is 600 a month, bills [included|including in|include].=Аренда 600 в месяц вместе со счетами.
+The flat is furnished: there's a [bed and a table|bath but no bed|big empty room] in it.=Квартира с мебелью: в ней есть кровать и стол.
+You pay a [deposit|present|ticket] first and get it back when you leave.=Сначала вы платите залог, а когда съезжаете, получаете его обратно.
+Sorry, no pets: you can't bring your [dog|sofa|friend].=С животными нельзя: собаку привести не получится.
+The station is a five-[minute|minutes|minutes'] walk from the flat.=До станции от квартиры пять минут пешком.
+The flat is [on|in|at] the third floor, and there's no lift.=Квартира на третьем этаже, лифта нет.
+Do you want to live alone or [share|part|divide] a flat with two students?=Ты хочешь жить без соседей или снимать квартиру с двумя студентами?
+This flat is [cheaper|cheap|cheapest] than the one in the centre.=Эта квартира дешевле, чем та, что в центре.
+@rev-a
+! После when и if о будущем – настоящее: when I arrive. Сравниваешь – cheaper than, not as quiet as.
+I'll call you when I [arrive|will arrive|arriving].=Позвоню тебе, когда приеду.
+This flat isn't as quiet [as|than|that] our old one.=В этой квартире не так тихо, как в старой.
+What [were they doing|did they doing|they were doing] at ten last night?=Что они делали вчера в десять вечера?
+If it [snows|will snow|snowing], we won't go by car.=Если пойдёт снег, мы не поедем на машине.
+We [are meeting|meeting|are meet] Tom at six tomorrow.=Завтра в шесть мы встречаемся с Томом.
+It was the [best|better|goodest] week of my life.=Это была лучшая неделя в моей жизни.
+She drives very [carefully|careful|care].=Она водит очень осторожно.
+There's too [much|many|lot of] noise here.=Здесь слишком шумно.
+@snd-ive
+! He's – это he is или he has. Если дальше третья форма, это has: He's eaten = He has eaten.
+He's [eaten|ate|eat] all the cake! There's nothing left.=Он съел весь торт! Ничего не осталось.
+[We've|We're|We] never seen snow.=Мы никогда не видели снега.
+We [haven't|didn't|aren't] finished yet.=Мы ещё не закончили.
+She's [lost|lose|losed] her phone again.=Она опять потеряла телефон.
+Don't worry, [it'll|it|it's] be fine.=Не волнуйся, всё будет хорошо.
+[They've|They're|They] been to India twice.=Они были в Индии два раза.
+He's [reading|read|reads] in his room at the moment.=Он сейчас читает у себя в комнате.
+I'm sorry, I [won't|wasn't|haven't] be there tomorrow.=Извини, завтра меня там не будет.
+@film-w
+! Фильм о чём-то – The film is about. Содержание рассказывают в настоящем времени: He loses his job.
+The film is [about|tells about|for about] two brothers.=Фильм о двух братьях.
+The main [character|hero man|person of] is a young doctor.=Главный герой – молодой врач.
+It's a comedy. We [laughed|cried|slept] a lot, because it's so funny.=Это комедия. Мы много смеялись, потому что она очень смешная.
+In the film a man loses his job and [moves|moved|moving] to a small village.=В фильме мужчина теряет работу и переезжает в деревню.
+The story is a bit [slow|slowly|slowness], but the actors are great.=История немного медленная, но актёры отличные.
+It's one of the best films [I've ever seen|I ever see|I've never seen].=Это один из лучших фильмов в моей жизни.
+If you like old music, you'll [love|loved|to love] this film.=Если ты любишь старую музыку, тебе понравится этот фильм.
+The film is [set|sat|put on] in Rome in 1950.=Действие фильма происходит в Риме в 1950 году.
+@pharm
+! Twice a day – два раза в день, after meals – после еды. Prescription – рецепт врача.
+Take one tablet [twice|two|two times in] a day.=По одной таблетке два раза в день.
+Take it after [meals|meal|the eat], not before.=Принимайте после еды, а не до.
+You can't buy it without a [prescription|recipe|receipt] from your doctor.=Без рецепта врача это не купить.
+Don't [drive|sleep|rest] after this tablet: you will feel sleepy.=После этой таблетки не садитесь за руль: захочется спать.
+I have a cough. Do you have anything [for|from|against of] it?=У меня кашель. Есть что-нибудь от него?
+Keep it in a cool place, for example, in the [fridge|oven|sun].=Храните в прохладном месте, например, в холодильнике.
+– How [often|much|long ago] do I take it? – Three times a day.=– Как часто это принимать? – Три раза в день.
+Are you allergic [to|on|for] any medicine?=У вас есть аллергия на лекарства?
+@life-hear
+! Has lived – живёт до сих пор. Since – с какого момента, for – сколько времени.
+She has taught here [since|for|from] 2015.=Она преподаёт здесь с 2015 года.
+They've lived in this house [for|since|during] ten years.=Они живут в этом доме десять лет.
+He [moved|has moved|moves] to London in 2010.=Он переехал в Лондон в 2010 году.
+How long [have you known|do you know|are you knowing] each other?=Сколько лет вы знакомы?
+We got [married|marry|to marry] three years ago.=Мы поженились три года назад.
+I've had this dog since I [was|am|have been] ten.=Эта собака у меня с десяти лет.
+He left school and [started|starts|has start] work the next week.=Он окончил школу и через неделю начал работать.
+She has been a nurse [all her life|yesterday|last year].=Она всю жизнь работает медсестрой.
+@rev-p
+! Есть yesterday, ago, last – Past Simple. Just, yet, ever, never и срок до сих пор – Present Perfect.
+She [came|has come|comes] back yesterday.=Она вернулась вчера.
+We've [just|ago|yesterday] seen Kate in the street.=Мы только что видели Кейт на улице.
+Have you done your homework [yet|just|ago]?=Домашнее задание уже готово?
+I've [never|ever|yet] tried Indian food. Is it good?=Индийская еда для меня новая. Она вкусная?
+When [did they arrive|have they arrived|they arrived]?=Когда они приехали?
+We [have known|know|are knowing] each other for ten years.=Мы знакомы десять лет.
+They [bought|have bought|buy] this house in 2001.=Они купили этот дом в 2001 году.
+He has already [gone|went|go] to bed.=Он уже лёг спать.
+@rules-read
+! Must not – нельзя, don't have to – не обязательно. In advance – заранее, up to – не больше.
+You must not [smoke|to smoke|smoking] in the building.=В здании нельзя курить.
+Guests [must|must to|are must] leave before eleven.=Гости должны уйти до одиннадцати.
+Children under twelve are not [allowed|allow|allowing] in the pool alone.=Детям до двенадцати лет нельзя в бассейн без взрослых.
+You can stay for up [to|for|at] three days.=Можно остаться не больше чем на три дня.
+Please book the room in [advance|before|early], not on the same day.=Комнату бронируйте заранее, а не в тот же день.
+Office workers must [wear|dress|wearing] a badge on their jacket.=Сотрудники офиса должны носить бейдж на пиджаке.
+On Fridays you [don't have to|mustn't|haven't to] wear a suit, but you can.=По пятницам костюм не обязателен, но можно.
+Turn [off|of|out from] the lights when you leave.=Уходя, выключайте свет.
+@advice-w
+! Мягкий совет: Why don't you…?, You should…, Try not to… После should глагол без to.
+I'm sorry [to hear|hear|hearing] that.=Мне очень жаль.
+Why don't you [talk|to talk|talking] to her?=Может, поговоришь с ней?
+You should [get|to get|getting] more sleep.=Тебе надо больше спать.
+Try [not to|to don't|don't] worry.=Постарайся не волноваться.
+You [shouldn't|don't should|not should] work so late.=Не стоит работать так поздно.
+I really [understand|very understand|am understand] how you feel.=Я очень хорошо понимаю, что ты чувствуешь.
+I hope you [feel|feeling|to feel] better soon.=Надеюсь, скоро тебе станет лучше.
+You [could|could to|are could] try yoga. It helps me a lot.=Можно попробовать йогу. Мне она очень помогает.
+@jobad
+! Full-time – полный день, part-time – неполный. Опыт – experience без a и без -s.
+You need two years' [experience|experiences|expert].=Нужен опыт работы два года.
+It's a [part-time|full-time|long-time] job: only fifteen hours a week.=Это работа на неполный день: всего пятнадцать часов в неделю.
+The [salary|bill|price] is 2,000 euros a month.=Зарплата – 2000 евро в месяц.
+Please apply [by|until|to] 5 May.=Подайте заявку до 5 мая.
+To apply [for|on|at] this job, send us your CV.=Чтобы откликнуться на эту вакансию, пришлите нам резюме.
+We are [looking for|looking at|searching of] a driver.=Мы ищем водителя.
+You must [speak|to speak|speaking] two languages.=Нужно говорить на двух языках.
+You don't have to work at weekends. Saturday and Sunday are [free|busy|full].=По выходным работать не нужно. Суббота и воскресенье свободны.
+@museum
+! Из чего видно – made of gold. Век – in the nineteenth century. Кто сделал – by: painted by.
+This ring was made [of|by|for] gold.=Это кольцо сделано из золота.
+It was painted [by|from|of] a young artist.=Это нарисовал молодой художник.
+The castle was built in the [nineteenth|nineteen|ninety] century.=Замок построили в девятнадцатом веке.
+These statues [were|was|did] found in the sea.=Эти статуи нашли в море.
+The museum is [visited|visiting|visit] by thousands of people every year.=Каждый год в музей приходят тысячи людей.
+This is the crown that the king [wore|weared|wear] in 1702.=Это корона, которую король носил в 1702 году.
+Please don't [touch|touching|to touch] the paintings.=Пожалуйста, не трогайте картины.
+It's the [oldest|most old|older] book in the museum.=Это самая старая книга в музее.
+@desc-w
+! Материал стоит прямо перед предметом: a leather bag. Порядок: какой, размер, цвет, материал.
+It's a [leather bag|bag leather|bag from leather].=Это кожаная сумка.
+I've lost a [small black|black small|small and black the] umbrella.=У меня пропал маленький чёрный зонт.
+It's the bike [that|who|what] my brother bought two years ago.=Это велосипед, который мой брат купил два года назад.
+The bag is [in|on|at] good condition.=Сумка в хорошем состоянии.
+It's made [of|by|with a] wood.=Это сделано из дерева.
+It's almost [new|newly|news]: I've used it only twice.=Он почти новый: использован всего два раза.
+The [price|cost of|money] is 20 euros.=Цена – 20 евро.
+If you find my keys, please [call|calling|to call] me.=Если найдёте мои ключи, позвоните мне.
+@snd-link
+! Согласный в конце сливается с гласным в начале: turn it off звучит как одно слово. It и them стоят внутри.
+The TV is too loud. Turn [it off|off it|of it], please.=Телевизор слишком громкий. Выключи его, пожалуйста.
+When do they usually wake [up|on|of]?=Когда они обычно просыпаются?
+Would you like [an apple|a napple|an apples]?=Хочешь яблоко?
+Your coat is on the floor. Pick [it up|up it|it on], please.=Твоё пальто на полу. Подними его, пожалуйста.
+It's hot in here. Take your jacket [off|of|on].=Здесь жарко. Сними куртку.
+Come [over here|over to here at|here over].=Иди сюда.
+We ran [out of|out|off of] milk, so I went to the shop.=У нас кончилось молоко, поэтому мне пришлось идти в магазин.
+I don't know this word. I'll look [it up|up it|it at] in the dictionary.=Я не знаю этого слова. Посмотрю его в словаре.
+@old-read
+! О том, как было раньше: used to и глагол. Руками – by hand.
+People [used to|use to|were used] wash clothes by hand.=Раньше люди стирали одежду руками.
+There [weren't|wasn't|didn't] any phones in 1800.=В 1800 году не было телефонов.
+Letters [were|was|did] written by hand.=Письма писали от руки.
+A hundred years [ago|before|last], most families were very big.=Сто лет назад большинство семей были очень большими.
+Children [had to|have to|must to] work in those days.=В те времена детям приходилось работать.
+People [didn't use to|not used to|don't used to] travel by plane in 1850.=В 1850 году люди не летали на самолётах.
+Life was [harder|more hard|hardest] than it is now.=Жизнь была труднее, чем сейчас.
+They cooked on a fire because there [was|were|had] no electricity.=Они готовили на огне, потому что не было электричества.
+@rev-c
+! Нельзя – mustn't, не обязательно – don't have to. Построен – was built, раньше было – used to be.
+This factory was [built|builded|build] in 1910.=Эту фабрику построили в 1910 году.
+There [used to be|used be|use to be] a big park here.=Раньше здесь был большой парк.
+You [mustn't|don't have to|haven't] park here. It's not allowed.=Здесь нельзя парковаться. Это запрещено.
+Tomorrow is a holiday. You [don't have to|mustn't|haven't to] get up early.=Завтра выходной. Рано вставать не нужно.
+The woman [who|which|what] works here is very kind.=Женщина, которая здесь работает, очень добрая.
+I enjoy [walking|to walk|walk] in the old town.=Мне нравится гулять по старому городу.
+We decided [to stay|staying|stay] one more day.=Мы решили остаться ещё на день.
+This is the theatre [that|who|where] we visited last week.=Это театр, в который мы ходили на прошлой неделе.
+@voice
+! Кто-то просит: He wants you to call him. До шести – before six, к шести – by six.
+He wants [you to call|that you call|you call] him back.=Он просит тебя перезвонить.
+Please leave a [message|massage|letter in] after the tone.=Оставьте сообщение после сигнала.
+Can you call me [back|again to|behind]? My number is 555 0142.=Перезвонишь мне? Мой номер 555 0142.
+She [asked|said|told to] me to buy some bread.=Она попросила меня купить хлеба.
+Hi, it's Tom. I'm calling [about|for about|of] the party.=Привет, это Том. Я звоню насчёт вечеринки.
+The shop closes at six, so come [before|after|since] six.=Магазин закрывается в шесть, так что приходи до шести.
+She said she [would|will to|is] be late.=Она сказала, что опоздает.
+[Tell|Say|Speak] him that I called, please.=Скажи ему, пожалуйста, что был мой звонок.
+@long-read
+! Читай дальше, даже если слово незнакомо. Не мог остановиться – couldn't stop reading.
+The book was so good that she couldn't stop [reading|to read|read].=Книга была такая хорошая, что она не могла оторваться.
+She closed the door, sat down and [began|begins|begun] to cry.=Она закрыла дверь, села и заплакала.
+He was walking home when he [heard|hears|was hear] a strange noise.=Он шёл домой, когда услышал странный шум.
+Nobody [knew|didn't know|know] who the old woman was.=Никто не знал, кто эта старая женщина.
+The house was empty. Nobody [lived|live|living] there.=Дом был пустой. Там никто не жил.
+There was a key on the table, but it wasn't [hers|her|she].=На столе лежал ключ, но не её.
+He [promised|promise|promising] to come back, and he did.=Он обещал вернуться и вернулся.
+I've read half [of|from|off] the book, and I love it.=Половина книги уже позади, и она мне очень нравится.
+@dialog2
+! I see what you mean, but… – вежливое несогласие. I don't agree, без am.
+[They don't agree|They're not agree|They not agree] about the money.=Они не согласны друг с другом насчёт денег.
+I see what you [mean|means|meaning], but it's too expensive.=Понимаю, о чём ты, но это слишком дорого.
+You're [right|have right|the right]. Let's stay at home.=Вы правы. Давайте останемся дома.
+In my [opinion|think|mind of], the book is better than the film.=По-моему, книга лучше фильма.
+– I don't like this film. – [Neither do I|So do I|Neither I do]. It's boring.=– Мне не нравится этот фильм. – Мне тоже. Он скучный.
+I'd rather [stay|to stay|staying] at home tonight.=Лучше сегодня остаться дома.
+OK, I've [changed|change|changing] my mind. Let's go!=Ладно, решение другое. Пойдём!
+It [depends on|depends from|is depend on] the price.=Это зависит от цены.
+@story-w
+! Держи порядок: one day, while, suddenly, finally. Фон – was raining, событие – opened.
+[One day|In one day|On one days], a boy found an old map.=Однажды мальчик нашёл старую карту.
+It [was raining|rains|has rained], and the streets were empty.=Шёл дождь, и улицы были пустыми.
+[Suddenly|Usually|Always], the door opened, and a man came in.=Вдруг дверь открылась, и вошёл мужчина.
+[While|During|For] she was cooking, the lights went out.=Пока она готовила, погас свет.
+He looked everywhere, but he [couldn't|can't|didn't could] find the key.=Он искал везде, но не мог найти ключ.
+They were cold and hungry, [so|because|but not] they went back to the car.=Они замёрзли и хотели есть, поэтому вернулись к машине.
+[Finally|First|Yesterday it], after three hours, they saw a light.=Наконец через три часа они увидели свет.
+She thanked the man and [gave him|gave to him|give him] some money.=Она поблагодарила мужчину и дала ему денег.
+@rev-d
+! Повтори своё слабое место вслух в трёх новых предложениях о своей жизни.
+Let's go [over|under|out] this rule one more time.=Давай пройдёмся по этому правилу ещё раз.
+She's looking forward to [going|go|went] home.=Ей не терпится домой.
+He asked me where [I lived|did I live|do I live].=Он спросил, где я живу.
+My sister is good [at|in|on] maths.=Моя сестра хорошо знает математику.
+There isn't [enough|too|many] milk for everybody.=Молока на всех не хватит.
+She [told|said|spoke] us that she was tired.=Она сказала нам, что устала.
+We've been friends [since|for|from] school.=Мы дружим со школы.
+Put your shoes [on|off to|at] and let's go out.=Обувайся, и пойдём на улицу.
+@talk-a2
+! Отвечай с причиной: because, so, but. Нужно время – Let me think.
+Let me [think|to think|thinking] for a moment.=Дай мне минуту подумать.
+Can I [tell|say|speak] you a story?=Можно рассказать тебе историю?
+In the first picture people are working, [but|because|so] in the second they're on holiday.=На первой картинке люди работают, а на второй отдыхают.
+Have you ever [lived|live|living] in another country?=Вы когда-нибудь жили в другой стране?
+– What would you like to change? – [I'd like|I'd liking|I'm like] to have more free time.=– Что тебе хотелось бы изменить? – Хочу больше свободного времени.
+I love my job [because|because of|so] I meet new people every day.=Я люблю свою работу, потому что каждый день вижу новых людей.
+The [best|better|goodest] trip of my life was to Iceland.=Лучшая поездка в моей жизни была в Исландию.
+Sorry, could you say that [again|back|other time]?=Извините, повторите ещё раз.
+`);

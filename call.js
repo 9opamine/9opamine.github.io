@@ -174,7 +174,7 @@ const Caps = {
 };
 // The student can ask for the words after the phrase, or for none at all (settings): soft strips stand in their place then, light up with the
 // voice, and a tap shows the line. e: a line of the talk; t: the turn it is, or was, said in
-const hushed = (e, t = e.turn) => !(e.open || t && t.open) && (wayOf('cap') === 0 || wayOf('cap') === 2 && !!t && !t.done);
+const hushed = (e, t = e.turn) => Acts.mute(S.L, e, t) > 1 || !(e.open || t && t.open) && (!!Acts.mute(S.L, e, t) || wayOf('cap') === 0 || wayOf('cap') === 2 && !!t && !t.done);
 const strips = x => esc(x).split(/\s+/).map(w => `<span class="w on">${w}</span>`).join(' ');
 function unhush(el) {
   const L = S.L, p = el.matches('[data-id]') ? el : el.querySelector('[data-id]'), e = L && p && L.log.find(x => x.id === p.dataset.id), t = e ? e.turn : L && L.turn;
@@ -322,7 +322,7 @@ const paintStatus = () => paintHint();
 
 // ---------- the board: the card the teacher speaks about ----------
 const CARD_KIND = { map: 'План урока', ink: 'Рисунок', theory: 'Теория', rule: 'Правило', table: 'Таблица', words: 'Слова', fix: 'Исправление', fixes: 'Разбор ошибок', level: 'Уровень', goal: 'Цель', role: 'Диалог', talk: 'Разговор', sum: 'Итоги', scene: 'Сценка' };
-const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', turn: 'Перестрой фразу', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
+const TASK_KIND = { choose: 'Выбери', pick: 'Верных ответов несколько', fill: 'Вставь слово', translate: 'Переведи', fix: 'Найди ошибку', order: 'Собери фразу', heard: 'На слух', ask: 'Ответь своими словами', dictate: 'Диктант', turn: 'Перестрой фразу', answer: 'Ответь', write: 'Письменно', draw: 'Нарисуй' };
 const tabName = it => it.k === 'task' ? 'Задание' : it.k === 'theory' ? `Теория, часть ${it.part}` : it.k === 'q' ? 'Тест' : it.own ? 'Об уроке' : CARD_KIND[it.k] || 'Карточка';
 // "Past Simple: irregular verbs" -> the name, the rest quieter under it
 // a word between two stars is the one that matters: the model writes so everywhere, the board marks it in sentences only
@@ -352,6 +352,8 @@ const kickOf = it => {
   const old = it.review ? 'Повторим' : it.mix ? 'Из\u00a0прошлых тем' : '', what = it.kind === 'choose' || it.kind === 'fill' ? '' : it.kick || TASK_KIND[it.kind] || '';
   return old && what ? `${old}: ${lowFirst(what)}` : old || what;
 };
+// A text to work with: h a heading, m a paragraph, who stands before it, ru its translation, which opens by a touch
+const textHTML = T => `<div class="tk-t">${T.map(x => x.h ? `<h4 lang="en">${esc(x.h)}</h4>` : `<p>${x.who ? `<b>${esc(x.who)}</b> ` : ''}${esc(x.m)}</p>`).join('')}${T.some(x => x.ru) ? `<details><summary>Перевод</summary>${T.filter(x => x.ru).map(x => `<p>${txt(x.ru)}</p>`).join('')}</details>` : ''}</div>`;
 function boardHTML(it, copy) {
   const s = isTask(it) ? vis(it) : it, fin = s.state === 'ok' || s.state === 'bad', kick = kickOf(it), head = kick ? `<p class="kick">${kick}</p>` : '';
   switch (it.k) {
@@ -377,7 +379,7 @@ function boardHTML(it, copy) {
     case 'fixes': return rowsHTML(it.list.slice(-4).map(m => [`<s>${esc(m.said)}</s>`, esc(m.correct)]), ' ax');
     case 'goal': return `<p class="can big">${txt(it.goal)}</p>`;
     case 'role': return `<p class="can big">${txt(it.scene)}</p>${it.start ? `<p class="ex">«${txt(it.start)}»</p>` : ''}${it.phrases.length ? `<ul class="ls">${it.phrases.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
-    case 'talk': return `<p class="can big">${txt(it.title)}</p><p class="can">${txt(it.x)}</p>${it.en.length ? `<ul class="ls tk-s">${it.en.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+    case 'talk': return `<p class="can big">${txt(it.title)}</p><p class="can">${txt(it.x)}</p>${it.text ? textHTML(it.text) : ''}${it.en.length ? `<ul class="ls tk-s">${it.en.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
     case 'sum': {
       const L = S.L;
       if (!L) return '';
@@ -426,7 +428,7 @@ function paintBoard() {
   $('#board').inert = !it;
   paintDots(L, it);
   paintStages();
-  pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || it.k === 'map' || it.k === 'talk' || it.k === 'ink' || !!it.own;
+  pin.hidden = !it || isTask(it) || it.k === 'sum' || it.k === 'level' || it.k === 'goal' || it.k === 'map' || it.k === 'talk' && !it.text || it.k === 'ink' || !!it.own;
   $('#b-play').hidden = !it || it.k !== 'theory' || !it.f || calmMotion();
   if (it) { const on = L.wins.some(w => sameIt(w.it, it)); pin.dataset.v = String(it.uid); pin.setAttribute('aria-pressed', String(on)); pin.title = on ? 'Открепить' : 'Закрепить, чтобы оставалось на виду'; pin.setAttribute('aria-label', pin.title); }
   const html = it ? boardHTML(it) : '';
@@ -461,7 +463,7 @@ function paintBoard() {
     }
   }
   // a task to write brings the field with it, and the field leaves with the task
-  const own = !!it && it.kind === 'write' && !answered(it) && !it.said;
+  const own = !!it && (it.kind === 'write' || it.kind === 'dictate') && !answered(it) && !it.said;
   if (own && !it.field && !PREVIEW) { it.field = true; if (!typeOn()) openType('', 'say', { auto: true, quiet: true }); }
   else if (!own && L.typeOnce && !L.text && L.typing === 'say' && typeOn() && !$('#c-text').value.trim()) closeType();
   paintWins();
