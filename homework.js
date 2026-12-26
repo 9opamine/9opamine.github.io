@@ -470,10 +470,10 @@ PAPER.text = {
   title: P => { const d = P.o.rep.hwk.text; return [d.topic, `От\u00a0${d.min} ${nWord(d.min, 'слова', 'слов', 'слов')}`]; },
   write(P, d, st) {
     const plan = d.plan.length ? d.plan.join('\n') : 'Начни с первой мысли';
-    P.w.innerHTML = `<div class="hq ht" data-st="write"><label class="ht-f"><span class="vh">Твой текст</span><textarea maxlength="1500" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="${esc(plan)}"></textarea></label><div class="ht-b">${d.use.length ? `<p class="ht-u" aria-label="Слова, которые стоит использовать">${d.use.map(x => `<span lang="en" data-w="${esc(x)}">${esc(x)}${TICK}</span>`).join('')}</p>` : ''}<p class="ht-n" role="status"></p></div></div>`;
+    P.w.innerHTML = `<div class="hq ht" data-st="write"><label class="ht-f"><span class="vh">Твой текст</span><textarea maxlength="1500" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="${esc(plan)}"></textarea></label><div class="ht-b">${d.use.length ? `<p class="ht-w" id="ht-w">Используй эти слова, чтобы закрепить урок</p><p class="ht-u" aria-labelledby="ht-w">${d.use.map(x => `<span lang="en" data-w="${esc(x)}">${esc(x)}${TICK}</span>`).join('')}</p>` : ''}<p class="ht-n" role="status"></p></div></div>`;
     const t = $('textarea', P.w), n = $('.ht-n', P.w);
     t.value = st.x || '';
-    const see = () => { const k = nWords(t.value), ok = k >= d.min; P.okNow = ok; P.part = Math.min(1, k / d.min) * 0.8; n.textContent = !k ? '' : ok ? `${k} ${nWord(k, 'слово', 'слова', 'слов')}` : `${k} из\u00a0${d.min} слов`; for (const x of P.w.querySelectorAll('.ht-u span')) x.classList.toggle('ok', usedWord(t.value, x.dataset.w)); P.paint(); };
+    const see = () => { const k = nWords(t.value), ok = k >= d.min; P.okNow = ok; P.part = Math.min(1, k / d.min) * 0.8; n.textContent = ok ? `${k} ${nWord(k, 'слово', 'слова', 'слов')}` : `${k} из\u00a0${d.min} слов`; for (const x of P.w.querySelectorAll('.ht-u span')) x.classList.toggle('ok', usedWord(t.value, x.dataset.w)); P.paint(); };
     const keep = () => { clearTimeout(this.t); const r = P.o.rep; st.x = t.value.trim().slice(0, 1500); r.hw = st.x; sumWork(r); save(); };
     t.addEventListener('input', () => { see(); clearTimeout(this.t); this.t = setTimeout(keep, 500); });
     t.addEventListener('blur', keep);

@@ -418,14 +418,18 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .ht textarea{display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;outline:0;resize:none;background:none;font:inherit;font-size:21px;line-height:1.5;font-weight:460;letter-spacing:-.03em;color:var(--ink);caret-color:rgb(var(--ac));-webkit-appearance:none;appearance:none;scrollbar-width:none}
 .ht textarea::placeholder{color:rgb(from var(--ink) r g b/.32);opacity:1}
 .ht[data-st=wait] textarea{color:rgb(from var(--ink) r g b/.4);transition:color .4s}
-.ht-b{display:flex;align-items:end;justify-content:space-between;gap:14px;padding-top:12px}
-.ht-u{--g:6px;margin:0 0 calc(-1*var(--g));line-height:0;text-wrap:balance}
+/* the words of the lesson stand in the middle, with what they are for above them and the count of words below */
+.ht-b{display:grid;justify-items:center;padding-top:12px;text-align:center}
+.ht-w{margin:0 0 11px;font-size:15px;line-height:1.35;letter-spacing:-.015em;color:rgb(from var(--ink) r g b/.68);text-wrap:balance}
+.ht-u{--g:6px;max-width:100%;margin:0 calc(-1*var(--g)) calc(-1*var(--g)) 0;line-height:0;text-wrap:balance}
 .ht-u>span{line-height:1.2;vertical-align:top;margin:0 var(--g) var(--g) 0}
 .ht-u span{display:inline-flex;align-items:center;gap:0;height:34px;padding:0 13px;border-radius:17px;background:var(--fc);box-shadow:var(--sw);font-size:16px;letter-spacing:-.025em;transition:background-color .3s,color .3s}
 .ht-u .tick{width:0;height:16px;transition:width .35s var(--ease),stroke-dashoffset .45s .1s cubic-bezier(.5,0,.2,1)}
 .ht-u .ok{color:var(--yes);background:rgb(from var(--yes) r g b/.13)}
-.ht-u .ok .tick{width:20px;padding-left:4px}
-.ht-n{flex:none;min-height:34px;line-height:34px;font-size:15.5px;font-variant-numeric:tabular-nums;color:rgb(from var(--ink) r g b/.55);white-space:nowrap}
+.ht-u .ok .tick{width:20px;padding-left:4px;stroke-dashoffset:0}
+.ht-n{min-height:20px;margin-top:11px;line-height:20px;font-size:14.5px;font-variant-numeric:tabular-nums;color:rgb(from var(--ink) r g b/.55);white-space:nowrap}
+/* over the keyboard there is room for one row */
+.hw[data-kb] .ht-b{grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:center;column-gap:14px}.hw[data-kb] .ht-b>:only-child{grid-column:1/-1;justify-self:end}.hw[data-kb] .ht-w{display:none}.hw[data-kb] .ht-u{margin-right:0}.hw[data-kb] .ht-n{margin-top:0}.hw[data-kb] .ht-u .ok .tick{width:0;padding:0}.hw[data-kb] .ht-u span{padding:0 10px}.hw[data-kb] .ht-u{--g:5px}
 .hw[data-kb] .ht-u{white-space:nowrap;text-wrap:nowrap;overflow:auto hidden;scrollbar-width:none}
 .ht-r{font-size:21px;line-height:1.62;font-weight:460;letter-spacing:-.03em;text-wrap:pretty}
 .ht-r .hf-w{margin:0 -.06em}
@@ -630,9 +634,10 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hq-y>p{font-size:calc(28*var(--u))}
 .ht textarea{font-size:calc(25*var(--u))}
 .ht-b{padding-top:calc(14*var(--u))}
+.ht-w{margin-bottom:calc(12*var(--u));font-size:calc(17*var(--u))}
 .ht-u{--g:calc(7*var(--u))}
 .ht-u span{height:calc(38*var(--u));padding:0 calc(16*var(--u));border-radius:calc(19*var(--u));font-size:calc(17*var(--u))}
-.ht-n{min-height:calc(38*var(--u));line-height:calc(38*var(--u));font-size:calc(17*var(--u))}
+.ht-n{min-height:calc(22*var(--u));margin-top:calc(13*var(--u));line-height:calc(22*var(--u));font-size:calc(16*var(--u))}
 .ht-r{font-size:calc(25*var(--u))}
 .ht-e{margin-top:calc(24*var(--u));font-size:calc(17.5*var(--u))}
 .ht-e>p:first-child{padding-top:calc(16*var(--u))}.ht-e>p:last-child{padding-bottom:calc(17*var(--u))}.ht-e>p{padding-inline:calc(22*var(--u))}.ht-ew+p{padding-top:calc(3*var(--u))}
