@@ -15,7 +15,7 @@ const hist = (at, k) => ({ at, key: 'A2.past', title: 'Past Simple', level: 'A2'
     p.on('pageerror', e => errs.push(tag + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|GPU/.test(m.text())) errs.push(tag + ': ' + m.text().slice(0, 300)); });
     await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, ...ST, ...(state === 'b2' ? { level: 'B2' } : {}) }));
     if (E.DAY) await p.addInitScript(n => { const D = Date, d = n * 864e5; window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + d); } static now() { return D.now() + d; } }; }, +E.DAY);
-    await p.goto('https://9opamine.github.io/');
+    await p.goto('https://9opamine.github.io/#today');
     await p.waitForSelector('.cab.gl', { timeout: 9000 }).catch(() => errs.push(tag + ': no light'));
     await sleep(200);
     await p.evaluate(`${J}; { const st = '${state}', H = ${hist.toString()}, KEYS = ${JSON.stringify(KEYS)}; const j = journal(Date.now(), topicOf);

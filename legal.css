@@ -36,10 +36,12 @@ box-shadow:0 0 0 100vmax var(--gd)}
 
 /* the answers */
 .lg-r{margin-top:var(--gp);padding:30px var(--pad) 26px;border-radius:var(--rad);background:var(--k1);outline:0}
-.lg-d{display:grid;gap:28px}
-.lg-d dt{margin-bottom:7px;font-size:14.5px;line-height:1.3;letter-spacing:-.012em;color:var(--ink3)}
+.lg-d{display:grid;gap:22px}
+/* what it is about stands in one line of its own, the text under it is even: nothing in it is put forward */
+.lg-d>div+div{padding-top:22px;border-top:1px solid rgb(from var(--ink) r g b/.1)}
+.lg-d dt{margin-bottom:8px;font-size:20px;line-height:1.25;font-weight:520;letter-spacing:-.035em;white-space:nowrap;color:var(--ink)}
+.lg-d dd p+p{margin-top:.6em}
 .lg-d dd{font-size:17px;line-height:1.46;letter-spacing:-.019em;color:var(--ink2);text-wrap:pretty}
-.lg-d dd>b{font-weight:500;color:var(--ink)}
 .lg-d a{color:var(--ink);font-weight:480;text-decoration:none;white-space:nowrap}
 .lg-d a svg{display:inline-block;width:.86em;height:.86em;margin-left:.2em;vertical-align:-.08em;transform:rotate(-45deg)}
 .lg-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
@@ -79,11 +81,11 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg-w{height:min(100%,150px)}
 .lg-r{padding:46px var(--pad) 40px}
 .lg-d{gap:34px}
-.lg-d>div{display:grid;grid-template-columns:168px minmax(0,1fr)}
-.lg-d dt{margin:0;font-size:18px;line-height:1.5}
+.lg-d>div{display:grid;grid-template-columns:232px minmax(0,1fr)}
+.lg-d dt{margin:0;font-size:19px;line-height:1.42}
 .lg-d dd{font-size:18px;line-height:1.5}
 .lg-n b{font-size:52px}
-.lg-f{margin:36px 0 0 168px}
+.lg-f{margin:36px 0 0 232px}
 }
 /* two panels side by side, only the answers move: a computer, and a phone on its side */
 @media (min-width:900px) and (min-height:520px),(min-width:560px) and (max-height:519px){
@@ -103,7 +105,7 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg-f{margin-left:var(--dt)}
 }
 @media (min-width:900px) and (min-height:520px){
-.lg{--u:clamp(.9px,min(100vw/1440,100vh/860),1.9px);--m:calc(12*var(--u));--gp:calc(10*var(--u));--rad:calc(44*var(--u));--pad:calc(46*var(--u));--bt:calc(24*var(--u));--dt:calc(168*var(--u));padding:var(--m)}
+.lg{--u:clamp(.9px,min(100vw/1440,100vh/860),1.9px);--m:calc(12*var(--u));--gp:calc(10*var(--u));--rad:calc(44*var(--u));--pad:calc(46*var(--u));--bt:calc(24*var(--u));--dt:calc(222*var(--u));padding:var(--m)}
 .lg-l{padding:calc(110*var(--u)) 0 calc(64*var(--u))}
 .lg-q .en-a{margin-top:calc(14*var(--u))}
 .lg-w{height:min(100%,calc(170*var(--u)))}
@@ -119,7 +121,7 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg[data-k=contact] .lg-r{padding:calc(36*var(--u)) var(--pad) var(--pad)}
 .lg-r{padding:calc(36*var(--u)) var(--pad) calc(36*var(--u))}
 .lg-d{gap:calc(25*var(--u))}
-.lg-d :is(dt,dd){font-size:calc(17.5*var(--u));line-height:1.5}
+.lg-d :is(dt,dd){font-size:calc(17.5*var(--u));line-height:1.5}.lg-d>div+div{padding-top:calc(25*var(--u))}
 .lg-d dd{max-width:calc(640*var(--u))}
 .lg-n{gap:calc(20*var(--u))}
 .lg-n b{font-size:calc(46*var(--u))}
@@ -129,7 +131,7 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg-f{margin-top:calc(32*var(--u))}
 }
 @media (min-width:560px) and (max-height:519px){
-.lg{--m:8px;--gp:8px;--rad:32px;--pad:22px;--bt:8px;--dt:118px;--u:.62px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
+.lg{--m:8px;--gp:8px;--rad:32px;--pad:22px;--bt:8px;--dt:0px;--u:.62px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
 .lg-l{padding:54px 0 20px}
 .lg-q .en-a{margin-top:6px;font-size:14.5px}
 .lg-w path{stroke-width:3px}
@@ -153,7 +155,7 @@ box-shadow:0 0 0 100vmax var(--gd)}
 .lg-t>.thb{margin-right:8px}
 .lg-r{padding:20px var(--pad) 20px;--fd:18px}
 .lg-d{gap:20px}
-.lg-d dt{font-size:14.5px;line-height:1.5}
+.lg-d>div{grid-template-columns:minmax(0,1fr)}.lg-d>div+div{padding-top:20px}.lg-d dt{margin-bottom:6px;font-size:17px;line-height:1.3}
 .lg-d dd{font-size:15px;line-height:1.45}
 .lg-n{gap:12px}
 .lg-n b{font-size:32px}

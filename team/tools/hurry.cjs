@@ -4,7 +4,7 @@ const { open, sleep } = require('./mock.cjs');
   const [size, th, ...how] = process.argv.slice(2), m = /^(\d+)x(\d+)(t?)$/.exec(size), w = +m[1], h = +m[2], touch = !!m[3];
   const { b, p, errs } = await open({ w, h, touch, dark: th === 'dark', calm: how.includes('calm'), once: true, guest: true, store: { theme: th }, api: r => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }) });
   if (how.includes('nogl')) await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
-  await p.goto('https://9opamine.github.io/'); await sleep(400);
+  await p.goto('https://9opamine.github.io/#today'); await sleep(400);
   await p.evaluate(async () => { S.name = 'Назар'; await loadEnter(); Acc.took = async () => {}; Enter.open(() => Enter.meet()); });
   await p.waitForFunction(() => document.querySelector('.ent') && document.querySelector('.ent').dataset.f, null, { timeout: 12000 });
   let seed = Number(process.env.SEED || 7); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

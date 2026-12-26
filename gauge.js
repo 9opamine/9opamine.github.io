@@ -127,7 +127,7 @@ const Gauge = {
     // no way to go along, so no line
     $('.gz').classList.add('gz-from0');
     const see = S.gauge ? ['К\u00a0результату', 'gz-last'] : ['К\u00a0плану', 'gz-plan'];
-    this.big(r.err === 'pay' ? { h: 'Повторный тест|откроется с\u00a0уроками', a: 'Он доступен, пока на\u00a0счету есть уроки или оплачена подписка', show: 'none', b: [see] }
+    this.big(r.err === 'pay' ? { h: 'Повторный тест|откроется с\u00a0уроками', a: 'Он доступен, пока на\u00a0счету есть уроки', show: 'none', b: [see] }
       : { h: `Новый тест|с\u00a0${gaugeRest(r.at)}`, a: 'Уровень меняется не\u00a0за\u00a0неделю, поэтому между тестами проходит месяц', show: 'none', b: [see] });
   },
   async begin(zero) {

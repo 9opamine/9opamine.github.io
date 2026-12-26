@@ -9,7 +9,7 @@ const [, , out, size, th, ways, times = '0,90,180,270,380,520,760'] = process.ar
     const [from, to] = way.split('>'), ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, colorScheme: th, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(way + ' ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|GPU/.test(m.text())) errs.push(way + ' ' + m.text().slice(0, 200)); });
     await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, ...ST[process.env.ST || 'WITH'] }));
-    await p.goto('https://9opamine.github.io/'); await p.waitForSelector('.cab.gl', { timeout: 15000 });
+    await p.goto('https://9opamine.github.io/#today'); await p.waitForSelector('.cab.gl', { timeout: 15000 });
     if (!process.env.PLAIN) await p.evaluate(`${J}; { const j = journal(Date.now(), topicOf); S.past = j.past; S.days = j.days; if (j.dict) S.dict = j.dict; save(); }`);
     const go = s => { if (s[0] === '!') return `document.querySelector(${JSON.stringify(s.slice(1))}).click()`; const [a, c = ''] = s.split('/'); return `Cab.open('${a}', '${c}')`; };
     await p.evaluate('typeof Stats === "undefined" ? loadStats() : 1').catch(() => {});

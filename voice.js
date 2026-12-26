@@ -382,8 +382,9 @@ function b64(list) {
 // one is opened ahead (prepare) and takes over while nobody speaks (swap). What has been said so far it gets in writing.
 const Live = {
   // slim: our server reads and writes packed sound; light: and packs it tighter, because the line hardly holds
-  ws: null, slim: false, light: false, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '',
-  reset() { Object.assign(this, { ws: null, slim: false, light: thin(), ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '' }); },
+  // mind: the teacher hears words, not sound, and a long line costs nothing more
+  ws: null, slim: false, mind: false, light: false, ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '',
+  reset() { Object.assign(this, { ws: null, slim: false, mind: false, light: thin(), ready: false, everReady: false, tries: 0, closing: false, compat: 0, q: [], rotate: false, after: '', wait: [], spare: null, spareAt: 0, sec: 0, lines: 0, tag: '' }); },
   // line: the way through our own server, already open (wire.js asks for a pass first). There the server says the beginning
   open(q, line) {
     let ws;

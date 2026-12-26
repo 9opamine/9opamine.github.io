@@ -3,7 +3,7 @@ const { open, sleep } = require('./mock.cjs');
 const [, , size, th] = process.argv, mm = /^(\d+)x(\d+)(t?)$/.exec(size), [w, h, touch] = [+mm[1], +mm[2], !!mm[3]];
 (async () => {
   const { b, p, errs } = await open({ w, h, touch, dark: th === 'dark', guest: false, store: { theme: th, met: false, name: 'Назар', age: 25, goal: 't', aim: 'talk', likes: ['film'], teacher: 'mia', trial: true, level: 'A2', acc: { mail: 'a@b.cc', name: 'Назар' } } });
-  await p.goto('https://9opamine.github.io/'); await sleep(700);
+  await p.goto('https://9opamine.github.io/#today'); await sleep(700);
   await p.evaluate(async () => { await loadEnter(); Enter.open(() => { S.met = false; return Enter.meet(); }); });
   await p.waitForFunction(() => document.querySelector('.ent') && document.querySelector('.ent').dataset.f, null, { timeout: 9000 }); for (let i = 0; i < 12; i++) { if (await p.evaluate(() => document.querySelector('.ent').dataset.f) === 'who') break; await p.evaluate(() => document.querySelector('#ent-go').click()); await sleep(700); }
   await sleep(1200);

@@ -15,10 +15,44 @@ function sameAnswer(said, right) {
 // Only this very answer, with nothing but «я думаю» around it. In an exercise one word is the whole point: «this laptop is belonging to» has most
 // of the words of the right sentence, and it is wrong. What is not exactly right the teacher judges
 const PADDING = /^(?:i|think|it|is|its|the|answer|option|right|correct|maybe|probably|word|so|well|ok|okay|yes|um|uh|hmm|here|should|be|must|sentence|и|ну|это|наверное|может|быть|думаю|я|что|ответ|вариант|правильно|правильный|будет|так|да|слово|тут|здесь|нужно|надо|по|моему)$/;
-function exactly(it, x) {
-  const a = ` ${cmpNorm(x)} `, b = cmpNorm(it.answer), gap = /_{2,}/.test(it.prompt || '');
+const exactly = (it, x) => rightWays(it).some(y => exactlyThis(it, x, y)) || it.kind === 'translate' && rightWays(it).some(y => evenOut(y) === evenOut(x));
+// all the right answers of a task: the one that is shown and those that are right as well
+const rightWays = it => [it.answer, ...(it.also || [])].filter(Boolean);
+// A translation has more than one shape: «это» is it and this, «сейчас» stands first or last, a word of both languages is written down in Russian letters.
+// In a lesson about this and that the first two are the whole point
+const LOAN = { 'университет': 'university', 'кафе': 'cafe', 'такси': 'taxi', 'музей': 'museum', 'отель': 'hotel', 'доктор': 'doctor', 'студент': 'student', 'интернет': 'internet', 'теннис': 'tennis', 'паспорт': 'passport', 'банк': 'bank', 'парк': 'park', 'фото': 'photo', 'радио': 'radio', 'меню': 'menu', 'спорт': 'sport', 'пицца': 'pizza', 'проблема': 'problem' };
+function evenOut(x) {
+  let s = cmpNorm(x).replace(/[а-яё]+/g, w => LOAN[w] || w);
+  if (!(S.L && S.L.lesson && /\.this$/.test(S.L.lesson.key || ''))) s = s.replace(/^(?:this|that) is /, 'it is ');
+  const w = s.split(' ').filter(Boolean), t = w.filter(y => y === 'now' || y === 'today');
+  return [...w.filter(y => !t.includes(y)), ...t].join(' ');
+}
+// «я уже говорил», «перевёл», «я так и сказал»: the student has answered and says so
+const SAID_IT = /(?:^|[\s,.!?])я\s+(?:же|так\s+и|уже|это)\s*(?:это|и|уже|так)?\s*(?:сказал|говорил|ответил|перев[её]л)|^\s*это\s+я\s+(?:и\s+)?сказал|(?:^|\s)уже\s+(?:сказал|говорил|ответил|перев[её]л)|^\s*перев[её]л/i;
+// The two mistakes of a Russian speaker that a program sees for certain: a, an, the left out or put in for nothing, and am, is, are left out.
+// What to say about them is ready, the teacher does not look for a reason
+function plainSlip(it, x) {
+  const said = evenOut(x), one = (s, re) => s.split(' ').filter(w => !re.test(w)).join(' '), ART = /^(?:a|an|the)$/, BE = /^(?:am|is|are)$/, n = (s, re) => s.split(' ').filter(w => re.test(w)).length;
+  if (!said || it.options && it.options.length || !/^(?:translate|fix|turn)$/.test(it.kind || '')) return '';
+  for (const y of rightWays(it)) {
+    const right = evenOut(y);
+    if (said === right) return '';
+    if (one(said, ART) === one(right, ART)) {
+      if (n(said, ART) < n(right, ART)) return `Слова верные, не хватает только артикля: ${y}`;
+      if (n(said, ART) > n(right, ART)) return `Почти всё верно, но артикль здесь лишний: ${y}`;
+      if (/(?:^| )a(?: |$)/.test(said) && /(?:^| )an /.test(right)) return `Перед гласным звуком a превращается в an: ${y}`;
+      return '';
+    }
+    if (one(said, BE) === one(right, BE) && n(said, BE) < n(right, BE)) return `По-русски мы говорим без связки, а по-английски без неё нельзя: ${y}`;
+    const both = s => one(one(s, ART), BE);
+    if (both(said) === both(right) && said.split(' ').length < right.split(' ').length) return `Не хватает двух коротких слов: ${y}`;
+  }
+  return '';
+}
+function exactlyThis(it, x, y) {
+  const a = ` ${cmpNorm(x)} `, b = cmpNorm(y), gap = /_{2,}/.test(it.prompt || '');
   if (!b) return false;
-  if (gap && a.includes(` ${cmpNorm(it.prompt.replace(/\s*\([^)]*\)\s*$/, '').replace(/_{2,}/, ` ${it.answer} `))} `)) return true;
+  if (gap && a.includes(` ${cmpNorm(it.prompt.replace(/\s*\([^)]*\)\s*$/, '').replace(/_{2,}/, ` ${y} `))} `)) return true;
   const i = a.lastIndexOf(` ${b} `);
   return i >= 0 && `${a.slice(0, i)} ${a.slice(i + b.length + 1)}`.split(' ').filter(Boolean).every(w => PADDING.test(w));
 }

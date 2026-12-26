@@ -143,6 +143,8 @@ const Acc = {
     // the same student has come in once more over there: the new session is good for this tab as well
     if (this.s && s && s !== this.s && who(s) === who(this.s)) { this.s = s; this.a = ''; return false; }
     if (s === this.s) return false;
+    // on the main page it stays the main page, from everywhere else the way leads to the lessons of whoever is in now
+    if (s && S.screen !== 'home') try { history.replaceState({ s: 'today' }, '', location.pathname + Nav.paths.today); location.reload(); return true; } catch {}
     location.replace(location.pathname);
     return true;
   },

@@ -1,0 +1,122 @@
+/* What is paid for: the locks on the pages that wait, and the cash desk (pay.js) */
+/* a small lock beside the names of the closed pages; they stay where they are, so that the menu does not jump when they open */
+:root{--lock-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Crect x='4.6' y='10.4' width='14.8' height='10.6' rx='3.4'/%3E%3C/svg%3E")}
+[data-shut] :is(.cb-n button,.dk-i):is([data-v=work],[data-v=words],[data-v=stat])::before{content:"";position:absolute;left:calc(50% + 9px);top:7px;width:13px;height:13px;background:var(--ink);-webkit-mask:var(--lock-i) center/contain no-repeat;mask:var(--lock-i) center/contain no-repeat}
+[data-shut] .dk-i:is([data-v=work],[data-v=words],[data-v=stat])::before{left:calc(50% + 8*var(--u));top:calc(14*var(--u));width:calc(13*var(--u));height:calc(13*var(--u))}
+/* a tile whose page is closed */
+.cab:not([data-w]) .ds .py-t{min-height:calc(112*var(--z))!important}
+[data-shut] .ds .wadd{display:none}
+.py-t .ds-s{grid-row:3;align-self:end;max-width:17em}
+.py-t .ds-b i{color:var(--ink)}
+/* the cash desk. A phone: the words on the bare page, the cards go sideways under them, and the light is in the cards */
+.cab:not([data-w])[data-s=pay]{padding-bottom:calc(var(--nb) + var(--h) + 28px)}
+.cab:not([data-w])[data-s=pay] :is(.cb-i,.cb-p>.en-p,.cb-o){display:none}
+.cab:not([data-w])[data-s=pay] .cb-p{--ink:#0a0a0c;--ink2:#6b6d76;display:block;height:auto;padding:58px 0 0}
+[data-theme=dark] .cab:not([data-w])[data-s=pay] .cb-p{--ink:#fff;--ink2:#9b9da6}
+.cab:not([data-w])[data-s=pay] .cb-q{justify-items:start;padding:0 14px;text-align:left}
+.cab:not([data-w])[data-s=pay] :is(.en-h,.en-a){text-align:left;color:var(--ink)}
+.cab:not([data-w])[data-s=pay] .en-h{font-size:clamp(31px,10vw,42px)}
+.cab:not([data-w])[data-s=pay] .en-a{margin-top:6px;font-size:16px;color:var(--ink2)}
+/* one thing shines here: what is chosen. All the rest is quiet */
+.py{--sg:#f1f2f5;display:grid;gap:12px}
+[data-theme=dark] .py{--sg:#151619}
+.py-n{line-height:1.2;font-weight:460;letter-spacing:-.03em}
+.py-c{line-height:1;font-weight:540;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.py-o:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cab:not([data-w]) .py{padding-top:16px}
+.cab:not([data-w]) .py-l{--cw:min(76vw,340px);display:flex;gap:10px;margin:0 calc(-1*var(--m));padding:0 calc(50% - var(--cw)/2);overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.py-l::-webkit-scrollbar{display:none}
+.cab:not([data-w]) .py-o{--a:max(var(--d,0),-1*var(--d,0));position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;flex:none;width:var(--cw);height:clamp(190px,calc(100svh - var(--sat) - var(--sab) - 424px),460px);padding:22px 24px;border-radius:38px;text-align:left;color:var(--ink);background:var(--sg);scroll-snap-align:center;transition:color .3s}
+.py-0{position:absolute;left:22px;top:20px;z-index:-3;font-size:120px;line-height:.86;font-style:normal;font-weight:320;letter-spacing:-.08em}
+.py-o img{position:absolute;z-index:-1;left:-6%;top:0;width:112%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none;opacity:calc(1.25 - 1.5*var(--a));transform:translate3d(calc(var(--d,0)*-4.5%),0,0)}
+.cab:not([data-w]) .py-o::before{content:"";position:absolute;inset:0;z-index:-2;background:#02040c;opacity:calc(1.25 - 1.5*var(--a))}
+.cab:not([data-w]) .py-o[aria-checked=true]{color:#fff}
+.cab:not([data-w]) .py-n{font-size:19px}
+.cab:not([data-w]) .py-c{margin-top:7px;font-size:48px}
+.py-d{display:flex;justify-content:center;gap:4px}
+.py-d button{min-width:44px;height:36px;border-radius:18px;font-size:18px;font-weight:460;letter-spacing:-.03em;color:var(--ink3);transition:color .25s}
+.py-d [aria-checked=true]{color:var(--ink);font-weight:620}
+/* what a lesson gives: a piece of the lesson itself, and what it is */
+.py-g{margin:22px 0 0;padding:0 14px;list-style:none}
+.py-g li{padding:26px 0 28px;border-top:1px solid var(--line)}
+.py-v{font-size:40px;line-height:1.06;font-weight:320;letter-spacing:-.06em;color:var(--ink)}
+.py-v b{font-weight:320;font-size:1.7em;line-height:.9;letter-spacing:-.07em}
+.py-v s{color:var(--ink3);text-decoration-thickness:2px}
+.py-v em{font-style:normal;color:#0a9a62}
+[data-theme=dark] .py-v em{color:#3ddc97}
+.py-v u{display:inline-block;width:1.9em;height:.78em;vertical-align:-.12em;border-radius:.24em;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.py-g h3{margin-top:18px;font-size:19px;line-height:1.2;font-weight:560;letter-spacing:-.035em}
+.py-g div p{margin-top:5px;font-size:16px;line-height:1.38;letter-spacing:-.02em;color:var(--ink2);text-wrap:pretty}
+@media (max-width:374px){.py-v{font-size:34px}}
+@media (max-width:599px) and (max-height:700px){.cab:not([data-w]) .py-c{font-size:38px;margin-top:5px}.cab:not([data-w]) .py-n{font-size:17px}.cab:not([data-w]) .py-o{padding:17px 20px}.cab:not([data-w])[data-s=pay] .en-h{font-size:30px}.cab:not([data-w]) .py{gap:7px;padding-top:10px}.py-0{left:19px;top:18px;font-size:84px}
+/* a low card: the number stands beside the words */
+.cab:not([data-w]) .py-o img{left:27%;width:80%;height:auto;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}}
+/* a computer, and a phone on its side: a list beside the light, and the light shows what is chosen in it */
+.cab[data-w][data-s=pay]{--r0:calc(var(--st) + var(--m))}
+.cab[data-w][data-s=pay] #cb-main{display:grid;align-content:start;min-height:100dvh;width:min(100% - 64*var(--u),600*var(--u));padding:max(calc(40*var(--u)),calc(50dvh - 330*var(--u))) 0 calc(40*var(--u))}
+.cab[data-w] .py{gap:0}
+.py-h{margin-bottom:calc(30*var(--u));font-size:calc(58*var(--u));line-height:1;font-weight:320;letter-spacing:-.06em}
+.py-h b{display:block;font-weight:600}
+.cab[data-w] .py-o{display:flex;align-items:baseline;justify-content:space-between;width:100%;padding:calc(17*var(--u)) 0;border-top:1px solid var(--line);color:var(--ink3);transition:color .25s}
+.cab[data-w] .py-o:last-child{border-bottom:1px solid var(--line)}
+.cab[data-w] :is(.py-n,.py-c){font-size:calc(34*var(--u));line-height:1.1;font-weight:340;letter-spacing:-.055em}
+.cab[data-w] .py-o[aria-checked=true]{color:var(--ink)}
+.cab[data-w] .py-o[aria-checked=true] :is(.py-n,.py-c){font-weight:600}
+@media (hover:hover){.cab[data-w] .py-o:hover{color:var(--ink)}}
+.cab[data-w] .py-go{margin-top:calc(26*var(--u))}
+.cab[data-w] .py-g{margin-top:calc(64*var(--u));padding:0}
+.cab[data-w] .py-g li{display:grid;grid-template-columns:calc(270*var(--u)) 1fr;gap:calc(24*var(--u));align-items:center;padding:calc(26*var(--u)) 0}
+.cab[data-w] .py-v{font-size:calc(38*var(--u))}
+.cab[data-w] .py-g h3{margin:0;font-size:calc(20*var(--u))}
+.cab[data-w] .py-g div p{margin-top:calc(5*var(--u));font-size:calc(16*var(--u))}
+@media (min-width:560px) and (max-height:519px){.cab[data-w][data-s=pay] #cb-main{width:calc(100% - 28px);padding:16px 0}.py-h{display:none}.cab[data-w] .py-o{padding:11px 0}.cab[data-w] .py-o:first-child{border-top:0}.cab[data-w] :is(.py-n,.py-c){font-size:25px}.cab[data-w] .py-go{margin-top:14px}.cab[data-w] .py-g{margin-top:26px}.cab[data-w] .py-g li{display:block;padding:18px 0}.cab[data-w] .py-v{font-size:28px}.cab[data-w] .py-g h3{margin-top:12px;font-size:17px}.cab[data-w] .py-g div p{font-size:14.5px}}
+/* the last step before the page of Stripe */
+.sheet.py-s{position:relative;max-width:420px;gap:0;padding:28px 12px 12px;border-radius:40px;text-align:left}
+.py-s .ib{position:absolute;right:14px;top:16px;color:var(--ink2)}
+.sheet.py-s h3{padding:0 16px 16px;font-size:42px;line-height:1.02;font-weight:320;letter-spacing:-.055em}
+.py-s h3 b{display:block;font-weight:600}
+.py-s ul{margin:0 16px;padding:0;list-style:none}
+.py-s li{display:grid;grid-template-columns:auto minmax(0,15em);justify-content:space-between;gap:16px;padding:12px 0;border-top:.5px solid var(--line);font-size:15.5px;line-height:1.32;letter-spacing:-.022em}
+.py-s li span:first-child{color:var(--ink2);white-space:nowrap}
+.py-s li span:last-child{text-align:right;text-wrap:balance}
+@media (max-width:374px){.sheet.py-s{padding-top:22px}.sheet.py-s h3{padding-bottom:12px;font-size:34px}.py-s li{padding:10px 0;gap:12px;font-size:14px}.py-s .py-y{padding:12px 0 14px;font-size:15px}}
+/* what the buyer asks for before paying */
+.py-y{position:relative;display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;margin:0 16px;padding:16px 0 18px;border-top:.5px solid var(--line);font-size:16.5px;line-height:1.3;letter-spacing:-.028em;color:var(--ink);cursor:pointer}
+.py-y input{position:absolute;opacity:0;width:30px;height:30px;margin:0;cursor:pointer}
+.py-y i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink3);color:transparent;transition:background-color .25s,box-shadow .25s,color .2s,transform .4s var(--spring)}
+.py-y svg{width:60%;height:60%}
+.py-y :checked+i{background:var(--ink);box-shadow:none;color:var(--gd,#fff)}
+[data-theme=dark] .py-y :checked+i{color:#000}
+.py-y :focus-visible+i{outline:2px solid var(--ink);outline-offset:3px}
+.py-y:active i{transform:scale(.9)}
+.py-y a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.py-y.ask{animation:pyAsk .5s var(--ease)}
+.py-y.ask i{box-shadow:inset 0 0 0 2.5px var(--ink)}
+@keyframes pyAsk{20%{transform:translate3d(-7px,0,0)}45%{transform:translate3d(6px,0,0)}70%{transform:translate3d(-3px,0,0)}}
+/* paid: without a graphics card the panel itself turns green for a moment */
+.cab.nogl.py-ok .cb-p>.en-p::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#08a267;animation:pyOk 2.4s ease-out both}
+@keyframes pyOk{0%{opacity:0}16%,58%{opacity:1}100%{opacity:0}}
+/* the lessons in the profile */
+.mt:has([data-c=les]){grid-template-areas:"light light" "les les" "lv lv" "day day" "goal goal" "aim aim" "like like" "mem mem"}
+@media (min-width:600px) and (max-width:899px) and (min-height:520px){.mt:has([data-c=les]){grid-template-areas:"light light" "les lv" "day goal" "aim aim" "like like" "mem mem"}}
+.cab[data-w] .mt:has([data-c=les]){grid-template-rows:minmax(calc(236*var(--u)),1fr) minmax(calc(190*var(--u)),.8fr) auto auto;grid-template-areas:"light les lv" "light aim day" "goal like like" "mem like like"}
+@media (min-width:560px) and (max-height:519px){.cab[data-w] .mt:has([data-c=les]){grid-template-rows:none;grid-template-areas:"light light" "les lv" "day goal" "aim aim" "like like" "mem mem"}}
+.mt [data-c=les] .mt-v{margin-bottom:calc(12*var(--z))}
+.py-k{display:flex;gap:calc(5*var(--z));margin-bottom:calc(14*var(--z))}
+.py-k i{flex:1 1 0;max-width:calc(46*var(--z));height:calc(9*var(--z));border-radius:9px;background:var(--s0)}
+.py-k .on{background:var(--sc)}
+.py-m{display:flex;align-items:center;justify-content:space-between;width:100%;height:calc(50*var(--z));margin-top:auto;padding:0 calc(20*var(--z));border-radius:99px;font-size:calc(17*var(--z));font-weight:500;letter-spacing:-.034em;background:var(--card);color:var(--ink);transition:transform .45s var(--spring)}
+.mt-n+.py-m{margin-top:calc(16*var(--z))}
+.py-m:active{transform:scale(.98)}
+.py-m svg{width:calc(18*var(--z));height:calc(18*var(--z))}
+.py-m.on{background:var(--ink);color:var(--gd)}
+/* what has been bought */
+.py-b ul{display:grid;margin:0;padding:0;list-style:none;max-height:min(58svh,480px);overflow:hidden auto}
+.py-b li{display:grid;gap:3px;padding:14px 0;border-top:.5px solid var(--line)}
+.py-b li p{display:flex;justify-content:space-between;gap:16px;font-size:14px;line-height:1.35;letter-spacing:-.016em;color:var(--ink2)}
+.py-b li b{font-size:18px;font-weight:500;letter-spacing:-.034em;color:var(--ink);white-space:nowrap}
+.py-b li span:last-child{text-align:right}
+.py-b li button{justify-self:start;min-height:40px;margin-top:7px;padding:0 15px;border-radius:99px;font-size:15px;font-weight:500;letter-spacing:-.026em;background:rgb(from var(--ink) r g b/calc(.07*var(--lk)));color:var(--ink)}
+.py-b li button span{margin-left:.45em;font-weight:440;color:var(--ink2)}
+.sheet .py-f{margin:0;padding:12px 0 10px;border-top:.5px solid var(--line);font-size:13px;line-height:1.4;letter-spacing:-.01em;color:var(--ink2);text-wrap:pretty}
+.py-f a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}

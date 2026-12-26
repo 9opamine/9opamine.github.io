@@ -91,6 +91,7 @@ function wrongText(r) {
   const tries = n => `${nWord(n, 'Осталась', 'Осталось', 'Осталось')} ${n} ${nWord(n, 'попытка', 'попытки', 'попыток')}.`, soon = `через ${waitText(r.wait || 3600)}`;
   return {
     net: navigator.onLine === false ? 'Нет интернета. Проверь связь и\u00a0попробуй ещё раз.' : 'Сервер не\u00a0отвечает. Проверь интернет или попробуй чуть позже.',
+    busy: 'Касса не\u00a0отвечает, поэтому подписка ещё действует. Попробуй через минуту.',
     server: 'Сервер сейчас не\u00a0отвечает. Попробуй чуть позже.',
     full: `Письма на\u00a0сегодня закончились. ${Enter.hello && (Enter.hello.ways || {}).google ? `Войди через Google или попробуй ${soon}.` : `Попробуй ${soon}, прогресс сохранён.`}`,
     late: 'Прошло много времени. Войди ещё раз.',
@@ -725,7 +726,7 @@ const Enter = {
     if (at && !(window.Dust && Dust.blow([$('#ent-k'), ...$('#ent-f').querySelectorAll('li')]))) this.fade([$('#ent-k'), $('#ent-f')]);
     if (lit) this.orb = null;
     this.stop();
-    try { history.replaceState({ s: 'home' }, '', location.pathname + location.search); } catch {}
+    try { history.replaceState({ s: 'today' }, '', location.pathname + location.search + Nav.paths.today); } catch {}
     S.screen = '';
     if (!lit) return Cab.open('today');
     if (at) { Cab.lit = { c: $('#ent-l'), orb: lit, at }; return Cab.open('today'); }

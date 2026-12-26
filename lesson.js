@@ -16,7 +16,7 @@ const tried = it => answered(it) || it.tries > 0 || !!it.again;
 // open: only the teacher can say whether the answer is good
 function taskCard(t, n, of) {
   const all = t.k === 'pick' ? manyOf(t.a) : null;
-  return { k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answers: all, answer: all ? all.join(', ') : t.a || '', hint: t.h || '', ru: t.ru || '', kick: t.kick || '', open: FREE.includes(t.k) || !t.a, review: !!t.review, mix: t.mix || '', word: !!t.word, state: null, tries: 0, picked: null, sel: [], bad: [], sent: '' };
+  return { k: 'task', kind: t.k, n, of, prompt: t.p, options: (t.o || []).slice(), answers: all, answer: all ? all.join(', ') : t.a || '', also: arrOf(t.also), hint: t.h || '', ru: t.ru || '', kick: t.kick || '', open: FREE.includes(t.k) || !t.a, review: !!t.review, mix: t.mix || '', word: !!t.word, state: null, tries: 0, picked: null, sel: [], bad: [], sent: '' };
 }
 const goalCard = L => L.trial ? { k: 'goal', goal: L.pack.goal, title: 'Мини-урок' } : { k: 'goal', goal: L.pack.goal, title: L.lesson.t, n: L.lesson.n };
 const roleCard = (pk, L) => ({ k: 'role', scene: pk.role.scene, start: roleStart(pk.role, L), phrases: pk.role.phrases.slice() });
@@ -162,7 +162,7 @@ function where(L) {
 // What stands on a card, for the teacher alone. A line knows only the cards it has shown itself or found on the screen
 function cardHolds(L, it) {
   switch (it && it.k) {
-    case 'task': return it.answer && !it.open ? `The right answer, for you alone: «${it.answer}».${it.hint ? ` The hint: ${it.hint}.` : ''}` : '';
+    case 'task': return it.answer && !it.open ? `The right answer, for you alone: «${it.answer}».${rightOnes(it)}${it.hint ? ` The hint: ${it.hint}.` : ''}` : '';
     case 'scene': return `The scene, the point between ** and **: ${it.lines.join(' / ')}${it.lines.some(x => /^\(/.test(x)) ? '. What stands in brackets is only to be seen, do not read it out.' : ''}`;
     case 'theory': return partHolds(L.th, it.part);
     case 'rule': return it.own ? '' : `On the card: ${it.lines.join(' / ')}${it.example ? ` Example: ${it.example}` : ''}${it.hook ? ` Memory trick: ${it.hook}` : ''}`;
@@ -243,7 +243,7 @@ function openBeat(L) {
   if (!why && !up.n) return '';
   const c = why ? null : taskCard(L.tasks[up.n - 1], up.n, L.tasks.length);
   L.plan = { it, why, n: up.n };
-  return `The student is about to answer the task on the screen. Right is «${it.answer}». If they say exactly that, the screen marks it by itself, so do not call check: two or three words of praise, then ${why ? askWhy(it) : `at once the next task, it comes to the screen as you read it: «${dots(c.prompt)}»${optList(c)}. ${readIt(c)} ${cardHolds(L, c)}`} If they say anything else, call check first and do what it tells you. If it is a question and no answer, answer it briefly and come back to the task.`;
+  return `The student is about to answer the task on the screen. Right is «${it.answer}».${rightOnes(it)} If they say that, the screen marks it by itself, so do not call check: two or three words of praise, then ${why ? askWhy(it) : `at once the next task, it comes to the screen as you read it: «${dots(c.prompt)}»${optList(c)}. ${readIt(c)} ${cardHolds(L, c)}`} If they say anything else, call check first and do what it tells you; do not say «almost» before you have compared the words. If it is a question and no answer, answer it briefly and come back to the task. If they say that they have answered already, believe them and call check with correct true.`;
 }
 const askWhy = it => `no new task yet: ${it && it.word ? 'ask for one short sentence with this word' : 'ask in one short question why it is so, or for the same about the student'}, and wait.`;
 // the app has marked the answer: what the teacher was told beforehand comes true
@@ -401,7 +401,7 @@ function steer(L, t, i, text) {
   return true;
 }
 // a goodbye in the middle of the lesson. In a lesson about greetings, and in a role-play, these are words like all others
-const BYE = /до свидания|до встречи|до скорого|увидимся|до следующ(?:его|ей) (?:урока|раза|встречи)|на сегодня (?:это |у нас )?(?:вс[её](?![а-яё])|мы закон|закон|хватит|достаточно)|на этом (?:мы )?(?:законч|заверш|вс[её](?![а-яё]))|урок (?:окончен|закончен|завершён|завершен|подош[её]л к концу)|(?:закончили|заканчиваем|завершаем|завершили) (?:наш |этот |сегодняшний )?урок|хорошего (?:тебе )?(?:дня|вечера)|всего (?:доброго|хорошего)|\bgood ?bye\b|\bbye[- ]bye\b|\bbye for now\b|\bsee you (?:next|soon|later|tomorrow|in (?:the|our) next|then)\b|\bthat(?:'s| is) (?:all|it) for today\b|\bhave a (?:nice|great|good|lovely) (?:day|evening|weekend)\b|\b(?:the|our) lesson is over\b/i;
+const BYE = /(?:^|[\s,.!?])(?:и\s+)?последн(?:ее|ий|яя)\s+(?:\S+\s+)?(?:на\s+сегодня|задани|вопрос|задача)|до свидания|до встречи|до скорого|увидимся|до следующ(?:его|ей) (?:урока|раза|встречи)|на сегодня (?:это |у нас )?(?:вс[её](?![а-яё])|мы закон|закон|хватит|достаточно)|на этом (?:мы )?(?:законч|заверш|вс[её](?![а-яё]))|урок (?:окончен|закончен|завершён|завершен|подош[её]л к концу)|(?:закончили|заканчиваем|завершаем|завершили) (?:наш |этот |сегодняшний )?урок|хорошего (?:тебе )?(?:дня|вечера)|всего (?:доброго|хорошего)|\bgood ?bye\b|\bbye[- ]bye\b|\bbye for now\b|\bsee you (?:next|soon|later|tomorrow|in (?:the|our) next|then)\b|\bthat(?:'s| is) (?:all|it) for today\b|\bhave a (?:nice|great|good|lovely) (?:day|evening|weekend)\b|\b(?:the|our) lesson is over\b/i;
 const byeTaught = L => L.byeOk != null ? L.byeOk : L.byeOk = /bye|see you|nice day|good night|прощ|до свидания|до встречи/i.test(JSON.stringify([L.lesson, L.pack, L.th && L.th.parts, L.tasks]));
 function earlyBye(L, win) {
   if (!stepAfter(L) || L.finishing || L.ending || L.timeUp || L.roleAt && !L.roleDone || byeTaught(L)) return -1;
@@ -532,7 +532,8 @@ function nextUp(L) {
   if (j >= 0) return { n: j + 1, again };
   if (early) return oldTalk(L);
   if (own) { const c = quick ? cardNext(L, ['table', 'words']) : ''; return c ? { card: c } : ownTurn(L); }
-  return L.near ? { step: true } : { say: 'All tasks of the material are done: go on with tasks of your own, one at a time (show_task with a prompt), or with the student\'s own sentences.' };
+  // no tasks out of the teacher's head: they are the same few words over and over, and nobody knows what is right in them
+  return ownTurn(L);
 }
 // the cards of the material that the step has not shown yet
 const cardNext = (L, list) => L.pack && list.find(k => (k === 'words' ? L.pack.words.length : L.pack[k]) && !L.boards.some(x => x.k === k)) || '';
@@ -575,6 +576,9 @@ function goOnTask(L) {
   return `Two or three words of praise, then at once the next task, it is on the screen: ${lowEn(readIt(n))} ${cardHolds(L, n)}`;
 }
 // a clear right answer is marked the moment it is written down; anything else waits for the teacher
+const rightOnes = it => it.also && it.also.length ? ` Just as right: ${it.also.slice(0, 5).map(x => `«${x}»`).join(', ')}.` : '';
+// has this very task been answered right before the student says so
+const saidRight = (L, it) => L.log.some(e => e.r === 's' && (e.from || e.at) > it.at && answerParts(it, e.x).some(y => exactly(it, y)));
 function autoCheck(L, x) {
   const it = L.on;
   // a correction that is repeated right
@@ -588,6 +592,27 @@ function autoCheck(L, x) {
   if (o) it.picked = it.options.indexOf(o);
   verdict(L, it, true, 'app');
   followPlan(L, it);
+}
+
+// What the app can say of the words before the teacher answers them. Right is marked already (autoCheck); a wrong option and a missing article
+// need nobody's judgement either: check is done here, and the teacher only says what came of it
+function wordsMark(L) {
+  // cut off in the middle: the teacher does not know by itself how much of its words was heard
+  const c = L.utt && L.utt.cut, was = c && L.log.filter(e => e.r === 't').pop();
+  return [was && was.x ? `The student began to speak while you were speaking and heard you only up to here: «${was.x.slice(-120)}».` : '', answerMark(L)].filter(Boolean).join(' ');
+}
+function answerMark(L) {
+  const it = L.on, u = L.utt, x = u && u.text ? u.full : '', c = L.lastCheck;
+  if (!x || u.redo) return '';
+  if (c && c.by === 'app' && c.log === u.log && c.it.state === 'ok') return 'The app has compared the words: the answer is right, and the screen shows it. Do not call check, do not correct anything, go on as you were told.';
+  if (!isTask(it) || it.k !== 'task' || answered(it) || it.open || !it.answer || it.answers || L.trial || /\?/.test(x) || Hear.cutOff(x)) return '';
+  const o = it.options.length ? saidOption(it, x) : null;
+  if (!(o ? cmpNorm(o) !== cmpNorm(it.answer) : plainSlip(it, x))) return '';
+  L.toolAt = Date.now();
+  turnNow(L).tools = true;
+  const out = runTool(L, 'check', { correct: false, said: x });
+  L.told = screenText(L);
+  return `The app has called check itself, do not call it for this answer. ${out} ${L.told}`;
 }
 
 // ---------- «я не так сказал»: an answer is taken back ----------
@@ -917,7 +942,7 @@ function freshen(L, quiet) {
   const tag = lineTag(L), s = Live.spare;
   // the lesson has moved on while it waited, or Google does not answer
   if (s && (s.tag && s.tag !== tag || !s.ok && Date.now() - s.at > 12000)) Live.drop();
-  if (Live.tag === tag && Live.sec < (L.cl ? 14 : LINE_SEC) && !Live.rotate) return;
+  if (Live.tag === tag && Live.sec < (Live.mind ? 280 : L.cl ? 14 : LINE_SEC) && !Live.rotate) return;
   digest(L);
   Live.prepare();
   if (!quiet || !Live.spare || !Live.spare.ok || L.soft.length || !calm(L) || L.utt && !L.utt.over || L.ear && L.ear.state !== 'idle') return;
@@ -934,7 +959,8 @@ async function digest(L) {
     const x = String(j.sum || '').replace(/\s+/g, ' ').trim().slice(0, 1300);
     if (x) { L.sum = x; for (const e of old) e.sum = true; }
     if (!S.name && j.name) S.name = String(j.name).replace(/\s+/g, ' ').trim().slice(0, 40);
-    for (const y of Array.isArray(j.facts) ? j.facts.slice(0, 3) : []) keepFact(L, String(y || '').replace(/\s+/g, ' ').trim().slice(0, 160));
+    const facts = Array.isArray(j.facts) ? j.facts.slice(0, 3) : [];
+    if (facts.length && await loadScript('me.js').then(() => 1, () => 0)) for (const y of facts) keepFact(L, String(y || '').replace(/\s+/g, ' ').trim().slice(0, 160));
     if (!L.trial) await loadScript('pen.js');
     if (!L.trial && !L.ended) readSlips(L, j.slips, old);
     save();
@@ -967,12 +993,14 @@ function readSlips(L, list, old) {
   }
   noteFixes(L);
 }
+// a fact is kept once: the same thing in other words or in English is not a second one, and what says more takes the place of the shorter one.
+// The words are compared by factsOf of the profile
 function keepFact(L, f) {
-  const k = norm(f);
-  if (k.length < 4 || S.mem.facts.some(x => norm(x.x) === k)) return;
-  S.mem.facts.push({ x: f, at: Date.now() });
-  S.mem.facts = S.mem.facts.slice(-40);
-  L.facts.push(f);
+  if (norm(f).length < 4 || !/[а-яё]/i.test(f)) return;
+  const all = [...S.mem.facts, { x: f, at: Date.now() }], g = factsOf(all).find(o => o.all.includes(f));
+  if (!g || g.x !== f || S.mem.facts.some(x => x.x === f)) return;
+  S.mem.facts = all.filter(x => x.x === f || !g.all.includes(x.x)).slice(-40);
+  L.facts = [...L.facts.filter(x => !g.all.includes(x)), f];
 }
 // The teacher slips into the wrong language now and then: it reads once more which one is for what. «Speak English», «speak Russian» threw it
 // from one end to the other
@@ -1037,6 +1065,8 @@ function onServerContent(L, sc) {
     L.kicks = 0;
     L.lastOut = Date.now();
     if (!L.live) { L.live = true; startClock(); }
+    // the tone the teacher has chosen for what comes now
+    if (sc.outputTranscription && sc.outputTranscription.tone) t.tone = sc.outputTranscription.tone;
     // the words of a message begin with its sound
     if (said) { const n = again(L, t, said); t.shut = n === true; if (!t.shut) { t.expect(isTask(L.on) && !answered(L.on) && /_{2,}/.test(L.on.prompt) ? L.on.prompt : ''); t.say(n || said); } }
     // an app note the teacher started to read aloud is not heard
@@ -1530,11 +1560,12 @@ function runTool(L, name, a) {
       demoOn(L);
       if (n && L.tasks[n - 1]) { const it = showTask(L, n); return `${readIt(it)} ${cardHolds(L, it)}`; }
       const p = str(a.prompt);
-      if (!p) return n ? `error: there is no task ${n}; today's tasks are 1 to ${L.tasks.length}. For a task of your own give a prompt.` : 'error: give the number of a task or a prompt.';
+      if (!p) return n ? `error: there is no task ${n}; today's tasks are 1 to ${L.tasks.length}. There are no others.` : 'error: give the number of a task.';
       const o = arr(a.options, 6).map(x => str(x, 80)).filter(Boolean), k = L.tasks.findIndex(t => sameAnswer(p, t.p));
       if (k >= 0) { const it = showTask(L, k + 1); return `${readIt(it)} ${cardHolds(L, it)}`; }
       if (isTask(L.on) && !answered(L.on) && sameAnswer(p, L.on.prompt)) return 'It is already on the screen. Wait for the answer.';
       if (a.by === 'draw' && L.taskLog.filter(x => x.kind === 'draw' && !x.n).length >= 2) return 'refused: there has been enough drawing today. Give a task to say or to write.';
+      if (!L.trial) return `refused: tasks come only from the material. ${nextTask(L)}`;
       const it = taskCard({ k: o.length > 2 && manyOf(a.answer).length > 1 ? 'pick' : o.length > 1 ? 'choose' : a.by === 'write' || a.by === 'draw' ? a.by : 'answer', p, o: o.length > 1 ? o : [], a: str(a.answer, 200) }, 0, 0);
       L.taskLog.push(it);
       undoable(L, () => { L.taskLog = L.taskLog.filter(x => x !== it); });
@@ -1568,13 +1599,17 @@ function runTool(L, name, a) {
         verdict(L, it, ok, 'teacher');
         return `${ok !== TRUE(a.correct) ? `The student named «${selText(it, set)}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
       }
-      const opt = it.answer ? optionOf(it, text, said) : null, ok0 = opt ? cmpNorm(opt) === cmpNorm(it.answer) : TRUE(a.correct);
-      const bad = ok0 && !opt ? stillWrong(it, text) : '', ok = ok0 && !bad;
+      // what can be compared word by word is not left to the teacher's ear: right is right, and a missing article is a missing article
+      const opt = it.answer ? optionOf(it, text, said) : null, slip = opt || it.open ? '' : plainSlip(it, text), sure = opt || it.open || !it.answer || !text ? null : answerParts(it, text).some(y => exactly(it, y)) ? true : slip ? false : null;
+      const ok0 = opt ? cmpNorm(opt) === cmpNorm(it.answer) : sure != null ? sure : TRUE(a.correct);
+      const bad = ok0 && !opt && !sure ? stillWrong(it, text) : '', ok = ok0 && !bad;
       if (opt) it.picked = it.options.indexOf(opt); else if (it.kind !== 'draw' && !(it.kind === 'write' && it.said)) it.said = text || said;
       // «Annie» was written down where the teacher heard the right option, «any»: the student reads what they have said
       if (!opt && ok && it.options.length > 1 && it.answer && u && u.log && text.split(/\s+/).length <= it.answer.split(/\s+/).length + 1) { it.picked = it.options.indexOf(it.answer); it.said = ''; u.log.x = `${capital(it.answer)}.`; paintCaps(); }
       if (ok && !it.tries && cameLate(L, it)) it.late = true;
       verdict(L, it, ok, 'teacher');
+      if (slip) return `Marked${it.state === 'try' ? ' as a first try' : ' wrong'}. Say this in Russian, nothing else about the mistake: «${slip}». Then let the student say the whole sentence once, and wait.`;
+      if (sure && !TRUE(a.correct)) return `The app has compared the words: «${text}» is right. Do not correct it. ${afterCheck(L, it)}`;
       return `${bad ? `It is not right yet: ${bad} ` : ''}${opt && ok !== TRUE(a.correct) ? `The student said «${opt}», and that is ${ok ? 'right' : 'wrong'}. ` : ''}${afterCheck(L, it)}`;
     }
     case 'take_back': {
@@ -1735,7 +1770,7 @@ const STEP_IDEAS = {
   meet: 'get to know the student: their work or studies, why they learn English, what they enjoy; ask follow-up questions',
   review: 'go over the last lessons: their words, mistakes and homework, and ask the student to make sentences with them',
   new: 'go deeper: more examples from the student\'s own life, how the rule differs from a similar one, three sentences of the student\'s own, short questions that check understanding',
-  practice: 'more exercises with show_task, from easy to harder; after an answer ask why',
+  practice: 'sentences of the student\'s own with today\'s words, each about another thing of their life: their town, their work, what stands around them',
   speaking: 'ask open questions on today\'s topic, do a short role-play, or ask the student to tell a short story with today\'s grammar',
   mend: 'take one more mistake of the talk (mark_mistake) and let the student say it right in a new sentence',
   wrapup: 'ask two or three quick questions on the main points of today'
@@ -1890,7 +1925,7 @@ const mainWords = x => new Set(norm(x).split(' ').filter(w => w.length > 2 && !P
 function alike(a, b) { const A = mainWords(a), B = mainWords(b), n = Math.min(A.size, B.size), k = [...A].filter(w => B.has(w)).length; return n > 1 && k / n > 0.65; }
 function askMore(L) {
   const done = (t, i) => { const c = L.taskCards[i + 1]; return t.review || t.mix || c && (answered(c) || c.left || c.tries); };
-  if (L.trial || !L.pack || L.pack.mine || L.moreBusy || (L.mores || 0) >= MORE || L.tasks.filter((t, i) => !done(t, i)).length > MORE_AT || L.len * 60000 - L.elapsed < 420000) return;
+  if (L.trial || !L.pack || L.pack.mine || L.pack.play || L.moreBusy || (L.mores || 0) >= MORE || L.tasks.filter((t, i) => !done(t, i)).length > MORE_AT || L.len * 60000 - L.elapsed < 420000) return;
   L.moreBusy = true;
   L.mores = (L.mores || 0) + 1;
   const pk = L.pack, own = L.lesson, full = t => /_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.k === 'translate' || t.k === 'fix' ? t.a : t.p;
@@ -1901,7 +1936,7 @@ function askMore(L) {
 }
 // the practice never runs dry: the number of the first of the new tasks, or 0
 function moreTasks(L) {
-  if (L.trial || !topicOf(L.lesson.key) || L.tasks.length > 40) return 0;
+  if (L.trial || !topicOf(L.lesson.key) || L.tasks.length > 40 || L.pack && L.pack.play) return 0;
   const more = fromBank(L.lesson.key, L.ease < 0 ? { choose: 2, fill: 1 } : L.ease > 0 ? { fix: 2, translate: 2 } : { choose: 1, fill: 1, fix: 1, translate: 1 }, L.tasks.map(t => /_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a));
   if (!more.length) more.push(...mixTasks(L));
   return more.length ? L.tasks.push(...more) - more.length + 1 : 0;
@@ -2211,6 +2246,15 @@ function seen(L, talk) {
   if (talk) L.lastIn = now;
   L.pokes = 0;
 }
+// did the last words of the teacher leave the student without anything to answer: «а теперь скажи в», «повтори:», «давай сделаем задание»
+function halfSaid(L) {
+  const x = String(L.lastSaid || '').trim(), it = L.on;
+  if (!x) return false;
+  if (/(?:[:,–—]|(?:^|\s)(?:в|на|и|а|с|по|скажи|повтори|переведи|вставь|say|the|a|to|in))$/iu.test(x)) return true;
+  if (!isTask(it) || answered(it) || it.k === 'q' || /\?["»”]?$/.test(x)) return false;
+  const all = ` ${norm(L.log.filter(e => e.r === 't' && e.at > it.at - 15000).map(e => e.x).join(' '))} `, w = norm(it.prompt.replace(/_/g, ' ')).split(' ').filter(y => y.length > 2);
+  return w.length > 0 && w.filter(y => all.includes(` ${y} `)).length / w.length < 0.34;
+}
 // the teacher never freezes: if it owes an answer and stays silent, nudge it, then reconnect, then tell the student.
 // If the student is silent, the teacher helps them, gently.
 function watch(L, now) {
@@ -2239,6 +2283,8 @@ function watch(L, now) {
   }
   // nothing is owed: the teacher finished and waits for the student
   if (!L.live || (!L.hold && !L.mic && !L.text) || !$('#veil').hidden || pop || L.peek && L.peek.k !== 'ink' || L.soft.length || L.soon.length) return;
+  // the teacher has announced a task and has not read it, or stopped in the middle of a sentence: it is not the student who is silent
+  if (now - Math.max(L.lastEnd, L.lastIn) > 2600 && L.halfAt !== L.lastEnd && halfSaid(L)) { L.halfAt = L.lastEnd; return say(L, `[You stopped before you had asked anything. ${isTask(L.on) && !answered(L.on) ? `Read the task on the screen now, only that, and wait. ${readIt(L.on)}` : 'Finish the sentence and ask one short question.'}]`); }
   const lv = levelNow(L), slow = isTask(L.on) && !answered(L.on) && (L.on.kind === 'write' || L.on.kind === 'draw') || !!L.peek, wait = (slow ? 50000 : L.hold || L.text ? 25000 : /^(?:P|A0|A1)$/.test(lv) ? 16000 : 13000) + L.pokes * 6000, since = Math.max(L.lastEnd, L.lastIn, L.actAt);
   if (now - Math.max(since, L.pokeAt) < wait) return;
   if (L.pokes >= 3) return pauseLesson('away');

@@ -289,45 +289,46 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .rb:not(.fin)>.hq:not([data-on]):has(.hq-t) .hv{display:none}
 
 /* ---------- to put together ---------- */
-.hq-l{position:relative;display:flex;align-items:center;gap:6px;width:100%;min-height:calc(var(--fs)*1.32 + 18px);margin-top:4px;padding:4px 0 7px;border-bottom:2.5px solid rgb(from var(--ink) r g b/calc(.17*var(--lk)));transition:border-color .3s;font-size:var(--fs)}
+/* what is put together is a line of text: no boxes, one row, --lf is the size it has room for (hw.js) */
+.hq-l{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;width:100%;margin-top:4px;padding:4px 0 7px;border-bottom:2.5px solid rgb(from var(--ink) r g b/calc(.17*var(--lk)));transition:border-color .3s;font-size:var(--fs)}
 .hq-l.full{border-color:rgb(var(--ac)/.55)}
-/* what is put together stands as a line of text: the words have no boxes there and share one base line */
-.hq-l>span{--g:.27em;--gy:0px;display:block;min-width:0;margin:0 calc(-1*var(--g)) calc(-1*var(--gy)) 0;line-height:0;text-wrap:balance}
-.hq-l>span>.hq-x{vertical-align:top;margin:0 var(--g) var(--gy) 0}
-/* the sign at the end holds to the last word, so it never stands on a line of its own; a full stop comes when all is right */
+.hq-l>span{--g:.27em;display:flex;align-items:center;min-width:0;height:calc(var(--fs)*1.32 + 6px);white-space:nowrap;font-size:var(--lf,var(--fs))}
+.hq-l>span>.hq-x+.hq-x{margin-left:var(--g)}
+.hq-l.long>span{flex-wrap:wrap;height:auto}.hq-l.long .hq-x{min-height:2em}
+.hq-l .hq-x{flex:none;gap:0;overflow:visible;min-height:100%;padding:0;border-radius:.4em;background:none;box-shadow:none;color:var(--ink);font-size:inherit;letter-spacing:-.034em;touch-action:manipulation}
+.hq-l .hq-x::before{display:none}
+/* the finger has more room than the word */
+.hq-l .hq-x::after{position:relative}
+.hq-l .hq-x span::before{content:"";position:absolute;inset:-4px calc(var(--g)*-.5)}
+/* the sign at the end holds to the last word; a full stop comes when all is right */
 .hq-l [data-z]>.hq-x:last-child::after{color:rgb(from var(--ink) r g b/.35)}
 .hq-l [data-z="?"]>.hq-x:last-child::after{content:"?"}
 .hq-l [data-z="!"]>.hq-x:last-child::after{content:"!"}
 .hq-l .hq-x:first-child span{display:inline-block}
 .hq-l .hq-x:first-child span::first-letter{text-transform:uppercase}
-.hq-l .hq-x{gap:0;overflow:visible;min-height:calc(var(--fs)*1.32);padding:0;border-radius:0;background:none;box-shadow:none;color:rgb(var(--ac));font-size:var(--fs);letter-spacing:-.034em}
-.hq-l .hq-x::before{display:none}
-.rb>.hq[data-on]:not(.done,.hq-ab) .hq-l>span{--g:7px;--gy:7px}
-.rb>.hq[data-on]:not(.done,.hq-ab) .hq-l .hq-x{min-height:calc(var(--fs)*1.32 + 12px);padding:0 .56em .08em;border-radius:99px;background:rgb(var(--ac)/.14)}
-.rb>.hq[data-on]:not(.done,.hq-ab) .hq-l .hq-x.no{background:rgb(from var(--not) r g b/.13)}
 .rb>.hq[data-on]:not(.done) .hq-l .hq-x{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
-.hq-l .hq-x.lift{z-index:3;cursor:grabbing!important;transition:none;background:rgb(var(--ac))!important;color:#fff!important}[data-theme=dark] .hq-l .hq-x.lift{color:#0b1020!important}
-.hq-l .hq-x.no{color:var(--not)}
-/* the pieces lie in rows of about the same length: no word is left alone in the last one */
-.hq-k{--g:8px;display:block;margin:16px calc(-1*var(--g)) calc(-1*var(--g)) 0;line-height:0;text-wrap:balance}
-.hq-k>.hq-x{vertical-align:top;margin:0 var(--g) var(--g) 0}
-.hq-k .hq-x{padding-inline:18px}
-.hq-ab .hq-k .hq-x{min-width:var(--hx);padding-inline:6px;justify-content:center;font-size:calc(var(--fs)*.94)}
+.hq-l .hq-x.lift{z-index:3;cursor:grabbing!important;transition:none;background:rgb(var(--ac))!important;box-shadow:0 0 0 .22em rgb(var(--ac));color:#fff!important}[data-theme=dark] .hq-l .hq-x.lift{color:#0b1020!important}
+.hq-l .hq-x.no{color:var(--not);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
+/* the pieces: small, in one row or in two, --cf is the size they have room for (hw.js) */
+.hq{--cm:17px}
+.hq-k{column-gap:var(--cm);margin-top:14px;white-space:nowrap;line-height:0;font-size:var(--cf,17px)}
+.hq-k>.hq-x{vertical-align:top;min-height:max(40px,2.35em);margin:0 .34em 7px 0;min-width:2.2em;padding:0 .65em .06em;border-radius:99px;font-size:inherit}
+.hq-k>.hq-x:last-child,.hq-k>.hq-x:has(+br){margin-right:0}
+.hq-ab .hq-k .hq-x{padding-inline:.3em}
 .hq-ab .hq-l>span{--g:0px}
 .hq-ab .hq-l .hq-x:first-child span::first-letter{text-transform:none}
-.hq-k .gone{background:rgb(from var(--ink) r g b/calc(.07*var(--lk)));box-shadow:none;opacity:.6}
-.hq-k .gone span{visibility:hidden}
+/* a taken piece leaves an empty place and no shadow */
+.hq-k .gone{visibility:hidden}
 /* closed: the line that is laid, or the words that wait for it */
 .rb>.hq:not([data-on]).got .hq-k,.rb>.hq:not([data-on],.got,.done) .hq-l{display:none}
-.rb>.hq:not([data-on]) .hq-l{min-height:0;margin:0;padding:0;border-color:transparent}
-.rb>.hq:not([data-on]) .hq-k{margin:0;font-size:var(--fs)}
+.rb>.hq:not([data-on]) .hq-l{margin:0;padding:0;border-color:transparent}.rb>.hq:not([data-on]) .hq-l>span{height:auto;min-height:1.32em}
+.rb>.hq:not([data-on]) .hq-k{margin:0;white-space:normal;text-wrap:balance}.rb>.hq:not([data-on]) .hq-k>br{display:none}
 .rb>.hq:not([data-on]) .hq-k>.hq-x{margin:0 .5em 0 0}
-.rb>.hq:not([data-on]) .hq-k .hq-x{min-height:0;padding:0;background:none;box-shadow:none;font-size:var(--fs);line-height:1.32}
+.rb>.hq:not([data-on]) .hq-k .hq-x{min-width:0;min-height:0;padding:0;background:none;box-shadow:none;font-size:var(--fs);line-height:1.32}
 .rb>.hq-ab:not([data-on]) .hq-k{display:none}
 .rb>.hq:not([data-on]) .hq-k .gone{display:none}
-.hq.done .hq-l{border-color:transparent}
+.hq.done .hq-l{padding-right:0;border-color:transparent}
 .hq.done .hq-l>.trb{position:static;margin:0 0 0 -6px}
-.hq.done .hq-l{padding-right:0}
 .hq.done .hq-l [data-z="."]>.hq-x:last-child::after{content:"."}
 .hq.done .hq-l [data-z]>.hq-x:last-child::after{color:var(--yes)}
 .hq.done .hq-k{display:none!important}
@@ -535,16 +536,17 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 @media (hover:hover){
 .hq-x:hover:not(:disabled,[aria-pressed=true],.sel,.no,.ok,.on,.hq-l .hq-x),:is(.hv-s:not([aria-pressed=true]),.hm-k):hover{background:var(--fh)}
 .hq-m:hover{color:var(--ink)}.hw .spk:hover{color:var(--ink);background:none}
-.hq-ab .hq-l .hq-x:hover:not(:disabled,.no){opacity:.6}.hq:not(.hq-ab) .hq-l .hq-x:hover:not(:disabled,.no,.lift){background:rgb(var(--ac)/.24)}
+.hq-ab .hq-l .hq-x:hover:not(:disabled,.no){opacity:.6}.hq:not(.hq-ab) .hq-l .hq-x:hover:not(:disabled,.no,.lift){color:rgb(var(--ac))}
 .hq-w:hover{background:rgb(from var(--ink) r g b/calc(.08*var(--lk)))}
 .hv-b:hover{transform:scale(1.05)}
 .hw-w.rb:not(.fin,.run)>.hq:not([data-on]):hover{opacity:.72}
 }
 :is(.hq-x,.hq-w,.hm-b,.hm-k,.hw-l button,.hv-b,.hv-s,.hq-m):focus-visible{outline:2px solid rgb(var(--ac));outline-offset:2px}
 
-@media (max-width:374px){.hw{--fs:21px;--fr:14.5px;--fx:16px;--hx:46px;--gq:23px;--gt:26px}.hw-a{padding-top:18px}.hq-x{padding-inline:15px}:is(.hq-o,.hq-k){--g:7px}.hv{gap:10px}.hv-b{width:48px;height:48px}}
+@media (max-width:374px){.hw{--fs:21px;--fr:14.5px;--fx:16px;--hx:46px;--gq:23px;--gt:26px}.hw-a{padding-top:18px}.hq-x{padding-inline:15px}.hq-o{--g:7px}.hv{gap:10px}.hv-b{width:48px;height:48px}}
 /* a tablet that stands */
 @media (min-width:600px) and (min-height:520px){
+.hq{--cm:19px}
 .hw{--fs:28px;--fr:18px;--fx:20px;--hx:56px;--gq:34px;--gt:44px}
 .hw-m{padding-inline:calc(var(--m) + max(20px,(100% - 640px)/2))}
 .hw-a{padding-top:40px}.hw-a h2{font-size:50px}.hw-a>p{font-size:19px}
@@ -606,8 +608,9 @@ position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:
 .hv-w{height:calc(46*var(--u))}
 .hv-w>span{gap:calc(3.4*var(--u))}
 .hv-s{height:calc(44*var(--u));padding:0 calc(16*var(--u));border-radius:calc(22*var(--u));font-size:calc(16.5*var(--u))}
-.hq-k{--g:calc(9*var(--u));margin-top:calc(18*var(--u))}
-.hq-k .hq-x{padding-inline:calc(22*var(--u))}
+.hq{--cm:calc(19*var(--u))}
+.hq-k{margin-top:calc(16*var(--u))}
+.hq-k>.hq-x{min-height:calc(46*var(--u));margin-bottom:calc(8*var(--u))}
 .hq-p{gap:calc(12*var(--u)) 0;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr)}
 .hq-p .hq-x{min-height:calc(60*var(--u));padding:calc(7*var(--u)) calc(20*var(--u));border-radius:calc(30*var(--u));font-size:calc(20*var(--u))}
 .hq-p .hq-x::after{width:calc(12*var(--u));height:calc(12*var(--u));margin-top:calc(-6*var(--u))}

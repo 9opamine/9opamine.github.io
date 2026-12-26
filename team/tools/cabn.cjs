@@ -48,7 +48,7 @@ const STEPS = {
     const [store, js, wait] = STEPS[n], ctx = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, hasTouch: touch, isMobile: touch, colorScheme: th, deviceScaleFactor: +process.env.DPR || 1 }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push(n + ': ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|GPU/.test(m.text())) errs.push(n + ': ' + m.text().slice(0, 300)); });
     await p.addInitScript(o => { for (const k in o) localStorage.setItem('live.' + k, JSON.stringify(o[k])); }, inside({ theme: th, ...store }));
-    await p.goto('https://9opamine.github.io/');
+    await p.goto('https://9opamine.github.io/#today');
     await p.waitForSelector('.cab.gl', { timeout: 15000 }).catch(() => errs.push(n + ': no light'));
     await sleep(js ? 300 : wait);
     if (js) { await p.evaluate(js); await sleep(wait); }

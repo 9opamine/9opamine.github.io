@@ -1,7 +1,8 @@
 {
   "name": "Studella – разговорный английский",
   "short_name": "Studella",
-  "start_url": "./",
+  "id": "./",
+  "start_url": "./#today",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",

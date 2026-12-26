@@ -280,6 +280,7 @@ const againStop = () => { if (typeof Again !== 'undefined') Again.stop(); };
 // words: those of this day; more: a few before their day; hard: where there were mistakes; verbs and g3: the irregular verbs;
 // s:fruit new words of a set, r:fruit its words once more
 function openAgain(kind) {
+  if (Pay.bar()) return;
   const sets = /^[sr]:/.test(kind), put = () => Again.open(kind);
   wakeVoice();
   // the words of all sets tell whether another word would do as well

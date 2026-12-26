@@ -8,7 +8,7 @@ const [, , name, th, places, sizes] = process.argv;
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ignoreHTTPSErrors: true, hasTouch: t, isMobile: t }), p = await ctx.newPage();
     p.on('pageerror', e => console.log(wh, 'PAGE ERROR', e.message, (e.stack || '').split('\n').slice(1, 3).join(' | ')));
     await p.addInitScript(([t, st]) => { try { localStorage.setItem('live.theme', JSON.stringify(t)); for (const [k, v] of Object.entries(st)) localStorage.setItem('live.' + k, JSON.stringify(v)); } catch {} }, [th, JSON.parse(process.env.ST || '{}')]);
-    await p.goto('https://9opamine.github.io/');
+    await p.goto('https://9opamine.github.io/#today');
     await p.waitForFunction(() => document.querySelector('.land'));
     await sleep(+(process.env.WAIT || 1300));
     let i = 0;

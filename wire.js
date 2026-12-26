@@ -69,7 +69,10 @@ const Wire = {
       const m = typeof ev.data === 'string' && ev.data.startsWith('{"studella":') ? JSON.parse(ev.data).studella : null;
       if (!m || ws !== Live.ws) return;
       // the next line to Google is open there, or could not be opened: see prepare and swap in voice.js
-      if ('next' in m) Live.far(m.next); else { Live.compat = m.compat; Live.slim = !!m.slim; }
+      if ('next' in m) Live.far(m.next);
+      // a teacher that answers only after the app has looked at the words of the student
+      else if (m.said) { let x = ''; try { x = S.L === L ? wordsMark(L) : ''; } catch (e) { console.error(e); } Live.send({ studella: { said: m.said, mark: x } }); }
+      else { Live.compat = m.compat; Live.slim = !!m.slim; Live.mind = !!m.mind; }
     });
     Live.connect(ws);
     if (L.packOut) Live.tag = '';
@@ -120,6 +123,7 @@ const Wire = {
     if (r.err === 'off' && OLD_HOME) { this.heard(false, true); return void loadModels().then(() => { if (S.L === L && !L.ended && !L.paused) Live.connect(); }); }
     if (r.err === 'over') return endLesson('ended');
     if (r.err === 'closed') return this.sheet('Этот урок сейчас закрыт', 'План изменился. Выбери в\u00a0нём урок ещё раз.', 'wire-plan', 'К плану');
+    if (r.err === 'pay') { Acc.sync(); return this.sheet('Оплаченные уроки закончились', 'Выбери следующие, и\u00a0можно начинать.', 'pay-out', 'Выбрать уроки'); }
     // the first lesson costs nothing, so there is one for a person: the server counts accounts on a device and from an address. The test of
     // the level is free as well, and it is not for every day
     if (r.err === 'free') return r.why === 'level' ? this.sheet('Уровень определяли недавно', 'Через месяц проверку можно пройти снова. Уровень растёт и\u00a0без неё: после модулей и\u00a0экзаменов.', 'wire-plan', 'К\u00a0плану') : r.why === 'ip' ? this.sheet('Попробуй завтра', 'Сегодня из\u00a0этой сети начали много первых уроков. Через мобильный интернет урок начнётся сразу.', 'wire-plan', 'К\u00a0плану') : this.sheet('Бесплатный урок уже был', 'На\u00a0этом устройстве его прошли с\u00a0других аккаунтов. Войди в\u00a0тот, где он был, и\u00a0продолжай с\u00a0него.', 'wire-plan', 'К\u00a0плану');
@@ -169,14 +173,17 @@ const Wire = {
     }
     if (news) Acc.sync();
   },
+  // the student has come to the page of today: a lesson that was broken off is offered there
+  soon() { if (!this.asked && this.lt) { clearTimeout(this.lt); this.lt = setTimeout(() => this.lost(), 1200); } },
   // the lesson of a page that is gone: another tab may still be in it
   async lost() {
     const x = store.get('wl', null), wait = x ? 90000 - (Date.now() - x.t) : 0;
     if (!x || !Acc.s || S.L) return;
     // it can go on: the student decides. Without an answer it waits as long as the server does
     if (canGoOn(x.k)) {
-      if (!this.asked && S.screen === 'home' && $('#veil') && $('#veil').hidden && !await this.held(x.k.id) && !S.L) { this.asked = true; this.offer(x.k); }
-      return void setTimeout(() => this.lost(), 60000);
+      if (!this.asked && S.screen === 'today' && $('#veil') && $('#veil').hidden && !await this.held(x.k.id) && !S.L) { this.asked = true; this.offer(x.k); }
+      clearTimeout(this.lt);
+      return void (this.lt = setTimeout(() => this.lost(), 60000));
     }
     if (wait > 0) return void setTimeout(() => this.lost(), wait + 1000);
     store.set('wl', null);

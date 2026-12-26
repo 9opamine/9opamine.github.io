@@ -215,7 +215,7 @@ const lying = () => window.matchMedia('(min-width:560px) and (max-height:519px)'
 const Cab = {
   s: '', wide: false, full: false, glow: null, lit: null, show: '', fit: 1, mood: '', top: 0, far: 0, late: false, k: 0,
   // each page is a screen of its own for the history of the browser
-  as: { today: 'home', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report', test: 'score' },
+  as: { today: 'today', plan: 'plan', work: 'tasks', words: 'words', stat: 'stats', me: 'me', rep: 'report', test: 'score', pay: 'pay', paid: 'paid' },
   html() {
     const wide = this.wide = broad() || lying();
     this.flat = lying();
@@ -331,6 +331,7 @@ const Cab = {
     if (now !== true) { screenIn(this.as[s]); if (sub) this.note(sub); }
     app.classList.remove('in');
     this.s = s;
+    if (s === 'today') Wire.soon();
     this.top0(0, y0, c0);
     box.dataset.s = s;
     box.dataset.a = p.at || '';
@@ -604,7 +605,7 @@ const Cab = {
     const g = this.glow, box = $('.cab'), c = $('#cb-light'), m = $('#cb-m');
     if (!box || !c) return;
     // on a phone the card on top makes room for the picture of the student in its corner. Not one that stands in the list
-    const cut = !this.wide && $('#cb-p').parentElement === box;
+    const cut = !this.wide && this.s !== 'pay' && $('#cb-p').parentElement === box;
     box.toggleAttribute('data-cut', cut);
     // the sign over that card is white, on the bare page it is black
     if (!this.wide) Lit.over($('.cb-z'), cut);
@@ -813,7 +814,7 @@ const PlanPage = {
   },
   light() {
     // before the first lesson there is no level: every row can be looked at, and all of them lead to that lesson
-    const x = this.one || {}, was = x.key && S.history.find(h => h.key === x.key), sum = was ? [{ x: 'Итоги урока', act: 'open', v: String(was.at) }] : [], go = S.trial ? { x: x.ok ? was && Cab.wide ? 'Ещё раз' : 'Пройти ещё раз' : 'Начать урок', act: 'pl-go', soft: !!x.ok } : { x: 'Первый урок', act: 'start' }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
+    const x = this.one || {}, was = x.key && S.history.find(h => h.key === x.key), sum = was ? [{ x: 'Итоги урока', act: 'open', v: String(was.at) }] : [], go = S.trial ? { x: Pay.word(x.ok ? was && Cab.wide ? 'Ещё раз' : 'Пройти ещё раз' : 'Начать урок'), act: 'pl-go', soft: !!x.ok } : { x: 'Первый урок', act: 'start' }, ball = Cab.wide ? 'ball' : 'none', next = { x: 'К\u00a0ближайшему уроку', act: 'pl-next', soft: true };
     if (x.h) { const k = arrOf(x.h.added).length; if (!Cab.wide) return { h: `|${minOf(x.h.min)}`, a: k ? `${k} ${nWord(k, 'новое слово', 'новых слова', 'новых слов')}` : '', show: 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(x.h.at) }] }; }
     if (x.h) return { h: `|${x.t}`, a: `${whenOf(x.h.at)}, ${minOf(x.h.min)}`, show: Cab.wide ? 'glass' : 'none', b: [{ x: 'Открыть итоги', act: 'open', v: String(x.h.at) }] };
     if (x.to) return { h: 'Последние уроки|дались тяжело', show: ball, b: [{ x: `Перейти на\u00a0${x.to}`, act: 'pl-shift', v: x.to }] };
@@ -1041,7 +1042,7 @@ function openRow(li, box = li.closest('.ro')) {
   if (on) inView(li);
 }
 // the results of a lesson and of a test are in files of their own (report.js, quiz.js)
-const pageOf = s => s === 'rep' ? Recap : s === 'stat' ? Stats : s === 'me' ? Me : s === 'test' ? Score : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage })[s];
+const pageOf = s => Pay.closed(s) ? Pay.page(s) : s === 'pay' ? Till : s === 'paid' ? Won : s === 'rep' ? Recap : s === 'stat' ? Stats : s === 'me' ? Me : s === 'test' ? Score : ({ today: Today, plan: PlanPage, work: Tasks, words: WordsPage })[s];
 document.addEventListener('theme', () => Cab.dye());
 // what has come from another device goes into the open page quietly, when nobody writes or opens anything on it
 function renewPage() {
@@ -1063,7 +1064,7 @@ function renewPage() {
 }
 document.addEventListener('news', renewPage);
 Object.assign(LAND, {
-  cab(b, v) { const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.tap(b, v, sub); },
+  cab(b, v) { if (S.screen === 'home' && Nav.meet()) return; const sub = b && b.dataset ? b.dataset.sub || '' : ''; if (Cab.s === v && pageOf(v).deep && pageOf(v).deep(sub) < 0 && history.state && history.state.deep && !PREVIEW) return void history.back(); Cab.tap(b, v, sub); },
   row(b) { openRow(b.closest('.ro-r')); },
   'tk-at'(b) { Tasks.pick(b.closest('.ro-r').dataset.k); },
   'pl-at'(b) { PlanPage.pick(b.closest('.ro-r').dataset.k); },
