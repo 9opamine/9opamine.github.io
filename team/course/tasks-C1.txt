@@ -449,3 +449,144 @@ It's not so much a mistake [as|than|but] a habit.=Это не столько о�
 I could do [with|for|of] a bit more practice under pressure.=Мне не помешало бы потренироваться в спешке.
 No matter how [hard I try|I hard try|hard do I try], this word slips my mind.=Как ни стараюсь, это слово вылетает из головы.
 That phrase is a bit of a [mouthful|mouthed|mouth full of].=Эту фразу и не выговоришь.
+
+@essay-r
+! Говори не о сюжете, а о том, как сделан текст. Pathetic – жалкий, а не патетический.
+What she leaves [unsaid|unsaying|not told of] matters most.=Важнее всего то, что она оставляет недосказанным.
+The essay opens [with|by|from] a small everyday scene.=Эссе начинается с маленькой бытовой сцены.
+The author [makes fun of|makes fun on|does fun of] himself first.=Автор прежде всего смеётся над собой.
+That was a [pathetic|pathetical|pathos] excuse.=Это была жалкая отговорка.
+The tone [shifts|shifts itself|is shifted by] halfway through.=К середине тон меняется.
+He turns a nuisance [into|in|to be] an adventure.=Он превращает неприятность в приключение.
+An adventure is only an inconvenience [rightly considered|right considering|rightly consider].=Приключение – это всего лишь неудобство, если верно на него посмотреть.
+The argument is carried by [examples|the exemplary|exampling] rather than logic.=Мысль держится на примерах, а не на логике.
+@speech-an
+! Назови приём и что он делает: The repetition builds towards … Не только inspiring.
+The repetition builds [towards|at|against to] a single promise.=Повторы ведут к одному обещанию.
+The soldiers shall not have died in [vain|vein|vane].=Солдаты погибли не напрасно.
+The speech calls [on us to|us on to|for us that] finish the work.=Речь призывает нас завершить это дело.
+He [draws|pulls|leads] a contrast between words and deeds.=Он противопоставляет слова делам.
+The speech was addressed [to|for|at] a nation at war.=Речь была обращена к стране, где шла война.
+Short words give the ending [its force|the its force|force of it's].=Короткие слова придают концовке силу.
+The image of birth runs [through|across over|along to] the whole text.=Образ рождения проходит через весь текст.
+Few speeches have [stood|stayed|kept] the test of time so well.=Немногие речи так хорошо выдержали проверку временем.
+@sceptic
+! Thin evidence – слабые доказательства. To put it mildly, I dare say смягчают резкое мнение.
+The evidence is thin, to put it [mildly|mild|softly speaking].=Доказательств, мягко говоря, мало.
+That's the bit I'd like to push [on|at to|over].=На этом месте мне хочется остановиться подробнее.
+There is a small [link|linking|tie of] between the two.=Между ними есть небольшая связь.
+What would change your [mind|opinion about|head]?=Что заставило бы тебя передумать?
+Nobody interviews the ones who [failed|were failed|have fail].=У тех, кто потерпел неудачу, интервью не берут.
+I'm not [convinced|convincing|convince] by this argument.=Меня этот довод не убеждает.
+The claim doesn't [hold up|hold over|hold off] under closer inspection.=При ближайшем рассмотрении утверждение не выдерживает.
+You should take such stories with a [pinch|pitch|punch] of salt.=К таким историям стоит относиться с долей скепсиса.
+@med-read
+! Risk doubled – спроси: from what to what? Control group – группа сравнения. Link – ещё не причина.
+The risk [doubled|was double|has double], but from one in a million to two.=Риск удвоился, но с одного на миллион до двух.
+The control [group|team|grouping] ate at seven.=Контрольная группа ела в семь.
+Late diners are twice [as likely|so likely|likelier as] to fall ill.=У тех, кто ужинает поздно, вероятность заболеть вдвое выше.
+The study was [funded by|founded by|funding from] a food company.=Исследование оплатила пищевая компания.
+A link is not the same [as|like|with] a cause.=Связь – это ещё не причина.
+Night work may be the real [culprit|guilt|cause for].=Настоящим виновником может быть ночная работа.
+I have yet [to see|seeing|see] any proof.=Доказательств мне пока никто не показал.
+The study shows [a rise in|a raise in|a rising of] risk of 0.01 per cent.=Исследование показывает рост риска на 0,01 процента.
+@poem
+! Одного верного прочтения нет: покажи слово, из которого растёт твоё. Verse – строфа.
+The last line turns everything upside [down|under|over].=Последняя строка всё переворачивает.
+The poem can be [read|reading|readable] in two ways.=Стихотворение можно прочитать двояко.
+The apple [stands for|stands as for|stands from] hidden anger.=Яблоко символизирует скрытый гнев.
+The first and second lines [rhyme|rime of|are rhyming with].=Первая и вторая строки рифмуются.
+Something always gets [lost in|lost by|losing in] translation.=При переводе всегда что-то теряется.
+The rhythm is [deceptively|deceptive|deceiving] simple.=Ритм обманчиво простой.
+It leaves a great deal to [the imagination|imagine|imagination's].=Он многое оставляет воображению.
+In the second [verse|verses|vers], anger becomes a plant.=Во второй строфе гнев становится растением.
+@world-e
+! Ясно – значит хорошо. Переспрашивай с выбором: Sorry, did you say fifteen or fifty?
+Sorry, [did you say|have you say|you did say] fifteen or fifty?=Простите, вы сказали пятнадцать или пятьдесят?
+I didn't quite [catch|take on|hold] the last number.=Последнее число мне не удалось расслышать.
+Just to make sure we're on the same [page|paper|side of].=Просто хочу убедиться, что мы понимаем друг друга.
+Could we bring the meeting [forward|before|in front]?=Можем ли мы перенести встречу на более раннее время?
+What do you [mean by|mean with|mean under] the paper?=Что вы имеете в виду под словом «бумага»?
+Her accent is easy to [follow|follow after|follow it].=За её речью легко следить.
+[Correct me if|Correct me when that|Correct to me if] I'm wrong, but the ship leaves on the thirteenth.=Поправьте меня, если я ошибаюсь, но судно уходит тринадцатого.
+It took me a while to get [used to|use to|used at] his accent.=Не сразу удалось привыкнуть к его акценту.
+@contract
+! Shall в договоре – обязан. Eventual – итоговый, а не возможный. Liable for – несёт ответственность за.
+Either party may terminate [with|on having|by] a month's notice.=Каждая сторона может расторгнуть договор, предупредив за месяц.
+The Tenant shall be liable [for|of|to have] any damage.=Арендатор несёт ответственность за любой ущерб.
+The deposit [shall be returned|shall returned|shall to return] within thirty days.=Залог возвращается в течение тридцати дней.
+Read the small [print|letters of|printing] before you sign.=Перед подписью прочитай мелкий шрифт.
+The clause doesn't [apply|appeal|belong] to the first year.=Этот пункт не распространяется на первый год.
+The agreement is renewed [unless|if not that|except] you give notice.=Договор продлевается, если вы не уведомите об отказе.
+The [eventual|event|possibly] cost was twice the estimate.=Итоговая стоимость оказалась вдвое выше сметы.
+Both parties are [bound by|bounded with|binding by] this agreement.=Договор обязателен для обеих сторон.
+@sources
+! Твоя мысль ведёт, источники поддерживают. According to Lee, … – без he thinks.
+[While|Despite|During] Lee stresses cost, Khan focuses on fairness.=Ли подчёркивает цену, а Хан говорит о справедливости.
+[According to|According for|As according] Lee, the scheme is too expensive.=По мнению Ли, программа слишком дорогая.
+Ortega's experience [supports|supports to|is support for] this view.=Опыт Ортеги подтверждает это мнение.
+All three agree [that|on that|about that what] hours matter.=Все трое согласны, что часы важны.
+Khan takes a different [view|sight|look to].=Хан придерживается другого взгляда.
+The two authors [reach|come|arrive] opposite conclusions.=Два автора приходят к противоположным выводам.
+Neither of them [considers|consider about|is consider] restaurants.=Никто из них двоих не рассматривает рестораны.
+Her claim is [based on|based at|basing on] 140 interviews.=Её утверждение основано на 140 интервью.
+@gram-hear
+! Right, you know, sort of держат речь, а не спрашивают. Для письма эти слова не годятся.
+The thing [is|has|does], right, nobody actually asked.=Дело-то в том, что никто и не спросил.
+"I've got a [proposal|propose|proposing]," he goes.=«У меня предложение», – говорит он.
+It's less of a proposal and more [of a|a|like of] threat.=Это не столько предложение, сколько угроза.
+She'd agree [with|to|on] a lamp post.=Она бы и с фонарным столбом согласилась.
+I couldn't [face|look at to|stand of] the rest of the meeting.=Высидеть остаток собрания было выше моих сил.
+When you put it like [that|so|such], it does sound silly.=Если так сказать, и правда звучит глупо.
+He was a bit [vague|vaguely|vagueness] about the price.=Насчёт цены он говорил туманно.
+I just [popped in|popped at|popped out in] for ten minutes.=Мне хватило заглянуть на десять минут.
+@lecture2
+! Which brings me to … – мост к следующей части. Лекцию дают: give a lecture.
+That's a digression, [but|and so|or] an instructive one.=Это отступление, но поучительное.
+Which [brings me|carries me|fetches me] to my third point.=И это подводит меня к третьему пункту.
+She [gave|did of|told] a lecture on the history of time.=Она прочитала лекцию об истории времени.
+Take away one of them, and the argument [falls apart|falls off to|falls away part].=Убери один из них, и довод рассыпается.
+His critics have got [a point|the dot|a right].=В словах его критиков есть правда.
+The railway made it [necessary to|necessary|need to] share one time.=Железная дорога заставила всех жить по одному времени.
+It wasn't just a [figure of speech|speech's figure|figure from speech].=Это был не просто оборот речи.
+[Not until 1880|Until not 1880|No until 1880] did Greenwich time become law.=Только в 1880 году время по Гринвичу стало законом.
+@wrk-hear
+! Tabled: в Британии – вынесли на обсуждение, в США – отложили. After respect обычно идёт but.
+With respect, we've [been|gone|went] here before.=При всём уважении, мы это уже проходили.
+Closing the plant would [pay for itself|pay itself of|pay by itself for] in three years.=Закрытие завода окупилось бы за три года.
+Is there a version you could live [with|by it|on]?=Есть ли вариант, который вас устроит?
+The final decision [rests with|rests to|lies for] the board.=Окончательное решение за советом.
+I merely [mention|mention of|mentioning] it.=Просто к слову пришлось.
+Let's stay [with|by to|at] the figures.=Давайте держаться цифр.
+He read [between the lines|through lines|the between lines] and kept quiet.=Он всё понял между строк и промолчал.
+She [put forward|put on|put over to] a proposal to close the plant.=Она выдвинула предложение закрыть завод.
+@novel
+! Narrator – рассказчик, и верить ему не обязательно. Незнакомое слово отметь и читай дальше.
+The narrator is [hiding|hidden|hide] something from us.=Рассказчик что-то от нас скрывает.
+He [claims|claims to us|pretends that] to have known them well.=Он утверждает, что хорошо их знал.
+We had known them for nine years, and yet we knew nothing [about them|over them|on them].=Мы знали их девять лет и всё же ничего о них не знали.
+An [unreliable|irreliable|unrelied] narrator makes you read twice.=Ненадёжный рассказчик заставляет читать дважды.
+The book is told [from|by|out] his point of view.=Книга рассказана с его точки зрения.
+The style [takes|makes|gives] some getting used to.=К этому стилю надо привыкнуть.
+It gradually [dawns on|dawns to|downs on] the reader that he is lying.=До читателя постепенно доходит, что он лжёт.
+His tone gives him [away|out of|off from].=Его выдаёт тон.
+@satire
+! Deadpan – шутка с каменным лицом. Joke – анекдот, anecdote – случай из жизни.
+It's funny because it's [nearly|near|nearby] true.=Смешно, потому что почти правда.
+He told us an amusing [anecdote|joke of|anecdotal] from his own life.=Он рассказал нам забавный случай из своей жизни.
+The joke went right [over|above|on] my head.=До меня эта шутка не дошла.
+She said it with a completely [straight|strict|right] face.=Она сказала это с совершенно серьёзным лицом.
+The programme [pokes|points|picks] fun at official language.=Передача высмеивает канцелярский язык.
+We are fully committed [to moving|to move|for moving] in a direction.=Мы полностью привержены движению в некоем направлении.
+Some viewers took the news [seriously|serious|for seriously].=Некоторые зрители приняли новость всерьёз.
+Satire works [by|with|from] exaggerating what is already there.=Сатира преувеличивает то, что уже есть.
+@long-hear
+! Dodge / avoid a question – уйти от вопроса, а не run away. На каждую часть – новая задача.
+He dodged that question rather [neatly|neat|neatness].=От этого вопроса он ушёл довольно ловко.
+She changed the [subject|theme of|object] twice.=Она дважды сменила тему.
+You've done your [homework|homeworks|house work], I see.=Вижу, вы хорошо подготовились.
+She learned to cook out [of|from|by] self-defence.=Она научилась готовить в целях самозащиты.
+The question caught her [off guard|out of guard|off the guards].=Вопрос застал её врасплох.
+He never [let|lets to|leaves to] go of the question.=Он так и не отступился от вопроса.
+I miss the second [before|in front of|ago] the door opens.=Скучаю по той секунде, когда дверь вот-вот откроется.
+She finally [opened up|opened out of|opened off] about her husband.=Наконец она откровенно рассказала о муже.

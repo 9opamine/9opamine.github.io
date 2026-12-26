@@ -459,3 +459,134 @@ I'd rather you [didn't|don't|won't] tell anyone.=Лучше никому не р
 She made me [promise|to promise|promising] to stay in touch.=Она взяла с меня слово не пропадать.
 There were [hardly any|hardly no|hardly some] mistakes in the second draft.=Во втором черновике почти не было ошибок.
 He speaks English much [more fluently|more fluent|fluentlier] than a year ago.=Он говорит по-английски гораздо свободнее, чем год назад.
+
+@profile-r
+! Famous – знаменитый, notorious – печально известный. Отношение автора видно по прилагательным.
+She never planned [to become|becoming to|become] famous.=Она никогда не планировала стать знаменитой.
+The town is [notorious|noted good|famously] for its terrible traffic.=Город печально известен ужасными пробками.
+By all [accounts|counts of|account], the silence lasted a minute.=По общему мнению, молчание длилось минуту.
+He was, she admits, [quite|quiet|quit] right.=Он был, признаёт она, совершенно прав.
+Most articles leave [out|off to|over] the parts that don't fit.=Большинство статей опускает то, что не вписывается.
+She's a woman [of|with having|from] few words.=Она немногословна.
+He has taught there ever [since|from|after that].=С тех пор он там и преподаёт.
+Her early life is [less well known|less good known|little well known].=Её ранние годы известны меньше.
+@fut-hear
+! Will – уверен, is likely to – вероятно, may well – вполне возможно. Отмечай это в заметках.
+Cities will have doubled in size [by|until|till] 2060.=К 2060 году города вырастут вдвое.
+Trees are likely [to become|become|becoming] as important as pipes.=Деревья, вероятно, станут так же важны, как трубы.
+Some of them [may well|may good|can well to] live alone.=Вполне возможно, что некоторые из них будут жить одни.
+There's very little [doubt|doubtful|question of] about it.=В этом почти нет сомнений.
+I wouldn't [bet|bat|beat] my house on it.=Дом на это не поставлю.
+[Two thirds|Two third|The two of third] of us will live in cities.=Две трети из нас будут жить в городах.
+A bench might [turn out|turn over|turn off] to be the cheapest medicine.=Скамейка может оказаться самым дешёвым лекарством.
+My main [point|dot|sense] is that ordinary things matter.=Главная мысль: важны обычные вещи.
+@dilemma-hear
+! In her place – на её месте. Conscience – совесть, conscious – осознанный, в сознании.
+I'd have done the same [in|on|at] her place.=На её месте любой поступил бы так же.
+My [conscience|conscious|consciousness] is clear.=Моя совесть чиста.
+If it isn't yours, you hand it [in|on to|by].=Если это не твоё, это сдают.
+[Suppose|Supposing that if|Suppose if] everyone did it.=Представь, что так сделали бы все.
+Would you feel differently if it [had been|would be|has been] thirty euros?=Чувства были бы другими, будь там тридцать евро?
+She was behind [with|on the|for] the rent.=Она задолжала за квартиру.
+She couldn't [have known|had known|knew] that at the time.=Тогда она не могла этого знать.
+That [does change|does changes|is change] things a bit.=Это и правда немного меняет дело.
+@news-read
+! Заголовок Minister resigns – это «ушёл в отставку». Critic – человек, criticism – критика.
+Mistakes [were made|made|have made], says the minister.=Были допущены ошибки, говорит министр.
+The plan has met with strong [criticism|critic|criticise].=План вызвал резкую критику.
+The film [critic|critique|criticism] gave it one star.=Кинокритик поставил фильму одну звезду.
+The work was [carried out|carried off|carried over] before seven.=Работы провели до семи утра.
+[According to|Accordingly|In according to] the council, the trees were diseased.=По данным совета, деревья были больны.
+The plan was approved [in March|at March|on March].=План одобрили в марте.
+The mayor [refused|denied|rejected] to answer our questions.=Мэр отказался отвечать на наши вопросы.
+[It has been admitted|It has admitted|There has been admitted] that the letter was late.=Было признано, что письмо опоздало.
+@meeting-hear
+! Discuss the plan, mention the price – без about. Suggest – с глаголом на -ing.
+Anna suggested [postponing|to postpone|postpone of] the launch.=Анна предложила отложить запуск.
+Victor [mentioned|mentioned about|mentioned of] the cost twice.=Виктор дважды упомянул расходы.
+We're ready, [provided|provide|providing for] that the checks are finished.=Мы готовы при условии, что проверки закончены.
+Priya [offered|suggested|proposed us] to check every battery.=Прия предложила проверить каждую батарею.
+Victor agreed [to lend|lending|for lending] four people.=Виктор согласился выделить четырёх человек.
+Is there anything [in between|between in|at between]?=Есть ли что-то среднее?
+I'd like it [written|to write|writing] down.=Прошу это записать.
+She expressed doubts [about|for|at] the date.=Она выразила сомнения насчёт даты.
+@style-r
+! Официально: We regret to inform you, owing to, no later than. Другу: Sorry, it's off!
+We regret [to inform|informing|to information] you that the event is cancelled.=С сожалением сообщаем, что мероприятие отменено.
+The concert is cancelled [owing to|owing|owed for] illness.=Концерт отменён по болезни.
+[Should you wish|Should you to wish|You should wish if] to receive a refund, please complete the form.=Если вы хотите вернуть деньги, заполните форму.
+Please return the form no [later|late|latest] than 31 March.=Верните форму не позднее 31 марта.
+The concert will not [take place|take part|have a place] on Friday.=В пятницу концерт не состоится.
+[Fancy|Fancy to|Do you fancy of] a pizza instead?=Может, лучше пиццу?
+We apologise for any [inconvenience|unconvenience|inconvenient] caused.=Приносим извинения за неудобства.
+Bad news: tonight's concert is [off|away|out of].=Плохие новости: сегодняшний концерт отменили.
+@debate-hear
+! With all due respect – вежливое несогласие. I'll give you that – тут вы правы.
+With all due [respect|respects|respectful], that's not what we're discussing.=При всём уважении, мы обсуждаем не это.
+You haven't [answered|answered to|answered on] my question.=Вы не ответили на мой вопрос.
+It's not [as simple as that|so simple that|as simple like that].=Всё не так просто.
+Let me just [finish|to finish|finishing].=Дайте мне закончить.
+It would [cost|cost to|be cost] a fifth of that.=Это стоило бы в пять раз меньше.
+I'll take that [as|like|for being] a maybe.=Считаю это за «может быть».
+[Nobody should|Nobody shouldn't|Should nobody] have to walk home at night.=Никто не должен ходить домой пешком по ночам.
+He keeps [avoiding|to avoid|avoid] the question.=Он всё время уходит от вопроса.
+@film-hear
+! Hardly – едва, почти не. Tone важнее слов: That explains so much может быть насмешкой.
+Tell me you're [joking|joke|being joke].=Скажи, что ты шутишь.
+It's tiny. It [hardly|hard|harder] counts.=Он крошечный. Почти не считается.
+We were [meant|mean|meaning] to be found here.=Нас здесь и должны были найти.
+He [forgot to mention|forgot mention|forgot to mention about] it.=Он забыл об этом сказать.
+Somebody rang the police [in advance|in advanced|at advance].=Кто-то заранее позвонил в полицию.
+Put it [back|behind|again]!=Положи на место!
+The chair came out of [nowhere|anywhere|nothing where].=Стул возник из ниоткуда.
+That [explains|explains me|is explaining to] so much.=Это многое объясняет.
+@lecture
+! Give a lecture on – читать лекцию о. Turn to – перейти к, to sum up – подводя итог.
+Let's turn [to|on|at] the second cause.=Перейдём ко второй причине.
+She gave a [lecture on|lecture in|lecture for] the Great Fire.=Она прочитала лекцию о Великом пожаре.
+[To sum up|To sum|For summing], there were four causes.=Подводя итог: причин было четыре.
+On [top of|top to|the top] that, a strong wind was blowing.=Вдобавок дул сильный ветер.
+Keep that word in [mind|memory of|your head of].=Запомните это слово.
+The fire [turned out|turned off|turned in] to be impossible to stop.=Оказалось, что остановить огонь невозможно.
+The houses were made [largely|large|at large] of wood.=Дома были в основном из дерева.
+Most of the city [had been destroyed|had destroyed|was been destroyed].=Большая часть города была уничтожена.
+@text-read
+! Одно исследование suggests, а не proves. Skim – пробежать глазами, scan – искать нужное.
+The study [followed|followed after|followed up of] 500 people for ten years.=Исследование десять лет следило за 500 людьми.
+The results [suggest|suggest us|are suggest] that testing works better.=Результаты говорят о том, что самопроверка работает лучше.
+He learned the list by [heart|head|memory of].=Он выучил список наизусть.
+[The more|More|The most] you recall, the better you remember.=Чем больше вспоминаешь, тем лучше запоминаешь.
+We forget [a large part|a big deal part|large part] of it within an hour.=Большую часть этого мы забываем за час.
+One [explanation|explaining|explain] is that memory is a path.=Одно из объяснений: память – это тропа.
+Reading again [feels|is feeling|feels like] useful, but it isn't enough.=Перечитывать кажется полезным, но этого мало.
+The method works best when you find out [what you got wrong|what did you get wrong|what got you wrong].=Способ лучше всего работает, когда узнаёшь, где ошибка.
+@client-hear
+! Проверь, что понял верно: Have I got that right? If I understand you correctly, …
+So, if I understand you [correctly|correct|in correct], speed matters most.=То есть, если я правильно понимаю, важнее всего скорость.
+Have I got that [right|true|rightly]?=Всё верно?
+I've been on [hold|held|holding] for fifteen minutes.=Я пятнадцать минут жду на линии.
+I'll [ring you back|ring back you|ring to you back] by noon.=Я перезвоню вам до полудня.
+Is there a date you need it [by|until|to]?=К какому числу вам это нужно?
+The oven will arrive [no later than|not late than|no latest than] Friday.=Духовка приедет не позже пятницы.
+She was [promised|promising|promise] a discount.=Ей обещали скидку.
+Nobody has told me when [the oven is coming|is the oven coming|does the oven come].=Мне никто не сказал, когда привезут духовку.
+@book-club
+! Warm to a character – проникнуться симпатией. Tell the story of – рассказывать историю.
+I couldn't warm [to|with|up on] the main character.=Главный герой так и не вызвал симпатии.
+The novel [tells the story|tells about the story|says the story] of a family house.=Роман рассказывает историю семейного дома.
+I read it in [the original|original|an original].=Эту книгу мне довелось прочитать в оригинале.
+Vera [hesitated|hesitated herself|was hesitate] before she opened the diary.=Вера помедлила, прежде чем открыть дневник.
+The first chapter [grabs|catches at|grips on] your attention.=Первая глава сразу захватывает.
+I couldn't put it [down|off of|away from].=От книги было не оторваться.
+The narrator isn't [entirely|entire|the entire] honest with us.=Рассказчица с нами не совсем честна.
+The ending left me [cold|coldly|with cold]: I felt nothing.=Финал не тронул меня: ничего внутри не дрогнуло.
+@doc-hear
+! What nobody expected was … – так выделяют неожиданное. К новому голосу привыкают секунд десять.
+What nobody expected [was|it was|were] the silence.=Чего никто не ожидал, так это тишины.
+The villagers were [given|giving|gave] two years to leave.=Жителям деревни дали два года, чтобы уехать.
+You have to read [between|among|through of] the lines.=Надо читать между строк.
+She kept the bucket [till|by|for] the day she died.=Она хранила ведро до самой смерти.
+The church wall appears when the water [falls|is fallen|fells].=Стена церкви появляется, когда вода спадает.
+People come from miles [around|round of|about to] to see it.=Посмотреть на это съезжаются со всей округи.
+The gate [leads|brings|is leading to] nowhere.=Калитка никуда не ведёт.
+The last [to leave|leaving|for leave] was the teacher.=Последней уехала учительница.

@@ -1,13 +1,13 @@
-// Проверяет материал уроков письма и повторения: node team/course/forms.cjs. Формат описан в начале write.txt и review.txt
+// Проверяет материал уроков письма, повторения, чтения и аудирования: node team/course/forms.cjs. Формат описан в начале write.txt, review.txt, read.txt и hear.txt
 const fs = require('fs'), rd = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8').split('\n');
 const C = new Map(); let bad = 0, n = 0;
 for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) for (const l of rd(`out/${lv}.txt`)) { const f = l.split('|'); if (l[0] !== '#' && f.length > 5) C.set(`${lv}.${f[0]}`, { i: n++, kind: f[8] }); }
 const tasks = new Set(); for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) for (const l of rd(`tasks-${lv}.txt`)) if (l[0] === '@') tasks.add(`${lv}.${l.slice(1)}`);
-const read = f => { const m = new Map(); let k, was = ''; for (const l of rd(f)) { if (!l.trim() || l[0] === '#') continue; if (l[0] === '@') { k = l.slice(1); if (m.has(k)) err(k, 'дважды'); m.set(k, {}); } else { if (!/^[a-z=] \S/.test(l)) err(k, 'строка', l); if (/^[msxf]/.test(was) !== (l[0] === '=')) err(k, 'перевод', l); if (l[0] === '=' && !/[а-яё]/i.test(l)) err(k, 'перевод не по-русски', l); (m.get(k)[l[0]] ||= []).push(l.slice(2)); } was = l; } return m; };
+const read = (f, tr) => { const m = new Map(); let k, was = ''; for (const l of rd(f)) { if (!l.trim() || l[0] === '#') continue; if (l[0] === '@') { k = l.slice(1); if (m.has(k)) err(k, 'дважды'); m.set(k, {}); } else { if (!/^([a-z=]|q[123]) \S/.test(l)) err(k, 'строка', l); if (tr && /^[msxf]/.test(was) !== (l[0] === '=')) err(k, 'перевод', l); if (l[0] === '=' && !/[а-яё]/i.test(l)) err(k, 'перевод не по-русски', l); const c = l.split(' ')[0]; (m.get(k)[c] ||= []).push(l.slice(c.length + 1)); } was = l; } return m; };
 const err = (...x) => { bad++; console.log('!', ...x); }, ru = x => /[а-яё]/i.test(x), cnt = (d, c) => (d[c] || []).length;
 const between = (k, d, c, a, b) => { if (cnt(d, c) < a || cnt(d, c) > b) err(k, c, 'строк', cnt(d, c)); };
-const W = read('write.txt'), R = read('review.txt');
-for (const [kind, M] of [['write', W], ['review', R]]) {
+const W = read('write.txt', 1), R = read('review.txt', 1), T = read('read.txt'), H = read('hear.txt');
+for (const [kind, M] of [['write', W], ['review', R], ['read', T], ['hear', H]]) {
   for (const [k, x] of C) if (x.kind === kind && !M.has(k)) err(k, 'нет материала');
   for (const k of M.keys()) { if (!C.has(k) || C.get(k).kind !== kind) err(k, 'не тот урок'); if (!tasks.has(k)) err(k, 'нет заданий'); }
 }
@@ -24,4 +24,22 @@ for (const [k, d] of R) {
   for (const x of [...d.s, ...d.x]) { const [r, e] = x.split('|'); if (!e || !ru(r) || ru(e)) err(k, 'сцена', x); }
   if (d.k[0] !== '*') for (const y of d.k[0].split(' ')) { const q = y.includes('.') ? y : `${k.slice(0, 2)}.${y}`, z = C.get(q); if (!z) err(k, 'нет урока', y); else if (z.kind) err(k, 'урок с видом', y); else if (z.i > C.get(k).i) err(k, 'ещё не проходили', y); }
 }
-console.log('письмо', W.size, 'повторение', R.size, 'ошибок', bad);
+const words = d => (d.m.join(' ').match(/[A-Za-z0-9][\w'’.,:-]*/g) || []).length;
+for (const M of [T, H]) for (const [k, d] of M) {
+  between(k, d, 'g', 1, 1); between(k, d, 'b', 1, 1); between(k, d, 'm', 1, 60); between(k, d, 'v', 3, 12); between(k, d, 'q1', 1, 1); between(k, d, 'q2', 3, 6); between(k, d, 'q3', 1, 4); between(k, d, 'd', 2, 2);
+  for (const x of [...d.g, ...d.b]) if (!ru(x)) err(k, 'нужен русский', x);
+  const text = d.m.join(' ').toLowerCase();
+  for (const x of d.v) { const [e, r] = x.split('='); if (!r || ru(e) || !ru(r)) err(k, 'слово', x); }
+  for (const q of ['q1', 'q2', 'q3']) for (const x of d[q]) { const o = (x.match(/\[([^\]]*)\]$/) || [])[1]; if (!o || ru(x)) { err(k, 'вопрос', x); continue; } const y = o.split('|'); if (y.length !== 3 || new Set(y.map(z => z.toLowerCase())).size !== 3 || y.some(z => !z || z !== z.trim())) err(k, 'варианты', x); }
+  for (const x of [...d.d, ...(d.h || [])]) if (ru(x)) err(k, 'русские буквы', x);
+  if (M === T) { between(k, d, 'h', 1, 8); for (const x of d.m) if (ru(x)) err(k, 'русские буквы', x); continue; }
+  between(k, d, 'a', 1, 6); between(k, d, 'l', 2, 3);
+  const A = d.a.map(x => x.split('|')), names = A.map(x => x[0]), used = new Set();
+  for (const x of A) if (x.length !== 4 || !/^[mf]$/.test(x[1]) || !/^(slow|calm|fast)$/.test(x[2])) err(k, 'голос', x.join('|'));
+  const first = names.map(n => n.replace(/^(Mr|Mrs|Ms|Dr) /, '')[0]); if (new Set(first).size !== first.length) err(k, 'имена на одну букву', names.join(', '));
+  for (const x of d.m) { const n = x.slice(0, x.indexOf(':')); if (!names.includes(n)) err(k, 'кто говорит?', x); used.add(n); if (ru(x.replace(/\[[^\]]*\]/g, ''))) err(k, 'русские буквы', x); }
+  for (const n of names) if (!used.has(n)) err(k, 'молчит', n);
+  for (const x of d.l) { const [e, r] = x.split('|'); if (!r || !ru(r)) err(k, 'трудное место', x); if (!text.includes(e.toLowerCase().replace(/[.?!,]$/, ''))) err(k, 'нет в записи', e); }
+}
+if (process.argv[2]) for (const [n, M] of [['чтение', T], ['аудирование', H]]) console.log(n, [...M].map(([k, d]) => `${k} ${words(d)}`).join(', '));
+console.log('чтение', T.size, 'аудирование', H.size, 'письмо', W.size, 'повторение', R.size, 'ошибок', bad);
