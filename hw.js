@@ -150,6 +150,12 @@ const writeIt = {
 
 // A slip does not count as a mistake. Where the form of the word is the task (exact), only two letters in each other's place are one
 const slipped = (K, r) => !!r && !!r.slip && (!K.exact || !!r.swap);
+// How wide a text is, in parts of its own size: a line can choose its size before it is laid
+const wideOf = (() => { let c; return (x, e) => { c = c || document.createElement('canvas').getContext('2d'); const s = getComputedStyle(e), k = parseFloat(s.letterSpacing) / parseFloat(s.fontSize) || 0; c.font = `${s.fontWeight} 100px ${s.fontFamily}`; return c.measureText(x).width / 100 + k * x.length; }; })();
+// words in one row, or in two of about the same length when one is too small for them: where the second begins
+// put together it stands in one line: so many letters are still easy to read on a small phone
+const ONE_LINE = 44;
+const halfOf = (W, gap) => { const len = L => L.reduce((a, b) => a + b, 0) + gap * (L.length - 1); let at = 0, best = Infinity; for (let i = 1; i < W.length; i++) { const m = Math.max(len(W.slice(0, i)), len(W.slice(i))); if (m < best) { best = m; at = i; } } return [at, best]; };
 const PAPER = {
   gap: {
     ...pickOne, name: HWK.gap, ask: 'Выбери верное слово', sec: 9,
@@ -218,7 +224,8 @@ const PAPER = {
     why: L => L.q.ex ? `<span lang="en">${exHTML(L.q.ex, L.q.en)}</span>` : '', html_: true,
     hints: L => { const gap = L.q.ex && withWord(L.q.ex, L.q.en, true), en = wordForms(L.q.en)[0], bare = en.replace(/^(?:to|an?|the)\s+/i, ''); return [{ x: gap ? `Это слово из фразы: <span lang="en">${gap}</span>` : txt(`${bare.length} ${nWord(bare.length, 'буква', 'буквы', 'букв')}, первая «${bare[0]}».`) }, { x: `Первая буква и длина: <span class="hq-z" lang="en">${esc(bones(en))}</span>` }]; }
   },
-  // The sentence lies in pieces. A piece leaves its shadow in its place, so nothing in the row moves when it is taken
+  // The sentence lies in pieces: small ones, in one row, a long one in two. What is put together is a line of text and nothing else, always
+  // one line: a long one is written smaller. A taken piece leaves its place empty, so nothing in the row moves
   build: {
     name: HWK.build, ask: 'Собери фразы', sub: T => `Нажимай на\u00a0слова по\u00a0порядку. Их\u00a0можно перетаскивать${T.q.some(q => q.w && q.w.length > bitsOf(q.en).length) ? ', а\u00a0одно бывает лишним' : ''}`, sec: 22, quick: 900,
     // an expression of the dictionary is asked for in Russian; the sign of the translation comes when the sentence is put together
@@ -227,9 +234,30 @@ const PAPER = {
       L.X = [...L.el.querySelectorAll('.hq-k .hq-x')];
       L.line = $('.hq-l span', L.el);
       L.w = [];
+      // the width of the sheet changes, or its letters have come
+      const see = () => { const w = L.el.clientWidth; if (w && w !== L.wide) { L.wide = w; this.size(L); } };
+      if (window.ResizeObserver) new ResizeObserver(see).observe(L.el);
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => this.size(L));
       L.el.addEventListener('click', e => { const b = e.target.closest('.hq-x'); if (!b || !P.can(L) || b.disabled || L.eat) return; if (b.parentElement === L.line) this.out(L, b); else this.put(L, b); P.changed(L); });
       L.line.addEventListener('pointerdown', e => { const c = e.target.closest('.hq-x'); if (c && !e.button && !c.disabled && P.can(L) && L === P.cur) this.lift(L, P, c, e); });
       L.line.addEventListener('keydown', e => { const c = e.target.closest('.hq-x'), to = c && { ArrowLeft: c.previousElementSibling, ArrowRight: c.nextElementSibling }[e.key]; if (!to || !P.can(L)) return; e.preventDefault(); this.glide(L, () => e.key === 'ArrowLeft' ? to.before(c) : to.after(c)); c.focus(); this.order(L); P.changed(L); });
+    },
+    // The pieces: as large as one row allows, and when that is too small, two rows. The line: as large as the whole of it allows, so its
+    // letters do not change their size with every word
+    size(L) {
+      const k = L.X[0].parentElement, l = L.line.parentElement, room = L.el.clientWidth - parseFloat(getComputedStyle(L.el).paddingLeft), big = parseFloat(getComputedStyle(k).columnGap) || 17, low = big * 0.8;
+      if (room < 1) return;
+      const W = L.X.map(b => wideOf(b.textContent, b)), gap = 0.34, all = W.map(w => Math.max(2.2, w + 1.3)), one = all.reduce((a, b) => a + b, 0) + gap * (all.length - 1);
+      let f = Math.min(big, room / one), at = 0;
+      if (f < low) { const [i, w] = halfOf(all, gap); at = i; f = Math.min(big, room / w); }
+      k.style.setProperty('--cf', `${(f - 0.05).toFixed(2)}px`);
+      let br = $('br', k);
+      if (!at) { if (br) br.remove(); } else { br = br || document.createElement('br'); L.X[at].before(br); }
+      const S = this.sep ? 0.27 : 0, long = A => A.reduce((a, x) => a + wideOf(x, L.X[0]), 0) + S * (A.length - 1) + 0.3, words = [...L.line.children].map(c => c.textContent), full = parseFloat(getComputedStyle(l).fontSize);
+      const z = Math.min(full, room / Math.max(long(words), long(this.bits(L))));
+      // homework of before may hold a longer one: letters of nine pixels help nobody, so only that one goes on in a second row
+      l.classList.toggle('long', z < 12.5);
+      l.style.setProperty('--lf', `${Math.max(12.5, z).toFixed(2)}px`);
     },
     order(L) { L.w = [...L.line.children].map(c => +c.dataset.i); this.paint(L); },
     // A piece of the line is taken with the finger and carried to another place, the others make room. Only touched, it goes back to the row
@@ -264,7 +292,7 @@ const PAPER = {
     put(L, b, still) { const c = b.cloneNode(true), a = b.getBoundingClientRect(); this.glide(L, () => { L.line.append(c); L.w.push(+b.dataset.i); }, still); b.disabled = true; b.classList.add('gone'); if (!still) flyFrom(c, a); this.paint(L); },
     out(L, c) { const b = L.X[+c.dataset.i], a = c.getBoundingClientRect(); this.glide(L, () => { c.remove(); L.w = L.w.filter(i => i !== +c.dataset.i); }); b.disabled = false; b.classList.remove('gone'); flyFrom(b, a); this.paint(L); },
     // the pieces that stay in the line move together
-    glide(L, f, still, but) { const C = [...L.line.children].filter(x => x !== but), a = C.map(x => x.getBoundingClientRect()); f(); if (still) return; C.forEach((x, i) => { if (x.isConnected) { const b = x.getBoundingClientRect(); if (Math.abs(a[i].left - b.left) + Math.abs(a[i].top - b.top) > 0.5) move(x, [{ transform: `translate3d(${(a[i].left - b.left).toFixed(1)}px,${(a[i].top - b.top).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 380 }); } }); },
+    glide(L, f, still, but) { const C = [...L.line.children].filter(x => x !== but), a = C.map(x => x.getBoundingClientRect()); f(); this.size(L); if (still) return; C.forEach((x, i) => { if (x.isConnected) { const b = x.getBoundingClientRect(); if (Math.abs(a[i].left - b.left) + Math.abs(a[i].top - b.top) > 0.5) move(x, [{ transform: `translate3d(${(a[i].left - b.left).toFixed(1)}px,${(a[i].top - b.top).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 380 }); } }); },
     paint(L) { for (const x of L.line.children) x.classList.remove('no'); L.line.parentElement.classList.toggle('full', L.w.length > 0); },
     // what it is put together of, and what stands between the pieces
     bits: L => bitsOf(L.q.en), sep: ' ',
@@ -280,12 +308,13 @@ const PAPER = {
       const W = this.bits(L), at = new Map();
       for (const c of L.line.children) at.set(norm(c.textContent), c.getBoundingClientRect());
       L.line.innerHTML = W.map(w => `<button class="hq-x ok" type="button" disabled><span>${esc(w)}</span></button>`).join('');
+      this.size(L);
       for (const c of L.line.children) flyFrom(c, at.get(norm(c.textContent)));
       this.shut(L);
     },
     shut(L) { L.el.classList.add('done'); const l = $('.hq-l', L.el); l.insertAdjacentHTML('beforeend', sayBtn(L.q.en) + (L.q.word ? '' : ruBtn(L.q.ru))); if (!L.q.word && !$('.hq-r', L.el)) l.insertAdjacentHTML('afterend', hqRu(L.q.ru)); },
     mine: L => L.st === 'bad',
-    good(L, said) { L.line.innerHTML = said.split(this.sep).map(w => `<button class="hq-x ok" type="button" disabled><span>${esc(w)}</span></button>`).join(''); L.line.parentElement.classList.add('full'); this.shut(L); },
+    good(L, said) { L.line.innerHTML = said.split(this.sep).map(w => `<button class="hq-x ok" type="button" disabled><span>${esc(w)}</span></button>`).join(''); L.line.parentElement.classList.add('full'); this.size(L); this.shut(L); },
     first(L) {
       const A = [...L.line.children].map(c => norm(c.textContent)), B = bitsOf(L.q.en).map(norm), odd = A.some(w => A.filter(x => x === w).length > B.filter(x => x === w).length);
       return odd ? 'Одно слово здесь лишнее.' : A.length < B.length ? 'Здесь не\u00a0хватает слова.' : 'Слова верные, но\u00a0порядок другой.';
