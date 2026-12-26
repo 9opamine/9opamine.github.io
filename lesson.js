@@ -543,7 +543,7 @@ function nextUp(L) {
   if (j >= 0) return { n: j + 1, again };
   if (early) return oldTalk(L);
   if (own) { const c = quick ? cardNext(L, ['table', 'words']) : ''; return c ? { card: c } : ownTurn(L); }
-  return L.near ? { step: true } : { say: 'All tasks of the material are done: go on with tasks of your own, one at a time (show_task with a prompt), or with the student\'s own sentences.' };
+  return ownTurn(L);
 }
 // the cards of the material that the step has not shown yet
 const cardNext = (L, list) => L.pack && list.find(k => (k === 'words' ? L.pack.words.length : L.pack[k]) && !L.boards.some(x => x.k === k)) || '';
