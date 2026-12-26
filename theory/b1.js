@@ -160,8 +160,8 @@ time >-4..0 I*'ve been working* late *lately*
 = В последнее время я работаю допоздна.
 **Lately** зовёт за собой **have been**, а не **am**.
 > Расскажи, чем заполнены твои последние две недели.
-? What have you been [doing|do|done to] lately?=Чем ты занимаешься в последнее время?
-x I'm sleeping badly lately.=I've been sleeping badly lately.|I have been sleeping badly lately.
+? She's been [working|work|worked] too much lately.=В последнее время она слишком много работает.
+x We're eating out a lot lately.=We've been eating out a lot lately.|We have been eating out a lot lately.
 # Отдых тоже планируют
 talk A: *How do you switch off?* | B: I *make time for* a walk. | A: Every day? | B: *Whenever I can.*
 = – Как ты отключаешься от дел? – Нахожу время на прогулку. – Каждый день? – Когда получается.
@@ -331,7 +331,7 @@ x My brother makes sport every day.=My brother does sport every day.
 # By – не позже, until – всё время до
 time _0..3 I'm here *until* six; .3 finish it *by* six
 **Until** тянется до точки, **by** – крайний срок, а сделать можно и раньше.
-> Скажи, до скольких ты работаешь и что надо сделать к вечеру.
+> Скажи, до какого часа ты работаешь и что надо сделать к вечеру.
 ? Please send me the report [by|until|to] Friday.=Пришли мне отчёт к пятнице, пожалуйста.
 ? The shop is open [until|by|since] ten.=Магазин открыт до десяти.
 # During, while, for
@@ -625,13 +625,13 @@ turn If I *have* > I*'ll* …; If I *had* > I*'d* …
 ? If you give me a chance, I [will|would|did] prove it.=Дай мне шанс, и я это докажу.
 # Одна ситуация, два человека
 talk A: If I *get* the job, we*'ll move* to London. | B: If I *got* that job, I*'d faint*!
-= – Если я получу эту работу, мы переедем в Лондон. – Дали бы мне такую, в обморок упасть можно!
+= – Если я получу эту работу, мы переедем в Лондон. – Мне бы такую – обморок от счастья!
 Первый верит в успех. Второй – нет.
 > Скажи о лотерее как оптимист и как пессимист.
 ? I never win, but if I [won|win|will win], I'd buy you a car.=Мне никогда не везёт, но с выигрыша у тебя была бы машина.
 # Вежливая дистанция
 order Is it OK if I *open* the window? > Would it be OK if I [opened] the window?
-= Ничего, если открыть окно? Вы не возражали бы, если открыть окно?
+= Ничего, если открыть окно? Вы не будете против, если открыть окно?
 Нереальная форма звучит мягче, даже когда всё вполне реально.
 > Попроси начальника о выходном: Would it be OK if I …?
 ? Would it be OK if I [left|leaving|will leave] early?=Не страшно, если сегодня уйти пораньше?
@@ -702,8 +702,8 @@ turn с одной стороны > *On the one hand*, …; с другой > *O
 talk A: Should I take the job? | B: *It depends on* what you want. | A: Free time, really. | B: Then, *if I were you*, I'd say no.
 = – Соглашаться на работу? – Зависит от того, чего ты хочешь. – Свободного времени. – Тогда на твоём месте я бы отказалась.
 > Помоги другу выбрать: собака или кошка?
-? It depends [on|from|of] the weather.=Это зависит от погоды.
-? If I were you, [I'd wait|I'll wait|I wait].=На твоём месте лучше подождать.
+? It depends [on|from|of] the price.=Это зависит от цены.
+? If I were you, [I'd take|I'll take|I take] the blue one.=На твоём месте лучше взять синюю.
 x Depends of you.=It depends on you.|It's up to you.
 # Решил – скажи это: make up my mind
 turn решиться > *make up my mind*; передумать > *change my mind*; тянуть > *put it off*; выбрать > *go for* the red one
@@ -785,7 +785,7 @@ vs наверняка да: He *must* be rich. | три машины!; наве�
 **Mustn't** здесь не подходит: оно запрещает, а не угадывает.
 > Опиши человека на фото: кто он точно и кем не может быть.
 x You mustn't be hungry, you've just eaten!=You can't be hungry, you've just eaten!
-t Ты, наверное, шутишь!=You must be joking!
+t Они, наверное, голодные.=They must be hungry.
 # Угадать, что он делает: be + -ing
 order He *is* working. > He [must be] working.
 = Он работает. Он, наверное, работает.
@@ -1315,7 +1315,7 @@ turn боюсь > afraid *of*; хорош в > good *at*; интересуюсь
 vs предлог + вещь: good *at* chess | tired *of* noise; предлог + дело: good *at playing* | tired *of waiting*
 Даже после **to**, если это предлог: **look forward to seeing**.
 > Скажи, что тебе надоело делать и что у тебя хорошо получается.
-? Thank you for [helping|help|to help] me.=Спасибо, что помогаешь.
+? Thank you for [coming|come|to come] so early.=Спасибо, что пришли так рано.
 # By doing, without doing, instead of doing
 turn как? > *by* click*ing* here; не сделав > *without* say*ing* a word; вместо того чтобы > *instead of* complain*ing*
 > Объясни, как ты учишь слова: by …ing.
@@ -1350,7 +1350,7 @@ turn take up > заняться; keep on > продолжать; give up > бр�
 parts I'm looking: жду; forward to: с нетерпением; seeing you: встречи
 Здесь **to** – предлог, поэтому дальше вещь или **-ing**.
 > Скажи, чего ты ждёшь в этом месяце.
-? I look forward to [hearing|hear|heard] from you.=С нетерпением жду вашего ответа.
+? We're looking forward to [moving|move|moved] into our new flat.=Ждём не дождёмся переезда в новую квартиру.
 # Где легко ошибиться
 not I'll look you after. > I'll *look after you*.; I gave it out, it's too hard. > I *gave up*, it's too hard.; run out from time > run out *of* time
 x I'm looking forward to meet you.=I'm looking forward to meeting you.
@@ -1783,7 +1783,7 @@ order We *didn't know*, so we *didn't call*. > If we [had known], we [would have
 = Мы не знали и не позвонили. Если бы мы знали, мы бы позвонили.
 Всё уже случилось, изменить нельзя. Поэтому время уходит ещё на шаг назад.
 > Возьми событие прошлой недели и скажи, как могло быть иначе.
-? If you [had asked|asked|would have asked] me, I would have helped.=Если бы вы меня попросили, помощь была бы.
+? If you [had asked|asked|would have asked] us, we would have helped.=Если бы вы нас попросили, мы бы помогли.
 ? If it hadn't rained, we [would have gone|would go|had gone] to the beach.=Если бы не дождь, мы бы пошли на пляж.
 # Две части – две формулы
 parts If I'd had time: if + had done; I'd have come: would have done
@@ -1794,7 +1794,7 @@ t Если бы мы вышли раньше, мы бы не опоздали.=I
 # Не точно: could have, might have
 turn мог бы > we *could have* won; может, и выиграли бы > we *might have* won
 > Скажи о проигранном матче три фразы.
-? If the ambulance had come sooner, he [might have|might has|may had] survived.=Приедь скорая раньше, он, возможно, выжил бы.
+? If the ambulance had come sooner, he [might have|might has|may had] survived.=Приехала бы скорая раньше, он, возможно, остался бы жив.
 # Второй тип или третий
 vs сейчас: If I *had* money, I*'d buy* it. | денег нет сегодня; тогда: If I*'d had* money, I*'d have bought* it. | денег не было вчера
 > Скажи одну мысль о сейчас и ту же – о прошлом годе.
@@ -1822,7 +1822,7 @@ order I *ate* the whole cake. > I [shouldn't have eaten] the whole cake.
 # Мог, но не сделал – could have
 vs упущено: We *could have won*! | но не вышло; повезло: You *could have died*! | но всё обошлось
 > Скажи о спорте и о дороге по одной фразе.
-? Why did you walk? I [could have driven|could drive|can have driven] you!=Зачем было идти пешком? Есть же моя машина!
+? Why did you walk? I [could have driven|could drive|can have driven] you!=Зачем было идти пешком? Можно было доехать на моей машине!
 # Упрёк или сочувствие
 talk A: I failed the exam. | B: You *should have studied* more. | A: Thanks a lot. | B: Sorry. I *shouldn't have said* that.
 = – Экзамен провален. – Надо было больше заниматься. – Ну спасибо. – Прости. Зря это прозвучало.
@@ -2230,7 +2230,7 @@ t Эту книгу написал мой друг.=My friend wrote this book.|T
 # Где легко ошибиться
 not Yesterday was rain. > *It rained* yesterday.; I know where is he. > I know where *he is*.; Me like it. > *I like it*.
 x In my city lives many people.=Many people live in my city.
-x He plays very well the guitar.=He plays the guitar very well.
+x My mum cooks very well fish.=My mum cooks fish very well.
 & Tell me about your last holiday: how, where, when in every sentence. | Describe your perfect working day in ten long sentences. | I say a sentence with mixed words: put it in order.
 @noun-noun
 ~ Where is the nearest bus stop? | What is in your kitchen cupboard? | What's on your office desk?
