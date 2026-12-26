@@ -3,7 +3,7 @@ bank('A1', `
 @be
 ! После I ставим am, после he, she, it – is, после you, we, they – are.
 I [am|is|are] from Georgia.=Я из Грузии.
-She [is|are|am] a doctor.=Она врач.
+My mum [is|are|am] a doctor.=Моя мама врач.
 They [are|is|am] my friends.=Они мои друзья.
 [We're|We|We's] from Spain.=Мы из Испании.
 He [is|has|are] thirty years old.=Ему тридцать лет.
@@ -23,7 +23,7 @@ You [aren't|isn't|don't] late.=Ты не опаздываешь.
 [Are|Is|Do] you Italian?=Ты итальянец?
 [Is|Are|Does] she a teacher?=Она учитель?
 [Are|Is|Do] they at home?=Они дома?
-[Is it|Is|Does it] far?=Это далеко?
+[Is it|Is|Does it] cold in London?=В Лондоне холодно?
 [Am|Are|Do] I late?=Я опаздываю?
 – Are you from Spain? – Yes, [I am|I'm|I do].=– Ты из Испании? – Да.
 – Is he a driver? – No, he [isn't|doesn't|aren't].=– Он водитель? – Нет.
@@ -32,7 +32,7 @@ You [aren't|isn't|don't] late.=Ты не опаздываешь.
 [What|Who|How] is your name?=Как тебя зовут?
 [Where|What|Who] are you from?=Откуда ты?
 [How|What|How many] old is your brother?=Сколько лет твоему брату?
-[Who|What|Whose] is that man?=Кто этот мужчина?
+[Who|When|Whose] is that man?=Кто этот мужчина?
 What [is|are|does] your phone number?=Какой у тебя номер телефона?
 How [are|is|do] your parents?=Как твои родители?
 When [is|are|does] your birthday?=Когда у тебя день рождения?
@@ -41,7 +41,7 @@ When [is|are|does] your birthday?=Когда у тебя день рождени
 How do you [spell|tell|speak] your surname?=Как пишется твоя фамилия?
 [What|How|Who] is your email address?=Какой у тебя адрес почты?
 It's nina [at|on|in] example dot com.=Адрес nina@example.com.
-Can you [repeat|again|return] that, please?=Повтори, пожалуйста.
+Can you [repeat|again|speak] that, please?=Повтори, пожалуйста.
 Sorry, can you speak more [slowly|slow|slower]?=Извини, можешь говорить помедленнее?
 @hello
 ! При первой встрече – Nice to meet you, со знакомыми – Nice to see you.
@@ -54,7 +54,7 @@ Nice to [meet|look|knew] you, Tom.=Приятно познакомиться, Т
 ! An стоит перед гласным звуком: an apple. Когда предметов много, артикля нет: apples.
 It's [an|a|two] umbrella.=Это зонт.
 These are my [keys|key|keyes].=Это мои ключи.
-He is [an|a] engineer.=Он инженер.
+He is [an|a|–] actor.=Он актёр.
 Two [women|womans|womens] are at the door.=У двери две женщины.
 They have three [children|childs|childrens].=У них трое детей.
 We need two [boxes|boxs|box].=Нам нужны две коробки.
@@ -74,7 +74,7 @@ Is [that|those|these] your car over there?=Вон там твоя машина?
 [His|He|Him] brother is a pilot.=Его брат лётчик.
 This is [our|we|us] house.=Это наш дом.
 What's [your|you|yours] address?=Какой у тебя адрес?
-[Their|They|Them] children are at school.=Их дети в школе.
+[Their|They|Them] dog is very old.=Их собака очень старая.
 The cat is in [its|it's|it] basket.=Кошка в своей корзинке.
 [My|Mine|Me] parents are at home.=Мои родители дома.
 @poss
@@ -90,7 +90,7 @@ Is this your [brother's|brothers|of brother] desk?=Это стол твоего 
 ! Прилагательное стоит перед предметом и не меняется: a red car, red cars.
 It's a [very old house|house very old|old very house].=Это очень старый дом.
 They have a [big black dog|black dog big|dog big black].=У них большая чёрная собака.
-These are [new|news|a new] shoes.=Это новые туфли.
+I like your [red|reds|a red] shoes.=Мне нравятся твои красные туфли.
 The rooms are [small|smalls|a small].=Комнаты маленькие.
 Your coat is [really|real|reals] nice.=Твоё пальто очень красивое.
 She has [blue eyes|eyes blue|blues eyes].=У неё голубые глаза.
@@ -138,9 +138,9 @@ My phone doesn't [work|works|working].=Мой телефон не работае
 You [don't|doesn't|aren't] need a ticket.=Тебе не нужен билет.
 @ps-q
 ! Вопрос начинаем с do или does, глагол остаётся простым: Does he work?
-Where [do you|you|are you] work?=Где ты работаешь?
+Where [do you|you|are you] live?=Где ты живёшь?
 [Does|Do|Is] he live in London?=Он живёт в Лондоне?
-What time [do|does|are] you get up?=Во сколько ты встаёшь?
+What time [do|does|are] they have dinner?=Во сколько они ужинают?
 Does she [speak|speaks|speaking] French?=Она говорит по-французски?
 [Do|Does|Are] they have children?=У них есть дети?
 – Do you like tea? – Yes, I [do|like|am].=– Ты любишь чай? – Да.
@@ -148,8 +148,8 @@ When [does|do|is] the train leave?=Когда отправляется поез�
 @freq
 ! Always, often, never стоят перед глаголом, но после am, is, are.
 I [never drink|drink never|don't never drink] coffee at night.=Я никогда не пью кофе на ночь.
-She [is always|always|always be] late.=Она всегда опаздывает.
-We [often go|often goes|are often go] to the cinema.=Мы часто ходим в кино.
+My son [is always|always|always be] hungry.=Мой сын всегда голодный.
+We [often eat|often eats|are often eat] pizza on Fridays.=По пятницам мы часто едим пиццу.
 How [often|many|usually] do you train?=Как часто ты тренируешься?
 I go running [twice|two|second] a week.=Я бегаю два раза в неделю.
 He [usually|usual|is usually] has breakfast at eight.=Обычно он завтракает в восемь.
@@ -190,20 +190,20 @@ I need [some|any|an] water.=Мне нужна вода.
 ! How many – для того, что можно посчитать, how much – для того, что нельзя.
 How [many|much|any] eggs do we need?=Сколько яиц нам нужно?
 How [much|many|lot] sugar do you want?=Сколько сахара тебе положить?
-We don't have [much|many|a few] time.=У нас мало времени.
+I don't drink [much|many|a few] coffee.=Я пью мало кофе.
 I eat [a lot of|a lot|many] fruit.=Я ем много фруктов.
 Buy a [bottle|packet|piece] of water.=Купи бутылку воды.
 I don't have [many|much|a lot] friends here.=У меня здесь мало друзей.
-How [much|many|big] is a kilo of apples?=Сколько стоит килограмм яблок?
+How [much|many|more] is a kilo of apples?=Сколько стоит килограмм яблок?
 @would
 ! I'd like – вежливое «я хочу» прямо сейчас, I like – «мне нравится» вообще.
 [I'd like|I like|I'm like] a green tea, please.=Мне зелёный чай, пожалуйста.
-[Can|Do|Am] I have the menu, please?=Можно меню, пожалуйста?
+[Can|Do|Am] I have some more bread, please?=Можно ещё хлеба, пожалуйста?
 Would you [like|likes|to like] some water?=Хотите воды?
 We'd like [to pay|pay|paying] by card.=Мы хотели бы заплатить картой.
 Could I [have|has|to have] a knife, please?=Можно мне нож, пожалуйста?
 What [would|are|does] you like to order?=Что вы хотите заказать?
-I [like|would like|liking] coffee, I drink it every day.=Я люблю кофе и пью его каждый день.
+I [like|would like|liking] tea, I drink it every morning.=Я люблю чай и пью его каждое утро.
 @cafe
 ! Счёт – the bill. Столик на двоих – a table for two.
 Can we have the [bill|pay|paying], please?=Можно счёт, пожалуйста?
@@ -213,7 +213,7 @@ Excuse me, my soup is [cold|colder|coldly].=Извините, мой суп хо
 I'll [have|be|do] the fish.=Я возьму рыбу.
 @price
 ! Примерить – try on: Can I try it on?
-How much [is|are|do] this jacket?=Сколько стоит эта куртка?
+How much [is|are|do] this jumper?=Сколько стоит этот свитер?
 Can I try it [on|in|up]?=Можно это примерить?
 Do you have this [in a|on a|by a] medium?=У вас есть это в среднем размере?
 It's too [big|bigger|many] for me.=Мне это велико.
@@ -233,7 +233,7 @@ There [is|are|has] a table by the window.=У окна стоит стол.
 There [isn't|aren't|doesn't] a balcony.=Балкона нет.
 There [aren't|isn't|don't] any chairs.=Стульев нет.
 How many rooms [are|is|does] there?=Сколько там комнат?
-[There is|It is|They are] a cat on the sofa.=На диване кошка.
+[There is|Is there|They are] a cat on the sofa.=На диване кошка.
 @place
 ! On – на, in – в, under – под, next to – рядом, between – между, behind – за, opposite – напротив.
 Your keys are [under|between|into] the sofa.=Твои ключи под диваном.
@@ -250,7 +250,7 @@ The milk is [in|at|to] the fridge.=Молоко в холодильнике.
 [Let's|Let|Lets we] go home.=Пойдём домой.
 Please [wait|waits|to wait] here.=Подожди здесь, пожалуйста.
 [Be|Are|Is] careful!=Осторожно!
-Don't [worry|worries|to worry].=Не волнуйся.
+Don't [touch|touches|to touch] that cup.=Не трогай ту чашку.
 [Give|Gives|Giving] me your hand.=Дай мне руку.
 @flat
 ! Этаж – с on: on the third floor.
@@ -262,7 +262,7 @@ What [time|hour|clock] is check-in?=Во сколько заселение?
 @way
 ! Go straight on – иди прямо, turn left – поверни налево, on the right – справа.
 Go [straight on|direct on|straightly] and turn right.=Иди прямо и поверни направо.
-How do I [get|come|arrive] to the station?=Как мне добраться до вокзала?
+How can we [get|arrive|reach] to the museum?=Как нам добраться до музея?
 It's [on|in|at] the left, next to the bank.=Это слева, рядом с банком.
 How [far|away|distance] is it from here?=Как далеко это отсюда?
 Take the second street [on|in|at] the right.=Поверни на вторую улицу справа.
@@ -276,8 +276,8 @@ I like my area [because|so|but] it's green.=Мне нравится мой ра�
 @can
 ! После can глагол без to и без -s: She can swim.
 I can swim, but I [can't|don't can|not can] ski.=Я умею плавать, но не умею кататься на лыжах.
-She can [play|plays|to play] the piano.=Она умеет играть на пианино.
-[Can you|Do you can|Are you can] help me?=Можешь мне помочь?
+Our daughter can [play|plays|to play] the guitar.=Наша дочь умеет играть на гитаре.
+[Can you|Do you can|Are you can] see that bird?=Видишь ту птицу?
 He [can|cans|is can] speak three languages.=Он говорит на трёх языках.
 You can't [park|parking|to park] here.=Здесь нельзя парковаться.
 [Can|Do|Am] I sit here?=Можно здесь сесть?
@@ -343,7 +343,7 @@ He is [running|runing|run] in the park now.=Он сейчас бегает в п
 Someone [is knocking|knocking|are knocking] at the door.=Кто-то стучит в дверь.
 @pc-q
 ! Вопрос: am, is, are на первом месте. Отрицание: not перед глаголом с -ing.
-What [are you|you are|do you] doing?=Что ты делаешь?
+What [are you|you are|do you] reading?=Что ты читаешь?
 [Is|Are|Does] she working today?=Она сегодня работает?
 I'm not [listening|listen|to listen].=Я не слушаю.
 They [aren't|don't|isn't] watching TV.=Они не смотрят телевизор.
@@ -354,7 +354,7 @@ Where [are they|do they|they are] going?=Куда они идут?
 ! Обычно – Present Simple, прямо сейчас – Present Continuous. Know, want, like, need – без -ing.
 I usually drive, but today [I'm walking|I walk|I walking].=Обычно я езжу на машине, но сегодня иду пешком.
 She [works|is working|working] here every summer.=Она работает здесь каждое лето.
-Be quiet, the baby [is sleeping|sleeps|sleep].=Тише, малыш спит.
+Look! The children [are dancing|dance|dances].=Смотри! Дети танцуют.
 I [don't know|am not knowing|not know] the answer.=Я не знаю ответа.
 He [is talking|talks|talk] on the phone right now.=Он прямо сейчас говорит по телефону.
 [I want|I'm wanting|I wanting] some tea.=Я хочу чаю.
@@ -362,7 +362,7 @@ What [do you do|are you doing|you do] every Sunday?=Чем ты занимаеш
 @weather
 ! О погоде начинаем с it: It's cold, it's snowing.
 It's cold and it's [snowing|snow|snows].=Холодно, и идёт снег.
-What's the weather [like|how|look]?=Какая там погода?
+What's the weather [like|how|look] in Rome today?=Какая сегодня погода в Риме?
 My birthday is [on|at|in] the third of May.=Мой день рождения третьего мая.
 [It's|There's|He's] sunny and warm today.=Сегодня солнечно и тепло.
 In winter it [gets|is get|getting] dark early.=Зимой рано темнеет.
@@ -392,7 +392,7 @@ I [was|were|did] born in May.=Я родился в мае.
 @past
 ! Прошлое время правильных глаголов: добавляем -ed. Stop – stopped, study – studied.
 She [called|calls|call] two hours ago.=Она звонила два часа назад.
-We [watched|watch|watching] a film yesterday.=Вчера мы смотрели фильм.
+We [cooked|cook|cooking] dinner together yesterday.=Вчера мы вместе готовили ужин.
 He [stopped|stoped|stop] at the corner.=Он остановился на углу.
 I [studied|studyed|study] French at school.=В школе я учил французский.
 They [moved|moves|are moved] here last year.=Они переехали сюда в прошлом году.
@@ -425,11 +425,11 @@ After [that|then|it was] we went home.=После этого мы пошли д�
 I had a great time [with|by|to] my friends.=Я отлично провёл время с друзьями.
 @ticket
 ! На чём едем – by: by bus, by train. Пешком – on foot.
-How long does it [take|need|go]?=Сколько времени это займёт?
+How long does the trip [take|need|go]?=Сколько длится поездка?
 A [return|back|turn] ticket to Bath, please.=Билет до Бата туда и обратно, пожалуйста.
 What time [does|is|do] the next train leave?=Во сколько отправляется следующий поезд?
 I go to work [by|on|with] bus.=Я езжу на работу на автобусе.
-Which [platform|perron|way] does it leave from?=С какой платформы он отправляется?
+The train leaves [from|of|by] platform two.=Поезд отправляется со второй платформы.
 @bio
 ! Родиться – was born, вырасти – grew up, пожениться – got married.
 My parents [grew|grow|growed] up in a small town.=Мои родители выросли в маленьком городе.
@@ -466,8 +466,8 @@ It's the biggest park [in|at|on] the city.=Это самый большой па
 He is my [best|better|goodest] friend.=Он мой лучший друг.
 @body
 ! Что болит: I have a headache или My head hurts.
-I have a [headache|head|headpain].=У меня болит голова.
-My back [hurts|hurt|hurting].=У меня болит спина.
+I've got a [sore throat|throat sore|sore throats].=У меня болит горло.
+My legs [hurt|hurts|hurting].=У меня болят ноги.
 [Drink|Drinks|Drinking] a lot of water.=Пей много воды.
 How do you [feel|feels|felt] today?=Как ты себя чувствуешь сегодня?
 [Stay|Stays|To stay] in bed today.=Побудь сегодня в постели.
@@ -484,12 +484,12 @@ Would you like some [more|much|many] cake?=Хочешь ещё торта?
 Help [yourself|you|your]!=Угощайся!
 Thank you [for|about|on] the present!=Спасибо за подарок!
 Your flat is [lovely|love|loving]!=У тебя чудесная квартира!
-No, thanks, I'm [full|fully|fill].=Нет, спасибо, я наелся.
+This cake is [delicious|taste|well]!=Этот торт очень вкусный!
 @known
 ! Слова похожи на русские, но ударение часто другое: hoTEL, но MUsic. С is и артиклем получается целая фраза: It's a hotel.
 It's [a|an|–] taxi.=Это такси.
 It's [a hotel|hotel|hotel a].=Это отель.
-[It's|It|Is] a bank.=Это банк.
+[It's|It|Is] a zoo.=Это зоопарк.
 Coffee, pizza, chocolate: it's a [menu|taxi|museum].=Кофе, пицца, шоколад: это меню.
 Tennis is a [sport|film|hotel].=Теннис – это спорт.
 Jazz is [music|sport|coffee].=Джаз – это музыка.
@@ -509,7 +509,7 @@ How do you [spell|say me|speak] your name? Is it K-A-T-E?=Как пишется 
 ! В английском is не пропускают: It's cold. Отрицание – it isn't, в вопросе is встаёт на первое место: Is it far?
 [It's|It|Is] very cold here in January.=Здесь очень холодно в январе.
 – Is your town big? – No, it [isn't|is|aren't].=– Твой город большой? – Нет.
-[Is it|It|Are it] far from here?=Это далеко отсюда?
+[Is it|It|Are it] a new building?=Это новое здание?
 My city [is|he is|are] very beautiful.=Мой город очень красивый.
 It isn't expensive. It's [cheap|quiet|far].=Это не дорого. Это дёшево.
 The street [isn't|not|aren't] noisy at night.=Ночью на улице не шумно.
@@ -563,14 +563,14 @@ The man [is reading|reading|reads now] a map.=Мужчина читает кар
 The girl is [wearing|carrying on|dressing] a red dress.=Девочка в красном платье.
 In the photo two boys [are playing|is playing|playing] football.=На фото два мальчика играют в футбол.
 The woman is smiling. She looks [happy|happily|sad].=Женщина улыбается. Она выглядит счастливой.
-[There are|There is|It is] three people in the photo.=На фото три человека.
-There are mountains in the [background|backside|behind].=На заднем плане горы.
+[There are|There is|It is] two dogs in the photo.=На фото две собаки.
+There's a river in the [background|backside|behind].=На заднем плане река.
 @irr2
 ! У этих глаголов своя форма прошедшего: find – found, leave – left, lose – lost, buy – bought. После didn't – начальная форма.
 I [lost|losed|lose] my key yesterday.=Вчера у меня потерялся ключ.
 She [found|finded|find] ten euros in the street last week.=На прошлой неделе она нашла на улице десять евро.
 We [left|leaved|leave] the party at midnight and took a taxi.=Мы ушли с вечеринки в полночь и взяли такси.
-He [bought|buyed|buy] a new phone last month.=В прошлом месяце он купил новый телефон.
+He [gave|gived|give] me his old guitar last month.=В прошлом месяце он отдал мне свою старую гитару.
 We [wrote|writed|write] you a letter last summer.=Прошлым летом мы написали тебе письмо.
 Did you [find|found|finded] your bag?=Твоя сумка нашлась?
 They didn't [know|knew|knowed] the answer.=Они не знали ответа.
@@ -609,7 +609,7 @@ Can you [wrap|write|wear] it, please? It's a gift.=Заверните, пожа�
 ! На срок – for two nights, на человек – for four people, на имя – under the name.
 I'd like a room [for|on|at] two nights.=Мне нужен номер на две ночи.
 We are two people, so we need a [double|single|half] room.=Нас двое, поэтому нам нужен двухместный номер.
-I'm alone. A [single|double|family] room, please.=Я без компании. Одноместный номер, пожалуйста.
+It's only for me. A [single|double|family] room, please.=Это только для меня. Одноместный номер, пожалуйста.
 A table [for|on|to] four, please.=Столик на четверых, пожалуйста.
 Is breakfast [included|including|include] in the price?=Завтрак включён в цену?
 I have a booking [under|on|to] the name Ivanov.=У меня бронь на фамилию Иванов.
@@ -621,7 +621,7 @@ I'm allergic [to|on|for] nuts.=У меня аллергия на орехи.
 Please [call|call to|say] a doctor!=Пожалуйста, вызовите врача!
 I [need|needs|am need] help!=Мне нужна помощь!
 I'm [lost|lose|losing]. Where is my hotel?=Я не могу найти дорогу. Где мой отель?
-My phone is [dead|die|died]. Can I use yours?=Мой телефон сел. Можно твой?
+I can't find my phone. Can I use [yours|your|you]?=Не могу найти телефон. Можно твой?
 Somebody took my bag! Call the [police|doctor|waiter]!=Кто-то взял мою сумку! Вызовите полицию!
 My head [hurts|hurt|is hurt me]. I need some medicine.=У меня болит голова. Мне нужно лекарство.
 The house is on [fire|hot|water]! Everybody, get out!=Дом горит! Все на улицу!

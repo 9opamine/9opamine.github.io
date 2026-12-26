@@ -13,7 +13,7 @@ You [look|are looking like|looks] tired. Are you all right?=Ты выгляди�
 @perf-cont
 ! Занятие началось раньше и ещё идёт: have been и глагол с -ing.
 I [have been working|am working|have working] here for six years.=Я работаю здесь шесть лет.
-How long [have you been waiting|are you waiting|do you wait]?=Как давно ты ждёшь?
+How long [have you been learning|are you learning|do you learn] English?=Как давно ты учишь английский?
 It [has been raining|is raining|has raining] since morning.=Дождь идёт с самого утра.
 She's been [learning|learnt|learn] Italian lately.=В последнее время она учит итальянский.
 Your eyes are red. Have you [been crying|cried ever|be crying]?=У тебя красные глаза. Ты плакал?
@@ -33,7 +33,7 @@ You're all wet! Have you [been swimming|swum been|swam]?=Ты весь мокр�
 Have you heard? They [have sold|sold been|have sell] the house.=Слышал? Они продали дом.
 When [did they sell|have they sold|they sold] it?=Когда они его продали?
 I [have finished|finished yet|have finish] the report. Here it is.=Я закончил отчёт. Вот он.
-I [haven't had|didn't have|hadn't] a holiday this year yet.=В этом году у меня ещё не было отпуска.
+I [haven't seen|didn't see|hadn't seen] a doctor this year yet.=В этом году я ещё не был у врача.
 Shakespeare [wrote|has written|has wrote] 37 plays.=Шекспир написал 37 пьес.
 She [has already been|was already|already went] to Greece three times.=Она уже трижды была в Греции.
 We [moved|have moved|have been moving] here in 2018.=Мы переехали сюда в 2018 году.
@@ -54,7 +54,7 @@ She never gets anything done [on|by|at] time.=Она никогда ничего
 @past-perf
 ! Что случилось ещё раньше: had и третья форма: When we arrived, the train had left.
 When we arrived, the train [had left|has left|had leave].=Когда мы приехали, поезд уже ушёл.
-She was sad because she [had lost|has lost|had lose] her ring.=Она грустила, потому что потеряла кольцо.
+They were hungry because they [had missed|have missed|had miss] lunch.=Они проголодались, потому что пропустили обед.
 I [hadn't eaten|haven't eaten|hadn't ate] anything, so I was hungry.=Я ничего не ел, поэтому был голоден.
 By the time I got there, everyone [had gone|has gone|had went] home.=Когда я добрался, все уже ушли домой.
 Had you ever [flown|flew|fly] before that trip?=Ты когда-нибудь летал до той поездки?
@@ -68,7 +68,7 @@ We were lost because we [had taken|have taken|were taken] the wrong road.=Мы �
 He opened the door and [saw|had seen|was seeing] an empty room.=Он открыл дверь и увидел пустую комнату.
 She was tired: she [had been|has been|is] on her feet all day.=Она устала: весь день была на ногах.
 The phone [rang|rings|had rung] just as I was leaving.=Телефон зазвонил, как раз когда я выходил.
-What [were you doing|did you do|had you done] when the lights went out?=Что ты делал, когда погас свет?
+What [were they talking|did they talk|had they talked] about when you came in?=О чём они говорили, когда ты вошёл?
 @habit
 ! Used to – прошлые привычки и состояния, would – только повторяющиеся действия.
 My grandad [would tell|used tell|would told] us stories every evening.=Дедушка каждый вечер рассказывал нам истории.
@@ -80,14 +80,14 @@ Did there [use to be|used to be|be use to] a park here?=Здесь раньше 
 She [used to be|would be|used be] very shy.=Раньше она была очень стеснительной.
 @tale
 ! Удивиться – No way!, посочувствовать – Oh no!, подогнать рассказчика – What happened next?
-[Luckily|Lucky|Luck], nobody was hurt.=К счастью, никто не пострадал.
+[Unfortunately|Unfortunate|Misfortune], we missed the last train.=К сожалению, мы опоздали на последний поезд.
 All of a [sudden|suddenly|surprise], the lights went out.=Внезапно погас свет.
 You'll never guess [what|that|how] happened to me!=Ни за что не угадаешь, что со мной случилось!
 It turned [out|up|off] that she was his sister.=Оказалось, что она его сестра.
 – I met Tom Hanks! – No [way|road|chance to]!=– Я встретил Тома Хэнкса! – Да ладно!
 @news
 ! News – единственное число: The news is good.
-The news [is|are|were] good today.=Сегодня хорошие новости.
+No news [is|are|were] good news.=Отсутствие новостей – хорошая новость.
 [According to|Accord to|According] the BBC, the storm is over.=По данным Би-би-си, буря закончилась.
 Have you seen the news [about|for|over of] the storm?=Ты видел новости о буре?
 The story has [been|be|being] on every channel.=Эту историю показали по всем каналам.
@@ -101,7 +101,7 @@ He [scored|made in|hit in] two goals.=Он забил два гола.
 She's been [training|to train|train] for the marathon since May.=Она готовится к марафону с мая.
 @future
 ! Расписание – Present Simple, договорённость – Present Continuous, план – going to, решение сейчас – will.
-The train [leaves|is going to leave|leave] at six, look at the timetable.=Поезд отправляется в шесть, посмотри в расписание.
+The train [leaves|leave|is leave] at six, look at the timetable.=Поезд отправляется в шесть, посмотри в расписание.
 I'm tired. I think I [will go|go|am go] to bed.=Я устал. Пожалуй, пойду спать.
 We [are getting|are get|getting] married in June, everything is booked.=Мы женимся в июне, всё уже забронировано.
 [Are you going to|Will you going to|Do you go to] buy that car or not?=Ты собираешься покупать эту машину или нет?
@@ -154,13 +154,13 @@ I'm not sure I [agree|am agree|agreeing] with you.=Не уверен, что с�
 Take a coat [in case|unless|if not] it gets cold.=Возьми пальто на случай, если похолодает.
 We'll be late [unless|until|despite] we leave now.=Мы опоздаем, если не выйдем сейчас.
 If you heat ice, it [melts|melt|is melt].=Если нагреть лёд, он тает.
-You can borrow my car as [long as|far as|soon that] you drive carefully.=Можешь взять мою машину, если будешь ездить осторожно.
+You can stay here as [long as|far as|soon that] you don't make noise.=Можешь остаться здесь, если не будешь шуметь.
 If you [see|will see|saw] Anna, tell her to call me.=Если увидишь Анну, скажи ей, чтобы позвонила мне.
 Unless it [rains|doesn't rain|will rain], we'll eat outside.=Если не будет дождя, поедим на улице.
 If the light is red, [don't press|you not press|not press] anything.=Если горит красный, ничего не нажимай.
 @cond2
 ! Нереально сейчас или вряд ли случится: If и прошедшее, во второй части would, could или might.
-What would you do if you [lost|lose|would lose] your job?=Что бы ты сделал, если бы потерял работу?
+What would they do if they [missed|miss|would miss] the last bus?=Что бы они сделали, если бы опоздали на последний автобус?
 If I [spoke|speak|would speak] Chinese, I'd move to Shanghai.=Если бы я говорил по-китайски, я бы переехал в Шанхай.
 We [could go|can go|could went] by car if you had a licence.=Мы могли бы поехать на машине, если бы у тебя были права.
 If she [weren't|isn't|wouldn't be] so busy, she might come.=Если бы она не была так занята, она могла бы прийти.
@@ -178,13 +178,13 @@ If you [don't study|didn't study|won't study], you won't pass.=Если не б�
 I [would|will|am] help you if I knew how.=Я бы помог тебе, если бы знал как.
 @wish
 ! О настоящем, которое не нравится: I wish и прошедшее время.
-I wish I [had|have|would have] more free time.=Жаль, что у меня мало свободного времени.
+I wish I [had|have|would have] a bigger kitchen.=Жаль, что у меня маленькая кухня.
 I wish I [could|can|would] play the piano.=Жаль, что я не умею играть на пианино.
 She wishes she [lived|lives|would lives] closer to work.=Ей жаль, что она живёт далеко от работы.
 If only it [weren't|isn't|won't be] so cold!=Если бы только не было так холодно!
 I wish we [didn't have|don't have|wouldn't had] to go home.=Жаль, что нам надо домой.
 He wishes he [were|is|would be] taller.=Он хотел бы быть выше.
-I wish I [knew|know|would known] the answer.=Хотел бы я знать ответ.
+He wishes he [knew|knows|would known] her phone number.=Ему жаль, что он не знает её номера телефона.
 @money
 ! Lend – дать в долг, borrow – взять: Can I borrow…? Can you lend me…?
 Can you [lend|borrow|rent] me twenty euros till Friday?=Одолжишь мне двадцать евро до пятницы?
@@ -213,7 +213,7 @@ You [mustn't|don't have to|aren't have to] tell anyone. It's a secret.=Нико�
 We [managed to get|could got|managed getting] the last tickets.=Нам удалось достать последние билеты.
 I haven't [been able to|could|been able] sleep lately.=В последнее время я не могу спать.
 She [could|was able|managed] read when she was four.=Она умела читать в четыре года.
-Will you be [able to|able|can] come on Friday?=Ты сможешь прийти в пятницу?
+Will they be [able to|able|can] fix my laptop?=Они смогут починить мой ноутбук?
 The fire was big, but everyone [was able to|could to|was able] escape.=Пожар был большой, но все смогли спастись.
 He [couldn't|didn't could|wasn't able] find his wallet.=Он не мог найти кошелёк.
 I'd love to [be able to|can|be able] cook like you.=Хотел бы я уметь готовить, как ты.
@@ -225,11 +225,11 @@ I'm not sure, but she [might|must to|can] be his sister.=Не уверен, но
 They have three cars. They [must be|must to be|can't be] rich.=У них три машины. Они, должно быть, богаты.
 That [can't|might|doesn't can] be Tom, he's in Spain.=Это не может быть Том, он в Испании.
 Listen! Someone [must be playing|must playing|must to play] the piano.=Слушай! Кто-то, должно быть, играет на пианино.
-Where's Kate? – She [might be having|might having|might be have] lunch.=Где Кейт? – Может быть, обедает.
+– Where's Kate? – She [might be having|might having|might be have] lunch.=– Где Кейт? – Может быть, обедает.
 @manners
 ! Невежливо делать что-то – It's rude to…
 It's rude [to arrive|arrive|arriving to] late.=Опаздывать невежливо.
-In Japan people [bow|bend up|bowing] when they meet.=В Японии при встрече кланяются.
+In some countries people [kiss|kissing|kisses] when they meet.=В некоторых странах при встрече целуются.
 You don't need to [leave|let|give to] a tip here.=Здесь не нужно оставлять чаевые.
 Would you mind [turning|to turn|turn] off your phone?=Не могли бы вы выключить телефон?
 It's polite to [shake|move|take] hands.=Вежливо пожать руку.
@@ -261,7 +261,7 @@ A new school is [being built|building|been built] near us.=Рядом с нам�
 This has to [be finished|finish|be finish] today.=Это нужно закончить сегодня.
 The date can't [be changed|change|be changing].=Дату нельзя изменить.
 My phone needs to [be fixed|fix|been fixed].=Мой телефон нужно починить.
-We [got|were get|did get] lost in the forest.=Мы заблудились в лесу.
+My bag [got|were get|did get] stolen on the metro.=У меня в метро украли сумку.
 How much do you get [paid|pay|paying]?=Сколько тебе платят?
 Children must [be accompanied|accompany|be accompany] by an adult.=Детей должен сопровождать взрослый.
 It should [have been|have be|be been] done yesterday.=Это нужно было сделать вчера.
@@ -291,7 +291,7 @@ I couldn't put the book [down|off|away from]!=От этой книги было 
 @green
 ! Что нужно делать: Plastic should be recycled.
 Plastic should be [recycled|recycling|recycle].=Пластик нужно перерабатывать.
-We throw [away|out of|off] too much food.=Мы выбрасываем слишком много еды.
+We buy too much and throw half of it [away|out of|off].=Мы покупаем слишком много и половину выбрасываем.
 We should use [less|fewer|little] water.=Нам стоит расходовать меньше воды.
 Turn the lights off to [save|keep|spare to] energy.=Выключай свет, чтобы экономить энергию.
 The planet is getting [warmer|warm more|the warmer].=Планета становится теплее.
@@ -318,7 +318,7 @@ The doctor asked if I [had taken|have taken|had took] any medicine.=Врач с�
 The doctor told me [not to drive|not drive|don't drive].=Врач велел мне не садиться за руль.
 She asked us [to wait|wait|waiting] outside.=Она попросила нас подождать снаружи.
 He offered [to carry|carry|carrying] my bag.=Он предложил понести мою сумку.
-They warned us [not to swim|don't swim|to not swimming] there.=Нас предупредили, чтобы мы там не купались.
+She warned me [not to touch|don't touch|to not touching] the oven.=Она предупредила меня, чтобы я не трогал духовку.
 I reminded him [to lock|lock|locking] the door.=Я напомнил ему запереть дверь.
 She refused [to answer|answering|answer].=Она отказалась отвечать.
 He advised [me to see|me see|to me see] a lawyer.=Он посоветовал мне обратиться к юристу.
@@ -334,7 +334,7 @@ He told me to [tell|say|speak] you hello.=Он просил передать т�
 I'm good at working [under|on|below] pressure.=Я хорошо работаю в напряжённой обстановке.
 What are your main [strengths|strongs|strengthens]?=Каковы ваши сильные стороны?
 I've got five years' [experience|experiences|experienced] in sales.=У меня пять лет опыта в продажах.
-Why did you leave your [last|latest of|late] job?=Почему вы ушли с последней работы?
+Why do you want to [work|working|to work] for our company?=Почему вы хотите работать в нашей компании?
 When would I be [expected|expecting|expect] to start?=Когда мне нужно будет приступить?
 @phone
 ! Соединить с кем-то – put through to: Could you put me through to Anna?
@@ -348,10 +348,10 @@ Could you [spell|spelling|letter] that for me?=Продиктуйте это п�
 We stopped [to buy|buying|buy] some water, then drove on.=Мы остановились купить воды и поехали дальше.
 I'll never forget [meeting|to meet|meet] her for the first time.=Никогда не забуду, как впервые её встретил.
 Please remember [to lock|locking|lock] the door when you leave.=Не забудь запереть дверь, когда будешь уходить.
-My parents let me [stay|to stay|staying] up late.=Родители разрешают мне поздно ложиться.
+My boss let me [leave|to leave|leaving] early today.=Сегодня начальник отпустил меня пораньше.
 Have you tried [restarting|restart|to restarting] it?=Ты пробовал перезагрузить его?
 You should stop [smoking|to smoke|smoke], it's bad for you.=Тебе надо бросить курить, это вредно.
-The film made me [cry|to cry|crying].=Фильм заставил меня плакать.
+That song always makes me [smile|to smile|smiling].=От этой песни я всегда улыбаюсь.
 @adj-to
 ! It's hard for me to… – мне трудно… Too … to – слишком, чтобы.
 It's hard for me [to say|say|saying to] no.=Мне трудно отказывать.
@@ -363,16 +363,16 @@ English isn't difficult [to learn|learn|for learn].=Английский учи�
 It's important [for children|children|of children] to sleep well.=Детям важно хорошо спать.
 @prep
 ! Depend on, wait for, belong to, interested in, afraid of, good at. После предлога – глагол с -ing.
-It depends [on|from|of] the weather.=Это зависит от погоды.
+Our plans depend [on|from|of] the price of the tickets.=Наши планы зависят от цены билетов.
 Who does this car belong [to|for|of]?=Кому принадлежит эта машина?
 I'm not interested [in buying|to buy|in buy] anything.=Мне не интересно ничего покупать.
 She's afraid [of|from|at] flying.=Она боится летать.
 He apologised [for being|to be|for be] late.=Он извинился за опоздание.
 We're looking forward [to|for|at] the holidays.=Мы ждём каникул.
-What are you listening [to|at|on]?=Что ты слушаешь?
+Please listen [to|at|on] the teacher.=Послушайте преподавателя, пожалуйста.
 @phrasal
 ! Look forward to – ждать с радостью, get on with – ладить, run out of – израсходовать.
-We've run [out of|out|off] milk.=У нас закончилось молоко.
+We've run [out of|out|off] coffee. Can you buy some?=У нас закончился кофе. Купишь?
 Don't give [up|out|in up]. You're almost there.=Не сдавайся. Ты почти у цели.
 Do you get on [with|to|by] your neighbours?=Ты ладишь с соседями?
 Carry [on|out|off], I'm listening.=Продолжай, я слушаю.
@@ -425,7 +425,7 @@ I was [so|such|such a] tired that I fell asleep on the bus.=Я так устал
 The more I read, [the better|better|the best] I write.=Чем больше я читаю, тем лучше пишу.
 It's getting [colder and colder|more cold and cold|cold and colder].=Становится всё холоднее.
 The [sooner|soon|soonest] we start, the better.=Чем раньше начнём, тем лучше.
-Your bag is the same [as|like|than] mine.=Твоя сумка такая же, как моя.
+His phone number is almost the same [as|like|than] ours.=Его номер телефона почти такой же, как наш.
 This flat is twice as big [as|than|like] ours.=Эта квартира вдвое больше нашей.
 My opinion is different [from|as|with] yours.=Моё мнение отличается от твоего.
 She's [slightly|slight|a slight] older than him.=Она немного старше его.
@@ -445,7 +445,7 @@ He's very easy-[going|to go|goes].=Он очень лёгкий в общени�
 We have the same sense [of|for|in] humour.=У нас одинаковое чувство юмора.
 @tags
 ! Хвостик в конце: после утверждения – отрицание, после отрицания – утверждение, помощник тот же.
-It's a lovely day, [isn't it|is it|doesn't it]?=Чудесный день, правда?
+Your sister is a teacher, [isn't she|is she|doesn't she]?=Твоя сестра ведь учительница?
 You don't eat meat, [do you|don't you|are you]?=Ты ведь не ешь мясо?
 She can swim, [can't she|can she|doesn't she]?=Она ведь умеет плавать?
 They've left, [haven't they|have they|didn't they]?=Они ведь уже ушли?
@@ -454,9 +454,9 @@ He lives here, [doesn't he|isn't he|does he]?=Он ведь здесь живё�
 Let's go, [shall we|will we|don't we]?=Пойдём, а?
 @indirect
 ! После Could you tell me… порядок слов обычный: where the station is.
-Do you know what time [it opens|does it open|opens it]?=Вы не знаете, во сколько открывается?
+Do you know how long [the film lasts|does the film last|lasts the film]?=Вы не знаете, сколько идёт фильм?
 Could you tell me where [the station is|is the station|does the station is]?=Не подскажете, где вокзал?
-I was wondering [if|that|do] you could help me.=Я хотел спросить, не могли бы вы мне помочь.
+I was wondering [if|that|do] you had a free table for tonight.=Я хотел спросить, нет ли у вас свободного столика на вечер.
 Do you know [if|that|does] this bus goes to the centre?=Не знаете, этот автобус идёт в центр?
 Can you tell me how much [this costs|does this cost|costs this]?=Не подскажете, сколько это стоит?
 I'd like to know when [the course starts|does the course start|starts the course].=Я хотел бы узнать, когда начинается курс.
@@ -474,9 +474,9 @@ Do you remember where [we parked|did we park|do we parked]?=Ты помнишь,
 ! Both – оба, either – любой из двух, neither – ни один из двух.
 [Neither|Both|No] of them speaks French.=Ни один из них двоих не говорит по-французски.
 [Both|Either|Every] of my parents are doctors.=Оба моих родителя – врачи.
-Tea or coffee? – [Either|Both|Neither] is fine, you choose.=Чай или кофе? – Всё равно, выбирай ты.
+– Tea or coffee? – [Either|Both|Neither] is fine, you choose.=– Чай или кофе? – Всё равно, выбирай ты.
 [Every|All|Most] room has a balcony.=В каждом номере есть балкон.
-[Most|Most of|The most] people like holidays.=Большинство людей любит каникулы.
+[Most|Most of|The most] children love snow.=Большинство детей обожает снег.
 [None|Neither|No one] of my ten cousins can cook.=Ни один из моих десяти кузенов не умеет готовить.
 She speaks both English [and|or|nor] Spanish.=Она говорит и по-английски, и по-испански.
 @opinion
@@ -490,7 +490,7 @@ Actually, I've changed my [mind|opinion of|idea].=Вообще-то я пере�
 ! Начать разговор на встрече: What brings you here?
 What [brings|takes|makes] you here?=Что привело вас сюда?
 I work in marketing. How [about|with|for] you?=Я работаю в маркетинге. А вы?
-Let's [stay|stand|hold] in touch.=Давайте оставаться на связи.
+Let's [connect|connecting|to connect] online. Here's my card.=Давайте свяжемся в сети. Вот моя визитка.
 Can I add you [on|at|to] LinkedIn?=Можно добавить вас в LinkedIn?
 It's been great [talking|to talking|talk] to you.=Был рад с вами поговорить.
 @cond3
@@ -499,12 +499,12 @@ If we [had known|would have known|knew], we would have called.=Если бы м�
 I would have [helped|help|helping] you if you had asked.=Я бы помог тебе, если бы ты попросил.
 If she [hadn't missed|didn't miss|hasn't missed] the bus, she wouldn't have been late.=Если бы она не опоздала на автобус, она бы пришла вовремя.
 What [would you have done|would you do|did you have done] if I hadn't come?=Что бы ты сделал, если бы я не пришёл?
-If it hadn't rained, we [would have gone|would go|had gone] to the beach.=Если бы не дождь, мы бы пошли на пляж.
+If the taxi hadn't been late, we [would have caught|would catch|had caught] the train.=Если бы такси не опоздало, мы бы успели на поезд.
 We [wouldn't have met|wouldn't meet|didn't have met] if I hadn't changed schools.=Мы бы не познакомились, если бы я не перешёл в другую школу.
 If I'd had your number, I [would have|would|had] texted you.=Если бы у меня был твой номер, я бы тебе написал.
 @should-have
 ! Жаль или упрёк о прошлом: should have done, shouldn't have done.
-You should have [told|tell|telling] me earlier.=Тебе надо было сказать мне раньше.
+You should have [called|call|calling] a doctor last night.=Тебе надо было вызвать врача ещё вчера вечером.
 I [shouldn't have|shouldn't|haven't should] eaten so much.=Не надо было мне столько есть.
 We [could have|could|can have] taken a taxi, but we walked.=Мы могли взять такси, но пошли пешком.
 She should [have been|be|had been] more careful yesterday.=Вчера ей надо было быть осторожнее.
@@ -523,7 +523,7 @@ She might [not have|haven't|not has] heard you.=Возможно, она теб�
 @fail
 ! Оглядываясь назад – Looking back…
 Looking [back|behind|backwards of], I'm glad it happened.=Оглядываясь назад, я рад, что так вышло.
-I learned a lot [from|of|at] my mistakes.=Я многому научился на своих ошибках.
+What did you learn [from|of|at] this story?=Чему ты научился из этой истории?
 It didn't go as [planned|planning|plan].=Всё пошло не по плану.
 It could have [been|be|being] worse.=Могло быть и хуже.
 Better [luck|lucky|chance] next time!=Повезёт в следующий раз!
@@ -537,7 +537,7 @@ There's no [evidence|evidences|evident] against her.=Против неё нет 
 @sorry
 ! Вылетело из головы – It slipped my mind.
 I'm so sorry, it completely slipped my [mind|head|memory of].=Извини, это совершенно вылетело у меня из головы.
-I didn't [mean|think|want say] to hurt you.=Я не хотел тебя обидеть.
+I [meant|thought|said] to call you, but I forgot.=Я хотел тебе позвонить, но забыл.
 Let me [make|do|bring] it up to you.=Позволь мне загладить вину.
 It won't happen [again|more|another time once].=Это больше не повторится.
 – I'm sorry I'm late. – Never [mind|matter|problem].=– Извини за опоздание. – Ничего страшного.
@@ -547,14 +547,14 @@ Thanks for your [kindness|kindly|kindful] and patience.=Спасибо за до
 That's [impossible|unpossible|inpossible]!=Это невозможно!
 The [information|informing|informs] on the site is old.=Информация на сайте устарела.
 It's a very [useful|usefull|using] app.=Это очень полезное приложение.
-I [disagree|unagree|misagree] with you.=Я с тобой не согласен.
+My parents always [disagree|unagree|misagree] about money.=Мои родители вечно не согласны друг с другом, когда речь о деньгах.
 Be [careful|careless|caring]! The road is icy.=Осторожно! Дорога обледенела.
 I can see a big [improvement|improving|improvation] in your work.=Вижу большие улучшения в твоей работе.
 @link
 ! Despite – и сразу предмет или -ing, although – и целая фраза. So that – чтобы.
 We went out [despite|although|because] the rain.=Мы вышли погулять, несмотря на дождь.
-[Although|Despite|However] it was raining, we went out.=Хотя шёл дождь, мы вышли.
-The flight was cancelled [because of|because|so that] the storm.=Рейс отменили из-за бури.
+[Although|Despite|However] the flat is small, it's very cosy.=Хотя квартира маленькая, в ней очень уютно.
+The road is closed [because of|because|so that] an accident.=Дорога закрыта из-за аварии.
 Speak louder [so that|because|despite] everyone can hear.=Говори громче, чтобы всем было слышно.
 The hotel was cheap. [However|Although|Despite], it was clean.=Отель был дешёвый. Тем не менее там было чисто.
 She studies at night [in order to|so that|because of] pass the exam.=Она занимается по ночам, чтобы сдать экзамен.
@@ -571,7 +571,7 @@ My hair is going [grey|to grey|greying].=У меня седеют волосы.
 @letter
 ! Деловое письмо: Dear…, I'm writing to…, I look forward to hearing from you.
 I'm writing [to ask|for ask|asking] about your courses.=Пишу, чтобы узнать о ваших курсах.
-I look forward to [hearing|hear|listen] from you.=С нетерпением жду вашего ответа.
+We look forward to [meeting|meet|met] you in person.=Будем рады встретиться с вами лично.
 Please find [attached|attaching|attach] my CV.=Моё резюме во вложении.
 I would be [grateful|gratefully|thank] for a quick reply.=Буду благодарен за скорый ответ.
 [Best|Good|Well] regards, Nina=С уважением, Нина
@@ -655,7 +655,7 @@ She works [as|like|such as] a guide in Rome.=Она работает гидом 
 He isn't an actor, but he talks [like|as|such] an actor.=Он не актёр, но говорит как актёр.
 [As|How|Such] you know, we're moving in June.=Как вы знаете, мы переезжаем в июне.
 We visited big cities, [such as|as|so as] Milan and Turin.=Мы были в больших городах, например в Милане и Турине.
-He was late, [as|so|than] usual.=Он, как обычно, опоздал.
+She forgot her keys, [as|so|than] always.=Она, как всегда, забыла ключи.
 They looked at me [as if|as|like if] I were mad.=На меня посмотрели как на сумасшедшего человека.
 We used the box [as|like|than] a table, because we had no furniture.=Мы пользовались коробкой как столом, потому что мебели не было.
 It smells [like|as|as if] fish in here.=Здесь пахнет рыбой.
@@ -683,7 +683,7 @@ I can't [concentrate|concentrate myself|concentrate me] with this noise.=Не м
 ! Ещё продолжается – still, перед глаголом. Уже нет – not any more, в конце. Yet – в вопросах и отрицаниях.
 She [still|yet|already] lives there. She has never moved.=Она до сих пор живёт там. Она никогда не переезжала.
 He doesn't work here [any more|no more|already]. He left in May.=Он здесь больше не работает. Он ушёл в мае.
-We haven't finished [yet|still|already].=Мы ещё не закончили.
+The guests haven't arrived [yet|still|already].=Гости ещё не приехали.
 Everybody came, [even|also even|still] my grandfather, who hates parties.=Пришли все, даже мой дедушка, который терпеть не может праздники.
 We don't eat meat, and we don't eat fish [either|too|also].=Мы не едим мясо и рыбу тоже не едим.
 It's only six, and she's [already|yet|any more] up!=Ещё только шесть, а она уже встала!
@@ -691,14 +691,14 @@ He speaks French, and he speaks Greek as [well|good|also].=Он говорит �
 There's [only|even|yet] one ticket left, so just one of us can go.=Остался только один билет, поэтому пойдёт кто-то один.
 @w-order
 ! Глагол и то, на что он направлен, не разрываем: I like this song very much. Потом – как, где, когда.
-I like [this song very much|very much this song|very this song much].=Мне очень нравится эта песня.
-She speaks [English very well|very well English|very English well].=Она очень хорошо говорит по-английски.
+We enjoyed [your party very much|very much your party|very your party much].=Нам очень понравилась твоя вечеринка.
+He knows [this city very well|very well this city|very this city well].=Он очень хорошо знает этот город.
 We [often eat|eat often|are often eat] fish at home.=Дома мы часто едим рыбу.
 He played [well in the match yesterday|yesterday in the match well|in yesterday the match well].=Вчера он хорошо сыграл в матче.
-Do you know where [the station is|is the station|does the station]?=Вы не знаете, где вокзал?
+He asked where [the toilet was|was the toilet|did the toilet].=Он спросил, где туалет.
 They have [never been|been never|never be] abroad.=Они никогда не были за границей.
 I met [Ann in the park yesterday|yesterday in the park Ann|in the park Ann yesterday].=Вчера в парке мне встретилась Энн.
-She is [always late|late always|always lately].=Она всегда опаздывает.
+My brother is [often ill|ill often|often illness] in winter.=Мой брат часто болеет зимой.
 @noun-noun
 ! Первое слово говорит, какой это предмет, и стоит без -s: bus stop, a five-year-old boy. Человек – с 's.
 There's a [bus stop|stop of bus|bus's stop] near the school.=Возле школы есть остановка.
@@ -707,7 +707,7 @@ We met at [the end of the street|the street end of|the end street].=Мы вст�
 Would you like a [cup of tea|tea of cup|cup tea]?=Хочешь чашку чая?
 That's [my friend's car|the car of my friend's one|my friend car].=Это машина моего друга.
 I need new [running shoes|run shoes|shoes of running].=Мне нужны новые кроссовки.
-It's a [ten-minute|ten-minutes|ten minutes] walk from here.=Это десять минут пешком отсюда.
+They have a [two-hour|two-hours|two hours] lesson on Fridays.=По пятницам у них двухчасовой урок.
 We bought a [kitchen table|table of kitchen|kitchen's a table] and four chairs.=Мы купили кухонный стол и четыре стула.
 @in-at-on
 ! At – точка: at the station. In – внутри: in a car, in the corner. On – на поверхности и в транспорте, где ходят: on the bus.
@@ -716,24 +716,24 @@ Get [in|on|at] the car, we're late!=Садись в машину, мы опаз�
 We arrived [in|to|at] London at midnight.=Мы приехали в Лондон в полночь.
 They arrived [at|to|on] the airport two hours early.=Они приехали в аэропорт на два часа раньше.
 The lamp is [in|on|to] the corner of the room.=Лампа стоит в углу комнаты.
-Write your name [at|in|to] the top of the page.=Напишите имя вверху страницы.
+Your seat is [at|in|to] the back of the plane.=Ваше место в хвосте самолёта.
 Our house is [between|among|at] the bank and the park.=Наш дом между банком и парком.
 There's a lovely picture [on|in|at] the wall.=На стене чудесная картина.
 @uncount1
 ! Advice, information, news, money, furniture – только в единственном числе: The news is good. People и police – they.
-Can you give me [some advice|an advice|some advices]?=Можешь дать мне совет?
+She gave us [some useful information|a useful information|some useful informations].=Она дала нам полезную информацию.
 What [is|are|do] the latest news?=Какие последние новости?
 Where [is|are|were] the money?=Где деньги?
 The police [are|is|has] looking for two men.=Полиция ищет двух мужчин.
 This information [was|were|are] very useful.=Эта информация очень пригодилась.
 I'd like [a piece of|a|one] advice about my job.=Мне нужен один совет насчёт работы.
 We don't have [much|many|a few] furniture yet.=У нас пока мало мебели.
-Her hair [is|are|have] long and dark.=У неё длинные тёмные волосы.
+Her hair [is|are|have] very short now.=У неё теперь очень короткие волосы.
 @rent
 ! Залог – deposit, хозяин – landlord, аренда – rent. В месяц – a month, без предлога in.
 Who pays [for|to|–] repairs, you or us?=Кто платит за ремонт: вы или мы?
 The rent is 900 [a|in|on] month.=Аренда – 900 в месяц.
-Are bills [included|including|include] in the rent?=Счета входят в аренду?
+Is heating [included|including|include] in the price?=Отопление входит в цену?
 You get your [deposit|rent|salary] back when you move out, if nothing is broken.=Когда съезжаете, залог возвращают, если ничего не сломано.
 Before you move in, you have to [sign|sing|write down] a contract.=Перед въездом надо подписать договор.
 How much [notice|note|noise] do I have to give before I move out?=За сколько нужно предупредить о выезде?
@@ -747,14 +747,14 @@ Please [hand in|hand up to|give away] the form at window three.=Сдайте б�
 I've [made|done|had made] an appointment for Tuesday at ten.=Запись есть на вторник, на десять.
 A gas bill with your name and street on it is proof of [address|age|birthday].=Счёт за газ с вашим именем и улицей – подтверждение адреса.
 This passport is no longer valid. It [expired|started|opened] last month.=Этот паспорт больше не действует. Его срок истёк в прошлом месяце.
-How long will it [take|last for|need]?=Сколько времени это займёт?
+The whole process [takes|lasts for|needs] about two months.=Вся процедура занимает около двух месяцев.
 One document is [missing|losing|forgetting]. Please bring it tomorrow.=Не хватает одного документа. Принесите его завтра, пожалуйста.
 @neighbours
 ! Вежливо о помехах: I'm sorry to bother you, but… Просьба: Would you mind turning it down?
 I'm sorry to [bother|worry about|break] you, but could you help me?=Простите за беспокойство, но не могли бы вы мне помочь?
 Would you mind [turning|to turn|turn] the music down?=Вы не могли бы сделать музыку потише?
 Could I [borrow|lend|rent out] your ladder? I'll bring it back tonight.=Можно взять вашу лестницу? Верну вечером.
-We've just moved [in|on|at] next door.=Мы только что въехали в соседнюю квартиру.
+A young couple has just moved [in|on|at] upstairs.=Этажом выше только что поселилась молодая пара.
 Could you [do|make|give] me a favour and water my plants?=Сделаешь мне одолжение, польёшь цветы?
 We get [on|up|off] well with our neighbours. They're lovely.=Мы хорошо ладим с соседями. Они чудесные.
 They complained [about|on|for] the noise last night.=Вчера вечером они жаловались на шум.
@@ -782,12 +782,12 @@ Life here is different [from|of|as] what I expected.=Жизнь здесь не 
 @firstday
 ! Знакомство в команде: I'll be working with you, I'm responsible for, Who should I ask about…?
 I'll be [working|work|worked] with you on the new project.=Я буду работать с вами над новым проектом.
-I'm responsible [for|of|to] the website.=Я отвечаю за сайт.
+I'm responsible [for|of|to] training new staff.=Я отвечаю за обучение новых сотрудников.
 Who should I [ask|ask to|say] about the printer?=К кому обратиться насчёт принтера?
 Nice to meet you all. I'm looking forward to [working|work|worked] with you.=Приятно со всеми познакомиться. Жду начала нашей работы.
-Sorry, I didn't [catch|take|hold] your name.=Извините, имя было плохо слышно.
+Sorry, I didn't [catch|take|hold] that. Could you say it again?=Извините, это было плохо слышно. Повторите, пожалуйста.
 She works in the sales [department|apartment|part].=Она работает в отделе продаж.
-Let me know if you need a [hand|arm|finger].=Дай знать, если нужна помощь.
+Could you give me a [hand|arm|finger] with these boxes?=Поможешь мне с этими коробками?
 How do things [work|do|make] here?=Как здесь всё устроено?
 @update
 ! Готово – done, в работе – in progress, стоит – blocked. Успеть к сроку – by Friday.
@@ -801,7 +801,7 @@ The tests are still in [progress|process of|the going]. They'll be ready tomorro
 What are you working [on|over|at to] this week?=Над чем ты работаешь на этой неделе?
 @customer
 ! Клиент недоволен: извинись, проверь, предложи. I'm sorry about that. Let me check. We can offer you…
-Let me [check|to check|checking] that for you.=Давайте я проверю.
+I'll [check|to check|checking] your order right now.=Я прямо сейчас проверю ваш заказ.
 I'm sorry [about|of|with] the delay.=Извините за задержку.
 We can [either|both|neither] send you a new one or give you your money back.=Мы можем либо прислать новый, либо вернуть деньги.
 Would you like a [refund|return money|fund] or a replacement?=Вы хотите вернуть деньги или получить замену?
@@ -825,7 +825,7 @@ We'd like to rent a car [for|on|at] three days.=Мы хотим взять ма�
 Is [insurance|insure|an insurance] included in the price?=Страховка входит в цену?
 We need to [fill up|full|feel up] the tank before we return the car.=Надо заправить машину до того, как вернём её.
 The car has [broken down|broken up|broke out], and we're waiting for help.=Машина сломалась, и мы ждём помощи.
-We've got a flat [tyre|wheel|leg].=У нас спустило колесо.
+The [engine|motor of|energy] is making a strange noise.=Двигатель издаёт странный звук.
 Could I see your driving [licence|passport|ticket], please?=Можно ваши водительские права?
 You can't park here. You'll [get|do|win] a fine.=Здесь нельзя парковаться. Получишь штраф.
 There was already a [scratch|scream|scar] on the door when we got the car.=Царапина на двери уже была, когда мы получили машину.
@@ -836,14 +836,14 @@ My connecting flight has [already|yet|still] left.=Мой следующий р�
 What are my [options|opinions|operations]?=Какие у меня варианты?
 I've lost my passport. Where is the nearest [embassy|embassador|boss]?=У меня пропал паспорт. Где ближайшее посольство?
 The hotel is [overbooked|booked under|overlooked]: they've sold more rooms than they have.=В отеле лишняя бронь: продали больше номеров, чем есть.
-Can you put us [on|to|up in] the next flight?=Можете посадить нас на следующий рейс?
+Is there a [later|more late|latest] flight today?=Сегодня есть рейс попозже?
 We'd like to [claim|clean|complain] compensation for the delay.=Мы хотим получить компенсацию за задержку.
 We were stuck [at|to|on] the airport all night.=Мы застряли в аэропорту на всю ночь.
 @locals
 ! Совет от местных: What would you recommend? Is there anything I should know?
 What would you [recommend|recommend me to|advise me it]?=Что бы вы посоветовали?
 What would you do if you [had|have|would have] one day here?=Что бы вы сделали здесь за один день?
-Is there anything [I should|should I|I shall to] know?=Мне стоит что-нибудь знать?
+Is there anywhere [we should|should we|we shall to] avoid?=Есть места, куда нам лучше не ходить?
 Where do local people [usually eat|eat usually they|usually are eating]?=Где обычно едят местные?
 Have you lived here [all your life|your all life|all life your]?=Вы всю жизнь здесь живёте?
 This café is off the beaten [track|street|way of]. Tourists never find it.=Это кафе в стороне от туристических мест. Туристы его не находят.

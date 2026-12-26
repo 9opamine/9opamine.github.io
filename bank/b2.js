@@ -16,16 +16,16 @@ We [did call|did called|do called] you, honestly.=Мы правда тебе з�
 She works harder than I [do|am|work it].=Она работает усерднее, чем я.
 I [do hope|am do hope|does hope] you can come.=Я очень надеюсь, что ты сможешь прийти.
 He said he'd call, but he [didn't|wouldn't have|hasn't been].=Он сказал, что позвонит, но не позвонил.
-Do [sit|sitting|to sit] down, please.=Присаживайтесь, прошу вас.
+Do [come|coming|to come] in, please.=Входите, прошу вас.
 I thought she'd be angry, but she [wasn't|didn't|hadn't].=Я думал, она разозлится, но нет.
-Pass me the salt, [will you|are you|don't you do]?=Передай мне соль, хорошо?
+Shut the door, [will you|are you|don't you do]?=Закрой дверь, хорошо?
 @perf
 ! Итог и количество – have done, само занятие и его длительность – have been doing.
 I've [been meaning|meant been|be meaning] to call you.=Я всё собирался тебе позвонить.
 I've [asked|been asking|ask] him three times already.=Я уже трижды его просил.
 They've [been arguing|argued been|be arguing] since breakfast.=Они спорят с самого завтрака.
 This is the first time I've [seen|been seeing|saw] snow.=Я впервые вижу снег.
-How long have you [had|been having|have] this car?=Как давно у тебя эта машина?
+How long have you [known|been knowing|know] about this?=Как давно ты об этом знаешь?
 Someone's [been eating|eating been|been eaten] my chocolate, there's only half left!=Кто-то ел мой шоколад, осталась половина!
 We've been [living|lived|live] in a hotel while the flat is being painted.=Мы живём в отеле, пока красят квартиру.
 @impress
@@ -82,7 +82,7 @@ It took me years to get used to [living|live|lived] alone.=Мне потребо
 I could [hardly|hard|harder] hear him.=Я едва его слышал.
 Have you seen her [lately|late|later on of]?=Ты видел её в последнее время?
 He [always leaves|leaves always|is always leave] his keys at home.=Он всегда оставляет ключи дома.
-She speaks English [very well|good very|very good].=Она очень хорошо говорит по-английски.
+He answered every question [very well|good very|very good].=Он очень хорошо ответил на каждый вопрос.
 We [nearly|near|nearby] missed the train.=Мы чуть не опоздали на поезд.
 [Hopefully|Hopeful|Hoping of], they'll find a solution.=Надеюсь, они найдут решение.
 @journey
@@ -123,7 +123,7 @@ The meeting is about [to start|starting|start].=Совещание вот-вот
 The plane is [due|must|supposing] to land at 5.40.=Самолёт должен приземлиться в 5.40.
 He's [bound|due of|about] to find out sooner or later.=Рано или поздно он точно узнает.
 I was just [about to|about|going] call you!=Я как раз собирался тебе позвонить!
-Prices are likely [to go|going|go] up.=Цены, скорее всего, вырастут.
+The talks are likely [to go|going|go] on all night.=Переговоры, скорее всего, продлятся всю ночь.
 The baby is due [in|on|at] March.=Ребёнок должен родиться в марте.
 She's [unlikely|not probably|improbable] to change her mind.=Вряд ли она передумает.
 @climate
@@ -192,7 +192,7 @@ He was [devastated|devastating|devastate] when he heard the news.=Он был р
 Whatever you do, don't [panic|panicking|to panic].=Что бы ни случилось, не паникуй.
 @regret
 ! Нет смысла – There's no point in doing.
-There's no point in [blaming|to blame|blame] yourself.=Нет смысла винить себя.
+There's no point in [worrying|to worry|worry] about the past.=Нет смысла переживать из-за прошлого.
 Do you have any [regrets|regret of|sorry]?=Ты о чём-нибудь жалеешь?
 In [hindsight|behind|the back], I should have stayed.=Оглядываясь назад, мне стоило остаться.
 What's done is [done|did|do].=Что сделано, то сделано.
@@ -208,7 +208,7 @@ The thief must have [been watching|watching|be watched] the house.=Вор, до�
 It [might not have|mightn't has|didn't might have] been an accident.=Возможно, это не было случайностью.
 @neednt
 ! Needn't have done – сделал зря. Didn't need to do – было не нужно, поэтому и не сделал.
-You [needn't have|mustn't have|don't need have] worried.=Ты зря волновался.
+You [needn't have|mustn't have|don't need have] brought your own towels.=Свои полотенца можно было не привозить.
 We [didn't need to|needn't to|hadn't need to] hurry, so we took a walk.=Спешить было не нужно, и мы прошлись.
 You should [have asked|asked|have ask] me first.=Надо было сначала спросить меня.
 She needn't have [bought|buy|buying] so much food, half of it is left.=Она зря купила столько еды, половина осталась.
@@ -218,7 +218,7 @@ I [ought to have|ought have|ought to has] called you.=Мне следовало 
 @rather
 ! Would rather do – сам предпочитаю, would rather you did – хочу от другого. Had better do – лучше бы.
 I'd rather you [didn't smoke|don't smoke|won't smoke] here.=Я бы предпочёл, чтобы ты здесь не курил.
-I'd rather [stay|to stay|staying] at home tonight.=Сегодня вечером я бы лучше остался дома.
+I'd rather [cook|to cook|cooking] than order a pizza.=Я лучше приготовлю сам, чем закажу пиццу.
 You'd better [not tell|don't tell|not to tell] her.=Лучше ей не говори.
 We'd prefer [to pay|pay|paid] by card.=Мы бы предпочли заплатить картой.
 Would you rather [walk|walking|to walk] or take a taxi?=Ты бы лучше прошёлся или взял такси?
@@ -226,7 +226,7 @@ I'd rather we [left|leave|leaving] now.=Я бы хотел, чтобы мы уш
 She'd rather read [than|to|as] watch TV.=Она лучше почитает, чем будет смотреть телевизор.
 @senses
 ! Look tired – с прилагательным, look like a ghost – с предметом, look as if – с целой фразой.
-You look [as if|like as|how] you've seen a ghost.=Ты выглядишь так, будто увидел привидение.
+She spends money [as if|like as|how] it grew on trees.=Она тратит деньги так, будто они растут на деревьях.
 This soup smells [delicious|deliciously|like delicious].=Этот суп вкусно пахнет.
 It sounds [like|as if|how] a great idea.=Звучит как отличная идея.
 The cloth feels [soft|softly|like soft].=Ткань мягкая на ощупь.
@@ -280,7 +280,7 @@ He was found guilty [of|for|in] fraud.=Его признали виновным 
 She was sentenced [to|for|on] two years in prison.=Её приговорили к двум годам тюрьмы.
 The case went to [court|the judge room|justice].=Дело дошло до суда.
 He was released due to lack [of|in|for] evidence.=Его отпустили за недостатком улик.
-The punishment should [fit|suit to|match with] the crime.=Наказание должно соответствовать преступлению.
+He got off with a [fine|fee of|penal].=Он отделался штрафом.
 @fake
 ! Проверить факты – check the facts, предвзятый – biased.
 You can't believe [everything|all what|every thing what] you read.=Нельзя верить всему, что читаешь.
@@ -321,7 +321,7 @@ She was running, but stopped [to tie|tying|tie] her shoes.=Она бежала, 
 We regret [to inform|informing|inform] you that the course is full.=С сожалением сообщаем, что мест на курсе нет.
 He went on [talking|to talking|talk] for an hour without a break.=Он говорил целый час без перерыва.
 Learning a language means [practising|to practise|practise] every day.=Учить язык – значит заниматься каждый день.
-I didn't mean [to hurt|hurting|hurt] you.=Я не хотел тебя обидеть.
+I'm sorry, I didn't mean [to wake|waking|wake] you up.=Извини, я не хотел тебя разбудить.
 @deal
 ! Условие: We could lower the price if you ordered more.
 We could lower the price if you [ordered|will order|would order] more.=Мы могли бы снизить цену, если бы вы заказали больше.
@@ -377,7 +377,7 @@ It was Anna [that|what|which] found the keys.=Это Анна нашла клю�
 All I want [is|are|be] a bit of peace.=Всё, чего я хочу, – немного покоя.
 The thing [is|be|that], I don't have any money.=Дело в том, что у меня нет денег.
 What surprised me [was|were|is that] his age.=Что меня удивило, так это его возраст.
-It's not the price [that|what|who] worries me, it's the quality.=Меня беспокоит не цена, а качество.
+It's not the work [that|what|who] tires me, it's the journey.=Меня утомляет не работа, а дорога.
 The reason I'm calling is [to thank|for thank|thank] you.=Я звоню, чтобы поблагодарить вас.
 @ads
 ! Утверждать, что – claim to: It claims to work in ten minutes.
@@ -397,9 +397,9 @@ We're looking for [investors|investments of|invest].=Мы ищем инвест�
 ! Advice, news, luggage, furniture, research – без a и без -s: a piece of advice.
 She gave us some useful [advice|advices|an advice].=Она дала нам полезный совет.
 The news [is|are|were] not good, I'm afraid.=Боюсь, новости плохие.
-How [much luggage|many luggages|much luggages] do you have?=Сколько у тебя багажа?
+How [much research|many researches|much researches] did you do before the trip?=Сколько информации тебе пришлось собрать перед поездкой?
 We bought a new [piece of furniture|furniture|furnitures].=Мы купили новый предмет мебели.
-The police [have|has|is] arrested two men.=Полиция арестовала двух мужчин.
+The police [are|is|has] asking for witnesses.=Полиция просит откликнуться свидетелей.
 These [trousers are|trousers is|trouser are] too long.=Эти брюки слишком длинные.
 [Research shows|Researches show|A research shows] that sleep helps memory.=Исследования показывают, что сон помогает памяти.
 @quant
@@ -413,11 +413,11 @@ There's [no|none|not] milk left.=Молока не осталось.
 [Every|All|Each of] student has a laptop.=У каждого студента есть ноутбук.
 @articles
 ! The rich – богатые вообще, the tiger – тигр как вид. Профессия всегда с a: She's a lawyer.
-[The rich|Rich|The riches people] should pay more tax.=Богатые должны платить больше налогов.
+[The unemployed|Unemployed|The unemployed people's] get help from the state.=Безработные получают помощь от государства.
 [The tiger|Tiger|Tigers the] is in danger of dying out.=Тигр под угрозой исчезновения.
 She works as [a lawyer|lawyer|the lawyer].=Она работает юристом.
 Who invented [the wheel|wheel|a wheel]?=Кто изобрёл колесо?
-[Life|The life|A life] is full of surprises.=Жизнь полна сюрпризов.
+[Money|The money|A money] can't buy happiness.=Счастья за деньги не купишь.
 He's in [prison|the prison|a prison] for robbery.=Он сидит в тюрьме за ограбление.
 What [a|the|–] beautiful day!=Какой прекрасный день!
 @prefix
@@ -435,10 +435,10 @@ Housing has become [unaffordable|inaffordable|disaffordable].=Жильё ста�
 The streets are [crowded|crowd|crowding] all year round.=Улицы полны людей круглый год.
 The city needs better public [transport|transports|transportations].=Городу нужен хороший общественный транспорт.
 Many people have moved to the [outskirts|outsides|outcity].=Многие переехали на окраины.
-The gap [between|among|from] rich and poor is growing.=Разрыв между богатыми и бедными растёт.
+There's a big difference [between|among|from] the old town and the new districts.=Между старым городом и новыми районами большая разница.
 @science
 ! Мягко говоря – to say the least.
-The results were surprising, to [say|tell|speak] the least.=Результаты были, мягко говоря, удивительными.
+The idea sounds strange, to [say|tell|speak] the least.=Идея звучит, мягко говоря, странно.
 They carried [out|up|over] an experiment.=Они провели эксперимент.
 There's no scientific [proof|prove|approve] of that.=Научных доказательств этому нет.
 The theory was [proved|proof|proving] wrong.=Теорию опровергли.
@@ -459,7 +459,7 @@ They called [off|down|away] the wedding.=Они отменили свадьбу.
 Drink [up|over|off], we're leaving.=Допивай, мы уходим.
 Could you slow [down|off|over], please?=Помедленнее, пожалуйста.
 I can't work [out|up|over] how to use it.=Не могу разобраться, как этим пользоваться.
-She takes [after|over|up] her father.=Она пошла в отца.
+The plane took [off|up|out] an hour late.=Самолёт взлетел с опозданием на час.
 He made [up|out|off] the whole story.=Он выдумал всю эту историю.
 @confused
 ! Raise – поднимать что-то, rise – подниматься самому. Remind – напомнить, remember – помнить.
@@ -481,16 +481,16 @@ I am writing with [regard|regards|look] to your advert.=Пишу по повод
 Could you [let me know|let me to know|let know me] by Friday?=Дай мне знать до пятницы, хорошо?
 @fashion
 ! Идёт по стилю – suit, по размеру – fit.
-That colour really [suits|goes|suits to] you.=Тебе очень идёт этот цвет.
+Blue really [suits|goes|suits to] your sister.=Твоей сестре очень идёт синий.
 These jeans don't [fit|suit|match] me any more, they're too small.=Эти джинсы мне уже малы.
 That tie doesn't go [with|to|by] your shirt.=Этот галстук не подходит к твоей рубашке.
 Long coats are back in [fashion|mode|style of].=Длинные пальто снова в моде.
 I like buying second-[hand|hands|handed] clothes.=Я люблю покупать одежду с рук.
 @review
 ! Рекомендую любому, кто экономит: I'd recommend it to anyone on a budget.
-I'd recommend it [to|by|at] anyone on a budget.=Рекомендую всем, кто экономит.
+Would you recommend this hotel [to|by|at] families with children?=Вы бы посоветовали этот отель семьям с детьми?
 It didn't live up [to|with|for] our expectations.=Это не оправдало наших ожиданий.
-It's good [value|cost|price] for money.=Это стоит своих денег.
+For ten euros, it's great [value|cost|price].=За десять евро это отличная покупка.
 My only [complaint|complain|complaining] is the noise.=Единственное, что мне не понравилось, – шум.
 Overall, I was [impressed|impressing|impress].=В целом я остался под впечатлением.
 @markers
@@ -508,13 +508,13 @@ That's a good question. Let me [think|to think|thinking].=Хороший воп�
 How shall I [put|speak|say to] it?=Как бы это сказать?
 What I [mean|meaning|am mean] is that we need a plan.=Я имею в виду, что нам нужен план.
 It's [sort|type|some] of hard to explain.=Это вроде как трудно объяснить.
-It's on the tip of my [tongue|mouth|language].=Вертится на языке.
-Let me put it another [way|side|method].=Скажу по-другому.
+Give me a second, the word has [slipped|slid out|missed] my mind.=Секунду, слово вылетело из головы.
+Sorry, let me [start|to start|starting] again.=Извини, начну ещё раз.
 Where [was I|I was|am I being]? Ah, yes.=На чём я остановился? Ах да.
 @partly
 ! Сначала согласись, потом возрази: That may be true, but… Up to a point.
 That may [be|is|to be] true, but it's not the point.=Может, это и так, но дело не в этом.
-I agree with you up to a [point|dot|place].=Я согласен с тобой до определённой степени.
+That's true up to a [point|dot|place], but there's another side to it.=Это верно до определённой степени, но есть и другая сторона.
 I see what you [mean|meaning|think it], but I'm not convinced.=Понимаю, о чём ты, но меня это не убедило.
 You've got a [point|dot|reason of] there.=Тут ты прав.
 There's some truth [in|of|at] that.=В этом есть доля правды.
@@ -536,7 +536,7 @@ The number rose [from|since|of] 200 to 350.=Число выросло с 200 д�
 [Roughly|Rough|Around about of] a third of users come back.=Примерно треть пользователей возвращается.
 @society
 ! Сильнее всего касается кого-то – It affects … most of all.
-It affects young people [most|more|the mostly] of all.=Больше всего это касается молодёжи.
+What worries people [most|more|the mostly] of all is the cost of housing.=Больше всего людей волнует стоимость жилья.
 Everyone should have [access|an access|excess] to healthcare.=У всех должен быть доступ к медицине.
 Not [everyone|anyone|none] can afford a university degree.=Не каждый может позволить себе высшее образование.
 Women are still [paid|pay|pays] less than men.=Женщинам всё ещё платят меньше, чем мужчинам.
@@ -544,7 +544,7 @@ The [government|governing|govern] should do more.=Правительство д�
 @idioms
 ! Идиому нельзя перевести по словам: under the weather – нездоровится, a piece of cake – проще простого.
 I'm feeling a bit under the [weather|rain|climate].=Мне немного нездоровится.
-The exam was a piece of [cake|pie|bread].=Экзамен был проще простого.
+Don't worry, parking here is a piece of [cake|pie|bread].=Не волнуйся, припарковаться здесь проще простого.
 It costs an arm and a [leg|hand|foot].=Это стоит бешеных денег.
 Let's call it a [day|night of|time].=На сегодня хватит.
 I'm all [ears|eyes for|ear].=Я весь внимание.
@@ -555,22 +555,22 @@ Better late than [never|ever|none].=Лучше поздно, чем никогд
 It's not worth [waiting|to wait|wait] any longer.=Дольше ждать не стоит.
 There's no point [in waiting|to wait|of wait] any longer.=Нет смысла дольше ждать.
 The tea is [too hot|so hot|hot enough] to drink, let's wait.=Чай слишком горячий, давай подождём.
-It's the first time I [have eaten|eat|am eating] oysters.=Я впервые ем устриц.
+It's the first time she [has flown|flies|is flying] alone.=Она впервые летит одна.
 I haven't been here [for|since|from] ages.=Я сто лет здесь не был.
-You [had|have|would] better see a doctor.=Тебе лучше сходить к врачу.
+We [had|have|would] better take a map with us.=Нам лучше взять с собой карту.
 She's not as patient [as|than|like] you.=Она не такая терпеливая, как ты.
 @linked
 ! В быстрой речи going to звучит как gonna, want to – wanna, have got to – gotta. На письме – полные формы.
 What are you [going to|gonna to|go to] do about it?=Что ты собираешься с этим делать?
 I've [got to|gotta to|got] go now.=Мне пора идти.
-Do you [want to|wanna to|want] come with us?=Хочешь с нами?
+Does anyone [want to|wanna to|want] order a pizza?=Кто-нибудь хочет заказать пиццу?
 You should [have|of|has] called me.=Надо было мне позвонить.
 [Let me|Lemme to|Let I] see it.=Дай посмотреть.
 I [don't know|dunno know|not know] what to say.=Не знаю, что сказать.
-We [could have|could of|can of] stayed longer.=Мы могли бы остаться подольше.
+You [could have|could of|can of] told me earlier.=Ты мог бы сказать мне раньше.
 @art
 ! Не в восторге от чего-то – not keen on.
-I'm not keen [on|of|at] modern art.=Я не в восторге от современного искусства.
+My husband isn't keen [on|of|at] museums.=Мой муж не любитель музеев.
 What's this painting [supposed|suppose|supposing] to be?=Что вообще изображено на этой картине?
 It leaves me [cold|cool of|coldly].=Меня это не трогает.
 The exhibition is well worth [seeing|to see|see].=На выставку точно стоит сходить.
@@ -580,11 +580,11 @@ The colours really stand [out|up|off].=Цвета очень выделяютс�
 It took me a while [to get|getting|get] used to it.=Мне понадобилось время, чтобы привыкнуть.
 I felt completely out of [place|space|the place].=Я чувствовал себя совсем не в своей тарелке.
 In some countries it's considered [rude|rudely|a rude] to refuse food.=В некоторых странах отказаться от еды считается невежливым.
-When in Rome, do [as|how|like as] the Romans do.=В чужой монастырь со своим уставом не ходят.
+I still make [cultural|culture's|cultured] mistakes, but people are kind about it.=Я всё ещё ошибаюсь в местных обычаях, но люди относятся к этому по-доброму.
 I miss my family, but I'm settling [in|on|into].=Я скучаю по семье, но понемногу обживаюсь.
 @essay
 ! Нет сомнений, что – There is no doubt that…
-There is no [doubt|doubtful|doubts of] that habits matter.=Нет сомнений, что привычки важны.
+There is little [doubt|doubtful|doubts of] that the climate is changing.=Мало кто сомневается, что климат меняется.
 [Furthermore|Further more of|Moreover to], it saves money.=Кроме того, это экономит деньги.
 In [conclusion|concluding|the conclude], both views have their merits.=В заключение: у обеих точек зрения есть свои достоинства.
 Many people [argue|argument|are argue] that school starts too early.=Многие утверждают, что занятия в школе начинаются слишком рано.
@@ -613,7 +613,7 @@ Will I be [allowed to|able|can] bring a guest to the dinner?=Мне разреш
 ! Сравнивай: both, whereas. Предполагай: they might be, she looks as if. На фото – in this photo.
 [In|On|At] this photo there's a family on a beach.=На этом фото семья на пляже.
 They [might be|might being|might to be] waiting for news.=Возможно, они ждут новостей.
-[Both|Either|Neither] pictures show people at work.=На обеих картинках люди на работе.
+[Both|Either|Neither] photos were taken in a city.=Обе фотографии сделаны в городе.
 The first man looks calm, [whereas|because|unless] the second one seems worried.=Первый мужчина выглядит спокойным, тогда как второй, похоже, волнуется.
 She looks as [if|like|that] she's just had bad news.=Она выглядит так, будто только что узнала плохую новость.
 In the [background|backside|back ground of] you can see some mountains.=На заднем плане видны горы.
@@ -627,7 +627,7 @@ They blamed me [for|in|about] the mistake.=Они обвинили меня в �
 He convinced us [to stay|staying|stay] another night.=Он убедил нас остаться ещё на ночь.
 Doctors warn [against|from|on] eating too much sugar.=Врачи предостерегают от избытка сахара.
 Nobody objected [to|against|on] changing the date.=Никто не возражал против переноса даты.
-She insisted [on|to|in] paying for dinner.=Она настояла на том, чтобы заплатить за ужин.
+The director insisted [on|to|in] changing the ending.=Режиссёр настоял на том, чтобы изменить финал.
 He accused them [of|in|for] hiding the truth.=Он обвинил их в том, что они скрывают правду.
 @the-moment
 ! Once и the moment – как только, after них будущее не ставим. Now that – раз уж. By the time – к тому времени как.
@@ -652,7 +652,7 @@ Both my brothers [are|is|was] doctors.=Оба моих брата врачи.
 @colloc2
 ! Слова дружат по-своему: heavy traffic, make progress, meet a deadline, take into account. Запоминай парами.
 We were late because of [heavy|strong|big] traffic.=Мы опоздали из-за плотного движения.
-We need to take the cost into [account|count|mind].=Нужно учитывать стоимость.
+You should take the weather into [account|count|mind] when you pack.=Собирая вещи, учитывай погоду.
 You've [made|done|had made] real progress this year.=В этом году у тебя настоящие успехи.
 We worked all night to [meet|catch|reach at] the deadline.=Мы работали всю ночь, чтобы уложиться в срок.
 I'm [deeply|heavily|strongly] sorry for what happened.=Мне глубоко жаль, что так случилось.
@@ -666,13 +666,13 @@ Could you [rephrase|repeat again of|reply] that? I'm not sure I understood.=Мо
 I don't have the exact figure, but I'll get [back|again|on] to you tomorrow.=Точной цифры у меня нет, но завтра я вам отвечу.
 If I understand you [correctly|correct|in correct], you're asking about the cost.=Если правильно понимаю, вы спрашиваете о стоимости.
 I'd rather not go [into|in to the|at] that right now.=Сейчас мне не хотелось бы в это углубляться.
-Does that [answer|reply|respond] your question?=Это отвечает на ваш вопрос?
+I hope that [answers|replies|responds] your question.=Надеюсь, это отвечает на ваш вопрос.
 That brings me [back|again|return] to my main point.=Это возвращает меня к главной мысли.
 We have time for [one more|once more|one else] question.=У нас есть время ещё на один вопрос.
 @it-is
 ! It's worth doing, it's no use doing, there's no point in doing. Но: it takes time to do.
 There's no point [in arguing|to argue|for arguing] about it now.=Сейчас нет смысла об этом спорить.
-The museum is well worth [visiting|to visit|visit it].=Музей стоит посетить.
+This advice is worth [following|to follow|follow it].=Этому совету стоит последовать.
 It's no use [crying|to cry|for crying] over it.=Без толку из-за этого плакать.
 It takes a lot of courage [to say|saying|say] no.=Чтобы сказать «нет», нужно много смелости.
 There's bound to [be|being|have] a mistake somewhere.=Где-то наверняка есть ошибка.
@@ -701,13 +701,13 @@ I happened [to meet|meeting|meet] her at the airport.=Мы с ней случа�
 He claims [to have seen|having seen|to seen] a ghost last night.=Он утверждает, что прошлой ночью видел привидение.
 @substitute
 ! Не повторяй: I think so, I hope not, neither do I, I'd love to. Вместо предмета – one, that of.
-– Is it going to rain? – I think [so|it|that yes].=– Будет дождь? – Думаю, да.
-– Will we be late? – I hope [not|no|don't].=– Мы опоздаем? – Надеюсь, нет.
+– Is the museum open on Mondays? – I think [so|it|that yes].=– Музей работает по понедельникам? – Думаю, да.
+– Have they lost our luggage? – I hope [not|no|don't].=– Они потеряли наш багаж? – Надеюсь, нет.
 We'd love [to|to it|it to], but we can't. We're away that weekend.=Мы бы с радостью, но не можем. В те выходные мы уезжаем.
 Our kitchen is bigger than [that|the|this one] of the old flat.=Наша кухня больше, чем в старой квартире.
 – I've never been there. – [Neither have I|So have I|Neither I have].=– Мне там бывать не доводилось. – Мне тоже.
 If you want to leave early, please [do so|do that so|so do] quietly.=Если хотите уйти раньше, сделайте это тихо.
-She works harder than he [does|is|works it].=Она работает больше, чем он.
+He cooks much better than she [does|is|cooks it].=Он готовит намного лучше, чем она.
 He didn't apologise, [nor|or|and] did he explain anything.=Он не извинился и ничего не объяснил.
 @noun-prep
 ! Запоминай пару: reason for, increase in, solution to, demand for, attitude to, difference between.
@@ -716,7 +716,7 @@ There has been a sharp increase [in|of the|on] prices.=Цены резко вы�
 Nobody has found a solution [to|of|from] this problem.=Никто не нашёл решения этой проблемы.
 Demand [for|on|in] electric cars is growing.=Спрос на электромобили растёт.
 What's the difference [between|among|from] these two plans?=В чём разница между этими двумя планами?
-The storm caused serious damage [to|of|for] the roof.=Буря серьёзно повредила крышу.
+Loud music can do serious damage [to|of|for] your ears.=Громкая музыка может серьёзно повредить слуху.
 She has a very positive attitude [to|for|at] work.=Она очень хорошо относится к работе.
 There's a lack [of|in|for] good teachers in the area.=В районе не хватает хороших учителей.
 @get-make
@@ -741,8 +741,8 @@ He's [a bit|absolutely|a bit of] tired, but he can still drive.=Он немно�
 It's not [even|only|hardly] ten o'clock, and you're already hungry again!=Ещё даже нет десяти, а ты уже опять хочешь есть!
 @seminar
 ! Опирайся на чужую мысль: Building on what she said. Спорь с идеей, а не с человеком: I see it differently.
-Building [on|at|over] what Maria said, I'd add one thing.=В продолжение слов Марии добавлю одно.
-Could I come [in|at|of] here for a moment?=Можно мне сейчас вставить слово?
+Building [on|at|over] the last speaker's idea, I'd like to ask something.=Продолжая мысль предыдущего докладчика, хочу кое-что спросить.
+Where in the text does it [say|says|said] that?=Где в тексте об этом говорится?
 What evidence is there [for|to|at] that claim?=Какие есть доказательства этого утверждения?
 I see it slightly [differently|different|difference].=Мне это видится немного по-другому.
 According [to|with|for] the author, cities will keep growing.=По словам автора, города будут расти и дальше.
@@ -751,12 +751,12 @@ That's an interesting point, but it doesn't [follow|go after|come out] from the 
 Could you say a bit [more|much|most] about that?=Можете рассказать об этом чуть подробнее?
 @present2
 ! Порядок: вопрос, метод, результат, значение. This slide shows, As you can see, This means that.
-As you can see [from|off|of] the chart, the trend is clear.=Как видно из графика, тенденция ясна.
+As the chart [shows|is showing us of|tells], the trend is clear.=Как показывает график, тенденция ясна.
 This slide [shows|is showing us of|tells] how sales changed over ten years.=На этом слайде видно, как продажи менялись за десять лет.
 We carried [out|on out|over] a survey of 200 students.=Мы провели опрос 200 студентов.
 Our results [suggest|are suggest|suggest to] that sleep matters more than diet.=Наши результаты говорят о том, что сон важнее питания.
-Let's [turn|turn over|turning] to the next question.=Перейдём к следующему вопросу.
-Sales went up [by|on|at] ten per cent.=Продажи выросли на десять процентов.
+Let's [turn|turn over|turning] to the results.=Перейдём к результатам.
+Only one student [in|of|from] five gets enough sleep.=Только каждый пятый студент высыпается.
 In [conclusion|the conclude|concluding of], small changes can make a big difference.=В заключение: небольшие изменения могут многое изменить.
 What does this mean [in practice|on practice|by practice]?=Что это значит на практике?
 @exam-b2
@@ -772,12 +772,12 @@ Sorry to [interrupt|interruption|interrupted], but we only have a minute left.=�
 @network2
 ! Представиться – Let me introduce myself. Уйти вежливо – It was great talking to you. Дальше – stay in touch.
 Let me [introduce|to introduce|introducing] myself. I'm Lena.=Позвольте представиться. Меня зовут Лена.
-It was great [talking|talk|to talked] to you.=Приятно было поговорить.
-What do you do for a [living|life|live]?=Чем вы зарабатываете на жизнь?
+It's [getting|going|coming] late. I should say goodbye.=Уже поздно. Мне пора прощаться.
+What line of [work|job|business of] are you in?=В какой сфере вы работаете?
 Here's my [card|visit card|cart].=Вот моя визитка.
 We have a lot in [common|general|same]: we both grew up by the sea and love jazz.=У нас много общего: мы выросли у моря и любим джаз.
 How do you [know|meet with|familiar] our host?=Откуда вы знаете хозяина вечера?
-Let's stay in [touch|contact us|connect].=Давайте останемся на связи.
+I'll be [in touch|on touch|at touch] next week about the project.=Я свяжусь с вами на следующей неделе насчёт проекта.
 I'm writing to follow [up|on|after] on our conversation last night.=Пишу в продолжение нашего вчерашнего разговора.
 @conflict
 ! Говори о поступке, а не о характере: The report came two days late. Проверь, что понял: So you feel… Is that right?
@@ -791,8 +791,8 @@ There seems to be a [misunderstanding|misunderstand|not understanding]. We never
 Let's agree [on|with|at] one rule: no emails after eight.=Договоримся об одном правиле: никаких писем после восьми.
 @hire
 ! Открытый вопрос – What…, How…, Tell me about… О прошлом: Why did you leave? Вопросы только о работе.
-Why [did you leave|you left|did you left] your last job?=Почему вы ушли с прошлой работы?
-What would your last team [say|tell|speak] about you?=Что сказала бы о вас ваша прошлая команда?
+What made you [apply|to apply|applying] for this job?=Почему вы решили подать заявку на эту работу?
+How would a good friend [describe|tell|speak] you?=Как описал бы вас хороший друг?
 Tell me about a time when you [had to|must|have had] solve a difficult problem.=Расскажите о случае, когда вам пришлось решать трудную задачу.
 How do you deal [with|–|by] stress?=Как вы справляетесь со стрессом?
 What are you looking [for|after to|on] in your next job?=Чего вы ждёте от следующей работы?
@@ -801,7 +801,7 @@ We've decided to offer the job to [another|other|the others] candidate.=Мы р�
 When [could you start|you could start|could start you]?=Когда вы могли бы приступить?
 @money-talk
 ! Прибавка – a pay rise. Опирайся на результат: I've brought in…, Based on… Отказали – When could we come back to this?
-I'd like to [discuss|discuss about|talk] my salary.=Мне хотелось бы обсудить свою зарплату.
+Could we [discuss|discuss about|talk] my salary this week?=Можем обсудить мою зарплату на этой неделе?
 I'd like to ask for a pay [rise|raising up|grow].=Хочу попросить прибавку к зарплате.
 Since January I've [taken on|taken off|taken out] two new projects, so I have much more work now.=С января на мне два новых проекта, поэтому работы стало гораздо больше.
 Based [on|at|from] my results, I think 3,000 is fair.=Судя по моим результатам, 3000 – это справедливо.
@@ -836,7 +836,7 @@ Georgian [cuisine|kitchen|cooker] is famous for its cheese bread.=Грузинс
 It's a bit [like|as|likely] a pancake, but thicker.=Это немного похоже на блин, но толще.
 You should eat more vegetables. They're very [healthy|health|useful for healthy].=Тебе надо есть больше овощей. Они очень полезные.
 The dish is made [from|by|with of] beans and rice.=Это блюдо готовят из фасоли и риса.
-We throw [away|off it|up] too much food.=Мы выбрасываем слишком много еды.
+In this restaurant they give leftovers [away|off it|up] at the end of the day.=В этом ресторане в конце дня раздают то, что осталось.
 It's rude to refuse when someone offers you a second [helping|help|time of plate].=Невежливо отказываться, когда предлагают добавку.
 My mouth is burning! This soup is really [spicy|salty|sour].=Во рту всё горит! Этот суп очень острый.
 @money2
@@ -851,7 +851,7 @@ We're in [debt|depth|doubt]: we owe the bank thousands.=Мы в долгах: м
 That coat was a real [bargain|expense|loss]. It cost only ten euros!=Это пальто – настоящая находка. Всего десять евро!
 @tech2
 ! Зависеть от – dependent on. Избавиться от привычки – give up. Обойтись без – do without.
-We've become far too dependent [on|from|of] our phones.=Мы стали слишком зависимы от телефонов.
+Our whole business is dependent [on|from|of] one old server.=Весь наш бизнес зависит от одного старого сервера.
 I couldn't [do|make|take] without the internet for a week.=Мне и недели не прожить без интернета.
 The app keeps [crashing|to crash|crash]. I have to restart it all the time.=Приложение постоянно вылетает. Всё время приходится его перезапускать.
 Are you [worried|worry|worries] about your privacy?=Вас беспокоит, что о вас знают в сети?
@@ -861,7 +861,7 @@ Robots will never [replace|displace of|instead] teachers completely.=Робот�
 Some old machines are [no longer|no more long|not longer] made.=Некоторые старые машины больше не производят.
 @health2
 ! О настроении – I'm feeling down. Осторожно о трудном: mental health, under pressure, talk to someone.
-I've been [under|in|below] a lot of pressure lately.=В последнее время на мне большая нагрузка.
+Don't put him [under|in|below] so much pressure.=Не дави на него так сильно.
 She's [recovering|recovered of|discovering] from a serious illness.=Она восстанавливается после серьёзной болезни.
 He's feeling a bit [down|low down|under] today, so be kind to him.=Ему сегодня немного грустно, так что будь с ним добрее.
 Exercise helps me [cope|copy|cope up] with stress.=Спорт помогает мне справляться со стрессом.
@@ -896,12 +896,12 @@ That's a tough question. Off the top of my [head|mind|hat], I'd say three.=Тр�
 The main [reason|cause of|purpose] why I think so is simple.=Главная причина, почему мне так кажется, проста.
 Take my sister, for [example|a example|sample]. She started with nothing.=Возьмём, например, мою сестру. Она начинала с нуля.
 And that's [why|because|for what] I believe small schools are better.=Вот почему небольшие школы, на мой взгляд, лучше.
-Let me give [you|to you|for you] an example.=Приведу пример.
+Let me [tell|say|speak] you a short story about that.=Расскажу об этом короткую историю.
 I've never thought about [it|it of|that it] before, but let me try.=Вопрос для меня новый, но попробую.
-To put it [simply|simple|in simple], we need more time.=Проще говоря, нам нужно больше времени.
+That's all I [wanted|want to|wanting] to say. Thank you.=Это всё, что мне хотелось сказать. Спасибо.
 @panel
 ! Дать слово – Let's hear from. Свести мнения – On the one hand, on the other. Вывод – draw a conclusion.
-Let's hear [from|to|of the] someone who disagrees.=Давайте послушаем того, кто не согласен.
+Can we hear [from|to|of the] the other side now?=Можем теперь послушать другую сторону?
 I'd like to welcome our guests [to|in|on] the discussion.=Приветствую наших гостей на этой дискуссии.
 What conclusion can we [draw|make up|do] from this?=Какой вывод можно из этого сделать?
 On the one hand it's cheap; on the other [hand|side|part], it's slow.=С одной стороны, это дёшево, с другой – медленно.
