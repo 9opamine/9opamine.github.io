@@ -213,7 +213,7 @@ const Acts = {
   mix(L) {
     if (L.trial || L.mixed || L.lesson.form || !L.pack) return;
     L.mixed = true;
-    const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = [...ownLines(L), ...before(L)].filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
+    const had = new Set(L.tasks.map(t => norm(/_{2,}/.test(t.p) ? fillIn(t.p, t.a).replace(/ \([^)]*\)$/, '') : t.a || ''))), pool = [...ownLines(L), ...before(L)].filter(y => !had.has(norm(y.en))), can = pool.map(y => [y, kindsOf(y.x, true)]), used = new Set();
     const take = (n, kind, f) => { const out = []; for (const [y, k] of can) { if (out.length === n) break; if (used.has(y) || kind && !k.includes(kind)) continue; const t = f(y); if (t) { used.add(y); out.push(t); } } return out; };
     const more = [
       ...take(2, 'build', y => { const w = y.en.replace(/[.!?]$/, '').split(' ').map((x, i) => i ? x : /^I\b/.test(x) || NAMES_UP.test(x) ? x : lowFirst(x)); const inRow = x => norm(x.join(' ')) === norm(w.join(' ')); let m = mixed(w); for (let i = 0; i < 9 && inRow(m); i++) m = mixed(w); return inRow(m) ? null : { k: 'order', p: m.join(' / '), o: [], a: y.en, h: '' , ru: '' }; }),

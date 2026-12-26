@@ -484,7 +484,7 @@ function afterCheck(L, it) {
   if (it.state === 'ok') return `Marked right.${pace} ${soon || (it.k === 'task' && !it.open && !pace ? goOnTask(L) : `A few words about the answer. ${onFrom(L)}`)}`;
   if (it.state === 'try' && it.answers) return `Marked as a first try. ${it.bad.length ? 'The screen shows which of the chosen ones do not fit. ' : `Right so far, but ${it.answers.length - it.sel.length} more fit. `}Give a hint in your own words, do not name the answer, and wait: the student corrects it.`;
   if (it.state === 'try' && it.say) return `Marked as a first try. Say «${it.say}» once more, a little slower, and wait. Do not translate it, do not spell it and do not name the answer${it.kind === 'dictate' ? '; say only which part of the sentence to listen to' : ''}.`;
-  if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words, let the student try once more, and wait.`;
+  if (it.state === 'try') return `Marked as a first try; the screen shows the hint${it.hint ? ` «${it.hint}»` : ''}. Give a hint in your own words${it.answer ? `, but keep the right words themselves back: «${it.answer}», or any part of it that is missing, is not said yet` : ''}. Let the student try once more, and wait.`;
   if (it.open) return `Marked.${soon ? ` Say in one sentence how it would sound right. ${soon}` : ` Say how it would sound right, let the student say it once, and wait.${pace}`}`;
   L.whyAt = Date.now();
   if (it.say && it.kind !== 'dictate') return `Marked wrong; the screen shows the right answer «${it.answer}». Say «${it.say}» once more and name the word that was hard to catch${soon ? `. ${soon}` : `, ask the student to repeat the English sentence once, and wait.${pace}`}`;
@@ -1957,7 +1957,7 @@ function askMore(L) {
   if (L.trial || !L.pack || L.pack.mine || L.pack.play || L.moreBusy || (L.mores || 0) >= MORE || L.tasks.filter((t, i) => !done(t, i)).length > MORE_AT || L.len * 60000 - L.elapsed < 420000) return;
   L.moreBusy = true;
   L.mores = (L.mores || 0) + 1;
-  const pk = L.pack, own = L.lesson, full = t => /_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.k === 'translate' || t.k === 'fix' ? t.a : t.p;
+  const pk = L.pack, own = L.lesson, full = t => /_{2,}/.test(t.p) ? fillIn(t.p, t.a).replace(/ \([^)]*\)$/, '') : t.k === 'translate' || t.k === 'fix' ? t.a : t.p;
   askText('more', { level: own.level, topic: own.t, rule: [pk.rule.title, ...pk.rule.lines].join(' ').slice(0, 700), words: pk.words.map(w => w.en).join(', ').slice(0, 300), ease: L.ease, wrong: L.mistakes.slice(-6).map(m => `${m.said} → ${m.correct}`).join('; ').slice(0, 700), had: L.tasks.map(full).slice(-40).join(' | ').slice(0, 2600) }).then(x => {
     const had = L.tasks.map(full), list = cleanTasks(JSON.parse(x).tasks).filter(t => !['draw', 'write'].includes(t.k) && !had.some(y => norm(y) === norm(full(t)) || alike(y, full(t))) && had.push(full(t)));
     if (S.L === L && !L.ended && L.lesson === own && list.length) { L.tasks.push(...list); paintTasks(); }
@@ -1966,7 +1966,7 @@ function askMore(L) {
 // the practice never runs dry: the number of the first of the new tasks, or 0
 function moreTasks(L) {
   if (L.trial || !topicOf(L.lesson.key) || L.tasks.length > 40 || L.pack && L.pack.play) return 0;
-  const more = fromBank(L.lesson.key, L.ease < 0 ? { choose: 2, fill: 1 } : L.ease > 0 ? { fix: 2, translate: 2 } : { choose: 1, fill: 1, fix: 1, translate: 1 }, L.tasks.map(t => /_{2,}/.test(t.p) ? t.p.replace(/_{2,}/, t.a).replace(/ \([^)]*\)$/, '') : t.a));
+  const more = fromBank(L.lesson.key, L.ease < 0 ? { choose: 2, fill: 1 } : L.ease > 0 ? { fix: 2, translate: 2 } : { choose: 1, fill: 1, fix: 1, translate: 1 }, L.tasks.map(t => /_{2,}/.test(t.p) ? fillIn(t.p, t.a).replace(/ \([^)]*\)$/, '') : t.a));
   if (!more.length) more.push(...mixTasks(L));
   return more.length ? L.tasks.push(...more) - more.length + 1 : 0;
 }

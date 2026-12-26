@@ -456,6 +456,9 @@ function packModels(models) {
 }
 
 // ---------- words and rows as the teacher and the text model write them ----------
+// A sentence with its gaps filled. A task of two gaps has its answer in two pieces, «as ... as»
+const gapWords = (p, a) => { const n = (String(p).match(/_{2,}/g) || []).length, x = n > 1 ? String(a || '').split(/\s*(?:\.{2,}|…|\/|\||[,;])\s*/).filter(Boolean) : []; return n > 1 && x.length === n ? x : n > 1 && x.length === 1 ? Array(n).fill(x[0]) : [String(a || '')]; };
+const fillIn = (p, a) => { const x = gapWords(p, a); let i = 0; return String(p).replace(/_{2,}/g, m => i < x.length ? x[i++] : m); };
 const norm = x => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 // the teacher writes a new word in different ways: {en, ru}, {word, translation}, "word | перевод"
 function wordOf(x) {

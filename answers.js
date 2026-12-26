@@ -54,7 +54,7 @@ function plainSlip(it, x) {
 function exactlyThis(it, x, y) {
   const a = ` ${cmpNorm(x)} `, b = cmpNorm(y), gap = /_{2,}/.test(it.prompt || '');
   if (!b) return false;
-  if (gap && a.includes(` ${cmpNorm(it.prompt.replace(/\s*\([^)]*\)\s*$/, '').replace(/_{2,}/, ` ${y} `))} `)) return true;
+  if (gap && a.includes(` ${cmpNorm(fillIn(it.prompt.replace(/\s*\([^)]*\)\s*$/, ''), y))} `)) return true;
   const i = a.lastIndexOf(` ${b} `);
   return i >= 0 && `${a.slice(0, i)} ${a.slice(i + b.length + 1)}`.split(' ').filter(Boolean).every(w => PADDING.test(w));
 }
