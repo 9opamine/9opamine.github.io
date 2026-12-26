@@ -381,7 +381,7 @@ function lead(L, coming, more) {
     // the app keeps its word: a step it has asked for is not refused a moment later
     if (b.step) L.stepOk = L.stage;
     if (b.run && (b.now || L.beats > 1)) { const x = b.run(); if (x) { L.beat = ''; L.moved = x; return x; } }
-    return `After this answer: ${again && b.short || lowEn(b.say)}${!again && nobody(L) ? ' In Russian say nothing that takes the student for a man or a woman: not «ты не ожидал», «ты не мог», but «неожиданно!», «так не бывает».' : ''}`;
+    return `After this answer: ${again && b.short || lowEn(b.say)}${!again && nobody(L) && !/not the person/.test(b.say) ? ' In Russian say nothing that takes the student for a man or a woman: not «ты не ожидал», «ты не мог», but «неожиданно!», «так не бывает».' : ''}`;
   } finally { Object.assign(L, { coming: false, leading: false }); }
 }
 // the teacher has begun to tell the plan: its card comes at these words
