@@ -6,8 +6,12 @@
 // MIT, see LICENSES.md.
 
 // what the pen goes over: words the teacher put between two == signs, or else the English words of a Russian text
+// the model sometimes sticks a marked word to its neighbour («в==речи==») and shouts at the end of a Russian sentence: a space is put in, a point ends it
+const spacedOut = s => s.split(/==([^=]+)==/).map((y, i, A) => i % 2
+  ? (/[\p{L}\d,.;:!?]$/u.test(A[i - 1]) ? ' ' : '') + `==${y.trim()}==` + (/^[\p{L}\d]/u.test(A[i + 1]) ? ' ' : '')
+  : y.replace(/([а-яё»)\d])!+(?=\s|$)/gi, '$1.').replace(/^!+(?=\s|$)/, m => i ? '.' : m)).join('');
 function penned(x) {
-  const s = String(x || ''), mark = y => `<span class="mrk" data-m="hl">${esc(y)}</span>`;
+  const s = spacedOut(String(x || '')), mark = y => `<span class="mrk" data-m="hl">${esc(y)}</span>`;
   if (/==[^=]+==/.test(s)) return s.split(/==([^=]+)==/).map((y, i) => i % 2 ? mark(y) : txt(y)).join('');
   if (!/[а-яё]/i.test(s)) return esc(s);
   let n = 0;
