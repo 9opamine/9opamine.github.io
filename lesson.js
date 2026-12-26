@@ -959,7 +959,8 @@ async function digest(L) {
     const x = String(j.sum || '').replace(/\s+/g, ' ').trim().slice(0, 1300);
     if (x) { L.sum = x; for (const e of old) e.sum = true; }
     if (!S.name && j.name) S.name = String(j.name).replace(/\s+/g, ' ').trim().slice(0, 40);
-    for (const y of Array.isArray(j.facts) ? j.facts.slice(0, 3) : []) keepFact(L, String(y || '').replace(/\s+/g, ' ').trim().slice(0, 160));
+    const facts = Array.isArray(j.facts) ? j.facts.slice(0, 3) : [];
+    if (facts.length && await loadScript('me.js').then(() => 1, () => 0)) for (const y of facts) keepFact(L, String(y || '').replace(/\s+/g, ' ').trim().slice(0, 160));
     if (!L.trial) await loadScript('pen.js');
     if (!L.trial && !L.ended) readSlips(L, j.slips, old);
     save();
@@ -992,12 +993,14 @@ function readSlips(L, list, old) {
   }
   noteFixes(L);
 }
+// a fact is kept once: the same thing in other words or in English is not a second one, and what says more takes the place of the shorter one.
+// The words are compared by factsOf of the profile
 function keepFact(L, f) {
-  const k = norm(f);
-  if (k.length < 4 || S.mem.facts.some(x => norm(x.x) === k)) return;
-  S.mem.facts.push({ x: f, at: Date.now() });
-  S.mem.facts = S.mem.facts.slice(-40);
-  L.facts.push(f);
+  if (norm(f).length < 4 || !/[а-яё]/i.test(f)) return;
+  const all = [...S.mem.facts, { x: f, at: Date.now() }], g = factsOf(all).find(o => o.all.includes(f));
+  if (!g || g.x !== f || S.mem.facts.some(x => x.x === f)) return;
+  S.mem.facts = all.filter(x => x.x === f || !g.all.includes(x.x)).slice(-40);
+  L.facts = [...L.facts.filter(x => !g.all.includes(x)), f];
 }
 // The teacher slips into the wrong language now and then: it reads once more which one is for what. «Speak English», «speak Russian» threw it
 // from one end to the other
