@@ -1065,6 +1065,8 @@ function onServerContent(L, sc) {
     L.kicks = 0;
     L.lastOut = Date.now();
     if (!L.live) { L.live = true; startClock(); }
+    // the tone the teacher has chosen for what comes now
+    if (sc.outputTranscription && sc.outputTranscription.tone) t.tone = sc.outputTranscription.tone;
     // the words of a message begin with its sound
     if (said) { const n = again(L, t, said); t.shut = n === true; if (!t.shut) { t.expect(isTask(L.on) && !answered(L.on) && /_{2,}/.test(L.on.prompt) ? L.on.prompt : ''); t.say(n || said); } }
     // an app note the teacher started to read aloud is not heard

@@ -478,6 +478,7 @@ function cheer(k) {
   const L = S.L;
   if (!L) return;
   if (L.orb && L.orb.flash) L.orb.flash(k);
+  if (typeof Show !== 'undefined') Show.mark(L, k);
   $('#c-say').textContent = { ok: 'Верно', near: 'Почти верно' }[k] || 'Неверно';
 }
 
@@ -585,6 +586,7 @@ function loop() {
   if (L.orb) {
     const mode = L.paused || L.failed ? 'off' : !Live.ready ? 'wait' : speaking ? 'hear' : talking ? 'talk' : L.waitSince ? 'think' : !L.hold && !L.mic ? 'off' : 'idle';
     L.orb.set(mode, mode === 'talk' ? Math.min(1, Snd.level() * 5) : mode === 'hear' ? lv : 0);
+    if (typeof Show !== 'undefined' && !PREVIEW) Show.tick(L, t && !t.done ? t : null, t && !t.done ? Snd.at(t) : 0, mode, now);
   }
   const m = $('#mic');
   if (m) { L.lv += (lv - L.lv) * (lv > L.lv ? 0.5 : 0.14); const x = L.lv < 0.015 ? '0' : L.lv.toFixed(2); if (m._lv !== x) { m._lv = x; m.style.setProperty('--lv', x); } }
