@@ -129,7 +129,7 @@ time .-4 we *met*; >-4..0 we*'ve known* each other
 # Общее – это have … in common
 talk A: *How did you two meet?* | B: At a dance class. | A: *What do you have in common?* | B: We're both crazy about food!
 = – Как вы познакомились? – На танцах. – Что у вас общего? – Мы оба помешаны на еде!
-> Назови три вещи, которые есть у вас с другом общего.
+> Назови три вещи, которые у вас с другом общие.
 ? We have a lot [in common|common|in general].=У нас много общего.
 ? We [both|both of|all both] love old films.=Мы оба любим старые фильмы.
 # Дружбу описывают фразовые глаголы
@@ -669,7 +669,7 @@ scale a lot of 100; some 55; a few, a little 30; not many, not much 15; none 0
 **None** говорят в ответе без вещи: **How many? – None.**
 > Ответь полной фразой: How many books do you have? How much money?
 ? How many eggs have we got? – [None|No|Any].=Сколько у нас яиц? – Ни одного.
-t У нас не много времени.=We don't have much time.|We haven't got much time.|We don't have a lot of time.
+t У нас мало времени.=We don't have much time.|We haven't got much time.|We don't have a lot of time.|We have little time.
 # Без a смысл мрачнее
 vs хватает: I have *a few* friends here. | *a little* hope; не хватает: I have *few* friends here. | *little* hope
 **Few** и **little** без **a** – «мало, почти нет». В речи чаще говорят **not many, not much**.
@@ -1040,7 +1040,7 @@ vs опыт: *Have you ever* flown? | I'*ve never* skied.; мечта: I'*d love
 talk A: *Have you ever ridden* a camel? | B: Yes, once! | A: *Where was it?* | B: In Egypt.
 = – Ты когда-нибудь ездил на верблюде? – Да, один раз! – Где это было? – В Египте.
 > Найди необычный опыт преподавателя и расспроси о нём.
-? Have you ever [eaten|ate|eat] snails?=Ты когда-нибудь ел улиток?
+? Have you ever [swum|swam|swim] with dolphins?=Тебе доводилось плавать с дельфинами?
 ? We've been to Peru. We [went|have gone|go] there in 2018.=Мы были в Перу. Мы ездили туда в 2018-м.
 # Мечту превращают в план
 turn мечтаю о > I *dream of* sail*ing*; всегда хотел > I'*ve always wanted* to; однажды > *one day*

@@ -814,7 +814,7 @@ vs да: I have *a lot of* books | she drinks *a lot of* tea; нет: I don't ha
 **A lot of** подходит ко всему. **Much** и **many** живут в вопросах и в «нет».
 > Скажи, чего у тебя много, а чего мало.
 t Он ест много фруктов.=He eats a lot of fruit.
-? We don't have [much|many|lot] time.=У нас мало времени.
+? We don't eat [much|many|lot] meat.=Мы едим мало мяса.
 # Чтобы посчитать воду, нужна бутылка
 turn water > *a bottle of* water; tea > *a cup of* tea; crisps > *a packet of* crisps; honey > *a jar of* honey
 Считают упаковки: **two bottles of water**.
@@ -997,7 +997,7 @@ order You turn left. > *Turn* left.
 Слово **you** не нужно, окончаний нет: и для «поверни», и для «поверните».
 > Дай преподавателю четыре команды: Open …, Look …
 t Закрой дверь.=Close the door.|Shut the door.
-? [Go|Goes|To go] straight on.=Иди прямо.
+? [Open|Opens|To open] your book, please.=Открой книгу, пожалуйста.
 # «Не делай» – это don't
 order Wait here. > [Don't] wait here.
 = Жди здесь. Не жди здесь.
@@ -1024,7 +1024,7 @@ parts Go straight on: прямо; Turn left: налево; at: где; the bank:
 # Где легко ошибиться
 not You no smoke here. > *Don't* smoke here.; Let's to go. > Let's *go*.; Turn on the left. > Turn *left*.
 x Let's to play chess.=Let's play chess.
-x Turn to right at the bank.=Turn right at the bank.
+x Turn to left after the church.=Turn left after the church.
 & Explain to me the way from your home to the nearest park. | Tell me how to make your favourite sandwich. | Give a tourist five tips about your city: do and don't.
 @flat
 ~ Do you live in a house or a flat? | How many rooms do you have?
@@ -1549,7 +1549,7 @@ t Вчера мы видели Тома.=We saw Tom yesterday.|Yesterday we saw 
 # Еда и покупки
 turn eat > *ate*; drink > *drank*; buy > *bought*; take > *took*; make > *made*
 > Скажи, что вчера ели, пили и купили у тебя дома.
-? She [made|maked|did] a cake for us.=Она испекла нам торт.
+? She [made|maked|did] coffee for everyone.=Она сварила всем кофе.
 ? We [bought|buyed|bringed] a new table last week.=На прошлой неделе мы купили новый стол.
 # Встречи и разговоры
 turn meet > *met*; come > *came*; say > *said*; tell > *told*; give > *gave*; think > *thought*
@@ -1622,7 +1622,7 @@ t Он потерял паспорт.=He lost his passport.
 # Одни меняются чуть-чуть, другие – никак
 turn find > *found*; stand > *stood*; run > *ran*; put > *put*; read > *read*
 Пишут **read**, а в прошедшем читают «рэд». **Put** не меняется совсем.
-> Скажи, о вчерашнем дне по фразе с found, put и read.
+> Скажи о вчерашнем дне по фразе с found, put и read.
 ? He [put|putted|puted] your keys on the table.=Он положил твои ключи на стол.
 # Где легко ошибиться
 not We leaved at six. > We *left* at six.; Did you lost it? > Did you *lose* it?; She readed it. > She *read* it.
