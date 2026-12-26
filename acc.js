@@ -181,7 +181,7 @@ const Acc = {
       if (kind === 'pref') { if (id === 'level') S.level = v || '?'; else if (KEEP.includes(id)) S[id] = v === null ? { wish: null, parked: [], likes: [], met: false, set: {} }[id] ?? '' : v; }
       else if (kind === 'know') { if (v === null) delete S.know[id]; else S.know[id] = v; }
       else if (kind === 'verb') { if (v === null) delete S.verbs[id]; else S.verbs[id] = v; }
-      else if (kind === 'play') { if (v === null) delete S.play[id]; else S.play[id] = v; }
+      else if (kind === 'play') { if (v === null) delete S.play[id]; else if (id === 'road' && S.play.road) { const a = S.play.road; S.play.road = { ...(v.at >= a.at ? v : a), by: { ...a.by, ...v.by } }; } else S.play[id] = v; }
       else if (kind === 'dict') into(S.dict, d => d.en.toLowerCase() === id, v, true);
       else if (kind === 'note') into(S.notes, n => String(n.id) === id, v);
       else if (kind === 'own') into(S.own, o => o.key === id, v);

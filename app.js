@@ -77,6 +77,9 @@ function openTheory(key) {
   if (typeof Primer !== 'undefined' && theoryOf(key)) put(); else openPart(() => Promise.all([loadStudy(), loadTheory(lv)]).then(() => loadScript('primer.js')), put, 'theory', 'Открываю теорию');
 }
 // the test of the level
+// a stop of the road (play.js): its tasks lie in a file for every section
+const loadStop = i => Promise.all([loadStudy(), loadStyle('hw.css'), loadStyle('play.css'), loadScript('play.js')]).then(() => loadScript(`way/${Math.floor(i / 5) + 1}.js`));
+const openStop = i => openPart(() => loadStop(i), () => Play.open(i), 'play', 'Открываю задания');
 const openWay = () => { store.set('wayon', true); wayOn(); if (typeof Way !== 'undefined') Way.open(); else openPart(() => Promise.all([loadStyle('way.css'), loadScript('way.js')]), () => Way.open(), 'way', 'Открываю практику'); };
 const loadGauge = () => Promise.all([loadStyle('gauge.css'), loadScript('glow.js'), loadScript('pen.js'), loadScript('gauge/bank.js')]).then(() => loadScript('gauge.js'));
 // a test that has been left goes on for a day and a half (gauge.js: FRESH)

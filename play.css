@@ -1,0 +1,152 @@
+/* What stands behind a stop of the road (play.js): one task on the screen, the way through them on top, one window at the bottom */
+.py{--gd:#fff;--wp:#fff;--we:inset 0 0 0 .5px rgb(0 0 0/.1),0 14px 40px -18px rgb(20 40 90/.35);--k2:rgba(26,32,66,.108);--ac:27 66 255;--at:#fff;--yes:#0b8f4d;--not:#d3263c;--fc:rgb(26 32 66/.07);--sw:none;--hx:48px;--g:9px;--cm:17px;--lk:1.6;--m:10px;--rd:32px;--fs:27px;--s2:19px;--u:1px;--pw:560px;--bh:146px;
+  position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding-bottom:calc(var(--bh) + var(--sab));overflow:hidden;background:var(--gd)}
+[data-theme=dark] .py{--gd:#000;--wp:#141519;--we:inset 0 0 0 .5px rgb(255 255 255/.16),inset 0 1px 0 rgb(255 255 255/.08);--k2:rgba(255,255,255,.13);--ac:132 164 255;--at:#0b1020;--yes:#3fe08c;--not:#ff7d72;--fc:rgb(255 255 255/.1);--lk:1}
+.py-top{z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;padding:calc(10px + var(--sat)) 10px 6px 22px}
+.py-pr{height:6px;border-radius:9px;background:var(--k2);overflow:hidden}
+.py-pr i{display:block;height:100%;border-radius:inherit;background:rgb(var(--ac));transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
+.py-c{position:relative;min-height:0}
+.py-q{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px 20px 16px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.py-q::-webkit-scrollbar{display:none}
+.py-q.go{overflow:hidden;pointer-events:none}
+.py-q>h1{flex:none;width:100%;max-width:var(--pw);font-size:17px;font-weight:440;letter-spacing:-.02em;color:var(--ink2);text-align:center}
+.py-in{width:100%;max-width:var(--pw);margin:auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+/* what is read */
+.py-s{text-align:center;text-wrap:balance;font-size:var(--fs);line-height:1.28;font-weight:470;letter-spacing:-.04em}
+.py-s.m{font-size:var(--s2);line-height:1.42;letter-spacing:-.024em;font-weight:440;text-align:left;text-wrap:pretty}
+.py .spk{width:36px;height:36px;margin:-.3em 0 -.3em .12em;color:var(--ink2);background:none}
+.py .spk svg{width:20px;height:20px}
+.py .spk+.spk{margin-left:-4px}
+.py-ru{margin-top:-18px;text-align:center;font-size:16.5px;line-height:1.35;letter-spacing:-.018em;color:var(--ink2);text-wrap:balance}
+.py-n{text-align:center;font-size:16.5px;letter-spacing:-.018em;color:var(--ink2)}
+.py-n b{font-weight:560;color:var(--ink)}
+.py-g{display:inline-block;text-align:center;text-decoration:none;border-bottom:2.5px solid rgb(from var(--ink) r g b/.3);line-height:1}
+.py-g b{display:inline-block;min-height:1em}
+.py-g.on{border-color:rgb(from var(--yes) r g b/.5)}.py-g.on b{font-weight:600;color:var(--yes)}
+/* what is chosen */
+.py-o{display:grid;gap:var(--g)}
+.py-o button{min-height:58px;padding:12px 22px;border-radius:24px;background:var(--fc);font-size:18.5px;line-height:1.25;font-weight:460;letter-spacing:-.026em;text-align:center;text-wrap:balance;color:var(--ink);transition:background-color .25s,color .25s,opacity .25s,transform .4s var(--spring)}
+.py-o button:active:not(:disabled){transform:scale(.98)}
+.py-o button:disabled:not(.ok){opacity:.42}
+.py-o .no,.py-f .no{color:var(--not)}.py-o .no{background:rgb(from var(--not) r g b/.13)}
+.py-o .ok{background:rgb(from var(--yes) r g b/.16);color:var(--yes)}
+/* what is written */
+.py .lt{visibility:hidden}
+.py-i{padding:0 .1em;border:0;border-radius:0;border-bottom:2.5px solid rgb(from var(--ink) r g b/.3);background:none;font:inherit;letter-spacing:inherit;color:rgb(var(--ac));text-align:center;outline:0;transition:border-color .25s,color .25s}
+.py-i:focus{border-color:rgb(var(--ac))}
+.py-i.long{width:100%;padding:12px 0;font-size:22px;letter-spacing:-.03em}
+.py-i.long::placeholder{color:var(--ink3)}
+.py-i.no{color:var(--not);border-color:var(--not)}.py-i.ok,.py-i.was{color:var(--yes);border-color:rgb(from var(--yes) r g b/.5)}.py-i.was.long{border-color:transparent;color:var(--ink3);text-decoration:line-through}
+.py-d .py-s{text-align:center}.py-d b{font-weight:620;color:var(--yes)}
+/* what is heard */
+.py-e{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px;border-radius:32px;background:var(--fc)}
+.py-p{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgb(var(--ac));color:var(--at);transition:transform .4s var(--spring)}
+.py-p:active{transform:scale(.94)}
+.py-p svg{width:24px;height:24px;fill:currentColor}
+.py-e.on .py-p{opacity:.8}
+.py-w{display:flex;align-items:center;gap:2.5px;height:36px;overflow:hidden}
+.py-w i{flex:1 1 3px;max-width:4px;height:calc(var(--h)*100%);min-height:4px;border-radius:9px;background:rgb(from var(--ink) r g b/.24);transition:background-color .2s}
+.py-w i.on{background:rgb(var(--ac))}
+.py-sl{min-height:44px;padding:0 14px 0 6px;font-size:15.5px;letter-spacing:-.02em;color:var(--ink2)}
+.py-r{justify-self:center;min-height:44px;padding:0 16px;font-size:16px;letter-spacing:-.02em;color:var(--ink2)}
+.py-tx,.py-tt{font-size:17px;line-height:1.4;letter-spacing:-.018em}
+.py-tt .py-ru{margin:8px 0 0;text-align:left;text-wrap:pretty}
+.k-ask .py-s{font-size:23px}
+/* a sentence of its words: the parts of the homework (hw.css) */
+.py-m{--fs:25px;padding-left:0;text-align:center}
+.py .hq-l{justify-content:center;min-height:calc(var(--fs)*1.32 + 16px);margin:0 0 20px;border-bottom-width:2px}
+.py .hq-l>.spk{position:absolute;top:calc(100% + 10px);right:auto;left:calc(50% - 38px);margin:0}.py .hq-l>.spk+.spk{left:calc(50% + 2px);margin:0}
+.py-m.done [data-z]>.hq-x:last-child::after{color:var(--yes)}.py-m.done [data-z="."]>.hq-x:last-child::after{content:"."}
+.py .hq-l .hq-x{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.py .hq-x{color:var(--ink)}
+.py .hq-l:has(.trb){padding-right:0}
+/* the mistake */
+.py-f [data-act=py-w]{display:inline;padding:.06em .04em;border-radius:.3em;font:inherit;letter-spacing:inherit;color:inherit;border-bottom:2px solid rgb(from var(--ink) r g b/.16);transition:color .2s,border-color .2s}
+.py-f .ok{color:var(--yes);border-color:transparent;font-weight:600}.py-f .no{border-color:var(--not)}
+.py-f [data-act=py-w]:disabled{border-color:transparent}
+.py-c:empty{display:block}
+.k-fix .py-in .py-c{min-height:0}
+/* pairs */
+.py-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.py-2 ul{display:grid;gap:var(--g);margin:0;padding:0;list-style:none}
+.py-2 button{display:grid;place-items:center;text-align:center;width:100%;min-height:54px;padding:8px 10px;border-radius:20px;background:var(--fc);font-size:17px;line-height:1.18;letter-spacing:-.028em;font-weight:460;transition:background-color .22s,color .22s,opacity .4s}
+.py-2 .on{background:rgb(var(--ac));color:var(--at)}
+.py-2 .ok{opacity:.26;background:none}
+/* letters */
+.py-a{display:flex;justify-content:center;align-items:center;gap:5px;min-height:50px}
+.py-a i{display:grid;place-items:center;flex:0 1 34px;height:46px;border-bottom:2.5px solid rgb(from var(--ink) r g b/.25);font-style:normal;font-size:27px;font-weight:520;color:rgb(var(--ac));cursor:pointer}
+.py-a .on{border-color:rgb(var(--ac)/.5)}.py-a :is(.ok,.was){color:var(--yes);border-color:transparent}
+.py-k{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:calc(var(--n)*58px);margin:0 auto}
+.py-k button{display:grid;place-items:center;padding:0;width:50px;height:50px;border-radius:18px;background:var(--fc);font-size:22px;font-weight:500;transition:opacity .2s,transform .4s var(--spring)}
+.py-k button:active{transform:scale(.94)}.py-k button:disabled{opacity:.18}
+/* a rule; a text of one's own */
+.py :is(.py-u,.py-x) h2{font-size:32px;line-height:1.08;font-weight:560;letter-spacing:-.05em;text-align:center;text-wrap:balance}
+:is(.py-u,.py-x)>p{margin:14px auto 0;max-width:30em;text-align:center;font-size:17.5px;line-height:1.4;letter-spacing:-.02em;color:var(--ink2);text-wrap:pretty}
+.py-u ul{display:grid;gap:2px;margin:26px 0 0;padding:0;list-style:none}
+.py-u li{padding:15px 0;border-top:1px solid var(--k2)}
+.py-u .py-s{font-size:22px}.py-u .py-ru{margin-top:3px}
+.py-x textarea{display:block;border:0;font-family:inherit;width:100%;min-height:170px;margin-top:20px;padding:18px 20px;border-radius:26px;background:var(--fc);font-size:18px;line-height:1.45;letter-spacing:-.018em;color:var(--ink);resize:none;outline:0}
+.py-x textarea:focus{box-shadow:inset 0 0 0 1.5px rgb(var(--ac))}
+.py-x ul{display:grid;gap:9px;margin:18px 4px 0;padding:0;list-style:none}
+.py-x li{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:11px;font-size:16.5px;line-height:1.25;letter-spacing:-.02em;color:var(--ink2);transition:color .25s}
+.py-x li i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgb(from var(--ink) r g b/.3);transition:background-color .25s,box-shadow .25s}
+.py-x li svg{width:13px;height:13px;opacity:0;color:var(--at)}
+.py-x .on{color:var(--ink)}.py-x .on i{background:rgb(var(--ac));box-shadow:none}.py-x .on svg{opacity:1}
+.py-x section{margin-top:26px;padding-top:20px;border-top:1px solid var(--k2)}.py-x h3{margin-bottom:8px;font-size:17px;font-weight:560;letter-spacing:-.025em}
+/* a story */
+.k-tale{padding:0;overflow:hidden}
+.k-tale>.py-in{flex:1;margin:0;min-height:0;max-width:none}
+.py-h{min-height:0;height:100%;padding:18px max(22px,calc((100% - var(--pw))/2)) 34px;display:flex;flex-direction:column;gap:20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
+.py-h::-webkit-scrollbar{display:none}
+.py-op{flex:1 0 auto;display:grid;align-content:center;justify-items:center;gap:16px;padding:10px 0 14px}
+.py-op img{width:min(190px,24svh);aspect-ratio:1;object-fit:contain}
+.py-op h1{font-size:30px;line-height:1.08;font-weight:560;letter-spacing:-.05em;text-align:center;text-wrap:balance}
+.py-ln{flex:none;transition:opacity .5s}
+.py-ln.old{opacity:.46}.py-ln.old:hover{opacity:1}
+.py-ln>b{display:block;margin-bottom:3px;font-size:15.5px;font-weight:520;letter-spacing:-.02em;color:rgb(var(--ac))}
+.py-ln>small{display:block;margin:0 0 12px;font-size:16px;letter-spacing:-.02em;color:var(--ink2)}
+.py-ln>p{font-size:23px;line-height:1.34;font-weight:460;letter-spacing:-.034em;text-wrap:pretty}
+.py-ln.n>p{color:var(--ink2)}.py-ln.q>p{margin-bottom:14px;color:var(--ink)}
+.py-ln>.py-ru{margin:4px 0 0;text-align:left;font-size:16.5px;font-weight:400;letter-spacing:-.018em;color:var(--ink2);text-wrap:pretty}
+.py-ln .py-e{margin-top:6px}
+.py-ln .py-r{padding:0 4px}
+.py-v{position:relative;display:inline;font:inherit;letter-spacing:inherit;color:inherit;border-bottom:2px dotted rgb(from var(--ink) r g b/.38)}
+.py-bu{position:absolute;z-index:5;left:50%;bottom:calc(100% + 5px);width:max-content;max-width:240px;padding:8px 14px 9px;border-radius:16px;background:var(--ink);color:var(--gd);font-size:15.5px;line-height:1.2;font-weight:480;letter-spacing:-.02em;transform:translateX(-50%);pointer-events:none}
+/* the window at the bottom */
+/* it lies over the page, and its place is kept free: when it grows, nothing over it moves */
+.py-b{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--m) + var(--sab));width:calc(100% - 2*var(--m));max-width:620px;margin:0 auto;display:grid;padding:12px;border-radius:var(--rd);background:var(--wp);box-shadow:var(--we);transition:opacity .25s}
+.py-b.none{opacity:0;pointer-events:none}
+.py-b>p{display:grid;gap:4px;padding:0 10px}
+.py-b.full>p{padding:7px 10px 15px}.py-b.full:has(.btn[hidden])>p{padding-bottom:9px}
+.py-b b{font-size:18.5px;line-height:1.2;font-weight:560;letter-spacing:-.035em}
+.py-b b:empty,.py-b p>span:empty{display:none}
+.py-b[data-k=ok] b{color:var(--yes)}.py-b[data-k=no] b{color:var(--not)}
+.py-b p>span{font-size:16px;line-height:1.35;letter-spacing:-.018em;color:var(--ink2);text-wrap:pretty}
+.py-b .btn{width:100%;min-height:54px;border-radius:22px;font-size:17.5px;font-weight:520;letter-spacing:-.025em;background:var(--solid);color:var(--on)}
+.py-b .btn[hidden]{display:none}
+.py-b .btn:disabled{opacity:1;background:var(--k2);color:var(--ink3)}
+/* the end of a stop */
+.py-z{justify-content:safe center;gap:0}
+.py-z>h1{margin-top:22px;font-size:38px;line-height:1.05;font-weight:560;letter-spacing:-.055em;color:var(--ink)}
+.py-z>.py-n{margin-top:8px}
+.py-th{position:relative;flex:none;width:min(200px,24svh);aspect-ratio:1/1.035}
+.py-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.py-th .hid{opacity:0}.py-th .wy-c{position:absolute;max-width:none}
+.py-z dl{display:flex;justify-content:center;gap:44px;margin:26px 0 0;text-align:center}
+.py-z dt{font-size:26px;font-weight:540;letter-spacing:-.045em}.py-z dd{margin:3px 0 0;font-size:15.5px;letter-spacing:-.018em;color:var(--ink2)}
+.py-er{width:100%;max-width:440px;margin-top:26px;padding-top:20px;border-top:1px solid var(--k2)}
+.py-er h2{margin-bottom:6px;text-align:center;font-size:16px;font-weight:440;letter-spacing:-.02em;color:var(--ink2)}
+.py-er .py-s{text-align:center;line-height:1.75}
+.py-add{margin-top:18px;min-height:46px;padding:0 20px;border-radius:23px;background:var(--fc);font-size:16.5px;letter-spacing:-.022em}
+.py-add:disabled{background:none;color:var(--ink2)}
+/* a keyboard on a phone leaves half of the screen: only the text and its button stay */
+@media (max-width:759px) and (hover:none){.py:has(textarea:focus:not([readonly])){--bh:92px}.py:has(textarea:focus:not([readonly])) :is(.py-x h2,.py-x>p,.py-x ul){display:none}.py-x textarea:focus:not([readonly]){margin-top:0;height:calc(var(--vvh,100dvh) - 190px);min-height:0}
+.py:has(textarea:focus:not([readonly])) .py-b{grid-template-columns:minmax(0,1fr) 128px;align-items:center}.py:has(textarea:focus:not([readonly])) .py-b>p{padding:0 10px}
+.py:has(.py-er){--bh:98px}.py-z:has(.py-er) .py-th{width:min(128px,17svh)}.py-z:has(.py-er)>h1{margin-top:12px}.py-z:has(.py-er) dl{margin-top:16px}.py-z:has(.py-er) .py-er{margin-top:16px;padding-top:12px}}
+@media (max-width:374px),(max-height:700px){.py{--fs:25px}.py-q{gap:12px}.py-in{gap:20px}.py-2 button{min-height:48px}.py-o button{min-height:54px}.py-x textarea{min-height:130px}.py-z>h1{font-size:33px}.py-er{margin-top:18px;padding-top:14px}}
+@media (min-width:760px){.py{--fs:36px;--s2:20px;--m:20px;--pw:640px;--bh:122px}.py-top{grid-template-columns:44px minmax(0,1fr) 44px;padding:18px 20px 8px}.py-pr{grid-column:2;max-width:560px;width:100%;justify-self:center}.py-in{gap:36px}.py-q{padding-bottom:24px}.py-q>h1{font-size:19px}.py-m{--fs:32px}.py{--cm:20px}
+.py-o.s{grid-template-columns:repeat(3,minmax(0,1fr))}.py-ln>p{font-size:26px}.py-h{gap:26px}.py-b{grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:86px;padding:12px 14px 12px 22px}.py-b.full>p{padding:4px 12px 5px 0}.py-b>p{padding:0}.py-b .btn{width:auto;min-width:200px;min-height:60px}.py-2{max-width:520px;width:100%;margin:0 auto}
+.py-b:not(.full){grid-template-columns:minmax(0,1fr)}.py-b:not(.full)>p{display:none}.py-b:not(.full) .btn{width:100%}.py-b:not(.full){max-width:300px}
+.py-z>h1{font-size:50px}.py-op h1{font-size:42px}.py-op img{width:min(240px,27svh)}.py-e{max-width:520px;width:100%;margin-inline:auto}.py-ln .py-e{margin-inline:0}.py-i.long{font-size:28px}}
+@media (hover:hover){.py-o button:hover:not(:disabled,.ok),.py-2 button:hover:not(.on,.ok),.py-k button:hover:not(:disabled),.py-add:hover:not(:disabled){background:rgb(from var(--ink) r g b/.16)}.py-f [data-act=py-w]:hover:not(:disabled){border-color:currentColor}.py-r:hover,.py-sl:hover{color:var(--ink)}}
+@media (min-width:1700px){.py{--fs:42px;--s2:22px;--pw:760px}.py-m{--fs:37px}.py{--cm:22px}.py-o button{min-height:66px;font-size:21px}.py-ln>p{font-size:30px}.py-pr{max-width:680px}.py-b{max-width:700px}.py-e,.py-2{max-width:600px}.py-2 button{min-height:62px;font-size:19px}}

@@ -343,7 +343,7 @@ M0=root.matrix_world.copy();C=Vector((mid.x,mid.y,0))
 S.render.threads_mode='FIXED';S.render.threads=2;S.render.use_persistent_data=True
 only=[int(x) for x in sys.argv[6].split(',')] if len(sys.argv)>6 else range(FR)
 for i in only:
-    t=i/(FR-1);a=math.radians(-125)*(1-t)**2.4
+    t=i/(FR-1);a=math.radians(-55)*(1-t) # even steps: the page gives them their speed
     root.matrix_world=Matrix.Translation(C)@Matrix.Rotation(a,4,'Z')@Matrix.Translation(-C)@M0
     bpy.context.view_layer.update();S.render.filepath=f'{out}/{i:02d}.png';bpy.ops.render.render(write_still=True)
 print('ok',full)

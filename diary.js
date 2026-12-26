@@ -114,7 +114,7 @@ const Diary = {
   quiz(ok) { const d = this.day(); d[6]++; if (ok) d[5]++; },
   // The time of the homework and of the words goes from one touch to the next; a longer pause counts as a minute
   tick() {
-    const now = Date.now(), on = S.screen === 'homework' ? 1 : /^(?:again|test|theory)$/.test(S.screen) ? 2 : 0, sec = on && on === this.on ? Math.min(60, (now - this.t) / 1000) : 0;
+    const now = Date.now(), on = S.screen === 'homework' ? 1 : /^(?:again|test|theory|play)$/.test(S.screen) ? 2 : 0, sec = on && on === this.on ? Math.min(60, (now - this.t) / 1000) : 0;
     this.on = on; this.t = now;
     if (!sec) return;
     const d = this.day(), p = on === 1 && typeof Work !== 'undefined' && Work ? this.of(Work.rep) : null;
